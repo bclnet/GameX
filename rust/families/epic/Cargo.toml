@@ -11,4 +11,7 @@ workspace = true
 [dependencies]
 gamex = { path = "../../core/gamex" }
 gamex-uncore = { path = "../../families/uncore" }
+openx-poly = { path = "../../../OpenX/rust/core/poly" }
 openx-vfx = { path = "../../../OpenX/rust/vfx/vfx" }
+aes = "=0.8.4"
+sha1 = "0.10"

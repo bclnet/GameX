@@ -181,6 +181,20 @@ class BinaryReader:
     def readL32XString(self, encoding: str, maxLength: int = 0, big: bool = False) -> str: length = self.readUInt32X(big); return _throw('string length exceeds maximum length') if maxLength > 0 and length > maxLength else self.f.read(length)[:length].decode(encoding).rstrip('\00') if length != 0 else None
     # def readLV8XString(self, encoding: str, maxLength: int = 0, big: bool = False) -> str: length = self.readUIntV8X(big); return _throw('string length exceeds maximum length') if maxLength > 0 and length > maxLength else self.f.read(length)[:length].decode(encoding).rstrip('\00') if length != 0 else None
 
+    def readL32VString(self) -> str:
+        n = self.readInt32()
+        if n == 0: return ''
+        if n > 0:
+            b = bytes(self.readBytes(n))
+            if len(b) != n: raise Exception('pak index')
+            if b[-1] == 0: b = b[:-1]
+            return b.decode('ascii', 'replace')
+        units = -n
+        w = bytes(self.readBytes(units * 2))
+        if len(w) != units * 2: raise Exception('pak index')
+        if units > 0 and w[-1] == 0 and w[-2] == 0: w = w[:-2]
+        return w.decode('utf-16le', 'replace')
+
     def readVAStringList(self, length: int = sys.maxsize, stopValue: int = b'\x00', ms: BytesIO = None):
         if not ms: ms = BytesIO()
         r = []; f = self.f

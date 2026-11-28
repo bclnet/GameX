@@ -3,7 +3,7 @@
     "name": "MDK2 HD",
     "files": [
       {
-        "path": "mdk2.tar",
+        "path": "mdk2.tar:aabattery.dds",
         "type": "Unknown"
       }
     ]
@@ -70,11 +70,11 @@
     "name": "Mythforce",
     "files": [
       {
-        "path": "MythForce/Content/Paks/pakchunk0-Windows.pak",
+        "path": "Paks/pakchunk0-Windows.pak",
         "type": "Pak"
       },
       {
-        "path": "MythForce/Content/Paks/global.utoc",
+        "path": "Paks/global.utoc",
         "type": "Unknown"
       }
     ]

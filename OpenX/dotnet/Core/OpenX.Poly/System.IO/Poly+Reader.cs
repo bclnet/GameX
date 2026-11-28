@@ -294,6 +294,22 @@ public static partial class Poly {
     [MethodImpl(MethodImplOptions.AggressiveInlining)] public static string ReadL32XString(this BinaryReader self, Encoding encoding, int maxLength = 0, bool big = false) { var length = (int)self.ReadUInt32X(big); if (maxLength > 0 && length > maxLength) throw new FormatException("string length exceeds maximum length"); return length > 0 ? encoding.GetString(self.ReadBytes(length), 0, length).TrimEnd('\0') : null; }
     //[MethodImpl(MethodImplOptions.AggressiveInlining)] public static string ReadLV8XString(this BinaryReader self, Encoding encoding, int maxLength = 0, bool big = false) { var length = (int)self.ReadVInt8X(big); if (maxLength > 0 && length > maxLength) throw new FormatException("string length exceeds maximum length"); return length > 0 ? encoding.GetString(self.ReadBytes(length), 0, length).TrimEnd('\0') : null; }
 
+    public static string ReadL32VString(this BinaryReader self) {
+        var n = self.ReadInt32();
+        if (n == 0) return "";
+        if (n > 0) {
+            var b = self.ReadBytes(n);
+            if (b.Length != n) throw new EndOfStreamException();
+            var len = b[n - 1] == 0 ? n - 1 : n;
+            return Encoding.ASCII.GetString(b, 0, len);
+        }
+        var units = -n;
+        var w = self.ReadBytes(units * 2);
+        if (w.Length != units * 2) throw new EndOfStreamException();
+        var chars = units > 0 && w[^1] == 0 && w[^2] == 0 ? units - 1 : units;
+        return Encoding.Unicode.GetString(w, 0, chars * 2);
+    }
+
     public static List<string> ReadVAStringList(this BinaryReader self, int length = int.MaxValue, byte stopValue = 0, MemoryStream ms = null) {
         ms ??= new MemoryStream();
         var r = new List<string>();

@@ -718,6 +718,7 @@ public class FName {
     int Index;
     int ExtraIndex;
 #endif
+    public FName(string str) => Str = str;
     public FName(BinaryReader r, UPackage Ar) {
         // Declare aliases for FName.Index and ExtraIndex to allow USE_COMPACT_PACKAGE_STRUCTS to work
 #if USE_COMPACT_PACKAGE_STRUCTS

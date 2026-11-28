@@ -1,5 +1,6 @@
 ﻿using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Runtime.CompilerServices;
 
 namespace System;
@@ -41,6 +42,11 @@ public static class MathX {
         => value >= 0f ? value <= 1f
         ? value : 1f
         : 0f;
+
+    public static int Fit(long value) {
+        if (value < int.MinValue || value > int.MaxValue) throw new InvalidDataException("pak index");
+        return (int)value;
+    }
 
     #endregion
 

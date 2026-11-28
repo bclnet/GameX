@@ -1,6 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Security.Cryptography;
+using System.Text;
 using static GameX.Epic.Formats.Core.Game;
 using static GameX.Epic.Formats.Core.ReaderExtensions;
 using static GameX.Epic.Formats.Core.UDecrypt;
@@ -187,6 +190,38 @@ class NurienStream : Stream {
                 *p ^= key[Pos & 0xF];
             }
         return r;
+    }
+    public override long Seek(long offset, SeekOrigin origin) => B.Seek(offset, origin);
+    public override void SetLength(long value) => B.SetLength(value);
+    public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+}
+
+class AesStream : Stream {
+    Stream B;
+    Aes Cipher;
+    ICryptoTransform T;
+    public AesStream(BinaryReader r, FamilyGame game) {
+        B = r.BaseStream;
+        Cipher = Aes.Create();
+        Cipher.Mode = CipherMode.ECB;
+        Cipher.Padding = PaddingMode.None;
+        Cipher.Key = (byte[])game.Key;
+        T = Cipher.CreateDecryptor();
+    }
+
+    public override bool CanRead => B.CanRead;
+    public override bool CanSeek => B.CanSeek;
+    public override bool CanWrite => B.CanWrite;
+    public override long Length => B.Length;
+    public override long Position {
+        get => B.Position;
+        set => B.Position = value;
+    }
+    public override void Flush() => B.Flush();
+    public override int Read(byte[] buffer, int offset, int count) {
+        var n = B.Read(buffer, offset, count);
+        if (n > 0) T.TransformBlock(buffer, offset, n, buffer, offset);
+        return n;
     }
     public override long Seek(long offset, SeekOrigin origin) => B.Seek(offset, origin);
     public override void SetLength(long value) => B.SetLength(value);
@@ -511,4 +546,123 @@ unsafe class UE3Stream : Stream {
     public override long Seek(long offset, SeekOrigin origin) => origin == SeekOrigin.Begin ? B.Seek(offset - PositionOffset, origin) : B.Seek(offset, origin);
     public override void SetLength(long value) => B.SetLength(value);
     public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+}
+
+partial class UPackage {
+    public static byte[] Decrypt(FamilyGame game, byte[] data) {
+        using var stream = new AesStream(new BinaryReader(new MemoryStream(data)), game);
+        var plain = new byte[data.Length];
+        if (stream.Read(plain, 0, plain.Length) != plain.Length) throw new EndOfStreamException();
+        return plain;
+    }
+
+    // UnrealPak v11. bEncryptedIndex is the byte before magic 0x5A6F12E1.
+    // A file with no footer is not a pak.
+    public static FObjectExport[] TryReadPak(FamilyGame game, BinaryReader r) {
+        var length = r.BaseStream.Length;
+        if (length < 4) return null;
+        var tail = (int)Math.Min(300, length);
+        r.Seek(length - tail);
+        var buf = r.ReadBytes(tail);
+        var at = -1;
+        for (var i = buf.Length - 4; i >= 0; i--)
+            if (buf[i] == 0xE1 && buf[i + 1] == 0x12 && buf[i + 2] == 0x6F && buf[i + 3] == 0x5A) { at = i; break; }
+        if (at < 0) return null;
+        var off = length - tail + at;
+        if (off < 1 || off + 204 > length) return null;
+        r.Seek(off - 1);
+        var encrypted = r.ReadByte() != 0;
+        r.Seek(off + 4);
+        var version = r.ReadInt32();
+        if (version != 11) return null;
+        var indexOffset = r.ReadInt64();
+        var indexSize = r.ReadInt64();
+        var indexHash = r.ReadBytes(20);
+        var methods = new string[5];
+        for (var i = 0; i < 5; i++) {
+            var raw = r.ReadBytes(32);
+            var n = Array.IndexOf(raw, (byte)0);
+            if (n < 0) n = raw.Length;
+            methods[i] = Encoding.ASCII.GetString(raw, 0, n);
+        }
+        if (indexOffset < 0 || indexSize <= 0 || indexOffset > length || indexSize > length - indexOffset || indexSize > int.MaxValue)
+            throw new InvalidDataException("pak index");
+        r.Seek(indexOffset);
+        var index = r.ReadBytes((int)indexSize);
+        if (index.Length != indexSize) throw new EndOfStreamException();
+        if (encrypted) index = Decrypt(game, index);
+        using (var sha = SHA1.Create())
+            if (!sha.ComputeHash(index).AsSpan().SequenceEqual(indexHash)) throw new InvalidDataException("pak index hash");
+        using var ir = new BinaryReader(new MemoryStream(index));
+        ir.ReadL32VString();
+        var numEntries = ir.ReadInt32();
+        ir.ReadUInt64();
+        if (ir.ReadInt32() != 0) { ir.ReadInt64(); ir.ReadInt64(); ir.ReadBytes(20); }
+        var hasDir = ir.ReadInt32() != 0;
+        var dirOff = hasDir ? ir.ReadInt64() : 0;
+        var dirSize = hasDir ? ir.ReadInt64() : 0;
+        var dirHash = hasDir ? ir.ReadBytes(20) : null;
+        if (!hasDir) {
+            if (numEntries != 0) throw new InvalidDataException("pak directory");
+            return Array.Empty<FObjectExport>();
+        }
+        var encodedSize = ir.ReadInt32();
+        if (encodedSize < 0) throw new InvalidDataException("pak index");
+        var encoded = ir.ReadBytes(encodedSize);
+        if (encoded.Length != encodedSize) throw new EndOfStreamException();
+        if (ir.ReadInt32() != 0) throw new InvalidDataException("non-encoded pak entries");
+        if (dirOff < 0 || dirSize <= 0 || dirOff > length || dirSize > length - dirOff || dirSize > int.MaxValue)
+            throw new InvalidDataException("pak directory");
+        r.Seek(dirOff);
+        var dir = r.ReadBytes((int)dirSize);
+        if (dir.Length != dirSize) throw new EndOfStreamException();
+        if (encrypted) dir = Decrypt(game, dir);
+        using (var sha = SHA1.Create())
+            if (!sha.ComputeHash(dir).AsSpan().SequenceEqual(dirHash)) throw new InvalidDataException("pak directory hash");
+        using var dr = new BinaryReader(new MemoryStream(dir));
+        var dirCount = dr.ReadInt32();
+        var list = new List<FObjectExport>();
+        for (var d = 0; d < dirCount; d++) {
+            var dirName = dr.ReadL32VString();
+            var fileCount = dr.ReadInt32();
+            for (var f = 0; f < fileCount; f++) {
+                var leaf = dr.ReadL32VString();
+                var loc = dr.ReadInt32();
+                if (loc < 0) throw new InvalidDataException("negative pak entry");
+                var path = dirName + leaf;
+                if (path.StartsWith("/")) path = path.Substring(1);
+                var e = Decode(encoded, loc);
+                var headerSize = 53 + (e.Cmi != 0 ? 4 + 16L * e.Blocks : 0);
+                string method = null;
+                if (e.Cmi > 0 && e.Cmi <= methods.Length && methods[e.Cmi - 1].Length > 0) method = methods[e.Cmi - 1];
+                list.Add(new FObjectExport {
+                    ObjectName = new FName(path),
+                    SerialOffset = MathX.Fit(e.Offset + headerSize),
+                    SerialSize = MathX.Fit(e.USize),
+                    PackedSize = e.Size,
+                    Compressed = e.Cmi,
+                    Flags = e.Enc ? 1 : 0,
+                    Method = method,
+                });
+            }
+        }
+        if (list.Count != numEntries) throw new InvalidDataException("pak index");
+        return list.ToArray();
+    }
+
+    struct PakEntry { public long Offset, USize, Size; public int Cmi, Blocks; public bool Enc; }
+
+    static PakEntry Decode(byte[] blob, int loc) {
+        using var r = new BinaryReader(new MemoryStream(blob, loc, blob.Length - loc, false));
+        var flags = r.ReadUInt32();
+        if ((flags & 0x3F) == 0x3F) r.ReadUInt32();
+        long offset = (flags & 0x80000000) != 0 ? r.ReadUInt32() : r.ReadInt64();
+        long uSize = (flags & 0x40000000) != 0 ? r.ReadUInt32() : r.ReadInt64();
+        var cmi = (int)((flags >> 23) & 0x3F);
+        long size = cmi == 0 ? uSize : (flags & 0x20000000) != 0 ? r.ReadUInt32() : r.ReadInt64();
+        var blocks = (int)((flags >> 6) & 0xFFFF);
+        var enc = (flags & 0x00400000) != 0;
+        if (blocks > 0 && (blocks > 1 || enc)) r.ReadBytes(blocks * 4);
+        return new PakEntry { Offset = offset, USize = uSize, Size = size, Cmi = cmi, Blocks = blocks, Enc = enc };
+    }
 }

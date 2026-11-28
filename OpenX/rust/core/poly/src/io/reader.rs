@@ -192,6 +192,21 @@ pub trait BinaryReaderExt: Read + Seek {
     /// C# `ReadVWString`: `Encoding.Unicode` (UTF-16LE) of `ReadToValue`. The stop is one byte, so an ASCII character's `00` ends the string. A leftover byte is U+FFFD.
     fn readVWString(&mut self, length: usize, stopValue: u8, ms: Option<Vec<u8>>) -> Result<String> { Ok(utf16le_lossy(&self.readToValue(stopValue, length, ms)?)) }
 
+    fn readL32VString(&mut self) -> std::io::Result<String> {
+        let n = self.readInt32()?;
+        if n == 0 { return Ok(String::new()); }
+        if n > 0 {
+            let b = self.readBytes(n as usize)?;
+            let len = if b.last() == Some(&0) { b.len() - 1 } else { b.len() };
+            return Ok(b[..len].iter().map(|c| if *c < 0x80 { *c as char } else { '?' }).collect());
+        }
+        let units = n.checked_neg().ok_or_else(|| Error::new(ErrorKind::InvalidData, "pak index"))? as usize;
+        let mut w = Vec::with_capacity(units);
+        for _ in 0..units { w.push(self.readUInt16()?); }
+        let chars = if w.last() == Some(&0) { w.len() - 1 } else { w.len() };
+        Ok(String::from_utf16_lossy(&w[..chars]))
+    }
+
     //#endregion
 
     //#region Struct

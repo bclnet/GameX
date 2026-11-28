@@ -1,5 +1,5 @@
 ﻿//#define Arkane
-//#define Beamdog
+#define Beamdog
 //#define Bethesda
 //#define Bioware
 //#define Black
@@ -69,18 +69,18 @@ public partial class FamilyManager {
     };
 #elif Beamdog
     public static GlobalOption Option = new() {
-        Engine = "UK",
+        Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:0",
         Family = "Beamdog",
-        Game = "MDK2:HD", // MDK2 HD
+        //Game = "MDK2:HD", // MDK2 HD
         //Game = "BG:EE", // Baldur's Gate: Enhanced Edition
         //Game = "BG2:EE", // Baldur's Gate II: Enhanced Edition
         //Game = "ID:EE", // Icewind Dale: Enhanced Edition
         //Game = "P:TEE", // Planescape: Torment Enhanced Edition
         //Game = "NWN:EE", // Neverwinter Nights: Enhanced Edition
         //Game = "AA", // Neverwinter Nights: Enhanced Edition
-        //Game = "M", // Mythforce
+        Game = "M", // Mythforce
     };
 #elif Bethesda
     public static GlobalOption Option = new() {

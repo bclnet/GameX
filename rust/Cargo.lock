@@ -1866,9 +1866,12 @@ dependencies = [
 name = "gamex-epic"
 version = "0.1.0"
 dependencies = [
+ "aes",
  "gamex",
  "gamex-uncore",
+ "openx-poly",
  "openx-vfx",
+ "sha1",
 ]
 
 [[package]]

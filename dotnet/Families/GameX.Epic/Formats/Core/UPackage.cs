@@ -19,6 +19,7 @@ public partial class UPackage {
     public bool ReverseBytes;
     bool IsFullyCompressed;
     public BinaryReader R;
+    readonly FamilyGame familyGame;
 
     // Package structures
     string Filename;
@@ -28,9 +29,11 @@ public partial class UPackage {
     public FObjectExport[] Exports;
     //FPackageObjectIndex ExportIndices_IOS;
 
-    public UPackage(BinaryReader r, string path) {
+    public UPackage(BinaryReader r, string path, FamilyGame game) {
         Filename = Path.GetFileName(path);
+        familyGame = game;
         r = CreateLoader(r);
+        if (Exports != null) return;
         Summary = new FPackageFileSummary(r, this);
 
 #if DEBUG_VERBOSE
@@ -78,6 +81,13 @@ public partial class UPackage {
     }
 
     BinaryReader CreateLoader(BinaryReader r) {
+        // A key means this may be an encrypted UnrealPak. TryReadPak returns the exports.
+        if (familyGame?.Key != null) {
+            var exports = TryReadPak(familyGame, r);
+            if (exports != null) { Exports = exports; return null; }
+            r.Seek(0);
+        }
+
         const long MAX_FILE_SIZE32 = 1L << 31;		// 2Gb for int32
         // Verify the file size first, taking into account that it might be too large to open (requires 64-bit size support).
         var FileSize = r.BaseStream.Length;

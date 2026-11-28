@@ -258,7 +258,12 @@ public partial class FObjectExport {
     // We need to serialize data from the "read" offset, but set up the loader so it will
     // think that offset is like in original package.
     uint RealSerialOffset;
+    public long PackedSize;
+    public int Compressed;
+    public int Flags;
+    public string Method;
 
+    public FObjectExport() { }
     public FObjectExport(BinaryReader r, UPackage Ar) {
         if (Ar.Game >= UE4_BASE) Serialize4(r, Ar);
         else if (Ar.Game >= UE3) Serialize3(r, Ar);

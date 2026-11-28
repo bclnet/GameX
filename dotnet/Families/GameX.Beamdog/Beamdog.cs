@@ -35,6 +35,7 @@ public class BeamdogArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
             ("Electron", ".asar") => Binary_Asar.Current,
             (_, ".tar") => Binary_Tar.Current,
             (_, ".dat") => Binary_Dat.Current,
+            (_, "") => null,
             _ => throw new ArgumentOutOfRangeException(nameof(extension)),
         };
 

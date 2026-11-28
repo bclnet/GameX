@@ -9,7 +9,9 @@ namespace OpenX.Gfx;
 /// DirectBitmap
 /// </summary>
 public class DirectBitmap : IDisposable {
+#pragma warning disable CS0649
     static bool UseDrawing;
+#pragma warning restore CS0649
     bool Disposed;
     public IDisposable Bitmap;
     public int[] Pixels;

@@ -150,6 +150,11 @@
     "M": {
       "name": "Mythforce",
       "url": "https://en.wikipedia.org/wiki/Mythforce",
+      "key": "hex:3FF0E58E1AD2B727A3B0D74AA6E14844DED2B213F35BE6016F96DD43FD7D1421",
+      "notkey": [
+        "hex:0A853446168FBB446B9A2640232E7C3FF27B5B3F0000803F9D4B39BF3484DB3F",
+        "hex:8B5C24306F12833AA69B443ABD3786356F12833A6F12833A6F12833A00000040"
+      ],
       "date": "2023-09-12",
       "engine": "Unreal:5",
       "arcExt": [
@@ -162,7 +167,8 @@
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 363860",
           "Local:Mythforce"
         ]
-      }
+      },
+      "path": "MythForce/Content"
     }
   }
 }

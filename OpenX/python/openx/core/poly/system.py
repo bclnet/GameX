@@ -1,5 +1,11 @@
 import sys, numpy as np
 
+class MathX:
+    @staticmethod
+    def fit(value) -> int:
+        if value < -2147483648 or value > 2147483647: raise Exception('pak index')
+        return int(value)
+
 # Calculates the minimum and maximum values of a 2D array.
 def getExtrema(source: np.ndarray) -> tuple[float, float]:
     min0 = sys.float_info.max; max0 = sys.float_info.min

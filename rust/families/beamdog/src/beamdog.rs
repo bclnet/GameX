@@ -3,8 +3,8 @@
 // PORT-STATUS: partial
 //
 // PARTIAL PORT: engine `Unreal` dispatches to Epic, the same switch as Arkane.
-// `getArcBinary` returns `Binary_Pck` for that engine. `Binary_Pck` still fails
-// in `UPackage`. Infinity `.key` / `.bif` is `Binary_Key`. Aurora `.key` / `.bif`
+// `getArcBinary` returns `Binary_Pck` for that engine. `Binary_Pck` lists an
+// UnrealPak v11; a file with no pak magic still fails in `UPackage`. Infinity `.key` / `.bif` is `Binary_Key`. Aurora `.key` / `.bif`
 // is Bioware `Binary_Aurora`. Electron `.asar` is `Binary_Asar`. `.tar` is
 // `Binary_Tar` and `.dat` is `Binary_Dat`. Those readers are regions in `formats/binary.rs`.
 // `assetFactory` sends `.bam` to `Binary_Bam`

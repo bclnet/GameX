@@ -1,38 +1,82 @@
 ﻿{
   "MDK2:HD": {
     "name": "MDK2 HD",
-    "files": []
-  },
-  "P:T": {
-    "name": "Planescape: Torment",
-    "files": []
+    "files": [
+      {
+        "path": "mdk2.tar",
+        "type": "Unknown"
+      }
+    ]
   },
   "BG:EE": {
     "name": "Baldur's Gate: Enhanced Edition",
-    "files": []
+    "files": [
+      {
+        "path": "chitin.key",
+        "type": "Key"
+      }
+    ]
   },
   "BG2:EE": {
     "name": "Baldur's Gate II: Enhanced Edition",
-    "files": []
+    "files": [
+      {
+        "path": "chitin.key",
+        "type": "Key"
+      }
+    ]
   },
   "ID:EE": {
     "name": "Icewind Dale: Enhanced Edition",
-    "files": []
+    "files": [
+      {
+        "path": "chitin.key",
+        "type": "Key"
+      }
+    ]
   },
   "P:TEE": {
     "name": "Planescape: Torment Enhanced Edition",
-    "files": []
+    "files": [
+      {
+        "path": "chitin.key",
+        "type": "Key"
+      }
+    ]
   },
   "NWN:EE": {
     "name": "Neverwinter Nights: Enhanced Edition",
-    "files": []
+    "files": [
+      {
+        "path": "data/nwn_base.key",
+        "type": "Key"
+      },
+      {
+        "path": "data/nwn_retail.key",
+        "type": "Key"
+      }
+    ]
   },
   "AA": {
     "name": "Axis & Allies 1942 Online",
-    "files": []
+    "files": [
+      {
+        "path": "resources/app/live.asar",
+        "type": "Unknown"
+      }
+    ]
   },
   "M": {
     "name": "Mythforce",
-    "files": []
+    "files": [
+      {
+        "path": "MythForce/Content/Paks/pakchunk0-Windows.pak",
+        "type": "Pak"
+      },
+      {
+        "path": "MythForce/Content/Paks/global.utoc",
+        "type": "Unknown"
+      }
+    ]
   }
 }

@@ -19,16 +19,22 @@ public class BeamdogArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
     /// <param name="parent">The parent.</param>
     /// <param name="state">The state.</param>
     public BeamdogArchive(Archive parent, BinaryState state) : base(parent, state, GetArcBinary(state.Game, Path.GetExtension(state.Path).ToLowerInvariant())) {
-        AssetFactoryFunc = AssetFactory;
+        AssetFactoryFunc = state.Game.Engine.n switch {
+            "Unreal" => Epic.EpicArchive.AssetFactory,
+            _ => AssetFactory,
+        };
     }
 
     #region Factories
 
     static ArcBinary GetArcBinary(FamilyGame game, string extension)
-        => extension switch {
-            ".key" or ".bif" => Binary_Key.Current,
-            ".dat" => Binary_Dat.Current,
-            ".gob" or ".lmp" => Binary_Da2.Current,
+        => (game.Engine.n, extension) switch {
+            ("Unreal", _) => Epic.Formats.Binary_Pck.Current,
+            ("Infinity", ".key" or ".bif") => Binary_Key.Current,
+            ("Aurora", ".key" or ".bif") => GameX.Bioware.Formats.Binary_Aurora.Current,
+            ("Electron", ".asar") => Binary_Asar.Current,
+            (_, ".tar") => Binary_Tar.Current,
+            (_, ".dat") => Binary_Dat.Current,
             _ => throw new ArgumentOutOfRangeException(nameof(extension)),
         };
 

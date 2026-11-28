@@ -1,5 +1,5 @@
 from __future__ import annotations
-import os
+import json, os
 from io import BytesIO
 from openx.core import BinaryReader, _pathExtension
 from openx.gfx import GfxSpriteSheet
@@ -209,6 +209,58 @@ class Binary_Dat(ArcBinaryT):
 
 #endregion
 
+# POSIX ustar. MDK2 HD ships mdk2.tar. Each record is a 512-byte header.
+# The name is ASCII at 0. A prefix at 345 is joined with a slash. The size is ASCII octal at 124.
+# The payload follows, padded to 512. Type '0' is a file. A zero block ends the archive.
+
+#region Binary_Tar
+
+# Binary_Tar
+class Binary_Tar(ArcBinaryT):
+    def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
+        length = r.length
+        if length < 512: raise Exception('Binary_Tar: no sample')
+        files = []
+        pos = 0
+        while pos + 512 <= length:
+            r.seek(pos)
+            header = r.readBytes(512)
+            if header == b'\x00' * 512: break
+            if header[257:262] != b'ustar': raise Exception(f'Binary_Tar: unknown magic {int.from_bytes(header[257:261], "little"):08X}')
+            size = self.octal(header)
+            data = pos + 512
+            typeflag = header[156]
+            if typeflag in (ord('0'), 0):
+                name = self.nameOf(header)
+                if name: files.append(FileSource(path=name, offset=data, fileSize=size))
+            pos = data + ((size + 511) & ~511)
+        source.files = files
+
+    def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None) -> BytesIO:
+        r.seek(file.offset)
+        return BytesIO(r.readBytes(file.fileSize))
+
+    @staticmethod
+    def octal(header) -> int:
+        s = header[124:136].split(b'\x00', 1)[0].strip()
+        if not s: return 0
+        try: return int(s, 8)
+        except ValueError: raise Exception(f'Binary_Tar: unknown magic {int.from_bytes(header[124:128], "little"):08X}')
+
+    @staticmethod
+    def nameOf(header) -> str:
+        prefix = Binary_Tar.cstring(header, 345, 155)
+        name = Binary_Tar.cstring(header, 0, 100)
+        return name if not prefix else prefix + '/' + name
+
+    @staticmethod
+    def cstring(header, start, n) -> str:
+        raw = header[start:start + n].split(b'\x00', 1)[0]
+        return raw.decode('ascii')
+
+#endregion
+
+# Snowblind is not a Beamdog engine, so getArcBinary does not select this reader.
 #region Binary_Da2
 
 # Binary_Da2
@@ -315,6 +367,51 @@ class Binary_Da2(ArcBinaryT):
             if b == 0: break
             raw.append(b)
         return raw.decode('ascii')
+
+#endregion
+
+# Electron asar. A size pickle stores 4, then the header pickle size. That pickle is a string of header JSON.
+# File bytes start at 8 + that size. A file's offset is inside the payload. Directories nest under "files".
+# Unpacked entries and links are not in the archive.
+
+#region Binary_Asar
+
+# Binary_Asar
+class Binary_Asar(ArcBinaryT):
+    def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
+        if r.length < 8: raise Exception('Binary_Asar: no sample')
+        pickle = r.readUInt32()
+        if pickle != 4: raise Exception(f'Binary_Asar: unknown magic {pickle:08X}')
+        headerSize = r.readUInt32()
+        payload = r.readUInt32()
+        jsonLen = r.readUInt32()
+        if payload < 4 or 8 + jsonLen > headerSize: raise Exception(f'Binary_Asar: unknown magic {headerSize:08X}')
+        text = bytes(r.readBytes(jsonLen)).decode('utf-8')
+        doc = json.loads(text)
+        root = doc.get('files') if isinstance(doc, dict) else None
+        if not isinstance(root, dict): raise Exception('Binary_Asar: unknown magic')
+        files = []
+        self.walk(root, '', 8 + headerSize, files)
+        source.files = files
+
+    def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None) -> BytesIO:
+        r.seek(file.offset)
+        return BytesIO(r.readBytes(file.fileSize))
+
+    def walk(self, directory: dict, prefix: str, data: int, files: list) -> None:
+        for name, node in directory.items():
+            path = name if len(prefix) == 0 else prefix + '/' + name
+            if not isinstance(node, dict): continue
+            nested = node.get('files')
+            if isinstance(nested, dict):
+                self.walk(nested, path, data, files)
+                continue
+            if node.get('unpacked') is True: continue
+            if 'link' in node: continue
+            if 'size' not in node or 'offset' not in node: continue
+            size = int(node['size'])
+            offset = int(node['offset'])
+            files.append(FileSource(path = path, offset = data + offset, fileSize = size))
 
 #endregion
 

@@ -1,11 +1,15 @@
 // PORT-SOURCE: Families/GameX.Beamdog/Beamdog.cs
-// PORT-SHA: 4e86c9ff36ada907
+// PORT-SHA: 6021fb19d9d8c54b
 // PORT-STATUS: partial
 //
-// PARTIAL PORT: `getArcBinary` dispatches `.key` / `.bif` to `Binary_Key`,
-// `.dat` to `Binary_Dat`, and `.gob` / `.lmp` to `Binary_Da2`. Those readers
-// are regions in `formats/binary.rs`. `assetFactory` sends `.bam` to `Binary_Bam`
-// and every other extension to `UncoreArchive`. `ITransformAsset` is not wired: `UnknownTransform` is a stub,
+// PARTIAL PORT: engine `Unreal` dispatches to Epic, the same switch as Arkane.
+// `getArcBinary` returns `Binary_Pck` for that engine. `Binary_Pck` still fails
+// in `UPackage`. Infinity `.key` / `.bif` is `Binary_Key`. Aurora `.key` / `.bif`
+// is Bioware `Binary_Aurora`. Electron `.asar` is `Binary_Asar`. `.tar` is
+// `Binary_Tar` and `.dat` is `Binary_Dat`. Those readers are regions in `formats/binary.rs`.
+// `assetFactory` sends `.bam` to `Binary_Bam`
+// and every other extension to `UncoreArchive`. Unreal uses `EpicArchive::assetFactory`.
+// `ITransformAsset` is not wired: `UnknownTransform` is a stub,
 // the same choice as Arkane. C# finds `BeamdogArchive` by name through
 // Type.GetType; `register` adds it under the same spec string.
 
@@ -14,8 +18,11 @@ use std::sync::Arc;
 use gamex::binary::{newArchive, ArcBinary, Archive, AssetFactory, BinaryArchive, BinaryState};
 use gamex::family::{registerType, ArchiveFactory, FamilyGame};
 use gamex::meta::{extension, FileSource, Tag};
+use gamex_bioware::formats::binary::Binary_Aurora;
+use gamex_epic::epic::EpicArchive;
+use gamex_epic::formats::binary::Binary_Pck;
 use gamex_uncore::uncore::UncoreArchive;
-use crate::formats::binary::{Binary_Bam, Binary_Da2, Binary_Dat, Binary_Key};
+use crate::formats::binary::{Binary_Asar, Binary_Bam, Binary_Dat, Binary_Key, Binary_Tar};
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.Beamdog.BeamdogArchive, GameX.Beamdog", |parent, state| Ok(BeamdogArchive::new(parent, state)? as Arc<dyn Archive>));
@@ -27,18 +34,25 @@ pub struct BeamdogArchive;
 impl BeamdogArchive {
     pub fn new(parent: Option<Arc<dyn Archive>>, state: BinaryState) -> io::Result<Arc<BinaryArchive>> {
         let arcBinary = Self::getArcBinary(&state.game, &extension(&state.path).to_lowercase())?;
+        let engine = state.game.engine.0.clone();
         let mut s = BinaryArchive::new(parent, state, Some(arcBinary));
-        s.base.assetFactoryFunc = Some(Self::assetFactory);
+        s.base.assetFactoryFunc = Some(match engine.as_deref() {
+            Some("Unreal") => EpicArchive::assetFactory,
+            _ => Self::assetFactory,
+        });
         Ok(newArchive(s))
     }
 
     // #region Factories
 
     fn getArcBinary(game: &FamilyGame, extension: &str) -> io::Result<Arc<dyn ArcBinary>> {
-        Ok(match extension {
-            ".key" | ".bif" => Binary_Key::current(),
-            ".dat" => Binary_Dat::current(),
-            ".gob" | ".lmp" => Binary_Da2::current(),
+        Ok(match (game.engine.0.as_deref(), extension) {
+            (Some("Unreal"), _) => Binary_Pck::current(),
+            (Some("Infinity"), ".key" | ".bif") => Binary_Key::current(),
+            (Some("Aurora"), ".key" | ".bif") => Binary_Aurora::current(),
+            (Some("Electron"), ".asar") => Binary_Asar::current(),
+            (_, ".tar") => Binary_Tar::current(),
+            (_, ".dat") => Binary_Dat::current(),
             _ => return Err(Error::new(ErrorKind::InvalidInput, "ArgumentOutOfRangeException")),
         })
     }
@@ -51,4 +65,80 @@ impl BeamdogArchive {
     }
 
     // #endregion
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use gamex::binary::getResult;
+    use openx_vfx::vfx::{DirectoryFileSystem, VfsRead};
+    use std::io::Cursor;
+
+    fn game(id: &str, engine: Option<&str>) -> Arc<FamilyGame> {
+        Arc::new(FamilyGame { id: id.into(), engine: (engine.map(|s| s.to_string()), Some("5".into())), ..Default::default() })
+    }
+
+    fn open(id: &str, engine: Option<&str>, path: &str) -> (Arc<FamilyGame>, Arc<BinaryArchive>) {
+        let game = game(id, engine);
+        let state = BinaryState::new(Arc::new(DirectoryFileSystem::new("", None)), game.clone(), None, Some(path), Tag::None);
+        (game.clone(), BeamdogArchive::new(None, state).unwrap())
+    }
+
+    #[test]
+    fn unrealUsesThePakReaderAndAKeyDoesNot() {
+        let (_game, arc) = open("M", Some("Unreal"), "pakchunk0-Windows.pak");
+        let binary = arc.arcBinary.clone().unwrap();
+        let mut cursor = Cursor::new(vec![0u8; 16]);
+        let err = getResult(binary.read(&arc, Some(&mut cursor as &mut dyn VfsRead), &Tag::None)).unwrap_err();
+        assert!(err.to_string().contains("UPackage"), "{err}");
+
+        let (bg, keyArc) = open("BG:EE", Some("Infinity"), "chitin.key");
+        let binary = keyArc.arcBinary.clone().unwrap();
+        let mut cursor = Cursor::new(vec![0u8; 16]);
+        let err = getResult(binary.read(&keyArc, Some(&mut cursor as &mut dyn VfsRead), &Tag::None)).unwrap_err();
+        assert!(!err.to_string().contains("UPackage"), "{err}");
+        let bam = FileSource { path: "a.bam".into(), ..Default::default() };
+        let bamFactory: Option<AssetFactory> = Some(Binary_Bam::factory);
+        let got = (keyArc.base.assetFactoryFunc.unwrap())(&bam, &bg).1.map(|f| f as usize);
+        assert_eq!(got, bamFactory.map(|f| f as usize));
+
+        let (myth, pakArc) = open("M", Some("Unreal"), "a.pak");
+        let got = (pakArc.base.assetFactoryFunc.unwrap())(&bam, &myth).1.map(|f| f as usize);
+        assert_ne!(got, bamFactory.map(|f| f as usize));
+
+        let state = BinaryState::new(Arc::new(DirectoryFileSystem::new("", None)), game("bad", None), None, Some("a.xx"), Tag::None);
+        let err = BeamdogArchive::new(None, state).err().unwrap();
+        assert!(err.to_string().contains("ArgumentOutOfRangeException"), "{err}");
+
+        let state = BinaryState::new(Arc::new(DirectoryFileSystem::new("", None)), game("AA", Some("Electron")), None, Some("live.asar"), Tag::None);
+        let arc = BeamdogArchive::new(None, state).unwrap();
+        let mut cursor = Cursor::new(vec![0u8; 8]);
+        let err = getResult(arc.arcBinary.clone().unwrap().read(&arc, Some(&mut cursor as &mut dyn VfsRead), &Tag::None)).unwrap_err();
+        assert!(err.to_string().contains("00000000"), "{err}");
+
+        let state = BinaryState::new(Arc::new(DirectoryFileSystem::new("", None)), game("MDK2:HD", None), None, Some("mdk2.tar"), Tag::None);
+        let arc = BeamdogArchive::new(None, state).unwrap();
+        let mut cursor = Cursor::new(vec![0u8; 16]);
+        let err = getResult(arc.arcBinary.clone().unwrap().read(&arc, Some(&mut cursor as &mut dyn VfsRead), &Tag::None)).unwrap_err();
+        assert!(err.to_string().contains("no sample"), "{err}");
+
+        let state = BinaryState::new(Arc::new(DirectoryFileSystem::new("", None)), game("old", None), None, Some("a.gob"), Tag::None);
+        let err = BeamdogArchive::new(None, state).err().unwrap();
+        assert!(err.to_string().contains("ArgumentOutOfRangeException"), "{err}");
+    }
+
+    #[test]
+    fn retailNwnRetailKeyListsTheOverride() {
+        let path = r"G:\SteamLibrary\steamapps\common\Neverwinter Nights\data\nwn_retail.key";
+        if !std::path::Path::new(path).is_file() { return; }
+        let game = game("NWN:EE", Some("Aurora"));
+        let state = BinaryState::new(Arc::new(DirectoryFileSystem::new("", None)), game, None, Some(path), Tag::None);
+        let arc = BeamdogArchive::new(None, state).unwrap();
+        let mut file = std::fs::File::open(path).unwrap();
+        getResult(arc.arcBinary.clone().unwrap().read(&arc, Some(&mut file as &mut dyn VfsRead), &Tag::None)).unwrap();
+        let files = arc.files.read().unwrap().clone().unwrap_or_default();
+        assert_eq!(files.len(), 93);
+        let ammo = files.iter().find(|f| f.path.replace('\\', "/").ends_with("ammunitiontypes.2da")).unwrap();
+        assert_eq!(ammo.fileSize, 3842);
+    }
 }

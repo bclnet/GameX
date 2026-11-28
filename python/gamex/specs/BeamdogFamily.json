@@ -9,22 +9,19 @@
   ],
   "engines": {
     "Infinity": {},
-    "Snowblind": {}
+    "Aurora": {},
+    "Electron": {},
+    "Unreal": {}
   },
   "games": {
     "*": {
       "archiveType": "GameX.Beamdog.BeamdogArchive, GameX.Beamdog"
     },
-    "MDK2:W": {
-      "name": "MDK2 (wii)",
-      "url": "https://en.wikipedia.org/wiki/MDK2#Wii_port_and_MDK2_HD",
-      "date": "2011-05-09"
-    },
     "MDK2:HD": {
       "name": "MDK2 HD",
       "url": "https://en.wikipedia.org/wiki/MDK2#Wii_port_and_MDK2_HD",
       "date": "2011-10-01",
-      "arcExt": ".dat",
+      "arcExt": ".tar",
       "files": {
         "key": [
           "Steam:213350",
@@ -60,11 +57,8 @@
       "name": "Baldur's Gate II: Enhanced Edition",
       "url": "https://en.wikipedia.org/wiki/Baldur's_Gate_II:_Enhanced_Edition",
       "date": "2013-11-15",
-      "engine": "Snowblind",
-      "arcExt": [
-        ".gob",
-        ".lmp"
-      ],
+      "engine": "Infinity",
+      "arcExt": ".key",
       "files": {
         "key": [
           "Steam:257350",
@@ -117,8 +111,8 @@
       "name": "Neverwinter Nights: Enhanced Edition",
       "url": "https://en.wikipedia.org/wiki/Neverwinter_Nights_(2002_video_game)#Editions_and_re-releases",
       "date": "2018-03-27",
-      "engine": "xx",
-      "arcExt": ".xx",
+      "engine": "Aurora",
+      "arcExt": ".key",
       "dlc": {
         "ID": {
           "name": "Infinite Dungeons",
@@ -135,7 +129,7 @@
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 704450",
           "Gog:1097893768",
           "WinReg:GOG.com/Games/1097893768",
-          "Local:XX"
+          "Local:Neverwinter Nights"
         ]
       }
     },
@@ -143,8 +137,8 @@
       "name": "Axis & Allies 1942 Online",
       "url": "https://en.wikipedia.org/wiki/Axis_&_Allies#Video_games",
       "date": "2021-11-09",
-      "engine": "xx",
-      "arcExt": ".xx",
+      "engine": "Electron",
+      "arcExt": ".asar",
       "files": {
         "key": [
           "Steam:898920",
@@ -158,7 +152,10 @@
       "url": "https://en.wikipedia.org/wiki/Mythforce",
       "date": "2023-09-12",
       "engine": "Unreal:5",
-      "arcExt": ".key",
+      "arcExt": [
+        ".pak",
+        ".utoc"
+      ],
       "files": {
         "key": [
           "Steam:363860",

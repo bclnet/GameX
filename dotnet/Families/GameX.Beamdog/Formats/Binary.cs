@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace GameX.Beamdog.Formats;
@@ -249,7 +250,7 @@ public class Binary_Key : ArcBinary<Binary_Key> {
 
 #endregion
 
-// No MDK2 HD .dat on disk. Steam app 213350 is not installed (install dir "MDK 2 HD"); checked libraryfolders on C, E, and G, AbandonLibrary, GOG, and %LOCALAPPDATA%\MDK2HD. GOG's MDK 2 is the 2000 zip game, not this archive. PCGamingWiki has no file list. Magic was not observed. 0x04034B50 rewinds into Binary_Zip; any other magic throws. MDK2:W has no second magic.
+// A PK local header (0x04034B50) rewinds into Binary_Zip. Any other magic throws. MDK2 HD is ustar (Binary_Tar).
 
 #region Binary_Dat
 
@@ -276,7 +277,73 @@ public class Binary_Dat : ArcBinary<Binary_Dat> {
 
 #endregion
 
+// POSIX ustar. MDK2 HD ships mdk2.tar. Each record is a 512-byte header.
+// The name is ASCII at 0. A prefix at 345 is joined with a slash. The size is ASCII octal at 124.
+// The payload follows, padded to 512. Type '0' is a file. A zero block ends the archive.
+
+#region Binary_Tar
+
+/// <summary>
+/// Binary_Tar
+/// </summary>
+public class Binary_Tar : ArcBinary<Binary_Tar> {
+    public override Task Read(BinaryArchive source, BinaryReader r, object tag) {
+        var length = r.BaseStream.Length;
+        if (length < 512) throw new FormatException("Binary_Tar: no sample");
+        var files = new List<FileSource>();
+        var pos = 0L;
+        while (pos + 512 <= length) {
+            r.BaseStream.Position = pos;
+            var header = r.ReadBytes(512);
+            if (IsZero(header)) break;
+            if (Encoding.ASCII.GetString(header, 257, 5) != "ustar") throw new FormatException($"Binary_Tar: unknown magic {BitConverter.ToUInt32(header, 257):X8}");
+            var size = Octal(header);
+            var data = pos + 512;
+            var type = header[156];
+            if (type == (byte)'0' || type == 0) {
+                var name = NameOf(header);
+                if (name.Length != 0) files.Add(new FileSource { Path = name, Offset = data, FileSize = size });
+            }
+            pos = data + ((size + 511) & ~511);
+        }
+        source.Files = files;
+        return Task.CompletedTask;
+    }
+
+    public override Task<Stream> ReadData(BinaryArchive source, BinaryReader r, FileSource file, object option = default) {
+        r.BaseStream.Position = file.Offset;
+        return Task.FromResult<Stream>(new MemoryStream(r.ReadBytes((int)file.FileSize)));
+    }
+
+    static bool IsZero(byte[] header) {
+        for (var i = 0; i < header.Length; i++) if (header[i] != 0) return false;
+        return true;
+    }
+
+    static long Octal(byte[] header) {
+        var s = Encoding.ASCII.GetString(header, 124, 12).Trim('\0', ' ');
+        if (s.Length == 0) return 0;
+        try { return Convert.ToInt64(s, 8); }
+        catch (FormatException) { throw new FormatException($"Binary_Tar: unknown magic {BitConverter.ToUInt32(header, 124):X8}"); }
+    }
+
+    static string NameOf(byte[] header) {
+        var prefix = CString(header, 345, 155);
+        var name = CString(header, 0, 100);
+        return prefix.Length == 0 ? name : prefix + "/" + name;
+    }
+
+    static string CString(byte[] rec, int start, int max) {
+        var n = 0;
+        while (n < max && rec[start + n] != 0) n++;
+        return Encoding.ASCII.GetString(rec, start, n);
+    }
+}
+
+#endregion
+
 // GOB and LMP from jbgda GobExtractor / Lmp. Dark Alliance stores the name in the 0x40 LMP row.
+// Snowblind is not a Beamdog engine, so GetArcBinary does not select this reader.
 // The other Snowblind games store a name offset in a 0x0C row. DA2 is not its own jbgda game, so the inline row is tried first. No 2022 PC sample was on disk.
 
 #region Binary_Da2
@@ -403,6 +470,59 @@ public class Binary_Da2 : ArcBinary<Binary_Da2> {
             bytes.Add(b);
         }
         return Encoding.ASCII.GetString(bytes.ToArray());
+    }
+}
+
+#endregion
+
+// Electron asar. A size pickle stores 4, then the header pickle size. That pickle is a string of header JSON.
+// File bytes start at 8 + that size. A file's offset is inside the payload. Directories nest under "files".
+// Unpacked entries and links are not in the archive.
+
+#region Binary_Asar
+
+/// <summary>
+/// Binary_Asar
+/// </summary>
+public class Binary_Asar : ArcBinary<Binary_Asar> {
+    public override Task Read(BinaryArchive source, BinaryReader r, object tag) {
+        if (r.BaseStream.Length < 8) throw new FormatException("Binary_Asar: no sample");
+        var pickle = r.ReadUInt32();
+        if (pickle != 4) throw new FormatException($"Binary_Asar: unknown magic {pickle:X8}");
+        var headerSize = r.ReadUInt32();
+        var payload = r.ReadUInt32();
+        var jsonLen = r.ReadUInt32();
+        if (payload < 4 || 8L + jsonLen > headerSize) throw new FormatException($"Binary_Asar: unknown magic {headerSize:X8}");
+        var json = Encoding.UTF8.GetString(r.ReadBytes((int)jsonLen));
+        var files = new List<FileSource>();
+        using (var doc = JsonDocument.Parse(json)) {
+            if (!doc.RootElement.TryGetProperty("files", out var root) || root.ValueKind != JsonValueKind.Object) throw new FormatException("Binary_Asar: unknown magic");
+            Walk(root, "", 8L + headerSize, files);
+        }
+        source.Files = files;
+        return Task.CompletedTask;
+    }
+
+    public override Task<Stream> ReadData(BinaryArchive source, BinaryReader r, FileSource file, object option = default) {
+        r.BaseStream.Position = file.Offset;
+        return Task.FromResult<Stream>(new MemoryStream(r.ReadBytes((int)file.FileSize)));
+    }
+
+    static void Walk(JsonElement dir, string prefix, long data, List<FileSource> files) {
+        foreach (var prop in dir.EnumerateObject()) {
+            var path = prefix.Length == 0 ? prop.Name : prefix + "/" + prop.Name;
+            var node = prop.Value;
+            if (node.TryGetProperty("files", out var nested) && nested.ValueKind == JsonValueKind.Object) {
+                Walk(nested, path, data, files);
+                continue;
+            }
+            if (node.TryGetProperty("unpacked", out var unpacked) && unpacked.ValueKind == JsonValueKind.True) continue;
+            if (node.TryGetProperty("link", out _)) continue;
+            if (!node.TryGetProperty("size", out var sizeEl) || !node.TryGetProperty("offset", out var offEl)) continue;
+            var size = sizeEl.GetInt64();
+            var offset = offEl.ValueKind == JsonValueKind.String ? long.Parse(offEl.GetString()) : offEl.GetInt64();
+            files.Add(new FileSource { Path = path, Offset = data + offset, FileSize = size });
+        }
     }
 }
 

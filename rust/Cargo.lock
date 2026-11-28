@@ -1512,9 +1512,12 @@ name = "gamex-beamdog"
 version = "0.1.0"
 dependencies = [
  "gamex",
+ "gamex-bioware",
+ "gamex-epic",
  "gamex-uncore",
  "openx-gfx",
  "openx-vfx",
+ "serde_json",
 ]
 
 [[package]]

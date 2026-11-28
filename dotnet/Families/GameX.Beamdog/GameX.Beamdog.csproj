@@ -16,6 +16,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Core\GameX\GameX.csproj" />
+    <ProjectReference Include="..\GameX.Bioware\GameX.Bioware.csproj" />
+    <ProjectReference Include="..\GameX.Epic\GameX.Epic.csproj" />
     <ProjectReference Include="..\GameX.Uncore\GameX.Uncore.csproj" />
   </ItemGroup>
 

@@ -1,11 +1,11 @@
 // PORT-SOURCE: Families/GameX.Beamdog/Formats/Binary.cs
-// PORT-SHA: 39d9e56345f6a781
+// PORT-SHA: d6f71340ffeab497
 // PORT-STATUS: done
 //
-// Binary_Key, Binary_Dat, Binary_Da2, and Binary_Bam are regions of this file.
+// Binary_Key, Binary_Dat, Binary_Tar, Binary_Da2, Binary_Asar, and Binary_Bam are regions of this file.
 // Left out of the C# reader too: tileset payloads, KEY V1.1, "BIF " V1.0
 // (.cbf), and encrypted bifs. Binary_Dat throws unless the magic is a zip
-// local header. Binary_Abc and Binary_XXX stay the unused stubs.
+// local header. MDK2 HD is ustar (`Binary_Tar`). Binary_Abc and Binary_XXX stay the unused stubs.
 
 use std::any::Any;
 use std::collections::HashMap;
@@ -18,6 +18,7 @@ use gamex::meta::{directoryName, extension, FileSource, IHaveMetaInfo, MetaInfo,
 use gamex_uncore::formats::binary::Binary_Zip;
 use gamex_uncore::formats::compression::Compression;
 use openx_vfx::vfx::VfsRead;
+use serde_json::Value;
 
 // #region Binary_Abc
 
@@ -345,9 +346,8 @@ fn seekTo(r: &mut (impl Seek + ?Sized), offset: u64) -> io::Result<()> { r.seek(
 
 // #region Binary_Dat
 
-// No MDK2 HD sample, so there is no custom layout. A PK local header
-// (0x04034B50) rewinds and calls Binary_Zip::getArcBinary. Any other magic
-// throws. MDK2:W has no second magic.
+// A PK local header (0x04034B50) rewinds and calls Binary_Zip::getArcBinary.
+// Any other magic throws. MDK2 HD is ustar (Binary_Tar).
 
 const ZipMagic: u32 = 0x04034B50;
 
@@ -390,11 +390,95 @@ impl ArcBinary for Binary_Dat {
 
 // #endregion
 
+// #region Binary_Tar
+
+// POSIX ustar. MDK2 HD ships mdk2.tar. Each record is a 512-byte header.
+// The name is ASCII at 0. A prefix at 345 is joined with a slash. The size is ASCII octal at 124.
+// The payload follows, padded to 512. Type '0' is a file. A zero block ends the archive.
+
+pub struct Binary_Tar;
+
+impl Binary_Tar {
+    pub fn current() -> Arc<dyn ArcBinary> {
+        static CURRENT: LazyLock<Arc<dyn ArcBinary>> = LazyLock::new(|| Arc::new(Binary_Tar));
+        CURRENT.clone()
+    }
+}
+
+impl ArcBinary for Binary_Tar {
+    fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            let length = streamLen(r)?;
+            if length < 512 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Tar: no sample")); }
+            let mut files = Vec::new();
+            let mut pos = 0u64;
+            while pos + 512 <= length {
+                let header = readAt(r, pos, 512)?;
+                if header.iter().all(|b| *b == 0) { break; }
+                if &header[257..262] != b"ustar" {
+                    let magic = u32::from_le_bytes(header[257..261].try_into().unwrap());
+                    return Err(Error::new(ErrorKind::InvalidData, format!("Binary_Tar: unknown magic {magic:08X}")));
+                }
+                let size = tarOctal(&header)?;
+                let data = pos + 512;
+                let typeflag = header[156];
+                if typeflag == b'0' || typeflag == 0 {
+                    let name = tarName(&header);
+                    if !name.is_empty() {
+                        files.push(Arc::new(FileSource { path: name, offset: data as i64, fileSize: size as i64, ..Default::default() }));
+                    }
+                }
+                pos = data + ((size + 511) & !511);
+            }
+            source.setFiles(Some(files));
+            Ok(())
+        })
+    }
+
+    fn readData<'a>(&'a self, _source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, _option: &'a Tag) -> Task<'a, Option<Stream>> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            r.seek(SeekFrom::Start(file.offset as u64))?;
+            let mut buf = vec![0u8; file.fileSize as usize];
+            r.read_exact(&mut buf)?;
+            Ok(Some(Box::new(Cursor::new(buf)) as Stream))
+        })
+    }
+}
+
+fn tarOctal(header: &[u8]) -> io::Result<u64> {
+    let raw = &header[124..136];
+    let end = raw.iter().position(|b| *b == 0).unwrap_or(raw.len());
+    let text = String::from_utf8_lossy(&raw[..end]);
+    let text = text.trim();
+    if text.is_empty() { return Ok(0); }
+    u64::from_str_radix(text, 8).map_err(|_| {
+        let magic = u32::from_le_bytes(header[124..128].try_into().unwrap());
+        Error::new(ErrorKind::InvalidData, format!("Binary_Tar: unknown magic {magic:08X}"))
+    })
+}
+
+fn tarName(header: &[u8]) -> String {
+    let prefix = tarCString(header, 345, 155);
+    let name = tarCString(header, 0, 100);
+    if prefix.is_empty() { name } else { format!("{prefix}/{name}") }
+}
+
+fn tarCString(header: &[u8], start: usize, n: usize) -> String {
+    let raw = &header[start..start + n];
+    let end = raw.iter().position(|b| *b == 0).unwrap_or(raw.len());
+    raw[..end].iter().map(|c| if *c < 128 { *c as char } else { '?' }).collect()
+}
+
+// #endregion
+
 // #region Binary_Da2
 
 // GOB and LMP from jbgda GobExtractor / Lmp. Dark Alliance stores the name
 // in the 0x40 LMP row. The other Snowblind games store a name offset in a
 // 0x0C row. The inline row is tried first. No 2022 PC sample was on disk.
+// Snowblind is not a Beamdog engine, so getArcBinary does not select this reader.
 
 const GobStride: usize = 0x28;
 const LmpDaStride: usize = 0x40;
@@ -544,6 +628,84 @@ fn cString(rec: &[u8], start: usize, max: usize) -> String {
     let mut n = 0;
     while n < max && rec[start + n] != 0 { n += 1; }
     String::from_utf8_lossy(&rec[start..start + n]).into_owned()
+}
+
+// #endregion
+
+// Electron asar. A size pickle stores 4, then the header pickle size. That pickle is a string of header JSON.
+// File bytes start at 8 + that size. A file's offset is inside the payload. Directories nest under "files".
+// Unpacked entries and links are not in the archive.
+
+// #region Binary_Asar
+
+pub struct Binary_Asar;
+
+impl Binary_Asar {
+    pub fn current() -> Arc<dyn ArcBinary> {
+        static CURRENT: LazyLock<Arc<dyn ArcBinary>> = LazyLock::new(|| Arc::new(Binary_Asar));
+        CURRENT.clone()
+    }
+}
+
+impl ArcBinary for Binary_Asar {
+    fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            let length = streamLen(r)?;
+            if length < 8 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Asar: no sample")); }
+            let pickle = readU32(r)?;
+            if pickle != 4 { return Err(Error::new(ErrorKind::InvalidData, format!("Binary_Asar: unknown magic {pickle:08X}"))); }
+            let headerSize = readU32(r)? as u64;
+            let payload = readU32(r)? as u64;
+            let jsonLen = readU32(r)? as u64;
+            if payload < 4 || 8 + jsonLen > headerSize { return Err(Error::new(ErrorKind::InvalidData, format!("Binary_Asar: unknown magic {headerSize:08X}"))); }
+            let mut raw = vec![0u8; jsonLen as usize];
+            r.read_exact(&mut raw)?;
+            let text = String::from_utf8(raw).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Asar: unknown magic"))?;
+            let doc: Value = serde_json::from_str(&text).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Asar: unknown magic"))?;
+            let root = doc.get("files").and_then(|v| v.as_object()).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Asar: unknown magic"))?;
+            let mut files = Vec::new();
+            walkAsar(root, "", 8 + headerSize as i64, &mut files)?;
+            source.setFiles(Some(files));
+            Ok(())
+        })
+    }
+
+    fn readData<'a>(&'a self, _source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, _option: &'a Tag) -> Task<'a, Option<Stream>> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            r.seek(SeekFrom::Start(file.offset as u64))?;
+            let mut buf = vec![0u8; file.fileSize as usize];
+            r.read_exact(&mut buf)?;
+            Ok(Some(Box::new(Cursor::new(buf)) as Stream))
+        })
+    }
+}
+
+fn jsonI64(v: &Value) -> std::io::Result<i64> {
+    match v {
+        Value::Number(n) => n.as_i64().or_else(|| n.as_u64().map(|u| u as i64)).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Asar: unknown magic")),
+        Value::String(s) => s.parse().map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Asar: unknown magic")),
+        _ => Err(Error::new(ErrorKind::InvalidData, "Binary_Asar: unknown magic")),
+    }
+}
+
+fn walkAsar(dir: &serde_json::Map<String, Value>, prefix: &str, data: i64, files: &mut Vec<Arc<FileSource>>) -> std::io::Result<()> {
+    for (name, node) in dir {
+        let path = if prefix.is_empty() { name.clone() } else { format!("{prefix}/{name}") };
+        let Some(obj) = node.as_object() else { continue };
+        if let Some(nested) = obj.get("files").and_then(|v| v.as_object()) {
+            walkAsar(nested, &path, data, files)?;
+            continue;
+        }
+        if obj.get("unpacked").and_then(|v| v.as_bool()) == Some(true) { continue; }
+        if obj.contains_key("link") { continue; }
+        let (Some(sizeV), Some(offV)) = (obj.get("size"), obj.get("offset")) else { continue };
+        let size = jsonI64(sizeV)?;
+        let offset = jsonI64(offV)?;
+        files.push(Arc::new(FileSource { path, offset: data + offset, fileSize: size, ..Default::default() }));
+    }
+    Ok(())
 }
 
 // #endregion
@@ -760,6 +922,208 @@ mod da2Tests {
     fn unknownMagicNamesTheBytes() {
         let err = readBuf("a.gob", vec![0xFFu8; GobStride]).unwrap_err();
         assert!(err.to_string().contains("FFFFFFFF"), "{}", err);
+    }
+}
+
+#[cfg(test)]
+mod asarTests {
+    use super::*;
+    use gamex::binary::{getResult, newArchive, BinaryArchive, BinaryState};
+    use gamex::family::{createFileSystem, FamilyGame, SystemPath};
+    use std::io::{Cursor, Read};
+
+    fn asarSample() -> Vec<u8> {
+        let json = br#"{"files":{"a.txt":{"size":4,"offset":"0"},"gone":{"unpacked":true},"dir":{"files":{"b.txt":{"size":4,"offset":"4"}}},"alias":{"link":"a.txt"}}}"#;
+        let jsonLen = json.len() as u32;
+        let pad = (4 - (jsonLen % 4)) % 4;
+        let payload = 4 + jsonLen + pad;
+        let mut header = Vec::new();
+        header.extend_from_slice(&payload.to_le_bytes());
+        header.extend_from_slice(&jsonLen.to_le_bytes());
+        header.extend_from_slice(json);
+        header.extend(std::iter::repeat(0u8).take(pad as usize));
+        let mut buf = Vec::new();
+        buf.extend_from_slice(&4u32.to_le_bytes());
+        buf.extend_from_slice(&(header.len() as u32).to_le_bytes());
+        buf.extend_from_slice(&header);
+        buf.extend_from_slice(b"WXYZABCD");
+        buf
+    }
+
+    fn readBuf(bytes: Vec<u8>) -> std::io::Result<Vec<Arc<FileSource>>> {
+        let vfx = createFileSystem(None, &SystemPath { root: ".".into(), ..Default::default() }, None, None).unwrap();
+        let state = BinaryState::new(vfx, FamilyGame::empty(), None, Some("a.asar"), Tag::None);
+        let binary = Binary_Asar::current();
+        let arc = newArchive(BinaryArchive::new(None, state, Some(binary.clone())));
+        let mut cursor = Cursor::new(bytes);
+        getResult(binary.read(&arc, Some(&mut cursor), &Tag::None))?;
+        let files = arc.files.read().unwrap().clone().unwrap_or_default();
+        Ok(files)
+    }
+
+    #[test]
+    fn asarListsFilesAndSkipsUnpackedAndLinks() {
+        let bytes = asarSample();
+        let files = readBuf(bytes.clone()).unwrap();
+        assert_eq!(files.len(), 2);
+        assert_eq!(files[0].path, "a.txt");
+        assert_eq!(files[1].path, "dir/b.txt");
+        assert_eq!(files[1].fileSize, 4);
+        assert_eq!(files[1].offset, files[0].offset + 4);
+        let vfx = createFileSystem(None, &SystemPath { root: ".".into(), ..Default::default() }, None, None).unwrap();
+        let state = BinaryState::new(vfx, FamilyGame::empty(), None, Some("a.asar"), Tag::None);
+        let binary = Binary_Asar::current();
+        let arc = newArchive(BinaryArchive::new(None, state, Some(binary.clone())));
+        let mut cursor = Cursor::new(bytes);
+        getResult(binary.read(&arc, Some(&mut cursor), &Tag::None)).unwrap();
+        let mut out = getResult(binary.readData(&arc, Some(&mut cursor), &files[0], &Tag::None)).unwrap().unwrap();
+        let mut got = [0u8; 4];
+        out.read_exact(&mut got).unwrap();
+        assert_eq!(&got, b"WXYZ");
+    }
+
+    #[test]
+    fn unknownMagicNamesTheBytes() {
+        let err = readBuf(vec![0u8; 8]).unwrap_err();
+        assert!(err.to_string().contains("00000000"), "{err}");
+    }
+
+    #[test]
+    fn retailAsarListsTheGameAndTheShell() {
+        let live = std::path::PathBuf::from(r"G:\SteamLibrary\steamapps\common\Axis & Allies Online\resources\app\live.asar");
+        let shell = std::path::PathBuf::from(r"G:\SteamLibrary\steamapps\common\Axis & Allies Online\resources\electron.asar");
+        if !live.is_file() || !shell.is_file() { return; }
+        let liveFiles = openAt(&live);
+        assert_eq!(liveFiles.len(), 1993);
+        let index = liveFiles.iter().find(|f| f.path == "index.html").unwrap();
+        assert_eq!(index.fileSize, 16527);
+        let mut file = std::fs::File::open(&live).unwrap();
+        let text = readPrefix(&mut file, index, 15);
+        assert_eq!(text, b"<!doctype html>");
+        let shellFiles = openAt(&shell);
+        assert_eq!(shellFiles.len(), 93);
+        let app = shellFiles.iter().find(|f| f.path == "browser/api/app.js").unwrap();
+        let mut file = std::fs::File::open(&shell).unwrap();
+        let text = readPrefix(&mut file, app, 12);
+        assert_eq!(text, b"\"use strict\"");
+    }
+
+    fn openAt(path: &std::path::Path) -> Vec<Arc<FileSource>> {
+        let vfx = createFileSystem(None, &SystemPath { root: ".".into(), ..Default::default() }, None, None).unwrap();
+        let state = BinaryState::new(vfx, FamilyGame::empty(), None, Some(path.to_str().unwrap()), Tag::None);
+        let binary = Binary_Asar::current();
+        let arc = newArchive(BinaryArchive::new(None, state, Some(binary.clone())));
+        let mut file = std::fs::File::open(path).unwrap();
+        getResult(binary.read(&arc, Some(&mut file), &Tag::None)).unwrap();
+        let files = arc.files.read().unwrap().clone().unwrap_or_default();
+        files
+    }
+
+    fn readPrefix(file: &mut std::fs::File, src: &Arc<FileSource>, n: usize) -> Vec<u8> {
+        let binary = Binary_Asar::current();
+        let vfx = createFileSystem(None, &SystemPath { root: ".".into(), ..Default::default() }, None, None).unwrap();
+        let state = BinaryState::new(vfx, FamilyGame::empty(), None, Some("a.asar"), Tag::None);
+        let arc = newArchive(BinaryArchive::new(None, state, Some(binary.clone())));
+        let mut out = getResult(binary.readData(&arc, Some(file), src, &Tag::None)).unwrap().unwrap();
+        let mut buf = vec![0u8; n];
+        out.read_exact(&mut buf).unwrap();
+        buf
+    }
+}
+
+#[cfg(test)]
+mod tarTests {
+    use super::*;
+    use gamex::binary::{getResult, newArchive, BinaryArchive, BinaryState};
+    use gamex::family::{createFileSystem, FamilyGame, SystemPath};
+    use std::io::{Cursor, Read};
+
+    fn header(name: &str, size: u64, typeflag: u8, prefix: &str) -> [u8; 512] {
+        let mut h = [0u8; 512];
+        h[..name.len()].copy_from_slice(name.as_bytes());
+        if !prefix.is_empty() { h[345..345 + prefix.len()].copy_from_slice(prefix.as_bytes()); }
+        let oct = format!("{size:011o}");
+        h[124..124 + oct.len()].copy_from_slice(oct.as_bytes());
+        h[156] = typeflag;
+        h[257..262].copy_from_slice(b"ustar");
+        h
+    }
+
+    fn sample() -> Vec<u8> {
+        let mut b = Vec::new();
+        b.extend_from_slice(&header("dir", 0, b'5', ""));
+        b.extend_from_slice(&header("a.txt", 4, b'0', "sub"));
+        b.extend_from_slice(b"WXYZ");
+        b.extend(std::iter::repeat(0u8).take(508));
+        b.extend_from_slice(&header("b.txt", 1, b'0', ""));
+        b.push(b'Q');
+        b.extend(std::iter::repeat(0u8).take(511));
+        b.extend_from_slice(&[0u8; 1024]);
+        b
+    }
+
+    fn readBuf(bytes: Vec<u8>) -> std::io::Result<Vec<Arc<FileSource>>> {
+        let vfx = createFileSystem(None, &SystemPath { root: ".".into(), ..Default::default() }, None, None).unwrap();
+        let state = BinaryState::new(vfx, FamilyGame::empty(), None, Some("a.tar"), Tag::None);
+        let binary = Binary_Tar::current();
+        let arc = newArchive(BinaryArchive::new(None, state, Some(binary.clone())));
+        let mut cursor = Cursor::new(bytes);
+        getResult(binary.read(&arc, Some(&mut cursor), &Tag::None))?;
+        let files = arc.files.read().unwrap().clone().unwrap_or_default();
+        Ok(files)
+    }
+
+    #[test]
+    fn tarListsFilesAndSkipsDirectories() {
+        let bytes = sample();
+        let files = readBuf(bytes.clone()).unwrap();
+        assert_eq!(files.len(), 2);
+        assert_eq!(files[0].path, "sub/a.txt");
+        assert_eq!(files[0].offset, 1024);
+        assert_eq!(files[0].fileSize, 4);
+        assert_eq!(files[1].path, "b.txt");
+        assert_eq!(files[1].offset, 2048);
+        assert_eq!(files[1].fileSize, 1);
+        let vfx = createFileSystem(None, &SystemPath { root: ".".into(), ..Default::default() }, None, None).unwrap();
+        let state = BinaryState::new(vfx, FamilyGame::empty(), None, Some("a.tar"), Tag::None);
+        let binary = Binary_Tar::current();
+        let arc = newArchive(BinaryArchive::new(None, state, Some(binary.clone())));
+        let mut cursor = Cursor::new(bytes);
+        getResult(binary.read(&arc, Some(&mut cursor), &Tag::None)).unwrap();
+        let mut out = getResult(binary.readData(&arc, Some(&mut cursor), &files[0], &Tag::None)).unwrap().unwrap();
+        let mut got = [0u8; 4];
+        out.read_exact(&mut got).unwrap();
+        assert_eq!(&got, b"WXYZ");
+    }
+
+    #[test]
+    fn unknownMagicNamesTheBytes() {
+        let err = readBuf(vec![0x41u8; 512]).unwrap_err();
+        assert!(err.to_string().contains("41414141"), "{err}");
+    }
+
+    #[test]
+    fn retailMdk2TarListsTheGame() {
+        let path = std::path::PathBuf::from(r"G:\SteamLibrary\steamapps\common\MDK 2 HD\mdk2.tar");
+        if !path.is_file() { return; }
+        let vfx = createFileSystem(None, &SystemPath { root: ".".into(), ..Default::default() }, None, None).unwrap();
+        let state = BinaryState::new(vfx, FamilyGame::empty(), None, Some(path.to_str().unwrap()), Tag::None);
+        let binary = Binary_Tar::current();
+        let arc = newArchive(BinaryArchive::new(None, state, Some(binary.clone())));
+        let mut file = std::fs::File::open(&path).unwrap();
+        getResult(binary.read(&arc, Some(&mut file), &Tag::None)).unwrap();
+        let files = arc.files.read().unwrap().clone().unwrap_or_default();
+        assert_eq!(files.len(), 5842);
+        assert_eq!(files[0].path, "Alien1.mod");
+        assert_eq!(files[0].fileSize, 2996);
+        assert_eq!(files[0].offset, 512);
+        let last = files.last().unwrap();
+        assert_eq!(last.path, "zoom_start.wav");
+        assert_eq!(last.fileSize, 4646);
+        let mut out = getResult(binary.readData(&arc, Some(&mut file), &files[0], &Tag::None)).unwrap().unwrap();
+        let mut got = [0u8; 4];
+        out.read_exact(&mut got).unwrap();
+        assert_eq!(got, [0xD2, 0x07, 0x00, 0x00]);
     }
 }
 

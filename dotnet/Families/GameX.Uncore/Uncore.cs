@@ -44,6 +44,7 @@ public class UncoreArchive : Archive {
     public static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game)
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".txt" or ".ini" or ".cfg" or ".csv" or ".xml" => (0, Binary_Txt.Factory),
+            ".lua" => (0, Binary_Txt.Factory),
             ".wav" or ".mp3" => (0, Binary_Snd.Factory),
             ".bmp" or ".jpg" or ".png" or ".gif" or ".tiff" => (0, Binary_Img.Factory), // Exif
             ".pcx" => (0, Binary_Pcx.Factory),

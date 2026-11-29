@@ -6,8 +6,10 @@
 // `getArcBinary` returns `Binary_Pck` for that engine. `Binary_Pck` lists an
 // UnrealPak v11; a file with no pak magic still fails in `UPackage`. Infinity `.key` / `.bif` is `Binary_Key`. Aurora `.key` / `.bif`
 // is Bioware `Binary_Aurora`. Electron `.asar` is `Binary_Asar`. `.tar` is
-// `Binary_Tar` and `.dat` is `Binary_Dat`. Those readers are regions in `formats/binary.rs`.
-// `assetFactory` sends `.bam` to `Binary_Bam`, `.mod` to `Binary_Mod`, and
+// `Binary_Tar` and `.dat` is `Binary_Dat`. Those archive readers stay in `formats/binary.rs`.
+// `Binary_Bam`, `Binary_Pvrz`, and `Binary_Mos` are in `formats/infinity/binary.rs`.
+// `assetFactory` sends `.bam` to `Binary_Bam`, `.mod` to `Binary_Mod`,
+// `.pvrz` to `Binary_Pvrz`, `.mos` to `Binary_Mos`, and
 // `.lua` / `.shd` to `Binary_Txt`. Every other extension goes to `UncoreArchive`.
 // Unreal uses `EpicArchive::assetFactory`.
 // `ITransformAsset` is not wired: `UnknownTransform` is a stub,
@@ -24,7 +26,8 @@ use gamex_epic::epic::EpicArchive;
 use gamex_epic::formats::binary::Binary_Pck;
 use gamex_uncore::uncore::UncoreArchive;
 use gamex_uncore::formats::binary::Binary_Txt;
-use crate::formats::binary::{Binary_Asar, Binary_Bam, Binary_Dat, Binary_Key, Binary_Mod, Binary_Tar};
+use crate::formats::binary::{Binary_Asar, Binary_Dat, Binary_Key, Binary_Mod, Binary_Tar};
+use crate::formats::infinity::binary::{Binary_Bam, Binary_Mos, Binary_Pvrz};
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.Beamdog.BeamdogArchive, GameX.Beamdog", |parent, state| Ok(BeamdogArchive::new(parent, state)? as Arc<dyn Archive>));
@@ -63,6 +66,8 @@ impl BeamdogArchive {
         match extension(&source.path).to_lowercase().as_str() {
             ".bam" => (Tag::Int(0), Some(Binary_Bam::factory)),
             ".mod" => (Tag::Int(0), Some(Binary_Mod::factory)),
+            ".pvrz" => (Tag::Int(0), Some(Binary_Pvrz::factory)),
+            ".mos" => (Tag::Int(0), Some(Binary_Mos::factory)),
             ".lua" | ".shd" => (Tag::Int(0), Some(Binary_Txt::factory)),
             _ => UncoreArchive::assetFactory(source, game),
         }
@@ -113,6 +118,14 @@ mod tests {
         let txtFactory: Option<AssetFactory> = Some(Binary_Txt::factory);
         let got = (keyArc.base.assetFactoryFunc.unwrap())(&lua, &bg).1.map(|f| f as usize);
         assert_eq!(got, txtFactory.map(|f| f as usize));
+        let pvrz = FileSource { path: "a.pvrz".into(), ..Default::default() };
+        let pvrzFactory: Option<AssetFactory> = Some(Binary_Pvrz::factory);
+        let got = (keyArc.base.assetFactoryFunc.unwrap())(&pvrz, &bg).1.map(|f| f as usize);
+        assert_eq!(got, pvrzFactory.map(|f| f as usize));
+        let mos = FileSource { path: "a.mos".into(), ..Default::default() };
+        let mosFactory: Option<AssetFactory> = Some(Binary_Mos::factory);
+        let got = (keyArc.base.assetFactoryFunc.unwrap())(&mos, &bg).1.map(|f| f as usize);
+        assert_eq!(got, mosFactory.map(|f| f as usize));
 
         let (myth, pakArc) = open("M", Some("Unreal"), "a.pak");
         let got = (pakArc.base.assetFactoryFunc.unwrap())(&bam, &myth).1.map(|f| f as usize);

@@ -389,5 +389,6 @@ todo	804	74aaebe5d20918af	Families/GameX.Xbox/Formats/Xna.cs	families/xbox/src/f
 todo	13	72104b3a4eb6fb0f	Families/GameX.Xbox/Formats/xTile.cs	families/xbox/src/formats/x_tile.rs	gamex-xbox
 todo	1	72ba5dea447f7412	Families/GameX.Xbox/Renderers/Sprite.cs	families/xbox/src/renderers/sprite.rs	gamex-xbox
 todo	33	a9070bc73fadde81	Families/GameX.Xbox/Xbox.cs	families/xbox/src/xbox.rs	gamex-xbox
-done	749	eeb03e503b97fb6f	Families/GameX.Beamdog/Formats/Binary.cs	families/beamdog/src/formats/binary.rs	gamex-beamdog
+done	657	194971e62555e6ea	Families/GameX.Beamdog/Formats/Binary.cs	families/beamdog/src/formats/binary.rs	gamex-beamdog
+done	467	58ebaf1e6ae29981	Families/GameX.Beamdog/Formats/Infinity/Binary.cs	families/beamdog/src/formats/infinity/binary.rs	gamex-beamdog
 done	69	6e209d0ddc294eee	Families/GameX.Beamdog/Engines/ModObjectBuilder.cs	families/beamdog/src/engines/mod_object_builder.rs	gamex-beamdog

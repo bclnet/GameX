@@ -8,6 +8,7 @@
     "BeamdogFamily.Sample.json"
   ],
   "engines": {
+    "Omen": {},
     "Infinity": {},
     "Aurora": {},
     "Electron": {},
@@ -21,6 +22,7 @@
       "name": "MDK2 HD",
       "url": "https://en.wikipedia.org/wiki/MDK2#Wii_port_and_MDK2_HD",
       "date": "2011-10-01",
+      "engine": "Omen",
       "arcExt": ".tar",
       "searchBy": "Arc",
       "files": {

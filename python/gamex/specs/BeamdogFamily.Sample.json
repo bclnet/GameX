@@ -56,8 +56,132 @@
     "name": "Baldur's Gate: Enhanced Edition",
     "files": [
       {
-        "path": "chitin.key",
-        "type": "Key"
+        "path": "data/AR02XX.BIF/AR0200HT.bmp",
+        "type": "Image"
+      },
+      {
+        "path": "data/MPGUI.BIF/CMISC1B.bam",
+        "type": "SpriteSheet"
+      },
+      {
+        "path": "data/LocCha.bif/AJANT01.wav",
+        "type": "Sound"
+      },
+      {
+        "path": "data/PATCH20.BIF/BGEE.lua",
+        "type": "Text"
+      },
+      {
+        "path": "data/PATCH20.BIF/0410.ini",
+        "type": "Text"
+      },
+      {
+        "path": "data/DEFAULT.BIF/ABCLASRQ.2da",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/AR02XX.BIF/AR0200.are",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/SCRIPTS.BIF/ACT01.bcs",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/Misc.bif/01FIGHT.chr",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/GUIBGEE.bif/GUIDLC.chu",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/DEFAULT.BIF/CHARBASE.cre",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/DIALOG.BIF/ABELA.dlg",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/Effects.bif/ARCHHIT.eff",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/GUIFont.bif/FEINEN.fnt",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/DEFAULT.BIF/BALDUR.gam",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/PATCH20.BIF/DXDRAW.glsl",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/GUIBGEE.bif/BGEE.gui",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/DEFAULT.BIF/ACTION.ids",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/ITEMS.BIF/ACIDBL.itm",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/PATCH20.BIF/UI.menu",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/AR02XX.BIF/AR0200.mos",
+        "type": "Image"
+      },
+      {
+        "path": "data/PAPERDOL.BIF/CDFC1INV.plt",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/Spells.bif/ddbreat.pro",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/AR02XX.BIF/A020000.pvrz",
+        "type": "Texture"
+      },
+      {
+        "path": "data/Spells.bif/1STAFM0.spl",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/GUIBGEE.bif/BGEE.sql",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/Gui.bif/BAG02.sto",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/PATCH20.BIF/DIALOG.ttf",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/PATCH26.BIF/FDAWNX.vef",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/Effects.bif/1WDCCDAM.vvc",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/AR02XX.BIF/AR0200.wed",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/DEFAULT.BIF/WORLDMAP.wmp",
+        "type": "Unknown"
       }
     ]
   },

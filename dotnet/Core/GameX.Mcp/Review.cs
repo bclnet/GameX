@@ -140,7 +140,7 @@ static class Review {
                 GameX.Bullfrog.Formats.Binary_SyndicateX x => x.ToSheet(),
                 GameX.Black.Formats.Binary_Frm frm => frm.ToSheet(),
                 GameX.Lucas.Formats.Binary_Nwx nwx => nwx.ToSheet(),
-                GameX.Beamdog.Formats.Binary_Bam bam => bam.ToSheet(),
+                GameX.Beamdog.Formats.Infinity.Binary_Bam bam => bam.ToSheet(),
                 _ => null,
             };
         }

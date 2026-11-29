@@ -1,4 +1,5 @@
 ﻿using GameX.Beamdog.Formats;
+using GameX.Beamdog.Formats.Infinity;
 using GameX.Formats.IUnknown;
 using GameX.Transforms;
 using GameX.Uncore;
@@ -44,7 +45,9 @@ public class BeamdogArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".bam" => (0, Binary_Bam.Factory),
             ".mod" => (0, Binary_Mod.Factory),
-            ".lua" or ".shd" => (0, Binary_Txt.Factory),
+            ".pvrz" => (0, Binary_Pvrz.Factory),
+            ".mos" => (0, Binary_Mos.Factory),
+            ".shd" => (0, Binary_Txt.Factory),
             _ => UncoreArchive.AssetFactory(source, game),
         };
 

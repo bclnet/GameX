@@ -2,7 +2,8 @@ from __future__ import annotations
 import os
 from openx.core import _pathExtension
 from gamex import Archive, BinaryArchive, ITransformAsset
-from gamex.families.Beamdog.formats.binary import Binary_Asar, Binary_Bam, Binary_Dat, Binary_Key, Binary_Tar
+from gamex.families.Beamdog.formats.binary import Binary_Asar, Binary_Bam, Binary_Dat, Binary_Key, Binary_Mod, Binary_Tar
+from gamex.families.Uncore.formats.binary import Binary_Txt
 from gamex.families.Bioware.formats.binary import Binary_Aurora
 from gamex.families.Epic.formats.binary import Binary_Pck
 from gamex.families.GameX_Epic import EpicArchive
@@ -33,6 +34,8 @@ class BeamdogArchive(BinaryArchive, ITransformAsset):
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case '.bam': return 0, Binary_Bam.factory
+            case '.mod': return 0, Binary_Mod.factory
+            case '.lua' | '.shd': return 0, Binary_Txt.factory
             case _: return UncoreArchive.assetFactory(source, game)
 
     #endregion

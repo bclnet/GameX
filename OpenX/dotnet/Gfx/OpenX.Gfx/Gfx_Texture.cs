@@ -460,6 +460,8 @@ public unsafe struct DDS_HEADER {
             DXT1 => (DXT1, 8, (TextureFormat.DXT1, TexturePixel.Unknown)),
             DXT3 => (DXT3, 16, (TextureFormat.DXT3, TexturePixel.Unknown)),
             DXT5 => (DXT5, 16, (TextureFormat.DXT5, TexturePixel.Unknown)),
+            ATI1 => (ATI1, 8, (TextureFormat.BC4, TexturePixel.Unknown)),
+            ATI2 => (ATI2, 16, (TextureFormat.BC5, TexturePixel.Unknown)),
             DX10 => (headerDxt10?.dxgiFormat) switch {
                 //BC1_UNORM => (BC1_UNORM, 8, TextureGLFormat.CompressedRgbaS3tcDxt1Ext, TextureGLFormat.CompressedRgbaS3tcDxt1Ext, TextureUnityFormat.DXT1, TextureUnrealFormat.DXT1),
                 //BC1_UNORM_SRGB => (BC1_UNORM_SRGB, 8, TextureGLFormat.CompressedSrgbS3tcDxt1Ext, TextureGLFormat.CompressedSrgbS3tcDxt1Ext, TextureUnityFormat.DXT1, TextureUnrealFormat.DXT1),
@@ -493,7 +495,7 @@ public unsafe struct DDS_HEADER {
                 R8_UNORM => (R8_UNORM, 1, (TextureFormat.R8, TexturePixel.Unknown)),
                 _ => throw new ArgumentOutOfRangeException(nameof(headerDxt10.Value.dxgiFormat), $"{headerDxt10?.dxgiFormat}"),
             },
-            // BC4U/BC4S/ATI2/BC55/R8G8_B8G8/G8R8_G8B8/UYVY-packed/YUY2-packed unsupported
+            // BC4U/BC4S/BC55/R8G8_B8G8/G8R8_G8B8/UYVY-packed/YUY2-packed unsupported
             _ => throw new ArgumentOutOfRangeException(nameof(ddspf.dwFourCC), $"{ddspf.dwFourCC}"),
         };
         return (header, headerDxt10, format, r.ReadToEnd());

@@ -1,4 +1,5 @@
 ﻿using GameX.Arkane.Formats.Danae;
+using GameX.Beamdog.Formats;
 using GameX.ID.Formats;
 using GameX.Gamebryo.Formats;
 using OpenX;
@@ -13,6 +14,7 @@ public static class OpenGLRenderer {
         OpenGLX.BuildersByType[typeof(Binary_Ftl)] = OpenGLFtlObjectBuilder.BuildObject;
         OpenGLX.BuildersByType[typeof(Binary_Fts)] = OpenGLFtsObjectBuilder.BuildObject;
         OpenGLX.BuildersByType[typeof(Binary_BspX)] = OpenGLBspObjectBuilder.BuildObject;
+        OpenGLX.BuildersByType[typeof(Binary_Mod)] = OpenGLModObjectBuilder.BuildObject;
     }
     public static Renderer CreateRenderer(object parent, IOpenGfx[] gfx, ISource source, object obj, string type) {
         if (obj is IHaveSource z) source = z.Source;

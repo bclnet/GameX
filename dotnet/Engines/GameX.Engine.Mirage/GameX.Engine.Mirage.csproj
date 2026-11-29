@@ -24,6 +24,7 @@
     <ProjectReference Include="..\..\Families\GameX.Gamebryo\GameX.Gamebryo.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Arkane\GameX.Arkane.csproj" />
     <ProjectReference Include="..\..\Families\GameX.ID\GameX.ID.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Beamdog\GameX.Beamdog.csproj" />
   </ItemGroup>
 
 </Project>

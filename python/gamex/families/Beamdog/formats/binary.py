@@ -3,7 +3,7 @@ import json, os
 from io import BytesIO
 from openx.core import BinaryReader, _pathExtension
 from openx.gfx import GfxSpriteSheet
-from gamex import ArcBinaryT, FileSource, MetaInfo, IHaveMetaInfo
+from gamex import ArcBinaryT, FileSource, MetaInfo, MetaContent, IHaveMetaInfo
 from gamex.families.Uncore.formats.binary import Binary_Zip
 from gamex.families.Uncore.formats.compression import decompressZlib
 
@@ -487,6 +487,123 @@ class Binary_Bam(IHaveMetaInfo):
 
 #endregion
 
+#region Binary_Mod
+
+# MDK2 model. Version 2002 or 2102, kind 82. A material is 140 bytes.
+# A vertex is 40 bytes, position at 0 and uv at 28. Indices are uint16.
+class Binary_Mod(IHaveMetaInfo):
+    Kind = 82
+
+    @staticmethod
+    async def factory(r: BinaryReader, f: FileSource, s):
+        mod = Binary_Mod(r)
+        mod.fixTexturePaths(s)
+        return mod
+
+    def __init__(self, r: BinaryReader):
+        pos = r.f.tell()
+        r.f.seek(0, 2)
+        length = r.f.tell()
+        r.f.seek(pos)
+        self.version = r.readInt32()
+        kind = r.readInt32()
+        if (self.version != 2002 and self.version != 2102) or kind != Binary_Mod.Kind:
+            raise Exception(f'Binary_Mod: version {self.version} kind {kind}')
+        for _ in range(5): r.readInt32()
+        nMat = r.readInt32()
+        nVert = r.readInt32()
+        nIdx = r.readInt32()
+        for _ in range(4): r.readInt32()
+        offs = [r.readInt32() for _ in range(12)]
+        if nMat < 0 or nVert < 0 or nIdx < 0: raise Exception('Binary_Mod: truncated')
+        def need(at, n):
+            if n == 0: return
+            if at < 0 or n < 0 or at + n > length: raise Exception('Binary_Mod: truncated')
+        need(offs[0], 140 * nMat)
+        need(offs[6], 40 * nVert)
+        need(offs[7], 2 * nIdx)
+        self.materials = []
+        self.textures = []
+        counts = []
+        if nMat > 0:
+            r.seek(offs[0])
+            for _ in range(nMat):
+                rec = bytes(r.readBytes(140))
+                if len(rec) != 140: raise Exception('Binary_Mod: truncated')
+                name = _modCString(rec)
+                self.materials.append(name)
+                self.textures.append((name + '.dds') if name else '')
+                counts.append(int.from_bytes(rec[120:122], 'little'))
+        self.positions = []
+        self.uvs = []
+        if nVert > 0:
+            r.seek(offs[6])
+            for _ in range(nVert):
+                x = r.readSingle(); y = r.readSingle(); z = r.readSingle()
+                r.readBytes(16)
+                u = r.readSingle(); v = r.readSingle()
+                r.readBytes(4)
+                self.positions.append((x, y, z))
+                self.uvs.append((u, v))
+        self.indices = []
+        if nIdx > 0:
+            r.seek(offs[7])
+            for _ in range(nIdx):
+                ix = r.readUInt16()
+                if ix >= nVert: raise Exception('Binary_Mod: index')
+                self.indices.append(ix)
+        total = sum(counts)
+        if nMat > 0 and total == nIdx:
+            self.ranges = []
+            cursor = 0
+            for c in counts:
+                self.ranges.append((cursor, c))
+                cursor += c
+        elif nIdx > 0: self.ranges = [(0, nIdx)]
+        else: self.ranges = []
+
+    def fixTexturePaths(self, source):
+        if source is None or self.materials is None: return
+        arcName = getattr(source, 'name', None) or ''
+        for i, stem in enumerate(self.materials):
+            stem = stem or ''
+            hit = None
+            if stem:
+                for candidate in _modCandidates(stem):
+                    if source.contains(candidate):
+                        hit = candidate
+                        break
+            if hit and arcName: self.textures[i] = arcName + ':' + hit
+            elif hit: self.textures[i] = hit
+            elif stem: self.textures[i] = stem + '.dds'
+            else: self.textures[i] = ''
+
+    def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]:
+        name = os.path.splitext(os.path.basename(file.path))[0] if file is not None else 'mod'
+        return [
+            MetaInfo(None, MetaContent(type = 'Object', name = name, value = self)),
+            MetaInfo('Binary_Mod', items = [
+                MetaInfo(f'Version: {self.version}'),
+                MetaInfo(f'Vertices: {len(self.positions)}'),
+                MetaInfo(f'Triangles: {len(self.indices) // 3}'),
+                MetaInfo(f'Materials: {len(self.materials)}'),
+            ]),
+        ]
+
+def _modCandidates(stem: str):
+    yield stem + '.dds'
+    lower = stem.lower()
+    if stem != lower: yield lower + '.dds'
+    yield lower + '_d.dds'
+    yield lower + '.png'
+
+def _modCString(rec) -> str:
+    n = 0
+    while n < len(rec) and n < 40 and rec[n] != 0: n += 1
+    return ''.join(chr(b) if b < 128 else '?' for b in rec[:n])
+
+#endregion
+
 #region Binary_XXX
 
 # Binary_XXX
@@ -531,4 +648,43 @@ def _checkBam() -> None:
         if 'compressed RLE' not in str(e): raise
     else: raise Exception('compressed BAM did not throw')
 
-if __name__ == '__main__': _checkBam()
+def _sampleMod() -> bytes:
+    import struct
+    b = bytearray()
+    def i32(v): b.extend(struct.pack('<i', v))
+    def f32(v): b.extend(struct.pack('<f', v))
+    def u16(v): b.extend(struct.pack('<H', v))
+    i32(2002); i32(82)
+    for _ in range(5): i32(0)
+    i32(1); i32(4); i32(6)
+    for _ in range(4): i32(0)
+    mat = 104
+    vert = mat + 140
+    idx = vert + 160
+    i32(mat)
+    for _ in range(5): i32(-1)
+    i32(vert); i32(idx); i32(idx + 12)
+    for _ in range(3): i32(-1)
+    rec = bytearray(140)
+    rec[0:4] = b'QUAD'
+    rec[120:122] = (6).to_bytes(2, 'little')
+    b.extend(rec)
+    for i, (x, y, z) in enumerate(((-1, 0, 0), (1, 0, 0), (1, 1, 0), (-1, 1, 0))):
+        f32(x); f32(y); f32(z)
+        b.extend(bytes(16))
+        f32(float(i)); f32(0)
+        b.extend(bytes([0, 0, 0, 255]))
+    for ix in (0, 1, 2, 0, 2, 3): u16(ix)
+    return bytes(b)
+
+def _checkMod() -> None:
+    mod = Binary_Mod(BinaryReader(BytesIO(_sampleMod())))
+    assert mod.version == 2002
+    assert mod.materials == ['QUAD']
+    assert len(mod.positions) == 4 and len(mod.indices) == 6
+    assert mod.ranges == [(0, 6)]
+    assert abs(mod.positions[0][0] + 1) < 1e-5
+
+if __name__ == '__main__':
+    _checkBam()
+    _checkMod()

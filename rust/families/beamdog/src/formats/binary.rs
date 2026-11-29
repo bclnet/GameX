@@ -1,8 +1,8 @@
 // PORT-SOURCE: Families/GameX.Beamdog/Formats/Binary.cs
-// PORT-SHA: d6f71340ffeab497
+// PORT-SHA: eeb03e503b97fb6f
 // PORT-STATUS: done
 //
-// Binary_Key, Binary_Dat, Binary_Tar, Binary_Da2, Binary_Asar, and Binary_Bam are regions of this file.
+// Binary_Key, Binary_Dat, Binary_Tar, Binary_Da2, Binary_Asar, Binary_Bam, and Binary_Mod are regions of this file.
 // Left out of the C# reader too: tileset payloads, KEY V1.1, "BIF " V1.0
 // (.cbf), and encrypted bifs. Binary_Dat throws unless the magic is a zip
 // local header. MDK2 HD is ustar (`Binary_Tar`). Binary_Abc and Binary_XXX stay the unused stubs.
@@ -14,7 +14,8 @@ use std::sync::atomic::Ordering;
 use std::sync::{Arc, LazyLock};
 use gamex::binary::{ArcBinary, Archive, BinaryArchive, Stream, Task};
 use openx_gfx::gfx::GfxSpriteSheet;
-use gamex::meta::{directoryName, extension, FileSource, IHaveMetaInfo, MetaInfo, MetaManager, Tag};
+use glam::{Vec2, Vec3};
+use gamex::meta::{directoryName, extension, FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager, Tag};
 use gamex_uncore::formats::binary::Binary_Zip;
 use gamex_uncore::formats::compression::Compression;
 use openx_vfx::vfx::VfsRead;
@@ -319,6 +320,8 @@ fn ext(resType: u16) -> &'static str {
 }
 
 fn readU32(r: &mut (impl Read + ?Sized)) -> io::Result<u32> { let mut b = [0u8; 4]; r.read_exact(&mut b)?; Ok(u32::from_le_bytes(b)) }
+fn readI32(r: &mut (impl Read + ?Sized)) -> io::Result<i32> { let mut b = [0u8; 4]; r.read_exact(&mut b)?; Ok(i32::from_le_bytes(b)) }
+fn readF32(r: &mut (impl Read + ?Sized)) -> io::Result<f32> { let mut b = [0u8; 4]; r.read_exact(&mut b)?; Ok(f32::from_le_bytes(b)) }
 fn readU16(r: &mut (impl Read + ?Sized)) -> io::Result<u16> { let mut b = [0u8; 2]; r.read_exact(&mut b)?; Ok(u16::from_le_bytes(b)) }
 fn readI16(r: &mut (impl Read + ?Sized)) -> io::Result<i16> { let mut b = [0u8; 2]; r.read_exact(&mut b)?; Ok(i16::from_le_bytes(b)) }
 fn readU8(r: &mut (impl Read + ?Sized)) -> io::Result<u8> { let mut b = [0u8; 1]; r.read_exact(&mut b)?; Ok(b[0]) }
@@ -802,6 +805,169 @@ impl IHaveMetaInfo for Binary_Bam {
 
 // #endregion
 
+// #region Binary_Mod
+
+/// MDK2 model. Version 2002 or 2102, kind 82. A material is 140 bytes.
+/// A vertex is 40 bytes, position at 0 and uv at 28. Indices are uint16.
+#[derive(Clone)]
+pub struct Binary_Mod {
+    pub Version: i32,
+    pub Materials: Vec<String>,
+    pub Textures: Vec<String>,
+    pub Positions: Vec<Vec3>,
+    pub UVs: Vec<Vec2>,
+    pub Indices: Vec<i32>,
+    pub Ranges: Vec<(i32, i32)>,
+}
+
+impl Binary_Mod {
+    pub const Kind: i32 = 82;
+
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let mut bin = Self::new(r)?;
+            bin.fixTexturePaths(s)?;
+            Ok(Tag::Info(Arc::new(bin)))
+        })
+    }
+
+    pub fn new<R: Read + Seek + ?Sized>(r: &mut R) -> io::Result<Self> {
+        let len = lenOf(r)?;
+        let version = readI32(r)?;
+        let kind = readI32(r)?;
+        if (version != 2002 && version != 2102) || kind != Self::Kind {
+            return Err(Error::new(ErrorKind::InvalidData, format!("Binary_Mod: version {version} kind {kind}")));
+        }
+        for _ in 0..5 { let _ = readI32(r)?; }
+        let nMat = readI32(r)?;
+        let nVert = readI32(r)?;
+        let nIdx = readI32(r)?;
+        for _ in 0..4 { let _ = readI32(r)?; }
+        let mut offs = [0i32; 12];
+        for i in 0..12 { offs[i] = readI32(r)?; }
+        if nMat < 0 || nVert < 0 || nIdx < 0 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Mod: truncated")); }
+        fn need(len: u64, at: i32, n: i64) -> io::Result<()> {
+            if n == 0 { return Ok(()); }
+            if at < 0 || n < 0 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Mod: truncated")); }
+            match (at as u64).checked_add(n as u64) {
+                Some(end) if end <= len => Ok(()),
+                _ => Err(Error::new(ErrorKind::InvalidData, "Binary_Mod: truncated")),
+            }
+        }
+        need(len, offs[0], 140 * nMat as i64)?;
+        need(len, offs[6], 40 * nVert as i64)?;
+        need(len, offs[7], 2 * nIdx as i64)?;
+
+        let mut materials = Vec::with_capacity(nMat as usize);
+        let mut textures = Vec::with_capacity(nMat as usize);
+        let mut counts = Vec::with_capacity(nMat as usize);
+        if nMat > 0 {
+            seekTo(r, offs[0] as u64)?;
+            for _ in 0..nMat {
+                let rec = readExact(r, 140)?;
+                let name = modCString(&rec);
+                textures.push(if name.is_empty() { String::new() } else { format!("{name}.dds") });
+                counts.push(u16::from_le_bytes(rec[120..122].try_into().unwrap()) as i32);
+                materials.push(name);
+            }
+        }
+        let mut positions = Vec::with_capacity(nVert as usize);
+        let mut uvs = Vec::with_capacity(nVert as usize);
+        if nVert > 0 {
+            seekTo(r, offs[6] as u64)?;
+            for _ in 0..nVert {
+                let x = readF32(r)?;
+                let y = readF32(r)?;
+                let z = readF32(r)?;
+                let _skip = readExact(r, 16)?;
+                let u = readF32(r)?;
+                let v = readF32(r)?;
+                let _tail = readExact(r, 4)?;
+                positions.push(Vec3::new(x, y, z));
+                uvs.push(Vec2::new(u, v));
+            }
+        }
+        let mut indices = Vec::with_capacity(nIdx as usize);
+        if nIdx > 0 {
+            seekTo(r, offs[7] as u64)?;
+            for _ in 0..nIdx {
+                let ix = readU16(r)? as i32;
+                if ix >= nVert { return Err(Error::new(ErrorKind::InvalidData, "Binary_Mod: index")); }
+                indices.push(ix);
+            }
+        }
+        let mut sum = 0i64;
+        for c in &counts { sum += *c as i64; }
+        let ranges = if nMat > 0 && sum == nIdx as i64 {
+            let mut ranges = Vec::with_capacity(nMat as usize);
+            let mut cursor = 0i32;
+            for c in counts {
+                ranges.push((cursor, c));
+                cursor += c;
+            }
+            ranges
+        } else if nIdx > 0 { vec![(0, nIdx)] } else { Vec::new() };
+        Ok(Self { Version: version, Materials: materials, Textures: textures, Positions: positions, UVs: uvs, Indices: indices, Ranges: ranges })
+    }
+
+    pub fn fixTexturePaths(&mut self, source: &dyn Archive) -> io::Result<()> {
+        let arcName = source.base().name.clone();
+        for i in 0..self.Materials.len() {
+            let stem = self.Materials[i].clone();
+            let mut hit: Option<String> = None;
+            if !stem.is_empty() {
+                for candidate in modCandidates(&stem) {
+                    if source.contains(&Tag::Str(candidate.clone()))? { hit = Some(candidate); break; }
+                }
+            }
+            self.Textures[i] = match &hit {
+                Some(h) if !arcName.is_empty() => format!("{arcName}:{h}"),
+                Some(h) => h.clone(),
+                None if !stem.is_empty() => format!("{stem}.dds"),
+                None => String::new(),
+            };
+        }
+        Ok(())
+    }
+}
+
+fn modCandidates(stem: &str) -> Vec<String> {
+    let mut out = vec![format!("{stem}.dds")];
+    let lower = stem.to_lowercase();
+    if stem != lower { out.push(format!("{lower}.dds")); }
+    out.push(format!("{lower}_d.dds"));
+    out.push(format!("{lower}.png"));
+    out
+}
+
+fn modCString(rec: &[u8]) -> String {
+    let mut n = 0;
+    while n < rec.len() && n < 40 && rec[n] != 0 { n += 1; }
+    rec[..n].iter().map(|&b| if b < 128 { b as char } else { '?' }).collect()
+}
+
+fn modStem(path: &str) -> String {
+    let name = path.rsplit(['\\', '/']).next().unwrap_or("");
+    name.rsplit_once('.').map(|(s, _)| s.to_string()).unwrap_or_else(|| name.to_string())
+}
+
+impl IHaveMetaInfo for Binary_Mod {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let name = match file { Some(f) => modStem(&f.path), None => "mod".into() };
+        vec![
+            MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent { type_: "Object".into(), name, value: Tag::Info(Arc::new(self.clone())), ..Default::default() })), vec![], false),
+            MetaInfo::new(Some("Binary_Mod".into()), Tag::None, vec![
+                MetaInfo::new(Some(format!("Version: {}", self.Version)), Tag::None, vec![], false),
+                MetaInfo::new(Some(format!("Vertices: {}", self.Positions.len())), Tag::None, vec![], false),
+                MetaInfo::new(Some(format!("Triangles: {}", self.Indices.len() / 3)), Tag::None, vec![], false),
+                MetaInfo::new(Some(format!("Materials: {}", self.Materials.len())), Tag::None, vec![], false),
+            ], false),
+        ]
+    }
+}
+
+// #endregion
+
 // #region Binary_XXX
 
 pub struct Binary_XXX;
@@ -1192,6 +1358,126 @@ mod bamTests {
             Err(err) => assert!(err.to_string().contains("compressed RLE"), "{err}"),
             Ok(_) => panic!("compressed BAM did not throw"),
         }
+    }
+}
+
+#[cfg(test)]
+mod modTests {
+    use super::*;
+    use crate::engines::mod_object_builder::toGeometry;
+    use gamex::binary::{getResult, newArchive, BinaryArchive, BinaryState};
+    use gamex::family::{createFileSystem, FamilyGame, SystemPath};
+    use std::io::Cursor;
+
+    fn putI32(b: &mut Vec<u8>, v: i32) { b.extend_from_slice(&v.to_le_bytes()); }
+    fn putF32(b: &mut Vec<u8>, v: f32) { b.extend_from_slice(&v.to_le_bytes()); }
+    fn putU16(b: &mut Vec<u8>, v: u16) { b.extend_from_slice(&v.to_le_bytes()); }
+
+    fn sampleMod() -> Vec<u8> {
+        let mut b = Vec::new();
+        putI32(&mut b, 2002);
+        putI32(&mut b, 82);
+        for _ in 0..5 { putI32(&mut b, 0); }
+        putI32(&mut b, 1);
+        putI32(&mut b, 4);
+        putI32(&mut b, 6);
+        for _ in 0..4 { putI32(&mut b, 0); }
+        let mat = 104i32;
+        let vert = mat + 140;
+        let idx = vert + 4 * 40;
+        let next = idx + 12;
+        putI32(&mut b, mat);
+        for _ in 0..5 { putI32(&mut b, -1); }
+        putI32(&mut b, vert);
+        putI32(&mut b, idx);
+        putI32(&mut b, next);
+        for _ in 0..3 { putI32(&mut b, -1); }
+        let mut rec = vec![0u8; 140];
+        rec[..4].copy_from_slice(b"QUAD");
+        rec[120..122].copy_from_slice(&6u16.to_le_bytes());
+        b.extend_from_slice(&rec);
+        let pos = [(-1.0f32, 0.0, 0.0), (1.0, 0.0, 0.0), (1.0, 1.0, 0.0), (-1.0, 1.0, 0.0)];
+        for (i, (x, y, z)) in pos.iter().enumerate() {
+            putF32(&mut b, *x);
+            putF32(&mut b, *y);
+            putF32(&mut b, *z);
+            b.extend_from_slice(&[0u8; 16]);
+            putF32(&mut b, i as f32);
+            putF32(&mut b, 0.0);
+            b.extend_from_slice(&[0, 0, 0, 255]);
+        }
+        for ix in [0u16, 1, 2, 0, 2, 3] { putU16(&mut b, ix); }
+        b
+    }
+
+    #[test]
+    fn syntheticQuad() {
+        let mut cursor = Cursor::new(sampleMod());
+        let m = Binary_Mod::new(&mut cursor).unwrap();
+        assert_eq!(m.Version, 2002);
+        assert_eq!(m.Materials, vec!["QUAD".to_string()]);
+        assert_eq!(m.Textures, vec!["QUAD.dds".to_string()]);
+        assert_eq!(m.Positions.len(), 4);
+        assert_eq!(m.Indices, vec![0, 1, 2, 0, 2, 3]);
+        assert_eq!(m.Ranges, vec![(0, 6)]);
+        assert!((m.Positions[0].x + 1.0).abs() < 1e-5);
+        let mesh = toGeometry(&m);
+        assert_eq!(mesh.Submeshes.len(), 1);
+        assert_eq!(mesh.Submeshes[0].Triangles.len(), 6);
+        assert!(mesh.Normals.iter().any(|n| n.length() > 0.5));
+        let mut bad = sampleMod();
+        bad[0] = 1;
+        match Binary_Mod::new(&mut Cursor::new(bad)) {
+            Err(err) => assert!(err.to_string().contains("version"), "{err}"),
+            Ok(_) => panic!("bad version did not throw"),
+        }
+        let mut bad = sampleMod();
+        let at = bad.len() - 12;
+        bad[at] = 99;
+        match Binary_Mod::new(&mut Cursor::new(bad)) {
+            Err(err) => assert!(err.to_string().contains("index"), "{err}"),
+            Ok(_) => panic!("bad index did not throw"),
+        }
+    }
+
+    #[test]
+    fn retailMdk2Mod() {
+        let path = std::path::PathBuf::from(r"G:\SteamLibrary\steamapps\common\MDK 2 HD\mdk2.tar");
+        if !path.is_file() { return; }
+        let vfx = createFileSystem(None, &SystemPath { root: ".".into(), ..Default::default() }, None, None).unwrap();
+        let state = BinaryState::new(vfx, FamilyGame::empty(), None, Some(path.to_str().unwrap()), Tag::None);
+        let binary = Binary_Tar::current();
+        let arc = newArchive(BinaryArchive::new(None, state, Some(binary.clone())));
+        let mut file = std::fs::File::open(&path).unwrap();
+        getResult(binary.read(&arc, Some(&mut file), &Tag::None)).unwrap();
+        let files = arc.files.read().unwrap().clone().unwrap_or_default();
+        let mut open = |name: &str| {
+            let src = files.iter().find(|f| f.path == name).unwrap_or_else(|| panic!("missing {name}"));
+            let mut out = getResult(binary.readData(&arc, Some(&mut file), src, &Tag::None)).unwrap().unwrap();
+            Binary_Mod::new(&mut out).unwrap()
+        };
+        let alien = open("Alien1.mod");
+        assert_eq!(alien.Version, 2002);
+        assert_eq!(alien.Positions.len(), 16);
+        assert_eq!(alien.Indices.len(), 24);
+        assert_eq!(alien.Materials.len(), 4);
+        assert_eq!(alien.Materials[0], "ALIEN1_EARTH");
+        assert!((alien.Positions[0].x + 968.34).abs() < 0.02, "{}", alien.Positions[0]);
+        assert!((alien.Positions[0].y - 968.34).abs() < 0.02, "{}", alien.Positions[0]);
+        assert!(alien.Positions[0].z.abs() < 0.02);
+        let head = open("BFBHead.mod");
+        assert_eq!(head.Version, 2002);
+        assert_eq!(head.Positions.len(), 1511);
+        assert_eq!(head.Indices.len(), 7266);
+        assert_eq!(head.Materials.len(), 5);
+        let mesh = toGeometry(&head);
+        assert_eq!(mesh.Submeshes.len(), 5);
+        assert!(mesh.Vertices.len() > 1000);
+        let bfb = open("bfb.mod");
+        assert_eq!(bfb.Version, 2102);
+        assert_eq!(bfb.Materials.len(), 30);
+        assert_eq!(bfb.Positions.len(), 1220);
+        assert_eq!(bfb.Indices.len(), 2841);
     }
 }
 

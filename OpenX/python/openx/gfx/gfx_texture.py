@@ -230,6 +230,8 @@ class DDS_HEADER:
             case FourCC.DXT1: format = (FourCC.DXT1, 8, (TextureFormat.DXT1, TexturePixel.Unknown))
             case FourCC.DXT3: format = (FourCC.DXT3, 16, (TextureFormat.DXT3, TexturePixel.Unknown))
             case FourCC.DXT5: format = (FourCC.DXT5, 16, (TextureFormat.DXT5, TexturePixel.Unknown))
+            case FourCC.ATI1: format = (FourCC.ATI1, 8, (TextureFormat.BC4, TexturePixel.Unknown))
+            case FourCC.ATI2: format = (FourCC.ATI2, 16, (TextureFormat.BC5, TexturePixel.Unknown))
             case FourCC.DX10: 
                 match headerDxt10.dxgiFormat:
                     case DXGI_FORMAT.BC1_UNORM: format = (DXGI_FORMAT.BC1_UNORM, 8, (TextureFormat.DXT1, TexturePixel.Unknown))
@@ -248,7 +250,7 @@ class DDS_HEADER:
                     case DXGI_FORMAT.BC7_UNORM_SRGB: format = (DXGI_FORMAT.BC7_UNORM_SRGB, 16, (TextureFormat.BC5, TexturePixel.Signed))
                     case DXGI_FORMAT.R8_UNORM: format = (DXGI_FORMAT.R8_UNORM, 1, (TextureFormat.R8, TexturePixel.Unknown))
                     case _: raise Exception(f'Unknown dxgiFormat: 0x{ddspf.dxgiFormat:x}')
-            # BC4U/BC4S/ATI2/BC55/R8G8_B8G8/G8R8_G8B8/UYVY-packed/YUY2-packed unsupported
+            # BC4U/BC4S/BC55/R8G8_B8G8/G8R8_G8B8/UYVY-packed/YUY2-packed unsupported
             case _: raise Exception(f'Unknown dwFourCC: 0x{ddspf.dwFourCC:x}')
         return header, headerDxt10, format, r.readToEnd()
 

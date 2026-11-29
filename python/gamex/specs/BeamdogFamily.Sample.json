@@ -3,7 +3,51 @@
     "name": "MDK2 HD",
     "files": [
       {
-        "path": "mdk2.tar:aabattery.dds",
+        "path": [
+          "aabattery_n.dds",
+          "aabattery_s.dds",
+          "aabattery.dds"
+        ],
+        "type": "Texture"
+      },
+      {
+        "path": "BFBHead.mod",
+        "type": "Model"
+      },
+      {
+        "path": "air_blast.wav",
+        "type": "Sound"
+      },
+      {
+        "path": "R8.bsp",
+        "type": "Unknown"
+      },
+      {
+        "path": "boss.lua",
+        "type": "Text"
+      },
+      {
+        "path": "mus_trk_1.mus",
+        "type": "Unknown"
+      },
+      {
+        "path": "ao_tile35c.dds.png",
+        "type": "Image"
+      },
+      {
+        "path": "main.fnt",
+        "type": "Unknown"
+      },
+      {
+        "path": "mdk2.str",
+        "type": "Unknown"
+      },
+      {
+        "path": "shading.shd",
+        "type": "Text"
+      },
+      {
+        "path": "stars.sta",
         "type": "Unknown"
       }
     ]

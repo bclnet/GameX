@@ -1515,6 +1515,7 @@ dependencies = [
  "gamex-bioware",
  "gamex-epic",
  "gamex-uncore",
+ "glam",
  "openx-gfx",
  "openx-vfx",
  "serde_json",
@@ -1767,6 +1768,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-beamdog",
  "gamex-gamebryo",
  "gamex-id",
  "glam",
@@ -1819,6 +1821,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-beamdog",
  "gamex-black",
  "gamex-gamebryo",
  "gamex-id",

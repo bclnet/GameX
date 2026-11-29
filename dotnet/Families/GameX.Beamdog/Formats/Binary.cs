@@ -3,6 +3,7 @@ using OpenX.Gfx;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Numerics;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -614,6 +615,134 @@ public class Binary_Bam : IHaveMetaInfo {
         new("Binary_Bam", items: [
             new($"Frames: {FrameCount}"),
         ])
+    ];
+}
+
+#endregion
+
+#region Binary_Mod
+
+/// <summary>
+/// MDK2 model. Version 2002 or 2102, kind 82. A material is 140 bytes.
+/// A vertex is 40 bytes, position at 0 and uv at 28. Indices are uint16.
+/// </summary>
+public class Binary_Mod : IHaveMetaInfo {
+    public const int Kind = 82;
+    public readonly int Version;
+    public readonly string[] Materials;
+    public readonly string[] Textures;
+    public readonly Vector3[] Positions;
+    public readonly Vector2[] UVs;
+    public readonly int[] Indices;
+    public readonly (int Start, int Count)[] Ranges;
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var mod = new Binary_Mod(r);
+        mod.FixTexturePaths(s);
+        return Task.FromResult<object>(mod);
+    }
+
+    public Binary_Mod(BinaryReader r) {
+        var len = r.BaseStream.Length;
+        Version = r.ReadInt32();
+        var kind = r.ReadInt32();
+        if ((Version != 2002 && Version != 2102) || kind != Kind) throw new FormatException($"Binary_Mod: version {Version} kind {kind}");
+        for (var i = 0; i < 5; i++) _ = r.ReadInt32();
+        var nMat = r.ReadInt32();
+        var nVert = r.ReadInt32();
+        var nIdx = r.ReadInt32();
+        for (var i = 0; i < 4; i++) _ = r.ReadInt32();
+        var offs = new int[12];
+        for (var i = 0; i < 12; i++) offs[i] = r.ReadInt32();
+        if (nMat < 0 || nVert < 0 || nIdx < 0) throw new FormatException("Binary_Mod: truncated");
+        void Need(long at, long n) { if (n == 0) return; if (at < 0 || at + n > len) throw new FormatException("Binary_Mod: truncated"); }
+        Need(offs[0], 140L * nMat);
+        Need(offs[6], 40L * nVert);
+        Need(offs[7], 2L * nIdx);
+
+        Materials = new string[nMat];
+        Textures = new string[nMat];
+        var counts = new int[nMat];
+        if (nMat > 0) {
+            r.Seek(offs[0]);
+            for (var i = 0; i < nMat; i++) {
+                var rec = r.ReadBytes(140);
+                if (rec.Length != 140) throw new FormatException("Binary_Mod: truncated");
+                Materials[i] = CString(rec);
+                Textures[i] = Materials[i].Length > 0 ? Materials[i] + ".dds" : "";
+                counts[i] = BitConverter.ToUInt16(rec, 120);
+            }
+        }
+        Positions = new Vector3[nVert];
+        UVs = new Vector2[nVert];
+        if (nVert > 0) {
+            r.Seek(offs[6]);
+            for (var i = 0; i < nVert; i++) {
+                var x = r.ReadSingle();
+                var y = r.ReadSingle();
+                var z = r.ReadSingle();
+                _ = r.ReadBytes(16);
+                var u = r.ReadSingle();
+                var v = r.ReadSingle();
+                _ = r.ReadBytes(4);
+                Positions[i] = new Vector3(x, y, z);
+                UVs[i] = new Vector2(u, v);
+            }
+        }
+        Indices = new int[nIdx];
+        if (nIdx > 0) {
+            r.Seek(offs[7]);
+            for (var i = 0; i < nIdx; i++) {
+                var ix = r.ReadUInt16();
+                if (ix >= nVert) throw new FormatException("Binary_Mod: index");
+                Indices[i] = ix;
+            }
+        }
+        var sum = 0;
+        foreach (var c in counts) sum += c;
+        if (nMat > 0 && sum == nIdx) {
+            Ranges = new (int Start, int Count)[nMat];
+            var cursor = 0;
+            for (var i = 0; i < nMat; i++) { Ranges[i] = (cursor, counts[i]); cursor += counts[i]; }
+        }
+        else Ranges = nIdx > 0 ? [(0, nIdx)] : [];
+    }
+
+    public void FixTexturePaths(Archive source) {
+        if (source == null || Materials == null) return;
+        var arcName = source.Name;
+        for (var i = 0; i < Materials.Length; i++) {
+            var stem = Materials[i] ?? "";
+            string hit = null;
+            if (stem.Length > 0)
+                foreach (var candidate in Candidates(stem))
+                    if (source.Contains(candidate)) { hit = candidate; break; }
+            Textures[i] = hit != null && !string.IsNullOrEmpty(arcName) ? arcName + ":" + hit : hit ?? (stem.Length > 0 ? stem + ".dds" : "");
+        }
+    }
+
+    static IEnumerable<string> Candidates(string stem) {
+        yield return stem + ".dds";
+        var lower = stem.ToLowerInvariant();
+        if (!string.Equals(stem, lower, StringComparison.Ordinal)) yield return lower + ".dds";
+        yield return lower + "_d.dds";
+        yield return lower + ".png";
+    }
+
+    static string CString(byte[] rec) {
+        var n = 0;
+        while (n < rec.Length && n < 40 && rec[n] != 0) n++;
+        return Encoding.ASCII.GetString(rec, 0, n);
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) => [
+        new(null, new MetaContent { Type = "Object", Name = file != null ? Path.GetFileNameWithoutExtension(file.Path) : "mod", Value = this }),
+        new("Binary_Mod", items: [
+            new($"Version: {Version}"),
+            new($"Vertices: {Positions.Length}"),
+            new($"Triangles: {Indices.Length / 3}"),
+            new($"Materials: {Materials.Length}"),
+        ]),
     ];
 }
 

@@ -1,9 +1,9 @@
 // PORT-SOURCE: Engines/GameX.Engine.Unity/Unity_Render.cs
-// PORT-SHA: 11b1a2e1f72e1bc5
+// PORT-SHA: 890c0d6d5053f9ad
 // PORT-STATUS: partial
 //
 // Ported: `createRenderer` for "Object" and C#'s default arm. That returns
-// `UnityObjectHolder`. `Binary_Ftl`, `Binary_Fts`, `Binary_BspX`, and
+// `UnityObjectHolder`. `Binary_Ftl`, `Binary_Fts`, `Binary_BspX`, `Binary_Mod`, and
 // `Binary_Map` are registered on `BuildersByType` (`TypeId`) and build a
 // summary (name, vertex count, submesh count, group names), not a Unity `GameObject`.
 //
@@ -19,6 +19,7 @@ use std::sync::{Arc, LazyLock, Mutex, Once};
 
 use gamex::meta::Tag;
 use gamex_arkane::formats::danae::binary::{Binary_Ftl, Binary_Fts};
+use gamex_beamdog::formats::binary::Binary_Mod;
 use gamex_black::formats::binary::Binary_Map;
 use gamex_id::formats::binary::Binary_BspX;
 
@@ -35,7 +36,7 @@ pub struct UnityObjectSummary {
 #[derive(Clone, Debug, PartialEq)]
 pub struct UnityObjectHolder {
     pub TypeName: String,
-    /// False when the value is not a registered builder (`Binary_Ftl`, `Binary_Fts`, `Binary_BspX`, `Binary_Map`).
+    /// False when the value is not a registered builder (`Binary_Ftl`, `Binary_Fts`, `Binary_BspX`, `Binary_Mod`, `Binary_Map`).
     pub GeometryAvailable: bool,
     pub Summary: Option<UnityObjectSummary>,
 }
@@ -50,7 +51,7 @@ fn builders() -> &'static Mutex<HashMap<TypeId, BuilderByType>> {
 }
 
 /// C# `UnityX.BuildersByType`, keyed by the path object's type.
-/// Filled on first use with `Binary_Ftl`, `Binary_Fts`, `Binary_BspX`, and `Binary_Map`.
+/// Filled on first use with `Binary_Ftl`, `Binary_Fts`, `Binary_BspX`, `Binary_Mod`, and `Binary_Map`.
 pub fn BuildersByType() -> &'static Mutex<HashMap<TypeId, BuilderByType>> {
     register();
     builders()
@@ -63,6 +64,7 @@ fn register() {
         map.insert(TypeId::of::<Binary_Ftl>(), crate::unity_arkane::unity_ftl_object_builder::buildObject);
         map.insert(TypeId::of::<Binary_Fts>(), crate::unity_arkane::unity_fts_object_builder::buildObject);
         map.insert(TypeId::of::<Binary_BspX>(), crate::unity_arkane::unity_bsp_object_builder::buildObject);
+        map.insert(TypeId::of::<Binary_Mod>(), crate::unity_beamdog::buildObject);
         map.insert(TypeId::of::<Binary_Map>(), crate::unity_black::buildObject);
     });
 }
@@ -87,6 +89,7 @@ fn objectHolder(obj: &Tag) -> Result<UnityObjectHolder, Error> {
     let typeName = if id == TypeId::of::<Binary_Ftl>() { "Binary_Ftl" }
         else if id == TypeId::of::<Binary_Fts>() { "Binary_Fts" }
         else if id == TypeId::of::<Binary_BspX>() { "Binary_BspX" }
+        else if id == TypeId::of::<Binary_Mod>() { "Binary_Mod" }
         else if id == TypeId::of::<Binary_Map>() { "Binary_Map" }
         else { "unknown" };
     let build = builders().lock().unwrap().get(&id).copied();
@@ -147,8 +150,9 @@ mod tests {
         assert!(map.contains_key(&TypeId::of::<Binary_Ftl>()));
         assert!(map.contains_key(&TypeId::of::<Binary_Fts>()));
         assert!(map.contains_key(&TypeId::of::<Binary_BspX>()));
+        assert!(map.contains_key(&TypeId::of::<Binary_Mod>()));
         assert!(map.contains_key(&TypeId::of::<Binary_Map>()));
-        assert_eq!(map.len(), 4);
+        assert_eq!(map.len(), 5);
     }
 
     #[test]

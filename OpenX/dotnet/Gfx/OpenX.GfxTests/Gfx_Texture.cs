@@ -33,6 +33,40 @@ public class TestDdsHeader {
         Assert.AreEqual("AQID", Convert.ToBase64String(a2_Bytes));
     }
     [TestMethod]
+    public void Test_Ati() {
+        var ati1 = new MemoryStream();
+        var ati2 = new MemoryStream();
+        DDS_HEADER.Write(new BinaryWriter(ati1), new DDS_HEADER {
+            dwSize = DDS_HEADER.SizeOf,
+            dwFlags = DDSD.HEADER_FLAGS_TEXTURE,
+            dwHeight = 4,
+            dwWidth = 4,
+            dwMipMapCount = 1,
+            dwCaps = DDSCAPS.TEXTURE,
+            ddspf = new DDS_PIXELFORMAT { dwSize = DDS_PIXELFORMAT.SizeOf, dwFlags = DDPF.FOURCC, dwFourCC = FourCC.ATI1 },
+        }, null, [1]);
+        DDS_HEADER.Write(new BinaryWriter(ati2), new DDS_HEADER {
+            dwSize = DDS_HEADER.SizeOf,
+            dwFlags = DDSD.HEADER_FLAGS_TEXTURE,
+            dwHeight = 4,
+            dwWidth = 4,
+            dwMipMapCount = 1,
+            dwCaps = DDSCAPS.TEXTURE,
+            ddspf = new DDS_PIXELFORMAT { dwSize = DDS_PIXELFORMAT.SizeOf, dwFlags = DDPF.FOURCC, dwFourCC = FourCC.ATI2 },
+        }, null, [1, 2]);
+        ati1.Position = 0;
+        ati2.Position = 0;
+        var (_, _, f1, b1) = DDS_HEADER.Read(new BinaryReader(ati1));
+        var (_, _, f2, _) = DDS_HEADER.Read(new BinaryReader(ati2));
+        Assert.AreEqual(FourCC.ATI1, (FourCC)f1.Item1);
+        Assert.AreEqual(8, f1.Item2);
+        Assert.AreEqual((TextureFormat.BC4, TexturePixel.Unknown), ((TextureFormat, TexturePixel))f1.Item3);
+        Assert.AreEqual(FourCC.ATI2, (FourCC)f2.Item1);
+        Assert.AreEqual(16, f2.Item2);
+        Assert.AreEqual((TextureFormat.BC5, TexturePixel.Unknown), ((TextureFormat, TexturePixel))f2.Item3);
+        Assert.AreEqual(1, b1.Length);
+    }
+    [TestMethod]
     public void Test_Write() {
         var actual1 = new MemoryStream();
         var actual2 = new MemoryStream();

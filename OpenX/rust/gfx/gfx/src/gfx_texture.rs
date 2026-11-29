@@ -1,5 +1,5 @@
 // PORT-SOURCE: Gfx/OpenX.Gfx/Gfx_Texture.cs
-// PORT-SHA: 18e4bbf2bcc46a69
+// PORT-SHA: ecf66f477c203bb7
 // PORT-STATUS: done
 //
 // `DDS_HEADER.read` / `write` follow the C# methods. `MakeFormat` always
@@ -410,6 +410,8 @@ impl DDS_HEADER {
             FourCC::DXT1 => ddsPacked("DXT1", 8, TextureFormat::DXT1, TexturePixel::Unknown),
             FourCC::DXT3 => ddsPacked("DXT3", 16, TextureFormat::DXT3, TexturePixel::Unknown),
             FourCC::DXT5 => ddsPacked("DXT5", 16, TextureFormat::DXT5, TexturePixel::Unknown),
+            FourCC::ATI1 => ddsPacked("ATI1", 8, TextureFormat::BC4, TexturePixel::Unknown),
+            FourCC::ATI2 => ddsPacked("ATI2", 16, TextureFormat::BC5, TexturePixel::Unknown),
             FourCC::DX10 => dx10Format(headerDxt10)?,
             other => return Err(Error::new(ErrorKind::InvalidInput, format!("ArgumentOutOfRangeException: dwFourCC {other:?}"))),
         })
@@ -953,6 +955,21 @@ mod read_tests {
         assert_eq!(d.resourceDimension, D3D10_RESOURCE_DIMENSION::TEXTURE2D);
         assert_eq!(d.arraySize, 1);
         assert_eq!(format.value, (TextureFormat::DXT1, TexturePixel::Signed));
+    }
+
+    #[test]
+    fn atiFourCcIsBc4AndBc5() {
+        let mut h = dxt1Header();
+        h.ddspf.dwFourCC = FourCC::ATI1;
+        let f = h.formatOf(&None).unwrap();
+        assert_eq!(f.type_, "ATI1");
+        assert_eq!(f.blockSize, 8);
+        assert_eq!(f.value, (TextureFormat::BC4, TexturePixel::Unknown));
+        h.ddspf.dwFourCC = FourCC::ATI2;
+        let f = h.formatOf(&None).unwrap();
+        assert_eq!(f.type_, "ATI2");
+        assert_eq!(f.blockSize, 16);
+        assert_eq!(f.value, (TextureFormat::BC5, TexturePixel::Unknown));
     }
 
     #[test]

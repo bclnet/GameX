@@ -1,4 +1,5 @@
 ﻿using GameX.Arkane.Formats.Danae;
+using GameX.Beamdog.Formats;
 using GameX.ID.Formats;
 using GameX.Gamebryo.Formats;
 using OpenX;
@@ -16,6 +17,7 @@ public static class MirageRenderer {
         MirageX.BuildersByType[typeof(Binary_Ftl)] = MirageFtlObjectBuilder.BuildObject;
         MirageX.BuildersByType[typeof(Binary_Fts)] = MirageFtsObjectBuilder.BuildObject;
         MirageX.BuildersByType[typeof(Binary_BspX)] = MirageBspObjectBuilder.BuildObject;
+        MirageX.BuildersByType[typeof(Binary_Mod)] = MirageModObjectBuilder.BuildObject;
     }
 
     /// <summary>

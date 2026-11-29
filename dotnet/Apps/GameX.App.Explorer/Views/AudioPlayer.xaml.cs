@@ -1,5 +1,6 @@
 ﻿using NAudio.Wave;
 using NLayer.NAudioSupport;
+using OpenX;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.CompilerServices;
@@ -61,7 +62,7 @@ public partial class AudioPlayer : UserControl, INotifyPropertyChanged {
                 };
                 WaveOut.Init(WaveStream);
             }
-            catch (Exception e) { Console.Error.WriteLine(e); }
+            catch (Exception e) { Log.Exception(e); }
     }
 
     void WaveOut_PlaybackStopped(object sender, StoppedEventArgs e) => PlayButton.Content = "Play";
@@ -69,6 +70,6 @@ public partial class AudioPlayer : UserControl, INotifyPropertyChanged {
     void Play_Click(object sender, RoutedEventArgs e) {
         if (WaveOut.PlaybackState == PlaybackState.Stopped && WaveStream != null) WaveStream.Position = 0;
         if (WaveOut.PlaybackState == PlaybackState.Playing) { WaveOut.Pause(); PlayButton.Content = "Play"; }
-        else { WaveOut.Play(); PlayButton.Content = "Pause"; }
+        else if (WaveStream != null) { WaveOut.Play(); PlayButton.Content = "Pause"; }
     }
 }

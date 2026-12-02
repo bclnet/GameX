@@ -56,131 +56,131 @@
     "name": "Baldur's Gate: Enhanced Edition",
     "files": [
       {
-        "path": "AR02XX.BIF:AR0200HT.bmp",
+        "path": "chitin.key:data/AR02XX.BIF/AR0200HT.bmp",
         "type": "Image"
       },
       {
-        "path": "MPGUI.BIF:CMISC1B.bam",
+        "path": "chitin.key:data/MPGUI.BIF/CMISC1B.bam",
         "type": "SpriteSheet"
       },
       {
-        "path": "LocCha.bif:AJANT01.wav",
+        "path": "chitin.key:data/LocCha.bif/AJANT01.wav",
         "type": "Sound"
       },
       {
-        "path": "PATCH20.BIF:BGEE.lua",
+        "path": "chitin.key:data/PATCH20.BIF/BGEE.lua",
         "type": "Text"
       },
       {
-        "path": "PATCH20.BIF:0410.ini",
+        "path": "chitin.key:data/PATCH20.BIF/0410.ini",
         "type": "Text"
       },
       {
-        "path": "DEFAULT.BIF:ABCLASRQ.2da",
+        "path": "chitin.key:data/DEFAULT.BIF/ABCLASRQ.2da",
         "type": "Unknown"
       },
       {
-        "path": "AR02XX.BIF:AR0200.are",
+        "path": "chitin.key:data/AR02XX.BIF/AR0200.are",
         "type": "Unknown"
       },
       {
-        "path": "SCRIPTS.BIF:ACT01.bcs",
+        "path": "chitin.key:data/SCRIPTS.BIF/ACT01.bcs",
         "type": "Unknown"
       },
       {
-        "path": "Misc.bif:01FIGHT.chr",
+        "path": "chitin.key:data/Misc.bif/01FIGHT.chr",
         "type": "Unknown"
       },
       {
-        "path": "GUIBGEE.bif:GUIDLC.chu",
+        "path": "chitin.key:data/GUIBGEE.bif/GUIDLC.chu",
         "type": "Unknown"
       },
       {
-        "path": "DEFAULT.BIF:CHARBASE.cre",
+        "path": "chitin.key:data/DEFAULT.BIF/CHARBASE.cre",
         "type": "Unknown"
       },
       {
-        "path": "DIALOG.BIF:ABELA.dlg",
+        "path": "chitin.key:data/DIALOG.BIF/ABELA.dlg",
         "type": "Unknown"
       },
       {
-        "path": "Effects.bif:ARCHHIT.eff",
+        "path": "chitin.key:data/Effects.bif/ARCHHIT.eff",
         "type": "Unknown"
       },
       {
-        "path": "GUIFont.bif:FEINEN.fnt",
+        "path": "chitin.key:data/GUIFont.bif/FEINEN.fnt",
         "type": "Unknown"
       },
       {
-        "path": "DEFAULT.BIF:BALDUR.gam",
+        "path": "chitin.key:data/DEFAULT.BIF/BALDUR.gam",
         "type": "Unknown"
       },
       {
-        "path": "PATCH20.BIF:DXDRAW.glsl",
+        "path": "chitin.key:data/PATCH20.BIF/DXDRAW.glsl",
         "type": "Unknown"
       },
       {
-        "path": "GUIBGEE.bif:BGEE.gui",
+        "path": "chitin.key:data/GUIBGEE.bif/BGEE.gui",
         "type": "Unknown"
       },
       {
-        "path": "DEFAULT.BIF:ACTION.ids",
+        "path": "chitin.key:data/DEFAULT.BIF/ACTION.ids",
         "type": "Unknown"
       },
       {
-        "path": "ITEMS.BIF:ACIDBL.itm",
+        "path": "chitin.key:data/ITEMS.BIF/ACIDBL.itm",
         "type": "Unknown"
       },
       {
-        "path": "PATCH20.BIF:UI.menu",
+        "path": "chitin.key:data/PATCH20.BIF/UI.menu",
         "type": "Unknown"
       },
       {
-        "path": "AR02XX.BIF:AR0200.mos",
+        "path": "chitin.key:data/AR02XX.BIF/AR0200.mos",
         "type": "Image"
       },
       {
-        "path": "PAPERDOL.BIF:CDFC1INV.plt",
+        "path": "chitin.key:data/PAPERDOL.BIF/CDFC1INV.plt",
         "type": "Unknown"
       },
       {
-        "path": "Spells.bif:ddbreat.pro",
+        "path": "chitin.key:data/Spells.bif/ddbreat.pro",
         "type": "Unknown"
       },
       {
-        "path": "AR02XX.BIF:A020000.pvrz",
+        "path": "chitin.key:data/AR02XX.BIF/A020000.pvrz",
         "type": "Texture"
       },
       {
-        "path": "Spells.bif:1STAFM0.spl",
+        "path": "chitin.key:data/Spells.bif/1STAFM0.spl",
         "type": "Unknown"
       },
       {
-        "path": "GUIBGEE.bif:BGEE.sql",
+        "path": "chitin.key:data/GUIBGEE.bif/BGEE.sql",
         "type": "Unknown"
       },
       {
-        "path": "Gui.bif:BAG02.sto",
+        "path": "chitin.key:data/Gui.bif/BAG02.sto",
         "type": "Unknown"
       },
       {
-        "path": "PATCH20.BIF:DIALOG.ttf",
+        "path": "chitin.key:data/PATCH20.BIF/DIALOG.ttf",
         "type": "Unknown"
       },
       {
-        "path": "PATCH26.BIF:FDAWNX.vef",
+        "path": "chitin.key:data/PATCH26.BIF/FDAWNX.vef",
         "type": "Unknown"
       },
       {
-        "path": "Effects.bif:1WDCCDAM.vvc",
+        "path": "chitin.key:data/Effects.bif/1WDCCDAM.vvc",
         "type": "Unknown"
       },
       {
-        "path": "AR02XX.BIF:AR0200.wed",
+        "path": "chitin.key:data/AR02XX.BIF/AR0200.wed",
         "type": "Unknown"
       },
       {
-        "path": "DEFAULT.BIF:WORLDMAP.wmp",
+        "path": "chitin.key:data/DEFAULT.BIF/WORLDMAP.wmp",
         "type": "Unknown"
       }
     ]

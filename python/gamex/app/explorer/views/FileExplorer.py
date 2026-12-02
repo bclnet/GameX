@@ -119,12 +119,29 @@ class FileExplorer(QWidget):
 
     # @funcProfiler
     def updateNodes(self):
+        selection = self.nodeView.selectionModel()
+        selection.blockSignals(True)
         self.nodeModel.clear()
         self.nodeModelMap.clear()
         self.nodeModel.blockSignals(True)
         MetaItemToViewModel.toTreeNodes(self.nodeModel, self.nodeModelMap, self._nodes)
         self.nodeModel.blockSignals(False)
+        selection.blockSignals(False)
         self.nodeModel.layoutChanged.emit()
+
+    # Expand the node after the model is rebuilt. A nested archive fills its items
+    # after the first snapshot, and the view does not watch that list.
+    def reveal(self, node):
+        item = self.nodeModelMap.get(node)
+        if item is None: return
+        index = self.nodeModel.indexFromItem(item)
+        parent = index.parent()
+        while parent.isValid():
+            self.nodeView.expand(parent)
+            parent = parent.parent()
+        self.nodeView.expand(index)
+        self.nodeView.scrollTo(index)
+        self.nodeView.selectionModel().select(index, QItemSelectionModel.SelectionFlag.ClearAndSelect | QItemSelectionModel.SelectionFlag.Rows)
 
     @property
     def infos(self): return self._infos
@@ -140,7 +157,7 @@ class FileExplorer(QWidget):
 
     @property
     def selectedItem(self): return self._selectedItem
-    @nodes.setter
+    @selectedItem.setter
     def selectedItem(self, value):
         if self._selectedItem == value: return
         self._selectedItem = value
@@ -149,9 +166,12 @@ class FileExplorer(QWidget):
         arc = src.arc if src else None
         try:
             if arc:
-                if arc.status == Binary.Stat.Opened: return
-                arc.open(value.items, self.resource)
+                if arc.status != Binary.Stat.Opened: arc.open(value.items, self.resource)
+                elif not value.items:
+                    got = arc.getMetaItems(self.resource)
+                    if got: value.items.extend(got)
                 self.updateNodes()
+                self.reveal(value)
                 self.onFilterKeyUp(None, None)
             self.onInfo(value, asyncio.run(value.archive.getMetaInfos(self.resource, value)) if value.archive else None)
         except:
@@ -163,8 +183,7 @@ class FileExplorer(QWidget):
     def setSelectedItem(self, node):
         if not node: return
         self.updateNodes()
-        index = self.nodeModel.indexFromItem(self.nodeModelMap[node])
-        self.nodeView.selectionModel().select(index, QItemSelectionModel.SelectionFlag.SelectCurrent)
+        self.reveal(node)
 
     def filter_change(self, index):
         pass

@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.Beamdog/Formats/Binary.cs
-// PORT-SHA: 194971e62555e6ea
+// PORT-SHA: 858c573c1a589efe
 // PORT-STATUS: done
 //
 // Binary_Key, Binary_Dat, Binary_Tar, Binary_Da2, Binary_Asar, and Binary_Mod are regions of this file.
@@ -79,7 +79,7 @@ impl ArcBinary for Binary_Key {
     fn readData<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, _option: &'a Tag) -> Task<'a, Option<Stream>> {
         Box::pin(async move {
             if let Tag::Str(path) = &file.tag {
-                let bytes = readPath(path, file.offset, file.fileSize)?;
+                let bytes = readPath(source, path, file.offset, file.fileSize)?;
                 return Ok(Some(Box::new(Cursor::new(bytes)) as Stream));
             }
             let fromTag = {
@@ -137,20 +137,36 @@ fn readKey(source: &BinaryArchive, r: &mut dyn VfsRead, files: &mut Vec<Arc<File
     }
 
     for (i, rel) in bifs.iter().enumerate() {
-        let full = fullPath(&source.base.binPath, rel);
-        if !std::path::Path::new(&full).is_file() { continue; }
+        let Some((tag, mut br)) = locateBif(source, rel) else { continue; };
         let empty = HashMap::new();
         let map = byBif.get(&(i as u32)).unwrap_or(&empty);
-        openBif(source, files, &full, rel, map)?;
+        openBif(source, files, &mut *br, &tag, rel, map)?;
     }
     Ok(())
 }
 
-fn openBif(source: &BinaryArchive, files: &mut Vec<Arc<FileSource>>, full: &str, rel: &str, map: &HashMap<u32, (String, u16)>) -> io::Result<()> {
-    let mut br = std::fs::File::open(full)?;
-    let magic = readU32(&mut br)?;
-    if magic == BIFF_MAGIC { readBiff(source, &mut br, files, Some(rel), Some(full), Some(map), false) }
-    else if magic == BIFC_MAGIC { readBifc(source, &mut br, files, Some(rel), Some(full), Some(map), false) }
+// binPath from the game list is relative to the install root, not the process directory.
+fn locateBif(source: &BinaryArchive, rel: &str) -> Option<(String, Box<dyn VfsRead + '_>)> {
+    let joined = joinedPath(&source.base.binPath, rel);
+    let full = fullPath(&source.base.binPath, rel);
+    if std::path::Path::new(&full).is_file() {
+        let file = std::fs::File::open(&full).ok()?;
+        return Some((full, Box::new(file)));
+    }
+    let opened = source.base.vfx.open(&joined)?;
+    Some((joined, opened))
+}
+
+fn joinedPath(binPath: &str, name: &str) -> String {
+    let rel = name.replace('\\', "/");
+    let dir = directoryName(binPath).replace('\\', "/");
+    if dir.is_empty() { rel } else { format!("{dir}/{rel}") }
+}
+
+fn openBif(source: &BinaryArchive, files: &mut Vec<Arc<FileSource>>, br: &mut dyn VfsRead, tag: &str, rel: &str, map: &HashMap<u32, (String, u16)>) -> io::Result<()> {
+    let magic = readU32(br)?;
+    if magic == BIFF_MAGIC { readBiff(source, br, files, Some(rel), Some(tag), Some(map), false) }
+    else if magic == BIFC_MAGIC { readBifc(source, br, files, Some(rel), Some(tag), Some(map), false) }
     else { Err(Error::new(ErrorKind::InvalidData, format!("Unknown File Type {magic}"))) }
 }
 
@@ -222,16 +238,24 @@ fn inflateBifc(r: &mut dyn VfsRead) -> io::Result<Vec<u8>> {
     Ok(output)
 }
 
-fn readPath(path: &str, offset: i64, size: i64) -> io::Result<Vec<u8>> {
-    let mut br = std::fs::File::open(path)?;
-    let magic = readU32(&mut br)?;
+fn readPath(source: &BinaryArchive, path: &str, offset: i64, size: i64) -> io::Result<Vec<u8>> {
+    if std::path::Path::new(path).is_file() {
+        let mut file = std::fs::File::open(path)?;
+        return readLocated(&mut file, offset, size);
+    }
+    let mut opened = source.base.vfx.open(path).ok_or_else(|| Error::new(ErrorKind::NotFound, path.to_string()))?;
+    readLocated(&mut *opened, offset, size)
+}
+
+fn readLocated(r: &mut dyn VfsRead, offset: i64, size: i64) -> io::Result<Vec<u8>> {
+    let magic = readU32(r)?;
     if magic == BIFC_MAGIC {
-        let inflated = inflateBifc(&mut br)?;
+        let inflated = inflateBifc(r)?;
         return sliceAt(&inflated, offset, size);
     }
     if offset < 0 || size < 0 { return Err(Error::new(ErrorKind::InvalidInput, "ArgumentOutOfRangeException")); }
-    seekTo(&mut br, offset as u64)?;
-    readSome(&mut br, size as usize)
+    seekTo(r, offset as u64)?;
+    readSome(r, size as usize)
 }
 
 fn sliceAt(data: &[u8], offset: i64, size: i64) -> io::Result<Vec<u8>> {

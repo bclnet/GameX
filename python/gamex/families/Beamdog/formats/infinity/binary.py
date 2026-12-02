@@ -9,19 +9,52 @@ from gamex.families.Uncore.formats.compression import decompressZlib
 # PST irongolm.bif GLOW3 frame 0 is 10 00 10 00 08 00 08 00 2A 04 00 00: 16x16, data offset 0x42A, bit 31 clear, 98 payload bytes. Header byte 0x0B is 0.
 # pillar.bif BONE has the same 0 and a clear bit 31, and its payload length equals width*height with no 0 byte, so that byte is the RLE color, not "0 means uncompressed".
 # 668 of 669 PST V1 BAMs store 0 there; one stores 28. Uncompressed is bit 31 set: irongolm.bif entry 1 frame 0 is 96 00 96 00 01 00 01 00 E0 05 00 80 (0x800005E0), 32 frames, 720000 pixels, file 721504.
-# Bit 31 clear is RLE and is not decoded. Cycles follow the frames as uint16 count plus uint16 lookup start. GLOW3 at file+36 is 01 00 00 00 and the lookup at 1064 is 00 00. BONE's lookup is 32 bytes for 16 uint16 indexes.
+# Bit 31 clear is RLE: a byte other than the header color is one pixel, and that color followed by x is (x+1) copies. A run past the frame or a short read is truncated. BAMC V1 is BAMCV1  , a uint32 size, and a zlib stream of a BAM. Cycles follow the frames as uint16 count plus uint16 lookup start. GLOW3 at file+36 is 01 00 00 00 and the lookup at 1064 is 00 00. BONE's lookup is 32 bytes for 16 uint16 indexes.
+# BAM V2 is BAM V2  . A frame is width, height, center, then a run of 28-byte blocks: PVRZ page, source x/y, width, height, target x/y. The page is MOS####.PVRZ. A cycle is a contiguous run of frames. https://gibberlings3.github.io/iesdp/file_formats/ie_formats/bam_v2.htm
 
 #region Binary_Bam
 
+def _readBamRle(r: BinaryReader, n: int, color: int) -> bytearray:
+    idx = bytearray(n)
+    i = 0
+    while i < n:
+        if r.atEnd(): raise Exception('Binary_Bam: truncated')
+        b = r.readByte()
+        if b != color:
+            idx[i] = b; i += 1; continue
+        if r.atEnd(): raise Exception('Binary_Bam: truncated')
+        run = r.readByte() + 1
+        if i + run > n: raise Exception('Binary_Bam: truncated')
+        for _k in range(run):
+            idx[i] = color; i += 1
+    return idx
+
 # Binary_Bam
-class Binary_Bam(IHaveMetaInfo):
+class Binary_Bam(IHaveMetaInfo, ITexture):
     @staticmethod
-    async def factory(r: BinaryReader, f: FileSource, s): return Binary_Bam(r)
+    async def factory(r: BinaryReader, f: FileSource, s):
+        data = bytes(r.readBytes(r.length - r.tell()))
+        return Binary_Bam.read(data, s)
+
+    @staticmethod
+    def read(data: bytes, archive=None):
+        while data is not None and len(data) >= 8 and data[:8] == b'BAMCV1  ':
+            if len(data) < 12: raise Exception('Binary_Bam: truncated')
+            size = _u32(data, 8)
+            data = _inflate(data[12:], size, 'Binary_Bam: zlib')
+        if data is None or len(data) < 8: raise Exception('Binary_Bam: truncated')
+        if data[:8] == b'BAM V2  ': return Binary_Bam._fromV2(data, archive)
+        return Binary_Bam(BinaryReader(BytesIO(data)))
 
     def __init__(self, r: BinaryReader):
-        sig = bytes(r.readBytes(8))
-        if len(sig) != 8: raise Exception('Binary_Bam: truncated')
-        if sig == b'BAMCV1  ': raise Exception('Binary_Bam: compressed BAMC')
+        while True:
+            sig = bytes(r.readBytes(8))
+            if len(sig) != 8: raise Exception('Binary_Bam: truncated')
+            if sig != b'BAMCV1  ': break
+            size = r.readUInt32()
+            payload = bytes(r.readBytes(r.length - r.tell()))
+            raw = _inflate(payload, size, 'Binary_Bam: zlib')
+            r = BinaryReader(BytesIO(raw))
         if sig != b'BAM V1  ': raise Exception('Binary_Bam: not BAM V1')
         self.frameCount = r.readUInt16()
         cycleCount = r.readByte()
@@ -45,13 +78,17 @@ class Binary_Bam(IHaveMetaInfo):
         if len(pal) != 1024: raise Exception('Binary_Bam: truncated')
         cells = []
         for w, h, data in frames:
-            if (data & 0x80000000) == 0: raise Exception(f'Binary_Bam: compressed RLE (color {rleColor})')
             n = w * h
             at = data & 0x7FFFFFFF
-            need(at, n)
-            r.seek(at)
-            idx = r.readBytes(n)
-            if len(idx) != n: raise Exception('Binary_Bam: truncated')
+            if (data & 0x80000000) != 0:
+                need(at, n)
+                r.seek(at)
+                idx = r.readBytes(n)
+                if len(idx) != n: raise Exception('Binary_Bam: truncated')
+            else:
+                if at > length: raise Exception('Binary_Bam: truncated')
+                r.seek(at)
+                idx = _readBamRle(r, n, rleColor)
             rgba = bytearray(n * 4)
             for i, p in enumerate(idx):
                 o = p * 4
@@ -68,13 +105,84 @@ class Binary_Bam(IHaveMetaInfo):
                 anims.append((str(len(anims)), [r.readUInt16() for _ in range(count)]))
         self._sheet = GfxSpriteSheet.pack(cells, anims)
 
+    @staticmethod
+    def _fit(v: int) -> int:
+        if v > 2 ** 31 - 1: raise Exception('Binary_Bam: truncated')
+        return v
+
+    @staticmethod
+    def _fromV2(data: bytes, archive) -> 'Binary_Bam':
+        if len(data) < 32 or data[:8] != b'BAM V2  ': raise Exception('Binary_Bam: not BAM V1')
+        frameCount = Binary_Bam._fit(_u32(data, 8))
+        cycleCount = Binary_Bam._fit(_u32(data, 12))
+        blockCount = Binary_Bam._fit(_u32(data, 16))
+        frameOfs = _u32(data, 20)
+        cycleOfs = _u32(data, 24)
+        blockOfs = _u32(data, 28)
+        def need(at, n):
+            if at < 0 or n < 0 or at + n > len(data): raise Exception('Binary_Bam: truncated')
+        need(frameOfs, 12 * frameCount)
+        need(cycleOfs, 4 * cycleCount)
+        need(blockOfs, 28 * blockCount)
+        frames = []
+        for i in range(frameCount):
+            o = frameOfs + i * 12
+            frames.append((_u16(data, o), _u16(data, o + 2), _u16(data, o + 8), _u16(data, o + 10)))
+        heads = [(_u16(data, cycleOfs + i * 4), _u16(data, cycleOfs + i * 4 + 2)) for i in range(cycleCount)]
+        blocks = []
+        for i in range(blockCount):
+            o = blockOfs + i * 28
+            page = _u32(data, o)
+            if page >= 100000: raise Exception('Binary_Bam: truncated')
+            blocks.append((page, Binary_Bam._fit(_u32(data, o + 4)), Binary_Bam._fit(_u32(data, o + 8)), Binary_Bam._fit(_u32(data, o + 12)), Binary_Bam._fit(_u32(data, o + 16)), Binary_Bam._fit(_u32(data, o + 20)), Binary_Bam._fit(_u32(data, o + 24))))
+        pages = {}
+        cells = []
+        for w, h, start, count in frames:
+            if w * h * 4 > 2 ** 31 - 1: raise Exception('Binary_Bam: truncated')
+            if start + count > blockCount: raise Exception('Binary_Bam: truncated')
+            rgba = bytearray(w * h * 4)
+            for i in range(count):
+                page, sx, sy, bw, bh, dx, dy = blocks[start + i]
+                if page not in pages: pages[page] = _loadPage(archive, page)
+                Binary_Pvrz.blit(pages[page], sx, sy, bw, bh, rgba, dx, dy, w, h)
+            cells.append((bytes(rgba), w, h, 0.1))
+        anims = []
+        for count, first in heads:
+            if first + count > frameCount: raise Exception('Binary_Bam: truncated')
+            anims.append((str(len(anims)), list(range(first, first + count))))
+        bam = Binary_Bam.__new__(Binary_Bam)
+        bam.frameCount = frameCount
+        bam._sheet = GfxSpriteSheet.pack(cells, anims)
+        return bam
+
     def toSheet(self): return self._sheet
 
-    def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]: return [
-        MetaInfo('Binary_Bam', items = [
-            MetaInfo(f'Frames: {self.frameCount}'),
-        ])
-    ]
+    @property
+    def width(self): return self._sheet.texture.width
+    @property
+    def height(self): return self._sheet.texture.height
+    @property
+    def depth(self): return 1
+    @property
+    def mipMaps(self): return 1
+    @property
+    def texFlags(self): return 0
+
+    # The explorer draws a texture. The sheet is that atlas.
+    def create(self, platform, func):
+        image = self._sheet.texture
+        return func(TextureAsBytes(image.rgba, (TextureFormat.RGBA32, TexturePixel.Unknown), [range(len(image.rgba))]))
+
+    def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]:
+        name = os.path.basename(file.path) if file is not None and file.path else ''
+        return [
+            MetaInfo(None, MetaContent(type = 'Texture', name = name, value = self)),
+            MetaInfo('Binary_Bam', items = [
+                MetaInfo(f'Frames: {self.frameCount}'),
+                MetaInfo(f'Width: {self.width}'),
+                MetaInfo(f'Height: {self.height}'),
+            ]),
+        ]
 
 #endregion
 
@@ -403,6 +511,7 @@ def _sampleBam() -> bytes:
     return bytes(buf)
 
 def _checkBam() -> None:
+    import struct
     bam = Binary_Bam(BinaryReader(BytesIO(_sampleBam())))
     sheet = bam.toSheet()
     assert len(sheet.frames) == 2
@@ -414,10 +523,31 @@ def _checkBam() -> None:
     raw = bytearray(_sampleBam())
     assert int.from_bytes(raw[32:36], 'little') == 1080 | 0x80000000
     raw[35] = 0
-    try: Binary_Bam(BinaryReader(BytesIO(bytes(raw))))
-    except Exception as e:
-        if 'compressed RLE' not in str(e): raise
-    else: raise Exception('compressed BAM did not throw')
+    # color 0, bytes 0,1,1,1 are two zeros then two ones
+    rle = Binary_Bam(BinaryReader(BytesIO(bytes(raw))))
+    rgba = rle.toSheet().texture.rgba
+    assert bytes(rgba[0:8]) == bytes([7, 8, 9, 0, 7, 8, 9, 0])
+    assert bytes(rgba[16:24]) == bytes([255, 0, 0, 255, 255, 0, 0, 255])
+    inner = _sampleBam()
+    wrapped = b'BAMCV1  ' + struct.pack('<I', len(inner)) + zlib.compress(inner)
+    again = Binary_Bam(BinaryReader(BytesIO(wrapped)))
+    assert again.frameCount == 2 and again.toSheet().texture.rgba[0:4] == bytes([7, 8, 9, 0])
+    # one 2x2 frame, one cycle, no data blocks: the sheet is transparent
+    v2 = bytearray(b'BAM V2  ')
+    v2 += struct.pack('<IIIIII', 1, 1, 0, 32, 44, 48)
+    v2 += struct.pack('<HHhhHH', 2, 2, 0, 0, 0, 0)
+    v2 += struct.pack('<HH', 1, 0)
+    sheet = Binary_Bam.read(bytes(v2), None).toSheet()
+    assert len(sheet.frames) == 1 and list(sheet.anims[0].frames) == [0]
+    assert sheet.texture.width == 2 and sheet.texture.height == 2
+    assert sheet.texture.rgba == bytes(16)
+    nodes = bam.getInfoNodes()
+    content = [n.tag for n in nodes if isinstance(n.tag, MetaContent)]
+    assert len(content) == 1 and content[0].type == 'Texture' and content[0].value is bam
+    uploaded = {}
+    bam.create('', lambda x: uploaded.update(bytes = x.bytes, format = x.format) or 1)
+    assert uploaded['format'][0] == TextureFormat.RGBA32
+    assert len(uploaded['bytes']) == bam.width * bam.height * 4 and uploaded['bytes'][7] == 255
 
 def _checkPvrzMos() -> None:
     import struct

@@ -54,7 +54,7 @@ class Binary_Key(ArcBinaryT):
         source.files = files
 
     def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None) -> BytesIO:
-        if isinstance(file.tag, str): return self.readPath(file.tag, file.offset, file.fileSize)
+        if isinstance(file.tag, str): return self.readPath(source, file.tag, file.offset, file.fileSize)
         if isinstance(source.tag, (bytes, bytearray)): return BytesIO(self.slice(source.tag, file.offset, file.fileSize))
         if source.magic == self.BIFC_MAGIC:
             r.seek(0)
@@ -96,17 +96,27 @@ class Binary_Key(ArcBinaryT):
             if map_ is None: map_ = byBif[bif] = {}
             if index not in map_: map_[index] = (resref, resType)
 
-        dir_ = os.path.dirname(source.binPath or '')
         for i, rel in enumerate(bifs):
-            full = os.path.abspath(os.path.normpath(os.path.join(dir_, rel)))
-            if not os.path.isfile(full): continue
-            self.openBif(source, files, full, rel, byBif.get(i, {}))
+            located = self.locateBif(source, rel)
+            if not located: continue
+            stream, tag = located
+            self.openBif(source, files, stream, tag, rel, byBif.get(i, {}))
 
-    def openBif(self, source: BinaryArchive, files: list, full: str, rel: str, map_: dict) -> None:
-        with BinaryReader(open(full, 'rb')) as br:
+    # binPath from the game list is relative to the install root, not the process directory.
+    def locateBif(self, source: BinaryArchive, rel: str):
+        dir_ = os.path.dirname(source.binPath or '')
+        joined = os.path.normpath(os.path.join(dir_, rel)).replace('\\', '/')
+        full = os.path.abspath(joined)
+        if os.path.isfile(full): return open(full, 'rb'), full
+        vfx = source.vfx
+        if vfx and vfx.fileExists(joined): return vfx.open(joined), joined
+        return None
+
+    def openBif(self, source: BinaryArchive, files: list, stream, tag: str, rel: str, map_: dict) -> None:
+        with BinaryReader(stream) as br:
             magic = br.readUInt32()
-            if magic == self.BIFF_MAGIC: self.readBiff(source, br, files, rel, full, map_, False)
-            elif magic == self.BIFC_MAGIC: self.readBifc(source, br, files, rel, full, map_, False)
+            if magic == self.BIFF_MAGIC: self.readBiff(source, br, files, rel, tag, map_, False)
+            elif magic == self.BIFC_MAGIC: self.readBifc(source, br, files, rel, tag, map_, False)
             else: raise Exception(f'Unknown File Type {magic}')
 
     def readBifc(self, source: BinaryArchive, r: BinaryReader, files: list, rel, tagPath, map_, setVersion: bool) -> None:
@@ -155,8 +165,10 @@ class Binary_Key(ArcBinaryT):
             output += chunk[:take]
         return bytes(output)
 
-    def readPath(self, path: str, offset: int, size: int) -> BytesIO:
-        with BinaryReader(open(path, 'rb')) as br:
+    def readPath(self, source: BinaryArchive, path: str, offset: int, size: int) -> BytesIO:
+        stream = open(path, 'rb') if os.path.isfile(path) else source.vfx.open(path) if source.vfx and source.vfx.fileExists(path) else None
+        if stream is None: raise Exception(path)
+        with BinaryReader(stream) as br:
             magic = br.readUInt32()
             if magic == self.BIFC_MAGIC: return BytesIO(self.slice(self.inflateBifc(br), offset, size))
             br.seek(offset)

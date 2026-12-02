@@ -38,7 +38,7 @@ public class Binary_Key : ArcBinary<Binary_Key> {
     }
 
     public override Task<Stream> ReadData(BinaryArchive source, BinaryReader r, FileSource file, object option = default) {
-        if (file.Tag is string path) return Task.FromResult(ReadPath(path, file.Offset, file.FileSize));
+        if (file.Tag is string path) return Task.FromResult(ReadPath(source, path, file.Offset, file.FileSize));
         if (source.Tag is byte[] inflated) return Task.FromResult<Stream>(new MemoryStream(Slice(inflated, file.Offset, file.FileSize)));
         if (source.Magic == BIFC_MAGIC) {
             r.Seek(0);
@@ -84,21 +84,30 @@ public class Binary_Key : ArcBinary<Binary_Key> {
             if (!map.ContainsKey(index)) map[index] = (resref, resType);
         }
 
-        var dir = Path.GetDirectoryName(source.BinPath) ?? "";
         for (var i = 0; i < bifs.Count; i++) {
             var rel = bifs[i];
-            var full = Path.GetFullPath(Path.Combine(dir, rel));
-            if (!File.Exists(full)) continue;
+            if (!TryLocateBif(source, rel, out var stream, out var tag)) continue;
             if (!byBif.TryGetValue(i, out var map)) map = new Dictionary<int, (string, ushort)>();
-            OpenBif(source, files, full, rel, map);
+            using (stream) OpenBif(source, files, stream, tag, rel, map);
         }
     }
 
-    static void OpenBif(BinaryArchive source, List<FileSource> files, string full, string rel, Dictionary<int, (string resref, ushort type)> map) {
-        using var br = new BinaryReader(File.OpenRead(full));
+    // BinPath from the game list is relative to the install root, not the process directory.
+    static bool TryLocateBif(BinaryArchive source, string rel, out Stream stream, out string tag) {
+        var dir = Path.GetDirectoryName(source.BinPath) ?? "";
+        var joined = Path.Combine(dir, rel).Replace('\\', '/');
+        var full = Path.GetFullPath(joined);
+        if (File.Exists(full)) { stream = File.OpenRead(full); tag = full; return true; }
+        stream = source.Vfx?.Open(joined, null);
+        tag = joined;
+        return stream != null;
+    }
+
+    static void OpenBif(BinaryArchive source, List<FileSource> files, Stream stream, string tag, string rel, Dictionary<int, (string resref, ushort type)> map) {
+        using var br = new BinaryReader(stream);
         var magic = br.ReadUInt32();
-        if (magic == BIFF_MAGIC) ReadBiff(source, br, files, rel, full, map, false);
-        else if (magic == BIFC_MAGIC) ReadBifc(source, br, files, rel, full, map, false);
+        if (magic == BIFF_MAGIC) ReadBiff(source, br, files, rel, tag, map, false);
+        else if (magic == BIFC_MAGIC) ReadBifc(source, br, files, rel, tag, map, false);
         else throw new FormatException($"Unknown File Type {magic}");
     }
 
@@ -165,8 +174,9 @@ public class Binary_Key : ArcBinary<Binary_Key> {
         return output;
     }
 
-    static Stream ReadPath(string path, long offset, long size) {
-        using var br = new BinaryReader(File.OpenRead(path));
+    static Stream ReadPath(BinaryArchive source, string path, long offset, long size) {
+        var stream = File.Exists(path) ? File.OpenRead(path) : source.Vfx?.Open(path, null) ?? throw new FileNotFoundException(path);
+        using var br = new BinaryReader(stream);
         var magic = br.ReadUInt32();
         if (magic == BIFC_MAGIC) return new MemoryStream(Slice(InflateBifc(br), offset, size));
         br.Seek(offset);

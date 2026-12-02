@@ -11,22 +11,80 @@ namespace GameX.Beamdog.Formats.Infinity;
 // PST irongolm.bif GLOW3 frame 0 is 10 00 10 00 08 00 08 00 2A 04 00 00: 16x16, data offset 0x42A, bit 31 clear, 98 payload bytes. Header byte 0x0B is 0.
 // pillar.bif BONE has the same 0 and a clear bit 31, and its payload length equals width*height with no 0 byte, so that byte is the RLE color, not "0 means uncompressed".
 // 668 of 669 PST V1 BAMs store 0 there; one stores 28. Uncompressed is bit 31 set: irongolm.bif entry 1 frame 0 is 96 00 96 00 01 00 01 00 E0 05 00 80 (0x800005E0), 32 frames, 720000 pixels, file 721504.
-// Bit 31 clear is RLE and is not decoded. Cycles follow the frames as uint16 count plus uint16 lookup start. GLOW3 at file+36 is 01 00 00 00 and the lookup at 1064 is 00 00. BONE's lookup is 32 bytes for 16 uint16 indexes.
+// Bit 31 clear is RLE: a byte other than the header color is one pixel, and that color followed by x is (x+1) copies. A run past the frame or a short read is truncated. BAMC V1 is BAMCV1  , a uint32 size, and a zlib stream of a BAM. Cycles follow the frames as uint16 count plus uint16 lookup start. GLOW3 at file+36 is 01 00 00 00 and the lookup at 1064 is 00 00. BONE's lookup is 32 bytes for 16 uint16 indexes.
+// BAM V2 is BAM V2  . A frame is width, height, center, then a run of 28-byte blocks: PVRZ page, source x/y, width, height, target x/y. The page is MOS####.PVRZ. A cycle is a contiguous run of frames. https://gibberlings3.github.io/iesdp/file_formats/ie_formats/bam_v2.htm
 
 #region Binary_Bam
 
-public class Binary_Bam : IHaveMetaInfo {
-    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) => Task.FromResult<object>(new Binary_Bam(r));
+public class Binary_Bam : IHaveMetaInfo, ITexture {
+    public static async Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Bam: truncated");
+        return await Read(data, s);
+    }
+
+    public static async Task<Binary_Bam> Read(byte[] data, Archive archive) {
+        while (data != null && data.Length >= 8 && Encoding.ASCII.GetString(data, 0, 8) == "BAMCV1  ") {
+            if (data.Length < 12) throw new FormatException("Binary_Bam: truncated");
+            var size = (long)data[8] | ((long)data[9] << 8) | ((long)data[10] << 16) | ((long)data[11] << 24);
+            if (size < 0 || size > int.MaxValue) throw new FormatException("Binary_Bam: zlib");
+            var payload = new byte[data.Length - 12];
+            Buffer.BlockCopy(data, 12, payload, 0, payload.Length);
+            data = Binary_Pvrz.Inflate(payload, (int)size, "Binary_Bam: zlib");
+        }
+        if (data == null || data.Length < 8) throw new FormatException("Binary_Bam: truncated");
+        if (Encoding.ASCII.GetString(data, 0, 8) == "BAM V2  ") return await FromV2(data, archive);
+        return new Binary_Bam(new BinaryReader(new MemoryStream(data)));
+    }
 
     public readonly int FrameCount;
     readonly GfxSpriteSheet _sheet;
     public GfxSpriteSheet ToSheet() => _sheet;
+    public int Width => _sheet.Texture.Width;
+    public int Height => _sheet.Texture.Height;
+    public int Depth => 1;
+    public int MipMaps => 1;
+    public TextureFlags TexFlags => 0;
+
+    // The explorer draws a texture. The sheet is that atlas.
+    public T Create<T>(string platform, Func<object, T> func) {
+        var image = (GfxSpriteImage)_sheet.Texture;
+        return func(new TextureAsBytes(image.Rgba, (TextureFormat.RGBA32, TexturePixel.Unknown), new[] { 0..image.Rgba.Length }));
+    }
+
+    static byte[] ReadRle(BinaryReader r, int n, byte color) {
+        var idx = new byte[n];
+        var i = 0;
+        while (i < n) {
+            if (r.BaseStream.Position >= r.BaseStream.Length) throw new FormatException("Binary_Bam: truncated");
+            var b = r.ReadByte();
+            if (b != color) { idx[i++] = b; continue; }
+            if (r.BaseStream.Position >= r.BaseStream.Length) throw new FormatException("Binary_Bam: truncated");
+            var run = r.ReadByte() + 1;
+            if (i + run > n) throw new FormatException("Binary_Bam: truncated");
+            for (var k = 0; k < run; k++) idx[i++] = color;
+        }
+        return idx;
+    }
 
     public Binary_Bam(BinaryReader r) {
         var sigBytes = r.ReadBytes(8);
         if (sigBytes.Length != 8) throw new FormatException("Binary_Bam: truncated");
         var sig = Encoding.ASCII.GetString(sigBytes);
-        if (sig == "BAMCV1  ") throw new FormatException("Binary_Bam: compressed BAMC");
+        while (sig == "BAMCV1  ") {
+            var size32 = r.ReadUInt32();
+            if (size32 > int.MaxValue) throw new FormatException("Binary_Bam: zlib");
+            var left = r.BaseStream.Length - r.BaseStream.Position;
+            if (left < 0 || left > int.MaxValue) throw new FormatException("Binary_Bam: truncated");
+            var data = r.ReadBytes((int)left);
+            if (data.Length != left) throw new FormatException("Binary_Bam: truncated");
+            var raw = Binary_Pvrz.Inflate(data, (int)size32, "Binary_Bam: zlib");
+            r = new BinaryReader(new MemoryStream(raw));
+            sigBytes = r.ReadBytes(8);
+            if (sigBytes.Length != 8) throw new FormatException("Binary_Bam: truncated");
+            sig = Encoding.ASCII.GetString(sigBytes);
+        }
         if (sig != "BAM V1  ") throw new FormatException("Binary_Bam: not BAM V1");
         FrameCount = r.ReadUInt16();
         var cycleCount = r.ReadByte();
@@ -57,14 +115,20 @@ public class Binary_Bam : IHaveMetaInfo {
 
         var cells = new List<(byte[] rgba, int width, int height, float duration)>(FrameCount);
         foreach (var (w, h, data) in frames) {
-            if ((data & 0x80000000) == 0) throw new FormatException($"Binary_Bam: compressed RLE (color {rleColor})");
             var n = (long)w * h;
             if (n > int.MaxValue) throw new FormatException("Binary_Bam: truncated");
             var at = (long)(data & 0x7FFFFFFFu);
-            Need(at, n);
-            r.Seek(at);
-            var idx = r.ReadBytes((int)n);
-            if (idx.Length != n) throw new FormatException("Binary_Bam: truncated");
+            byte[] idx;
+            if ((data & 0x80000000) != 0) {
+                Need(at, n);
+                r.Seek(at);
+                idx = r.ReadBytes((int)n);
+                if (idx.Length != n) throw new FormatException("Binary_Bam: truncated");
+            } else {
+                if (at > len) throw new FormatException("Binary_Bam: truncated");
+                r.Seek(at);
+                idx = ReadRle(r, (int)n, rleColor);
+            }
             var rgba = new byte[idx.Length * 4];
             for (var i = 0; i < idx.Length; i++) {
                 var p = idx[i];
@@ -90,10 +154,77 @@ public class Binary_Bam : IHaveMetaInfo {
         _sheet = GfxSpriteSheet.Pack(cells, anims);
     }
 
+    Binary_Bam(int frameCount, GfxSpriteSheet sheet) {
+        FrameCount = frameCount;
+        _sheet = sheet;
+    }
+
+    static int Fit(uint v) { if (v > int.MaxValue) throw new FormatException("Binary_Bam: truncated"); return (int)v; }
+
+    static async Task<Binary_Bam> FromV2(byte[] data, Archive archive) {
+        using var r = new BinaryReader(new MemoryStream(data));
+        var sig = Encoding.ASCII.GetString(r.ReadBytes(8));
+        if (sig != "BAM V2  ") throw new FormatException("Binary_Bam: not BAM V1");
+        var frameCount = Fit(r.ReadUInt32());
+        var cycleCount = Fit(r.ReadUInt32());
+        var blockCount = Fit(r.ReadUInt32());
+        var frameOfs = r.ReadUInt32();
+        var cycleOfs = r.ReadUInt32();
+        var blockOfs = r.ReadUInt32();
+        var len = r.BaseStream.Length;
+        void Need(long at, long n) { if (at < 0 || n < 0 || at + n > len) throw new FormatException("Binary_Bam: truncated"); }
+        Need(frameOfs, 12L * frameCount);
+        Need(cycleOfs, 4L * cycleCount);
+        Need(blockOfs, 28L * blockCount);
+        r.BaseStream.Position = frameOfs;
+        var frames = new (int w, int h, int start, int count)[frameCount];
+        for (var i = 0; i < frameCount; i++) {
+            var w = r.ReadUInt16();
+            var h = r.ReadUInt16();
+            _ = r.ReadInt16();
+            _ = r.ReadInt16();
+            frames[i] = (w, h, r.ReadUInt16(), r.ReadUInt16());
+        }
+        r.BaseStream.Position = cycleOfs;
+        var heads = new (int count, int first)[cycleCount];
+        for (var i = 0; i < cycleCount; i++) heads[i] = (r.ReadUInt16(), r.ReadUInt16());
+        r.BaseStream.Position = blockOfs;
+        var blocks = new (int page, int sx, int sy, int w, int h, int dx, int dy)[blockCount];
+        for (var i = 0; i < blockCount; i++) {
+            var page = r.ReadUInt32();
+            if (page >= 100000) throw new FormatException("Binary_Bam: truncated");
+            blocks[i] = ((int)page, Fit(r.ReadUInt32()), Fit(r.ReadUInt32()), Fit(r.ReadUInt32()), Fit(r.ReadUInt32()), Fit(r.ReadUInt32()), Fit(r.ReadUInt32()));
+        }
+        var pages = new Dictionary<int, Binary_Pvrz>();
+        var cells = new List<(byte[] rgba, int width, int height, float duration)>(frameCount);
+        foreach (var (w, h, start, count) in frames) {
+            if ((long)w * h * 4 > int.MaxValue) throw new FormatException("Binary_Bam: truncated");
+            if ((long)start + count > blockCount) throw new FormatException("Binary_Bam: truncated");
+            var rgba = new byte[w * h * 4];
+            for (var i = 0; i < count; i++) {
+                var b = blocks[start + i];
+                if (!pages.TryGetValue(b.page, out var page)) pages[b.page] = page = await Binary_Mos.LoadPage(archive, b.page);
+                Binary_Pvrz.Blit(page, b.sx, b.sy, b.w, b.h, rgba, b.dx, b.dy, w, h);
+            }
+            cells.Add((rgba, w, h, 0.1f));
+        }
+        var anims = new List<(string name, int[] frames)>();
+        foreach (var (count, first) in heads) {
+            if ((long)first + count > frameCount) throw new FormatException("Binary_Bam: truncated");
+            var idx = new int[count];
+            for (var k = 0; k < count; k++) idx[k] = first + k;
+            anims.Add(($"{anims.Count}", idx));
+        }
+        return new Binary_Bam(frameCount, GfxSpriteSheet.Pack(cells, anims));
+    }
+
     List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) => [
+        new(null, new MetaContent { Type = "Texture", Name = Path.GetFileName(file.Path), Value = this }),
         new("Binary_Bam", items: [
             new($"Frames: {FrameCount}"),
-        ])
+            new($"Width: {Width}"),
+            new($"Height: {Height}"),
+        ]),
     ];
 }
 
@@ -418,7 +549,7 @@ public class Binary_Mos : IHaveMetaInfo, ITexture {
         return Compose((int)width, (int)height, blocks, pages);
     }
 
-    static async Task<Binary_Pvrz> LoadPage(Archive archive, int page) {
+    internal static async Task<Binary_Pvrz> LoadPage(Archive archive, int page) {
         var name = $"MOS{page:0000}.pvrz";
         if (archive is not BinaryArchive arc || arc.Files == null) throw new FormatException($"Binary_Mos: {name}");
         FileSource hit = null;

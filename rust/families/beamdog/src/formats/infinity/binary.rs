@@ -1,9 +1,10 @@
 // PORT-SOURCE: Families/GameX.Beamdog/Formats/Infinity/Binary.cs
-// PORT-SHA: 58ebaf1e6ae29981
+// PORT-SHA: b235c3a4a78b5bab
 // PORT-STATUS: done
 //
 // Binary_Bam, Binary_Pvrz, and Binary_Mos. The archive readers stay in formats/binary.rs.
-// A BAM frame with bit 31 clear is RLE and is not decoded.
+// A BAM frame with bit 31 clear is RLE. BAMC V1 is a uint32 size and a zlib stream of a BAM.
+// BAM V2 frames are runs of PVRZ blocks. A cycle is a contiguous run of frames.
 
 use std::any::Any;
 use std::collections::HashMap;
@@ -12,30 +13,129 @@ use std::sync::{Arc, Weak};
 use gamex::binary::{Archive, Stream, Task};
 use gamex::meta::{FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager, Tag};
 use gamex_uncore::formats::compression::Compression;
-use openx_gfx::gfx::{AnyArc, GfxSpriteSheet, ITexture, TextureAsBytes};
+use openx_gfx::gfx::{AnyArc, GfxSpriteImage, GfxSpriteSheet, ITexture, TextureAsBytes};
 use openx_gfx::gfx_texture::{TextureFlags, TextureFormat, TexturePixel};
 use crate::formats::binary::{lenOf, readExact, readI16, readU16, readU32, readU8, seekTo};
 
 // PST irongolm.bif GLOW3 frame 0 is 10 00 10 00 08 00 08 00 2A 04 00 00: 16x16, data offset 0x42A, bit 31 clear, 98 payload bytes. Header byte 0x0B is 0.
 // pillar.bif BONE has the same 0 and a clear bit 31, and its payload length equals width*height with no 0 byte, so that byte is the RLE color, not "0 means uncompressed".
 // 668 of 669 PST V1 BAMs store 0 there; one stores 28. Uncompressed is bit 31 set: irongolm.bif entry 1 frame 0 is 96 00 96 00 01 00 01 00 E0 05 00 80 (0x800005E0), 32 frames, 720000 pixels, file 721504.
-// Bit 31 clear is RLE and is not decoded. Cycles follow the frames as uint16 count plus uint16 lookup start. GLOW3 at file+36 is 01 00 00 00 and the lookup at 1064 is 00 00. BONE's lookup is 32 bytes for 16 uint16 indexes.
+// Bit 31 clear is RLE: a byte other than the header color is one pixel, and that color followed by x is (x+1) copies. A run past the frame or a short read is truncated. BAMC V1 is BAMCV1  , a uint32 size, and a zlib stream of a BAM. Cycles follow the frames as uint16 count plus uint16 lookup start. GLOW3 at file+36 is 01 00 00 00 and the lookup at 1064 is 00 00. BONE's lookup is 32 bytes for 16 uint16 indexes.
+// BAM V2 is BAM V2  . A frame is width, height, center, then a run of 28-byte blocks: PVRZ page, source x/y, width, height, target x/y. The page is MOS####.PVRZ. A cycle is a contiguous run of frames. https://gibberlings3.github.io/iesdp/file_formats/ie_formats/bam_v2.htm
 
 // #region Binary_Bam
 
 pub struct Binary_Bam {
     frames: usize,
     sheet: GfxSpriteSheet,
+    me: Weak<Binary_Bam>,
 }
 
 impl Binary_Bam {
-    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
-        Box::pin(async move { Ok(Tag::Info(Arc::new(Self::new(r)?))) })
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let mut data = Vec::new();
+            r.read_to_end(&mut data).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated"))?;
+            Ok(arcInfo(Self::read(&data, s).await?, |m| &mut m.me))
+        })
+    }
+
+    pub async fn read(data: &[u8], archive: &dyn Archive) -> io::Result<Self> {
+        let mut owned = data.to_vec();
+        loop {
+            if owned.len() < 8 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")); }
+            if &owned[..8] != b"BAMCV1  " { break; }
+            if owned.len() < 12 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")); }
+            let size = u32::from_le_bytes(owned[8..12].try_into().unwrap());
+            if size > i32::MAX as u32 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: zlib")); }
+            owned = inflate(&owned[12..], size as i32, "Binary_Bam: zlib")?;
+        }
+        if owned.len() >= 8 && &owned[..8] == b"BAM V2  " { return Self::fromV2(&owned, archive).await; }
+        Self::new(&mut Cursor::new(owned))
+    }
+
+    async fn fromV2(data: &[u8], archive: &dyn Archive) -> io::Result<Self> {
+        if data.len() < 32 || &data[..8] != b"BAM V2  " { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: not BAM V1")); }
+        let mut r = Cursor::new(data);
+        let _sig = readExact(&mut r, 8)?;
+        let frameCount = fitI32(readU32(&mut r)?, "Binary_Bam: truncated")?;
+        let cycleCount = fitI32(readU32(&mut r)?, "Binary_Bam: truncated")?;
+        let blockCount = fitI32(readU32(&mut r)?, "Binary_Bam: truncated")?;
+        let frameOfs = readU32(&mut r)? as u64;
+        let cycleOfs = readU32(&mut r)? as u64;
+        let blockOfs = readU32(&mut r)? as u64;
+        let len = data.len() as u64;
+        fn need(len: u64, at: u64, n: u64) -> io::Result<()> {
+            match at.checked_add(n) {
+                Some(end) if end <= len => Ok(()),
+                _ => Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")),
+            }
+        }
+        need(len, frameOfs, frameCount as u64 * 12)?;
+        need(len, cycleOfs, cycleCount as u64 * 4)?;
+        need(len, blockOfs, blockCount as u64 * 28)?;
+        seekTo(&mut r, frameOfs)?;
+        let mut frames = Vec::with_capacity(frameCount as usize);
+        for _ in 0..frameCount {
+            let w = readU16(&mut r)?;
+            let h = readU16(&mut r)?;
+            let _cx = readI16(&mut r)?;
+            let _cy = readI16(&mut r)?;
+            frames.push((w, h, readU16(&mut r)?, readU16(&mut r)?));
+        }
+        seekTo(&mut r, cycleOfs)?;
+        let mut heads = Vec::with_capacity(cycleCount as usize);
+        for _ in 0..cycleCount { heads.push((readU16(&mut r)?, readU16(&mut r)?)); }
+        seekTo(&mut r, blockOfs)?;
+        let mut blocks = Vec::with_capacity(blockCount as usize);
+        for _ in 0..blockCount {
+            let page = readU32(&mut r)?;
+            if page >= 100000 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")); }
+            blocks.push((
+                page as i32,
+                fitI32(readU32(&mut r)?, "Binary_Bam: truncated")?,
+                fitI32(readU32(&mut r)?, "Binary_Bam: truncated")?,
+                fitI32(readU32(&mut r)?, "Binary_Bam: truncated")?,
+                fitI32(readU32(&mut r)?, "Binary_Bam: truncated")?,
+                fitI32(readU32(&mut r)?, "Binary_Bam: truncated")?,
+                fitI32(readU32(&mut r)?, "Binary_Bam: truncated")?,
+            ));
+        }
+        let mut pages = HashMap::new();
+        let mut cells = Vec::with_capacity(frameCount as usize);
+        for (w, h, start, count) in frames {
+            let pixels = (w as u64).checked_mul(h as u64).and_then(|n| n.checked_mul(4)).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated"))?;
+            if pixels > i32::MAX as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")); }
+            if start as u64 + count as u64 > blockCount as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")); }
+            let mut rgba = vec![0u8; pixels as usize];
+            for i in 0..count {
+                let b = blocks[start as usize + i as usize];
+                if !pages.contains_key(&b.0) { pages.insert(b.0, loadPage(archive, b.0).await?); }
+                let page = pages.get(&b.0).unwrap();
+                Binary_Pvrz::blit(page, b.1, b.2, b.3, b.4, &mut rgba, b.5, b.6, w as i32, h as i32)?;
+            }
+            cells.push((rgba, w as i32, h as i32, 0.1f32));
+        }
+        let mut anims = Vec::new();
+        for (count, first) in heads {
+            if first as u64 + count as u64 > frameCount as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")); }
+            let idx = (0..count).map(|k| first as i32 + k as i32).collect();
+            anims.push((anims.len().to_string(), idx));
+        }
+        let sheet = GfxSpriteSheet::pack(&cells, &anims);
+        Ok(Self { frames: frameCount as usize, sheet, me: Weak::new() })
     }
 
     pub fn new<R: Read + Seek + ?Sized>(r: &mut R) -> io::Result<Self> {
         let sig = readExact(r, 8)?;
-        if sig == b"BAMCV1  " { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: compressed BAMC")); }
+        if sig == b"BAMCV1  " {
+            let size32 = readU32(r)?;
+            if size32 > i32::MAX as u32 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: zlib")); }
+            let mut payload = Vec::new();
+            r.read_to_end(&mut payload).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated"))?;
+            let raw = inflate(&payload, size32 as i32, "Binary_Bam: zlib")?;
+            return Self::new(&mut Cursor::new(raw));
+        }
         if sig != b"BAM V1  " { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: not BAM V1")); }
         let frameCount = readU16(r)? as usize;
         let cycleCount = readU8(r)? as usize;
@@ -67,12 +167,18 @@ impl Binary_Bam {
         let pal = readExact(r, 1024)?;
         let mut cells = Vec::with_capacity(frameCount);
         for (w, h, data) in frames {
-            if data & 0x80000000 == 0 { return Err(Error::new(ErrorKind::InvalidData, format!("Binary_Bam: compressed RLE (color {rleColor})"))); }
-            let n = (w as u64) * (h as u64);
+            let n = (w as u64).checked_mul(h as u64).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated"))?;
+            if n > i32::MAX as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")); }
             let at = (data & 0x7FFFFFFF) as u64;
-            need(len, at, n)?;
-            seekTo(r, at)?;
-            let idx = readExact(r, n as usize)?;
+            let idx = if data & 0x80000000 != 0 {
+                need(len, at, n)?;
+                seekTo(r, at)?;
+                readExact(r, n as usize)?
+            } else {
+                if at > len { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")); }
+                seekTo(r, at)?;
+                readBamRle(r, n as usize, rleColor)?
+            };
             let mut rgba = vec![0u8; idx.len() * 4];
             for (i, p) in idx.into_iter().enumerate() {
                 let o = p as usize * 4;
@@ -94,19 +200,72 @@ impl Binary_Bam {
             }
         }
         let sheet = GfxSpriteSheet::pack(&cells, &anims);
-        Ok(Self { frames: frameCount, sheet })
+        Ok(Self { frames: frameCount, sheet, me: Weak::new() })
     }
 
     pub fn toSheet(&self) -> &GfxSpriteSheet { &self.sheet }
 }
 
+impl ITexture for Binary_Bam {
+    fn width(&self) -> i32 { self.sheet.texture.width() }
+    fn height(&self) -> i32 { self.sheet.texture.height() }
+    fn depth(&self) -> i32 { 1 }
+    fn mipMaps(&self) -> i32 { 1 }
+    fn texFlags(&self) -> TextureFlags { TextureFlags::empty() }
+    // The explorer draws a texture. The sheet is that atlas.
+    fn create(&self, _platform: &str, func: &mut dyn FnMut(&dyn Any)) -> io::Result<()> {
+        let mut rgba = Vec::new();
+        self.sheet.texture.create("", &mut |any| {
+            if let Some(img) = any.downcast_ref::<GfxSpriteImage>() { rgba = img.rgba.clone(); }
+        })?;
+        let spans = vec![0..rgba.len()];
+        let packed = TextureAsBytes {
+            bytes: rgba,
+            format: Arc::new((TextureFormat::RGBA32, TexturePixel::Unknown)) as AnyArc,
+            spans,
+        };
+        func(&packed);
+        Ok(())
+    }
+}
+
 impl IHaveMetaInfo for Binary_Bam {
-    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
-        vec![MetaInfo::new(Some(format!("Frames: {}", self.frames)), Tag::None, vec![], false)]
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let name = match file {
+            Some(f) => f.path.rsplit(['\\', '/']).next().unwrap_or("").to_string(),
+            None => String::new(),
+        };
+        vec![
+            MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent {
+                type_: "Texture".into(),
+                name,
+                value: thisTexture(&self.me),
+                ..Default::default()
+            })), vec![], false),
+            MetaInfo::new(Some("Binary_Bam".into()), Tag::None, vec![
+                metaLine(format!("Frames: {}", self.frames)),
+                metaLine(format!("Width: {}", self.width())),
+                metaLine(format!("Height: {}", self.height())),
+            ], false),
+        ]
     }
 }
 
 // #endregion
+
+fn readBamRle<R: Read + ?Sized>(r: &mut R, n: usize, color: u8) -> io::Result<Vec<u8>> {
+    let mut idx = vec![0u8; n];
+    let mut i = 0;
+    while i < n {
+        let b = readU8(r).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated"))?;
+        if b != color { idx[i] = b; i += 1; continue; }
+        let x = readU8(r).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated"))?;
+        let run = x as usize + 1;
+        if i + run > n { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")); }
+        for _ in 0..run { idx[i] = color; i += 1; }
+    }
+    Ok(idx)
+}
 
 fn arcInfo<T: IHaveMetaInfo + 'static>(mut value: T, me: fn(&mut T) -> &mut Weak<T>) -> Tag {
     Tag::Info(Arc::new_cyclic(|w| { *me(&mut value) = w.clone(); value }))
@@ -589,16 +748,63 @@ mod bamTests {
     }
 
     #[test]
-    fn compressedBamThrows() {
+    fn rleBamToSheet() {
         let mut raw = sampleBam();
         let off = u32::from_le_bytes(raw[32..36].try_into().unwrap());
         assert_eq!(off, 1080 | 0x80000000);
-        raw[35] = 0; // bit 31 of frame 0's data offset
+        raw[35] = 0; // bit 31 of frame 0's data offset. color 0, bytes 0,1,1,1 are two zeros then two ones
         let mut cursor = Cursor::new(raw);
-        match Binary_Bam::new(&mut cursor) {
-            Err(err) => assert!(err.to_string().contains("compressed RLE"), "{err}"),
-            Ok(_) => panic!("compressed BAM did not throw"),
+        let bam = Binary_Bam::new(&mut cursor).unwrap();
+        let rgba = rgbaOf(bam.toSheet());
+        assert_eq!(&rgba[0..8], &[7, 8, 9, 0, 7, 8, 9, 0]);
+        assert_eq!(&rgba[16..24], &[255, 0, 0, 255, 255, 0, 0, 255]);
+    }
+
+    fn zlibStore(data: &[u8]) -> Vec<u8> {
+        let mut o = Vec::new();
+        o.extend_from_slice(&[0x78, 0x01, 0x01]);
+        let n = data.len() as u16;
+        o.extend_from_slice(&n.to_le_bytes());
+        o.extend_from_slice(&(!n).to_le_bytes());
+        o.extend_from_slice(data);
+        let (mut a, mut b) = (1u32, 0u32);
+        for &byte in data {
+            a = (a + byte as u32) % 65521;
+            b = (b + a) % 65521;
         }
+        o.extend_from_slice(&((b << 16) | a).to_be_bytes());
+        o
+    }
+
+    #[test]
+    fn bamcWrapsV1() {
+        let inner = sampleBam();
+        let mut wrapped = b"BAMCV1  ".to_vec();
+        wrapped.extend_from_slice(&(inner.len() as u32).to_le_bytes());
+        wrapped.extend_from_slice(&zlibStore(&inner));
+        let mut cursor = Cursor::new(wrapped);
+        let bam = Binary_Bam::new(&mut cursor).unwrap();
+        assert_eq!(bam.frames, 2);
+        let rgba = rgbaOf(bam.toSheet());
+        assert_eq!(&rgba[0..4], &[7, 8, 9, 0]);
+    }
+
+    #[test]
+    fn bamV2EmptyFrame() {
+        let mut b = b"BAM V2  ".to_vec();
+        putU32(&mut b, 1);
+        putU32(&mut b, 1);
+        putU32(&mut b, 0);
+        putU32(&mut b, 32);
+        putU32(&mut b, 44);
+        putU32(&mut b, 48);
+        putU16(&mut b, 2); putU16(&mut b, 2); putU16(&mut b, 0); putU16(&mut b, 0); putU16(&mut b, 0); putU16(&mut b, 0);
+        putU16(&mut b, 1); putU16(&mut b, 0);
+        let empty = <dyn Archive>::empty();
+        let bam = gamex::binary::getResult(Binary_Bam::read(&b, empty.as_ref())).unwrap();
+        assert_eq!(bam.frames, 1);
+        assert_eq!(bam.toSheet().anims[0].frames, vec![0]);
+        assert_eq!(rgbaOf(bam.toSheet()), vec![0u8; 16]);
     }
 }
 

@@ -39,6 +39,7 @@
       "date": "2013-01-16",
       "engine": "Infinity",
       "arcExt": ".key",
+      "searchBy": "Arc",
       "dlc": {
         "SoD": {
           "name": "Siege of Dragonspear",
@@ -82,6 +83,7 @@
       "date": "2014-10-30",
       "engine": "Infinity",
       "arcExt": ".key",
+      "searchBy": "Arc",
       "files": {
         "key": [
           "Steam:321800",
@@ -101,6 +103,7 @@
       "date": "2017-04-11",
       "engine": "Infinity",
       "arcExt": ".key",
+      "searchBy": "Arc",
       "files": {
         "key": [
           "Steam:466300",

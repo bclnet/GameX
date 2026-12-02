@@ -2,10 +2,11 @@ from __future__ import annotations
 import os
 from openx.core import _pathExtension
 from gamex import Archive, BinaryArchive, ITransformAsset
-from gamex.families.Beamdog.formats.binary import Binary_Asar, Binary_Dat, Binary_Key, Binary_Mod, Binary_Tar
+from gamex.families.Beamdog.formats.binary import Binary_Asar, Binary_Dat, Binary_Mod, Binary_Tar
 from gamex.families.Beamdog.formats.infinity.binary import Binary_Bam, Binary_Mos, Binary_Pvrz
 from gamex.families.Uncore.formats.binary import Binary_Txt
-from gamex.families.Bioware.formats.binary import Binary_Aurora
+from gamex.families.Bioware.formats.aurora.binary import Binary_Aurora
+from gamex.families.Bioware.formats.binary import Binary_Key
 from gamex.families.Epic.formats.binary import Binary_Pck
 from gamex.families.GameX_Epic import EpicArchive
 from gamex.families.GameX_Uncore import UncoreArchive

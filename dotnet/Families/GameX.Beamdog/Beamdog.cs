@@ -32,8 +32,8 @@ public class BeamdogArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
     static ArcBinary GetArcBinary(FamilyGame game, string extension)
         => (game.Engine.n, extension) switch {
             ("Unreal", _) => Epic.Formats.Binary_Pck.Current,
-            ("Infinity", ".key" or ".bif") => Binary_Key.Current,
-            ("Aurora", ".key" or ".bif") => GameX.Bioware.Formats.Binary_Aurora.Current,
+            ("Infinity", ".key" or ".bif") => GameX.Bioware.Formats.Binary_Key.Current,
+            ("Aurora", ".key" or ".bif") => GameX.Bioware.Formats.Aurora.Binary_Aurora.Current,
             ("Electron", ".asar") => Binary_Asar.Current,
             (_, ".tar") => Binary_Tar.Current,
             (_, ".dat") => Binary_Dat.Current,

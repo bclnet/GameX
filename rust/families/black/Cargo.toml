@@ -10,6 +10,7 @@ workspace = true
 
 [dependencies]
 gamex = { path = "../../core/gamex" }
+gamex-bioware = { path = "../../families/bioware" }
 gamex-uncore = { path = "../../families/uncore" }
 openx-gfx = { path = "../../../OpenX/rust/gfx/gfx" }
 openx-poly = { path = "../../../OpenX/rust/core/poly" }

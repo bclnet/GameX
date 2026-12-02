@@ -73,6 +73,7 @@ todo	0	d82d2122676598a2	Families/GameX.Bethesda.Platform/Formats/Unity/NifObject
 todo	0	8c038ec00c6ddb82	Families/GameX.Bethesda.Platform/Platforms/Stride/StrideObjectBuilder.cs	families/bethesda-platform/src/platforms/stride/stride_object_builder.rs	gamex-bethesda-platform
 todo	0	00b1c04ae5b31b3e	Families/GameX.Bethesda.Platform/Platforms/Unity/UnityObjectBuilder.cs	families/bethesda-platform/src/platforms/unity/unity_object_builder.rs	gamex-bethesda-platform
 todo	36	97d80253b9dba2a1	Families/GameX.Bioware/Bioware.cs	families/bioware/src/bioware.rs	gamex-bioware
+partial	330	d34164d4dec63eb1	Families/GameX.Bioware/Formats/Aurora/Binary.cs	families/bioware/src/formats/aurora/binary.rs	gamex-bioware
 todo	27	406137879a6d7e97	Families/GameX.Black/Black.cs	families/black/src/black.rs	gamex-black
 partial	282	cd25c08484104a77	Families/GameX.Black/Formats/Binary.cs	families/black/src/formats/binary.rs	gamex-black
 todo	45	80754d4b11743017	Families/GameX.Blizzard/Blizzard.cs	families/blizzard/src/blizzard.rs	gamex-blizzard

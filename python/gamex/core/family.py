@@ -53,6 +53,13 @@ def parseEngine(value: str) -> (str, str):
     return (p[0], None if len(p) < 2 else p[1])
 # end::parseEngine[]
 
+# C# Enum.TryParse<SearchBy>(value, ignoreCase: true). A miss is "Unknown option".
+def parseSearchBy(value: str) -> SearchBy:
+    name = value if isinstance(value, str) else ''
+    for s in SearchBy:
+        if s.name.lower() == name.lower(): return s
+    raise Exception(f'Unknown option: {value}')
+
 # create FamilySample
 @staticmethod
 def createFamilySample(path: str, loader: callable) -> FamilySample:
@@ -409,7 +416,7 @@ class FamilyGame:
             # interface
             self.clientType = _value(elem, 'clientType', dgame.clientType)
             self.vfxType = _value(elem, 'vfxType', dgame.vfxType)
-            self.searchBy = _value(elem, 'searchBy', dgame.searchBy)
+            self.searchBy = _valueF(elem, 'searchBy', parseSearchBy, dgame.searchBy)
             self.archiveType = _value(elem, 'archiveType', dgame.archiveType)
             self.arcExts = _list(elem, 'arcExt', dgame.arcExts) 
             # related

@@ -4,8 +4,8 @@
 //
 // PARTIAL PORT: engine `Unreal` dispatches to Epic, the same switch as Arkane.
 // `getArcBinary` returns `Binary_Pck` for that engine. `Binary_Pck` lists an
-// UnrealPak v11; a file with no pak magic still fails in `UPackage`. Infinity `.key` / `.bif` is `Binary_Key`. Aurora `.key` / `.bif`
-// is Bioware `Binary_Aurora`. Electron `.asar` is `Binary_Asar`. `.tar` is
+// UnrealPak v11; a file with no pak magic still fails in `UPackage`. Infinity `.key` / `.bif` is Bioware `Binary_Key`. Aurora `.key` / `.bif`
+// is Bioware `Binary_Aurora` in `formats/aurora/binary.rs`. Electron `.asar` is `Binary_Asar`. `.tar` is
 // `Binary_Tar` and `.dat` is `Binary_Dat`. Those archive readers stay in `formats/binary.rs`.
 // `Binary_Bam`, `Binary_Pvrz`, and `Binary_Mos` are in `formats/infinity/binary.rs`.
 // `assetFactory` sends `.bam` to `Binary_Bam`, `.mod` to `Binary_Mod`,
@@ -21,12 +21,13 @@ use std::sync::Arc;
 use gamex::binary::{newArchive, ArcBinary, Archive, AssetFactory, BinaryArchive, BinaryState};
 use gamex::family::{registerType, ArchiveFactory, FamilyGame};
 use gamex::meta::{extension, FileSource, Tag};
-use gamex_bioware::formats::binary::Binary_Aurora;
+use gamex_bioware::formats::aurora::binary::Binary_Aurora;
+use gamex_bioware::formats::binary::Binary_Key;
 use gamex_epic::epic::EpicArchive;
 use gamex_epic::formats::binary::Binary_Pck;
 use gamex_uncore::uncore::UncoreArchive;
 use gamex_uncore::formats::binary::Binary_Txt;
-use crate::formats::binary::{Binary_Asar, Binary_Dat, Binary_Key, Binary_Mod, Binary_Tar};
+use crate::formats::binary::{Binary_Asar, Binary_Dat, Binary_Mod, Binary_Tar};
 use crate::formats::infinity::binary::{Binary_Bam, Binary_Mos, Binary_Pvrz};
 
 pub fn register() {

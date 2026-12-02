@@ -180,6 +180,10 @@
         "type": "Unknown"
       },
       {
+        "path": "chitin.key:data/AR02XX.BIF/AR0200.tis",
+        "type": "Unknown"
+      },
+      {
         "path": "chitin.key:data/DEFAULT.BIF/WORLDMAP.wmp",
         "type": "Unknown"
       }
@@ -189,8 +193,148 @@
     "name": "Baldur's Gate II: Enhanced Edition",
     "files": [
       {
-        "path": "chitin.key",
-        "type": "Key"
+        "path": "chitin.key:data/AREA060A.bif/AR0602HT.bmp",
+        "type": "Image"
+      },
+      {
+        "path": "chitin.key:data/GUIIcon.bif/CMISC1B.bam",
+        "type": "SpriteSheet"
+      },
+      {
+        "path": "chitin.key:data/25AmbSnd.bif/AM3003A1.wav",
+        "type": "Sound"
+      },
+      {
+        "path": "chitin.key:data/Patch2.bif/BGEE.lua",
+        "type": "Text"
+      },
+      {
+        "path": "chitin.key:data/Patch2.bif/0410.ini",
+        "type": "Text"
+      },
+      {
+        "path": "chitin.key:data/Default.bif/ABCLASRQ.2da",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Areas.bif/AR0602.are",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/25Scripts.bif/01POOL1.bcs",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/characters.bif/OH1FIGHT.chr",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/bgee.bif/GUIDLC.chu",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Default.bif/CHARBASE.cre",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/DIALOG.BIF/AJANTI.dlg",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Effects.bif/ARCHHIT.eff",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/fonts.bif/FEINEN.fnt",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Default.bif/BALDUR.gam",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Shaders.bif/DXDRAW.glsl",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/bgeeui.bif/BGEE.gui",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Default.bif/ACTION.ids",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Items.bif/ACIDBL.itm",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Patch2.bif/UI.menu",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/AREA060A.bif/AR0602.mos",
+        "type": "Image"
+      },
+      {
+        "path": "chitin.key:data/PaperDol.bif/CDFC1INV.plt",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/25Projct.bif/COMET.pro",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/bgee.bif/mos0203.pvrz",
+        "type": "Texture"
+      },
+      {
+        "path": "chitin.key:data/25Spells.bif/ABZAWAY.spl",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/bgeeui.bif/BGEE.sql",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/STORES.BIF/BAG02.sto",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Patch2.bif/DIALOG.ttf",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/PATCH26.BIF/FDAWNX.vef",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Effects.bif/1WDCCDAM.vvc",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/AREA060A.bif/AR0602.wed",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/AREA060A.bif/AR0602.tis",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Default.bif/WORLDMAP.wmp",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/characters.bif/OH1FIGHT.bio",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Dorn.bif/OH5100RN.wbm",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/CRESound.bif/IMPPP01.wfx",
+        "type": "Unknown"
       }
     ]
   },
@@ -198,8 +342,148 @@
     "name": "Icewind Dale: Enhanced Edition",
     "files": [
       {
-        "path": "chitin.key",
-        "type": "Key"
+        "path": "chitin.key:data/AR1000.bif/AR1000HT.bmp",
+        "type": "Image"
+      },
+      {
+        "path": "chitin.key:data/GUIICON.bif/HELPBUT.bam",
+        "type": "SpriteSheet"
+      },
+      {
+        "path": "chitin.key:data/AR2100.bif/AM_2100X.wav",
+        "type": "Sound"
+      },
+      {
+        "path": "chitin.key:data/PATCH24.bif/BGEE.lua",
+        "type": "Text"
+      },
+      {
+        "path": "chitin.key:data/IWDEE.bif/0410.ini",
+        "type": "Text"
+      },
+      {
+        "path": "chitin.key:data/DEFAULT.bif/ABCLASRQ.2da",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/AREAS.bif/AR1000.are",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/IWDEE.bif/OHFBITE.bcs",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/PATCH26.BIF/0A1FIGHT.chr",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/GUIMISC.bif/GUIDLC.chu",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/CREFILE.bif/CHARBASE.cre",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/DLGFILE.bif/CDDAEN.dlg",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/EFFFILE.bif/ARCHHIT.eff",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/GUIMISC.bif/FEINEN.fnt",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/MISC.bif/BALDUR.gam",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/PATCH24.bif/DXDRAW.glsl",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/GUIMISC.bif/BGEE.gui",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/DEFAULT.bif/ACTION.ids",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/ITMFILE.bif/2HAXE.itm",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/PATCH24.bif/UI.menu",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/AR1000.bif/AR1000.mos",
+        "type": "Image"
+      },
+      {
+        "path": "chitin.key:data/PAPERDOL.bif/CDFC1INV.plt",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/PROJECTL.bif/DDBREAT.pro",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/GUIMISC.bif/MOS0065.pvrz",
+        "type": "Texture"
+      },
+      {
+        "path": "chitin.key:data/IWDEE.bif/bdsumst1.spl",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/MISC.bif/BGEE.sql",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/STOFILE.bif/BAG02.sto",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/PATCH24.bif/DIALOG.ttf",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/MISC2.BIF/FDAWNX.vef",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/VVCETAL.bif/1WDCCDAM.vvc",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/AR1000.bif/AR1000.wed",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/AR1000.bif/AR1000.tis",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/MISC.bif/WORLDMAP.wmp",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/PATCH26.BIF/0A1FIGHT.bio",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/IWDEE.bif/tut15.wbm",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/VVCETAL.bif/IMPPP01.wfx",
+        "type": "Unknown"
       }
     ]
   },
@@ -207,8 +491,120 @@
     "name": "Planescape: Torment Enhanced Edition",
     "files": [
       {
-        "path": "chitin.key",
-        "type": "Key"
+        "path": "chitin.key:data/AR0200.bif/AR0200HT.bmp",
+        "type": "Image"
+      },
+      {
+        "path": "chitin.key:data/gui.bif/SKLPLUS.bam",
+        "type": "SpriteSheet"
+      },
+      {
+        "path": "chitin.key:data/sound.bif/ABISH02.wav",
+        "type": "Sound"
+      },
+      {
+        "path": "chitin.key:data/gui.bif/BGEE.lua",
+        "type": "Text"
+      },
+      {
+        "path": "chitin.key:data/inifiles.bif/F000.ini",
+        "type": "Text"
+      },
+      {
+        "path": "chitin.key:data/2dafiles.bif/ABCLASRQ.2da",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/AREFiles.bif/AR0200.are",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Scripts.bif/0000DLIM.bcs",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Interface.bif/GUIINV.chu",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/crefiles.bif/CHARBASE.cre",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/DLGFiles.bif/ABISHAB.dlg",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/efffiles.bif/bdstr1.eff",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Startup.bif/baldur.gam",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/shaders.bif/DXDRAW.glsl",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/idsfiles.bif/ACTION.ids",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/items.bif/ACID.itm",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/gui.bif/UI.menu",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/gui.bif/AR0200.mos",
+        "type": "Image"
+      },
+      {
+        "path": "chitin.key:data/profiles.bif/amiss.pro",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/AR0108.bif/A010819.pvrz",
+        "type": "Texture"
+      },
+      {
+        "path": "chitin.key:data/Spells.bif/bstorm.spl",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/store.bif/FELL.sto",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/gui.bif/Exocet.ttf",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/vvcfiles.bif/bd188.vvc",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/AR0200.bif/AR0200.wed",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/AR0200.bif/AR0200.tis",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/Interface.bif/WORLDMAP.wmp",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/voice.bif/MRTTAUNT.src",
+        "type": "Unknown"
+      },
+      {
+        "path": "chitin.key:data/movies.bif/SS_PHARD.wbm",
+        "type": "Unknown"
       }
     ]
   },

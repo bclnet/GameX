@@ -3,7 +3,8 @@ import os
 from openx.core import _pathExtension
 from gamex import Archive, BinaryArchive
 from gamex.families.Uncore.formats.binary import Binary_Zip
-from gamex.families.Bioware.formats.binary import Binary_Aurora, Binary_Gff, Binary_Key, Binary_Myp
+from gamex.families.Bioware.formats.aurora.binary import Binary_Aurora
+from gamex.families.Bioware.formats.binary import Binary_Gff, Binary_Key, Binary_Myp
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # BiowareArchive

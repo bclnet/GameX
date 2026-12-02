@@ -1,4 +1,5 @@
 ﻿using GameX.Bioware.Formats;
+using GameX.Bioware.Formats.Aurora;
 using GameX.Uncore.Formats;
 using GameX.Formats.IUnknown;
 using GameX.Transforms;

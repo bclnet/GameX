@@ -11,6 +11,8 @@ using OpenX.Gfx.Unity;
 using System;
 #pragma warning disable CS9113
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.Unity;
 
 public static class UnityRenderer {
@@ -21,6 +23,7 @@ public static class UnityRenderer {
         UnityX.BuildersByType[typeof(Binary_Fts)] = UnityFtsObjectBuilder.BuildObject;
 #endif
         UnityX.BuildersByType[typeof(Binary_BspX)] = UnityBspObjectBuilder.BuildObject;
+        UnityX.BuildersByType[typeof(Binary_Wed)] = UnityWedObjectBuilder.BuildObject;
         UnityX.BuildersByType[typeof(Binary_Mod)] = UnityModObjectBuilder.BuildObject;
         UnityX.BuildersByType[typeof(Binary_Map)] = UnityMapObjectBuilder.BuildObject;
     }

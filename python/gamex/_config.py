@@ -74,8 +74,8 @@ match __current__:
             Family = "Beamdog",
             #Game = "MDK2:HD", # MDK2 HD
             #Game = "BG:EE", # Baldur's Gate: Enhanced Edition
-            Game = "BG2:EE", # Baldur's Gate II: Enhanced Edition
-            #Game = "ID:EE", # Icewind Dale: Enhanced Edition
+            #Game = "BG2:EE", # Baldur's Gate II: Enhanced Edition
+            Game = "ID:EE", # Icewind Dale: Enhanced Edition
             #Game = "P:TEE", # Planescape: Torment Enhanced Edition
             #Game = "NWN:EE", # Neverwinter Nights: Enhanced Edition
             #Game = "AA", # Neverwinter Nights: Enhanced Edition

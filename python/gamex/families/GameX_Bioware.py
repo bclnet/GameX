@@ -5,6 +5,7 @@ from gamex import Archive, BinaryArchive
 from gamex.families.Uncore.formats.binary import Binary_Zip
 from gamex.families.Bioware.formats.aurora.binary import Binary_Aurora
 from gamex.families.Bioware.formats.binary import Binary_Gff, Binary_Key, Binary_Myp
+from gamex.families.Bioware.formats.wed.binary import Binary_Wed
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # BiowareArchive
@@ -30,6 +31,7 @@ class BiowareArchive(BinaryArchive):
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case '.dlg' | '.qdb' | '.qst': return (0, Binary_Gff.factory)
+            case '.wed': return (0, Binary_Wed.factory)
             case _: return UncoreArchive.assetFactory(source, game)
 
     #endregion

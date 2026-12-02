@@ -4,5 +4,6 @@
 //! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
 
 pub mod sdl_arkane;
+pub mod sdl_bioware;
 pub mod sdl_object_holder;
 pub mod sdl_render;

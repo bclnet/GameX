@@ -6,6 +6,8 @@ using GameX.ID.Formats;
 using GameX.Gamebryo.Formats;
 #pragma warning disable CS9113
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.Mg;
 
 public static class MgRenderer {
@@ -14,6 +16,7 @@ public static class MgRenderer {
         MgX.BuildersByType[typeof(Binary_Ftl)] = MgFtlObjectBuilder.BuildObject;
         MgX.BuildersByType[typeof(Binary_Fts)] = MgFtsObjectBuilder.BuildObject;
         MgX.BuildersByType[typeof(Binary_BspX)] = MgBspObjectBuilder.BuildObject;
+        MgX.BuildersByType[typeof(Binary_Wed)] = MgWedObjectBuilder.BuildObject;
     }
     public static Renderer CreateRenderer(object parent, IOpenGfx[] gfx, ISource source, object obj, string type) {
         if (obj is IHaveSource z) source = z.Source;

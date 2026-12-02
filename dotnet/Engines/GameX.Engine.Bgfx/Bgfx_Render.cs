@@ -11,6 +11,8 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.Bgfx;
 
 /// <summary>
@@ -22,6 +24,7 @@ public static class BgfxRenderer {
         BgfxX.BuildersByType[typeof(Binary_Ftl)] = BuildFtl;
         BgfxX.BuildersByType[typeof(Binary_Fts)] = BuildFts;
         BgfxX.BuildersByType[typeof(Binary_BspX)] = BgfxBspObjectBuilder.BuildObject;
+        BgfxX.BuildersByType[typeof(Binary_Wed)] = BgfxWedObjectBuilder.BuildObject;
     }
 
     /// <summary>

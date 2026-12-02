@@ -1,5 +1,6 @@
 ﻿using GameX.Bioware.Formats;
 using GameX.Bioware.Formats.Aurora;
+using GameX.Bioware.Formats.Wed;
 using GameX.Uncore.Formats;
 using GameX.Formats.IUnknown;
 using GameX.Transforms;
@@ -38,6 +39,7 @@ public class BiowareArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
     static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game)
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".dlg" or ".qdb" or ".qst" => (0, Binary_Gff.Factory),
+            ".wed" => (0, Binary_Wed.Factory),
             _ => UncoreArchive.AssetFactory(source, game),
         };
 

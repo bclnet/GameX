@@ -8,6 +8,8 @@ using OpenX.Gfx.Godot;
 using System;
 #pragma warning disable CS9113
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.Godot;
 
 public static class GodotRenderer {
@@ -16,6 +18,7 @@ public static class GodotRenderer {
         GodotX.BuildersByType[typeof(Binary_Ftl)] = GodotFtlObjectBuilder.BuildObject;
         GodotX.BuildersByType[typeof(Binary_Fts)] = GodotFtsObjectBuilder.BuildObject;
         GodotX.BuildersByType[typeof(Binary_BspX)] = GodotBspObjectBuilder.BuildObject;
+        GodotX.BuildersByType[typeof(Binary_Wed)] = GodotWedObjectBuilder.BuildObject;
     }
 
     public static Renderer CreateRenderer(object parent, IOpenGfx[] gfx, ISource source, object obj, string type) {

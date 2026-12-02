@@ -8,7 +8,7 @@ from PyQt6 import QtCore, QtMultimedia
 from openx.core import ISource
 from gamex.core.meta import MetaItem, MetaContent, MetaInfo
 from .AppHexWidget import AppHexWidget
-from .AppGfxWidget import AppEginXWidget, AppOpenGLWidget, AppPanda3dWidget, AppPyEngine3dWidget, AppPygameWidget, AppVulkanWidget
+from .AppGfxWidget import AppEginXWidget, AppOpenGLWidget, AppPanda3dWidget, AppPyEngine3dWidget, AppPygameWidget, AppVulkanWidget, AppMirageWidget
 
 # AppTextWidget
 class AppTextWidget(QWidget):
@@ -64,6 +64,7 @@ class FileContent(QTabWidget):
             AppPanda3dWidget if id == 'PD' else \
             AppPyEngine3dWidget if id == 'P3' else \
             AppPygameWidget if id == 'PG' else \
+            AppMirageWidget if id == 'MR' else \
             None #AppNullWidget
         if len(self.contentTab) > 0: self.updateTabs()
 

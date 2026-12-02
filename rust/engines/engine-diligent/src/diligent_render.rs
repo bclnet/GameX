@@ -46,6 +46,7 @@ use gamex_arkane::engines::fts_object_builder::{self, FtsMesh};
 use gamex_arkane::formats::danae::binary::{Binary_Ftl, Binary_Fts};
 use gamex_id::engines::bsp_object_builder::{self, BspMesh};
 use gamex_id::formats::binary::Binary_BspX;
+use gamex_bioware::formats::wed::binary::Binary_Wed;
 use std::collections::HashMap;
 use std::sync::{LazyLock, Mutex};
 
@@ -145,6 +146,7 @@ fn register() {
         map.insert(TypeId::of::<Binary_Ftl>(), buildFtl as Builder);
         map.insert(TypeId::of::<Binary_Fts>(), buildFts as Builder);
         map.insert(TypeId::of::<Binary_BspX>(), buildBsp as Builder);
+        map.insert(TypeId::of::<Binary_Wed>(), crate::diligent_bioware::buildWed as Builder);
     });
 }
 

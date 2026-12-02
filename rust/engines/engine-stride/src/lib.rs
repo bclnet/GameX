@@ -4,5 +4,6 @@
 //! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
 
 pub mod stride_arkane;
+pub mod stride_bioware;
 pub mod stride_object_holder;
 pub mod stride_render;

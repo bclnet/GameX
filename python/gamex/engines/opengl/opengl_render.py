@@ -7,11 +7,15 @@ from gamex.engines.opengl.opengl_arkane import OpenGLFtsObjectBuilder
 from gamex.engines.opengl.opengl_gamebryo import OpenGLNifObjectBuilder
 from gamex.families.Arkane.formats.danae.binary import Binary_Ftl, Binary_Fts
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
+from gamex.families.Bioware.formats.wed.binary import Binary_Wed
+from gamex.engines.opengl.opengl_bioware import OpenGLWedObjectBuilder
 
 OpenGLX.buildersByType['Binary_Ftl'] = OpenGLFtlObjectBuilder.buildObject
 OpenGLX.buildersByType[Binary_Ftl] = OpenGLFtlObjectBuilder.buildObject
 OpenGLX.buildersByType['Binary_Fts'] = OpenGLFtsObjectBuilder.buildObject
+OpenGLX.buildersByType['Binary_Wed'] = OpenGLWedObjectBuilder.buildObject
 OpenGLX.buildersByType[Binary_Fts] = OpenGLFtsObjectBuilder.buildObject
+OpenGLX.buildersByType[Binary_Wed] = OpenGLWedObjectBuilder.buildObject
 OpenGLX.buildersByType['Binary_Nif'] = OpenGLNifObjectBuilder.buildObject
 OpenGLX.buildersByType[Binary_Nif] = OpenGLNifObjectBuilder.buildObject
 

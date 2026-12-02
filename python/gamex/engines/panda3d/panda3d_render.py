@@ -6,6 +6,8 @@ from gamex.engines.panda3d.panda3d_arkane import Panda3dFtlObjectBuilder
 from gamex.engines.panda3d.panda3d_arkane import Panda3dFtsObjectBuilder
 from gamex.families.Arkane.formats.danae.binary import Binary_Ftl, Binary_Fts
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
+from gamex.families.Bioware.formats.wed.binary import Binary_Wed
+from gamex.engines.panda3d.panda3d_bioware import Panda3dWedObjectBuilder
 
 # typedefs
 class IOpenGfx: pass
@@ -17,7 +19,9 @@ Panda3dX.buildersByType[Binary_Nif] = Panda3dNifObjectBuilder.buildObject
 Panda3dX.buildersByType['Binary_Ftl'] = Panda3dFtlObjectBuilder.buildObject
 Panda3dX.buildersByType[Binary_Ftl] = Panda3dFtlObjectBuilder.buildObject
 Panda3dX.buildersByType['Binary_Fts'] = Panda3dFtsObjectBuilder.buildObject
+Panda3dX.buildersByType['Binary_Wed'] = Panda3dWedObjectBuilder.buildObject
 Panda3dX.buildersByType[Binary_Fts] = Panda3dFtsObjectBuilder.buildObject
+Panda3dX.buildersByType[Binary_Wed] = Panda3dWedObjectBuilder.buildObject
 
 class Panda3dRenderer:
     @staticmethod

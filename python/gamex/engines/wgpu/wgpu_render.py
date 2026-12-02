@@ -6,6 +6,7 @@ from gamex.families.Arkane.formats.danae.binary import Binary_Ftl, Binary_Fts
 from gamex.families.Arkane.engines.ftlObjectBuilder import getTexturePaths as ftlPaths, groupPositions, toGeometry as ftlGeometry, toMaterialProp as ftlMaterial
 from gamex.families.Arkane.engines.ftsObjectBuilder import getTexturePaths as ftsPaths, scenePositions, toGeometry as ftsGeometry, toMaterialProp as ftsMaterial
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
+from gamex.families.Bioware.formats.wed.binary import Binary_Wed
 from gamex.families.Gamebryo.formats.nif import NiNode, NiTriShape, NiTriShapeData, RootCollisionNode
 from gamex.families.Gamebryo.engines.nifobjectbuilder import NifObjectBuilder
 
@@ -91,12 +92,22 @@ def buildNif(path, isStatic, materialManager):
     name = path.name if getattr(path, 'name', None) else 'nif'
     return WgpuObject(name, isStatic, shapes, WgpuObjectMaterials([], props), [])
 
+
+def buildWed(path, isStatic, materialManager):
+    from gamex.families.Bioware.engines.wedObjectBuilder import getTexturePaths, toGeometry, toMaterialProp
+    mesh = toGeometry(path)
+    paths = list(getTexturePaths(path))
+    props = [toMaterialProp(sub.texture) for sub in mesh.submeshes]
+    return WgpuObject('wed', isStatic, mesh, WgpuObjectMaterials(paths, props), [])
+
 WgpuX.buildersByType['Binary_Nif'] = buildNif
 WgpuX.buildersByType[Binary_Nif] = buildNif
 WgpuX.buildersByType['Binary_Ftl'] = buildFtl
 WgpuX.buildersByType[Binary_Ftl] = buildFtl
 WgpuX.buildersByType['Binary_Fts'] = buildFts
+WgpuX.buildersByType['Binary_Wed'] = buildWed
 WgpuX.buildersByType[Binary_Fts] = buildFts
+WgpuX.buildersByType[Binary_Wed] = buildWed
 
 # ObjectRenderer. start looks up the builder for obj's type. An unknown type does nothing.
 class ObjectRenderer:

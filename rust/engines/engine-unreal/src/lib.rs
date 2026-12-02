@@ -4,5 +4,6 @@
 //! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
 
 pub mod unreal_arkane;
+pub mod unreal_bioware;
 pub mod unreal_object_holder;
 pub mod unreal_render;

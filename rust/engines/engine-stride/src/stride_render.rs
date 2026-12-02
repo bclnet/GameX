@@ -13,6 +13,7 @@ use std::sync::{Arc, LazyLock, Mutex, Once};
 
 use gamex_arkane::formats::danae::binary::{Binary_Ftl, Binary_Fts};
 use gamex_id::formats::binary::Binary_BspX;
+use gamex_bioware::formats::wed::binary::Binary_Wed;
 
 use crate::stride_arkane::stride_ftl_object_builder;
 use crate::stride_arkane::stride_fts_object_builder;
@@ -34,6 +35,7 @@ fn register() {
         map.insert(TypeId::of::<Binary_Ftl>(), stride_ftl_object_builder::buildObject);
         map.insert(TypeId::of::<Binary_Fts>(), stride_fts_object_builder::buildObject);
         map.insert(TypeId::of::<Binary_BspX>(), stride_bsp_object_builder::buildObject);
+        map.insert(TypeId::of::<Binary_Wed>(), crate::stride_bioware::stride_wed_object_builder::buildObject);
     });
 }
 

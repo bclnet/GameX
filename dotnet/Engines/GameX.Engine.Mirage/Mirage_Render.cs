@@ -6,6 +6,8 @@ using OpenX;
 using OpenX.Gfx;
 using OpenX.Gfx.Mirage;
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.Mirage;
 
 /// <summary>
@@ -17,6 +19,7 @@ public static class MirageRenderer {
         MirageX.BuildersByType[typeof(Binary_Ftl)] = MirageFtlObjectBuilder.BuildObject;
         MirageX.BuildersByType[typeof(Binary_Fts)] = MirageFtsObjectBuilder.BuildObject;
         MirageX.BuildersByType[typeof(Binary_BspX)] = MirageBspObjectBuilder.BuildObject;
+        MirageX.BuildersByType[typeof(Binary_Wed)] = MirageWedObjectBuilder.BuildObject;
         MirageX.BuildersByType[typeof(Binary_Mod)] = MirageModObjectBuilder.BuildObject;
     }
 

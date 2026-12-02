@@ -11,6 +11,8 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.Raylib;
 
 /// <summary>
@@ -22,6 +24,7 @@ public static class RaylibRenderer {
         RaylibX.BuildersByType[typeof(Binary_Ftl)] = BuildFtl;
         RaylibX.BuildersByType[typeof(Binary_Fts)] = BuildFts;
         RaylibX.BuildersByType[typeof(Binary_BspX)] = RaylibBspObjectBuilder.BuildObject;
+        RaylibX.BuildersByType[typeof(Binary_Wed)] = RaylibWedObjectBuilder.BuildObject;
     }
 
     /// <summary>

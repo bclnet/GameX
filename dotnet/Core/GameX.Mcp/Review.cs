@@ -235,17 +235,17 @@ static class Review {
         if (asset is GfxSpriteSheet) return "SpriteSheet";
         if (asset is ITexture) return "Texture";
         if (asset is GameX.Arkane.Formats.Danae.Binary_Ftl or GameX.Gamebryo.Formats.Binary_Nif or GameX.Beamdog.Formats.Binary_Mod) return "Model";
-        if (asset is GameX.Arkane.Formats.Danae.Binary_Fts or GameX.ID.Formats.Binary_BspX) return "Level";
+        if (asset is GameX.Arkane.Formats.Danae.Binary_Fts or GameX.ID.Formats.Binary_BspX or GameX.Bioware.Formats.Wed.Binary_Wed) return "Level";
         return null;
     }
 
-    // SpriteSheet is a GfxSpriteSheet. Level is an FTS or an idTech BSP, Model is an FTL or a NIF, Texture is an ITexture, Object is a registered builder. Anything else falls through.
+    // SpriteSheet is a GfxSpriteSheet. Level is an FTS, an idTech BSP, or an Infinity WED. Model is an FTL or a NIF, Texture is an ITexture, Object is a registered builder. Anything else falls through.
     static string Fits(string renderer, object asset) => renderer switch {
         null => null,
         "SpriteSheet" => asset is GfxSpriteSheet ? renderer : null,
         "Texture" => asset is ITexture ? renderer : null,
         "Model" => asset is GameX.Arkane.Formats.Danae.Binary_Ftl or GameX.Gamebryo.Formats.Binary_Nif or GameX.Beamdog.Formats.Binary_Mod ? renderer : null,
-        "Level" => asset is GameX.Arkane.Formats.Danae.Binary_Fts or GameX.ID.Formats.Binary_BspX ? renderer : null,
+        "Level" => asset is GameX.Arkane.Formats.Danae.Binary_Fts or GameX.ID.Formats.Binary_BspX or GameX.Bioware.Formats.Wed.Binary_Wed ? renderer : null,
         "Object" => asset != null && OpenX.Gfx.Mirage.MirageX.BuildersByType.ContainsKey(asset.GetType()) ? renderer : null,
         _ => renderer,
     };

@@ -16,6 +16,7 @@ use gamex_uncore::formats::binary::Binary_Zip;
 use gamex_uncore::uncore::UncoreArchive;
 use crate::formats::aurora::binary::Binary_Aurora;
 use crate::formats::binary::{Binary_Gff, Binary_Key, Binary_Myp};
+use crate::formats::wed::binary::Binary_Wed;
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.Bioware.BiowareArchive, GameX.Bioware", |parent, state| Ok(BiowareArchive::new(parent, state)? as Arc<dyn Archive>));
@@ -48,6 +49,7 @@ impl BiowareArchive {
     pub fn assetFactory(source: &FileSource, game: &FamilyGame) -> (Tag, Option<AssetFactory>) {
         match extension(&source.path).to_lowercase().as_str() {
             ".dlg" | ".qdb" | ".qst" => (Tag::Int(0), Some(Binary_Gff::factory)),
+            ".wed" => (Tag::Int(0), Some(Binary_Wed::factory)),
             _ => UncoreArchive::assetFactory(source, game),
         }
     }

@@ -1,5 +1,6 @@
 ﻿using GameX.Beamdog.Formats;
 using GameX.Beamdog.Formats.Infinity;
+using GameX.Bioware.Formats.Wed;
 using GameX.Formats.IUnknown;
 using GameX.Transforms;
 using GameX.Uncore;
@@ -47,6 +48,7 @@ public class BeamdogArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
             ".mod" => (0, Binary_Mod.Factory),
             ".pvrz" => (0, Binary_Pvrz.Factory),
             ".mos" => (0, Binary_Mos.Factory),
+            ".wed" => (0, Binary_Wed.Factory),
             ".shd" => (0, Binary_Txt.Factory),
             _ => UncoreArchive.AssetFactory(source, game),
         };

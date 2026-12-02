@@ -11,6 +11,8 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.Wgpu;
 
 /// <summary>
@@ -22,6 +24,7 @@ public static class WgpuRenderer {
         WgpuX.BuildersByType[typeof(Binary_Ftl)] = BuildFtl;
         WgpuX.BuildersByType[typeof(Binary_Fts)] = BuildFts;
         WgpuX.BuildersByType[typeof(Binary_BspX)] = WgpuBspObjectBuilder.BuildObject;
+        WgpuX.BuildersByType[typeof(Binary_Wed)] = WgpuWedObjectBuilder.BuildObject;
     }
 
     /// <summary>

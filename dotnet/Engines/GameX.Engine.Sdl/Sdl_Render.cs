@@ -6,6 +6,8 @@ using GameX.ID.Formats;
 using GameX.Gamebryo.Formats;
 #pragma warning disable CS9113
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.Sdl;
 
 public static class SdlRenderer {
@@ -14,6 +16,7 @@ public static class SdlRenderer {
         SdlX.BuildersByType[typeof(Binary_Ftl)] = SdlFtlObjectBuilder.BuildObject;
         SdlX.BuildersByType[typeof(Binary_Fts)] = SdlFtsObjectBuilder.BuildObject;
         SdlX.BuildersByType[typeof(Binary_BspX)] = SdlBspObjectBuilder.BuildObject;
+        SdlX.BuildersByType[typeof(Binary_Wed)] = SdlWedObjectBuilder.BuildObject;
     }
     public static Renderer CreateRenderer(object parent, IOpenGfx[] gfx, ISource source, object obj, string type) {
         if (obj is IHaveSource z) source = z.Source;

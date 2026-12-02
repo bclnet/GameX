@@ -22,6 +22,7 @@ use gamex_arkane::formats::danae::binary::{Binary_Ftl, Binary_Fts};
 use gamex_beamdog::formats::binary::Binary_Mod;
 use gamex_black::formats::binary::Binary_Map;
 use gamex_id::formats::binary::Binary_BspX;
+use gamex_bioware::formats::wed::binary::Binary_Wed;
 
 /// Stand-in for the mesh a Unity `GameObject` would carry.
 #[derive(Clone, Debug, PartialEq)]
@@ -64,6 +65,7 @@ fn register() {
         map.insert(TypeId::of::<Binary_Ftl>(), crate::unity_arkane::unity_ftl_object_builder::buildObject);
         map.insert(TypeId::of::<Binary_Fts>(), crate::unity_arkane::unity_fts_object_builder::buildObject);
         map.insert(TypeId::of::<Binary_BspX>(), crate::unity_arkane::unity_bsp_object_builder::buildObject);
+        map.insert(TypeId::of::<Binary_Wed>(), crate::unity_bioware::unity_wed_object_builder::buildObject);
         map.insert(TypeId::of::<Binary_Mod>(), crate::unity_beamdog::buildObject);
         map.insert(TypeId::of::<Binary_Map>(), crate::unity_black::buildObject);
     });
@@ -91,6 +93,7 @@ fn objectHolder(obj: &Tag) -> Result<UnityObjectHolder, Error> {
         else if id == TypeId::of::<Binary_BspX>() { "Binary_BspX" }
         else if id == TypeId::of::<Binary_Mod>() { "Binary_Mod" }
         else if id == TypeId::of::<Binary_Map>() { "Binary_Map" }
+        else if id == TypeId::of::<Binary_Wed>() { "Binary_Wed" }
         else { "unknown" };
     let build = builders().lock().unwrap().get(&id).copied();
     let summary = match build {
@@ -152,7 +155,8 @@ mod tests {
         assert!(map.contains_key(&TypeId::of::<Binary_BspX>()));
         assert!(map.contains_key(&TypeId::of::<Binary_Mod>()));
         assert!(map.contains_key(&TypeId::of::<Binary_Map>()));
-        assert_eq!(map.len(), 5);
+        assert!(map.contains_key(&TypeId::of::<Binary_Wed>()));
+        assert_eq!(map.len(), 6);
     }
 
     #[test]

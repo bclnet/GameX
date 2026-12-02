@@ -7,6 +7,7 @@ from gamex.families.Beamdog.formats.infinity.binary import Binary_Bam, Binary_Mo
 from gamex.families.Uncore.formats.binary import Binary_Txt
 from gamex.families.Bioware.formats.aurora.binary import Binary_Aurora
 from gamex.families.Bioware.formats.binary import Binary_Key
+from gamex.families.Bioware.formats.wed.binary import Binary_Wed
 from gamex.families.Epic.formats.binary import Binary_Pck
 from gamex.families.GameX_Epic import EpicArchive
 from gamex.families.GameX_Uncore import UncoreArchive
@@ -40,6 +41,7 @@ class BeamdogArchive(BinaryArchive, ITransformAsset):
             case '.mod': return 0, Binary_Mod.factory
             case '.pvrz': return 0, Binary_Pvrz.factory
             case '.mos': return 0, Binary_Mos.factory
+            case '.wed': return 0, Binary_Wed.factory
             case '.lua' | '.shd': return 0, Binary_Txt.factory
             case _: return UncoreArchive.assetFactory(source, game)
 

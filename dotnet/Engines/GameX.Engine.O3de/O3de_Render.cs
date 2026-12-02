@@ -6,6 +6,8 @@ using GameX.ID.Formats;
 using GameX.Gamebryo.Formats;
 #pragma warning disable CS9113, CS0169
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.O3de;
 
 public static class O3deRenderer {
@@ -14,6 +16,7 @@ public static class O3deRenderer {
         O3deX.BuildersByType[typeof(Binary_Ftl)] = O3deFtlObjectBuilder.BuildObject;
         O3deX.BuildersByType[typeof(Binary_Fts)] = O3deFtsObjectBuilder.BuildObject;
         O3deX.BuildersByType[typeof(Binary_BspX)] = O3deBspObjectBuilder.BuildObject;
+        O3deX.BuildersByType[typeof(Binary_Wed)] = O3deWedObjectBuilder.BuildObject;
     }
     public static Renderer CreateRenderer(object parent, IOpenGfx[] gfx, ISource source, object obj, string type) {
         if (obj is IHaveSource z) source = z.Source;

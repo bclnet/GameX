@@ -23,6 +23,7 @@ use gamex::family::{registerType, ArchiveFactory, FamilyGame};
 use gamex::meta::{extension, FileSource, Tag};
 use gamex_bioware::formats::aurora::binary::Binary_Aurora;
 use gamex_bioware::formats::binary::Binary_Key;
+use gamex_bioware::formats::wed::binary::Binary_Wed;
 use gamex_epic::epic::EpicArchive;
 use gamex_epic::formats::binary::Binary_Pck;
 use gamex_uncore::uncore::UncoreArchive;
@@ -69,6 +70,7 @@ impl BeamdogArchive {
             ".mod" => (Tag::Int(0), Some(Binary_Mod::factory)),
             ".pvrz" => (Tag::Int(0), Some(Binary_Pvrz::factory)),
             ".mos" => (Tag::Int(0), Some(Binary_Mos::factory)),
+            ".wed" => (Tag::Int(0), Some(Binary_Wed::factory)),
             ".lua" | ".shd" => (Tag::Int(0), Some(Binary_Txt::factory)),
             _ => UncoreArchive::assetFactory(source, game),
         }

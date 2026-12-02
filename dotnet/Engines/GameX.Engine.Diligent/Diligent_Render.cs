@@ -11,6 +11,8 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.Diligent;
 
 /// <summary>
@@ -22,6 +24,7 @@ public static class DiligentRenderer {
         DiligentX.BuildersByType[typeof(Binary_Ftl)] = BuildFtl;
         DiligentX.BuildersByType[typeof(Binary_Fts)] = BuildFts;
         DiligentX.BuildersByType[typeof(Binary_BspX)] = DiligentBspObjectBuilder.BuildObject;
+        DiligentX.BuildersByType[typeof(Binary_Wed)] = DiligentWedObjectBuilder.BuildObject;
     }
 
     /// <summary>

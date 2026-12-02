@@ -6,6 +6,8 @@ using GameX.ID.Formats;
 using GameX.Gamebryo.Formats;
 #pragma warning disable CS9113, CS0169
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.Ogre;
 
 public static class OgreRenderer {
@@ -14,6 +16,7 @@ public static class OgreRenderer {
         OgreX.BuildersByType[typeof(Binary_Ftl)] = OgreFtlObjectBuilder.BuildObject;
         OgreX.BuildersByType[typeof(Binary_Fts)] = OgreFtsObjectBuilder.BuildObject;
         OgreX.BuildersByType[typeof(Binary_BspX)] = OgreBspObjectBuilder.BuildObject;
+        OgreX.BuildersByType[typeof(Binary_Wed)] = OgreWedObjectBuilder.BuildObject;
     }
     public static Renderer CreateRenderer(object parent, IOpenGfx[] gfx, ISource source, object obj, string type) {
         if (obj is IHaveSource z) source = z.Source;

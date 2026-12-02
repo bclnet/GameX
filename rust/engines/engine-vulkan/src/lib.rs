@@ -3,3 +3,5 @@
 //! `createRenderer` mirrors the C# switch. The Explorer does not register VK.
 
 pub mod vulkan_render;
+
+pub mod vulkan_bioware;

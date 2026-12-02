@@ -22,6 +22,7 @@ use std::sync::{Arc, LazyLock, Mutex, Once};
 use gamex::meta::Tag;
 use gamex_arkane::formats::danae::binary::{Binary_Ftl, Binary_Fts};
 use gamex_id::formats::binary::Binary_BspX;
+use gamex_bioware::formats::wed::binary::Binary_Wed;
 
 /// Stand-in for a Godot `Node3D` tree. Mesh children repeat the shared vertex count.
 /// Danae positions are not stored: there is no `Node3D`.
@@ -66,6 +67,7 @@ fn register() {
         map.insert(TypeId::of::<Binary_Ftl>(), crate::godot_arkane::godot_ftl_object_builder::buildObject);
         map.insert(TypeId::of::<Binary_Fts>(), crate::godot_arkane::godot_fts_object_builder::buildObject);
         map.insert(TypeId::of::<Binary_BspX>(), crate::godot_arkane::godot_bsp_object_builder::buildObject);
+        map.insert(TypeId::of::<Binary_Wed>(), crate::godot_bioware::godot_wed_object_builder::buildObject);
     });
 }
 
@@ -89,6 +91,7 @@ fn objectHolder(obj: &Tag) -> Result<GodotObjectHolder, Error> {
     let typeName = if id == TypeId::of::<Binary_Ftl>() { "Binary_Ftl" }
         else if id == TypeId::of::<Binary_Fts>() { "Binary_Fts" }
         else if id == TypeId::of::<Binary_BspX>() { "Binary_BspX" }
+        else if id == TypeId::of::<Binary_Wed>() { "Binary_Wed" }
         else { "unknown" };
     let build = builders().lock().unwrap().get(&id).copied();
     let node = match build {
@@ -149,7 +152,8 @@ mod tests {
         assert!(map.contains_key(&TypeId::of::<Binary_Ftl>()));
         assert!(map.contains_key(&TypeId::of::<Binary_Fts>()));
         assert!(map.contains_key(&TypeId::of::<Binary_BspX>()));
-        assert_eq!(map.len(), 3);
+        assert!(map.contains_key(&TypeId::of::<Binary_Wed>()));
+        assert_eq!(map.len(), 4);
     }
 
     #[test]

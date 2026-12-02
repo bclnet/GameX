@@ -14,6 +14,7 @@ gamex = { path = "../../core/gamex" }
 gamex-arkane = { path = "../../families/arkane" }
 gamex-beamdog = { path = "../../families/beamdog" }
 gamex-id = { path = "../../families/id" }
+gamex-bioware = { path = "../../families/bioware" }
 gamex-gamebryo = { path = "../../families/gamebryo" }
 openx-engine-opengl = { path = "../../../OpenX/rust/engines/opengl" }
 openx-gfx = { path = "../../../OpenX/rust/gfx/gfx" }

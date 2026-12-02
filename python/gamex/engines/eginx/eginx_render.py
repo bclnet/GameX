@@ -4,6 +4,8 @@ from openx.core import ISource, IHaveSource
 from openx.engines.eginx.gfx import EginX, TestTriRenderer
 from gamex.families.Arkane.formats.danae.binary import Binary_Ftl, Binary_Fts
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
+from gamex.families.Bioware.formats.wed.binary import Binary_Wed
+from gamex.engines.eginx.eginx_bioware import EginXWedObjectBuilder
 from gamex.engines.eginx.eginx_arkane import EginXFtlObjectBuilder
 from gamex.engines.eginx.eginx_arkane import EginXFtsObjectBuilder
 from gamex.engines.eginx.eginx_gamebryo import EginXNifObjectBuilder
@@ -17,7 +19,9 @@ EginX.buildersByType[Binary_Nif] = EginXNifObjectBuilder.buildObject
 EginX.buildersByType['Binary_Ftl'] = EginXFtlObjectBuilder.buildObject
 EginX.buildersByType[Binary_Ftl] = EginXFtlObjectBuilder.buildObject
 EginX.buildersByType['Binary_Fts'] = EginXFtsObjectBuilder.buildObject
+EginX.buildersByType['Binary_Wed'] = EginXWedObjectBuilder.buildObject
 EginX.buildersByType[Binary_Fts] = EginXFtsObjectBuilder.buildObject
+EginX.buildersByType[Binary_Wed] = EginXWedObjectBuilder.buildObject
 
 class ObjectRenderer:
     def __init__(self, gfx: list[IOpenGfx], source: ISource, obj: object):

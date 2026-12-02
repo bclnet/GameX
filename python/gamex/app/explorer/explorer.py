@@ -8,8 +8,9 @@ from openx.engines.opengl import OpenGLEngine
 from openx.engines.panda3d import Panda3dEngine
 from openx.engines.pyengine3d import PyEngine3dEngine
 from openx.engines.pygame import PygameEngine
+from openx.engines.mirage import MirageEngine
 
-EngineX.engines = EngineX.engines.union({EginXEngine.this, OpenGLEngine.this, Panda3dEngine.this, PyEngine3dEngine.this, PygameEngine.this})
+EngineX.engines = EngineX.engines.union({EginXEngine.this, OpenGLEngine.this, Panda3dEngine.this, PyEngine3dEngine.this, PygameEngine.this, MirageEngine.this})
 from gamex.app.explorer.views.MainPage import MainPage
 
 if __name__ == '__main__':

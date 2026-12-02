@@ -7,6 +7,8 @@ using GameX.Gamebryo.Formats;
 using System.Collections.Generic;
 #pragma warning disable CS9113, CS0169
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.Unreal;
 
 public static class UnrealRenderer {
@@ -15,6 +17,7 @@ public static class UnrealRenderer {
         UnrealEngine.BuildersByType[typeof(Binary_Ftl)] = UnrealFtlObjectBuilder.BuildObject;
         UnrealEngine.BuildersByType[typeof(Binary_Fts)] = UnrealFtsObjectBuilder.BuildObject;
         UnrealEngine.BuildersByType[typeof(Binary_BspX)] = UnrealBspObjectBuilder.BuildObject;
+        UnrealEngine.BuildersByType[typeof(Binary_Wed)] = UnrealWedObjectBuilder.BuildObject;
     }
     public static Renderer CreateRenderer(object parent, IOpenGfx[] gfx, ISource source, object obj, string type) {
         if (obj is IHaveSource z) source = z.Source;

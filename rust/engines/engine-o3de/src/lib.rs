@@ -4,5 +4,6 @@
 //! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
 
 pub mod o3de_arkane;
+pub mod o3de_bioware;
 pub mod o3de_object_holder;
 pub mod o3de_render;

@@ -4,4 +4,5 @@
 //! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
 
 pub mod godot_arkane;
+pub mod godot_bioware;
 pub mod godot_render;

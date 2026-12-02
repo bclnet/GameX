@@ -4,5 +4,6 @@
 //! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
 
 pub mod ogre_arkane;
+pub mod ogre_bioware;
 pub mod ogre_object_holder;
 pub mod ogre_render;

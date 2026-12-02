@@ -6,6 +6,8 @@ using GameX.ID.Formats;
 using GameX.Gamebryo.Formats;
 #pragma warning disable CS9113
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.EginX;
 
 public static class EginXRenderer {
@@ -14,6 +16,7 @@ public static class EginXRenderer {
         OpenX.Gfx.EginX.EginX.BuildersByType[typeof(Binary_Ftl)] = EginXFtlObjectBuilder.BuildObject;
         OpenX.Gfx.EginX.EginX.BuildersByType[typeof(Binary_Fts)] = EginXFtsObjectBuilder.BuildObject;
         OpenX.Gfx.EginX.EginX.BuildersByType[typeof(Binary_BspX)] = EginXBspObjectBuilder.BuildObject;
+        OpenX.Gfx.EginX.EginX.BuildersByType[typeof(Binary_Wed)] = EginXWedObjectBuilder.BuildObject;
     }
     public static Renderer CreateRenderer(object parent, IOpenGfx[] gfx, ISource source, object obj, string type) {
         if (obj is IHaveSource z) source = z.Source;

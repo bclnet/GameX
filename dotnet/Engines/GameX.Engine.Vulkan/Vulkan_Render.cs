@@ -12,6 +12,8 @@ using System.Collections.Generic;
 using System.Numerics;
 #pragma warning disable CS9113, CS0169
 
+using GameX.Bioware.Formats.Wed;
+
 namespace GameX.Engines.Vulkan;
 
 /// <summary>
@@ -23,6 +25,7 @@ public static class VulkanRenderer {
         VulkanX.BuildersByType[typeof(Binary_Ftl)] = BuildFtl;
         VulkanX.BuildersByType[typeof(Binary_Fts)] = BuildFts;
         VulkanX.BuildersByType[typeof(Binary_BspX)] = VulkanBspObjectBuilder.BuildObject;
+        VulkanX.BuildersByType[typeof(Binary_Wed)] = VulkanWedObjectBuilder.BuildObject;
     }
 
     /// <summary>

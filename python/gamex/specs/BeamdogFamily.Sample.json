@@ -177,7 +177,7 @@
       },
       {
         "path": "chitin.key:data/AR02XX.BIF/AR0200.wed",
-        "type": "Unknown"
+        "type": "Level"
       },
       {
         "path": "chitin.key:data/AR02XX.BIF/AR0200.tis",
@@ -314,7 +314,7 @@
       },
       {
         "path": "chitin.key:data/AREA060A.bif/AR0602.wed",
-        "type": "Unknown"
+        "type": "Level"
       },
       {
         "path": "chitin.key:data/AREA060A.bif/AR0602.tis",
@@ -463,7 +463,7 @@
       },
       {
         "path": "chitin.key:data/AR1000.bif/AR1000.wed",
-        "type": "Unknown"
+        "type": "Level"
       },
       {
         "path": "chitin.key:data/AR1000.bif/AR1000.tis",
@@ -588,7 +588,7 @@
       },
       {
         "path": "chitin.key:data/AR0200.bif/AR0200.wed",
-        "type": "Unknown"
+        "type": "Level"
       },
       {
         "path": "chitin.key:data/AR0200.bif/AR0200.tis",

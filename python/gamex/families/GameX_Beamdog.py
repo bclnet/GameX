@@ -29,6 +29,7 @@ class BeamdogArchive(BinaryArchive, ITransformAsset):
             case 'Electron', '.asar': return Binary_Asar()
             case _, '.tar': return Binary_Tar()
             case _, '.dat': return Binary_Dat()
+            case _, '': return None
             case _: raise Exception(extension)
 
     @staticmethod

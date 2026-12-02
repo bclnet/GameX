@@ -38,7 +38,7 @@
       "url": "https://en.wikipedia.org/wiki/Baldur's_Gate:_Enhanced_Edition",
       "date": "2013-01-16",
       "engine": "Infinity",
-      "arcExt": ".key",
+      "arcExt": ".bif",
       "dlc": {
         "SoD": {
           "name": "Siege of Dragonspear",
@@ -54,7 +54,8 @@
           "WinReg:GOG.com/Games/1207666353",
           "Local:Baldur's Gate - Enhanced Edition"
         ]
-      }
+      },
+      "path": "data"
     },
     "BG2:EE": {
       "name": "Baldur's Gate II: Enhanced Edition",

@@ -1,7 +1,8 @@
 __title__ = "gamex"
 __version__ = "0.0.1"
+__current__ = None
 # __current__ = "Arkane"
-# __current__ = "Beamdog"
+__current__ = "Beamdog"
 # __current__ = "Bethesda"
 # __current__ = "Bioware"
 # __current__ = "Black"
@@ -36,7 +37,6 @@ __version__ = "0.0.1"
 # __current__ = "WB"
 # __current__ = "X2K"
 # __current__ = "Xbox"
-# __current__ = None
 
 class GlobalOption:
     def __init__(self, Engine:str=None, FindKey:str=None, Family:str=None, Game:str=None, Edition:str=None, ForcePath:str=None, ForceOpen:bool=False):
@@ -72,14 +72,14 @@ match __current__:
             ForceOpen = True,
             ForcePath = "sample:0",
             Family = "Beamdog",
-            Game = "MDK2:HD", # MDK2 HD
-            #Game = "BG:EE", // Baldur's Gate: Enhanced Edition
-            #Game = "BG2:EE", // Baldur's Gate II: Enhanced Edition
-            #Game = "ID:EE", // Icewind Dale: Enhanced Edition
-            #Game = "P:TEE", // Planescape: Torment Enhanced Edition
-            #Game = "NWN:EE", // Neverwinter Nights: Enhanced Edition
-            #Game = "AA", // Neverwinter Nights: Enhanced Edition
-            #Game = "M", // Mythforce
+            #Game = "MDK2:HD", # MDK2 HD
+            Game = "BG:EE", # Baldur's Gate: Enhanced Edition
+            #Game = "BG2:EE", # Baldur's Gate II: Enhanced Edition
+            #Game = "ID:EE", # Icewind Dale: Enhanced Edition
+            #Game = "P:TEE", # Planescape: Torment Enhanced Edition
+            #Game = "NWN:EE", # Neverwinter Nights: Enhanced Edition
+            #Game = "AA", # Neverwinter Nights: Enhanced Edition
+            #Game = "M", # Mythforce
         )
     case 'Bethesda':
         option = GlobalOption(

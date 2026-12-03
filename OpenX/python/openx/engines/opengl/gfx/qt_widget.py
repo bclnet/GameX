@@ -78,10 +78,19 @@ class OpenGLWidget(QOpenGLWidget):
         self.id = index
         value.select(index)
         self.viewportChanged = True
+        renderer = self.renderer
+        gfx = getattr(renderer, 'gfxModel', None)
+        manager = getattr(gfx, 'textureManager', None) if gfx is not None else None
         self.makeCurrent()
         try:
-            self.renderer = self.createRenderer()
-            if self.renderer: self.renderer.start()
+            # Reload the cached texture. Recreating the renderer deletes it, and that call used a missing GL name.
+            if manager is not None and hasattr(renderer, 'tex'):
+                tex, _ = manager.reload(self.source, value, getattr(renderer, 'level', None))
+                if tex: renderer.tex = tex
+                renderer.frameDelay = 0
+            else:
+                self.renderer = self.createRenderer()
+                if self.renderer: self.renderer.start()
         finally:
             self.doneCurrent()
         self.update()

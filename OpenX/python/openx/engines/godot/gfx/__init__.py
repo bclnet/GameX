@@ -1,2 +1,2 @@
-from .panda3d_render import *
-from .panda3d import *
+from .godot_render import *
+from .godot import *

@@ -31,7 +31,7 @@ class OpenGLRenderer:
         match type:
             case 'TestTri': return TestTriRenderer(gfx, source, obj)
             case 'Texture' | 'VideoTexture': return TextureRenderer(gfx, source, obj, None, False)
-            case 'Object': return ObjectRenderer(gfx, source, obj)
+            case 'Object' | 'Level': return ObjectRenderer(gfx, source, obj)
             # case 'Material': return MaterialRenderer(gfx, source, obj)
             # case 'Particle': return ParticleRenderer(gfx, source, obj)
             case 'Engine': return EngineRenderer(gfx, source, obj)

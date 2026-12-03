@@ -323,8 +323,8 @@ class GLPickingTexture(IPickingTexture):
 
     def dispose(self):
         self.onPicked = None
-        glDeleteTexture(self.colorHandle)
-        glDeleteTexture(self.depthHandle)
+        glDeleteTextures(1, [int(self.colorHandle)])
+        glDeleteTextures(1, [int(self.depthHandle)])
         glDeleteFramebuffer(self.fboHandle)
 
     def setup(self) -> None:

@@ -10,7 +10,7 @@ use std::io::{self, Error, ErrorKind, Read};
 use std::sync::Arc;
 
 use gamex::binary::{Archive, BinaryArchive, Stream, Task};
-use gamex::meta::{FileSource, IHaveMetaInfo, MetaInfo, MetaManager, Tag};
+use gamex::meta::{FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager, Tag};
 
 pub const Tile: i32 = 64;
 pub const PageSize: i32 = 1024;
@@ -22,6 +22,7 @@ pub struct WedTile {
     pub Y: i32,
 }
 
+#[derive(Clone)]
 pub struct Binary_Wed {
     pub Width: i32,
     pub Height: i32,
@@ -49,8 +50,17 @@ impl Binary_Wed {
 }
 
 impl IHaveMetaInfo for Binary_Wed {
-    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let name = file
+            .map(|f| f.path.rsplit(['\\', '/']).next().filter(|s| !s.is_empty()).unwrap_or("wed").to_string())
+            .unwrap_or_else(|| "wed".into());
         vec![
+            MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent {
+                type_: "Object".into(),
+                name,
+                value: Tag::Info(Arc::new(self.clone())),
+                ..Default::default()
+            })), vec![], false),
             MetaInfo::new(Some(format!("WED {} {}x{}", self.Tileset, self.Width, self.Height)), Tag::None, vec![], false),
             MetaInfo::new(Some(format!("TileSize: {}", self.TileSize)), Tag::None, vec![], false),
             MetaInfo::new(Some(format!("Classic: {}", self.Classic)), Tag::None, vec![], false),

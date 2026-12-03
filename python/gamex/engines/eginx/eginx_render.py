@@ -42,9 +42,8 @@ class ObjectRenderer:
 class EginXRenderer:
     @staticmethod
     def createRenderer(parent: object, gfx: list[IOpenGfx], source: ISource, obj: object, type: str) -> Renderer:
-        surf = parent.surface
         if isinstance(obj, IHaveSource): source = obj.source
         match type:
-            case 'TestTri': return TestTriRenderer(gfx, source, obj, surf)
-            case 'Object': return ObjectRenderer(gfx, source, obj)
+            case 'TestTri': return TestTriRenderer(gfx, source, obj)
+            case 'Object' | 'Level': return ObjectRenderer(gfx, source, obj)
             case _: return None

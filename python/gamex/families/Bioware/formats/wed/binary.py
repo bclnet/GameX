@@ -1,6 +1,6 @@
 from __future__ import annotations
-import struct
-from gamex import BinaryArchive, FileSource, MetaInfo, IHaveMetaInfo
+import os, struct
+from gamex import BinaryArchive, FileSource, MetaInfo, MetaContent, IHaveMetaInfo
 
 # Infinity WED V1.3. Overlay 0 is a grid of 64px cells. An EE tileset record is page, x, y.
 # The first frame of a cell is kept. A page of -1 is empty.
@@ -93,7 +93,9 @@ class Binary_Wed(IHaveMetaInfo):
             self.pages[page] = (found.path or file).replace('\\', '/') if found is not None else file
 
     def getInfoNodes(self, resource=None, file: FileSource = None, tag: object = None) -> list[MetaInfo]:
+        name = os.path.basename(file.path) if file is not None and file.path else 'wed'
         return [
+            MetaInfo(None, MetaContent(type = 'Object', name = name, value = self)),
             MetaInfo(f'WED {self.tileset} {self.width}x{self.height}'),
             MetaInfo(f'TileSize: {self.tileSize}'),
             MetaInfo(f'Classic: {self.classic}'),

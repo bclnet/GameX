@@ -193,17 +193,11 @@ class Binary_Bam(IHaveMetaInfo, ITextureSelect, ITextureFrames):
     def _finish(self, pics, cells, anims):
         self._pics = pics
         self._cycles = [list(idx) for _name, idx in anims] if anims else [list(range(len(pics)))]
-        self.selectNames = [f'{i} ({len(c)})' for i, c in enumerate(self._cycles)]
-        self.maxId = len(self._cycles)
+        self.selectNames = [f'{i} ({len(c)})' for i, c in enumerate(self._cycles)] + ['Sheet']
+        self.maxId = len(self._cycles) + 1
         self.fps = 66
         self._sheet = GfxSpriteSheet.pack(cells, anims)
-        self._show(self._firstReal(), 0)
-
-    def _firstReal(self) -> int:
-        for i, indexes in enumerate(self._cycles):
-            for k in indexes:
-                if self._pics[k][1] > 1 or self._pics[k][2] > 1: return i
-        return 0
+        self._showSheet()
 
     def _show(self, cycle: int, frame: int) -> None:
         if not self._cycles:
@@ -241,10 +235,26 @@ class Binary_Bam(IHaveMetaInfo, ITextureSelect, ITextureFrames):
     def create(self, platform, func):
         return func(TextureAsBytes(self._bytes, (TextureFormat.RGBA32, TexturePixel.Unknown), [range(len(self._bytes))]))
 
-    def select(self, id: int) -> None: self._show(id, 0)
+    def select(self, id: int) -> None:
+        if id == len(self._cycles): self._showSheet(); return
+        self._show(id, 0)
+
+    # The last id is the full atlas. It does not animate.
+    def _showSheet(self) -> None:
+        tex = self._sheet.texture if self._sheet is not None else None
+        rgba = getattr(tex, 'rgba', None) if tex is not None else None
+        if rgba:
+            self._bytes = bytes(rgba)
+            self._width = tex.width or 1
+            self._height = tex.height or 1
+        else:
+            self._bytes = bytes(4); self._width = 1; self._height = 1
+        self.cycle = len(self._cycles)
+        self._frame = 0
 
     def hasFrames(self) -> bool:
-        return bool(self._cycles) and len(self._cycles[self.cycle]) > 1
+        c = self.cycle
+        return 0 <= c < len(self._cycles) and len(self._cycles[c]) > 1
 
     def nextFrame(self) -> bool:
         if not self.hasFrames(): return False
@@ -627,15 +637,20 @@ def _checkBam() -> None:
     bam.create('', lambda x: uploaded.update(bytes = x.bytes, format = x.format) or 1)
     assert uploaded['format'][0] == TextureFormat.RGBA32
     # centers (0,0) and (1,1) share a 4x4 canvas. Frame 0 is drawn at (1,1); its (1,0) pixel is red.
-    assert bam.width == 4 and bam.height == 4 and bam.cycle == 0 and bam.maxId == 1 and bam.fps == 66
-    assert bam.hasFrames() and bam.selectNames == ['0 (2)']
-    assert len(uploaded['bytes']) == bam.width * bam.height * 4 and uploaded['bytes'][27] == 255 and uploaded['bytes'][3] == 0
+    # Two 2x2 frames pack to a 4x2 atlas. That atlas is the opening view.
+    assert bam.width == 4 and bam.height == 2 and bam.cycle == 1 and bam.maxId == 2 and bam.fps == 66
+    assert not bam.hasFrames() and bam.selectNames == ['0 (2)', 'Sheet']
+    assert len(uploaded['bytes']) == 32 and uploaded['bytes'][3] == 0 and uploaded['bytes'][7] == 255
+    bam.select(0)
+    assert bam._frame == 0 and bam.width == 4 and bam.height == 4 and bam.hasFrames()
     bam.nextFrame()
     assert bam._frame == 1 and bam._bytes[3] == 255
-    bam.select(0)
-    assert bam._frame == 0 and bam.width == 4
+    bam.select(1)
+    assert bam.cycle == 1 and not bam.hasFrames() and bam.width == 4 and bam.height == 2
     sheet = Binary_Bam.read(bytes(v2), None)
-    assert sheet.width == 3 and sheet.height == 3
+    assert sheet.width == 2 and sheet.height == 2 and sheet.cycle == 1 and not sheet.hasFrames()
+    sheet.select(0)
+    assert sheet.width == 3 and sheet.height == 3 and sheet.cycle == 0 and not sheet.hasFrames()
 
 def _checkPvrzMos() -> None:
     import struct

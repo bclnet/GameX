@@ -87,7 +87,7 @@ impl FileContent {
             "DataGrid" => "TDataGrid",
             "AudioPlayer" => "TAudioPlayer",
             "Image" => "TImage",
-            "Material" | "Particle" | "TestTri" | "Texture" | "VideoTexture" | "Object" | "World" | "Engine" => &self.viewGfx,
+            "Material" | "Particle" | "TestTri" | "Texture" | "VideoTexture" | "Object" | "Level" | "World" | "Engine" => &self.viewGfx,
             _ => "TText",
         }
     }

@@ -82,7 +82,7 @@ class FileContent(QTabWidget):
                 'TViewGfx' if tab.type == 'Particle' else \
                 'TViewGfx' if tab.type == 'Texture' else \
                 'TViewGfx' if tab.type == 'VideoTexture' else \
-                'TViewGfx' if tab.type == 'Object' else \
+                'TViewGfx' if tab.type == 'Object' or tab.type == 'Level' else \
                 'TViewGfx' if tab.type == 'Engine' else \
                 'TViewGfx' if tab.type == 'World' else \
                 'TNull' if tab.type == None else \

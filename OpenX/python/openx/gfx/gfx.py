@@ -392,7 +392,7 @@ class TextureManager:
     def delete(self, source: ISource, path: object) -> None:
         key = (source, path)
         if not key in self._cached: return
-        self._builder.delete(self._cached[0])
+        self._builder.delete(self._cached[key][0])
         self._cached.pop(key)
 
     async def _load(self, source: ISource, path: object) -> ITexture:

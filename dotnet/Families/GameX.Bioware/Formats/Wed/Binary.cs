@@ -155,6 +155,7 @@ public class Binary_Wed : IHaveMetaInfo {
     static int I32(byte[] d, int o) => d[o] | (d[o + 1] << 8) | (d[o + 2] << 16) | (d[o + 3] << 24);
 
     List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) => [
+        new(null, new MetaContent { Type = "Object", Name = file?.Path != null ? Path.GetFileName(file.Path) : "wed", Value = this }),
         new($"WED {Tileset} {Width}x{Height}"),
         new($"TileSize: {TileSize}"),
         new($"Classic: {Classic}"),

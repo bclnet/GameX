@@ -151,7 +151,8 @@ class ObjectRenderer(EginRenderer):
         self.built = created[0] if isinstance(created, tuple) else created
 
     def render(self, camera: Camera, passx: Pass) -> None:
-        draw = getattr(self.built, 'drawGl', None)
+        built = getattr(self, 'built', None)
+        draw = getattr(built, 'drawGl', None) if built is not None else None
         if callable(draw): draw()
 
 #endregion

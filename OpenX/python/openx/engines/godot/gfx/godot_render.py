@@ -4,8 +4,8 @@ from panda3d.core import *
 from openx.core import ISource, log, CellManager
 from openx.gfx import GfX, Renderer
 from openx.gfx.egin import AABB
-from openx.engines.panda3d.gfx.panda3d import GodotCellBuilder
-from openx.engines.panda3d.gfx.panda3dopenengine import Panda3dOpenEngine
+from openx.engines.godot.gfx.godot import GodotCellBuilder
+from openx.engines.godot.gfx.godotopenengine import Panda3dOpenEngine
 
 # typedefs
 class Panda3dGfxModel: pass

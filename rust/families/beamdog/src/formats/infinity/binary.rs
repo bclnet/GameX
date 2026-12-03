@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.Beamdog/Formats/Infinity/Binary.cs
-// PORT-SHA: 76f3eabda9ae98d4
+// PORT-SHA: e93edac27853607f
 // PORT-STATUS: done
 //
 // Binary_Bam, Binary_Pvrz, and Binary_Mos. The archive readers stay in formats/binary.rs.
@@ -235,16 +235,6 @@ fn cyclesOf(anims: &[(String, Vec<i32>)], frameCount: usize) -> Vec<Vec<i32>> {
     anims.iter().map(|(_, idx)| idx.clone()).collect()
 }
 
-fn firstReal(pics: &[BamPic], cycles: &[Vec<i32>]) -> i32 {
-    for (i, indexes) in cycles.iter().enumerate() {
-        for k in indexes {
-            let pic = &pics[*k as usize];
-            if pic.w > 1 || pic.h > 1 { return i as i32; }
-        }
-    }
-    0
-}
-
 // One cycle shares NearInfinity's canvas: x1 = min(-cx), y1 = min(-cy), x2 = max(w-cx), y2 = max(h-cy).
 fn bamBounds(pics: &[BamPic], indexes: &[i32]) -> (i32, i32, i32, i32) {
     let mut x1 = i32::MAX;
@@ -294,9 +284,27 @@ fn showPlay(pics: &[BamPic], cycles: &[Vec<i32>], mut cycle: i32, mut frame: i32
     BamPlay { cycle, frame, width: cw, height: ch, bytes: canvas }
 }
 
+fn showSheet(sheet: &GfxSpriteSheet, cycle: i32) -> BamPlay {
+    let mut rgba = Vec::new();
+    let mut width = 1i32;
+    let mut height = 1i32;
+    let _ = sheet.texture.create("", &mut |any| {
+        if let Some(img) = any.downcast_ref::<GfxSpriteImage>() {
+            rgba = img.rgba.clone();
+            width = img.width;
+            height = img.height;
+        }
+    });
+    if rgba.is_empty() { rgba = vec![0, 0, 0, 0]; }
+    if width < 1 { width = 1; }
+    if height < 1 { height = 1; }
+    BamPlay { cycle, frame: 0, width, height, bytes: rgba }
+}
+
 fn finish(frames: usize, sheet: GfxSpriteSheet, pics: Vec<BamPic>, cycles: Vec<Vec<i32>>) -> Binary_Bam {
-    let play = showPlay(&pics, &cycles, firstReal(&pics, &cycles), 0);
-    let selectNames = cycles.iter().enumerate().map(|(i, c)| format!("{i} ({})", c.len())).collect();
+    let play = showSheet(&sheet, cycles.len() as i32);
+    let mut selectNames: Vec<String> = cycles.iter().enumerate().map(|(i, c)| format!("{i} ({})", c.len())).collect();
+    selectNames.push("Sheet".into());
     Binary_Bam { frames, sheet, pics, cycles, selectNames, play: Mutex::new(play), me: Weak::new() }
 }
 
@@ -330,8 +338,11 @@ impl ITexture for Binary_Bam {
         *self.play.lock().unwrap() = showPlay(&self.pics, &self.cycles, cycle, frame + 1);
         true
     }
-    fn maxId(&self) -> i32 { self.cycles.len() as i32 }
-    fn select(&self, id: i32) { *self.play.lock().unwrap() = showPlay(&self.pics, &self.cycles, id, 0); }
+    fn maxId(&self) -> i32 { self.cycles.len() as i32 + 1 }
+    fn select(&self, id: i32) {
+        let play = if id == self.cycles.len() as i32 { showSheet(&self.sheet, id) } else { showPlay(&self.pics, &self.cycles, id, 0) };
+        *self.play.lock().unwrap() = play;
+    }
 }
 
 impl IHaveMetaInfo for Binary_Bam {
@@ -803,7 +814,7 @@ fn fitI32(v: u32, error: &str) -> io::Result<i32> {
 #[cfg(test)]
 mod bamTests {
     use super::*;
-    use openx_gfx::gfx::GfxSpriteImage;
+    use openx_gfx::gfx::{GfxSpriteImage, ITexture};
     use std::io::Cursor;
 
     fn putU16(b: &mut Vec<u8>, v: u16) { b.extend_from_slice(&v.to_le_bytes()); }
@@ -852,6 +863,16 @@ mod bamTests {
         assert_eq!(rgba[3], 0);
         assert_eq!(&rgba[0..4], &[7, 8, 9, 0]);
         assert_eq!(rgba[7], 255);
+        assert_eq!(bam.maxId(), 2);
+        assert_eq!(bam.selectNames, vec!["0 (2)".to_string(), "Sheet".to_string()]);
+        assert!(!bam.hasFrames());
+        assert_eq!(bam.cycle(), Some(1));
+        assert_eq!(bam.width(), 4);
+        assert_eq!(bam.height(), 2);
+        bam.select(0);
+        assert!(bam.hasFrames());
+        assert_eq!(bam.width(), 4);
+        assert_eq!(bam.height(), 4);
     }
 
     #[test]

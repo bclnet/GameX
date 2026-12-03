@@ -138,6 +138,9 @@
                                     <DataTrigger Binding="{Binding Type}" Value="Object">
                                         <Setter Property="ContentTemplate" Value="{DynamicResource TViewGfx}" />
                                     </DataTrigger>
+                                    <DataTrigger Binding="{Binding Type}" Value="Level">
+                                        <Setter Property="ContentTemplate" Value="{DynamicResource TViewGfx}" />
+                                    </DataTrigger>
                                     <DataTrigger Binding="{Binding Type}" Value="World">
                                         <Setter Property="ContentTemplate" Value="{DynamicResource TViewGfx}" />
                                     </DataTrigger>

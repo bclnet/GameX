@@ -6,6 +6,7 @@ from openx.gfx import IOpenGfxModel, GfxModelBuilder, GfxModelManager, MaterialB
 from openx.engines.pygame.gfx.pygame import PygameX
 from openx.engines.system import SystemSfx
 from openx.client import IClientHost
+from OpenGL.GL import glDeleteTextures
 
 #region Client
 
@@ -43,7 +44,7 @@ class PygameTextureBuilder(TextureBuilder):
         return self._default
 
     def release(self) -> None:
-        if self._default > -1: glDeleteTexture(self._default); self._default = -1
+        if self._default > -1: glDeleteTextures(1, [int(self._default)]); self._default = -1
 
     def _createDefault(self) -> int: return self.createSolid(4, 4, array([
         0.9, 0.2, 0.8, 1.0,

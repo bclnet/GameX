@@ -52,7 +52,7 @@ impl OpenGLRenderer {
         Ok(Some(match type_ {
             "TestTri" => Box::new(TestTriRenderer::new(gfx, source, &())?),
             "Texture" | "VideoTexture" => match obj { Tag::Texture(z) => Box::new(TextureRenderer::new(gfx, source, z.clone(), 0..i32::MAX, false)?), _ => return Err(badObj()) },
-            "Object" => match obj {
+            "Object" | "Level" => match obj {
                 Tag::Any(z) => Box::new(ObjectRenderer::new(gfx, source, z.clone())?),
                 Tag::Info(z) => {
                     let z = z.clone();

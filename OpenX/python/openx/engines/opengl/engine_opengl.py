@@ -164,7 +164,7 @@ class OpenGLTextureBuilder(TextureBuilder):
         return self._default
 
     def release(self) -> None:
-        if self._default > -1: glDeleteTexture(self._default); self._default = -1
+        if self._default > -1: glDeleteTextures(1, [int(self._default)]); self._default = -1
 
     def _createDefault(self) -> int: return self.createSolid(4, 4, array([
         0.9, 0.2, 0.8, 1.0,
@@ -291,7 +291,9 @@ class OpenGLTextureBuilder(TextureBuilder):
                 case _: raise Exception(f'Unknown x: {x}')
         return src.create('GL', _lambdax)
 
-    def delete(self, src: int) -> None: glDeleteTexture(src)
+    def delete(self, src: int) -> None:
+        if src is None or src < 0: return
+        glDeleteTextures(1, [int(src)])
 
 # OpenGLMaterialBuilder
 class OpenGLMaterialBuilder(MaterialBuilder):

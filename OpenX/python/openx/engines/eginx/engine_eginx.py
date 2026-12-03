@@ -48,7 +48,7 @@ class EginXGfxApi(IOpenGfxApi):
 # EginXGfxSprite
 class EginXGfxSprite(IOpenGfxSprite):
     def __init__(self):
-        self.spriteManager: SpriteManager = SpriteManager(OpenGLTextureBuilder())
+        self.spriteManager = None
     def preload(self, source: ISource, path: object) -> None: self.spriteManager.preload(path)
     def create(self, source: ISource, path: object, level: range = None) -> int: return self.spriteManager.create(path)[0]
     def frame(self, texture: object, sheet, index: int): return (texture, sheet.frames[index])

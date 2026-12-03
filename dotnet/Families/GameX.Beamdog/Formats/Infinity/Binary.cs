@@ -54,9 +54,9 @@ public class Binary_Bam : IHaveMetaInfo, ITextureSelect, ITextureFrames {
     public int MipMaps => 1;
     public TextureFlags TexFlags => 0;
     public int Fps => 66;
-    public int MaxId => _cycles.Count;
-    public void Select(int id) => Show(id, 0);
-    public bool HasFrames => _cycles.Count > 0 && _cycles[Cycle].Length > 1;
+    public int MaxId => _cycles.Count + 1;
+    public void Select(int id) { if (id == _cycles.Count) ShowSheet(); else Show(id, 0); }
+    public bool HasFrames => Cycle >= 0 && Cycle < _cycles.Count && _cycles[Cycle].Length > 1;
     public bool NextFrame() {
         if (!HasFrames) return false;
         Show(Cycle, _frame + 1);
@@ -171,7 +171,7 @@ public class Binary_Bam : IHaveMetaInfo, ITextureSelect, ITextureFrames {
         _cycles = CyclesOf(anims, FrameCount);
         SelectNames = NamesOf(_cycles);
         _sheet = GfxSpriteSheet.Pack(cells, anims);
-        Show(FirstReal(), 0);
+        ShowSheet();
     }
 
     Binary_Bam(int frameCount, GfxSpriteSheet sheet, List<(byte[] rgba, int w, int h, int cx, int cy)> pics, List<int[]> cycles) {
@@ -180,7 +180,7 @@ public class Binary_Bam : IHaveMetaInfo, ITextureSelect, ITextureFrames {
         _pics = pics;
         _cycles = cycles;
         SelectNames = NamesOf(cycles);
-        Show(FirstReal(), 0);
+        ShowSheet();
     }
 
     static List<int[]> CyclesOf(List<(string name, int[] frames)> anims, int frameCount) {
@@ -195,16 +195,10 @@ public class Binary_Bam : IHaveMetaInfo, ITextureSelect, ITextureFrames {
     }
 
     static string[] NamesOf(List<int[]> cycles) {
-        var names = new string[cycles.Count];
+        var names = new string[cycles.Count + 1];
         for (var i = 0; i < cycles.Count; i++) names[i] = $"{i} ({cycles[i].Length})";
+        names[cycles.Count] = "Sheet";
         return names;
-    }
-
-    int FirstReal() {
-        for (var i = 0; i < _cycles.Count; i++)
-            foreach (var k in _cycles[i])
-                if (_pics[k].w > 1 || _pics[k].h > 1) return i;
-        return 0;
     }
 
     // One cycle shares NearInfinity's canvas: x1 = min(-cx), y1 = min(-cy), x2 = max(w-cx), y2 = max(h-cy).
@@ -258,6 +252,17 @@ public class Binary_Bam : IHaveMetaInfo, ITextureSelect, ITextureFrames {
         _height = ch;
         Cycle = cycle;
         _frame = frame;
+    }
+
+    // Cycle count is the full atlas. It does not animate.
+    void ShowSheet() {
+        if (_sheet.Texture is GfxSpriteImage img && img.Rgba != null && img.Rgba.Length > 0) {
+            _bytes = (byte[])img.Rgba.Clone();
+            _width = img.Width > 0 ? img.Width : 1;
+            _height = img.Height > 0 ? img.Height : 1;
+        } else { _bytes = new byte[4]; _width = 1; _height = 1; }
+        Cycle = _cycles.Count;
+        _frame = 0;
     }
 
     static int Fit(uint v) { if (v > int.MaxValue) throw new FormatException("Binary_Bam: truncated"); return (int)v; }

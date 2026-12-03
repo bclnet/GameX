@@ -24,7 +24,7 @@ public static class OpenGLRenderer {
         return type switch {
             "TestTri" => new TestTriRenderer(gfx, source, obj),
             "Texture" or "VideoTexture" => new TextureRenderer(gfx, source, obj, 0.., false),
-            "Object" => new ObjectRenderer(gfx, source, obj),
+            "Object" or "Level" => new ObjectRenderer(gfx, source, obj),
             "Material" => new MaterialRenderer(gfx, source, obj),
             "Particle" => new ParticleRenderer(gfx, source, obj),
             //"World" => new OpenGLWorldRenderer(gfx, source,obj),

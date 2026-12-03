@@ -95,8 +95,7 @@ fn drawBuilt(obj: &(dyn std::any::Any + Send + Sync)) {
         let (positions, indices) = pack(&o.Data.Vertices, o.Data.Submeshes.iter().map(|s| s.Triangles.as_slice()));
         drawPositions(key, &positions, &indices);
     } else if let Some(o) = obj.downcast_ref::<crate::open_gl_bioware::open_gl_wed_object_builder::OpenGLWedObject>() {
-        let (positions, indices) = pack(&o.Data.Vertices, o.Data.Submeshes.iter().map(|s| s.Triangles.as_slice()));
-        drawPositions(key, &positions, &indices);
+        o.drawGl();
     }
 }
 

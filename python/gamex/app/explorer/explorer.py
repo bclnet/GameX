@@ -9,8 +9,17 @@ from openx.engines.panda3d import Panda3dEngine
 from openx.engines.pyengine3d import PyEngine3dEngine
 from openx.engines.pygame import PygameEngine
 from openx.engines.mirage import MirageEngine
+from openx.engines.vulkan import VulkanEngine
+from openx.engines.godot import GodotEngine
+from openx.engines.raylib import RaylibEngine
+from openx.engines.bgfx import BgfxEngine
+from openx.engines.wgpu import WgpuEngine
+from openx.engines.diligent import DiligentEngine
 
-EngineX.engines = EngineX.engines.union({EginXEngine.this, OpenGLEngine.this, Panda3dEngine.this, PyEngine3dEngine.this, PygameEngine.this, MirageEngine.this})
+EngineX.engines = EngineX.engines.union({
+    EginXEngine.this, OpenGLEngine.this, Panda3dEngine.this, PyEngine3dEngine.this, PygameEngine.this, MirageEngine.this,
+    VulkanEngine.this, GodotEngine.this, RaylibEngine.this, BgfxEngine.this, WgpuEngine.this, DiligentEngine.this,
+})
 from gamex.app.explorer.views.MainPage import MainPage
 
 if __name__ == '__main__':

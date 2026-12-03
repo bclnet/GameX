@@ -10,6 +10,7 @@ workspace = true
 
 [dependencies]
 glam = { workspace = true }
+glow = "0.17"
 gamex = { path = "../../core/gamex" }
 gamex-arkane = { path = "../../families/arkane" }
 gamex-beamdog = { path = "../../families/beamdog" }

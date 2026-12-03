@@ -945,6 +945,7 @@ mod tests {
     #[derive(Default)]
     struct FakeSource { loads: AtomicU32 }
     impl ISource for FakeSource {
+        fn asAny(&self) -> &dyn Any { self }
         fn getAssetAny<'a>(&'a self, path: &'a SourcePath, _option: Option<&'a (dyn Any + Sync)>) -> BoxFuture<'a, Result<Box<dyn Any + Send + Sync>, Error>> {
             self.loads.fetch_add(1, Ordering::Relaxed);
             Box::pin(async move {

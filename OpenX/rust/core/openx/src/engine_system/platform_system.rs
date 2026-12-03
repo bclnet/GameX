@@ -82,6 +82,7 @@ mod tests {
 
     struct OkSource;
     impl ISource for OkSource {
+        fn asAny(&self) -> &dyn std::any::Any { self }
         fn getAssetAny<'a>(&'a self, _path: &'a SourcePath, _option: Option<&'a (dyn Any + Sync)>) -> BoxFuture<'a, Result<Box<dyn Any + Send + Sync>, Error>> {
             Box::pin(async { Ok(Box::new(()) as Box<dyn Any + Send + Sync>) })
         }

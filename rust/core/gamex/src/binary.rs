@@ -314,6 +314,7 @@ macro_rules! archiveSource {
                     Ok(Box::new(asset) as Box<dyn std::any::Any + Send + Sync>)
                 })
             }
+            fn asAny(&self) -> &dyn std::any::Any { self }
         }
     };
 }

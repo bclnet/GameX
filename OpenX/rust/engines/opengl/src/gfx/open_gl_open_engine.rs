@@ -88,6 +88,7 @@ mod tests {
 
     struct NoSource;
     impl ISource for NoSource {
+        fn asAny(&self) -> &dyn std::any::Any { self }
         fn getAssetAny<'a>(&'a self, _path: &'a SourcePath, _option: Option<&'a (dyn std::any::Any + Sync)>) -> BoxFuture<'a, Result<Box<dyn std::any::Any + Send + Sync>, Error>> {
             Box::pin(async { Err(Error::new(ErrorKind::Other, "no asset")) })
         }

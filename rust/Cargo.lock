@@ -1772,6 +1772,7 @@ dependencies = [
  "gamex-gamebryo",
  "gamex-id",
  "glam",
+ "glow 0.17.0",
  "openx-engine-opengl",
  "openx-gfx",
  "openx-gfx-egin",

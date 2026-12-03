@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 700" font-family="Segoe UI, sans-serif" font-size="13">
+  <title>Python engines</title>
+  <desc>Python engine ids. Game engine hosts a scene. Library is a toolkit with no player. Graphics API only draws.</desc>
+  <rect width="1100" height="700" fill="#f7f6f3"/>
+  <text x="24" y="32" font-size="18" font-weight="600">Python engines</text>
+  <text x="24" y="52" fill="#444">Registered in OpenX/python. Unity, Unreal, SDL, Stride, Ogre, MonoGame, O3de, and Bevy have no module here.</text>
+
+  <rect x="24" y="68" width="14" height="14" fill="#1b7f4e"/>
+  <text x="44" y="80">Game engine</text>
+  <rect x="160" y="68" width="14" height="14" fill="#8a5a12"/>
+  <text x="180" y="80">Library</text>
+  <rect x="260" y="68" width="14" height="14" fill="#1a5276"/>
+  <text x="280" y="80">Graphics API</text>
+  <rect x="390" y="68" width="14" height="14" fill="#f4f3f1" stroke="#888"/>
+  <text x="410" y="80">Placeholder</text>
+
+  <text x="24" y="118" font-size="14" font-weight="600" fill="#1b7f4e">Game engine</text>
+  <text x="24" y="136" fill="#444">Hosts a scene and a player.</text>
+  <g transform="translate(24,148)">
+    <rect width="340" height="64" fill="#fff" stroke="#1b7f4e"/>
+    <rect x="12" y="16" width="36" height="22" rx="3" fill="#e7f5ee"/>
+    <text x="30" y="32" text-anchor="middle" font-weight="600">GD</text>
+    <text x="58" y="28" font-weight="600">Godot</text>
+    <text x="58" y="48" fill="#444">Game engine. This port is a label.</text>
+    <rect y="74" width="340" height="64" fill="#fff" stroke="#1b7f4e"/>
+    <rect x="12" y="90" width="36" height="22" rx="3" fill="#e7f5ee"/>
+    <text x="30" y="106" text-anchor="middle" font-weight="600">PD</text>
+    <text x="58" y="102" font-weight="600">Panda3D</text>
+    <text x="58" y="122" fill="#444">Scene and assets. ShowBase.</text>
+  </g>
+
+  <text x="380" y="118" font-size="14" font-weight="600" fill="#8a5a12">Library</text>
+  <text x="380" y="136" fill="#444">A toolkit. You write the loop.</text>
+  <g transform="translate(380,148)">
+    <rect width="340" height="64" fill="#fff" stroke="#8a5a12"/>
+    <rect x="12" y="16" width="36" height="22" rx="3" fill="#f8f0e4"/>
+    <text x="30" y="32" text-anchor="middle" font-weight="600">EX</text>
+    <text x="58" y="28" font-weight="600">EginX</text>
+    <text x="58" y="48" fill="#444">Our engine. Mesh holder.</text>
+    <rect y="74" width="340" height="64" fill="#fff" stroke="#8a5a12"/>
+    <rect x="12" y="90" width="36" height="22" rx="3" fill="#f8f0e4"/>
+    <text x="30" y="106" text-anchor="middle" font-weight="600">MR</text>
+    <text x="58" y="102" font-weight="600">Mirage</text>
+    <text x="58" y="122" fill="#444">Text scene. No pixels.</text>
+    <rect y="148" width="340" height="64" fill="#fff" stroke="#8a5a12"/>
+    <rect x="12" y="164" width="36" height="22" rx="3" fill="#f8f0e4"/>
+    <text x="30" y="180" text-anchor="middle" font-weight="600">P3</text>
+    <text x="58" y="176" font-weight="600">PyEngine3D</text>
+    <text x="58" y="196" fill="#444">Python 3D scene.</text>
+    <rect y="222" width="340" height="64" fill="#fff" stroke="#8a5a12"/>
+    <rect x="12" y="238" width="36" height="22" rx="3" fill="#f8f0e4"/>
+    <text x="30" y="254" text-anchor="middle" font-weight="600">PG</text>
+    <text x="58" y="250" font-weight="600">Pygame</text>
+    <text x="58" y="270" fill="#444">Window and sprites.</text>
+  </g>
+
+  <text x="736" y="118" font-size="14" font-weight="600" fill="#1a5276">Graphics API</text>
+  <text x="736" y="136" fill="#444">Draws. Does not own a game.</text>
+  <g transform="translate(736,148)">
+    <rect width="340" height="64" fill="#fff" stroke="#1a5276"/>
+    <rect x="12" y="16" width="36" height="22" rx="3" fill="#e8f1f8"/>
+    <text x="30" y="32" text-anchor="middle" font-weight="600">BX</text>
+    <text x="58" y="28" font-weight="600">Bgfx</text>
+    <text x="58" y="48" fill="#444">Registered. No package.</text>
+    <rect y="74" width="340" height="64" fill="#fff" stroke="#1a5276"/>
+    <rect x="12" y="90" width="36" height="22" rx="3" fill="#e8f1f8"/>
+    <text x="30" y="106" text-anchor="middle" font-weight="600">DN</text>
+    <text x="58" y="102" font-weight="600">Diligent</text>
+    <text x="58" y="122" fill="#444">Shim. Not linked.</text>
+    <rect y="148" width="340" height="64" fill="#fff" stroke="#1a5276"/>
+    <rect x="12" y="164" width="36" height="22" rx="3" fill="#e8f1f8"/>
+    <text x="30" y="180" text-anchor="middle" font-weight="600">GL</text>
+    <text x="58" y="176" font-weight="600">OpenGL</text>
+    <text x="58" y="196" fill="#444">Draws the mesh.</text>
+    <rect y="222" width="340" height="64" fill="#fff" stroke="#1a5276"/>
+    <rect x="12" y="238" width="36" height="22" rx="3" fill="#e8f1f8"/>
+    <text x="30" y="254" text-anchor="middle" font-weight="600">RL</text>
+    <text x="58" y="250" font-weight="600">Raylib</text>
+    <text x="58" y="270" fill="#444">pyray. No draw.</text>
+    <rect y="296" width="340" height="64" fill="#fff" stroke="#1a5276"/>
+    <rect x="12" y="312" width="36" height="22" rx="3" fill="#e8f1f8"/>
+    <text x="30" y="328" text-anchor="middle" font-weight="600">VK</text>
+    <text x="58" y="324" font-weight="600">Vulkan</text>
+    <text x="58" y="344" fill="#444">Instance only.</text>
+    <rect y="370" width="340" height="64" fill="#fff" stroke="#1a5276"/>
+    <rect x="12" y="386" width="36" height="22" rx="3" fill="#e8f1f8"/>
+    <text x="30" y="402" text-anchor="middle" font-weight="600">WG</text>
+    <text x="58" y="398" font-weight="600">Wgpu</text>
+    <text x="58" y="418" fill="#444">Adapter only.</text>
+  </g>
+
+  <g transform="translate(24,610)">
+    <rect width="1052" height="66" fill="#fff" stroke="#888"/>
+    <text x="16" y="24" font-weight="600" fill="#444">Placeholder</text>
+    <text x="110" y="24" fill="#444">An id with no host. Not listed above.</text>
+    <rect x="16" y="34" width="36" height="22" rx="3" fill="#f4f3f1" stroke="#888"/>
+    <text x="34" y="50" text-anchor="middle" font-weight="600">TT</text>
+    <text x="60" y="50">Test</text>
+    <rect x="140" y="34" width="36" height="22" rx="3" fill="#f4f3f1" stroke="#888"/>
+    <text x="158" y="50" text-anchor="middle" font-weight="600">UK</text>
+    <text x="184" y="50">Unknown. Already in the explorer combo.</text>
+  </g>
+</svg>

@@ -79,6 +79,8 @@ impl From<u64> for SourceTag {
 /// loaded value (the C# `tag`) between callers.
 pub trait ISource: Send + Sync {
     fn getAssetAny<'a>(&'a self, path: &'a SourcePath, option: Option<&'a (dyn Any + Sync)>) -> BoxFuture<'a, Result<Box<dyn Any + Send + Sync>, Error>>;
+    /// C# `is`. A `dyn ISource` has no other cast back to the archive.
+    fn asAny(&self) -> &dyn Any;
 }
 
 /// The generic front door — C# `GetAsset<T>`. Blanket-implemented, so every

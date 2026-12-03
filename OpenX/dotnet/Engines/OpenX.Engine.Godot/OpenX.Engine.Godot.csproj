@@ -19,7 +19,7 @@
 
   <ItemGroup>
     <Reference Include="GodotSharp">
-      <HintPath>$(ProgramFiles)\Godot\Godot_v4.8\GodotSharp\Api\Debug\GodotSharp.dll</HintPath>
+      <HintPath>$(ProgramFiles)\Godot_v4.8\GodotSharp\Api\Debug\GodotSharp.dll</HintPath>
     </Reference>
   </ItemGroup>
 

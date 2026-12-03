@@ -908,7 +908,7 @@ public unsafe class Binary_Lmp : IHaveMetaInfo, ITexture {
     public Binary_Lmp(BinaryReader r, FileSource f, Archive s) {
         switch (Path.GetFileNameWithoutExtension(f.Path)) {
             case "palette":
-                PaletteRecords = r.ReadFArray(s => s.ReadBytes(3).Concat(new byte[] { 0 }).ToArray(), 256);
+                PaletteRecords = r.ReadFArray(s => s.ReadBytes(3).Concat(new byte[] { 255 }).ToArray(), 256);
                 Palette = this;
                 return;
             case "colormap":
@@ -926,7 +926,7 @@ public unsafe class Binary_Lmp : IHaveMetaInfo, ITexture {
 
     #region ITexture
 
-    static readonly object Format = (TextureFormat.BGRA32, TexturePixel.Unknown);
+    static readonly object Format = (TextureFormat.RGBA32, TexturePixel.Unknown);
     public int Width { get; }
     public int Height { get; }
     public int Depth { get; } = 0;
@@ -938,7 +938,7 @@ public unsafe class Binary_Lmp : IHaveMetaInfo, ITexture {
 
     // IHaveMetaInfo
     List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) => [
-        new(null, new MetaContent { Type = "TextureName", Name = Path.GetFileName(file.Path), Value = this }),
+        new(null, new MetaContent { Type = "Texture", Name = Path.GetFileName(file.Path), Value = this }),
         new("TextureName", items: [
             new($"Width: {Width}"),
             new($"Height: {Height}"),

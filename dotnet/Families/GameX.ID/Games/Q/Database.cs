@@ -8,7 +8,7 @@ public static class Database {
 
     internal static void Loaded(FamilyGame game) {
         Archive = game.Family.GetArchive(new Uri("game:/#Q"));
-        Archive.GetAsset<Binary_Lmp>("PAK0.PAK:gfx/palette.lmp");
-        Archive.GetAsset<Binary_Lmp>("PAK0.PAK:gfx/colormap.lmp");
+        Archive.GetAsset<Binary_Lmp>("PAK0.PAK:gfx/palette.lmp").GetAwaiter().GetResult();
+        Archive.GetAsset<Binary_Lmp>("PAK0.PAK:gfx/colormap.lmp").GetAwaiter().GetResult();
     }
 }

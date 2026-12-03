@@ -5,11 +5,16 @@ from gamex import Family, FamilyGame, Archive, BinaryArchive
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Uncore.formats.binary import Binary_Zip
 from gamex.families.ID.formats.binary import Binary_BspX, Binary_Lmp, Binary_Mdl, Binary_Pak, Binary_Spr, Binary_Wad
+from gamex.families.ID.games.Q.database import Database as Q_Database
 
 # QGame
 class QGame(FamilyGame):
     def __init__(self, family: Family, id: str, elem: dict[str, object], dgame: FamilyGame):
         super().__init__(family, id, elem, dgame)
+
+    def loaded(self):
+        super().loaded()
+        Q_Database.loaded(self)
 
 # IDArchive
 class IDArchive(BinaryArchive):

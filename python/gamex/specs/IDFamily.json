@@ -125,7 +125,6 @@
       },
       "searchBy": "Arc",
       "arcExt": [
-        ".arc",
         ".pak",
         ".wad"
       ],
@@ -154,6 +153,16 @@
         "mg1": {
           "name": "Dimension of the Machine",
           "path": "mg1"
+        }
+      },
+      "meta": {
+        "palette": {
+          "0": {
+            "path": "PAK0.PAK:gfx/palette.lmp"
+          },
+          "1": {
+            "path": "PAK0.PAK:gfx/colormap.lmp"
+          }
         }
       },
       "files": {

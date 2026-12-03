@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.ID/Formats/Binary.cs
-// PORT-SHA: 9e65640947f92bf5
+// PORT-SHA: d2fcfcf25629ff5b
 // PORT-STATUS: done
 //
 // Ported: `Binary_Pak`, `Binary_Wad` (the `.wad` child `Binary_Pak` opens),
@@ -16,8 +16,8 @@
 //
 // `Binary_Lmp` keeps C#'s process-wide `Palette` and `Colormap`. A picture
 // with no palette throws `NotImplementedException`. `ToLightPixel(32 << 3, index)`
-// uses colormap row 0. The stored pixels are RGB plus a 0 byte, and the format
-// is still `BGRA32`. A palette lump's `Pixels` is null in C#; here it is empty.
+// uses colormap row 0. The stored pixels are RGB plus 255, and the format
+// is `RGBA32`. A palette lump's `Pixels` is null in C#; here it is empty.
 // `Binary_Spr.NextFrame` always returns true and then steps past the last frame.
 // Python `Binary_Lmp` and `Binary_Spr` match this (`bytes` is `width * height << 2`).
 
@@ -1006,7 +1006,7 @@ static PALETTE: Mutex<Option<Arc<Binary_Lmp>>> = Mutex::new(None);
 static COLORMAP: Mutex<Option<Arc<Binary_Lmp>>> = Mutex::new(None);
 
 impl Binary_Lmp {
-    const FORMAT: (TextureFormat, TexturePixel) = (TextureFormat::BGRA32, TexturePixel::Unknown);
+    const FORMAT: (TextureFormat, TexturePixel) = (TextureFormat::RGBA32, TexturePixel::Unknown);
 
     pub fn factory<'a>(r: &'a mut Stream, f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
         fromResult(Self::new(r, &f).map(|s| Tag::Info(s)))
@@ -1018,7 +1018,7 @@ impl Binary_Lmp {
                 let mut paletteRecords = Vec::with_capacity(256);
                 for _ in 0..256 {
                     let mut rgb = r.readBytes(3)?;
-                    rgb.push(0);
+                    rgb.push(255);
                     paletteRecords.push(rgb);
                 }
                 let this = Arc::new_cyclic(|w| Self { paletteRecords: Some(paletteRecords), colormapRecords: None, pixels: Vec::new(), width: 0, height: 0, me: w.clone() });
@@ -1071,7 +1071,7 @@ impl ITexture for Binary_Lmp {
 
 impl IHaveMetaInfo for Binary_Lmp {
     fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> { vec![
-        content("TextureName", file, thisTexture(&self.me)),
+        content("Texture", file, thisTexture(&self.me)),
         MetaInfo::new(Some("TextureName".into()), Tag::None, vec![
             node(format!("Width: {}", self.width)),
             node(format!("Height: {}", self.height)),
@@ -1606,8 +1606,8 @@ mod tests {
         let Tag::Texture(tex) = &content.value else { panic!("texture"); };
         let mut got = None;
         tex.create("", &mut |any| { got = any.downcast_ref::<TextureAsBytes>().map(|s| s.bytes.clone()); }).unwrap();
-        assert_eq!(got.unwrap(), vec![1, 2, 3, 0]);
-        assert_eq!(Binary_Lmp::toLightPixel(32 << 3, 4), vec![1, 2, 3, 0]);
+        assert_eq!(got.unwrap(), vec![1, 2, 3, 255]);
+        assert_eq!(Binary_Lmp::toLightPixel(32 << 3, 4), vec![1, 2, 3, 255]);
     }
 
     #[test]

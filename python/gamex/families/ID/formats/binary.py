@@ -601,7 +601,7 @@ class Binary_Lmp(ITexture, IHaveMetaInfo):
         self.pixels = None
         match os.path.splitext(os.path.basename(f.path))[0]:
             case 'palette':
-                self.paletteRecords = r.readFArray(lambda s: bytearray(s.readBytes(3)) + b'\x00', 256)
+                self.paletteRecords = r.readFArray(lambda s: bytearray(s.readBytes(3)) + b'\xff', 256)
                 Binary_Lmp.palette = self
                 return
             case 'colormap':
@@ -620,7 +620,7 @@ class Binary_Lmp(ITexture, IHaveMetaInfo):
 
     #region ITexture
 
-    format: tuple = (TextureFormat.BGRA32, TexturePixel.Unknown)
+    format: tuple = (TextureFormat.RGBA32, TexturePixel.Unknown)
     width: int = 0
     height: int = 0
     depth: int = 0
@@ -631,7 +631,7 @@ class Binary_Lmp(ITexture, IHaveMetaInfo):
     #endregion
 
     def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]: return [
-        MetaInfo(None, MetaContent(type = 'TextureName', name = os.path.basename(file.path), value = self)),
+        MetaInfo(None, MetaContent(type = 'Texture', name = os.path.basename(file.path), value = self)),
         MetaInfo('TextureName', items = [
             MetaInfo(f'Width: {self.width}'),
             MetaInfo(f'Height: {self.height}')

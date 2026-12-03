@@ -19,7 +19,8 @@
 // apps are created this way. The Explorer calls `gamex_cig_explorer::register`,
 // which registers DataForge, StarWords and Subsumption `Application_Startup`.
 // `familyType`, `gameType`, `engineType`, `appType` and `detectorType` are
-// recorded but build the base type: no family crate derives from them in Rust yet.
+// recorded and build the base type. A crate registers `gameType`'s `Loaded`
+// with `registerGameLoaded`; `GetArchive` calls that once.
 //
 // `NetworkFileSystem` does not fetch. `GetArchive` returns `Unsupported` with
 // `NotImplementedException: NetworkFileSystem` when the vfx `isNetwork`, which
@@ -82,6 +83,14 @@ pub struct SystemPath {
 /// Registers what C# `Type.GetType(name)` + `Activator.CreateInstance` would build, under the C# type name.
 /// The value lives in `openx_poly::type_x::TypeRegistry`.
 pub fn registerType<T: Any + Send + Sync>(name: &str, value: T) { openx_poly::type_x::registerType(name, value); }
+
+/// C# `FamilyGame.Loaded` is virtual. Rust builds the base game, so a family
+/// registers that override under the spec's `gameType` string.
+static GAME_LOADED: LazyLock<Mutex<Vec<(&'static str, fn(&FamilyGame) -> io::Result<()>)>>> = LazyLock::new(|| Mutex::new(Vec::new()));
+
+pub fn registerGameLoaded(gameType: &'static str, f: fn(&FamilyGame) -> io::Result<()>) {
+    GAME_LOADED.lock().unwrap().push((gameType, f));
+}
 
 /// C# `Type.GetType(name)`, for a type registered with `registerType` as a `T`.
 pub fn findType<T: Any + Clone>(name: &str) -> Option<T> { openx_poly::type_x::findType(name) }
@@ -488,7 +497,7 @@ impl Family {
     /// Opens the family archive: C# `GetArchive(Resource)`.
     pub fn getArchiveFor(&self, r: Resource, throwOnError: bool) -> io::Result<Option<Arc<dyn Archive>>> {
         let game = r.game.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "Game"))?;
-        if !game.hasLoaded.swap(true, Ordering::Relaxed) { game.loaded(); }
+        if !game.hasLoaded.swap(true, Ordering::Relaxed) { game.loaded()?; }
         let Some(vfx) = r.vfx else { return Err(Error::new(ErrorKind::InvalidInput, "Vfx")) };
         let Some(arc) = game.getArchive(vfx, r.edition, r.searchPattern.as_deref(), throwOnError)? else { return Ok(None) };
         arc.open(None, None)?;
@@ -891,8 +900,14 @@ impl FamilyGame {
         match self.detectors.get(id) { Some(z) => z.get(key, value, func), None => Ok(Tag::None) }
     }
 
-    /// Ensures this instance.
-    pub fn loaded(&self) { *self.options.lock().unwrap() = Some(YamlDict::new(format!("~/.gamex.{}_{}.yaml", self.family().id, self.id))); }
+    /// Ensures this instance. C# `Loaded` is virtual; the registered `gameType` hook is that override.
+    pub fn loaded(&self) -> io::Result<()> {
+        *self.options.lock().unwrap() = Some(YamlDict::new(format!("~/.gamex.{}_{}.yaml", self.family().id, self.id)));
+        let gameType = self.gameType.clone().unwrap_or_default();
+        let hooks: Vec<fn(&FamilyGame) -> io::Result<()>> = GAME_LOADED.lock().unwrap().iter().filter(|(name, _)| *name == gameType).map(|(_, f)| *f).collect();
+        for f in hooks { f(self)?; }
+        Ok(())
+    }
 
     /// Converts the game to uris.
     pub fn toUris(&self, edition: Option<&str>) -> Vec<String> {

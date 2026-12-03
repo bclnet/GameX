@@ -391,7 +391,7 @@ todo	13	72104b3a4eb6fb0f	Families/GameX.Xbox/Formats/xTile.cs	families/xbox/src/
 todo	1	72ba5dea447f7412	Families/GameX.Xbox/Renderers/Sprite.cs	families/xbox/src/renderers/sprite.rs	gamex-xbox
 todo	33	a9070bc73fadde81	Families/GameX.Xbox/Xbox.cs	families/xbox/src/xbox.rs	gamex-xbox
 done	667	858c573c1a589efe	Families/GameX.Beamdog/Formats/Binary.cs	families/beamdog/src/formats/binary.rs	gamex-beamdog
-done	598	b235c3a4a78b5bab	Families/GameX.Beamdog/Formats/Infinity/Binary.cs	families/beamdog/src/formats/infinity/binary.rs	gamex-beamdog
+done	702	76f3eabda9ae98d4	Families/GameX.Beamdog/Formats/Infinity/Binary.cs	families/beamdog/src/formats/infinity/binary.rs	gamex-beamdog
 done	69	6e209d0ddc294eee	Families/GameX.Beamdog/Engines/ModObjectBuilder.cs	families/beamdog/src/engines/mod_object_builder.rs	gamex-beamdog
 partial	20	b0b54748bdfc7ed3	Engines/GameX.Engine.EginX/EginX_Bioware.cs	engines/engine-eginx/src/egin_x_bioware.rs	gamex-engine-eginx
 partial	20	002c236a588a91e3	Engines/GameX.Engine.Sdl/Sdl_Bioware.cs	engines/engine-sdl/src/sdl_bioware.rs	gamex-engine-sdl

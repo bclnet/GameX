@@ -2,7 +2,7 @@ from __future__ import annotations
 import os, zlib
 from io import BytesIO
 from openx.core import BinaryReader
-from openx.gfx import GfxSpriteSheet, ITexture, TextureAsBytes, TextureFormat, TexturePixel
+from openx.gfx import GfxSpriteSheet, ITexture, ITextureFrames, ITextureSelect, TextureAsBytes, TextureFormat, TexturePixel
 from gamex import BinaryArchive, FileSource, MetaInfo, MetaContent, IHaveMetaInfo
 from gamex.families.Uncore.formats.compression import decompressZlib
 
@@ -29,8 +29,37 @@ def _readBamRle(r: BinaryReader, n: int, color: int) -> bytearray:
             idx[i] = color; i += 1
     return idx
 
+def _i16(v: int) -> int:
+    return v - 65536 if v >= 32768 else v
+
+# One cycle shares NearInfinity's canvas: x1 = min(-cx), y1 = min(-cy), x2 = max(w-cx), y2 = max(h-cy).
+def _bamBounds(pics, indexes):
+    x1 = y1 = 1 << 30
+    x2 = y2 = -(1 << 30)
+    any = False
+    for k in indexes:
+        _rgba, w, h, cx, cy = pics[k]
+        any = True
+        x1 = min(x1, -cx); y1 = min(y1, -cy)
+        x2 = max(x2, w - cx); y2 = max(y2, h - cy)
+    if not any: return 0, 0, 1, 1
+    return x1, y1, max(1, x2 - x1 + 1), max(1, y2 - y1 + 1)
+
+def _bamPlace(dst, dw, dh, src, sw, sh, dx, dy):
+    if sw <= 0 or sh <= 0 or not src: return
+    x0 = 0 if dx < 0 else dx
+    y0 = 0 if dy < 0 else dy
+    x1 = dw if dx + sw > dw else dx + sw
+    y1 = dh if dy + sh > dh else dy + sh
+    if x0 >= x1 or y0 >= y1: return
+    row = (x1 - x0) * 4
+    for y in range(y0, y1):
+        s = ((y - dy) * sw + (x0 - dx)) * 4
+        d = (y * dw + x0) * 4
+        dst[d:d + row] = src[s:s + row]
+
 # Binary_Bam
-class Binary_Bam(IHaveMetaInfo, ITexture):
+class Binary_Bam(IHaveMetaInfo, ITextureSelect, ITextureFrames):
     @staticmethod
     async def factory(r: BinaryReader, f: FileSource, s):
         data = bytes(r.readBytes(r.length - r.tell()))
@@ -69,15 +98,16 @@ class Binary_Bam(IHaveMetaInfo, ITexture):
         r.seek(frameOfs)
         frames = []
         for _ in range(self.frameCount):
-            w = r.readUInt16(); h = r.readUInt16(); r.readInt16(); r.readInt16()
-            frames.append((w, h, r.readUInt32()))
+            w = r.readUInt16(); h = r.readUInt16(); cx = r.readInt16(); cy = r.readInt16()
+            frames.append((w, h, cx, cy, r.readUInt32()))
         heads = [(r.readUInt16(), r.readUInt16()) for _ in range(cycleCount)]
         need(paletteOfs, 1024)
         r.seek(paletteOfs)
         pal = r.readBytes(1024)
         if len(pal) != 1024: raise Exception('Binary_Bam: truncated')
         cells = []
-        for w, h, data in frames:
+        pics = []
+        for w, h, cx, cy, data in frames:
             n = w * h
             at = data & 0x7FFFFFFF
             if (data & 0x80000000) != 0:
@@ -96,14 +126,16 @@ class Binary_Bam(IHaveMetaInfo, ITexture):
                 rgba[i * 4 + 1] = pal[o + 1]
                 rgba[i * 4 + 2] = pal[o]
                 rgba[i * 4 + 3] = 0 if p == 0 else (255 if pal[o + 3] == 0 else pal[o + 3])
-            cells.append((bytes(rgba), w, h, 0.1))
+            pic = (bytes(rgba), w, h, cx, cy)
+            pics.append(pic)
+            cells.append((pic[0], w, h, 0.1))
         anims = []
         if lookupOfs != 0:
             for count, first in heads:
                 need(lookupOfs + 2 * first, 2 * count)
                 r.seek(lookupOfs + 2 * first)
                 anims.append((str(len(anims)), [r.readUInt16() for _ in range(count)]))
-        self._sheet = GfxSpriteSheet.pack(cells, anims)
+        self._finish(pics, cells, anims)
 
     @staticmethod
     def _fit(v: int) -> int:
@@ -127,7 +159,7 @@ class Binary_Bam(IHaveMetaInfo, ITexture):
         frames = []
         for i in range(frameCount):
             o = frameOfs + i * 12
-            frames.append((_u16(data, o), _u16(data, o + 2), _u16(data, o + 8), _u16(data, o + 10)))
+            frames.append((_u16(data, o), _u16(data, o + 2), _i16(_u16(data, o + 4)), _i16(_u16(data, o + 6)), _u16(data, o + 8), _u16(data, o + 10)))
         heads = [(_u16(data, cycleOfs + i * 4), _u16(data, cycleOfs + i * 4 + 2)) for i in range(cycleCount)]
         blocks = []
         for i in range(blockCount):
@@ -137,7 +169,8 @@ class Binary_Bam(IHaveMetaInfo, ITexture):
             blocks.append((page, Binary_Bam._fit(_u32(data, o + 4)), Binary_Bam._fit(_u32(data, o + 8)), Binary_Bam._fit(_u32(data, o + 12)), Binary_Bam._fit(_u32(data, o + 16)), Binary_Bam._fit(_u32(data, o + 20)), Binary_Bam._fit(_u32(data, o + 24))))
         pages = {}
         cells = []
-        for w, h, start, count in frames:
+        pics = []
+        for w, h, cx, cy, start, count in frames:
             if w * h * 4 > 2 ** 31 - 1: raise Exception('Binary_Bam: truncated')
             if start + count > blockCount: raise Exception('Binary_Bam: truncated')
             rgba = bytearray(w * h * 4)
@@ -145,22 +178,58 @@ class Binary_Bam(IHaveMetaInfo, ITexture):
                 page, sx, sy, bw, bh, dx, dy = blocks[start + i]
                 if page not in pages: pages[page] = _loadPage(archive, page)
                 Binary_Pvrz.blit(pages[page], sx, sy, bw, bh, rgba, dx, dy, w, h)
-            cells.append((bytes(rgba), w, h, 0.1))
+            pic = (bytes(rgba), w, h, cx, cy)
+            pics.append(pic)
+            cells.append((pic[0], w, h, 0.1))
         anims = []
         for count, first in heads:
             if first + count > frameCount: raise Exception('Binary_Bam: truncated')
             anims.append((str(len(anims)), list(range(first, first + count))))
         bam = Binary_Bam.__new__(Binary_Bam)
         bam.frameCount = frameCount
-        bam._sheet = GfxSpriteSheet.pack(cells, anims)
+        bam._finish(pics, cells, anims)
         return bam
+
+    def _finish(self, pics, cells, anims):
+        self._pics = pics
+        self._cycles = [list(idx) for _name, idx in anims] if anims else [list(range(len(pics)))]
+        self.selectNames = [f'{i} ({len(c)})' for i, c in enumerate(self._cycles)]
+        self.maxId = len(self._cycles)
+        self.fps = 66
+        self._sheet = GfxSpriteSheet.pack(cells, anims)
+        self._show(self._firstReal(), 0)
+
+    def _firstReal(self) -> int:
+        for i, indexes in enumerate(self._cycles):
+            for k in indexes:
+                if self._pics[k][1] > 1 or self._pics[k][2] > 1: return i
+        return 0
+
+    def _show(self, cycle: int, frame: int) -> None:
+        if not self._cycles:
+            self._bytes = bytes(4); self._width = 1; self._height = 1; self.cycle = 0; self._frame = 0; return
+        cycle = 0 if cycle < 0 else (len(self._cycles) - 1 if cycle >= len(self._cycles) else cycle)
+        indexes = self._cycles[cycle]
+        if not indexes:
+            self._bytes = bytes(4); self._width = 1; self._height = 1; self.cycle = cycle; self._frame = 0; return
+        frame %= len(indexes)
+        x1, y1, cw, ch = _bamBounds(self._pics, indexes)
+        if cw * ch > 2 ** 31 // 4: raise Exception('Binary_Bam: truncated')
+        canvas = bytearray(cw * ch * 4)
+        rgba, w, h, cx, cy = self._pics[indexes[frame]]
+        _bamPlace(canvas, cw, ch, rgba, w, h, -x1 - cx, -y1 - cy)
+        self._bytes = bytes(canvas)
+        self._width = cw
+        self._height = ch
+        self.cycle = cycle
+        self._frame = frame
 
     def toSheet(self): return self._sheet
 
     @property
-    def width(self): return self._sheet.texture.width
+    def width(self): return self._width
     @property
-    def height(self): return self._sheet.texture.height
+    def height(self): return self._height
     @property
     def depth(self): return 1
     @property
@@ -168,10 +237,19 @@ class Binary_Bam(IHaveMetaInfo, ITexture):
     @property
     def texFlags(self): return 0
 
-    # The explorer draws a texture. The sheet is that atlas.
+    # The explorer draws the current frame of the cycle, on that cycle's canvas.
     def create(self, platform, func):
-        image = self._sheet.texture
-        return func(TextureAsBytes(image.rgba, (TextureFormat.RGBA32, TexturePixel.Unknown), [range(len(image.rgba))]))
+        return func(TextureAsBytes(self._bytes, (TextureFormat.RGBA32, TexturePixel.Unknown), [range(len(self._bytes))]))
+
+    def select(self, id: int) -> None: self._show(id, 0)
+
+    def hasFrames(self) -> bool:
+        return bool(self._cycles) and len(self._cycles[self.cycle]) > 1
+
+    def nextFrame(self) -> bool:
+        if not self.hasFrames(): return False
+        self._show(self.cycle, self._frame + 1)
+        return True
 
     def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]:
         name = os.path.basename(file.path) if file is not None and file.path else ''
@@ -179,6 +257,7 @@ class Binary_Bam(IHaveMetaInfo, ITexture):
             MetaInfo(None, MetaContent(type = 'Texture', name = name, value = self)),
             MetaInfo('Binary_Bam', items = [
                 MetaInfo(f'Frames: {self.frameCount}'),
+                MetaInfo(f'Cycles: {len(self._cycles)}'),
                 MetaInfo(f'Width: {self.width}'),
                 MetaInfo(f'Height: {self.height}'),
             ]),
@@ -547,7 +626,16 @@ def _checkBam() -> None:
     uploaded = {}
     bam.create('', lambda x: uploaded.update(bytes = x.bytes, format = x.format) or 1)
     assert uploaded['format'][0] == TextureFormat.RGBA32
-    assert len(uploaded['bytes']) == bam.width * bam.height * 4 and uploaded['bytes'][7] == 255
+    # centers (0,0) and (1,1) share a 4x4 canvas. Frame 0 is drawn at (1,1); its (1,0) pixel is red.
+    assert bam.width == 4 and bam.height == 4 and bam.cycle == 0 and bam.maxId == 1 and bam.fps == 66
+    assert bam.hasFrames() and bam.selectNames == ['0 (2)']
+    assert len(uploaded['bytes']) == bam.width * bam.height * 4 and uploaded['bytes'][27] == 255 and uploaded['bytes'][3] == 0
+    bam.nextFrame()
+    assert bam._frame == 1 and bam._bytes[3] == 255
+    bam.select(0)
+    assert bam._frame == 0 and bam.width == 4
+    sheet = Binary_Bam.read(bytes(v2), None)
+    assert sheet.width == 3 and sheet.height == 3
 
 def _checkPvrzMos() -> None:
     import struct

@@ -16,7 +16,7 @@ namespace GameX.Beamdog.Formats.Infinity;
 
 #region Binary_Bam
 
-public class Binary_Bam : IHaveMetaInfo, ITexture {
+public class Binary_Bam : IHaveMetaInfo, ITextureSelect, ITextureFrames {
     public static async Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
         var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
         var data = r.ReadBytes(n);
@@ -40,18 +40,32 @@ public class Binary_Bam : IHaveMetaInfo, ITexture {
 
     public readonly int FrameCount;
     readonly GfxSpriteSheet _sheet;
+    readonly List<(byte[] rgba, int w, int h, int cx, int cy)> _pics;
+    readonly List<int[]> _cycles;
+    public IReadOnlyList<string> SelectNames { get; }
+    public int Cycle { get; private set; }
+    int _frame;
+    byte[] _bytes = [];
+    int _width = 1, _height = 1;
     public GfxSpriteSheet ToSheet() => _sheet;
-    public int Width => _sheet.Texture.Width;
-    public int Height => _sheet.Texture.Height;
+    public int Width => _width;
+    public int Height => _height;
     public int Depth => 1;
     public int MipMaps => 1;
     public TextureFlags TexFlags => 0;
-
-    // The explorer draws a texture. The sheet is that atlas.
-    public T Create<T>(string platform, Func<object, T> func) {
-        var image = (GfxSpriteImage)_sheet.Texture;
-        return func(new TextureAsBytes(image.Rgba, (TextureFormat.RGBA32, TexturePixel.Unknown), new[] { 0..image.Rgba.Length }));
+    public int Fps => 66;
+    public int MaxId => _cycles.Count;
+    public void Select(int id) => Show(id, 0);
+    public bool HasFrames => _cycles.Count > 0 && _cycles[Cycle].Length > 1;
+    public bool NextFrame() {
+        if (!HasFrames) return false;
+        Show(Cycle, _frame + 1);
+        return true;
     }
+
+    // The explorer draws the current frame of the cycle, on that cycle's canvas.
+    public T Create<T>(string platform, Func<object, T> func)
+        => func(new TextureAsBytes(_bytes, (TextureFormat.RGBA32, TexturePixel.Unknown), new[] { 0.._bytes.Length }));
 
     static byte[] ReadRle(BinaryReader r, int n, byte color) {
         var idx = new byte[n];
@@ -97,13 +111,13 @@ public class Binary_Bam : IHaveMetaInfo, ITexture {
 
         Need(frameOfs, 12L * FrameCount + 4L * cycleCount);
         r.Seek(frameOfs);
-        var frames = new (int w, int h, uint data)[FrameCount];
+        var frames = new (int w, int h, int cx, int cy, uint data)[FrameCount];
         for (var i = 0; i < FrameCount; i++) {
             var w = r.ReadUInt16();
             var h = r.ReadUInt16();
-            _ = r.ReadInt16();
-            _ = r.ReadInt16();
-            frames[i] = (w, h, r.ReadUInt32());
+            var cx = r.ReadInt16();
+            var cy = r.ReadInt16();
+            frames[i] = (w, h, cx, cy, r.ReadUInt32());
         }
         var heads = new (int count, int first)[cycleCount];
         for (var i = 0; i < cycleCount; i++) heads[i] = (r.ReadUInt16(), r.ReadUInt16());
@@ -114,7 +128,8 @@ public class Binary_Bam : IHaveMetaInfo, ITexture {
         if (pal.Length != 1024) throw new FormatException("Binary_Bam: truncated");
 
         var cells = new List<(byte[] rgba, int width, int height, float duration)>(FrameCount);
-        foreach (var (w, h, data) in frames) {
+        var pics = new List<(byte[] rgba, int w, int h, int cx, int cy)>(FrameCount);
+        foreach (var (w, h, cx, cy, data) in frames) {
             var n = (long)w * h;
             if (n > int.MaxValue) throw new FormatException("Binary_Bam: truncated");
             var at = (long)(data & 0x7FFFFFFFu);
@@ -139,6 +154,7 @@ public class Binary_Bam : IHaveMetaInfo, ITexture {
                 rgba[i * 4 + 3] = p == 0 ? (byte)0 : pal[o + 3] == 0 ? (byte)255 : pal[o + 3];
             }
             cells.Add((rgba, w, h, 0.1f));
+            pics.Add((rgba, w, h, cx, cy));
         }
 
         var anims = new List<(string name, int[] frames)>();
@@ -151,12 +167,97 @@ public class Binary_Bam : IHaveMetaInfo, ITexture {
                 anims.Add(($"{anims.Count}", idx));
             }
         }
+        _pics = pics;
+        _cycles = CyclesOf(anims, FrameCount);
+        SelectNames = NamesOf(_cycles);
         _sheet = GfxSpriteSheet.Pack(cells, anims);
+        Show(FirstReal(), 0);
     }
 
-    Binary_Bam(int frameCount, GfxSpriteSheet sheet) {
+    Binary_Bam(int frameCount, GfxSpriteSheet sheet, List<(byte[] rgba, int w, int h, int cx, int cy)> pics, List<int[]> cycles) {
         FrameCount = frameCount;
         _sheet = sheet;
+        _pics = pics;
+        _cycles = cycles;
+        SelectNames = NamesOf(cycles);
+        Show(FirstReal(), 0);
+    }
+
+    static List<int[]> CyclesOf(List<(string name, int[] frames)> anims, int frameCount) {
+        if (anims.Count == 0) {
+            var all = new int[frameCount];
+            for (var i = 0; i < frameCount; i++) all[i] = i;
+            return [all];
+        }
+        var cycles = new List<int[]>(anims.Count);
+        foreach (var anim in anims) cycles.Add(anim.frames);
+        return cycles;
+    }
+
+    static string[] NamesOf(List<int[]> cycles) {
+        var names = new string[cycles.Count];
+        for (var i = 0; i < cycles.Count; i++) names[i] = $"{i} ({cycles[i].Length})";
+        return names;
+    }
+
+    int FirstReal() {
+        for (var i = 0; i < _cycles.Count; i++)
+            foreach (var k in _cycles[i])
+                if (_pics[k].w > 1 || _pics[k].h > 1) return i;
+        return 0;
+    }
+
+    // One cycle shares NearInfinity's canvas: x1 = min(-cx), y1 = min(-cy), x2 = max(w-cx), y2 = max(h-cy).
+    static (int x1, int y1, int w, int h) Bounds(List<(byte[] rgba, int w, int h, int cx, int cy)> pics, int[] indexes) {
+        var x1 = int.MaxValue; var y1 = int.MaxValue; var x2 = int.MinValue; var y2 = int.MinValue;
+        var any = false;
+        foreach (var k in indexes) {
+            var p = pics[k];
+            any = true;
+            if (-p.cx < x1) x1 = -p.cx;
+            if (-p.cy < y1) y1 = -p.cy;
+            if (p.w - p.cx > x2) x2 = p.w - p.cx;
+            if (p.h - p.cy > y2) y2 = p.h - p.cy;
+        }
+        if (!any) return (0, 0, 1, 1);
+        var w = x2 - x1 + 1; var h = y2 - y1 + 1;
+        if (w < 1) w = 1;
+        if (h < 1) h = 1;
+        return (x1, y1, w, h);
+    }
+
+    static void Place(byte[] dst, int dw, int dh, byte[] src, int sw, int sh, int dx, int dy) {
+        if (sw <= 0 || sh <= 0 || src == null || src.Length == 0) return;
+        var x0 = Math.Max(0, dx); var y0 = Math.Max(0, dy);
+        var x1 = Math.Min(dw, dx + sw); var y1 = Math.Min(dh, dy + sh);
+        if (x0 >= x1 || y0 >= y1) return;
+        var row = (x1 - x0) * 4;
+        for (var y = y0; y < y1; y++) {
+            var s = ((y - dy) * sw + (x0 - dx)) * 4;
+            var d = (y * dw + x0) * 4;
+            if (s < 0 || s + row > src.Length || d < 0 || d + row > dst.Length) continue;
+            Buffer.BlockCopy(src, s, dst, d, row);
+        }
+    }
+
+    void Show(int cycle, int frame) {
+        if (_cycles.Count == 0) { _bytes = new byte[4]; _width = 1; _height = 1; Cycle = 0; _frame = 0; return; }
+        if (cycle < 0) cycle = 0;
+        if (cycle >= _cycles.Count) cycle = _cycles.Count - 1;
+        var indexes = _cycles[cycle];
+        if (indexes.Length == 0) { _bytes = new byte[4]; _width = 1; _height = 1; Cycle = cycle; _frame = 0; return; }
+        frame %= indexes.Length;
+        if (frame < 0) frame += indexes.Length;
+        var (x1, y1, cw, ch) = Bounds(_pics, indexes);
+        if ((long)cw * ch > int.MaxValue / 4) throw new FormatException("Binary_Bam: truncated");
+        var canvas = new byte[cw * ch * 4];
+        var pic = _pics[indexes[frame]];
+        Place(canvas, cw, ch, pic.rgba, pic.w, pic.h, -x1 - pic.cx, -y1 - pic.cy);
+        _bytes = canvas;
+        _width = cw;
+        _height = ch;
+        Cycle = cycle;
+        _frame = frame;
     }
 
     static int Fit(uint v) { if (v > int.MaxValue) throw new FormatException("Binary_Bam: truncated"); return (int)v; }
@@ -177,13 +278,13 @@ public class Binary_Bam : IHaveMetaInfo, ITexture {
         Need(cycleOfs, 4L * cycleCount);
         Need(blockOfs, 28L * blockCount);
         r.BaseStream.Position = frameOfs;
-        var frames = new (int w, int h, int start, int count)[frameCount];
+        var frames = new (int w, int h, int cx, int cy, int start, int count)[frameCount];
         for (var i = 0; i < frameCount; i++) {
             var w = r.ReadUInt16();
             var h = r.ReadUInt16();
-            _ = r.ReadInt16();
-            _ = r.ReadInt16();
-            frames[i] = (w, h, r.ReadUInt16(), r.ReadUInt16());
+            var cx = r.ReadInt16();
+            var cy = r.ReadInt16();
+            frames[i] = (w, h, cx, cy, r.ReadUInt16(), r.ReadUInt16());
         }
         r.BaseStream.Position = cycleOfs;
         var heads = new (int count, int first)[cycleCount];
@@ -197,7 +298,8 @@ public class Binary_Bam : IHaveMetaInfo, ITexture {
         }
         var pages = new Dictionary<int, Binary_Pvrz>();
         var cells = new List<(byte[] rgba, int width, int height, float duration)>(frameCount);
-        foreach (var (w, h, start, count) in frames) {
+        var pics = new List<(byte[] rgba, int w, int h, int cx, int cy)>(frameCount);
+        foreach (var (w, h, cx, cy, start, count) in frames) {
             if ((long)w * h * 4 > int.MaxValue) throw new FormatException("Binary_Bam: truncated");
             if ((long)start + count > blockCount) throw new FormatException("Binary_Bam: truncated");
             var rgba = new byte[w * h * 4];
@@ -207,6 +309,7 @@ public class Binary_Bam : IHaveMetaInfo, ITexture {
                 Binary_Pvrz.Blit(page, b.sx, b.sy, b.w, b.h, rgba, b.dx, b.dy, w, h);
             }
             cells.Add((rgba, w, h, 0.1f));
+            pics.Add((rgba, w, h, cx, cy));
         }
         var anims = new List<(string name, int[] frames)>();
         foreach (var (count, first) in heads) {
@@ -215,13 +318,14 @@ public class Binary_Bam : IHaveMetaInfo, ITexture {
             for (var k = 0; k < count; k++) idx[k] = first + k;
             anims.Add(($"{anims.Count}", idx));
         }
-        return new Binary_Bam(frameCount, GfxSpriteSheet.Pack(cells, anims));
+        return new Binary_Bam(frameCount, GfxSpriteSheet.Pack(cells, anims), pics, CyclesOf(anims, frameCount));
     }
 
     List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) => [
         new(null, new MetaContent { Type = "Texture", Name = Path.GetFileName(file.Path), Value = this }),
         new("Binary_Bam", items: [
             new($"Frames: {FrameCount}"),
+            new($"Cycles: {_cycles.Count}"),
             new($"Width: {Width}"),
             new($"Height: {Height}"),
         ]),

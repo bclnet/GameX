@@ -53,7 +53,11 @@ public abstract class OpenGLControl(Func<object, object, object, string, object>
         if (Source == null || Path == null || Value == null || Type == null) return;
         Renderer = (EginRenderer)CreateRenderer();
         Renderer?.Start();
-        if (Value is ITextureSelect z2) z2.Select(Id);
+        if (Value is ITextureSelect z2) {
+            var cycle = Value.GetType().GetProperty("Cycle");
+            if (Id == 0 && cycle != null && cycle.GetValue(Value) is int n) Id = n;
+            else z2.Select(Id);
+        }
         //Camera.SetLocation(new Vector3(200));
         //Camera.LookAt(new Vector3(0));
     }

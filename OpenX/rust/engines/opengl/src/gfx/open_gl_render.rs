@@ -182,8 +182,8 @@ impl TextureRenderer {
             (tex, m.createShader(source, &"plane".into(), None)?)
         };
         let vao = Self::setupVao(&shader.lock().unwrap())?;
-        // C# `OnSourceChanged`: `if (Value is ITextureSelect z2) z2.Select(Id)` with `Id` still 0.
-        obj.select(0);
+        // C# `OnSourceChanged` calls `Select(0)`. A texture that already painted a cycle keeps it.
+        if obj.cycle().is_none() { obj.select(0); }
         Ok(Self { gfxModel, source: source.clone(), obj, level, tex, shader, vao, background, frameDelay: 0. })
     }
 
@@ -233,7 +233,13 @@ impl Renderer for TextureRenderer {
 impl EginRenderer for TextureRenderer {
     fn getViewport(&self, size: (i32, i32)) -> Option<(i32, i32)> {
         let o = &self.obj;
-        Some(if o.width() > 1024 || o.height() > 1024 || false { size } else { (o.width() << Self::FACTOR, o.height() << Self::FACTOR) })
+        let (w, h) = (o.width(), o.height());
+        if w == 0 || h == 0 { return None; }
+        let (tw, th) = (w << Self::FACTOR, h << Self::FACTOR);
+        let (sw, sh) = size;
+        if tw <= sw && th <= sh { return Some((tw, th)); }
+        let scale = (sw as f32 / w as f32).min(sh as f32 / h as f32);
+        Some((((w as f32 * scale) as i32).max(1), ((h as f32 * scale) as i32).max(1)))
     }
 
     fn render(&mut self, camera: &Camera, pass: Pass) {

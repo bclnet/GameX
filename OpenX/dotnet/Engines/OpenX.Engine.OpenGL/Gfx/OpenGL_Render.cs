@@ -92,9 +92,14 @@ public class TextureRenderer : EginRenderer {
         Background = background;
     }
 
-    public override (int, int)? GetViewport((int, int) size)
-        => Obj is not ITexture o ? default
-        : o.Width > 1024 || o.Height > 1024 || false ? size : (o.Width << FACTOR, o.Height << FACTOR);
+    public override (int, int)? GetViewport((int, int) size) {
+        if (Obj is not ITexture o || o.Width == 0 || o.Height == 0) return default;
+        var tw = o.Width << FACTOR;
+        var th = o.Height << FACTOR;
+        if (tw <= size.Item1 && th <= size.Item2) return (tw, th);
+        var scale = Math.Min((double)size.Item1 / o.Width, (double)size.Item2 / o.Height);
+        return (Math.Max(1, (int)(o.Width * scale)), Math.Max(1, (int)(o.Height * scale)));
+    }
 
     int SetupVao() {
         GL.UseProgram(Shader.Program);

@@ -474,6 +474,8 @@ pub trait ITexture: Send + Sync {
     fn maxId(&self) -> i32 { 0 }
     /// C# `ITextureSelect.Select(int id)`.
     fn select(&self, _id: i32) {}
+    /// Opening cycle a texture already painted. `None` means the host should `select(0)`.
+    fn cycle(&self) -> Option<i32> { None }
 }
 
 impl ITexture for GfxSpriteImage {

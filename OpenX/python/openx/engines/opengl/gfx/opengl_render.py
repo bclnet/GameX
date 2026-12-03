@@ -80,8 +80,13 @@ class TextureRenderer(EginRenderer):
         self.frameDelay: float = 0
 
     def getViewport(self, size: tuple) -> tuple:
-        return None if not (o := self.obj) else \
-            size if o.width > 1024 or o.height > 1024 or False else (o.width << FACTOR, o.height << FACTOR)
+        o = self.obj
+        if not o or not o.width or not o.height: return None
+        tw, th = o.width << FACTOR, o.height << FACTOR
+        sw, sh = size
+        if tw <= sw and th <= sh: return (tw, th)
+        scale = min(sw / o.width, sh / o.height)
+        return (max(1, int(o.width * scale)), max(1, int(o.height * scale)))
 
     def _setupVao(self) -> int:
         glUseProgram(self.shader.program)
@@ -128,7 +133,7 @@ class TextureRenderer(EginRenderer):
         self.frameDelay += deltaTime
         if self.frameDelay <= obj.fps or not obj.nextFrame(): return
         self.frameDelay = 0 # reset delay between frames
-        self.gfxModel.textureManager.reloadTexture(self.source, obj)
+        self.gfxModel.textureManager.reload(self.source, obj, self.level)
 
 #endregion
 

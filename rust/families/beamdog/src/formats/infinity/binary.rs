@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.Beamdog/Formats/Infinity/Binary.cs
-// PORT-SHA: b235c3a4a78b5bab
+// PORT-SHA: 76f3eabda9ae98d4
 // PORT-STATUS: done
 //
 // Binary_Bam, Binary_Pvrz, and Binary_Mos. The archive readers stay in formats/binary.rs.
@@ -9,7 +9,7 @@
 use std::any::Any;
 use std::collections::HashMap;
 use std::io::{self, Cursor, Error, ErrorKind, Read, Seek};
-use std::sync::{Arc, Weak};
+use std::sync::{Arc, Mutex, Weak};
 use gamex::binary::{Archive, Stream, Task};
 use gamex::meta::{FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager, Tag};
 use gamex_uncore::formats::compression::Compression;
@@ -25,9 +25,29 @@ use crate::formats::binary::{lenOf, readExact, readI16, readU16, readU32, readU8
 
 // #region Binary_Bam
 
+struct BamPic {
+    rgba: Vec<u8>,
+    w: i32,
+    h: i32,
+    cx: i32,
+    cy: i32,
+}
+
+struct BamPlay {
+    cycle: i32,
+    frame: i32,
+    width: i32,
+    height: i32,
+    bytes: Vec<u8>,
+}
+
 pub struct Binary_Bam {
     frames: usize,
     sheet: GfxSpriteSheet,
+    pics: Vec<BamPic>,
+    cycles: Vec<Vec<i32>>,
+    selectNames: Vec<String>,
+    play: Mutex<BamPlay>,
     me: Weak<Binary_Bam>,
 }
 
@@ -79,9 +99,9 @@ impl Binary_Bam {
         for _ in 0..frameCount {
             let w = readU16(&mut r)?;
             let h = readU16(&mut r)?;
-            let _cx = readI16(&mut r)?;
-            let _cy = readI16(&mut r)?;
-            frames.push((w, h, readU16(&mut r)?, readU16(&mut r)?));
+            let cx = readI16(&mut r)?;
+            let cy = readI16(&mut r)?;
+            frames.push((w, h, cx, cy, readU16(&mut r)?, readU16(&mut r)?));
         }
         seekTo(&mut r, cycleOfs)?;
         let mut heads = Vec::with_capacity(cycleCount as usize);
@@ -103,7 +123,8 @@ impl Binary_Bam {
         }
         let mut pages = HashMap::new();
         let mut cells = Vec::with_capacity(frameCount as usize);
-        for (w, h, start, count) in frames {
+        let mut pics = Vec::with_capacity(frameCount as usize);
+        for (w, h, cx, cy, start, count) in frames {
             let pixels = (w as u64).checked_mul(h as u64).and_then(|n| n.checked_mul(4)).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated"))?;
             if pixels > i32::MAX as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")); }
             if start as u64 + count as u64 > blockCount as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")); }
@@ -114,6 +135,7 @@ impl Binary_Bam {
                 let page = pages.get(&b.0).unwrap();
                 Binary_Pvrz::blit(page, b.1, b.2, b.3, b.4, &mut rgba, b.5, b.6, w as i32, h as i32)?;
             }
+            pics.push(BamPic { rgba: rgba.clone(), w: w as i32, h: h as i32, cx: cx as i32, cy: cy as i32 });
             cells.push((rgba, w as i32, h as i32, 0.1f32));
         }
         let mut anims = Vec::new();
@@ -123,7 +145,7 @@ impl Binary_Bam {
             anims.push((anims.len().to_string(), idx));
         }
         let sheet = GfxSpriteSheet::pack(&cells, &anims);
-        Ok(Self { frames: frameCount as usize, sheet, me: Weak::new() })
+        Ok(finish(frameCount as usize, sheet, pics, cyclesOf(&anims, frameCount as usize)))
     }
 
     pub fn new<R: Read + Seek + ?Sized>(r: &mut R) -> io::Result<Self> {
@@ -156,9 +178,9 @@ impl Binary_Bam {
         for _ in 0..frameCount {
             let w = readU16(r)?;
             let h = readU16(r)?;
-            let _cx = readI16(r)?;
-            let _cy = readI16(r)?;
-            frames.push((w, h, readU32(r)?));
+            let cx = readI16(r)?;
+            let cy = readI16(r)?;
+            frames.push((w, h, cx, cy, readU32(r)?));
         }
         let mut heads = Vec::with_capacity(cycleCount);
         for _ in 0..cycleCount { heads.push((readU16(r)?, readU16(r)?)); }
@@ -166,7 +188,8 @@ impl Binary_Bam {
         seekTo(r, paletteOfs)?;
         let pal = readExact(r, 1024)?;
         let mut cells = Vec::with_capacity(frameCount);
-        for (w, h, data) in frames {
+        let mut pics = Vec::with_capacity(frameCount);
+        for (w, h, cx, cy, data) in frames {
             let n = (w as u64).checked_mul(h as u64).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated"))?;
             if n > i32::MAX as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Bam: truncated")); }
             let at = (data & 0x7FFFFFFF) as u64;
@@ -187,6 +210,7 @@ impl Binary_Bam {
                 rgba[i * 4 + 2] = pal[o];
                 rgba[i * 4 + 3] = if p == 0 { 0 } else if pal[o + 3] == 0 { 255 } else { pal[o + 3] };
             }
+            pics.push(BamPic { rgba: rgba.clone(), w: w as i32, h: h as i32, cx: cx as i32, cy: cy as i32 });
             cells.push((rgba, w as i32, h as i32, 0.1f32));
         }
         let mut anims = Vec::new();
@@ -200,24 +224,92 @@ impl Binary_Bam {
             }
         }
         let sheet = GfxSpriteSheet::pack(&cells, &anims);
-        Ok(Self { frames: frameCount, sheet, me: Weak::new() })
+        Ok(finish(frameCount, sheet, pics, cyclesOf(&anims, frameCount)))
     }
 
     pub fn toSheet(&self) -> &GfxSpriteSheet { &self.sheet }
 }
 
+fn cyclesOf(anims: &[(String, Vec<i32>)], frameCount: usize) -> Vec<Vec<i32>> {
+    if anims.is_empty() { return vec![(0..frameCount as i32).collect()]; }
+    anims.iter().map(|(_, idx)| idx.clone()).collect()
+}
+
+fn firstReal(pics: &[BamPic], cycles: &[Vec<i32>]) -> i32 {
+    for (i, indexes) in cycles.iter().enumerate() {
+        for k in indexes {
+            let pic = &pics[*k as usize];
+            if pic.w > 1 || pic.h > 1 { return i as i32; }
+        }
+    }
+    0
+}
+
+// One cycle shares NearInfinity's canvas: x1 = min(-cx), y1 = min(-cy), x2 = max(w-cx), y2 = max(h-cy).
+fn bamBounds(pics: &[BamPic], indexes: &[i32]) -> (i32, i32, i32, i32) {
+    let mut x1 = i32::MAX;
+    let mut y1 = i32::MAX;
+    let mut x2 = i32::MIN;
+    let mut y2 = i32::MIN;
+    let mut any = false;
+    for k in indexes {
+        let p = &pics[*k as usize];
+        any = true;
+        x1 = x1.min(-p.cx);
+        y1 = y1.min(-p.cy);
+        x2 = x2.max(p.w - p.cx);
+        y2 = y2.max(p.h - p.cy);
+    }
+    if !any { return (0, 0, 1, 1); }
+    (x1, y1, (x2 - x1 + 1).max(1), (y2 - y1 + 1).max(1))
+}
+
+fn bamPlace(dst: &mut [u8], dw: i32, dh: i32, src: &[u8], sw: i32, sh: i32, dx: i32, dy: i32) {
+    if sw <= 0 || sh <= 0 || src.is_empty() { return; }
+    let x0 = dx.max(0);
+    let y0 = dy.max(0);
+    let x1 = (dx + sw).min(dw);
+    let y1 = (dy + sh).min(dh);
+    if x0 >= x1 || y0 >= y1 { return; }
+    let row = ((x1 - x0) * 4) as usize;
+    for y in y0..y1 {
+        let s = (((y - dy) * sw + (x0 - dx)) * 4) as usize;
+        let d = ((y * dw + x0) * 4) as usize;
+        if s + row > src.len() || d + row > dst.len() { continue; }
+        dst[d..d + row].copy_from_slice(&src[s..s + row]);
+    }
+}
+
+fn showPlay(pics: &[BamPic], cycles: &[Vec<i32>], mut cycle: i32, mut frame: i32) -> BamPlay {
+    if cycles.is_empty() { return BamPlay { cycle: 0, frame: 0, width: 1, height: 1, bytes: vec![0, 0, 0, 0] }; }
+    if cycle < 0 { cycle = 0; }
+    if cycle >= cycles.len() as i32 { cycle = cycles.len() as i32 - 1; }
+    let indexes = &cycles[cycle as usize];
+    if indexes.is_empty() { return BamPlay { cycle, frame: 0, width: 1, height: 1, bytes: vec![0, 0, 0, 0] }; }
+    frame = frame.rem_euclid(indexes.len() as i32);
+    let (x1, y1, cw, ch) = bamBounds(pics, indexes);
+    let mut canvas = vec![0u8; cw as usize * ch as usize * 4];
+    let pic = &pics[indexes[frame as usize] as usize];
+    bamPlace(&mut canvas, cw, ch, &pic.rgba, pic.w, pic.h, -x1 - pic.cx, -y1 - pic.cy);
+    BamPlay { cycle, frame, width: cw, height: ch, bytes: canvas }
+}
+
+fn finish(frames: usize, sheet: GfxSpriteSheet, pics: Vec<BamPic>, cycles: Vec<Vec<i32>>) -> Binary_Bam {
+    let play = showPlay(&pics, &cycles, firstReal(&pics, &cycles), 0);
+    let selectNames = cycles.iter().enumerate().map(|(i, c)| format!("{i} ({})", c.len())).collect();
+    Binary_Bam { frames, sheet, pics, cycles, selectNames, play: Mutex::new(play), me: Weak::new() }
+}
+
 impl ITexture for Binary_Bam {
-    fn width(&self) -> i32 { self.sheet.texture.width() }
-    fn height(&self) -> i32 { self.sheet.texture.height() }
+    fn width(&self) -> i32 { self.play.lock().unwrap().width }
+    fn height(&self) -> i32 { self.play.lock().unwrap().height }
     fn depth(&self) -> i32 { 1 }
     fn mipMaps(&self) -> i32 { 1 }
     fn texFlags(&self) -> TextureFlags { TextureFlags::empty() }
-    // The explorer draws a texture. The sheet is that atlas.
+    fn cycle(&self) -> Option<i32> { Some(self.play.lock().unwrap().cycle) }
+    // The explorer draws the current frame of the cycle, on that cycle's canvas.
     fn create(&self, _platform: &str, func: &mut dyn FnMut(&dyn Any)) -> io::Result<()> {
-        let mut rgba = Vec::new();
-        self.sheet.texture.create("", &mut |any| {
-            if let Some(img) = any.downcast_ref::<GfxSpriteImage>() { rgba = img.rgba.clone(); }
-        })?;
+        let rgba = self.play.lock().unwrap().bytes.clone();
         let spans = vec![0..rgba.len()];
         let packed = TextureAsBytes {
             bytes: rgba,
@@ -227,6 +319,19 @@ impl ITexture for Binary_Bam {
         func(&packed);
         Ok(())
     }
+    fn fps(&self) -> i32 { 66 }
+    fn hasFrames(&self) -> bool {
+        let cycle = self.play.lock().unwrap().cycle as usize;
+        self.cycles.get(cycle).map(|c| c.len() > 1).unwrap_or(false)
+    }
+    fn nextFrame(&self) -> bool {
+        if !self.hasFrames() { return false; }
+        let (cycle, frame) = { let p = self.play.lock().unwrap(); (p.cycle, p.frame) };
+        *self.play.lock().unwrap() = showPlay(&self.pics, &self.cycles, cycle, frame + 1);
+        true
+    }
+    fn maxId(&self) -> i32 { self.cycles.len() as i32 }
+    fn select(&self, id: i32) { *self.play.lock().unwrap() = showPlay(&self.pics, &self.cycles, id, 0); }
 }
 
 impl IHaveMetaInfo for Binary_Bam {
@@ -244,6 +349,8 @@ impl IHaveMetaInfo for Binary_Bam {
             })), vec![], false),
             MetaInfo::new(Some("Binary_Bam".into()), Tag::None, vec![
                 metaLine(format!("Frames: {}", self.frames)),
+                metaLine(format!("Cycles: {}", self.cycles.len())),
+                metaLine(format!("Cycle: {}", self.selectNames.get(self.cycle().unwrap_or(0) as usize).map(|s| s.as_str()).unwrap_or(""))),
                 metaLine(format!("Width: {}", self.width())),
                 metaLine(format!("Height: {}", self.height())),
             ], false),

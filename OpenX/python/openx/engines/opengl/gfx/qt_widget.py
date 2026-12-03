@@ -1,7 +1,7 @@
 import sys, os, numpy as np
 from PyQt6.QtCore import Qt, QEvent, QTimer, QElapsedTimer
 from PyQt6.QtGui import QWindow
-from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QPushButton
+from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QComboBox
 from openx.core import ISource
 from openx.gfx import ITextureSelect, MouseState, KeyboardState
 # opengl
@@ -31,14 +31,60 @@ class OpenGLWidget(QOpenGLWidget):
         self.path: object = parent.path
         self.value: object = tab.value
         self.type: str = tab.type
+        self.cycleBox: QComboBox = None
         
     def createRenderer(self) -> Renderer: pass
     
     def onSourceChanged(self) -> None:
         if not self.source or not self.path or not self.value or not self.type: return
+        # A BAM already painted its first real cycle. select(0) would replace that before the upload.
+        opening = getattr(self.value, 'cycle', None)
+        if isinstance(self.value, ITextureSelect) and opening is None: self.value.select(self.id)
+        elif opening is not None: self.id = opening
         self.renderer = self.createRenderer()
         if self.renderer: self.renderer.start()
-        if isinstance(self.value, ITextureSelect): self.value.select(self.id)
+        self._syncCycles()
+
+    def _syncCycles(self) -> None:
+        box = getattr(self, 'cycleBox', None)
+        if box is not None:
+            box.hide()
+            box.deleteLater()
+            self.cycleBox = None
+        value = self.value
+        if not isinstance(value, ITextureSelect): return
+        n = getattr(value, 'maxId', 0) or 0
+        if n <= 1: return
+        names = getattr(value, 'selectNames', None)
+        box = QComboBox(self)
+        box.blockSignals(True)
+        if names:
+            for name in names: box.addItem(str(name))
+        else:
+            for i in range(n): box.addItem(f'Cycle {i}')
+        opening = getattr(value, 'cycle', 0) or 0
+        if opening < 0 or opening >= box.count(): opening = 0
+        box.setCurrentIndex(opening)
+        box.blockSignals(False)
+        box.move(8, 8)
+        box.currentIndexChanged.connect(self._onCycle)
+        box.show()
+        box.raise_()
+        self.cycleBox = box
+
+    def _onCycle(self, index: int) -> None:
+        value = self.value
+        if index < 0 or not isinstance(value, ITextureSelect): return
+        self.id = index
+        value.select(index)
+        self.viewportChanged = True
+        self.makeCurrent()
+        try:
+            self.renderer = self.createRenderer()
+            if self.renderer: self.renderer.start()
+        finally:
+            self.doneCurrent()
+        self.update()
 
     # Render
 

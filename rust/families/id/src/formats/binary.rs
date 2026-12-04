@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.ID/Formats/Binary.cs
-// PORT-SHA: d2fcfcf25629ff5b
+// PORT-SHA: 5b2385459988b196
 // PORT-STATUS: done
 //
 // Ported: `Binary_Pak`, `Binary_Wad` (the `.wad` child `Binary_Pak` opens),
@@ -8,6 +8,7 @@
 // `X_DHeader_S2`, `X_DHeader_3`), plus `CopyLump` and the lump structs those reads
 // load. `X_DHeader_H1::read` returns a `BspLevel` in `Tag::Any` (`Binary_BspX::level`).
 // `X_DHeader_S2` and `X_DHeader_3` still return null.
+// An H1 level's info node is type `Level`. S2 and X3 stay `Text`.
 // Also `Binary_BspY` (`Read` does not check `Version`), `X_LumpNO` / `X_LumpNO2` /
 // `X_Lump2NO`, `Ent`, `X_DModel_S2`, the miptex lumps, and `PLANE` / `AMBIENT_H1` /
 // `CONTENTS_*`. S2 still loads `X_DModel_H1` with `sizeof(X_DModel_S2)` as the
@@ -983,7 +984,7 @@ impl Binary_BspX {
 
 impl IHaveMetaInfo for Binary_BspX {
     fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> { vec![
-        content("Text", file, self.me.upgrade().map_or(Tag::None, |s| Tag::Any(s))),
+        content(if self.level().is_some() { "Level" } else { "Text" }, file, self.me.upgrade().map_or(Tag::None, |s| Tag::Any(s))),
         MetaInfo::new(Some("BSP".into()), Tag::None, vec![], false),
     ] }
 }

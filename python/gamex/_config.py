@@ -12,6 +12,7 @@ __version__ = "0.0.1"
 # __current__ = "Capcom"
 # __current__ = "Cig"
 # __current__ = "Cryptic"
+# __current__ = "Crystal"
 # __current__ = "Crytek"
 # __current__ = "Cyanide"
 # __current__ = "EA"
@@ -260,6 +261,52 @@ match __current__:
             # Game = "STO", # Star Trek Online [open, read]
             # Game = "NVW", # Neverwinter [open, read]
         )
+    case 'Crystal':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "Crystal",
+            # Game = "CnB", # Crash 'n Burn
+            # Game = "TE", # Total Eclipse
+            # Game = "OWI", # Off-World Interceptor
+            # Game = "SS", # Samurai Shodown
+            # Game = "Gex", # Gex
+            # Game = "SE", # Solar Eclipse
+            # Game = "3DBB", # 3D Baseball
+            # Game = "P2", # Pandemonium 2
+            # Game = "Gex:2", # Gex: Enter the Gecko
+            # Game = "Akuji", # Akuji the Heartless
+            # Game = "Gex:3", # Gex 3: Deep Cover Gecko
+            # Game = "LoK:SR", # Legacy of Kain: Soul Reaver
+            # Game = "WDW", # Walt Disney World Quest: Magical Racing Tour
+            # Game = "102D", # 102 Dalmatians: Puppies to the Rescue
+            # Game = "LoK:SR2", # Soul Reaver 2
+            # Game = "MDR", # Mad Dash Racing
+            # Game = "LoK:BO2", # Blood Omen 2
+            # Game = "LoK:D", # Legacy of Kain: Defiance
+            # Game = "Whip", # Whiplash
+            # Game = "PSB", # Project: Snowblind
+            # Game = "TR:L", # Tomb Raider: Legend
+            # Game = "TR:A", # Tomb Raider: Anniversary
+            # Game = "TR:U", # Tomb Raider: Underworld
+            # Game = "LC:GoL", # Lara Croft and the Guardian of Light
+            # Game = "TR:2013", # Tomb Raider
+            # Game = "LC:ToO", # Lara Croft and the Temple of Osiris
+            # Game = "LC:RR", # Lara Croft: Relic Run
+            # Game = "TR:R", # Rise of the Tomb Raider
+            # Game = "TR:S", # Shadow of the Tomb Raider
+            # Game = "Avengers", # Marvel's Avengers
+            # Game = "PDark", # Perfect Dark
+            # Game = "TR:TBA", # Untitled Tomb Raider game
+            # Game = "Horde", # The Horde
+            # Game = "SC2", # Star Control II
+            # Game = "SNJ95", # Slam 'N Jam '95
+            # Game = "SNJ96", # Slam 'N Jam '96 Featuring Magic & Kareem
+            # Game = "BD", # Blazing Dragons
+            # Game = "P1", # Pandemonium
+            # Game = "LoK:BO", # Blood Omen: Legacy of Kain
+        )
     case 'Crytek':
         option = GlobalOption(
             Engine = "GL",
@@ -363,7 +410,7 @@ match __current__:
         )
     case 'ID':
         option = GlobalOption(
-            Engine = "GL",
+            Engine = "PD",
             ForceOpen = True,
             ForcePath = "sample:0",
             Family = "ID",
@@ -730,4 +777,4 @@ match __current__:
     case _:
         option = GlobalOption()
 
-familyIds = [ "Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "Frontier", "Gamebryo", "ID", "IW", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox" ]
+familyIds = [ "Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "Frontier", "Gamebryo", "ID", "IW", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox" ]

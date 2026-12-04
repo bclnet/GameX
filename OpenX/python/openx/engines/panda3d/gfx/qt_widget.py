@@ -27,10 +27,11 @@ class Panda3dWidget(QWidget, ShowBase):
     # gl-debug #t
     def __init__(self, parent: object, tab: object):
         loadPrcFileData('', """
+        window-type none
         driver-generate-mipmaps 0
         allow-parent 1
         window-title GameX
-        show-frame-rate-meter #t
+        show-frame-rate-meter #f
         """)
         super(QWidget, self).__init__(parent)
         super(ShowBase, self).__init__()
@@ -56,6 +57,8 @@ class Panda3dWidget(QWidget, ShowBase):
         if isinstance(self.value, ITextureSelect): self.value.select(self.id)
 
     def closeEvent(self, event):
+        timer = getattr(self, '_timer', None)
+        if timer: timer.stop()
         self.taskMgr.stop()
         self.closeWindow()
         self.destroy()
@@ -64,24 +67,32 @@ class Panda3dWidget(QWidget, ShowBase):
 
     def showEvent(self, event: QEvent) -> None:
         super().showEvent(event)
-        wp = WindowProperties().getDefault()
-        # wp.setForeground(False)
-        # wp.setOrigin(0, 0)
-        wp.setSize(self.width(), self.height())
-        # wp.setParentWindow(int(self.winId()))
-        self.openDefaultWindow(props=wp)
-        self.run()
-        
+        if getattr(self, '_window', False): return
+        self._window = True
+        wp = WindowProperties()
+        wp.setOrigin(0, 0)
+        wp.setSize(max(1, self.width()), max(1, self.height()))
+        wp.setParentWindow(int(self.winId()))
+        if not self.openDefaultWindow(props=wp):
+            wp = WindowProperties()
+            wp.setSize(max(1, self.width()), max(1, self.height()))
+            self.openDefaultWindow(props=wp)
+        self._timer = QTimer(self)
+        self._timer.timeout.connect(self.taskMgr.step)
+        self._timer.start(16)
+
     def tick(self, task):
         deltaTime = globalClock.getDt()
-        if self.renderer: self.renderer.update(deltaTime)
+        update = getattr(self.renderer, 'update', None)
+        if update: update(deltaTime)
         return task.cont # Repeat every frame
 
     def resizeEvent(self, event):
+        super().resizeEvent(event)
+        win = getattr(self, 'win', None)
+        if not win: return
         wp = WindowProperties()
-        wp.setParentWindow(int(self.winId()))
-        wp.setSize(self.width(), self.height())
-        # self.win.requestProperties(wp)
-        # self.openDefaultWindow(props=wp)
+        wp.setSize(max(1, self.width()), max(1, self.height()))
+        win.requestProperties(wp)
 
 #endregion

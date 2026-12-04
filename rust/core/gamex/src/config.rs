@@ -1,21 +1,21 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: be305f29e6d389d2
+// PORT-SHA: ea05f8c8fc66f315
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
 // opens with.
 //
-// The C# is a 36-branch `#if` / `#elif` chain over family names, with
+// The C# is a 37-branch `#if` / `#elif` chain over family names, with
 // `#define Arkane` at the top of the file choosing one. Every branch assigns the
 // same `static GlobalOption Option`.
 //
 // PORTED AS A RUNTIME TABLE, deliberately. Cargo features are additive and not
-// mutually exclusive, so 36 `#[cfg(feature = ...)]` blocks assigning one
+// mutually exclusive, so 37 `#[cfg(feature = ...)]` blocks assigning one
 // static would either fail to compile with two features on or silently pick
 // one. A lookup table with a default is the honest translation: the same data,
 // selectable without editing source.
 //
-// The 36 entries below were extracted from the C# by script, not
+// The 37 entries below were extracted from the C# by script, not
 // transcribed. First attempt got that wrong in a way worth recording: each
 // branch carries several **commented-out** `Game = "..."` alternatives, and a
 // regex over the raw block reads the last one, so `Arkane` came out as `RF`
@@ -23,7 +23,7 @@
 // Comments are stripped first now.
 //
 // Those commented alternatives turned out to be the most useful thing in the
-// file — 421 game ids with descriptions, which is the
+// file — 460 game ids with descriptions, which is the
 // closest thing to a game-id registry in the repository. They are preserved in
 // [`Alternatives`] because they resolved an open question elsewhere; see the
 // note on the `Height` rename in PORTING.md.
@@ -155,6 +155,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         game: Some("CO"),
         edition: None,
         forcePath: Some("sample:1"),
+        forceOpen: true,
+    }),
+    ("Crystal", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Crystal"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
         forceOpen: true,
     }),
     ("Crytek", GlobalOption {
@@ -527,6 +536,45 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Capcom", "USF4", "Ultra Street Fighter IV"),
     ("Cryptic", "STO", "Star Trek Online [open, read]"),
     ("Cryptic", "NVW", "Neverwinter [open, read]"),
+    ("Crystal", "CnB", "Crash 'n Burn"),
+    ("Crystal", "TE", "Total Eclipse"),
+    ("Crystal", "OWI", "Off-World Interceptor"),
+    ("Crystal", "SS", "Samurai Shodown"),
+    ("Crystal", "Gex", "Gex"),
+    ("Crystal", "SE", "Solar Eclipse"),
+    ("Crystal", "3DBB", "3D Baseball"),
+    ("Crystal", "P2", "Pandemonium 2"),
+    ("Crystal", "Gex:2", "Gex: Enter the Gecko"),
+    ("Crystal", "Akuji", "Akuji the Heartless"),
+    ("Crystal", "Gex:3", "Gex 3: Deep Cover Gecko"),
+    ("Crystal", "LoK:SR", "Legacy of Kain: Soul Reaver"),
+    ("Crystal", "WDW", "Walt Disney World Quest: Magical Racing Tour"),
+    ("Crystal", "102D", "102 Dalmatians: Puppies to the Rescue"),
+    ("Crystal", "LoK:SR2", "Soul Reaver 2"),
+    ("Crystal", "MDR", "Mad Dash Racing"),
+    ("Crystal", "LoK:BO2", "Blood Omen 2"),
+    ("Crystal", "LoK:D", "Legacy of Kain: Defiance"),
+    ("Crystal", "Whip", "Whiplash"),
+    ("Crystal", "PSB", "Project: Snowblind"),
+    ("Crystal", "TR:L", "Tomb Raider: Legend"),
+    ("Crystal", "TR:A", "Tomb Raider: Anniversary"),
+    ("Crystal", "TR:U", "Tomb Raider: Underworld"),
+    ("Crystal", "LC:GoL", "Lara Croft and the Guardian of Light"),
+    ("Crystal", "TR:2013", "Tomb Raider"),
+    ("Crystal", "LC:ToO", "Lara Croft and the Temple of Osiris"),
+    ("Crystal", "LC:RR", "Lara Croft: Relic Run"),
+    ("Crystal", "TR:R", "Rise of the Tomb Raider"),
+    ("Crystal", "TR:S", "Shadow of the Tomb Raider"),
+    ("Crystal", "Avengers", "Marvel's Avengers"),
+    ("Crystal", "PDark", "Perfect Dark"),
+    ("Crystal", "TR:TBA", "Untitled Tomb Raider game"),
+    ("Crystal", "Horde", "The Horde"),
+    ("Crystal", "SC2", "Star Control II"),
+    ("Crystal", "SNJ95", "Slam 'N Jam '95"),
+    ("Crystal", "SNJ96", "Slam 'N Jam '96 Featuring Magic & Kareem"),
+    ("Crystal", "BD", "Blazing Dragons"),
+    ("Crystal", "P1", "Pandemonium"),
+    ("Crystal", "LoK:BO", "Blood Omen: Legacy of Kain"),
     ("Crytek", "FarCry", "Far Cry"),
     ("Crytek", "CrysisWarhead", "Crysis Warhead"),
     ("Crytek", "Warface", "Warface: Clutch"),
@@ -814,7 +862,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
 ];
 
 /// C# `FamilyManager.FamilyIds`.
-pub static FamilyIds: &[&str] = &["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "Frontier", "Gamebryo", "ID", "IW", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox"];
+pub static FamilyIds: &[&str] = &["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "Frontier", "Gamebryo", "ID", "IW", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox"];
 
 /// C# `FamilyManager.Option` — the selected option.
 pub fn option() -> GlobalOption {
@@ -853,7 +901,7 @@ mod tests {
 
     #[test]
     fn everyBranchWasExtracted() {
-        assert_eq!(Options.len(), 36);
+        assert_eq!(Options.len(), 37);
     }
 
     #[test]
@@ -894,7 +942,7 @@ mod tests {
 
     #[test]
     fn theAlternativesRegistrySurvivedExtraction() {
-        assert_eq!(Alternatives.len(), 421);
+        assert_eq!(Alternatives.len(), 460);
         // The ids that resolved the rename question elsewhere.
         let arkane: Vec<&str> = Alternatives.iter()
             .filter(|(f, _, _)| *f == "Arkane").map(|(_, g, _)| *g).collect();

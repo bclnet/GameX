@@ -7,7 +7,9 @@ from gamex.engines.panda3d.panda3d_arkane import Panda3dFtsObjectBuilder
 from gamex.families.Arkane.formats.danae.binary import Binary_Ftl, Binary_Fts
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
 from gamex.families.Bioware.formats.wed.binary import Binary_Wed
+from gamex.families.ID.formats.binary import Binary_BspX
 from gamex.engines.panda3d.panda3d_bioware import Panda3dWedObjectBuilder
+from gamex.engines.panda3d.panda3d_id import Panda3dBspObjectBuilder
 
 # typedefs
 class IOpenGfx: pass
@@ -22,6 +24,8 @@ Panda3dX.buildersByType['Binary_Fts'] = Panda3dFtsObjectBuilder.buildObject
 Panda3dX.buildersByType['Binary_Wed'] = Panda3dWedObjectBuilder.buildObject
 Panda3dX.buildersByType[Binary_Fts] = Panda3dFtsObjectBuilder.buildObject
 Panda3dX.buildersByType[Binary_Wed] = Panda3dWedObjectBuilder.buildObject
+Panda3dX.buildersByType['Binary_BspX'] = Panda3dBspObjectBuilder.buildObject
+Panda3dX.buildersByType[Binary_BspX] = Panda3dBspObjectBuilder.buildObject
 
 class Panda3dRenderer:
     @staticmethod
@@ -30,7 +34,7 @@ class Panda3dRenderer:
         match type:
             case 'TestTri': return TestTriRenderer(gfx, source, obj)
             case 'Texture' | 'VideoTexture': return TextureRenderer(gfx, source, obj)
-            case 'Object': return ObjectRenderer(gfx, source, obj)
+            case 'Object' | 'Level': return ObjectRenderer(gfx, source, obj)
             # case 'Material': return MaterialRenderer(gfx, source, obj)
             # case 'Particle': return ParticleRenderer(gfx, source, obj)
             case 'Engine': return EngineRenderer(gfx, source, obj)

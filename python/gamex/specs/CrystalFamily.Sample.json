@@ -1,0 +1,158 @@
+﻿{
+  "CnB": {
+    "name": "Crash 'n Burn",
+    "files": []
+  },
+  "TE": {
+    "name": "Total Eclipse",
+    "files": []
+  },
+  "OWI": {
+    "name": "Off-World Interceptor",
+    "files": []
+  },
+  "SS": {
+    "name": "Samurai Shodown",
+    "files": []
+  },
+  "Gex": {
+    "name": "Gex",
+    "files": []
+  },
+  "SE": {
+    "name": "Solar Eclipse",
+    "files": []
+  },
+  "3DBB": {
+    "name": "3D Baseball",
+    "files": []
+  },
+  "P2": {
+    "name": "Pandemonium 2",
+    "files": []
+  },
+  "Gex:2": {
+    "name": "Gex: Enter the Gecko",
+    "files": []
+  },
+  "Akuji": {
+    "name": "Akuji the Heartless",
+    "files": []
+  },
+  "Gex:3": {
+    "name": "Gex 3: Deep Cover Gecko",
+    "files": []
+  },
+  "LoK:SR": {
+    "name": "Legacy of Kain: Soul Reaver",
+    "files": []
+  },
+  "WDW": {
+    "name": "Walt Disney World Quest: Magical Racing Tour",
+    "files": []
+  },
+  "102D": {
+    "name": "102 Dalmatians: Puppies to the Rescue",
+    "files": []
+  },
+  "LoK:SR2": {
+    "name": "Soul Reaver 2",
+    "files": []
+  },
+  "MDR": {
+    "name": "Mad Dash Racing",
+    "files": []
+  },
+  "LoK:BO2": {
+    "name": "Blood Omen 2",
+    "files": []
+  },
+  "LoK:D": {
+    "name": "Legacy of Kain: Defiance",
+    "files": []
+  },
+  "Whip": {
+    "name": "Whiplash",
+    "files": []
+  },
+  "PSB": {
+    "name": "Project: Snowblind",
+    "files": []
+  },
+  "TR:L": {
+    "name": "Tomb Raider: Legend",
+    "files": []
+  },
+  "TR:A": {
+    "name": "Tomb Raider: Anniversary",
+    "files": []
+  },
+  "TR:U": {
+    "name": "Tomb Raider: Underworld",
+    "files": []
+  },
+  "LC:GoL": {
+    "name": "Lara Croft and the Guardian of Light",
+    "files": []
+  },
+  "TR:2013": {
+    "name": "Tomb Raider",
+    "files": []
+  },
+  "LC:ToO": {
+    "name": "Lara Croft and the Temple of Osiris",
+    "files": []
+  },
+  "LC:RR": {
+    "name": "Lara Croft: Relic Run",
+    "files": []
+  },
+  "TR:R": {
+    "name": "Rise of the Tomb Raider",
+    "files": []
+  },
+  "TR:S": {
+    "name": "Shadow of the Tomb Raider",
+    "files": []
+  },
+  "Avengers": {
+    "name": "Marvel's Avengers",
+    "files": []
+  },
+  "PDark": {
+    "name": "Perfect Dark",
+    "files": []
+  },
+  "TR:TBA": {
+    "name": "Untitled Tomb Raider game",
+    "files": []
+  },
+  "Horde": {
+    "name": "The Horde",
+    "files": []
+  },
+  "SC2": {
+    "name": "Star Control II",
+    "files": []
+  },
+  "SNJ95": {
+    "name": "Slam 'N Jam '95",
+    "files": []
+  },
+  "SNJ96": {
+    "name": "Slam 'N Jam '96 Featuring Magic & Kareem",
+    "files": []
+  },
+  "BD": {
+    "name": "Blazing Dragons",
+    "files": []
+  },
+  "P1": {
+    "name": "Pandemonium",
+    "files": []
+  },
+  "LoK:BO": {
+    "name": "Blood Omen: Legacy of Kain",
+    "files": []
+  }
+}

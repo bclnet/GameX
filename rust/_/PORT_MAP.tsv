@@ -16,7 +16,7 @@ done	183	6f4c4365263f54a7	Core/GameX/Meta.cs	core/gamex/src/meta.rs	gamex
 done	400	1e064917bedaf2cd	Core/GameX/Store.cs	core/gamex/src/store.rs	gamex
 todo	9	e6a95fbe28938834	Core/GameX/Transforms/UnknownTransform.cs	core/gamex/src/transforms/unknown_transform.rs	gamex
 done	173	8f7ab9954542a057	Core/GameX/Util.cs	core/gamex/src/util.rs	gamex
-done	295	be305f29e6d389d2	Core/GameX/_Config.cs	core/gamex/src/config.rs	gamex
+done	302	ea05f8c8fc66f315	Core/GameX/_Config.cs	core/gamex/src/config.rs	gamex
 todo	364	4f53d8c43cff889d	Core/GameX/_LIB/Collada/Collada.cs	core/gamex/src/vendor/collada/collada.rs	gamex
 todo	206	7af2a6ee064461b0	Core/GameX/_LIB/Collada/Collada_B_Rep.cs	core/gamex/src/vendor/collada/collada_b_rep.rs	gamex
 todo	686	5e81dc547ad94b50	Core/GameX/_LIB/Collada/Collada_Core.cs	core/gamex/src/vendor/collada/collada_core.rs	gamex
@@ -131,6 +131,7 @@ done	25	cf1e9a3d4745a90f	Families/GameX.Cig.Explorer/Apps/Subsumption/Views/Task
 done	25	99d8e15c15f9daff	Families/GameX.Cig.Explorer/Apps/Subsumption/Views/VariableTypesPage.xaml.cs	families/cig-explorer/src/apps/subsumption/views/variable_types_page_xaml.rs	gamex-cig-explorer
 todo	42	0cbe6d347c3d6020	Families/GameX.Cig.Explorer/ResourceManagerProvider.cs	families/cig-explorer/src/resource_manager_provider.rs	gamex-cig-explorer
 todo	31	712494b4aa548ef6	Families/GameX.Cryptic/Cryptic.cs	families/cryptic/src/cryptic.rs	gamex-cryptic
+todo	27	e571de3e4d864f2e	Families/GameX.Crystal/Crystal.cs	families/crystal/src/crystal.rs	gamex-crystal
 todo	45	abde3611233d078b	Families/GameX.Crytek/Crytek.cs	families/crytek/src/crytek.rs	gamex-crytek
 todo	726	d2ed882b020ae856	Families/GameX.Crytek/Formats/Binary.cs	families/crytek/src/formats/binary.rs	gamex-crytek
 todo	2306	98476f7e63154ec6	Families/GameX.Crytek/Formats/Core/Chunks.cs	families/crytek/src/formats/core/chunks.rs	gamex-crytek
@@ -207,7 +208,7 @@ done	3263	819ee5fa3e230c82	Families/GameX.Gamebryo/Formats/Nif.cs	families/gameb
 done	3173	b862973ab9639351	Families/GameX.Gamebryo/Formats/Nif.o.cs	families/gamebryo/src/formats/nif_o.rs	gamex-gamebryo
 todo	44	e4320935231d4404	Families/GameX.Gamebryo/Gamebryo.cs	families/gamebryo/src/gamebryo.rs	gamex-gamebryo
 todo	70	0586c71786bfa4f5	Families/GameX.Gamebryo/Platforms/NifObjectBuilder.cs	families/gamebryo/src/platforms/nif_object_builder.rs	gamex-gamebryo
-done	1000	d2fcfcf25629ff5b	Families/GameX.ID/Formats/Binary.cs	families/id/src/formats/binary.rs	gamex-id
+done	1000	5b2385459988b196	Families/GameX.ID/Formats/Binary.cs	families/id/src/formats/binary.rs	gamex-id
 done	102	d08ebbbdaa08d173	Families/GameX.ID/Engines/BspObjectBuilder.cs	families/id/src/engines/bsp_object_builder.rs	gamex-id
 done	14	7966c2cb76ff85ae	Families/GameX.ID/Games/Q/Database.cs	families/id/src/games/q/database.rs	gamex-id
 todo	46	c3dec055c01efbc2	Families/GameX.ID/ID.cs	families/id/src/id.rs	gamex-id

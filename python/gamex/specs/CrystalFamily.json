@@ -1,0 +1,250 @@
+﻿{
+  "id": "Crystal",
+  "name": "Crystal Dynamics",
+  "studio": "Crystal Dynamics",
+  "description": "Crystal Dynamics games. No archive reader yet.",
+  "url": [
+    "https://en.wikipedia.org/wiki/Crystal_Dynamics",
+    "https://en.wikipedia.org/wiki/List_of_Crystal_Dynamics_games"
+  ],
+  "samples": [
+    "CrystalFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Crystal.CrystalArchive, GameX.Crystal"
+    },
+    "CnB": {
+      "name": "Crash 'n Burn",
+      "url": "https://en.wikipedia.org/wiki/Crash_'n_Burn_(1993_video_game)",
+      "date": "1993-01-01",
+      "tag": "Racing"
+    },
+    "TE": {
+      "name": "Total Eclipse",
+      "url": "https://en.wikipedia.org/wiki/Total_Eclipse_(1994_video_game)",
+      "date": "1994-01-01",
+      "tag": "Simulation"
+    },
+    "OWI": {
+      "name": "Off-World Interceptor",
+      "url": "https://en.wikipedia.org/wiki/Off-World_Interceptor",
+      "date": "1994-01-01",
+      "tag": "Shooter"
+    },
+    "SS": {
+      "name": "Samurai Shodown",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_(1993_video_game)",
+      "date": "1994-01-01",
+      "tag": "Fighting"
+    },
+    "Gex": {
+      "name": "Gex",
+      "url": "https://en.wikipedia.org/wiki/Gex_(video_game)",
+      "date": "1995-04-01",
+      "tag": "Platform"
+    },
+    "SE": {
+      "name": "Solar Eclipse",
+      "url": "https://en.wikipedia.org/wiki/Solar_Eclipse_(video_game)",
+      "date": "1995-01-01",
+      "tag": "Shooter"
+    },
+    "3DBB": {
+      "name": "3D Baseball",
+      "url": "https://en.wikipedia.org/wiki/3D_Baseball",
+      "date": "1996-10-31",
+      "tag": "Sports"
+    },
+    "P2": {
+      "name": "Pandemonium 2",
+      "url": "https://en.wikipedia.org/wiki/Pandemonium_2",
+      "date": "1997-09-30",
+      "tag": "Platform"
+    },
+    "Gex:2": {
+      "name": "Gex: Enter the Gecko",
+      "url": "https://en.wikipedia.org/wiki/Gex:_Enter_the_Gecko",
+      "date": "1998-01-01",
+      "tag": "Platform"
+    },
+    "Akuji": {
+      "name": "Akuji the Heartless",
+      "url": "https://en.wikipedia.org/wiki/Akuji_the_Heartless",
+      "date": "1998-12-31",
+      "tag": "Action"
+    },
+    "Gex:3": {
+      "name": "Gex 3: Deep Cover Gecko",
+      "url": "https://en.wikipedia.org/wiki/Gex_3:_Deep_Cover_Gecko",
+      "date": "1999-03-01",
+      "tag": "Platform"
+    },
+    "LoK:SR": {
+      "name": "Legacy of Kain: Soul Reaver",
+      "url": "https://en.wikipedia.org/wiki/Legacy_of_Kain:_Soul_Reaver",
+      "date": "1999-08-16",
+      "tag": "Action"
+    },
+    "WDW": {
+      "name": "Walt Disney World Quest: Magical Racing Tour",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_World_Quest:_Magical_Racing_Tour",
+      "date": "2000-03-23",
+      "tag": "Racing"
+    },
+    "102D": {
+      "name": "102 Dalmatians: Puppies to the Rescue",
+      "url": "https://en.wikipedia.org/wiki/102_Dalmatians:_Puppies_to_the_Rescue",
+      "date": "2000-11-08",
+      "tag": "Platform"
+    },
+    "LoK:SR2": {
+      "name": "Soul Reaver 2",
+      "url": "https://en.wikipedia.org/wiki/Soul_Reaver_2",
+      "date": "2001-10-31",
+      "tag": "Action"
+    },
+    "MDR": {
+      "name": "Mad Dash Racing",
+      "url": "https://en.wikipedia.org/wiki/Mad_Dash_Racing",
+      "date": "2001-11-14",
+      "tag": "Racing"
+    },
+    "LoK:BO2": {
+      "name": "Blood Omen 2",
+      "url": "https://en.wikipedia.org/wiki/Blood_Omen_2",
+      "date": "2002-03-21",
+      "tag": "Action"
+    },
+    "LoK:D": {
+      "name": "Legacy of Kain: Defiance",
+      "url": "https://en.wikipedia.org/wiki/Legacy_of_Kain:_Defiance",
+      "date": "2003-11-11",
+      "tag": "Action"
+    },
+    "Whip": {
+      "name": "Whiplash",
+      "url": "https://en.wikipedia.org/wiki/Whiplash_(video_game)",
+      "date": "2003-11-18",
+      "tag": "Action"
+    },
+    "PSB": {
+      "name": "Project: Snowblind",
+      "url": "https://en.wikipedia.org/wiki/Project_Snowblind",
+      "date": "2005-02-22",
+      "tag": "Shooter"
+    },
+    "TR:L": {
+      "name": "Tomb Raider: Legend",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Legend",
+      "date": "2006-04-07",
+      "tag": "Action"
+    },
+    "TR:A": {
+      "name": "Tomb Raider: Anniversary",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Anniversary",
+      "date": "2007-06-05",
+      "tag": "Action"
+    },
+    "TR:U": {
+      "name": "Tomb Raider: Underworld",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Underworld",
+      "date": "2008-11-18",
+      "tag": "Action"
+    },
+    "LC:GoL": {
+      "name": "Lara Croft and the Guardian of Light",
+      "url": "https://en.wikipedia.org/wiki/Lara_Croft_and_the_Guardian_of_Light",
+      "date": "2010-08-18",
+      "tag": "Action"
+    },
+    "TR:2013": {
+      "name": "Tomb Raider",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider_(2013_video_game)",
+      "date": "2013-03-05",
+      "tag": "Action-adventure"
+    },
+    "LC:ToO": {
+      "name": "Lara Croft and the Temple of Osiris",
+      "url": "https://en.wikipedia.org/wiki/Lara_Croft_and_the_Temple_of_Osiris",
+      "date": "2014-12-09",
+      "tag": "Action"
+    },
+    "LC:RR": {
+      "name": "Lara Croft: Relic Run",
+      "url": "https://en.wikipedia.org/wiki/Lara_Croft:_Relic_Run",
+      "date": "2015-05-28",
+      "tag": "Endless runner"
+    },
+    "TR:R": {
+      "name": "Rise of the Tomb Raider",
+      "url": "https://en.wikipedia.org/wiki/Rise_of_the_Tomb_Raider",
+      "date": "2015-11-10",
+      "tag": "Action-adventure"
+    },
+    "TR:S": {
+      "name": "Shadow of the Tomb Raider",
+      "url": "https://en.wikipedia.org/wiki/Shadow_of_the_Tomb_Raider",
+      "date": "2018-09-14",
+      "tag": "Action-adventure"
+    },
+    "Avengers": {
+      "name": "Marvel's Avengers",
+      "url": "https://en.wikipedia.org/wiki/Avengers_(2020_video_game)",
+      "date": "2020-09-04",
+      "tag": "Action"
+    },
+    "PDark": {
+      "name": "Perfect Dark",
+      "url": "https://en.wikipedia.org/wiki/Perfect_Dark_(cancelled_video_game)",
+      "tag": "Cancelled"
+    },
+    "TR:TBA": {
+      "name": "Untitled Tomb Raider game",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider",
+      "tag": "TBA"
+    },
+    "Horde": {
+      "name": "The Horde",
+      "url": "https://en.wikipedia.org/wiki/The_Horde_(video_game)",
+      "date": "1994-01-01",
+      "tag": "Published, Toys for Bob"
+    },
+    "SC2": {
+      "name": "Star Control II",
+      "url": "https://en.wikipedia.org/wiki/Star_Control_II",
+      "date": "1994-01-01",
+      "tag": "Published, Toys for Bob"
+    },
+    "SNJ95": {
+      "name": "Slam 'N Jam '95",
+      "url": "https://en.wikipedia.org/wiki/Slam_'N_Jam_'95",
+      "date": "1995-01-01",
+      "tag": "Published, Left Field Productions"
+    },
+    "SNJ96": {
+      "name": "Slam 'N Jam '96 Featuring Magic & Kareem",
+      "url": "https://en.wikipedia.org/wiki/Slam_'N_Jam_'96_Featuring_Magic_%26_Kareem",
+      "date": "1996-08-09",
+      "tag": "Published, Left Field Productions"
+    },
+    "BD": {
+      "name": "Blazing Dragons",
+      "url": "https://en.wikipedia.org/wiki/Blazing_Dragons_(video_game)",
+      "date": "1996-10-31",
+      "tag": "Published, The Illusions Gaming Company"
+    },
+    "P1": {
+      "name": "Pandemonium",
+      "url": "https://en.wikipedia.org/wiki/Pandemonium_(video_game)",
+      "date": "1996-10-31",
+      "tag": "Published, Toys for Bob"
+    },
+    "LoK:BO": {
+      "name": "Blood Omen: Legacy of Kain",
+      "url": "https://en.wikipedia.org/wiki/Blood_Omen:_Legacy_of_Kain",
+      "date": "1996-11-15",
+      "tag": "Published, Silicon Knights"
+    }
+  }
+}

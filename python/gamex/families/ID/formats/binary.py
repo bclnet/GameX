@@ -574,7 +574,7 @@ class Binary_BspX(IHaveMetaInfo):
         self.x3 = r.readS(self.X_DHeader_3).read(r, gameId) if engineV == '3' else None
 
     def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]: return [
-        MetaInfo(None, MetaContent(type = 'Text', name = os.path.basename(file.path), value = self)),
+        MetaInfo(None, MetaContent(type = 'Level' if self.h1 is not None else 'Text', name = os.path.basename(file.path), value = self)),
         MetaInfo('BSP', items = [
             ])
         ]

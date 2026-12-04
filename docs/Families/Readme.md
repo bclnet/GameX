@@ -16,6 +16,7 @@ The following are the current families:
 | [Capcom](Capcom/Readme.md)    | Capcom                    | X                 | In Development
 | [Cig](Rsi/Readme.md)          | Roberts Space Industries  | Star Citizen      | In Development
 | [Cryptic](Cryptic/Readme.md)  | Cryptic                   | Star Trek Online  | In Development
+| [Crystal](Crystal/Readme.md)  | Crystal Dynamics          | Tomb Raider: Legend | In Development
 | [Crytek](Crytek/Readme.md)    | Crytek                    | MechWarrior Online| In Development
 | [Cyanide](Cyanide/Readme.md)  | Cyanide Formats           | The Council       | In Development
 | [Epic](Epic/Readme.md)        | Epic                      | BioShock          | In Development

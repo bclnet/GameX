@@ -73,6 +73,7 @@ The following are the current familes:
 | [Capcom](docs/Families/Capcom/Readme.md)    | Capcom                    | Resident Evil     | In Development
 | [Cig](docs/Families/Cig/Readme.md)          | Cloud Imperium Games      | Star Citizen      | In Development
 | [Cryptic](docs/Families/Cryptic/Readme.md)  | Cryptic                   | Star Trek Online  | In Development
+| [Crystal](docs/Families/Crystal/Readme.md)  | Crystal Dynamics          | Tomb Raider: Legend | In Development
 | [Crytek](docs/Families/Cry/Readme.md)       | Crytek                    | MechWarrior Online| In Development
 | [Cyanide](docs/Families/Cyanide/Readme.md)  | Cyanide Formats           | The Council       | In Development
 | [Epic](docs/Families/Epic/Readme.md)        | Epic                      | BioShock          | In Development

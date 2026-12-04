@@ -883,7 +883,7 @@ public unsafe class Binary_BspX : IHaveMetaInfo {
     // IHaveMetaInfo
     List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag)
         => [
-            new(null, new MetaContent { Type = "Text", Name = Path.GetFileName(file.Path), Value = this }),
+            new(null, new MetaContent { Type = Level != null ? "Level" : "Text", Name = Path.GetFileName(file.Path), Value = this }),
             new("BSP", items: [
                 //new($"Planes: {Planes.Length}"),
             ])

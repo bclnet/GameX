@@ -43,6 +43,8 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CigFamily.Sample.json" Link="Specs\CigFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CrypticFamily.json" Link="Specs\CrypticFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CrypticFamily.Sample.json" Link="Specs\CrypticFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\CrystalFamily.json" Link="Specs\CrystalFamily.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\CrystalFamily.Sample.json" Link="Specs\CrystalFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CrytekFamily.json" Link="Specs\CrytekFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CrytekFamily.Sample.json" Link="Specs\CrytekFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CyanideFamily.json" Link="Specs\CyanideFamily.json" />

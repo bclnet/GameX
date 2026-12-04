@@ -20,6 +20,7 @@ gamex-bullfrog = { path = "../../families/bullfrog" }
 gamex-capcom = { path = "../../families/capcom" }
 gamex-cig = { path = "../../families/cig" }
 gamex-cryptic = { path = "../../families/cryptic" }
+gamex-crystal = { path = "../../families/crystal" }
 gamex-crytek = { path = "../../families/crytek" }
 gamex-cyanide = { path = "../../families/cyanide" }
 gamex-ea = { path = "../../families/ea" }

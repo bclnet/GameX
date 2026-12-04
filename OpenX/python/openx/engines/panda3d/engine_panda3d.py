@@ -139,9 +139,15 @@ class Panda3dTextureBuilder(TextureBuilder):
                                 case TextureFormat.BGRA32: type, format = Texture.TUnsignedInt, Texture.FRgba8
                                 case TextureFormat.BGRA1555: type, format = Texture.TUnsignedShort, Texture.FRgba8
                                 case _: raise Exception(f'Unknown format: {formatx}')
-                            # tex.setup2dTexture(width, height, Texture.TUnsignedByte, format)
+                            raw = bytearray(memoryview(bytes).tobytes())
+                            # This GL pipe samples an FRgba8 ram image as B,G,R,A.
+                            if formatx == TextureFormat.RGBA32:
+                                raw[0::4], raw[2::4] = raw[2::4], raw[0::4]
+                            tex.setup2dTexture(width, height, type, format)
+                            tex.setRamImage(CPTAUchar(memoryview(raw).tobytes()))
                     else: raise Exception(f'Unknown format: {fmt}')
-                    tex.setMinfilter(Texture.FTLinearMipmapLinear)
+                    tex.setMinfilter(Texture.FTLinear)
+                    tex.setMagfilter(Texture.FTLinear)
 
                     # set mip-maps
                     # offset = 0; width2 = width; height2 = height

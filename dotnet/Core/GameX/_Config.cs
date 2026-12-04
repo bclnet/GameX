@@ -9,6 +9,7 @@
 //#define Capcom
 //#define Cig
 //#define Cryptic
+//#define Crystal
 //#define Crytek
 //#define Cyanide
 //#define EA
@@ -280,6 +281,52 @@ public partial class FamilyManager {
         Game = "CO", // Champions Online [open, read]
         //Game = "STO", // Star Trek Online [open, read]
         //Game = "NVW", // Neverwinter [open, read]
+    };
+#elif Crystal
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "Crystal",
+        //Game = "CnB", // Crash 'n Burn
+        //Game = "TE", // Total Eclipse
+        //Game = "OWI", // Off-World Interceptor
+        //Game = "SS", // Samurai Shodown
+        //Game = "Gex", // Gex
+        //Game = "SE", // Solar Eclipse
+        //Game = "3DBB", // 3D Baseball
+        //Game = "P2", // Pandemonium 2
+        //Game = "Gex:2", // Gex: Enter the Gecko
+        //Game = "Akuji", // Akuji the Heartless
+        //Game = "Gex:3", // Gex 3: Deep Cover Gecko
+        //Game = "LoK:SR", // Legacy of Kain: Soul Reaver
+        //Game = "WDW", // Walt Disney World Quest: Magical Racing Tour
+        //Game = "102D", // 102 Dalmatians: Puppies to the Rescue
+        //Game = "LoK:SR2", // Soul Reaver 2
+        //Game = "MDR", // Mad Dash Racing
+        //Game = "LoK:BO2", // Blood Omen 2
+        //Game = "LoK:D", // Legacy of Kain: Defiance
+        //Game = "Whip", // Whiplash
+        //Game = "PSB", // Project: Snowblind
+        //Game = "TR:L", // Tomb Raider: Legend
+        //Game = "TR:A", // Tomb Raider: Anniversary
+        //Game = "TR:U", // Tomb Raider: Underworld
+        //Game = "LC:GoL", // Lara Croft and the Guardian of Light
+        //Game = "TR:2013", // Tomb Raider
+        //Game = "LC:ToO", // Lara Croft and the Temple of Osiris
+        //Game = "LC:RR", // Lara Croft: Relic Run
+        //Game = "TR:R", // Rise of the Tomb Raider
+        //Game = "TR:S", // Shadow of the Tomb Raider
+        //Game = "Avengers", // Marvel's Avengers
+        //Game = "PDark", // Perfect Dark
+        //Game = "TR:TBA", // Untitled Tomb Raider game
+        //Game = "Horde", // The Horde
+        //Game = "SC2", // Star Control II
+        //Game = "SNJ95", // Slam 'N Jam '95
+        //Game = "SNJ96", // Slam 'N Jam '96 Featuring Magic & Kareem
+        //Game = "BD", // Blazing Dragons
+        //Game = "P1", // Pandemonium
+        //Game = "LoK:BO", // Blood Omen: Legacy of Kain
     };
 #elif Crytek
     public static GlobalOption Option = new() {
@@ -766,5 +813,5 @@ public partial class FamilyManager {
 #else
     public static GlobalOption Option = new() { };
 #endif
-    static readonly string[] FamilyIds = ["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "Frontier", "Gamebryo", "ID", "IW", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox"];
+    static readonly string[] FamilyIds = ["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "Frontier", "Gamebryo", "ID", "IW", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox"];
 }

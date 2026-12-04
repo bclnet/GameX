@@ -26,6 +26,7 @@
     <ProjectReference Include="..\..\Families\GameX.Capcom\GameX.Capcom.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Cig\GameX.Cig.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Cryptic\GameX.Cryptic.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Crystal\GameX.Crystal.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Crytek\GameX.Crytek.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Cyanide\GameX.Cyanide.csproj" />
     <ProjectReference Include="..\..\Families\GameX.EA\GameX.EA.csproj" />

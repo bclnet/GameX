@@ -4,7 +4,7 @@ from panda3d.core import *
 from openx.core import ISource, log, CellManager
 from openx.gfx import GfX, Renderer
 from openx.gfx.egin import AABB
-from openx.engines.panda3d.gfx.panda3d import Panda3dCellBuilder
+from openx.engines.panda3d.gfx.panda3d import Panda3dCellBuilder, Panda3dX
 from openx.engines.panda3d.gfx.panda3dopenengine import Panda3dOpenEngine
 
 # typedefs
@@ -42,13 +42,21 @@ class TextureRenderer(Renderer):
         self.frameDelay: float = 0
 
     def start(self):
-        # self.gfxModel.textureManager.deleteTexture(self.obj)
-        obj = base.render.attachNewNode(CardMaker('card').generate())
         tex = asyncio.run(self.gfxModel.textureManager.create(self.source, self.obj, None))[0]
-        # tex = base.loader.loadModel('maps/noise.rgb')
-        obj.setTexture(tex)
-        obj.setScale(8.0, 8.0, 8.0)
-        obj.setPos(-8, 42, 0)
+        cm = CardMaker('card')
+        cm.setFrame(-1, 1, -1, 1)
+        # CardMaker builds this card in the XZ plane, facing +Y.
+        card = base.render.attachNewNode(cm.generate())
+        if tex: card.setTexture(tex)
+        card.setTwoSided(True)
+        card.setPos(0, 2.4, 0)
+        base.disableMouse()
+        base.camLens.setFov(50)
+        base.camera.setPos(0, 0, 0)
+        base.camera.lookAt(0, 2.4, 0)
+        base.setBackgroundColor(0.2, 0.3, 0.3, 1)
+
+    def update(self, deltaTime: float) -> None: pass
 
     # def update(self, deltaTime: float) -> None:
     #     obj: ITextureFrames = self.obj
@@ -70,7 +78,14 @@ class ObjectRenderer(Renderer):
         self.obj: object = obj
 
     def start(self) -> None:
+        # The object is already parsed. objectManager awaits getAsset again and that returns nothing.
+        builder = Panda3dX.buildersByType.get(self.obj.__class__.__name__)
+        if builder:
+            asyncio.run(builder(self.source, self.obj, True, None))
+            return
         asyncio.run(self.gfxModel.objectManager.create(self.source, self.obj, True, None))
+
+    def update(self, deltaTime: float) -> None: pass
 
 #endregion
 

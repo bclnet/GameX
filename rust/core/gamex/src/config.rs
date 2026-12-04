@@ -1,12 +1,12 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: ea05f8c8fc66f315
+// PORT-SHA: c86e58aa12133934
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
 // opens with.
 //
 // The C# is a 37-branch `#if` / `#elif` chain over family names, with
-// `#define Arkane` at the top of the file choosing one. Every branch assigns the
+// `#define Crystal` at the top of the file choosing one. Every branch assigns the
 // same `static GlobalOption Option`.
 //
 // PORTED AS A RUNTIME TABLE, deliberately. Cargo features are additive and not
@@ -23,7 +23,7 @@
 // Comments are stripped first now.
 //
 // Those commented alternatives turned out to be the most useful thing in the
-// file — 460 game ids with descriptions, which is the
+// file — 459 game ids with descriptions, which is the
 // closest thing to a game-id registry in the repository. They are preserved in
 // [`Alternatives`] because they resolved an open question elsewhere; see the
 // note on the `Height` rename in PORTING.md.
@@ -36,7 +36,7 @@
 //      build inherits them. Preserved as data; whether they should default on
 //      is a call for you.
 //
-//   2. **Changing family requires editing source.** `#define Arkane` is the only
+//   2. **Changing family requires editing source.** `#define Crystal` is the only
 //      selector, so switching to another family means recompiling. The table
 //      here makes it a runtime lookup, which is the practical reason for the
 //      change of shape.
@@ -53,8 +53,8 @@ pub struct GlobalOption {
     pub forceOpen: bool,
 }
 
-/// The branch `#define Arkane` selects in the committed C#.
-pub const DefaultFamily: &str = "Arkane";
+/// The branch `#define Crystal` selects in the committed C#.
+pub const DefaultFamily: &str = "Crystal";
 
 /// Every `#if` branch, keyed by the family name the C# used as its symbol.
 pub static Options: &[(&str, GlobalOption)] = &[
@@ -161,7 +161,7 @@ pub static Options: &[(&str, GlobalOption)] = &[
         engine: Some("GL"),
         findKey: None,
         family: Some("Crystal"),
-        game: None,
+        game: Some("Gex"),
         edition: None,
         forcePath: Some("sample:*"),
         forceOpen: true,
@@ -540,7 +540,6 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Crystal", "TE", "Total Eclipse"),
     ("Crystal", "OWI", "Off-World Interceptor"),
     ("Crystal", "SS", "Samurai Shodown"),
-    ("Crystal", "Gex", "Gex"),
     ("Crystal", "SE", "Solar Eclipse"),
     ("Crystal", "3DBB", "3D Baseball"),
     ("Crystal", "P2", "Pandemonium 2"),
@@ -567,7 +566,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Crystal", "TR:S", "Shadow of the Tomb Raider"),
     ("Crystal", "Avengers", "Marvel's Avengers"),
     ("Crystal", "PDark", "Perfect Dark"),
-    ("Crystal", "TR:TBA", "Untitled Tomb Raider game"),
+    ("Crystal", "TR:TBA", "Tomb Raider: Legacy of Atlantis"),
     ("Crystal", "Horde", "The Horde"),
     ("Crystal", "SC2", "Star Control II"),
     ("Crystal", "SNJ95", "Slam 'N Jam '95"),
@@ -906,24 +905,24 @@ mod tests {
 
     #[test]
     fn theActiveBranchIsTheOneTheDefineSelects() {
-        assert_eq!(DefaultFamily, "Arkane");
+        assert_eq!(DefaultFamily, "Crystal");
         let o = option();
-        assert_eq!(o.family, Some("Arkane"));
+        assert_eq!(o.family, Some("Crystal"));
     }
 
     #[test]
     fn theActiveGameIsReadFromTheUncommentedLine() {
         // A regex over the raw block reads the last `Game =`, which is a
-        // commented-out `RF`. The active value is `AF`.
-        assert_eq!(option().game, Some("AF"));
-        assert_ne!(option().game, Some("RF"));
+        // commented-out `LoK:BO`. The active value is `Gex`.
+        assert_eq!(option().game, Some("Gex"));
+        assert_ne!(option().game, Some("LoK:BO"));
     }
 
     #[test]
     fn debugOverridesArePresentAsTheCSharpHasThem() {
         let o = option();
         assert!(o.forceOpen, "committed enabled");
-        assert_eq!(o.forcePath, Some("sample:4"));
+        assert_eq!(o.forcePath, Some("sample:*"));
     }
 
     #[test]
@@ -942,7 +941,7 @@ mod tests {
 
     #[test]
     fn theAlternativesRegistrySurvivedExtraction() {
-        assert_eq!(Alternatives.len(), 460);
+        assert_eq!(Alternatives.len(), 459);
         // The ids that resolved the rename question elsewhere.
         let arkane: Vec<&str> = Alternatives.iter()
             .filter(|(f, _, _)| *f == "Arkane").map(|(_, g, _)| *g).collect();

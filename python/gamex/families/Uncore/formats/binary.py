@@ -1091,6 +1091,8 @@ class Binary_Zip(ArcBinaryT):
     # read
     def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
         source.useReader = False
+        # The reader pool closes the stream. ZipFile still reads it.
+        r.leaveOpen = True
         arc = source.tag = ZipFile(r.f)
         # A null key is ZipArchive: keep a name that does not end in '/'.
         # Any other key is SharpZipLib: skip '/' and '\', and flag an encrypted entry.

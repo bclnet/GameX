@@ -1,5 +1,5 @@
 ﻿//#define Arkane
-#define Beamdog
+//#define Beamdog
 //#define Bethesda
 //#define Bioware
 //#define Black
@@ -9,7 +9,7 @@
 //#define Capcom
 //#define Cig
 //#define Cryptic
-//#define Crystal
+#define Crystal
 //#define Crytek
 //#define Cyanide
 //#define EA
@@ -292,7 +292,7 @@ public partial class FamilyManager {
         //Game = "TE", // Total Eclipse
         //Game = "OWI", // Off-World Interceptor
         //Game = "SS", // Samurai Shodown
-        //Game = "Gex", // Gex
+        Game = "Gex", // Gex
         //Game = "SE", // Solar Eclipse
         //Game = "3DBB", // 3D Baseball
         //Game = "P2", // Pandemonium 2
@@ -319,7 +319,7 @@ public partial class FamilyManager {
         //Game = "TR:S", // Shadow of the Tomb Raider
         //Game = "Avengers", // Marvel's Avengers
         //Game = "PDark", // Perfect Dark
-        //Game = "TR:TBA", // Untitled Tomb Raider game
+        //Game = "TR:TBA", // Tomb Raider: Legacy of Atlantis
         //Game = "Horde", // The Horde
         //Game = "SC2", // Star Control II
         //Game = "SNJ95", // Slam 'N Jam '95

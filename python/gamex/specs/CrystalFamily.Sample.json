@@ -17,7 +17,68 @@
   },
   "Gex": {
     "name": "Gex",
-    "files": []
+    "files": [
+      {
+        "path": "assets/Button_A.png",
+        "type": "Image"
+      },
+      {
+        "path": "assets/disclaimer/Disc_EN.png",
+        "type": "Image"
+      },
+      {
+        "path": "assets/loc/loc_en.txt",
+        "type": "Text"
+      },
+      {
+        "path": "gamedef.xml",
+        "type": "Text"
+      },
+      {
+        "path": "assets/shaders/sprite.fs",
+        "type": "Text"
+      },
+      {
+        "path": "assets/shaders/sprite.vs",
+        "type": "Text"
+      },
+      {
+        "path": "assets/fonts/AveriaLibre-Light.ttf",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/videos/gex1.ogv",
+        "type": "Video"
+      },
+      {
+        "path": "assets/buttons.pak",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/tex.pak",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/sounds/sounds.pak",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/musicplayer/musicplayer.pak",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/museum/museum.pak",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/data/g_data_1.car",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/data/g_data_1.car:SYSTEM.CNF",
+        "type": "Text"
+      }
+    ]
   },
   "SE": {
     "name": "Solar Eclipse",
@@ -33,7 +94,32 @@
   },
   "Gex:2": {
     "name": "Gex: Enter the Gecko",
-    "files": []
+    "files": [
+      {
+        "path": "assets/videos/gex2.ogv",
+        "type": "Video"
+      },
+      {
+        "path": "assets/data/gex2_start_eu.stt",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/data/g_data_2.car",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/data/g_data_2.car:SYSTEM.CNF",
+        "type": "Text"
+      },
+      {
+        "path": "assets/data/g_data_2_eu.car",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/data/g_data_2_eu.car:SYSTEM.CNF",
+        "type": "Text"
+      }
+    ]
   },
   "Akuji": {
     "name": "Akuji the Heartless",
@@ -41,7 +127,36 @@
   },
   "Gex:3": {
     "name": "Gex 3: Deep Cover Gecko",
-    "files": []
+    "files": [
+      {
+        "path": "assets/videos/gex3.ogv",
+        "type": "Video"
+      },
+      {
+        "path": "assets/data/gex3_start_us.stt",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/data/gex3_start_eu.stt",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/data/g_data_3.car",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/data/g_data_3.car:SYSTEM.CNF",
+        "type": "Text"
+      },
+      {
+        "path": "assets/data/g_data_3_eu.car",
+        "type": "Unknown"
+      },
+      {
+        "path": "assets/data/g_data_3_eu.car:SYSTEM.CNF",
+        "type": "Text"
+      }
+    ]
   },
   "LoK:SR": {
     "name": "Legacy of Kain: Soul Reaver",
@@ -124,7 +239,7 @@
     "files": []
   },
   "TR:TBA": {
-    "name": "Untitled Tomb Raider game",
+    "name": "Tomb Raider: Legacy of Atlantis",
     "files": []
   },
   "Horde": {

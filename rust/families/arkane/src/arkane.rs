@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.Arkane/Arkane.cs
-// PORT-SHA: 4ce1fd020e9a6aa2
+// PORT-SHA: 72b639f92897af29
 // PORT-STATUS: done
 //
 // PARTIAL PORT: CryEngine, Unreal, Source and idTech now dispatch to Crytek,
@@ -89,7 +89,7 @@ impl ArkaneArchive {
             ".llf" => (Tag::Int(0), Some(Binary_Flt::factory)),
             ".too" | ".teo" => (Tag::Int(0), Some(Binary_Teo::factory)),
             //".dlf" => (Tag::Int(0), Some(Binary_Flt::factory)),
-            _ => UncoreArchive::assetFactory(source, game),
+            _ => UncoreArchive::assetFactory(source, game, None),
         }
     }
 

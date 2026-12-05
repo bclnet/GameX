@@ -1,8 +1,9 @@
 from __future__ import annotations
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
+from gamex.families.Frictional.formats.binary import Binary_Anm, Binary_MapCache, Binary_Msh
 from gamex.families.GameX_Uncore import UncoreArchive
-from gamex.families.Uncore.formats.binary import Binary_Snd, Binary_Txt
+from gamex.families.Uncore.formats.binary import Binary_Fsb, Binary_Txt
 
 # FrictionalArchive
 class FrictionalArchive(BinaryArchive):
@@ -23,8 +24,11 @@ class FrictionalArchive(BinaryArchive):
         ext = _pathExtension(source.path).lower()
         if ext.startswith('.hpm'): return (0, Binary_Txt.factory)
         match ext:
-            case '.ogg': return (0, Binary_Snd.factory)
+            case '.msh': return (0, Binary_Msh.factory)
+            case '.anm': return (0, Binary_Anm.factory)
+            case '.fsb': return (0, Binary_Fsb.factory)
+            case '.map_cache': return (0, Binary_MapCache.factory)
             case '.beam' | '.bnt' | '.cg' | '.collcach' | '.comment' | '.dae' | '.dae_anim' | '.dat' | '.def' | '.ent' | '.flash' | '.fnt' | '.glsl' | '.gui' | '.ho' | '.hpc' | '.hpe' | '.hps' | '.hpsl' | '.hud' | '.json' | '.lang' | '.lnt' | '.map' | '.mat' | '.nodes' | '.obj' | '.ps' | '.rope' | '.skin' | '.snt' | '.snv' | '.sps' | '.voice': return (0, Binary_Txt.factory)
-            case _: return UncoreArchive.assetFactory(source, game)
+            case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

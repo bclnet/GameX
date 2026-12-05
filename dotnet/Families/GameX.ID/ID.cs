@@ -57,7 +57,7 @@ public class IDArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
                 ".bsp" => (0, Binary_BspX.Factory),
                 ".mdl" => (0, Binary_Mdl.Factory),
                 ".spr" => (0, Binary_Spr.Factory),
-                _ => UncoreArchive.AssetFactory(source, game),
+                _ => UncoreArchive.AssetFactory(source, game, null),
             },
             _ => throw new ArgumentOutOfRangeException(nameof(game.Engine), game.Engine.n),
         };

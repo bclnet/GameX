@@ -79,7 +79,7 @@ public class IWArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
             ".vtr" => (0, Binary_Vtr.Factory),
             ".att" => (0, Binary_Att.Factory),
             ".sfx" => (0, Binary_Sfx.Factory),
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
     #endregion
 

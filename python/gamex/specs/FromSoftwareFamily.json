@@ -2,7 +2,7 @@
   "id": "FromSoftware",
   "name": "FromSoftware",
   "studio": "FromSoftware",
-  "description": "FromSoftware games. Demon's Souls through Elden Ring and Armored Core VI share one binder format. Earlier games use other formats. No archive extension is set until a reader exists.",
+  "description": "FromSoftware games. Demon's Souls through Elden Ring and Armored Core VI share one binder format. Earlier games use other formats. Binders use .dcx, .bnd, .bnd4, .bhd, and .bhd5.",
   "history": [
     { "date": "1986-11-01", "event": "Founded by Naotoshi Zin" },
     { "date": "2014-05-21", "event": "Kadokawa acquires 80 percent from Transcosmos" },
@@ -14,7 +14,8 @@
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.FromSoftware.FromSoftwareArchive, GameX.FromSoftware"
+      "archiveType": "GameX.FromSoftware.FromSoftwareArchive, GameX.FromSoftware",
+      "arcExt": [".dcx", ".bnd", ".bnd4", ".bhd", ".bhd5"]
     },
     "KF": {
       "name": "King's Field",

@@ -36,7 +36,7 @@ public class CrypticArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
             ".mset" => (0, Binary_MSet.Factory), // 3D Models
             ".fsb" => (0, Binary_Fsb.Factory), // FMod Soundbanks
             ".bik" => (0, Binary_Bik.Factory), // Bink Video
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
 
     #endregion

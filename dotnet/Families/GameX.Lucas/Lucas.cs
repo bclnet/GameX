@@ -35,7 +35,7 @@ public class LucasArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".nwx" => (0, Binary_Nwx.Factory),
             ".san" => (0, Binary_San.Factory),
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
 
     #endregion

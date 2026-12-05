@@ -2474,7 +2474,7 @@ mod tests {
     fn startUsesBinaryEngine() {
         let parent = engineParent("Query", &[]);
         let run = |path: &str| {
-            let (tag, factory) = UncoreArchive::assetFactory(&FileSource { path: path.into(), ..Default::default() }, &FamilyGame::empty());
+            let (tag, factory) = UncoreArchive::assetFactory(&FileSource { path: path.into(), ..Default::default() }, &FamilyGame::empty(), None);
             let mut r = stream(b"a:b".to_vec());
             let err = getResult(factory.unwrap()(&mut r, Arc::new(FileSource::default()), &*parent)).err().unwrap();
             assert_eq!(tag, Tag::Int(0));
@@ -2482,7 +2482,7 @@ mod tests {
         };
         run("a.start");
         run("a.START");
-        let (_, factory) = UncoreArchive::assetFactory(&FileSource { path: "a.zip".into(), ..Default::default() }, &FamilyGame::empty());
+        let (_, factory) = UncoreArchive::assetFactory(&FileSource { path: "a.zip".into(), ..Default::default() }, &FamilyGame::empty(), None);
         assert!(factory.is_none());
     }
 }

@@ -35,9 +35,8 @@ public class CrystalArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
 
     static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game)
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
-            ".ogg" => (0, Binary_Snd.Factory),
             ".cnf" => (0, Binary_Txt.Factory),
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
 
     #endregion

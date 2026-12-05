@@ -52,12 +52,12 @@ public class CrytekArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
                 // ".hkx" => Havok physics
                 // ".vcs" => Vistas
                 // ".rnv" => Rnv Maps
-                _ => UncoreArchive.AssetFactory(source, game),
+                _ => UncoreArchive.AssetFactory(source, game, null),
             },
             _ => Path.GetExtension(source.Path).ToLowerInvariant() switch {
                 ".xml" => (0, Binary_CryXml.Factory),
                 ".cgf" or ".cga" or ".chr" or ".skin" or ".anim" => (0, Binary_CryFile.Factory),
-                _ => UncoreArchive.AssetFactory(source, game),
+                _ => UncoreArchive.AssetFactory(source, game, null),
             }
         };
 

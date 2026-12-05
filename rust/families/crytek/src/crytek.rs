@@ -30,12 +30,12 @@ impl CrytekArchive {
                 ".xbg" => (Tag::Int(0), Some(Binary_Xbg::factory)),
                 ".fcb" => (Tag::Int(0), Some(Binary_Fcb::factory)),
                 //".xml" or ".rml" => (0, Binary_Xml::factory),
-                _ => UncoreArchive::assetFactory(source, game),
+                _ => UncoreArchive::assetFactory(source, game, None),
             },
             _ => match extension(&source.path).to_lowercase().as_str() {
                 ".xml" => (Tag::Int(0), Some(Binary_CryXml::factory)),
                 ".cgf" | ".cga" | ".chr" | ".skin" | ".anim" => (Tag::Int(0), Some(Binary_CryFile::factory)),
-                _ => UncoreArchive::assetFactory(source, game),
+                _ => UncoreArchive::assetFactory(source, game, None),
             },
         }
     }

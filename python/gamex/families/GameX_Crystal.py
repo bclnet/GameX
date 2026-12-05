@@ -3,7 +3,7 @@ from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
 from gamex.families.Crystal.formats.binary import Binary_Car
 from gamex.families.GameX_Uncore import UncoreArchive
-from gamex.families.Uncore.formats.binary import Binary_Snd, Binary_Txt, Binary_Zip
+from gamex.families.Uncore.formats.binary import Binary_Txt, Binary_Zip
 
 # CrystalArchive
 class CrystalArchive(BinaryArchive):
@@ -24,8 +24,7 @@ class CrystalArchive(BinaryArchive):
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
-            case '.ogg': return (0, Binary_Snd.factory)
             case '.cnf': return (0, Binary_Txt.factory)
-            case _: return UncoreArchive.assetFactory(source, game)
+            case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

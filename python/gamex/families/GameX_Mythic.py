@@ -37,6 +37,6 @@ class MythicArchive(BinaryArchive):
         match _pathExtension(source.path).lower():
             case '.crf': return (FileOption.StreamObject, Binary_Crf.factory)
             case '.nif': return (FileOption.StreamObject, Binary_Nif.factory)
-            case _: return UncoreArchive.assetFactory(source, game)
+            case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

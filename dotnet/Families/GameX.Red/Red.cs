@@ -29,7 +29,7 @@ public class RedArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
             // witcher 1
             ".dlg" or ".qdb" or ".qst" => (0, Binary_Gff.Factory),
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
 
     #endregion

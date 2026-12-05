@@ -42,7 +42,7 @@ class IDArchive(BinaryArchive):
                     case '.bsp': return (0, Binary_BspX.factory)
                     case '.mdl': return (0, Binary_Mdl.factory)
                     case '.spr': return (0, Binary_Spr.factory)
-                    case _: return UncoreArchive.assetFactory(source, game)
+                    case _: return UncoreArchive.assetFactory(source, game, None)
             case _: raise Exception(f'Unknown: {game.engine[0]}')
 
     #endregion

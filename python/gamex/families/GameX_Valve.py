@@ -32,11 +32,11 @@ class ValveArchive(BinaryArchive):
                     case '.pic' | '.tex' | '.tex2' | '.fnt': return (0, Binary_Wad3X.factory)
                     case '.spr': return (0, Binary_Spr.factory)
                     case '.mdl': return (0, Binary_Mdl10.factory)
-                    case _: return UncoreArchive.assetFactory(source, game)
+                    case _: return UncoreArchive.assetFactory(source, game, None)
             case 'Source':
                 match _pathExtension(source.path).lower():
                     case '.mdl': return (0, Binary_Mdl40.factory)
-                    case _: return UncoreArchive.assetFactory(source, game)
+                    case _: return UncoreArchive.assetFactory(source, game, None)
             case 'Source2': return (0, Binary_Src.factory)
             case _: raise Exception(f'Unknown: {game.engine[0]}')
 

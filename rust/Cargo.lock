@@ -1938,16 +1938,22 @@ dependencies = [
 name = "gamex-fromsoftware"
 version = "0.1.0"
 dependencies = [
+ "aes",
+ "flate2",
  "gamex",
  "gamex-uncore",
+ "openx-poly",
+ "openx-vfx",
 ]
 
 [[package]]
 name = "gamex-frontier"
 version = "0.1.0"
 dependencies = [
+ "flate2",
  "gamex",
  "gamex-uncore",
+ "openx-vfx",
 ]
 
 [[package]]

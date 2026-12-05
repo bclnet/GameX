@@ -29,11 +29,11 @@ impl ValveArchive {
                 ".bsp" => (Tag::Int(0), Some(Binary_BspX::factory)),
                 ".spr" => (Tag::Int(0), Some(Binary_Spr::factory)),
                 ".mdl" => (Tag::Int(0), Some(Binary_Mdl10::factory)),
-                _ => UncoreArchive::assetFactory(source, game),
+                _ => UncoreArchive::assetFactory(source, game, None),
             },
             Some("Source") => match extension(&source.path).to_lowercase().as_str() {
                 ".mdl" => (Tag::Int(0), Some(Binary_Mdl40::factory)),
-                _ => UncoreArchive::assetFactory(source, game),
+                _ => UncoreArchive::assetFactory(source, game, None),
             },
             Some("Source2") => (Tag::Int(0), Some(Binary_Src::factory)),
             _ => panic!("ArgumentOutOfRangeException: game.Engine"),

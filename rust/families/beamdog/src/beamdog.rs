@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.Beamdog/Beamdog.cs
-// PORT-SHA: d61ceedbf5547337
+// PORT-SHA: 1ec2b2b3f227d598
 // PORT-STATUS: partial
 //
 // PARTIAL PORT: engine `Unreal` dispatches to Epic, the same switch as Arkane.
@@ -10,14 +10,16 @@
 // `Binary_Bam`, `Binary_Pvrz`, and `Binary_Mos` are in `formats/infinity/binary.rs`.
 // `assetFactory` sends `.bam` to `Binary_Bam`, `.mod` to `Binary_Mod`,
 // `.pvrz` to `Binary_Pvrz`, `.mos` to `Binary_Mos`, and
-// `.lua` / `.shd` to `Binary_Txt`. Every other extension goes to `UncoreArchive`.
+// `.lua` / `.shd` to `Binary_Txt`. `.wav` joins `.ogg` through Uncore's add map.
+// Every other extension goes to `UncoreArchive` with no additions.
 // Unreal uses `EpicArchive::assetFactory`.
 // `ITransformAsset` is not wired: `UnknownTransform` is a stub,
 // the same choice as Arkane. C# finds `BeamdogArchive` by name through
 // Type.GetType; `register` adds it under the same spec string.
 
+use std::collections::HashMap;
 use std::io::{self, Error, ErrorKind};
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 use gamex::binary::{newArchive, ArcBinary, Archive, AssetFactory, BinaryArchive, BinaryState};
 use gamex::family::{registerType, ArchiveFactory, FamilyGame};
 use gamex::meta::{extension, FileSource, Tag};
@@ -27,7 +29,7 @@ use gamex_bioware::formats::wed::binary::Binary_Wed;
 use gamex_epic::epic::EpicArchive;
 use gamex_epic::formats::binary::Binary_Pck;
 use gamex_uncore::uncore::UncoreArchive;
-use gamex_uncore::formats::binary::Binary_Txt;
+use gamex_uncore::formats::binary::{Binary_Snd, Binary_Txt};
 use crate::formats::binary::{Binary_Asar, Binary_Dat, Binary_Mod, Binary_Tar};
 use crate::formats::infinity::binary::{Binary_Bam, Binary_Mos, Binary_Pvrz};
 
@@ -72,8 +74,13 @@ impl BeamdogArchive {
             ".mos" => (Tag::Int(0), Some(Binary_Mos::factory)),
             ".wed" => (Tag::Int(0), Some(Binary_Wed::factory)),
             ".lua" | ".shd" => (Tag::Int(0), Some(Binary_Txt::factory)),
-            _ => UncoreArchive::assetFactory(source, game),
+            _ => UncoreArchive::assetFactory(source, game, Some(Self::wavAsOgg())),
         }
+    }
+
+    fn wavAsOgg() -> &'static HashMap<String, String> {
+        static ADD: OnceLock<HashMap<String, String>> = OnceLock::new();
+        ADD.get_or_init(|| HashMap::from([(".wav".into(), ".ogg".into())]))
     }
 
     // #endregion
@@ -129,6 +136,13 @@ mod tests {
         let mosFactory: Option<AssetFactory> = Some(Binary_Mos::factory);
         let got = (keyArc.base.assetFactoryFunc.unwrap())(&mos, &bg).1.map(|f| f as usize);
         assert_eq!(got, mosFactory.map(|f| f as usize));
+        let wav = FileSource { path: "a.wav".into(), ..Default::default() };
+        let sndFactory: Option<AssetFactory> = Some(Binary_Snd::factory);
+        let got = (keyArc.base.assetFactoryFunc.unwrap())(&wav, &bg).1.map(|f| f as usize);
+        assert_eq!(got, sndFactory.map(|f| f as usize));
+        let ogg = FileSource { path: "a.ogg".into(), ..Default::default() };
+        let got = (keyArc.base.assetFactoryFunc.unwrap())(&ogg, &bg).1.map(|f| f as usize);
+        assert_eq!(got, sndFactory.map(|f| f as usize));
 
         let (myth, pakArc) = open("M", Some("Unreal"), "a.pak");
         let got = (pakArc.base.assetFactoryFunc.unwrap())(&bam, &myth).1.map(|f| f as usize);

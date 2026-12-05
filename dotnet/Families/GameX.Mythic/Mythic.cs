@@ -38,7 +38,7 @@ public class MythicArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".nif" => (FileOption.StreamObject, Binary_Nif.Factory),
             ".crf" => (FileOption.StreamObject, Binary_Crf.Factory),
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
 
     #endregion

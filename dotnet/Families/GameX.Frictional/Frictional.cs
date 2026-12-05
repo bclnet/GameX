@@ -1,4 +1,5 @@
 ﻿using GameX.Formats.IUnknown;
+using GameX.Frictional.Formats;
 using GameX.Transforms;
 using GameX.Uncore;
 using GameX.Uncore.Formats;
@@ -34,9 +35,12 @@ public class FrictionalArchive : BinaryArchive, ITransformAsset<IUnknownFileMode
         var ext = Path.GetExtension(source.Path).ToLowerInvariant();
         if (ext.StartsWith(".hpm")) return (0, Binary_Txt.Factory);
         return ext switch {
-            ".ogg" => (0, Binary_Snd.Factory),
+            ".msh" => (0, Binary_Msh.Factory),
+            ".anm" => (0, Binary_Anm.Factory),
+            ".fsb" => (0, Binary_Fsb.Factory),
+            ".map_cache" => (0, Binary_MapCache.Factory),
             ".beam" or ".bnt" or ".cg" or ".collcach" or ".comment" or ".dae" or ".dae_anim" or ".dat" or ".def" or ".ent" or ".flash" or ".fnt" or ".glsl" or ".gui" or ".ho" or ".hpc" or ".hpe" or ".hps" or ".hpsl" or ".hud" or ".json" or ".lang" or ".lnt" or ".map" or ".mat" or ".nodes" or ".obj" or ".ps" or ".rope" or ".skin" or ".snt" or ".snv" or ".sps" or ".voice" => (0, Binary_Txt.Factory),
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
     }
 

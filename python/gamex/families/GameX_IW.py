@@ -73,5 +73,5 @@ class IWArchive(BinaryArchive):
             case '.vtr': return (0, iwbin.Binary_Vtr.factory)
             case '.att': return (0, iwbin.Binary_Att.factory)
             case '.sfx': return (0, iwbin.Binary_Sfx.factory)
-            case _: return UncoreArchive.assetFactory(source, game)
+            case _: return UncoreArchive.assetFactory(source, game, None)
     #endregion

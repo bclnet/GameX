@@ -86,7 +86,7 @@ impl IWArchive {
             ".vtr" => (Tag::Int(0), Some(Binary_Vtr::factory)),
             ".att" => (Tag::Int(0), Some(Binary_Att::factory)),
             ".sfx" => (Tag::Int(0), Some(Binary_Sfx::factory)),
-            _ => UncoreArchive::assetFactory(source, game),
+            _ => UncoreArchive::assetFactory(source, game, None),
         }
     }
 }

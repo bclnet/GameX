@@ -32,6 +32,6 @@ class BiowareArchive(BinaryArchive):
         match _pathExtension(source.path).lower():
             case '.dlg' | '.qdb' | '.qst': return (0, Binary_Gff.factory)
             case '.wed': return (0, Binary_Wed.factory)
-            case _: return UncoreArchive.assetFactory(source, game)
+            case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

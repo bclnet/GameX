@@ -1,5 +1,6 @@
 ﻿using GameX.Uncore.Formats;
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 using System.Threading.Tasks;
@@ -24,7 +25,7 @@ public class UncoreArchive : Archive {
     /// <param name="state">The game.</param>
     public UncoreArchive(Archive parent, BinaryState state) : base(parent, state) {
         Name = "Uncore";
-        AssetFactoryFunc = AssetFactory;
+        AssetFactoryFunc = (source, game) => AssetFactory(source, game, null);
     }
 
     #region Base
@@ -41,11 +42,14 @@ public class UncoreArchive : Archive {
 
     #region Factories
 
-    public static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game)
-        => Path.GetExtension(source.Path).ToLowerInvariant() switch {
+    // add: extra extension -> the type it joins. null adds nothing.
+    public static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game, IDictionary<string, string> add) {
+        var ext = Path.GetExtension(source.Path).ToLowerInvariant();
+        if (add != null && add.TryGetValue(ext, out var type)) ext = type;
+        return ext switch {
             ".txt" or ".ini" or ".cfg" or ".csv" or ".xml" => (0, Binary_Txt.Factory),
             ".lua" => (0, Binary_Txt.Factory),
-            ".wav" or ".mp3" => (0, Binary_Snd.Factory),
+            ".wav" or ".mp3" or ".ogg" => (0, Binary_Snd.Factory),
             ".bmp" or ".jpg" or ".png" or ".gif" or ".tiff" => (0, Binary_Img.Factory), // Exif
             ".pcx" => (0, Binary_Pcx.Factory),
             ".tga" => (0, Binary_Tga.Factory),
@@ -54,8 +58,9 @@ public class UncoreArchive : Archive {
             _ => source.Path switch {
                 "testtri.gfx" => (0, Binary_TestTri.Factory),
                 _ => (0, null),
-            }
+            },
         };
+    }
 
     #endregion
 }

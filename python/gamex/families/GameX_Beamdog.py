@@ -34,6 +34,8 @@ class BeamdogArchive(BinaryArchive, ITransformAsset):
             case _, '': return None
             case _: raise Exception(extension)
 
+    wavAsOgg = {'.wav': '.ogg'}
+
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
@@ -43,7 +45,7 @@ class BeamdogArchive(BinaryArchive, ITransformAsset):
             case '.mos': return 0, Binary_Mos.factory
             case '.wed': return 0, Binary_Wed.factory
             case '.lua' | '.shd': return 0, Binary_Txt.factory
-            case _: return UncoreArchive.assetFactory(source, game)
+            case _: return UncoreArchive.assetFactory(source, game, BeamdogArchive.wavAsOgg)
 
     #endregion
 

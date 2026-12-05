@@ -72,7 +72,7 @@ public class VolitionArchive : BinaryArchive, ITransformAsset<IUnknownFileModel>
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".256" => (0, Binary_Pal.Factory_3),
             ".mvl" => (0, Binary_Mvl.Factory),
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
 
     #endregion

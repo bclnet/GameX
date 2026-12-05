@@ -30,11 +30,11 @@ class CrytekArchive(BinaryArchive):
                     case '.xbt': return (FileOption.StreamObject, Binary_Xbt.factory)
                     case '.xbg': return (FileOption.StreamObject, Binary_Xbg.factory)
                     case '.fcb': return (FileOption.StreamObject, Binary_Fcb.factory)
-                    case _: return UncoreArchive.assetFactory(source, game)
+                    case _: return UncoreArchive.assetFactory(source, game, None)
             case _:
                 match _pathExtension(source.path).lower():
                     # case '.xml': : return (FileOption.StreamObject, Binary_CryXml.factory)
                     # case '.cgf' | '.cga' | '.chr' | '.skin' | '.anim': return (FileOption.StreamObject, Binary_CryFile.factory)
-                    case _: return UncoreArchive.assetFactory(source, game)
+                    case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

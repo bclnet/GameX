@@ -58,7 +58,7 @@ public class ArkaneArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
             ".llf" => (0, Binary_Flt.Factory),
             ".too" or ".teo" => (0, Binary_Teo.Factory),
             //".dlf" => (0, Binary_Flt.Factory),
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
 
     #endregion

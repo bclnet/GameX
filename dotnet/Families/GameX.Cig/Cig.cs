@@ -32,7 +32,7 @@ public class CigArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
             ".a" => (0, Binary_DdsA.Factory),
             ".dcb" => (0, Binary_Dcb.Factory),
             ".soc" or ".cgf" or ".cga" or ".chr" or ".skin" or ".anim" => (0, Binary_CryFile.Factory),
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
 
     #endregion

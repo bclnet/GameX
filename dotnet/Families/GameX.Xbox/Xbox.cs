@@ -42,7 +42,7 @@ public class XboxArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
     static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game)
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".xnb" => (0, Binary_Xnb.Factory),
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
 
     #endregion

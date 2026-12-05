@@ -14,15 +14,18 @@ class UncoreArchive(Archive):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state)
         self.name = 'Uncore'
-        self.assetFactoryFunc = self.assetFactory
+        self.assetFactoryFunc = lambda source, game: UncoreArchive.assetFactory(source, game, None)
 
     #region Factories
 
+    # add: extra extension -> the type it joins. None adds nothing.
     @staticmethod
-    def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
-        match _pathExtension(source.path).lower():
+    def assetFactory(source: FileSource, game: FamilyGame, add: dict[str, str] | None) -> tuple[object, callable]:
+        ext = _pathExtension(source.path).lower()
+        if add is not None and ext in add: ext = add[ext]
+        match ext:
             case '.txt' | '.ini' | '.cfg' | '.csv' | '.xml': return (0, Binary_Txt.factory)
-            case '.wav': return (0, Binary_Snd.factory)
+            case '.wav' | '.ogg': return (0, Binary_Snd.factory)
             case '.bmp' | '.jpg' | '.png' | '.gif' | '.tiff': return (0, Binary_Img.factory)
             case '.pcx': return (0, Binary_Pcx.factory)
             case '.tga': return (0, Binary_Tga.factory)

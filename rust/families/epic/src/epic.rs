@@ -29,7 +29,7 @@ impl EpicArchive {
 
     pub fn assetFactory(source: &FileSource, game: &FamilyGame) -> (Tag, Option<AssetFactory>) {
         match extension(&source.path).to_lowercase().as_str() {
-            _ => UncoreArchive::assetFactory(source, game),
+            _ => UncoreArchive::assetFactory(source, game, None),
         }
     }
 

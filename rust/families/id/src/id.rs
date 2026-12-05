@@ -58,7 +58,7 @@ impl IDArchive {
                 ".bsp" => (Tag::Int(0), Some(Binary_BspX::factory)),
                 ".mdl" => (Tag::Int(0), Some(Binary_Mdl::factory)),
                 ".spr" => (Tag::Int(0), Some(Binary_Spr::factory)),
-                _ => UncoreArchive::assetFactory(source, game),
+                _ => UncoreArchive::assetFactory(source, game, None),
             },
             _ => panic!("ArgumentOutOfRangeException: game.Engine"),
         }

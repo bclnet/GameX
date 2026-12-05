@@ -50,7 +50,7 @@ impl BiowareArchive {
         match extension(&source.path).to_lowercase().as_str() {
             ".dlg" | ".qdb" | ".qst" => (Tag::Int(0), Some(Binary_Gff::factory)),
             ".wed" => (Tag::Int(0), Some(Binary_Wed::factory)),
-            _ => UncoreArchive::assetFactory(source, game),
+            _ => UncoreArchive::assetFactory(source, game, None),
         }
     }
 

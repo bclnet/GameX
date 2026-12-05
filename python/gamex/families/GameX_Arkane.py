@@ -47,6 +47,6 @@ class ArkaneArchive(BinaryArchive):
             case '.too' | '.teo': return (0, Binary_Teo.factory)
             #
             #case ".dlf": return (0, Binary_Flt.factory)
-            case _: return UncoreArchive.assetFactory(source, game)
+            case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

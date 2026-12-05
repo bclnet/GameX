@@ -45,11 +45,11 @@ public class ValveArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
                 ".bsp" => (0, Binary_BspX.Factory),
                 ".spr" => (0, Binary_Spr.Factory),
                 ".mdl" => (0, Binary_Mdl10.Factory),
-                _ => UncoreArchive.AssetFactory(source, game),
+                _ => UncoreArchive.AssetFactory(source, game, null),
             },
             "Source" => Path.GetExtension(source.Path).ToLowerInvariant() switch {
                 ".mdl" => (0, Binary_Mdl40.Factory),
-                _ => UncoreArchive.AssetFactory(source, game),
+                _ => UncoreArchive.AssetFactory(source, game, null),
             },
             "Source2" => (0, Binary_Src.Factory),
             _ => throw new ArgumentOutOfRangeException(nameof(game.Engine), game.Engine.n),

@@ -40,7 +40,7 @@ public class BiowareArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".dlg" or ".qdb" or ".qst" => (0, Binary_Gff.Factory),
             ".wed" => (0, Binary_Wed.Factory),
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
 
     #endregion

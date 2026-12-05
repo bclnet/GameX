@@ -12,19 +12,19 @@
   ],
   "url": "https://en.wikipedia.org/wiki/Sega",
   "samples": [
-    "SegaFamily.Sample.json",
-    "SegaFamily+CreativeAssembly.Sample.json",
     "SegaFamily+Atlus.Sample.json",
+    "SegaFamily+CreativeAssembly.Sample.json",
+    "SegaFamily+Rovio.Sample.json",
     "SegaFamily+SportsInteractive.Sample.json",
     "SegaFamily+TwoPoint.Sample.json",
-    "SegaFamily+Rovio.Sample.json"
+    "SegaFamily.Sample.json"
   ],
   "specs": [
-    "SegaFamily+CreativeAssembly.json",
     "SegaFamily+Atlus.json",
+    "SegaFamily+CreativeAssembly.json",
+    "SegaFamily+Rovio.json",
     "SegaFamily+SportsInteractive.json",
-    "SegaFamily+TwoPoint.json",
-    "SegaFamily+Rovio.json"
+    "SegaFamily+TwoPoint.json"
   ],
   "games": {
     "*": {

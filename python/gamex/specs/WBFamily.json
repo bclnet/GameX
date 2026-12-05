@@ -9,21 +9,21 @@
   ],
   "url": "https://en.wikipedia.org/wiki/Warner_Bros._Games",
   "samples": [
-    "WBFamily+Boston.Sample.json",
-    "WBFamily+Rocksteady.Sample.json",
-    "WBFamily+NetherRealm.Sample.json",
-    "WBFamily+TT.Sample.json",
     "WBFamily+Avalanche.Sample.json",
+    "WBFamily+Boston.Sample.json",
+    "WBFamily+Monolith.Sample.json",
     "WBFamily+Montreal.Sample.json",
-    "WBFamily+Monolith.Sample.json"
+    "WBFamily+NetherRealm.Sample.json",
+    "WBFamily+Rocksteady.Sample.json",
+    "WBFamily+TT.Sample.json"
   ],
   "specs": [
-    "WBFamily+Boston.json",
-    "WBFamily+Rocksteady.json",
-    "WBFamily+NetherRealm.json",
-    "WBFamily+TT.json",
     "WBFamily+Avalanche.json",
+    "WBFamily+Boston.json",
+    "WBFamily+Monolith.json",
     "WBFamily+Montreal.json",
-    "WBFamily+Monolith.json"
+    "WBFamily+NetherRealm.json",
+    "WBFamily+Rocksteady.json",
+    "WBFamily+TT.json"
   ]
 }

@@ -81,7 +81,7 @@
       "url": "https://en.wikipedia.org/wiki/The_Elder_Scrolls_III:_Morrowind",
       "dev": "Bethesda Game Studios",
       "date": "May 2, 2002",
-      "archiveType": "GameX.Bethesda.BethesdaArchive, GameX.Bethesda",
+      "archiveType": "GameX.ZeniMax.BethesdaArchive, GameX.ZeniMax",
       "arcExt": [
         ".bsa",
         ".esm"
@@ -223,7 +223,7 @@
       "url": "https://en.wikipedia.org/wiki/The_Elder_Scrolls_IV:_Oblivion",
       "dev": "Bethesda Game Studios",
       "date": "March 20, 2006",
-      "archiveType": "GameX.Bethesda.BethesdaArchive, GameX.Bethesda",
+      "archiveType": "GameX.ZeniMax.BethesdaArchive, GameX.ZeniMax",
       "arcExt": ".bsa",
       "files": {
         "key": [

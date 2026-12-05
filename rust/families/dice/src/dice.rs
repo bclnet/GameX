@@ -16,7 +16,7 @@ use gamex_uncore::uncore::UncoreArchive;
 use crate::formats::frostbite::binary::Binary_DICE;
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.DICE.DICEArchive, GameX.DICE", |parent, state| Ok(DICEArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.DICE.DICEArchive, GameX.EA", |parent, state| Ok(DICEArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// DICEArchive

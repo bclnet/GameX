@@ -259,7 +259,7 @@
       }
     },
     "BO4": {
-      "vfxType": "GameX.Blizzard.BlizzardFileSystem, GameX.Blizzard",
+      "vfxType": "GameX.Activision.BlizzardFileSystem, GameX.Activision",
       "name": "Call of Duty: Black Ops 4",
       "dnl": "https://us.shop.battle.net/en-us/product/call-of-duty-black-ops-4",
       "date": "2018-10-12",
@@ -295,7 +295,7 @@
       }
     },
     "BOCW": {
-      "vfxType": "GameX.Blizzard.BlizzardFileSystem, GameX.Blizzard",
+      "vfxType": "GameX.Activision.BlizzardFileSystem, GameX.Activision",
       "name": "Call of Duty: Black Ops Cold War",
       "dnl": "https://us.shop.battle.net/en-us/product/call-of-duty-black-ops-cold-war",
       "date": "2020-11-13",
@@ -316,7 +316,7 @@
       }
     },
     "Vanguard": {
-      "vfxType": "GameX.Blizzard.BlizzardFileSystem, GameX.Blizzard",
+      "vfxType": "GameX.Activision.BlizzardFileSystem, GameX.Activision",
       "name": "Call of Duty: Vanguard",
       "dnl": "https://us.shop.battle.net/en-us/product/call-of-duty-vanguard",
       "date": "2021-11-05",

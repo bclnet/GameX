@@ -1,4 +1,4 @@
-// PORT-SOURCE: Families/GameX.Crystal/Crystal.cs
+// PORT-SOURCE: Families/GameX.Embracer/Crystal/Crystal.cs
 // PORT-SHA: b53dccb3560fc2f8
 // PORT-STATUS: partial
 //
@@ -17,7 +17,7 @@ use gamex_uncore::uncore::UncoreArchive;
 use crate::formats::binary::Binary_Car;
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.Crystal.CrystalArchive, GameX.Crystal", |parent, state| Ok(CrystalArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.Crystal.CrystalArchive, GameX.Embracer", |parent, state| Ok(CrystalArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// CrystalArchive

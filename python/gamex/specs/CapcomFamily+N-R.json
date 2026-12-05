@@ -370,6 +370,21 @@
       "url": "https://en.wikipedia.org/wiki/Resident_Evil_3:_Nemesis",
       "date": "September 22, 1999"
     },
+    "PWAA:T": {
+      "name": "Phoenix Wright: Ace Attorney Trilogy",
+      "engine": "Unity",
+      "dnl": "https://store.steampowered.com/app/787480",
+      "date": "Apr 9, 2019",
+      "arcExt": ".assets",
+      "files": {
+        "key": [
+          "Steam:787480",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 787480",
+          "Local:Phoenix Wright Ace Attorney Trilogy"
+        ],
+        "path": "PWAAT_Data"
+      }
+    },
     "RE3": {
       "name": "Resident Evil 3",
       "url": "https://en.wikipedia.org/wiki/Resident_Evil_3_(2020_video_game)",
@@ -402,6 +417,19 @@
           "Steam:254700",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 254700",
           "Local:Resident Evil 4"
+        ],
+        "path": "main"
+      }
+    },
+    "RE:RV": {
+      "name": "Resident Evil Re:Verse",
+      "dnl": "https://store.steampowered.com/app/1236300",
+      "date": "Oct 27, 2022",
+      "files": {
+        "key": [
+          "Steam:1236300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1236300",
+          "Local:Resident Evil ReVerse"
         ],
         "path": "main"
       }
@@ -723,6 +751,18 @@
     "RockmanIQ:C": {
       "name": "Rockman IQ Challenge",
       "date": "1998-01-01"
+    },
+    "RER": {
+      "name": "Resident Evil Resistance",
+      "dnl": "https://store.steampowered.com/app/952070",
+      "files": {
+        "key": [
+          "Steam:952070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 952070",
+          "Local:Resident Evil Resistance"
+        ],
+        "path": "main"
+      }
     }
   }
 }

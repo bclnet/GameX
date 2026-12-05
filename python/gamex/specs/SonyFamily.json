@@ -13,19 +13,19 @@
   ],
   "url": "https://en.wikipedia.org/wiki/Sony_Interactive_Entertainment",
   "samples": [
+    "SonyFamily+Bungie.Sample.json",
+    "SonyFamily+Guerrilla.Sample.json",
     "SonyFamily+Insomniac.Sample.json",
     "SonyFamily+NaughtyDog.Sample.json",
-    "SonyFamily+Guerrilla.Sample.json",
-    "SonyFamily+SuckerPunch.Sample.json",
     "SonyFamily+SantaMonica.Sample.json",
-    "SonyFamily+Bungie.Sample.json"
+    "SonyFamily+SuckerPunch.Sample.json"
   ],
   "specs": [
+    "SonyFamily+Bungie.json",
+    "SonyFamily+Guerrilla.json",
     "SonyFamily+Insomniac.json",
     "SonyFamily+NaughtyDog.json",
-    "SonyFamily+Guerrilla.json",
-    "SonyFamily+SuckerPunch.json",
     "SonyFamily+SantaMonica.json",
-    "SonyFamily+Bungie.json"
+    "SonyFamily+SuckerPunch.json"
   ]
 }

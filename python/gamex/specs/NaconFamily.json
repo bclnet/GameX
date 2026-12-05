@@ -1,0 +1,16 @@
+﻿{
+  "id": "Nacon",
+  "name": "Nacon",
+  "studio": "Nacon",
+  "description": "Nacon. Cyanide is Nacon+Cyanide.",
+  "history": [
+    { "date": "2018-05-14", "event": "Bigben Interactive, now Nacon, acquires Cyanide. The sale is accepted. The games stay Nacon+Cyanide" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Nacon",
+  "samples": [
+    "NaconFamily+Cyanide.Sample.json"
+  ],
+  "specs": [
+    "NaconFamily+Cyanide.json"
+  ]
+}

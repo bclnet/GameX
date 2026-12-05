@@ -16,7 +16,7 @@ use gamex_uncore::uncore::UncoreArchive;
 use crate::formats::binary::Binary_FromSoftware;
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.FromSoftware.FromSoftwareArchive, GameX.FromSoftware", |parent, state| Ok(FromSoftwareArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.FromSoftware.FromSoftwareArchive, GameX.Kadokawa", |parent, state| Ok(FromSoftwareArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// FromSoftwareArchive

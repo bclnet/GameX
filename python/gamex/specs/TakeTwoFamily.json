@@ -10,13 +10,13 @@
   ],
   "url": "https://en.wikipedia.org/wiki/Take-Two_Interactive",
   "samples": [
-    "TakeTwoFamily+X2K.Sample.json",
+    "TakeTwoFamily+Firaxis.Sample.json",
     "TakeTwoFamily+Rockstar.Sample.json",
-    "TakeTwoFamily+Firaxis.Sample.json"
+    "TakeTwoFamily+X2K.Sample.json"
   ],
   "specs": [
-    "TakeTwoFamily+X2K.json",
+    "TakeTwoFamily+Firaxis.json",
     "TakeTwoFamily+Rockstar.json",
-    "TakeTwoFamily+Firaxis.json"
+    "TakeTwoFamily+X2K.json"
   ]
 }

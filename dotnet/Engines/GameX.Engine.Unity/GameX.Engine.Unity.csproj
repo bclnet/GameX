@@ -21,12 +21,11 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\OpenX\dotnet\Engines\OpenX.Engine.Unity\OpenX.Engine.Unity.csproj" />
     <ProjectReference Include="..\..\Core\GameX\GameX.csproj" />
-    <ProjectReference Include="..\..\Families\GameX.Black\GameX.Black.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Interplay\GameX.Interplay.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Gamebryo\GameX.Gamebryo.csproj" />
-    <ProjectReference Include="..\..\Families\GameX.ID\GameX.ID.csproj" />
-    <ProjectReference Include="..\..\Families\GameX.Bioware\GameX.Bioware.csproj" />
-    <ProjectReference Include="..\..\Families\GameX.Beamdog\GameX.Beamdog.csproj" />
-    <ProjectReference Include="..\..\Families\GameX.Origin\GameX.Origin.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.ZeniMax\GameX.ZeniMax.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.EA\GameX.EA.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Embracer\GameX.Embracer.csproj" />
   </ItemGroup>
 
   <ItemGroup>

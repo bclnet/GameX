@@ -1,4 +1,4 @@
-// PORT-SOURCE: Families/GameX.Beamdog/Beamdog.cs
+// PORT-SOURCE: Families/GameX.Embracer/Beamdog/Beamdog.cs
 // PORT-SHA: 1ec2b2b3f227d598
 // PORT-STATUS: partial
 //
@@ -34,7 +34,7 @@ use crate::formats::binary::{Binary_Asar, Binary_Dat, Binary_Mod, Binary_Tar};
 use crate::formats::infinity::binary::{Binary_Bam, Binary_Mos, Binary_Pvrz};
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.Beamdog.BeamdogArchive, GameX.Beamdog", |parent, state| Ok(BeamdogArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.Beamdog.BeamdogArchive, GameX.Embracer", |parent, state| Ok(BeamdogArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// BeamdogArchive

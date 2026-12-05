@@ -16,7 +16,7 @@ use gamex::meta::{extension, FileSource, Tag};
 use gamex_uncore::uncore::UncoreArchive;
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.Bungie.BungieArchive, GameX.Bungie", |parent, state| Ok(BungieArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.Bungie.BungieArchive, GameX.Sony", |parent, state| Ok(BungieArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// BungieArchive

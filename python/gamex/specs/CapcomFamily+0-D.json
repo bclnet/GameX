@@ -427,6 +427,43 @@
       "date": "2000-01-01",
       "form": "Arcade"
     },
+    "CAS": {
+      "name": "Capcom Arcade Stadium",
+      "dnl": "https://store.steampowered.com/app/1515950",
+      "date": "May 24, 2021",
+      "engine": "RE",
+      "resource": "CAS_PC_Release",
+      "arcExt": ".arc",
+      "pakx": "game:/re_chunk_000.arc.patch_001.arc",
+      "dlcs": {
+        "dlc": {
+          "path": "dlc"
+        }
+      },
+      "files": {
+        "key": [
+          "Steam:1515950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1515950",
+          "Local:Capcom Arcade Stadium"
+        ]
+      }
+    },
+    "Fighting:C": {
+      "name": "Capcom Fighting Collection",
+      "dnl": "https://store.steampowered.com/app/1685750",
+      "date": "Jun 23, 2022",
+      "engine": "MT:2",
+      "searchBy": "AllDir",
+      "arcExt": ".arc",
+      "files": {
+        "key": [
+          "Steam:1685750",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1685750",
+          "Local:CAPCOM FIGHTING COLLECTION"
+        ],
+        "path": "nativeDX11x64"
+      }
+    },
     "CAS2": {
       "name": "Capcom Arcade 2nd Stadium",
       "engine": "RE",

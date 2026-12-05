@@ -16,7 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Engines\GameX.Engine.Unity\GameX.Engine.Unity.csproj" />
-    <ProjectReference Include="..\GameX.Bethesda\GameX.Bethesda.csproj" />
+    <ProjectReference Include="..\GameX.ZeniMax\GameX.ZeniMax.csproj" />
   </ItemGroup>
 
   <ItemGroup>

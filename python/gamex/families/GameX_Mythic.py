@@ -5,7 +5,7 @@ from gamex import ArcBinary, Archive, BinaryArchive
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Mythic.formats.binary import Binary_Mpk, Binary_Crf
 from gamex.families.Bioware.formats.binary import Binary_Myp
-from gamex.families.Gamebryo.formats.binary import Binary_Nif
+from gamex.families.Gamebryo.formats.nif.binary import Binary_Nif
 from gamex.families.GameX_Bioware import BiowareArchive
 from gamex.families.GameX_Origin import OriginArchive
 

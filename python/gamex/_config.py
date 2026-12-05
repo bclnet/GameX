@@ -1,31 +1,31 @@
 __current__ = None
 __title__ = "gamex"
 __version__ = "0.0.1"
+# __current__ = "ArcGames"
 # __current__ = "Arkane"
-__current__ = "Beamdog"
 # __current__ = "Bethesda"
-# __current__ = "Black"
 # __current__ = "Blizzard"
 # __current__ = "Bohemia"
 # __current__ = "Capcom"
 # __current__ = "Cig"
 # __current__ = "Cryptic"
-# __current__ = "Crystal"
 # __current__ = "Crytek"
-# __current__ = "Cyanide"
+# __current__ = "Disney"
 # __current__ = "EA"
+__current__ = "Embracer"
 # __current__ = "Epic"
 # __current__ = "Frictional"
-# __current__ = "FromSoftware"
 # __current__ = "Frontier"
 # __current__ = "Gamebryo"
 # __current__ = "HoYoverse"
 # __current__ = "ID"
+# __current__ = "Interplay"
 # __current__ = "IO"
 # __current__ = "IW"
+# __current__ = "Kadokawa"
 # __current__ = "Larian"
-# __current__ = "Lucas"
 # __current__ = "Monolith"
+# __current__ = "Nacon"
 # __current__ = "Nintendo"
 # __current__ = "Paradox"
 # __current__ = "Red"
@@ -34,14 +34,12 @@ __current__ = "Beamdog"
 # __current__ = "Sega"
 # __current__ = "Sony"
 # __current__ = "TakeTwo"
+# __current__ = "Tencent"
 # __current__ = "Ubisoft"
 # __current__ = "Unity"
 # __current__ = "Uncore"
 # __current__ = "Valve"
-# __current__ = "Volition"
-# __current__ = "Warhorse"
 # __current__ = "WB"
-# __current__ = "X4A"
 # __current__ = "Xbox"
 
 class GlobalOption:
@@ -55,6 +53,37 @@ class GlobalOption:
         self.ForceOpen = ForceOpen
 
 match __current__:
+    case 'ArcGames':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "ArcGames",
+            # Game = "PW:I", # Perfect World International [Perfect World]
+            # Game = "EtherSaga", # Ether Saga Online [Perfect World]
+            # Game = "JD", # Jade Dynasty [Perfect World]
+            # Game = "BotI", # Battle of the Immortals [Perfect World]
+            # Game = "ChiBi", # Heroes of Three Kingdoms [Perfect World]
+            # Game = "FSW", # Forsaken World [Perfect World]
+            # Game = "RH", # Rusty Hearts [Stairway Games]
+            # Game = "WotI", # War of the Immortals [Perfect World]
+            # Game = "BL:R", # Blacklight: Retribution [Zombie Studios]
+            # Game = "EK", # Elemental Kingdoms [Perfect World]
+            # Game = "Fortuna", # Fortuna [Perfect World]
+            # Game = "SWO", # Swordsman Online [Perfect World]
+            # Game = "Gigantic", # Gigantic [Motiga]
+            # Game = "LL", # Livelock [Tuque Games]
+            # Game = "Hob", # Hob [Runic Games]
+            # Game = "HAND", # Have a Nice Death [Magic Design Studios]
+            # Game = "UFO", # UFO: Unidentified Falling Objects [Andrew Morrish]
+            # Game = "Gigantic:RE", # Gigantic: Rampage Edition [Abstraction Games]
+            # Game = "HLB", # Hyper Light Breaker [Heart Machine]
+            # Game = "CnC", # Chip 'N Clawz vs. The Brainioids [Snapshot Games]
+            # Game = "Frosthaven", # Frosthaven [Snapshot Games]
+            # Game = "OotSS", # Order of the Sinking Star [Thekla, Inc.]
+            # Game = "LoMA", # Legend of Martial Arts [Perfect World]
+            # Game = "AoH", # Arena of Heroes [Perfect World]
+        )
     case 'Arkane':
         option = GlobalOption(
             Engine = "GL",
@@ -71,21 +100,6 @@ match __current__:
             # Game = "W:CP", # Wolfenstein: Cyberpilot [idTech:6]
             # Game = "DL", # Deathloop
             # Missing: Game = "RF", # Redfall (future)
-        )
-    case 'Beamdog':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:0",
-            Family = "Beamdog",
-            #Game = "MDK2:HD", # MDK2 HD
-            #Game = "BG:EE", # Baldur's Gate: Enhanced Edition
-            #Game = "BG2:EE", # Baldur's Gate II: Enhanced Edition
-            Game = "ID:EE", # Icewind Dale: Enhanced Edition
-            #Game = "P:TEE", # Planescape: Torment Enhanced Edition
-            #Game = "NWN:EE", # Neverwinter Nights: Enhanced Edition
-            #Game = "AA", # Neverwinter Nights: Enhanced Edition
-            #Game = "M", # Mythforce
         )
     case 'Bethesda':
         option = GlobalOption(
@@ -105,15 +119,6 @@ match __current__:
             # Game = "SkyrimVR", # The Elder Scrolls V: Skyrim VR
             # Game = "Fallout76", # Fallout 76
             # Game = "Starfield", # Starfield
-        )
-    case 'Black':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "Black",
-            # Game = "Fallout", # Fallout
-            # Game = "Fallout2", # Fallout 2
         )
     case 'Blizzard':
         option = GlobalOption(
@@ -226,52 +231,6 @@ match __current__:
             # Game = "STO", # Star Trek Online [open, read]
             # Game = "NVW", # Neverwinter [open, read]
         )
-    case 'Crystal':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "Crystal",
-            # Game = "CnB", # Crash 'n Burn
-            # Game = "TE", # Total Eclipse
-            # Game = "OWI", # Off-World Interceptor
-            # Game = "SS", # Samurai Shodown
-            # Game = "Horde", # The Horde
-            # Game = "SC2", # Star Control II
-            # Game = "SE", # Solar Eclipse
-            # Game = "SNJ95", # Slam 'N Jam '95
-            Game = "Gex", # Gex
-            # Game = "SNJ96", # Slam 'N Jam '96 Featuring Magic & Kareem
-            # Game = "3DBB", # 3D Baseball
-            # Game = "BD", # Blazing Dragons
-            # Game = "P1", # Pandemonium
-            # Game = "LoK:BO", # Blood Omen: Legacy of Kain
-            # Game = "P2", # Pandemonium 2
-            # Game = "Gex:2", # Gex: Enter the Gecko
-            # Game = "Akuji", # Akuji the Heartless
-            # Game = "Gex:3", # Gex 3: Deep Cover Gecko
-            # Game = "LoK:SR", # Legacy of Kain: Soul Reaver
-            # Game = "WDW", # Walt Disney World Quest: Magical Racing Tour
-            # Game = "102D", # 102 Dalmatians: Puppies to the Rescue
-            # Game = "LoK:SR2", # Soul Reaver 2
-            # Game = "MDR", # Mad Dash Racing
-            # Game = "LoK:BO2", # Blood Omen 2
-            # Game = "LoK:D", # Legacy of Kain: Defiance
-            # Game = "Whip", # Whiplash
-            # Game = "PSB", # Project: Snowblind
-            # Game = "TR:L", # Tomb Raider: Legend
-            # Game = "TR:A", # Tomb Raider: Anniversary
-            # Game = "TR:U", # Tomb Raider: Underworld
-            # Game = "LC:GoL", # Lara Croft and the Guardian of Light
-            # Game = "TR:2013", # Tomb Raider
-            # Game = "LC:ToO", # Lara Croft and the Temple of Osiris
-            # Game = "LC:RR", # Lara Croft: Relic Run
-            # Game = "TR:R", # Rise of the Tomb Raider
-            # Game = "TR:S", # Shadow of the Tomb Raider
-            # Game = "Avengers", # Marvel's Avengers
-            # Game = "TR:TBA", # Tomb Raider: Legacy of Atlantis
-            # Game = "PDark", # Perfect Dark
-        )
     case 'Crytek':
         option = GlobalOption(
             Engine = "GL",
@@ -300,14 +259,89 @@ match __current__:
             # Game = "Crysis3", # Crysis 3 Remastered
             # Game = "FarCry6", # Far Cry 6
         )
-    case 'Cyanide':
+    case 'Disney':
         option = GlobalOption(
             Engine = "GL",
             ForceOpen = True,
             ForcePath = "sample:*",
-            Family = "Cyanide",
-            # Game = "Council", # Council
-            # Game = "Werewolf:TA", # Werewolf: The Apocalypse - Earthblood
+            Family = "Disney",
+            # Game = "PP", # PHM Pegasus
+            Game = "MM", # Maniac Mansion - Scumm
+            # Game = "SF", # Strike Fleet
+            # Game = "B1942", # Battlehawks 1942
+            # Game = "ZMatAM", # Zak McKracken and the Alien Mindbenders - Scumm
+            # Game = "IJatLC:TAG", # Indiana Jones and the Last Crusade: The Action Game
+            # Game = "IJatLC", # Indiana Jones and the Last Crusade: The Graphic Adventure
+            # Game = "TFH", # Their Finest Hour
+            # Game = "TFM:V1", # Their Finest Missions: Volume One
+            # Game = "L", # Loom
+            # Game = "M", # Masterblazer
+            # Game = "NS", # Night Shift
+            # Game = "SWotL", # Secret Weapons of the Luftwaffe
+            # Game = "MI2:LR", # Monkey Island 2: LeChuck's Revenge
+            # Game = "IJatFoA", # Indiana Jones and the Fate of Atlantis
+            # Game = "SW:XW", # Star Wars: X-Wing
+            # Game = "DotT", # Day of the Tentacle - Missing
+            # Game = "ZAMN", # Zombies Ate My Neighbors
+            # Game = "SaMHtR", # Sam & Max Hit the Road
+            # Game = "SWC", # Star Wars Chess
+            # Game = "SW:TF", # Star Wars: TIE Fighter
+            # Game = "GP", # Ghoul Patrol
+            # Game = "SW:DF", # Star Wars: Dark Forces
+            # Game = "FT", # Full Throttle
+            # Game = "TD", # The Dig
+            # Game = "SW:RA2", # Star Wars: Rebel Assault II: The Hidden Empire
+            # Game = "IJaHDA", # Indiana Jones and His Desktop Adventures
+            # Game = "A", # Afterlife
+            # Game = "MatRotM", # Mortimer and the Riddles of the Medallion
+            # Game = "SW:SotE", # Star Wars: Shadows of the Empire
+            # Game = "SW:YS", # Star Wars: Yoda Stories
+            # Game = "O", # Outlaws
+            # Game = "SW:XvT", # Star Wars: X-Wing vs. TIE Fighter
+            # Game = "SWJK:DF2", # Star Wars Jedi Knight: Dark Forces II
+            # Game = "MSW", # Monopoly Star Wars
+            # Game = "TCoMI", # The Curse of Monkey Island
+            # Game = "SWJK:MotS", # Star Wars Jedi Knight: Mysteries of the Sith
+            # Game = "SW:R", # Star Wars: Rebellion
+            # Game = "SW:BtM", # Star Wars: Behind the Magic
+            # Game = "SW:DW", # Star Wars: DroidWorks
+            # Game = "GF", # Grim Fandango
+            # Game = "SW:RS", # Star Wars: Rogue Squadron
+            # Game = "SW:XA", # Star Wars: X-Wing Alliance
+            # Game = "SW1:TPM", # Star Wars Episode I: The Phantom Menace
+            # Game = "SW1:R", # Star Wars Episode I: Racer
+            # Game = "SW1:TGF", # Star Wars Episode I: The Gungan Frontier
+            # Game = "SW:YCAC", # Star Wars: Yoda's Challenge Activity Center
+            # Game = "SW:PD", # Star Wars: Pit Droids
+            # Game = "IJatIM", # Indiana Jones and the Infernal Machine
+            # Game = "SW:FC", # Star Wars: Force Commander
+            # Game = "EfMI", # Escape from Monkey Island
+            # Game = "SW:S", # Star Wars: Starfighter
+            # Game = "SWGB", # Star Wars: Galactic Battlegrounds
+            # Game = "SWJK2:JO", # Star Wars Jedi Knight II: Jedi Outcast
+            # Game = "IJatET", # Indiana Jones and the Emperor's Tomb
+            # Game = "SWG", # Star Wars Galaxies (closed)
+            # Game = "SW:KotOR", # Star Wars: Knights of the Old Republic
+            # Game = "SWJK:JA", # Star Wars Jedi Knight: Jedi Academy
+            # Game = "AaD", # Armed and Dangerous
+            # Game = "SW:B", # Star Wars: Battlefront
+            # Game = "SW:KotOR2", # Star Wars Knights of the Old Republic II: The Sith Lord
+            # Game = "SW:RC", # Star Wars: Republic Commando
+            # Game = "SW:B2", # Star Wars: Battlefront II
+            # Game = "SW:EaW", # Star Wars: Empire at War
+            # Game = "T:OtR", # Thrillville: Off the Rails
+            # Game = "LSW:TCS", # Lego Star Wars: The Complete Saga
+            # Game = "LIJ:TOA", # Lego Indiana Jones: The Original Adventures
+            # Game = "SW:TFU", # Star Wars: The Force Unleashed
+            # Game = "ToMI", # Tales of Monkey Island
+            # Game = "TSoMI:SE", # The Secret of Monkey Island: Special Edition
+            # Game = "SWTCW:RH", # Star Wars: The Clone Wars - Republic Heroes
+            # Game = "LU", # Lucidity
+            # Game = "LIJ2:TAC", # Lego Indiana Jones 2: The Adventure Continues
+            # Game = "MI2SE:LCR", # Monkey Island 2 Special Edition: LeChuck's Revenge
+            # Game = "SW:TFU2", # Star Wars: The Force Unleashed II
+            # Game = "LS3:TCW", # Lego Star Wars III: The Clone Wars
+            # Game = "SW:TOR", # Star Wars: The Old Republic
         )
     case 'EA':
         option = GlobalOption(
@@ -469,6 +503,88 @@ match __current__:
             # Game = "U9", # Ultima IX [Origin]
             # Game = "Windwalker:R", # Windwalker [Rev Dev Studios] [Origin]
         )
+    case 'Embracer':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:0",
+            Family = "Embracer",
+            #Game = "MDK2:HD", # MDK2 HD [Beamdog]
+            #Game = "BG:EE", # Baldur's Gate: Enhanced Edition [Beamdog]
+            #Game = "BG2:EE", # Baldur's Gate II: Enhanced Edition [Beamdog]
+            Game = "ID:EE", # Icewind Dale: Enhanced Edition [Beamdog]
+            #Game = "P:TEE", # Planescape: Torment Enhanced Edition [Beamdog]
+            #Game = "NWN:EE", # Neverwinter Nights: Enhanced Edition [Beamdog]
+            #Game = "AA", # Neverwinter Nights: Enhanced Edition [Beamdog]
+            #Game = "M", # Mythforce [Beamdog]
+            # Game = "CnB", # Crash 'n Burn [Crystal]
+            # Game = "TE", # Total Eclipse [Crystal]
+            # Game = "OWI", # Off-World Interceptor [Crystal]
+            # Game = "SS", # Samurai Shodown [Crystal]
+            # Game = "Horde", # The Horde [Crystal]
+            # Game = "SC2", # Star Control II [Crystal]
+            # Game = "SE", # Solar Eclipse [Crystal]
+            # Game = "SNJ95", # Slam 'N Jam '95 [Crystal]
+            # Game = "Gex", # Gex [Crystal]
+            # Game = "SNJ96", # Slam 'N Jam '96 Featuring Magic & Kareem [Crystal]
+            # Game = "3DBB", # 3D Baseball [Crystal]
+            # Game = "BD", # Blazing Dragons [Crystal]
+            # Game = "P1", # Pandemonium [Crystal]
+            # Game = "LoK:BO", # Blood Omen: Legacy of Kain [Crystal]
+            # Game = "P2", # Pandemonium 2 [Crystal]
+            # Game = "Gex:2", # Gex: Enter the Gecko [Crystal]
+            # Game = "Akuji", # Akuji the Heartless [Crystal]
+            # Game = "Gex:3", # Gex 3: Deep Cover Gecko [Crystal]
+            # Game = "LoK:SR", # Legacy of Kain: Soul Reaver [Crystal]
+            # Game = "WDW", # Walt Disney World Quest: Magical Racing Tour [Crystal]
+            # Game = "102D", # 102 Dalmatians: Puppies to the Rescue [Crystal]
+            # Game = "LoK:SR2", # Soul Reaver 2 [Crystal]
+            # Game = "MDR", # Mad Dash Racing [Crystal]
+            # Game = "LoK:BO2", # Blood Omen 2 [Crystal]
+            # Game = "LoK:D", # Legacy of Kain: Defiance [Crystal]
+            # Game = "Whip", # Whiplash [Crystal]
+            # Game = "PSB", # Project: Snowblind [Crystal]
+            # Game = "TR:L", # Tomb Raider: Legend [Crystal]
+            # Game = "TR:A", # Tomb Raider: Anniversary [Crystal]
+            # Game = "TR:U", # Tomb Raider: Underworld [Crystal]
+            # Game = "LC:GoL", # Lara Croft and the Guardian of Light [Crystal]
+            # Game = "TR:2013", # Tomb Raider [Crystal]
+            # Game = "LC:ToO", # Lara Croft and the Temple of Osiris [Crystal]
+            # Game = "LC:RR", # Lara Croft: Relic Run [Crystal]
+            # Game = "TR:R", # Rise of the Tomb Raider [Crystal]
+            # Game = "TR:S", # Shadow of the Tomb Raider [Crystal]
+            # Game = "Avengers", # Marvel's Avengers [Crystal]
+            # Game = "TR:TBA", # Tomb Raider: Legacy of Atlantis [Crystal]
+            # Game = "PDark", # Perfect Dark [Crystal]
+            # Game = "D", # Descent [Volition]
+            # Game = "D2", # Descent II [Volition]
+            # Game = "FS", # Descent: FreeSpace - The Great War [Volition]
+            # Game = "FS2", # FreeSpace 2 [Volition]
+            # Game = "S", # Summoner [Volition]
+            # Game = "RF", # Red Faction [Volition]
+            # Game = "S2", # Summoner 2 [missing] [Volition]
+            # Game = "RF2", # Red Faction II [Volition]
+            # Game = "TP", # The Punisher [missing] [Volition]
+            # Game = "SR06", # Saints Row [missing] [Volition]
+            # Game = "SR2", # Saints Row 2 [Volition]
+            # Game = "RF:G", # Red Faction: Guerrilla [Volition]
+            # Game = "RF:A", # Red Faction: Armageddon [Volition]
+            # Game = "SR3", # Saints Row: The Third [Volition]
+            # Game = "SR4", # Saints Row IV [Volition]
+            # Game = "D3", # Saints Row 2 [Volition]
+            # Game = "SR:G", # Descent 3 [Volition]
+            # Game = "AoM", # Agents of Mayhem [Volition]
+            # Game = "RF:GR", # Red Faction: Guerrilla Re-Mars-tered [Volition]
+            # Game = "SR", # Saints Row [Volition]
+            # Game = "KC:D", # Kingdom Come: Deliverance [Warhorse]
+            # Game = "KC:D2", # Kingdom Come: Deliverance II [Warhorse]
+            # Game = "M2033", # Metro 2033 [X4A]
+            # Game = "M2033:R", # Metro 2033 Redux [X4A]
+            # Game = "M:LL:R", # Metro: Last Light Redux [X4A]
+            # Game = "ME", # Metro Exodus [X4A]
+            # Game = "ME:EE", # Metro Exodus Enhanced Edition [X4A]
+            # Game = "M2039", # Metro 2039 [X4A]
+        )
     case 'Epic':
         option = GlobalOption(
             Engine = "GL",
@@ -495,24 +611,6 @@ match __current__:
             # Game = "A:AMFP", # Amnesia: A Machine for Pigs
             # Game = "SOMA", # SOMA
             # Game = "A:R", # Amnesia: Rebirth
-        )
-    case 'FromSoftware':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "FromSoftware",
-            # Game = "AC:LR", # Armored Core: Last Raven
-            # Game = "CH", # Chromehounds
-            # Game = "AC4", # Armored Core 4
-            # Game = "NB", # Ninja Blade
-            # Game = "DS2", # Dark Souls II
-            # Game = "DS2:S", # Dark Souls II: Scholar of the First Sin
-            # Game = "DS3", # Dark Souls III
-            # Game = "Sekiro", # Sekiro: Shadows Die Twice
-            # Game = "ER", # Elden Ring
-            # Game = "AC6", # Armored Core VI: Fires of Rubicon
-            # Game = "ER:NR", # Elden Ring Nightreign
         )
     case 'Frontier':
         option = GlobalOption(
@@ -555,6 +653,15 @@ match __current__:
             # Game = "R2", # Rage 2
             # Game = "D:E", # Doom Eternal
             # Game = "Q:C", # Quake Champions
+        )
+    case 'Interplay':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "Interplay",
+            # Game = "Fallout", # Fallout
+            # Game = "Fallout2", # Fallout 2
         )
     case 'IO':
         option = GlobalOption(
@@ -599,6 +706,24 @@ match __current__:
             # Game = "BOCW", # Call of Duty Black Ops Cold War
             # Game = "Vanguard", # Call of Duty Vanguard
         )
+    case 'Kadokawa':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "Kadokawa",
+            # Game = "AC:LR", # Armored Core: Last Raven
+            # Game = "CH", # Chromehounds
+            # Game = "AC4", # Armored Core 4
+            # Game = "NB", # Ninja Blade
+            # Game = "DS2", # Dark Souls II
+            # Game = "DS2:S", # Dark Souls II: Scholar of the First Sin
+            # Game = "DS3", # Dark Souls III
+            # Game = "Sekiro", # Sekiro: Shadows Die Twice
+            # Game = "ER", # Elden Ring
+            # Game = "AC6", # Armored Core VI: Fires of Rubicon
+            # Game = "ER:NR", # Elden Ring Nightreign
+        )
     case 'Larian':
         option = GlobalOption(
             Engine = "GL",
@@ -612,90 +737,6 @@ match __current__:
             # Game = "DOS2", # Divinity: Original Sin II
             # Game = "BG3", # Baldur's Gate 3
         )
-    case 'Lucas':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "Lucas",
-            # Game = "PP", # PHM Pegasus
-            Game = "MM", # Maniac Mansion - Scumm
-            # Game = "SF", # Strike Fleet
-            # Game = "B1942", # Battlehawks 1942
-            # Game = "ZMatAM", # Zak McKracken and the Alien Mindbenders - Scumm
-            # Game = "IJatLC:TAG", # Indiana Jones and the Last Crusade: The Action Game
-            # Game = "IJatLC", # Indiana Jones and the Last Crusade: The Graphic Adventure
-            # Game = "TFH", # Their Finest Hour
-            # Game = "TFM:V1", # Their Finest Missions: Volume One
-            # Game = "L", # Loom
-            # Game = "M", # Masterblazer
-            # Game = "NS", # Night Shift
-            # Game = "SWotL", # Secret Weapons of the Luftwaffe
-            # Game = "MI2:LR", # Monkey Island 2: LeChuck's Revenge
-            # Game = "IJatFoA", # Indiana Jones and the Fate of Atlantis
-            # Game = "SW:XW", # Star Wars: X-Wing
-            # Game = "DotT", # Day of the Tentacle - Missing
-            # Game = "ZAMN", # Zombies Ate My Neighbors
-            # Game = "SaMHtR", # Sam & Max Hit the Road
-            # Game = "SWC", # Star Wars Chess
-            # Game = "SW:TF", # Star Wars: TIE Fighter
-            # Game = "GP", # Ghoul Patrol
-            # Game = "SW:DF", # Star Wars: Dark Forces
-            # Game = "FT", # Full Throttle
-            # Game = "TD", # The Dig
-            # Game = "SW:RA2", # Star Wars: Rebel Assault II: The Hidden Empire
-            # Game = "IJaHDA", # Indiana Jones and His Desktop Adventures
-            # Game = "A", # Afterlife
-            # Game = "MatRotM", # Mortimer and the Riddles of the Medallion
-            # Game = "SW:SotE", # Star Wars: Shadows of the Empire
-            # Game = "SW:YS", # Star Wars: Yoda Stories
-            # Game = "O", # Outlaws
-            # Game = "SW:XvT", # Star Wars: X-Wing vs. TIE Fighter
-            # Game = "SWJK:DF2", # Star Wars Jedi Knight: Dark Forces II
-            # Game = "MSW", # Monopoly Star Wars
-            # Game = "TCoMI", # The Curse of Monkey Island
-            # Game = "SWJK:MotS", # Star Wars Jedi Knight: Mysteries of the Sith
-            # Game = "SW:R", # Star Wars: Rebellion
-            # Game = "SW:BtM", # Star Wars: Behind the Magic
-            # Game = "SW:DW", # Star Wars: DroidWorks
-            # Game = "GF", # Grim Fandango
-            # Game = "SW:RS", # Star Wars: Rogue Squadron
-            # Game = "SW:XA", # Star Wars: X-Wing Alliance
-            # Game = "SW1:TPM", # Star Wars Episode I: The Phantom Menace
-            # Game = "SW1:R", # Star Wars Episode I: Racer
-            # Game = "SW1:TGF", # Star Wars Episode I: The Gungan Frontier
-            # Game = "SW:YCAC", # Star Wars: Yoda's Challenge Activity Center
-            # Game = "SW:PD", # Star Wars: Pit Droids
-            # Game = "IJatIM", # Indiana Jones and the Infernal Machine
-            # Game = "SW:FC", # Star Wars: Force Commander
-            # Game = "EfMI", # Escape from Monkey Island
-            # Game = "SW:S", # Star Wars: Starfighter
-            # Game = "SWGB", # Star Wars: Galactic Battlegrounds
-            # Game = "SWJK2:JO", # Star Wars Jedi Knight II: Jedi Outcast
-            # Game = "IJatET", # Indiana Jones and the Emperor's Tomb
-            # Game = "SWG", # Star Wars Galaxies (closed)
-            # Game = "SW:KotOR", # Star Wars: Knights of the Old Republic
-            # Game = "SWJK:JA", # Star Wars Jedi Knight: Jedi Academy
-            # Game = "AaD", # Armed and Dangerous
-            # Game = "SW:B", # Star Wars: Battlefront
-            # Game = "SW:KotOR2", # Star Wars Knights of the Old Republic II: The Sith Lord
-            # Game = "SW:RC", # Star Wars: Republic Commando
-            # Game = "SW:B2", # Star Wars: Battlefront II
-            # Game = "SW:EaW", # Star Wars: Empire at War
-            # Game = "T:OtR", # Thrillville: Off the Rails
-            # Game = "LSW:TCS", # Lego Star Wars: The Complete Saga
-            # Game = "LIJ:TOA", # Lego Indiana Jones: The Original Adventures
-            # Game = "SW:TFU", # Star Wars: The Force Unleashed
-            # Game = "ToMI", # Tales of Monkey Island
-            # Game = "TSoMI:SE", # The Secret of Monkey Island: Special Edition
-            # Game = "SWTCW:RH", # Star Wars: The Clone Wars - Republic Heroes
-            # Game = "LU", # Lucidity
-            # Game = "LIJ2:TAC", # Lego Indiana Jones 2: The Adventure Continues
-            # Game = "MI2SE:LCR", # Monkey Island 2 Special Edition: LeChuck's Revenge
-            # Game = "SW:TFU2", # Star Wars: The Force Unleashed II
-            # Game = "LS3:TCW", # Lego Star Wars III: The Clone Wars
-            # Game = "SW:TOR", # Star Wars: The Old Republic
-        )
     case 'Monolith':
         option = GlobalOption(
             Engine = "GL",
@@ -707,6 +748,15 @@ match __current__:
             # Game = "FEAR:PM", # F.E.A.R.: Perseus Mandate
             # Game = "FEAR2", # F.E.A.R. 2: Project Origin
             # Game = "FEAR3", # F.E.A.R. 3
+        )
+    case 'Nacon':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "Nacon",
+            # Game = "Council", # Council
+            # Game = "Werewolf:TA", # Werewolf: The Apocalypse - Earthblood
         )
     case 'Nintendo':
         option = GlobalOption(
@@ -867,6 +917,13 @@ match __current__:
             # Game = "RDO", # Red Dead Online [Rockstar]
             Game = "XX", # XX [X2K]
         )
+    case 'Tencent':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "Tencent",
+        )
     case 'Ubisoft':
         option = GlobalOption(
             Engine = "GL",
@@ -945,42 +1002,6 @@ match __current__:
             # Game = "Portal:SA", # Portal: Still Alive
             # Game = "Aperture:HL", # Aperture Hand Lab [!unity]
         )
-    case 'Volition':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "Volition",
-            # Game = "D", # Descent
-            Game = "D2", # Descent II
-            # Game = "FS", # Descent: FreeSpace - The Great War
-            # Game = "FS2", # FreeSpace 2
-            # Game = "S", # Summoner
-            # Game = "RF", # Red Faction
-            # Game = "S2", # Summoner 2 [missing]
-            # Game = "RF2", # Red Faction II
-            # Game = "TP", # The Punisher [missing]
-            # Game = "SR06", # Saints Row [missing]
-            # Game = "SR2", # Saints Row 2
-            # Game = "RF:G", # Red Faction: Guerrilla
-            # Game = "RF:A", # Red Faction: Armageddon
-            # Game = "SR3", # Saints Row: The Third
-            # Game = "SR4", # Saints Row IV
-            # Game = "D3", # Saints Row 2
-            # Game = "SR:G", # Descent 3
-            # Game = "AoM", # Agents of Mayhem
-            # Game = "RF:GR", # Red Faction: Guerrilla Re-Mars-tered
-            # Game = "SR", # Saints Row
-        )
-    case 'Warhorse':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "Warhorse",
-            # Game = "KC:D", # Kingdom Come: Deliverance
-            # Game = "KC:D2", # Kingdom Come: Deliverance II
-        )
     case 'WB':
         option = GlobalOption(
             Engine = "GL",
@@ -988,19 +1009,6 @@ match __current__:
             ForcePath = "sample:*",
             Family = "WB",
             Game = "AC", # Asheron's Call [open, read, texture:GL]
-        )
-    case 'X4A':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "X4A",
-            # Game = "M2033", # Metro 2033
-            # Game = "M2033:R", # Metro 2033 Redux
-            # Game = "M:LL:R", # Metro: Last Light Redux
-            # Game = "ME", # Metro Exodus
-            # Game = "ME:EE", # Metro Exodus Enhanced Edition
-            # Game = "M2039", # Metro 2039
         )
     case 'Xbox':
         option = GlobalOption(
@@ -1136,4 +1144,4 @@ match __current__:
     case _:
         option = GlobalOption()
 
-familyIds = [ "Activision", "Beamdog", "Black", "Bohemia", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "IO", "Larian", "Lucas", "Nintendo", "Paradox", "Red", "Remedy", "RenderWare", "Sega", "Sony", "TakeTwo", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X4A", "Xbox", "ZeniMax" ]
+familyIds = [ "Activision", "ArcGames", "Bohemia", "Capcom", "Cig", "Cryptic", "Crytek", "Disney", "EA", "Embracer", "Epic", "Frictional", "Frontier", "Gamebryo", "HoYoverse", "Interplay", "IO", "Kadokawa", "Larian", "Nacon", "Nintendo", "Paradox", "Red", "Remedy", "RenderWare", "Sega", "Sony", "TakeTwo", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WB", "Xbox", "ZeniMax" ]

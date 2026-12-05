@@ -11,12 +11,12 @@
   "url": "https://en.wikipedia.org/wiki/ZeniMax_Media",
   "samples": [
     "ZeniMaxFamily+Arkane.Sample.json",
-    "ZeniMaxFamily+ID.Sample.json",
-    "ZeniMaxFamily+Bethesda.Sample.json"
+    "ZeniMaxFamily+Bethesda.Sample.json",
+    "ZeniMaxFamily+ID.Sample.json"
   ],
   "specs": [
-    "ZeniMaxFamily+ID.json",
     "ZeniMaxFamily+Arkane.json",
-    "ZeniMaxFamily+Bethesda.json"
+    "ZeniMaxFamily+Bethesda.json",
+    "ZeniMaxFamily+ID.json"
   ]
 }

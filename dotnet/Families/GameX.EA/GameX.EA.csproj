@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
@@ -15,8 +15,21 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Include="Origin\Formats\UO\_\Binary_Font_DEL.cs" />
+    <Content Include="Origin\Formats\UO\_\Binary_Hue_DEL.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\Core\GameX\GameX.csproj" />
+    <ProjectReference Include="..\..\Core\GameX.Resource\GameX.Resource.csproj" />
+    <ProjectReference Include="..\GameX.Gamebryo\GameX.Gamebryo.csproj" />
     <ProjectReference Include="..\GameX.Uncore\GameX.Uncore.csproj" />
+    <ProjectReference Include="..\GameX.Xbox\GameX.Xbox.csproj" />
+    <ProjectReference Include="..\..\..\OpenX\dotnet\Gfx\OpenX.Gfx\OpenX.Gfx.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GameX.Origin.Netcode" />
   </ItemGroup>
 
 </Project>

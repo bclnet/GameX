@@ -96,6 +96,21 @@
       "date": "1985-02-01",
       "form": "Arcade"
     },
+    "GnG:R": {
+      "name": "Ghosts 'n Goblins Resurrection",
+      "dnl": "https://store.steampowered.com/app/1375400",
+      "date": "May 31, 2021",
+      "engine": "RE",
+      "resource": "GGR_PC_Release",
+      "arcExt": ".arc",
+      "files": {
+        "key": [
+          "Steam:1375400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1375400",
+          "Local:Makaimura_GG_RE"
+        ]
+      }
+    },
     "Exoprimal": {
       "name": "Exoprimal",
       "url": "https://en.wikipedia.org/wiki/Exoprimal",

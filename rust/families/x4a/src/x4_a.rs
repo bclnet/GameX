@@ -1,4 +1,4 @@
-// PORT-SOURCE: Families/GameX.X4A/X4A.cs
+// PORT-SOURCE: Families/GameX.Embracer/X4A/X4A.cs
 // PORT-SHA: e4adf8df735e0e65
 // PORT-STATUS: partial
 //
@@ -16,7 +16,7 @@ use gamex_uncore::uncore::UncoreArchive;
 use crate::formats::foura::binary::Binary_Vfx;
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.X4A.X4AArchive, GameX.X4A", |parent, state| Ok(X4AArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.X4A.X4AArchive, GameX.Embracer", |parent, state| Ok(X4AArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// X4AArchive

@@ -1,0 +1,422 @@
+﻿{
+  "id": "Kadokawa+FromSoftware",
+  "name": "FromSoftware",
+  "studio": "FromSoftware",
+  "description": "FromSoftware games. Demon's Souls through Elden Ring and Armored Core VI share one binder format. Earlier games use other formats. Binders use .dcx, .bnd, .bnd4, .bhd, and .bhd5.",
+  "history": [
+    { "date": "1986-11-01", "event": "Founded by Naotoshi Zin" },
+    { "date": "2014-05-21", "event": "Kadokawa acquires 80 percent from Transcosmos. The sale is accepted. The games stay Kadokawa+FromSoftware" },
+    { "date": "2022-08", "event": "Sixjoy Hong Kong takes 16.25 percent and Sony Interactive Entertainment takes 14.09 percent. Kadokawa keeps the majority. Those stakes are not a sale of control" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/FromSoftware",
+  "games": {
+    "*": {
+      "archiveType": "GameX.FromSoftware.FromSoftwareArchive, GameX.Kadokawa",
+      "arcExt": [".dcx", ".bnd", ".bnd4", ".bhd", ".bhd5"]
+    },
+    "KF": {
+      "name": "King's Field",
+      "url": "https://en.wikipedia.org/wiki/King%27s_Field_(1994_video_game)",
+      "date": "1994-01-01"
+    },
+    "KF2": {
+      "name": "King's Field II",
+      "url": "https://en.wikipedia.org/wiki/King%27s_Field_(1995_video_game)",
+      "date": "1995-01-01"
+    },
+    "KF3": {
+      "name": "King's Field III",
+      "url": "https://en.wikipedia.org/wiki/King%27s_Field_III",
+      "date": "1996-01-01"
+    },
+    "AC": {
+      "name": "Armored Core",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core_(video_game)",
+      "date": "1997-01-01"
+    },
+    "AC:PP": {
+      "name": "Armored Core: Project Phantasma",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core:_Project_Phantasma",
+      "date": "1997-01-01"
+    },
+    "ST": {
+      "name": "Shadow Tower",
+      "url": "https://en.wikipedia.org/wiki/Shadow_Tower",
+      "date": "1998-01-01"
+    },
+    "EN": {
+      "name": "Echo Night",
+      "url": "https://en.wikipedia.org/wiki/Echo_Night_(video_game)",
+      "date": "1998-01-01"
+    },
+    "AC:MoA": {
+      "name": "Armored Core: Master of Arena",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core:_Master_of_Arena",
+      "date": "1999-01-01"
+    },
+    "SLV": {
+      "name": "Spriggan: Lunar Verse",
+      "url": "https://en.wikipedia.org/wiki/Spriggan:_Lunar_Verse",
+      "date": "1999-01-01"
+    },
+    "FG": {
+      "name": "Frame Gride",
+      "url": "https://en.wikipedia.org/wiki/Frame_Gride",
+      "date": "1999-01-01"
+    },
+    "EN2": {
+      "name": "Echo Night 2: The Lord of Nightmares",
+      "url": "https://en.wikipedia.org/wiki/Echo_Night_2:_The_Lord_of_Nightmares",
+      "date": "1999-01-01"
+    },
+    "ERing": {
+      "name": "Eternal Ring",
+      "url": "https://en.wikipedia.org/wiki/Eternal_Ring",
+      "date": "2000-01-01"
+    },
+    "EG": {
+      "name": "Evergrace",
+      "url": "https://en.wikipedia.org/wiki/Evergrace",
+      "date": "2000-01-01"
+    },
+    "AC2": {
+      "name": "Armored Core 2",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core_2",
+      "date": "2000-01-01"
+    },
+    "CC": {
+      "name": "The Adventures of Cookie & Cream",
+      "url": "https://en.wikipedia.org/wiki/The_Adventures_of_Cookie_%26_Cream",
+      "date": "2000-01-01"
+    },
+    "AC2:AA": {
+      "name": "Armored Core 2: Another Age",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core_2:_Another_Age",
+      "date": "2001-01-01"
+    },
+    "FK": {
+      "name": "Forever Kingdom",
+      "url": "https://en.wikipedia.org/wiki/Forever_Kingdom",
+      "date": "2001-01-01"
+    },
+    "KF4": {
+      "name": "King's Field IV",
+      "url": "https://en.wikipedia.org/wiki/King%27s_Field_IV",
+      "date": "2001-01-01"
+    },
+    "AC3": {
+      "name": "Armored Core 3",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core_3",
+      "date": "2002-01-01"
+    },
+    "LK": {
+      "name": "Lost Kingdoms",
+      "url": "https://en.wikipedia.org/wiki/Lost_Kingdoms",
+      "date": "2002-01-01"
+    },
+    "Murakumo": {
+      "name": "Murakumo: Renegade Mech Pursuit",
+      "url": "https://en.wikipedia.org/wiki/Murakumo:_Renegade_Mech_Pursuit",
+      "date": "2002-01-01"
+    },
+    "Otogi": {
+      "name": "Otogi: Myth of Demons",
+      "url": "https://en.wikipedia.org/wiki/Otogi:_Myth_of_Demons",
+      "date": "2002-01-01"
+    },
+    "AC:SL": {
+      "name": "Silent Line: Armored Core",
+      "url": "https://en.wikipedia.org/wiki/Silent_Line:_Armored_Core",
+      "date": "2003-01-01"
+    },
+    "TL": {
+      "name": "Thousand Land",
+      "date": "2003-01-01"
+    },
+    "LK2": {
+      "name": "Lost Kingdoms II",
+      "url": "https://en.wikipedia.org/wiki/Lost_Kingdoms_II",
+      "date": "2003-01-01"
+    },
+    "ST:A": {
+      "name": "Shadow Tower Abyss",
+      "url": "https://en.wikipedia.org/wiki/Shadow_Tower_Abyss",
+      "date": "2003-01-01"
+    },
+    "Otogi2": {
+      "name": "Otogi 2: Immortal Warriors",
+      "url": "https://en.wikipedia.org/wiki/Otogi_2:_Immortal_Warriors",
+      "date": "2003-01-01"
+    },
+    "EN:B": {
+      "name": "Echo Night: Beyond",
+      "url": "https://en.wikipedia.org/wiki/Echo_Night:_Beyond",
+      "date": "2004-01-01"
+    },
+    "AC:N": {
+      "name": "Armored Core: Nexus",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core:_Nexus",
+      "date": "2004-01-01"
+    },
+    "Kuon": {
+      "name": "Kuon",
+      "url": "https://en.wikipedia.org/wiki/Kuon",
+      "date": "2004-01-01"
+    },
+    "AC:NB": {
+      "name": "Armored Core: Nine Breaker",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core:_Nine_Breaker",
+      "date": "2004-01-01"
+    },
+    "AC:FF": {
+      "name": "Armored Core: Formula Front",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core:_Formula_Front",
+      "date": "2004-01-01"
+    },
+    "MWC": {
+      "name": "Metal Wolf Chaos",
+      "url": "https://en.wikipedia.org/wiki/Metal_Wolf_Chaos",
+      "date": "2004-01-01"
+    },
+    "YE": {
+      "name": "Yoshitsune Eiyūden: The Story of Hero Yoshitsune",
+      "url": "https://en.wikipedia.org/wiki/Yoshitsune_Eiy%C5%ABden:_The_Story_of_Hero_Yoshitsune",
+      "date": "2005-01-01"
+    },
+    "ACE": {
+      "name": "Another Century's Episode",
+      "url": "https://en.wikipedia.org/wiki/Another_Century%27s_Episode",
+      "date": "2005-01-01"
+    },
+    "AC:LR": {
+      "name": "Armored Core: Last Raven",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core:_Last_Raven",
+      "date": "2005-01-01",
+      "dnl": "https://archive.org/details/the-last-raven",
+      "files": {
+        "key": [
+          "Archive:the-last-raven"
+        ]
+      }
+    },
+    "EnArms": {
+      "name": "Enchanted Arms",
+      "url": "https://en.wikipedia.org/wiki/Enchanted_Arms",
+      "date": "2006-01-01"
+    },
+    "ACE2": {
+      "name": "Another Century's Episode 2",
+      "url": "https://en.wikipedia.org/wiki/Another_Century%27s_Episode_2",
+      "date": "2006-01-01"
+    },
+    "CH": {
+      "name": "Chromehounds",
+      "url": "https://en.wikipedia.org/wiki/Chromehounds",
+      "date": "2006-01-01",
+      "dnl": "https://archive.org/details/chromehounds-534507-d-4",
+      "files": {
+        "key": [
+          "Archive:chromehounds-534507-d-4"
+        ]
+      }
+    },
+    "KF:A1": {
+      "name": "King's Field: Additional I",
+      "date": "2006-01-01"
+    },
+    "KF:A2": {
+      "name": "King's Field: Additional II",
+      "date": "2006-01-01"
+    },
+    "AC4": {
+      "name": "Armored Core 4",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core_4",
+      "date": "2006-01-01",
+      "dnl": "https://archive.org/details/armored-core-4",
+      "files": {
+        "key": [
+          "Archive:armored-core-4"
+        ]
+      }
+    },
+    "NPV": {
+      "name": "Nanpure VOW",
+      "date": "2007-01-01"
+    },
+    "IV": {
+      "name": "Iraroji VOW",
+      "date": "2007-01-01"
+    },
+    "ACE3": {
+      "name": "Another Century's Episode 3: The Final",
+      "url": "https://en.wikipedia.org/wiki/Another_Century%27s_Episode_3:_The_Final",
+      "date": "2007-01-01"
+    },
+    "AC:FA": {
+      "name": "Armored Core: For Answer",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core:_For_Answer",
+      "date": "2008-01-01"
+    },
+    "SA:T": {
+      "name": "Shadow Assault: Tenchu",
+      "url": "https://en.wikipedia.org/wiki/Shadow_Assault:_Tenchu",
+      "date": "2008-01-01"
+    },
+    "Inugami": {
+      "name": "Inugami-ke no Ichizoku",
+      "date": "2009-01-01"
+    },
+    "NB": {
+      "name": "Ninja Blade",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Blade",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:37010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 37010"
+        ]
+      }
+    },
+    "DeS": {
+      "name": "Demon's Souls",
+      "url": "https://en.wikipedia.org/wiki/Demon%27s_Souls",
+      "date": "2009-01-01"
+    },
+    "YM": {
+      "name": "Yatsuhaka-mura",
+      "date": "2009-01-01"
+    },
+    "ACE:R": {
+      "name": "Another Century's Episode: R",
+      "url": "https://en.wikipedia.org/wiki/Another_Century%27s_Episode:_R",
+      "date": "2010-01-01"
+    },
+    "MHD": {
+      "name": "Monster Hunter Diary",
+      "url": "https://en.wikipedia.org/wiki/Monster_Hunter_Diary",
+      "date": "2010-01-01"
+    },
+    "ACE:P": {
+      "name": "Another Century's Episode Portable",
+      "url": "https://en.wikipedia.org/wiki/Another_Century%27s_Episode_Portable",
+      "date": "2011-01-01"
+    },
+    "DS": {
+      "name": "Dark Souls",
+      "url": "https://en.wikipedia.org/wiki/Dark_Souls_(video_game)",
+      "date": "2011-01-01"
+    },
+    "AC5": {
+      "name": "Armored Core V",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core_V",
+      "date": "2012-01-01"
+    },
+    "MSG:U": {
+      "name": "Mobile Suit Gundam Unicorn",
+      "url": "https://en.wikipedia.org/wiki/Mobile_Suit_Gundam_Unicorn_(video_game)",
+      "date": "2012-01-01"
+    },
+    "SB:HA": {
+      "name": "Steel Battalion: Heavy Armor",
+      "url": "https://en.wikipedia.org/wiki/Steel_Battalion:_Heavy_Armor",
+      "date": "2012-01-01"
+    },
+    "AC:VD": {
+      "name": "Armored Core: Verdict Day",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core:_Verdict_Day",
+      "date": "2013-01-01"
+    },
+    "DS2": {
+      "name": "Dark Souls II",
+      "url": "https://en.wikipedia.org/wiki/Dark_Souls_II",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:236430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 236430"
+        ]
+      }
+    },
+    "DS2:S": {
+      "name": "Dark Souls II: Scholar of the First Sin",
+      "url": "https://en.wikipedia.org/wiki/Dark_Souls_II:_Scholar_of_the_First_Sin",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:335300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 335300"
+        ]
+      }
+    },
+    "BB": {
+      "name": "Bloodborne",
+      "url": "https://en.wikipedia.org/wiki/Bloodborne",
+      "date": "2015-01-01"
+    },
+    "DS3": {
+      "name": "Dark Souls III",
+      "url": "https://en.wikipedia.org/wiki/Dark_Souls_III",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:374320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 374320"
+        ]
+      }
+    },
+    "Deracine": {
+      "name": "Déraciné",
+      "url": "https://en.wikipedia.org/wiki/D%C3%A9racin%C3%A9",
+      "date": "2018-01-01"
+    },
+    "Sekiro": {
+      "name": "Sekiro: Shadows Die Twice",
+      "url": "https://en.wikipedia.org/wiki/Sekiro:_Shadows_Die_Twice",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:814380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 814380"
+        ]
+      }
+    },
+    "ER": {
+      "name": "Elden Ring",
+      "url": "https://en.wikipedia.org/wiki/Elden_Ring",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1245620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1245620"
+        ]
+      }
+    },
+    "AC6": {
+      "name": "Armored Core VI: Fires of Rubicon",
+      "url": "https://en.wikipedia.org/wiki/Armored_Core_VI:_Fires_of_Rubicon",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:1888160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1888160"
+        ]
+      }
+    },
+    "ER:NR": {
+      "name": "Elden Ring Nightreign",
+      "url": "https://en.wikipedia.org/wiki/Elden_Ring_Nightreign",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2622380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2622380"
+        ]
+      }
+    },
+    "DB": {
+      "name": "The Duskbloods",
+      "url": "https://en.wikipedia.org/wiki/The_Duskbloods",
+      "date": "2027-01-01"
+    }
+  }
+}

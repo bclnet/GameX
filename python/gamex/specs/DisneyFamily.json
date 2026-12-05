@@ -1,0 +1,17 @@
+﻿{
+  "id": "Disney",
+  "name": "The Walt Disney Company",
+  "studio": "The Walt Disney Company",
+  "description": "Disney. LucasArts is Disney+Lucas.",
+  "history": [
+    { "date": "2012-10-30", "event": "Disney acquires Lucasfilm. The sale is accepted. The games stay Disney+Lucas" },
+    { "date": "2013-04", "event": "Disney closes LucasArts as a developer and keeps the name for licensing. The games stay Disney+Lucas" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/The_Walt_Disney_Company",
+  "samples": [
+    "DisneyFamily+Lucas.Sample.json"
+  ],
+  "specs": [
+    "DisneyFamily+Lucas.json"
+  ]
+}

@@ -13,7 +13,7 @@
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.Rockstar.RockstarArchive, GameX.Rockstar"
+      "archiveType": "GameX.Rockstar.RockstarArchive, GameX.TakeTwo"
     },
     "GTA": {
       "name": "Grand Theft Auto",

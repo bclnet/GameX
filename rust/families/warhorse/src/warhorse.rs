@@ -1,4 +1,4 @@
-// PORT-SOURCE: Families/GameX.Warhorse/Warhorse.cs
+// PORT-SOURCE: Families/GameX.Embracer/Warhorse/Warhorse.cs
 // PORT-SHA: 456360d59d367e9e
 // PORT-STATUS: partial
 //
@@ -21,7 +21,7 @@ use gamex_crytek::formats::binary::Binary_Cry3;
 use gamex_uncore::uncore::UncoreArchive;
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.Warhorse.WarhorseArchive, GameX.Warhorse", |parent, state| Ok(WarhorseArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.Warhorse.WarhorseArchive, GameX.Embracer", |parent, state| Ok(WarhorseArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// WarhorseArchive

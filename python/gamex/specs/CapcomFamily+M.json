@@ -94,6 +94,51 @@
       "url": "https://en.wikipedia.org/wiki/Marvel_vs._Capcom:_Clash_of_Super_Heroes",
       "date": "November 11, 1999"
     },
+    "MM:LC": {
+      "name": "Mega Man Legacy Collection",
+      "dnl": "https://store.steampowered.com/app/363440",
+      "date": "Aug 24, 2015",
+      "key": "P091uWEdwe4lI6StDNMNlkodPGvJ38bL3HW6t3BCMYdFi83FXKu7k0NsHP8caDKS",
+      "engine": "Zip",
+      "arcExt": "data.pie",
+      "files": {
+        "key": [
+          "Steam:363440",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 363440",
+          "Local:Suzy"
+        ]
+      }
+    },
+    "MM:LC2": {
+      "name": "Mega Man Legacy Collection 2",
+      "dnl": "https://store.steampowered.com/app/495050",
+      "date": "Aug 8, 2017",
+      "key": "NEED",
+      "engine": "Zip",
+      "arcExt": "disc",
+      "files": {
+        "key": [
+          "Steam:495050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 495050",
+          "Local:MegaMan2"
+        ]
+      }
+    },
+    "MM:XD": {
+      "name": "Mega Man X DiVE",
+      "dnl": "https://store.steampowered.com/app/1582620",
+      "date": "Aug 8, 2017",
+      "engine": "Unity",
+      "arcExt": ".assets",
+      "files": {
+        "key": [
+          "Steam:1582620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1582620",
+          "Local:ROCKMAN X DiVE"
+        ],
+        "path": "Game_Data"
+      }
+    },
     "MVC:I": {
       "name": "Marvel vs. Capcom: Infinite",
       "url": "https://en.wikipedia.org/wiki/Marvel_vs._Capcom:_Infinite",
@@ -734,6 +779,55 @@
       "name": "Muscle Bomber: The Body Explosion",
       "url": "https://en.wikipedia.org/wiki/Muscle_Bomber:_The_Body_Explosion",
       "date": "July 13, 1993"
+    },
+    "MMZX:LC": {
+      "name": "Mega Man Zero/ZX Legacy Collection",
+      "dnl": "https://store.steampowered.com/app/999020",
+      "date": "Feb 25, 2020",
+      "engine": "MT:2",
+      "searchBy": "AllDir",
+      "path": "RZZC/romPC",
+      "arcExt": ".arc",
+      "files": {
+        "key": [
+          "Steam:999020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 999020",
+          "Local:MZZXLC"
+        ],
+        "path": "nativePCx64"
+      }
+    },
+    "MH:S2": {
+      "name": "Monster Hunter Stories 2: Wings of Ruin",
+      "engine": "MT:2",
+      "dnl": "https://store.steampowered.com/app/1277400",
+      "date": "Jul 8, 2021",
+      "searchBy": "AllDir",
+      "arcExt": ".arc",
+      "arc": "game:/archive/**/*.arc",
+      "files": {
+        "key": [
+          "Steam:1277400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1277400",
+          "Local:Monster Hunter Stories 2"
+        ],
+        "path": "nativeDX11x64"
+      }
+    },
+    "MHR": {
+      "name": "Monster Hunter Rise",
+      "dnl": "https://store.steampowered.com/app/1446780",
+      "date": "Jan 12, 2022",
+      "engine": "RE",
+      "resource": "MHR_PC_Release",
+      "arcExt": ".arc",
+      "files": {
+        "key": [
+          "Steam:1446780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1446780",
+          "Local:MonsterHunterRise"
+        ]
+      }
     }
   }
 }

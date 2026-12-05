@@ -14,7 +14,7 @@ use gamex::meta::{extension, FileSource, Tag};
 use crate::formats::binary::{Binary_Dat, Binary_Frm, Binary_Map, Binary_Pal2, Binary_Rix};
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.Black.BlackArchive, GameX.Black", |parent, state| Ok(BlackArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.Black.BlackArchive, GameX.Interplay", |parent, state| Ok(BlackArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// BlackArchive

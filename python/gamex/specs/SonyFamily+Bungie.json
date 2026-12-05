@@ -12,7 +12,7 @@
   "url": "https://en.wikipedia.org/wiki/Bungie",
   "games": {
     "*": {
-      "archiveType": "GameX.Bungie.BungieArchive, GameX.Bungie"
+      "archiveType": "GameX.Bungie.BungieArchive, GameX.Sony"
     },
     "Gnop": {
       "name": "Gnop!",

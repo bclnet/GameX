@@ -32,11 +32,41 @@
       "url": "https://en.wikipedia.org/wiki/Tech_Romancer",
       "date": "March 31, 2000"
     },
+    "USF4": {
+      "name": "Ultra Street Fighter IV",
+      "dnl": "https://store.steampowered.com/app/45760",
+      "date": "Aug 7, 2014",
+      "files": {
+        "key": [
+          "Steam:45760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 45760",
+          "Local:Ultra Street Fighter IV"
+        ],
+        "path": "main"
+      }
+    },
     "TGAA:A": {
       "name": "The Great Ace Attorney: Adventures",
       "url": "https://en.wikipedia.org/wiki/The_Great_Ace_Attorney:_Adventures",
       "date": "July 9, 2015",
       "engine": "MT:M"
+    },
+    "Disney:AC": {
+      "name": "The Disney Afternoon Collection",
+      "dnl": "https://store.steampowered.com/app/525040",
+      "date": "Apr 18, 2017",
+      "arcExt": [
+        ".pie",
+        ".mbundle"
+      ],
+      "status": "open;read;tex:GL",
+      "files": {
+        "key": [
+          "Steam:525040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 525040",
+          "Local:DisneyAfternoon"
+        ]
+      }
     },
     "TGAA2:R": {
       "name": "The Great Ace Attorney 2: Resolve",
@@ -396,6 +426,22 @@
       "name": "Zombie Cafe",
       "url": "https://en.wikipedia.org/wiki/Zombie_Cafe",
       "date": "May 20, 2013"
+    },
+    "TGAA:C": {
+      "name": "The Great Ace Attorney Chronicles",
+      "dnl": "https://store.steampowered.com/app/1158850",
+      "date": "Jul 26, 2021",
+      "engine": "MT:2",
+      "path": "archive",
+      "arcExt": ".arc",
+      "files": {
+        "key": [
+          "Steam:1158850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1158850",
+          "Local:TGAAC"
+        ],
+        "path": "nativeDX11x64"
+      }
     }
   }
 }

@@ -1,0 +1,16 @@
+﻿{
+  "id": "Kadokawa",
+  "name": "Kadokawa Corporation",
+  "studio": "Kadokawa Corporation",
+  "description": "Kadokawa. FromSoftware is Kadokawa+FromSoftware.",
+  "history": [
+    { "date": "2014-05-21", "event": "Kadokawa acquires 80 percent of FromSoftware from Transcosmos. The sale is accepted. The games stay Kadokawa+FromSoftware" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Kadokawa_Corporation",
+  "samples": [
+    "KadokawaFamily+FromSoftware.Sample.json"
+  ],
+  "specs": [
+    "KadokawaFamily+FromSoftware.json"
+  ]
+}

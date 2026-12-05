@@ -16,11 +16,21 @@
 
   <ItemGroup>
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ZeniMaxFamily+Arkane.Sample.json" Link="Specs\ZeniMaxFamily+Arkane.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\BeamdogFamily.json" Link="Specs\BeamdogFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\BeamdogFamily.Sample.json" Link="Specs\BeamdogFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EmbracerFamily+Beamdog.Sample.json" Link="Specs\EmbracerFamily+Beamdog.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EmbracerFamily+Beamdog.json" Link="Specs\EmbracerFamily+Beamdog.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EmbracerFamily+Crystal.Sample.json" Link="Specs\EmbracerFamily+Crystal.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EmbracerFamily+Crystal.json" Link="Specs\EmbracerFamily+Crystal.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EmbracerFamily+Volition.Sample.json" Link="Specs\EmbracerFamily+Volition.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EmbracerFamily+Volition.json" Link="Specs\EmbracerFamily+Volition.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EmbracerFamily+Warhorse.Sample.json" Link="Specs\EmbracerFamily+Warhorse.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EmbracerFamily+Warhorse.json" Link="Specs\EmbracerFamily+Warhorse.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EmbracerFamily+X4A.Sample.json" Link="Specs\EmbracerFamily+X4A.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EmbracerFamily+X4A.json" Link="Specs\EmbracerFamily+X4A.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EmbracerFamily.json" Link="Specs\EmbracerFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ZeniMaxFamily+Bethesda.Sample.json" Link="Specs\ZeniMaxFamily+Bethesda.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\BlackFamily.json" Link="Specs\BlackFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\BlackFamily.Sample.json" Link="Specs\BlackFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\InterplayFamily+Black.Sample.json" Link="Specs\InterplayFamily+Black.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\InterplayFamily+Black.json" Link="Specs\InterplayFamily+Black.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\InterplayFamily.json" Link="Specs\InterplayFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily+Blizzard.Sample.json" Link="Specs\ActivisionFamily+Blizzard.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\BohemiaFamily.json" Link="Specs\BohemiaFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\BohemiaFamily.Sample.json" Link="Specs\BohemiaFamily.Sample.json" />
@@ -41,22 +51,25 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CigFamily.json" Link="Specs\CigFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CigFamily.Sample.json" Link="Specs\CigFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\SegaFamily+CreativeAssembly.Sample.json" Link="Specs\SegaFamily+CreativeAssembly.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\ArcGamesFamily.json" Link="Specs\ArcGamesFamily.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\ArcGamesFamily.Sample.json" Link="Specs\ArcGamesFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CrypticFamily.json" Link="Specs\CrypticFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CrypticFamily.Sample.json" Link="Specs\CrypticFamily.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\CrystalFamily.json" Link="Specs\CrystalFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\CrystalFamily.Sample.json" Link="Specs\CrystalFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CrytekFamily.json" Link="Specs\CrytekFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CrytekFamily.Sample.json" Link="Specs\CrytekFamily.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\CyanideFamily.json" Link="Specs\CyanideFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\CyanideFamily.Sample.json" Link="Specs\CyanideFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\NaconFamily+Cyanide.Sample.json" Link="Specs\NaconFamily+Cyanide.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\NaconFamily+Cyanide.json" Link="Specs\NaconFamily+Cyanide.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\NaconFamily.json" Link="Specs\NaconFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\EAFamily.json" Link="Specs\EAFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\EAFamily.Sample.json" Link="Specs\EAFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EAFamily+EA.json" Link="Specs\EAFamily+EA.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EAFamily+EA.Sample.json" Link="Specs\EAFamily+EA.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\EpicFamily.json" Link="Specs\EpicFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\EpicFamily.Sample.json" Link="Specs\EpicFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FrictionalFamily.json" Link="Specs\FrictionalFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FrictionalFamily.Sample.json" Link="Specs\FrictionalFamily.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\FromSoftwareFamily.json" Link="Specs\FromSoftwareFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\FromSoftwareFamily.Sample.json" Link="Specs\FromSoftwareFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\KadokawaFamily+FromSoftware.Sample.json" Link="Specs\KadokawaFamily+FromSoftware.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\KadokawaFamily+FromSoftware.json" Link="Specs\KadokawaFamily+FromSoftware.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\KadokawaFamily.json" Link="Specs\KadokawaFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FrontierFamily.json" Link="Specs\FrontierFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FrontierFamily.Sample.json" Link="Specs\FrontierFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\GamebryoFamily.json" Link="Specs\GamebryoFamily.json" />
@@ -69,8 +82,9 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily+IW.Sample.json" Link="Specs\ActivisionFamily+IW.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\LarianFamily.json" Link="Specs\LarianFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\LarianFamily.Sample.json" Link="Specs\LarianFamily.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\LucasFamily.json" Link="Specs\LucasFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\LucasFamily.Sample.json" Link="Specs\LucasFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\DisneyFamily+Lucas.Sample.json" Link="Specs\DisneyFamily+Lucas.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\DisneyFamily+Lucas.json" Link="Specs\DisneyFamily+Lucas.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\DisneyFamily.json" Link="Specs\DisneyFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Monolith.Sample.json" Link="Specs\WBFamily+Monolith.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily.json" Link="Specs\NintendoFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily.Sample.json" Link="Specs\NintendoFamily.Sample.json" />
@@ -110,10 +124,6 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UncoreFamily.Sample.json" Link="Specs\UncoreFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ValveFamily.json" Link="Specs\ValveFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ValveFamily.Sample.json" Link="Specs\ValveFamily.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\VolitionFamily.json" Link="Specs\VolitionFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\VolitionFamily.Sample.json" Link="Specs\VolitionFamily.Sample.json" />  
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\WarhorseFamily.json" Link="Specs\WarhorseFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\WarhorseFamily.Sample.json" Link="Specs\WarhorseFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily.json" Link="Specs\WBFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Boston.Sample.json" Link="Specs\WBFamily+Boston.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Boston.json" Link="Specs\WBFamily+Boston.json" />
@@ -127,8 +137,6 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Avalanche.Sample.json" Link="Specs\WBFamily+Avalanche.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Montreal.json" Link="Specs\WBFamily+Montreal.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Montreal.Sample.json" Link="Specs\WBFamily+Montreal.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\X4AFamily.json" Link="Specs\X4AFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\X4AFamily.Sample.json" Link="Specs\X4AFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\XboxFamily.json" Link="Specs\XboxFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\XboxFamily.Sample.json" Link="Specs\XboxFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily.json" Link="Specs\ActivisionFamily.json" />
@@ -194,6 +202,9 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\TakeTwoFamily+X2K.Sample.json" Link="Specs\TakeTwoFamily+X2K.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\TakeTwoFamily+X2K.json" Link="Specs\TakeTwoFamily+X2K.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\TakeTwoFamily.json" Link="Specs\TakeTwoFamily.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\TencentFamily+Techland.Sample.json" Link="Specs\TencentFamily+Techland.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\TencentFamily+Techland.json" Link="Specs\TencentFamily+Techland.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\TencentFamily.json" Link="Specs\TencentFamily.json" />
   </ItemGroup>
 
   <ItemGroup>

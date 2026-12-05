@@ -9,20 +9,20 @@
   ],
   "url": "https://en.wikipedia.org/wiki/Nintendo",
   "samples": [
-    "NintendoFamily.Sample.json",
+    "NintendoFamily+1UP.Sample.json",
     "NintendoFamily+EPD.Sample.json",
-    "NintendoFamily+Retro.Sample.json",
     "NintendoFamily+MonolithSoft.Sample.json",
-    "NintendoFamily+NextLevel.Sample.json",
     "NintendoFamily+NST.Sample.json",
-    "NintendoFamily+1UP.Sample.json"
+    "NintendoFamily+NextLevel.Sample.json",
+    "NintendoFamily+Retro.Sample.json",
+    "NintendoFamily.Sample.json"
   ],
   "specs": [
+    "NintendoFamily+1UP.json",
     "NintendoFamily+EPD.json",
-    "NintendoFamily+Retro.json",
     "NintendoFamily+MonolithSoft.json",
-    "NintendoFamily+NextLevel.json",
     "NintendoFamily+NST.json",
-    "NintendoFamily+1UP.json"
+    "NintendoFamily+NextLevel.json",
+    "NintendoFamily+Retro.json"
   ]
 }

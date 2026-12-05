@@ -16,7 +16,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\GameX.Origin\GameX.Origin.csproj" />
+    <ProjectReference Include="..\GameX.EA\GameX.EA.csproj" />
   </ItemGroup>
 
 </Project>

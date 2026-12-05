@@ -19,7 +19,7 @@ use crate::formats::binary::{Binary_Gff, Binary_Key, Binary_Myp};
 use crate::formats::wed::binary::Binary_Wed;
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.Bioware.BiowareArchive, GameX.Bioware", |parent, state| Ok(BiowareArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.Bioware.BiowareArchive, GameX.EA", |parent, state| Ok(BiowareArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// BiowareArchive

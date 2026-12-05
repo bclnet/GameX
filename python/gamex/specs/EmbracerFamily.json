@@ -1,0 +1,28 @@
+﻿{
+  "id": "Embracer",
+  "name": "Embracer Group",
+  "studio": "Embracer Group",
+  "description": "Embracer studios. Each one is an Embracer+ split.",
+  "history": [
+    { "date": "2019-02-13", "event": "Koch Media, later Plaion, acquires Warhorse. The sale is accepted. The games stay Embracer+Warhorse" },
+    { "date": "2020-08-13", "event": "Saber Interactive acquires 4A Games under Embracer. The sale is accepted. The games stay Embracer+X4A" },
+    { "date": "2022-04-13", "event": "Aspyr, an Embracer company, acquires Beamdog. The sale is accepted. The games stay Embracer+Beamdog" },
+    { "date": "2022-08", "event": "Embracer acquires Crystal Dynamics from Square Enix. The sale is accepted. The games stay Embracer+Crystal" },
+    { "date": "2023-08-31", "event": "Embracer closes Volition. The move is accepted. The games stay Embracer+Volition" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Embracer_Group",
+  "samples": [
+    "EmbracerFamily+Beamdog.Sample.json",
+    "EmbracerFamily+Crystal.Sample.json",
+    "EmbracerFamily+Volition.Sample.json",
+    "EmbracerFamily+Warhorse.Sample.json",
+    "EmbracerFamily+X4A.Sample.json"
+  ],
+  "specs": [
+    "EmbracerFamily+Beamdog.json",
+    "EmbracerFamily+Crystal.json",
+    "EmbracerFamily+Volition.json",
+    "EmbracerFamily+Warhorse.json",
+    "EmbracerFamily+X4A.json"
+  ]
+}

@@ -1,0 +1,16 @@
+﻿{
+  "id": "Tencent",
+  "name": "Tencent",
+  "studio": "Tencent",
+  "description": "Tencent. Techland is Tencent+Techland.",
+  "history": [
+    { "date": "2024-01-10", "event": "Tencent completes the controlling acquisition of Techland announced in July 2023. The sale is accepted. The games stay Tencent+Techland" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Tencent",
+  "samples": [
+    "TencentFamily+Techland.Sample.json"
+  ],
+  "specs": [
+    "TencentFamily+Techland.json"
+  ]
+}

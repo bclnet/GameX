@@ -1,0 +1,113 @@
+﻿{
+  "id": "Interplay+Black",
+  "name": "Black Isle Studios",
+  "studio": "Black Isle Studios",
+  "description": "",
+  "history": [
+    { "date": "1998", "event": "Founded as an Interplay division" },
+    { "date": "2003", "event": "Interplay closes the studio. The move is accepted. The games stay Interplay+Black" },
+    { "date": "2007", "event": "Interplay sells the Fallout IP to Bethesda. The studio was not sold" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Black_Isle_Studios",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Black.BlackArchive, GameX.Interplay"
+    },
+    "Fallout": {
+      "name": "Fallout",
+      "dnl": "https://store.steampowered.com/app/38400",
+      "date": "1997-09-30",
+      "searchBy": "AllDir",
+      "arcExt": ".dat",
+      "files": {
+        "key": [
+          "Steam:38400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 38400",
+          "Local:Fallout"
+        ]
+      }
+    },
+    "Fallout2": {
+      "name": "Fallout 2",
+      "dnl": "https://store.steampowered.com/app/38410",
+      "date": "1998-12-01",
+      "searchBy": "AllDir",
+      "arcExt": ".dat",
+      "files": {
+        "key": [
+          "Steam:38410",
+          "Gog:1440151285",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 38410",
+          "WinReg:GOG.com/Games/1440151285",
+          "Local:Fallout 2"
+        ]
+      },
+      "ignores": [
+        "unins000.dat"
+      ]
+    }
+  },
+  "P:T": {
+    "name": "Planescape: Torment",
+    "url": "https://en.wikipedia.org/wiki/Planescape:_Torment",
+    "date": "1999-12-10",
+    "engine": "Infinity",
+    "arcExt": ".key",
+    "files": {
+      "key": [
+        "Gog:1207658887",
+        "WinReg:GOG.com/Games/1207658887",
+        "Local:Planescape Torment"
+      ]
+    }
+  },
+  "ID": {
+    "name": "Icewind Dale",
+    "url": "https://en.wikipedia.org/wiki/Icewind_Dale",
+    "dnl": "https://store.steampowered.com/app/321800",
+    "date": "2000-06-29",
+    "engine": "Infinity",
+    "arcExt": ".key",
+    "dlc": {
+      "HoW": {
+        "name": "Heart of Winter",
+        "url": "https://en.wikipedia.org/wiki/Icewind_Dale:_Heart_of_Winter",
+        "date": "2001-02-21"
+      }
+    },
+    "files": {
+      "key": [
+        "Gog:1207658887",
+        "WinReg:GOG.com/Games/1207658887",
+        "Local:Icewind Dale",
+        "Steam:321800",
+        "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 321800"
+      ]
+    }
+  },
+  "ID2": {
+    "name": "Icewind Dale II",
+    "url": "https://en.wikipedia.org/wiki/Icewind_Dale_II",
+    "date": "2002-08-27",
+    "arcExt": ".x"
+  },
+  "BG:DA2": {
+    "name": "Baldur's Gate: Dark Alliance II",
+    "url": "https://en.wikipedia.org/wiki/Baldur%27s_Gate:_Dark_Alliance_II",
+    "date": "2004-01-20",
+    "engine": "Snowblind",
+    "arcExt": [
+      ".gob",
+      ".lmp"
+    ],
+    "files": {
+      "key": [
+        "Steam:1889930",
+        "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1889930",
+        "Gog:1745438757",
+        "WinReg:GOG.com/Games/1745438757",
+        "Local:Baldur's Gate - Dark Alliance II"
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+﻿{
+  "id": "Embracer+Warhorse",
+  "name": "Warhorse Studios",
+  "studio": "Warhorse Studios",
+  "description": "Warhorse Studios games. Kingdom Come: Deliverance uses CryEngine. Kingdom Come: Deliverance II uses CryEngine. The archive extension is .pak.",
+  "history": [
+    { "date": "2011-07-25", "event": "Founded by Daniel Vávra and Martin Klíma" },
+    { "date": "2019-02-13", "event": "Koch Media acquires Warhorse for €42.8 million. Koch Media is renamed Plaion in 2022. Plaion is part of Embracer. The sale is accepted. The games stay Embracer+Warhorse" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Warhorse_Studios",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Warhorse.WarhorseArchive, GameX.Embracer"
+    },
+    "KC:D": {
+      "name": "Kingdom Come: Deliverance",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Come:_Deliverance",
+      "date": "2018-02-13",
+      "dev": "Warhorse Studios",
+      "engine": "CryEngine",
+      "arcExt": ".pak",
+      "files": {
+        "key": [
+          "Steam:379430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 379430",
+          "Gog:1719198803",
+          "WinReg:GOG.com/Games/1719198803"
+        ]
+      }
+    },
+    "KC:D2": {
+      "name": "Kingdom Come: Deliverance II",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Come:_Deliverance_II",
+      "date": "2025-02-04",
+      "dev": "Warhorse Studios",
+      "engine": "CryEngine",
+      "arcExt": ".pak",
+      "files": {
+        "key": [
+          "Steam:1771300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1771300"
+        ]
+      }
+    },
+    "KC:U": {
+      "name": "Untitled Kingdom Come game",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Come_(series)",
+      "dev": "Warhorse Studios"
+    },
+    "ME:U": {
+      "name": "Untitled Middle-Earth game",
+      "dev": "Warhorse Studios"
+    }
+  }
+}

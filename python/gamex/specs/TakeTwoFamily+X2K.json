@@ -13,7 +13,7 @@
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.X2K.X2KArchive, GameX.X2K"
+      "archiveType": "GameX.X2K.X2KArchive, GameX.TakeTwo"
     },
     "M": {
       "name": "Mafia",

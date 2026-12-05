@@ -23,7 +23,7 @@
   },
   "games": {
     "*": {
-      "archiveType": "GameX.Bioware.BiowareArchive, GameX.Bioware"
+      "archiveType": "GameX.Bioware.BiowareArchive, GameX.EA"
     },
     "SS": {
       "name": "Shattered Steel",

@@ -1,0 +1,466 @@
+﻿{
+  "id": "Embracer+Crystal",
+  "name": "Crystal Dynamics",
+  "studio": "Crystal Dynamics",
+  "description": "Crystal Dynamics games. Gex .pak is a zip and .car is a Mode 2 disc.",
+  "history": [
+    { "date": "1992", "event": "Founded" },
+    { "date": "1998", "event": "Eidos acquires Crystal Dynamics" },
+    { "date": "2009", "event": "Square Enix acquires Eidos" },
+    { "date": "2022-08", "event": "Embracer acquires Crystal Dynamics from Square Enix. The sale is accepted. The games stay Embracer+Crystal" },
+    { "date": "2025-05", "event": "Embracer says this group will be renamed Fellowship Entertainment. That rename is a plan, not a completed sale" }
+  ],
+  "url": [
+    "https://en.wikipedia.org/wiki/Crystal_Dynamics",
+    "https://en.wikipedia.org/wiki/List_of_Crystal_Dynamics_games"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Crystal.CrystalArchive, GameX.Embracer"
+    },
+    "CnB": {
+      "name": "Crash 'n Burn",
+      "url": "https://en.wikipedia.org/wiki/Crash_'n_Burn_(1993_video_game)",
+      "date": "1993-01-01",
+      "tag": "Racing"
+    },
+    "TE": {
+      "name": "Total Eclipse",
+      "url": "https://en.wikipedia.org/wiki/Total_Eclipse_(1994_video_game)",
+      "date": "1994-01-01",
+      "tag": "Simulation"
+    },
+    "OWI": {
+      "name": "Off-World Interceptor",
+      "url": "https://en.wikipedia.org/wiki/Off-World_Interceptor",
+      "date": "1994-01-01",
+      "tag": "Shooter"
+    },
+    "SS": {
+      "name": "Samurai Shodown",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_(1993_video_game)",
+      "date": "1994-01-01",
+      "tag": "Fighting"
+    },
+    "Horde": {
+      "name": "The Horde",
+      "url": "https://en.wikipedia.org/wiki/The_Horde_(video_game)",
+      "date": "1994-01-01",
+      "tag": "Published, Toys for Bob"
+    },
+    "SC2": {
+      "name": "Star Control II",
+      "url": "https://en.wikipedia.org/wiki/Star_Control_II",
+      "date": "1994-01-01",
+      "tag": "Published, Toys for Bob",
+      "files": {
+        "key": [
+          "Steam:358920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 358920",
+          "Gog:1207658925",
+          "WinReg:GOG.com/Games/1207658925",
+          "Local:Star Control Classic"
+        ]
+      }
+    },
+    "SE": {
+      "name": "Solar Eclipse",
+      "url": "https://en.wikipedia.org/wiki/Solar_Eclipse_(video_game)",
+      "date": "1995-01-01",
+      "tag": "Shooter"
+    },
+    "SNJ95": {
+      "name": "Slam 'N Jam '95",
+      "url": "https://en.wikipedia.org/wiki/Slam_'N_Jam_'95",
+      "date": "1995-01-01",
+      "tag": "Published, Left Field Productions"
+    },
+    "Gex": {
+      "name": "Gex",
+      "url": "https://en.wikipedia.org/wiki/Gex_(video_game)",
+      "date": "1995-04-01",
+      "tag": "Platform",
+      "arcExt": [
+        ".pak",
+        ".car"
+      ],
+      "files": {
+        "key": [
+          "Steam:3183970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3183970",
+          "Gog:1417675066",
+          "WinReg:GOG.com/Games/1417675066",
+          "Local:Gex Trilogy"
+        ]
+      }
+    },
+    "SNJ96": {
+      "name": "Slam 'N Jam '96 Featuring Magic & Kareem",
+      "url": "https://en.wikipedia.org/wiki/Slam_'N_Jam_'96_Featuring_Magic_%26_Kareem",
+      "date": "1996-08-09",
+      "tag": "Published, Left Field Productions"
+    },
+    "3DBB": {
+      "name": "3D Baseball",
+      "url": "https://en.wikipedia.org/wiki/3D_Baseball",
+      "date": "1996-10-31",
+      "tag": "Sports"
+    },
+    "BD": {
+      "name": "Blazing Dragons",
+      "url": "https://en.wikipedia.org/wiki/Blazing_Dragons_(video_game)",
+      "date": "1996-10-31",
+      "tag": "Published, The Illusions Gaming Company"
+    },
+    "P1": {
+      "name": "Pandemonium",
+      "url": "https://en.wikipedia.org/wiki/Pandemonium_(video_game)",
+      "date": "1996-10-31",
+      "tag": "Published, Toys for Bob",
+      "files": {
+        "key": [
+          "Steam:243020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 243020",
+          "Gog:1207659054",
+          "WinReg:GOG.com/Games/1207659054",
+          "Local:Pandemonium"
+        ]
+      }
+    },
+    "LoK:BO": {
+      "name": "Blood Omen: Legacy of Kain",
+      "url": "https://en.wikipedia.org/wiki/Blood_Omen:_Legacy_of_Kain",
+      "date": "1996-11-15",
+      "tag": "Published, Silicon Knights",
+      "files": {
+        "key": [
+          "Gog:1837805079",
+          "WinReg:GOG.com/Games/1837805079"
+        ]
+      }
+    },
+    "P2": {
+      "name": "Pandemonium 2",
+      "url": "https://en.wikipedia.org/wiki/Pandemonium_2",
+      "date": "1997-09-30",
+      "tag": "Platform",
+      "files": {
+        "key": [
+          "Gog:1207659238",
+          "WinReg:GOG.com/Games/1207659238"
+        ]
+      }
+    },
+    "Gex:2": {
+      "name": "Gex: Enter the Gecko",
+      "url": "https://en.wikipedia.org/wiki/Gex:_Enter_the_Gecko",
+      "date": "1998-01-01",
+      "tag": "Platform",
+      "arcExt": [
+        ".pak",
+        ".car"
+      ],
+      "files": {
+        "key": [
+          "Steam:3183970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3183970",
+          "Gog:1417675066",
+          "WinReg:GOG.com/Games/1417675066",
+          "Local:Gex Trilogy"
+        ]
+      }
+    },
+    "Akuji": {
+      "name": "Akuji the Heartless",
+      "url": "https://en.wikipedia.org/wiki/Akuji_the_Heartless",
+      "date": "1998-12-31",
+      "tag": "Action"
+    },
+    "Gex:3": {
+      "name": "Gex 3: Deep Cover Gecko",
+      "url": "https://en.wikipedia.org/wiki/Gex_3:_Deep_Cover_Gecko",
+      "date": "1999-03-01",
+      "tag": "Platform",
+      "arcExt": [
+        ".pak",
+        ".car"
+      ],
+      "files": {
+        "key": [
+          "Steam:3183970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3183970",
+          "Gog:1417675066",
+          "WinReg:GOG.com/Games/1417675066",
+          "Local:Gex Trilogy"
+        ]
+      }
+    },
+    "LoK:SR": {
+      "name": "Legacy of Kain: Soul Reaver",
+      "url": "https://en.wikipedia.org/wiki/Legacy_of_Kain:_Soul_Reaver",
+      "date": "1999-08-16",
+      "tag": "Action",
+      "files": {
+        "key": [
+          "Steam:224920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 224920",
+          "Steam:2521380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2521380",
+          "Gog:1214553287",
+          "WinReg:GOG.com/Games/1214553287",
+          "Local:Legacy of Kain Soul Reaver",
+          "Local:Soul Reaver I-II"
+        ]
+      }
+    },
+    "WDW": {
+      "name": "Walt Disney World Quest: Magical Racing Tour",
+      "url": "https://en.wikipedia.org/wiki/Walt_Disney_World_Quest:_Magical_Racing_Tour",
+      "date": "2000-03-23",
+      "tag": "Racing"
+    },
+    "102D": {
+      "name": "102 Dalmatians: Puppies to the Rescue",
+      "url": "https://en.wikipedia.org/wiki/102_Dalmatians:_Puppies_to_the_Rescue",
+      "date": "2000-11-08",
+      "tag": "Platform"
+    },
+    "LoK:SR2": {
+      "name": "Soul Reaver 2",
+      "url": "https://en.wikipedia.org/wiki/Soul_Reaver_2",
+      "date": "2001-10-31",
+      "tag": "Action",
+      "files": {
+        "key": [
+          "Steam:224940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 224940",
+          "Steam:2521380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2521380",
+          "Gog:1207659063",
+          "WinReg:GOG.com/Games/1207659063",
+          "Gog:1214553287",
+          "WinReg:GOG.com/Games/1214553287",
+          "Local:Legacy of Kain Soul Reaver 2",
+          "Local:Soul Reaver I-II"
+        ]
+      }
+    },
+    "MDR": {
+      "name": "Mad Dash Racing",
+      "url": "https://en.wikipedia.org/wiki/Mad_Dash_Racing",
+      "date": "2001-11-14",
+      "tag": "Racing"
+    },
+    "LoK:BO2": {
+      "name": "Blood Omen 2",
+      "url": "https://en.wikipedia.org/wiki/Blood_Omen_2",
+      "date": "2002-03-21",
+      "tag": "Action",
+      "files": {
+        "key": [
+          "Steam:242960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 242960",
+          "Gog:1207659101",
+          "WinReg:GOG.com/Games/1207659101",
+          "Local:Blood Omen 2 Legacy of Kain"
+        ]
+      }
+    },
+    "LoK:D": {
+      "name": "Legacy of Kain: Defiance",
+      "url": "https://en.wikipedia.org/wiki/Legacy_of_Kain:_Defiance",
+      "date": "2003-11-11",
+      "tag": "Action",
+      "files": {
+        "key": [
+          "Steam:224300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 224300",
+          "Steam:3747730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3747730",
+          "Gog:1207659088",
+          "WinReg:GOG.com/Games/1207659088",
+          "Gog:1818228492",
+          "WinReg:GOG.com/Games/1818228492",
+          "Local:legacy_kain_defiance",
+          "Local:Legacy of Kain Defiance Remastered"
+        ]
+      }
+    },
+    "Whip": {
+      "name": "Whiplash",
+      "url": "https://en.wikipedia.org/wiki/Whiplash_(video_game)",
+      "date": "2003-11-18",
+      "tag": "Action"
+    },
+    "PSB": {
+      "name": "Project: Snowblind",
+      "url": "https://en.wikipedia.org/wiki/Project_Snowblind",
+      "date": "2005-02-22",
+      "tag": "Shooter",
+      "files": {
+        "key": [
+          "Steam:7010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7010",
+          "Local:Project Snowblind"
+        ]
+      }
+    },
+    "TR:L": {
+      "name": "Tomb Raider: Legend",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Legend",
+      "date": "2006-04-07",
+      "tag": "Action",
+      "files": {
+        "key": [
+          "Steam:7000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7000",
+          "Gog:1810841502",
+          "WinReg:GOG.com/Games/1810841502",
+          "Local:Tomb Raider Legend"
+        ]
+      }
+    },
+    "TR:A": {
+      "name": "Tomb Raider: Anniversary",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Anniversary",
+      "date": "2007-06-05",
+      "tag": "Action",
+      "files": {
+        "key": [
+          "Steam:8000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 8000",
+          "Gog:1202885143",
+          "WinReg:GOG.com/Games/1202885143",
+          "Local:Tomb Raider Anniversary"
+        ]
+      }
+    },
+    "TR:U": {
+      "name": "Tomb Raider: Underworld",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Underworld",
+      "date": "2008-11-18",
+      "tag": "Action",
+      "files": {
+        "key": [
+          "Steam:8140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 8140",
+          "Gog:1900745791",
+          "WinReg:GOG.com/Games/1900745791",
+          "Local:Tomb Raider Underworld"
+        ]
+      }
+    },
+    "LC:GoL": {
+      "name": "Lara Croft and the Guardian of Light",
+      "url": "https://en.wikipedia.org/wiki/Lara_Croft_and_the_Guardian_of_Light",
+      "date": "2010-08-18",
+      "tag": "Action",
+      "files": {
+        "key": [
+          "Steam:35130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 35130",
+          "Gog:1963606710",
+          "WinReg:GOG.com/Games/1963606710",
+          "Local:Lara Croft and the Guardian of Light"
+        ]
+      }
+    },
+    "TR:2013": {
+      "name": "Tomb Raider",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider_(2013_video_game)",
+      "date": "2013-03-05",
+      "tag": "Action-adventure",
+      "files": {
+        "key": [
+          "Steam:203160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 203160",
+          "Gog:1724969043",
+          "WinReg:GOG.com/Games/1724969043",
+          "Local:Tomb Raider"
+        ]
+      }
+    },
+    "LC:ToO": {
+      "name": "Lara Croft and the Temple of Osiris",
+      "url": "https://en.wikipedia.org/wiki/Lara_Croft_and_the_Temple_of_Osiris",
+      "date": "2014-12-09",
+      "tag": "Action",
+      "files": {
+        "key": [
+          "Steam:289690",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 289690",
+          "Gog:1680301192",
+          "WinReg:GOG.com/Games/1680301192",
+          "Local:Lara Croft and the Temple of Osiris"
+        ]
+      }
+    },
+    "LC:RR": {
+      "name": "Lara Croft: Relic Run",
+      "url": "https://en.wikipedia.org/wiki/Lara_Croft:_Relic_Run",
+      "date": "2015-05-28",
+      "tag": "Endless runner"
+    },
+    "TR:R": {
+      "name": "Rise of the Tomb Raider",
+      "url": "https://en.wikipedia.org/wiki/Rise_of_the_Tomb_Raider",
+      "date": "2015-11-10",
+      "tag": "Action-adventure",
+      "files": {
+        "key": [
+          "Steam:391220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 391220",
+          "Gog:1926077727",
+          "WinReg:GOG.com/Games/1926077727",
+          "Local:Rise of the Tomb Raider"
+        ]
+      }
+    },
+    "TR:S": {
+      "name": "Shadow of the Tomb Raider",
+      "url": "https://en.wikipedia.org/wiki/Shadow_of_the_Tomb_Raider",
+      "date": "2018-09-14",
+      "tag": "Action-adventure",
+      "files": {
+        "key": [
+          "Steam:750920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 750920",
+          "Gog:1356518037",
+          "WinReg:GOG.com/Games/1356518037",
+          "Local:Shadow of the Tomb Raider"
+        ]
+      }
+    },
+    "Avengers": {
+      "name": "Marvel's Avengers",
+      "url": "https://en.wikipedia.org/wiki/Avengers_(2020_video_game)",
+      "date": "2020-09-04",
+      "tag": "Action",
+      "files": {
+        "key": [
+          "Steam:997070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 997070",
+          "Local:Marvels Avengers"
+        ]
+      }
+    },
+    "TR:TBA": {
+      "name": "Tomb Raider: Legacy of Atlantis",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider",
+      "dnl": "https://store.steampowered.com/app/3558670",
+      "tag": "TBA",
+      "date": "2027-02-12",
+      "files": {
+        "key": [
+          "Steam:3558670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3558670"
+        ]
+      }
+    },
+    "PDark": {
+      "name": "Perfect Dark",
+      "url": "https://en.wikipedia.org/wiki/Perfect_Dark_(cancelled_video_game)",
+      "tag": "Cancelled"
+    }
+  }
+}

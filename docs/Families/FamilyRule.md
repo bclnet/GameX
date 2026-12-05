@@ -8,15 +8,15 @@ A studio name that starts with a digit is not a legal code id. Prefix `X`. 2K is
 
 ## What a sale does
 
-A sale moves the studio into the buyer's family. Bring that sale to the owner. Ask before changing the family id, the games, or the configs. That includes EA, Microsoft, Sony, and Take-Two. Wait for a yes. Until then the family id stays, and the games stay with it.
+A sale moves the studio into the buyer's family. Bring that sale to the owner. Ask before changing the family id, the games, or the configs. That includes EA, Microsoft, Sony, Take-Two, and a holding company. Embracer is the example. Wait for a yes. Until then the family id stays, and the games stay with it.
 
-A holding group does not become a family. Embracer is the example, and Embracer is not a family. Crystal stays Crystal after Embracer bought it. Record the sale in `history`. Do not create an Embracer family. Ask before moving one of its studios into some other buyer.
+A holding company is asked the same way. The yes is recorded. The children are Embracer+Beamdog, Embracer+Crystal, Embracer+Volition, Embracer+Warhorse, and Embracer+X4A. Record the sale in `history`.
 
 Criterion Software made RenderWare. EA bought Criterion on 2004-10-19. Criterion stays `RenderWare`. The format family is `RenderWare`, not Criterion.
 
 `history` on the family spec is the record of those sales. The C#, Python, and Rust loaders do not read it. It is there so the next session can see the buyer before asking.
 
-Closing a studio is not a sale. Record it. Leave the family where it is.
+Closing a studio is not a sale to a new buyer. The games stay with the last owner. Ask before moving them. Interplay+Black is the accepted case.
 
 A minority stake is not a sale. Record it. Leave the studio where it is.
 
@@ -30,17 +30,17 @@ The same id may also stay in a second family. One row is the publisher. The othe
 
 `files.key` stays on the row whose library holds that install. An `Archive` key looks under `E:\ArchiveLibrary\{family}`, so the same file name on the second family is a different folder. A store id for a remaster that uses another engine stays on the publisher row. The Definitive Edition Steam ids for GTA III, Vice City, and San Andreas stay on `Rockstar`. The RenderWare row for GTA III names the developer DMA Design. The Rockstar row still names War Drum Studios, the studio on the Definitive Edition.
 
-Do not invent a family that only dumps a publisher's whole catalog. EA and Xbox keep their own lists. A studio they own moves into that buyer only after a yes. A holding group such as Embracer is not a family.
+Do not invent a family that only dumps a publisher's whole catalog. EA and Xbox keep their own lists. A studio they own moves into that buyer only after a yes. A holding company is asked the same way.
 
 ## How the tree already does this
 
-These sales are accepted as splits of the buyer. Activision+ is IW, Blizzard, Treyarch, Sledgehammer, Raven, and Beenox. ZeniMax+ is ID, Arkane, and Bethesda. WB+ includes Monolith. Sega+ includes Creative Assembly. EA+ is BioWare, Bullfrog, Origin, Mythic, DICE, Maxis, Respawn, and Codemasters. Sony+ is Insomniac, Naughty Dog, Guerrilla, Sucker Punch, Santa Monica, and Bungie. TakeTwo+ is X2K, Rockstar, and Firaxis. Crystal stays Crystal because Embracer is a holding group. The forward rule is still: ask, then wait for a yes.
+These sales are accepted as splits of the buyer. Activision+ is IW, Blizzard, Treyarch, Sledgehammer, Raven, and Beenox. ZeniMax+ is ID, Arkane, and Bethesda. WB+ includes Monolith. Sega+ includes Creative Assembly. EA+ is BioWare, Bullfrog, Origin, Mythic, DICE, Maxis, Respawn, and Codemasters. Sony+ is Insomniac, Naughty Dog, Guerrilla, Sucker Punch, Santa Monica, and Bungie. TakeTwo+ is X2K, Rockstar, and Firaxis. One-studio parents are Interplay+Black, Disney+Lucas, Kadokawa+FromSoftware, Nacon+Cyanide, and Tencent+Techland. Embracer+ is Beamdog, Crystal, Volition, Warhorse, and X4A. Bohemia, Frictional, Frontier, HoYoverse, IO, Larian, Paradox, and Remedy have not been moved. The forward rule is still: ask, then wait for a yes. A holding company is included in that ask.
 
 `Xbox` is Xbox Game Studios. Its list includes that division's games and the studios Microsoft bought that do not already have a family. The MonoGame games stay in that list. `WB` is Turbine. It is not every Warner game.
 
 `RenderWare` lists the seven Rockstar titles that Wikipedia's RenderWare category also lists. The category has 179 pages. The rest are not filed yet. The readers for `.dff`, `.txd`, `.col`, `.ifp`, `.img`, `.dir`, `.ide`, `.ipl`, `.scm`, and `.gxt` are still to do, in `GameX.RenderWare`. `GameX.Rockstar` stays the empty stub.
 
-`Paradox`, `IO`, `Remedy`, `HoYoverse`, `X4A`, and `Warhorse` have not moved. `X4A` is 4A Games, under the digit rule above. X4A and Warhorse stay themselves because Embracer is a holding group. Ask before moving one of those studios. Kingdom Come: Deliverance and Kingdom Come: Deliverance II are also in `Crytek`, with `dev` set, because they use CryEngine. Their store keys stay on the Warhorse rows.
+`Paradox`, `IO`, `Remedy`, and `HoYoverse` have not moved. `X4A` is still 4A Games under the digit rule, now the child id `Embracer+X4A`. Kingdom Come: Deliverance and Kingdom Come: Deliverance II are also in `Crytek`, with `dev` set, because they use CryEngine. Their store keys stay on the Warhorse rows.
 
 ## Where files come from
 
@@ -82,4 +82,4 @@ The twenty EA pages from this pass, and the titles that were never unique, are l
 
 ## Asking
 
-When `history` gains a sale, name the studio, the buyer, the date, and the family the studio would move into. Ask before changing the family id, the games, or the configs. That includes EA, Microsoft, Sony, and Take-Two. A holding group still does not become a family. Wait for a yes.
+When `history` gains a sale, name the studio, the buyer, the date, and the family the studio would move into. Ask before changing the family id, the games, or the configs. That includes EA, Microsoft, Sony, Take-Two, and a holding company. Wait for a yes.

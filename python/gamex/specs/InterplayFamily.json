@@ -1,0 +1,18 @@
+﻿{
+  "id": "Interplay",
+  "name": "Interplay Entertainment",
+  "studio": "Interplay Entertainment",
+  "description": "Interplay Entertainment. Black Isle Studios is Interplay+Black.",
+  "history": [
+    { "date": "1983-10", "event": "Founded as Interplay Productions" },
+    { "date": "1998", "event": "Black Isle Studios is founded as an Interplay division. The move is accepted. The games stay Interplay+Black" },
+    { "date": "2003", "event": "Interplay closes Black Isle Studios. The games stay Interplay+Black" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Interplay_Entertainment",
+  "samples": [
+    "InterplayFamily+Black.Sample.json"
+  ],
+  "specs": [
+    "InterplayFamily+Black.json"
+  ]
+}

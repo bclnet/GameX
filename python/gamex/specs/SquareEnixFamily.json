@@ -11,7 +11,7 @@
     {"date": "2003-04-01", "event": "Square and Enix merge. Enix is the surviving company. The merger is this family, not a move into another family, so the id stays SquareEnix"},
     {"date": "2005-09", "event": "Square Enix acquires Taito. Taito stays a future studio, so those games stay out and the id stays SquareEnix"},
     {"date": "2009-04", "event": "Square Enix acquires Eidos. Crystal Dynamics, Eidos, and IO stay their own families, so the id stays SquareEnix"},
-    {"date": "2022-08", "event": "Embracer acquires Crystal Dynamics, Eidos-Montréal, and Square Enix Montréal from Square Enix. Embracer is a holding group, and those studios are not this family, so the id stays SquareEnix"}
+    {"date": "2022-08", "event": "Embracer acquires Crystal Dynamics, Eidos-Montréal, and Square Enix Montréal from Square Enix. Those studios are not this family, so the id stays SquareEnix"}
   ],
   "url": "https://en.wikipedia.org/wiki/Square_Enix",
   "samples": [

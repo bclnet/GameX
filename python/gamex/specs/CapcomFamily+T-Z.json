@@ -159,7 +159,7 @@
     "Turok:DH": {
       "name": "Turok",
       "dev": "Iguana Entertainment;Nightdive Studios",
-      "url": "https://store.steampowered.com/app/405820",
+      "dnl": "https://store.steampowered.com/app/405820",
       "date": "December 17, 2015",
       "files": {
         "key": [
@@ -187,10 +187,8 @@
     },
     "UMVC3": {
       "name": "Ultimate Marvel vs. Capcom 3",
-      "url": [
-        "https://store.steampowered.com/app/357190",
-        "https://en.wikipedia.org/wiki/Ultimate_Marvel_vs._Capcom_3"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Ultimate_Marvel_vs._Capcom_3",
+      "dnl": "https://store.steampowered.com/app/357190",
       "date": "November 15, 2011",
       "engine": "MT:2",
       "arcExt": ".?",
@@ -205,10 +203,8 @@
     },
     "UmbrellaCorps": {
       "name": "Umbrella Corps",
-      "url": [
-        "https://store.steampowered.com/app/390340",
-        "https://en.wikipedia.org/wiki/Umbrella_Corps"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Umbrella_Corps",
+      "dnl": "https://store.steampowered.com/app/390340",
       "date": "June 21, 2016",
       "arcExt": ".?",
       "files": {

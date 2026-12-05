@@ -27,7 +27,7 @@
     "CO": {
       "name": "Champions Online",
       "date": "2009-09-01",
-      "url": "https://store.steampowered.com/app/9880",
+      "dnl": "https://store.steampowered.com/app/9880",
       "arcExt": ".hogg",
       "status": "open;read",
       "files": {
@@ -42,7 +42,7 @@
     "STO": {
       "name": "Star Trek Online",
       "date": "2010-02-02",
-      "url": "https://store.steampowered.com/app/9900",
+      "dnl": "https://store.steampowered.com/app/9900",
       "arcExt": ".hogg",
       "status": "open;read",
       "files": {
@@ -57,7 +57,7 @@
     "NVW": {
       "name": "Neverwinter",
       "date": "2013-12-05",
-      "url": "https://store.steampowered.com/app/109600",
+      "dnl": "https://store.steampowered.com/app/109600",
       "arcExt": ".hogg",
       "status": "open;read",
       "files": {

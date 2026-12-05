@@ -105,10 +105,8 @@
     },
     "LW": {
       "name": "LostWinds",
-      "url": [
-        "https://store.steampowered.com/app/447780",
-        "https://en.wikipedia.org/wiki/LostWinds"
-      ],
+      "url": "https://en.wikipedia.org/wiki/LostWinds",
+      "dnl": "https://store.steampowered.com/app/447780",
       "date": "2008-05-12",
       "arc": "game:/**/*.ovl",
       "files": {
@@ -122,10 +120,8 @@
     },
     "LW2": {
       "name": "LostWinds 2: Winter of the Melodias",
-      "url": [
-        "https://store.steampowered.com/app/447800",
-        "https://en.wikipedia.org/wiki/LostWinds_2:_Winter_of_the_Melodias"
-      ],
+      "url": "https://en.wikipedia.org/wiki/LostWinds_2:_Winter_of_the_Melodias",
+      "dnl": "https://store.steampowered.com/app/447800",
       "date": "2009-10-09",
       "arc": "game:/**/*.ovl",
       "files": {
@@ -171,19 +167,15 @@
     },
     "ED": {
       "name": "Elite: Dangerous",
-      "url": [
-        "https://store.steampowered.com/app/359320",
-        "https://en.wikipedia.org/wiki/Elite_Dangerous"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Elite_Dangerous",
+      "dnl": "https://store.steampowered.com/app/359320",
       "date": "2014-12-16",
       "arc": "game:/**/*.ovl",
       "dlcs": {
         "Odyssey": {
           "name": "Elite Dangerous: Odyssey",
-          "url": [
-            "https://store.steampowered.com/app/1336350",
-            "https://en.wikipedia.org/wiki/Elite_Dangerous#Odyssey_expansion"
-          ],
+          "url": "https://en.wikipedia.org/wiki/Elite_Dangerous#Odyssey_expansion",
+          "dnl": "https://store.steampowered.com/app/1336350",
           "date": "2021-05-19",
           "path": "elite-dangerous-odyssey-64"
         }
@@ -214,10 +206,8 @@
     },
     "PC": {
       "name": "Planet Coaster",
-      "url": [
-        "https://store.steampowered.com/app/493340",
-        "https://en.wikipedia.org/wiki/Planet_Coaster"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Planet_Coaster",
+      "dnl": "https://store.steampowered.com/app/493340",
       "date": "2016-11-17",
       "files": {
         "key": [
@@ -234,10 +224,8 @@
     },
     "JW": {
       "name": "Jurassic World Evolution",
-      "url": [
-        "https://store.steampowered.com/app/648350",
-        "https://en.wikipedia.org/wiki/Jurassic_World_Evolution"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Jurassic_World_Evolution",
+      "dnl": "https://store.steampowered.com/app/648350",
       "date": "2018-06-12",
       "files": {
         "key": [
@@ -253,10 +241,8 @@
     },
     "PZ": {
       "name": "Planet Zoo",
-      "url": [
-        "https://store.steampowered.com/app/703080",
-        "https://en.wikipedia.org/wiki/Planet_Zoo"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Planet_Zoo",
+      "dnl": "https://store.steampowered.com/app/703080",
       "date": "2019-11-05",
       "files": {
         "key": [
@@ -273,10 +259,8 @@
     },
     "JW2": {
       "name": "Jurassic World Evolution 2",
-      "url": [
-        "https://store.steampowered.com/app/1244460",
-        "https://en.wikipedia.org/wiki/Jurassic_World_Evolution_2"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Jurassic_World_Evolution_2",
+      "dnl": "https://store.steampowered.com/app/1244460",
       "date": "2021-11-09",
       "files": {
         "key": [
@@ -292,10 +276,8 @@
     },
     "F1:22": {
       "name": "F1 Manager 2022",
-      "url": [
-        "https://store.steampowered.com/app/1708520",
-        "https://en.wikipedia.org/wiki/F1_Manager_2022"
-      ],
+      "url": "https://en.wikipedia.org/wiki/F1_Manager_2022",
+      "dnl": "https://store.steampowered.com/app/1708520",
       "date": "2022-08-30",
       "files": {
         "key": [
@@ -308,10 +290,8 @@
     },
     "W4K:CG": {
       "name": "Warhammer 40,000: Chaos Gate - Daemonhunters",
-      "url": [
-        "https://store.steampowered.com/app/1611910",
-        "https://en.wikipedia.org/wiki/Warhammer_40,000:_Chaos_Gate_-_Daemonhunters"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Warhammer_40,000:_Chaos_Gate_-_Daemonhunters",
+      "dnl": "https://store.steampowered.com/app/1611910",
       "date": "2022-11-23",
       "tag": "dev:complex games",
       "files": {
@@ -324,10 +304,8 @@
     },
     "F1:23": {
       "name": "F1 Manager 2023",
-      "url": [
-        "https://store.steampowered.com/app/2287220",
-        "https://en.wikipedia.org/wiki/F1_Manager_2023"
-      ],
+      "url": "https://en.wikipedia.org/wiki/F1_Manager_2023",
+      "dnl": "https://store.steampowered.com/app/2287220",
       "date": "2023-07-31",
       "files": {
         "key": [

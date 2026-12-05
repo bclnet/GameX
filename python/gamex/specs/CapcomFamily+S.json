@@ -184,10 +184,8 @@
     },
     "SF:30AC": {
       "name": "Street Fighter 30th Anniversary Collection",
-      "url": [
-        "https://store.steampowered.com/app/586200",
-        "https://en.wikipedia.org/wiki/Street_Fighter_30th_Anniversary_Collection"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Street_Fighter_30th_Anniversary_Collection",
+      "dnl": "https://store.steampowered.com/app/586200",
       "date": "May 29, 2018",
       "arcExt": ".?",
       "files": {
@@ -341,10 +339,8 @@
     },
     "SF5": {
       "name": "Street Fighter V",
-      "url": [
-        "https://store.steampowered.com/app/310950",
-        "https://en.wikipedia.org/wiki/Street_Fighter_V"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Street_Fighter_V",
+      "dnl": "https://store.steampowered.com/app/310950",
       "date": "February 16, 2016",
       "arcExt": ".?",
       "files": {
@@ -423,10 +419,8 @@
     },
     "Strider": {
       "name": "Strider (2014 video game)",
-      "url": [
-        "https://store.steampowered.com/app/235210",
-        "https://en.wikipedia.org/wiki/Strider_(2014_video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Strider_(2014_video_game)",
+      "dnl": "https://store.steampowered.com/app/235210",
       "date": "February 18, 2014",
       "arcExt": ".?",
       "files": {

@@ -32,7 +32,7 @@
     "HL": {
       "name": "Half-Life",
       "url": "https://en.wikipedia.org/wiki/Half-Life_(video_game)",
-      "dls": "https://store.steampowered.com/app/70/HalfLife/",
+      "dnl": "https://store.steampowered.com/app/70/HalfLife/",
       "date": "1998-11-19",
       "tags": "HalfLife",
       "path": [
@@ -51,7 +51,7 @@
     "TF": {
       "name": "Team Fortress Classic",
       "url": "https://en.wikipedia.org/wiki/Team_Fortress_Classic",
-      "dls": "https://store.steampowered.com/app/20/Team_Fortress_Classic/",
+      "dnl": "https://store.steampowered.com/app/20/Team_Fortress_Classic/",
       "date": "1999-04-07",
       "tags": "TeamFortress",
       "path": "tfc",
@@ -67,7 +67,7 @@
     "HL:OF": {
       "name": "Half-Life: Opposing Force",
       "url": "https://en.wikipedia.org/wiki/Half-Life:_Opposing_Force",
-      "dls": "https://store.steampowered.com/app/50/HalfLife_Opposing_Force/",
+      "dnl": "https://store.steampowered.com/app/50/HalfLife_Opposing_Force/",
       "date": "1999-11-19",
       "tags": "HalfLife",
       "path": [
@@ -86,7 +86,7 @@
     "Ricochet": {
       "name": "Ricochet",
       "url": "https://developer.valvesoftware.com/wiki/Ricochet",
-      "dls": "https://store.steampowered.com/app/60/Ricochet/",
+      "dnl": "https://store.steampowered.com/app/60/Ricochet/",
       "date": "2000-11-01",
       "tags": "",
       "path": "ricochet",
@@ -102,7 +102,7 @@
     "CS": {
       "name": "Counter-Strike",
       "url": "https://en.wikipedia.org/wiki/Counter-Strike_(video_game)",
-      "dls": "https://store.steampowered.com/app/10/CounterStrike/",
+      "dnl": "https://store.steampowered.com/app/10/CounterStrike/",
       "date": "2000-11-09",
       "tags": "CounterStrike",
       "path": "cstrike",
@@ -118,7 +118,7 @@
     "DM": {
       "name": "Deathmatch Classic",
       "url": "https://developer.valvesoftware.com/wiki/Deathmatch_Classic",
-      "dls": "https://store.steampowered.com/app/40/Deathmatch_Classic/",
+      "dnl": "https://store.steampowered.com/app/40/Deathmatch_Classic/",
       "date": "2001-06-07",
       "tags": "HalfLife",
       "path": "dmc",
@@ -134,7 +134,7 @@
     "HL:BS": {
       "name": "Half-Life: Blue Shift",
       "url": "https://en.wikipedia.org/wiki/Half-Life:_Blue_Shift",
-      "dls": "https://store.steampowered.com/app/130/HalfLife_Blue_Shift/",
+      "dnl": "https://store.steampowered.com/app/130/HalfLife_Blue_Shift/",
       "date": "2001-06-12",
       "tags": "HalfLife",
       "path": "bshift",
@@ -150,7 +150,7 @@
     "DOD": {
       "name": "Day of Defeat",
       "url": "https://en.wikipedia.org/wiki/Day_of_Defeat",
-      "dls": "https://store.steampowered.com/app/30/Day_of_Defeat/",
+      "dnl": "https://store.steampowered.com/app/30/Day_of_Defeat/",
       "date": "2003-05-01",
       "tags": "DayOfDefeat",
       "path": "dod",
@@ -166,7 +166,7 @@
     "CS:CZ": {
       "name": "Counter-Strike: Condition Zero",
       "url": "https://en.wikipedia.org/wiki/Counter-Strike:_Condition_Zero",
-      "dls": "https://store.steampowered.com/app/80/CounterStrike_Condition_Zero/",
+      "dnl": "https://store.steampowered.com/app/80/CounterStrike_Condition_Zero/",
       "date": "2004-05-23",
       "tags": "CounterStrike",
       "path": "czero",
@@ -186,7 +186,7 @@
     "CS:Src": {
       "name": "Counter-Strike: Source",
       "url": "https://en.wikipedia.org/wiki/Counter-Strike:_Source",
-      "dls": "https://store.steampowered.com/app/240/CounterStrike_Source/",
+      "dnl": "https://store.steampowered.com/app/240/CounterStrike_Source/",
       "date": "2004-10-07",
       "tags": "CounterStrike",
       "path": [
@@ -206,7 +206,7 @@
     "HL:Src": {
       "name": "Half-Life: Source",
       "url": "https://developer.valvesoftware.com/wiki/Half-Life:_Source",
-      "dls": "https://store.steampowered.com/app/280/HalfLife_Source/",
+      "dnl": "https://store.steampowered.com/app/280/HalfLife_Source/",
       "date": "2004-11-16",
       "tags": "HalfLife",
       "path": [
@@ -225,7 +225,7 @@
     "HL2": {
       "name": "Half-Life 2",
       "url": "https://en.wikipedia.org/wiki/Half-Life_2",
-      "dls": "https://store.steampowered.com/app/220/HalfLife_2/",
+      "dnl": "https://store.steampowered.com/app/220/HalfLife_2/",
       "date": "2004-11-16",
       "tags": "HalfLife2",
       "path": [
@@ -244,7 +244,7 @@
     "HL2:DM": {
       "name": "Half-Life 2: Deathmatch",
       "url": "https://en.wikipedia.org/wiki/Half-Life_2:_Deathmatch",
-      "dls": "https://store.steampowered.com/app/320/HalfLife_2_Deathmatch/",
+      "dnl": "https://store.steampowered.com/app/320/HalfLife_2_Deathmatch/",
       "date": "2004-12-01",
       "tags": "HalfLife2",
       "path": [
@@ -264,7 +264,7 @@
     "DOD:Src": {
       "name": "Day of Defeat: Source",
       "url": "https://en.wikipedia.org/wiki/Day_of_Defeat:_Source",
-      "dls": "https://store.steampowered.com/app/300/Day_of_Defeat_Source/",
+      "dnl": "https://store.steampowered.com/app/300/Day_of_Defeat_Source/",
       "date": "2005-09-26",
       "tags": "DayOfDefeat",
       "path": [
@@ -284,7 +284,7 @@
     "HL2:LC": {
       "name": "Half-Life 2: Lost Coast",
       "url": "https://en.wikipedia.org/wiki/Half-Life_2:_Lost_Coast",
-      "dls": "https://store.steampowered.com/app/340/HalfLife_2_Lost_Coast/",
+      "dnl": "https://store.steampowered.com/app/340/HalfLife_2_Lost_Coast/",
       "date": "2005-10-27",
       "tags": "HalfLife",
       "path": [
@@ -304,7 +304,7 @@
     "HL:DM:Src": {
       "name": "Half-Life Deathmatch: Source",
       "url": "https://en.wikipedia.org/wiki/Half-Life_Deathmatch:_Source",
-      "dls": "https://store.steampowered.com/app/360/HalfLife_Deathmatch_Source/",
+      "dnl": "https://store.steampowered.com/app/360/HalfLife_Deathmatch_Source/",
       "date": "2006-05-01",
       "tags": "HalfLife",
       "path": [
@@ -324,7 +324,7 @@
     "HL2:E1": {
       "name": "Half-Life 2: Episode One",
       "url": "https://en.wikipedia.org/wiki/Half-Life_2:_Episode_One",
-      "dls": "https://store.steampowered.com/app/380/HalfLife_2_Episode_One/",
+      "dnl": "https://store.steampowered.com/app/380/HalfLife_2_Episode_One/",
       "date": "2006-06-01",
       "tags": "HalfLife2",
       "path": [
@@ -344,7 +344,7 @@
     "HL2:E2": {
       "name": "Half-Life 2: Episode Two",
       "url": "https://en.wikipedia.org/wiki/Half-Life_2:_Episode_Two",
-      "dls": "https://store.steampowered.com/app/420/HalfLife_2_Episode_Two/",
+      "dnl": "https://store.steampowered.com/app/420/HalfLife_2_Episode_Two/",
       "date": "2007-10-10",
       "tags": "HalfLife2",
       "path": [
@@ -363,7 +363,7 @@
     "Portal": {
       "name": "Portal",
       "url": "https://en.wikipedia.org/wiki/Portal_(video_game)",
-      "dls": "https://store.steampowered.com/app/400/Portal/",
+      "dnl": "https://store.steampowered.com/app/400/Portal/",
       "date": "2007-10-10",
       "tags": "Portal",
       "path": [
@@ -382,7 +382,7 @@
     "TF2": {
       "name": "Team Fortress 2",
       "url": "https://en.wikipedia.org/wiki/Team_Fortress_2",
-      "dls": "https://store.steampowered.com/app/440/Team_Fortress_2/",
+      "dnl": "https://store.steampowered.com/app/440/Team_Fortress_2/",
       "date": "2007-10-10",
       "tags": "TeamFortress",
       "path": [
@@ -401,7 +401,7 @@
     "L4D": {
       "name": "Left 4 Dead",
       "url": "https://en.wikipedia.org/wiki/Left_4_Dead",
-      "dls": "https://store.steampowered.com/app/500/Left_4_Dead/",
+      "dnl": "https://store.steampowered.com/app/500/Left_4_Dead/",
       "date": "2008-11-17",
       "tags": "Left4Dead",
       "path": [
@@ -421,7 +421,7 @@
     "L4D2": {
       "name": "Left 4 Dead 2",
       "url": "https://en.wikipedia.org/wiki/Left_4_Dead_2",
-      "dls": "https://store.steampowered.com/app/550/Left_4_Dead_2/",
+      "dnl": "https://store.steampowered.com/app/550/Left_4_Dead_2/",
       "date": "2009-11-17",
       "tags": "Left4Dead",
       "path": [
@@ -453,14 +453,16 @@
     "AlienSwarm": {
       "name": "Alien Swarm",
       "url": "https://en.wikipedia.org/wiki/Alien_Swarm",
-      "dls": "https://store.steampowered.com/app/630/Alien_Swarm/",
+      "dnl": "https://store.steampowered.com/app/630/Alien_Swarm/",
       "date": "2010-07-19",
       "tags": "AlienSwarm",
       "files": {
         "key": [
           "Steam:550",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 550",
-          "Local:Left 4 Dead 2"
+          "Local:Left 4 Dead 2",
+          "Steam:630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 630"
         ]
       },
       "status": "open;read"
@@ -468,7 +470,7 @@
     "Portal2": {
       "name": "Portal 2",
       "url": "https://en.wikipedia.org/wiki/Portal_2",
-      "dls": "https://store.steampowered.com/app/620/Portal_2/",
+      "dnl": "https://store.steampowered.com/app/620/Portal_2/",
       "date": "2011-04-18",
       "tags": "Portal",
       "path": [
@@ -503,7 +505,7 @@
         "https://en.wikipedia.org/wiki/Counter-Strike_2",
         "https://en.wikipedia.org/wiki/Counter-Strike:_Global_Offensive"
       ],
-      "dls": "https://store.steampowered.com/app/730/CounterStrike_2/",
+      "dnl": "https://store.steampowered.com/app/730/CounterStrike_2/",
       "date": "2012-08-21",
       "tags": "CounterStrike",
       "path": [
@@ -522,7 +524,7 @@
     "D2": {
       "name": "Dota 2",
       "url": "https://en.wikipedia.org/wiki/Dota_2",
-      "dls": "https://store.steampowered.com/app/570/Dota_2/",
+      "dnl": "https://store.steampowered.com/app/570/Dota_2/",
       "date": "2013-07-09",
       "tags": "Dota",
       "path": [
@@ -646,7 +648,7 @@
     "CS:NZ": {
       "name": "Counter-Strike Nexon",
       "url": "https://en.wikipedia.org/wiki/Counter-Strike_Nexon",
-      "dls": "https://store.steampowered.com/app/273110/CounterStrike_Nexon/",
+      "dnl": "https://store.steampowered.com/app/273110/CounterStrike_Nexon/",
       "date": "2014-10-04",
       "tags": "CounterStrike",
       "files": {
@@ -662,7 +664,7 @@
     "TheLab:RR": {
       "name": "The Lab: Robot Repair",
       "url": "https://en.wikipedia.org/wiki/The_Lab_(video_game)",
-      "dls": "https://store.steampowered.com/app/450390/The_Lab/",
+      "dnl": "https://store.steampowered.com/app/450390/The_Lab/",
       "date": "2016-05-05",
       "tags": "VR",
       "path": [
@@ -683,7 +685,7 @@
     "TheLab:SS": {
       "name": "The Lab: Secret Shop",
       "url": "https://en.wikipedia.org/wiki/The_Lab_(video_game)",
-      "dls": "https://store.steampowered.com/app/450390/The_Lab/",
+      "dnl": "https://store.steampowered.com/app/450390/The_Lab/",
       "date": "2016-05-05",
       "engine": "Unity",
       "tags": "VR",
@@ -701,7 +703,7 @@
     "TheLab:TL": {
       "name": "The Lab: The Lab",
       "url": "https://en.wikipedia.org/wiki/The_Lab_(video_game)",
-      "dls": "https://store.steampowered.com/app/450390/The_Lab/",
+      "dnl": "https://store.steampowered.com/app/450390/The_Lab/",
       "date": "2016-05-05",
       "engine": "Unity",
       "tags": "VR",
@@ -719,7 +721,7 @@
     "Artifact": {
       "name": "Artifact",
       "url": "https://en.wikipedia.org/wiki/Artifact_(video_game)",
-      "dls": "https://store.steampowered.com/app/583950/Artifact/",
+      "dnl": "https://store.steampowered.com/app/583950/Artifact/",
       "date": "2018-11-28",
       "tags": "Dota",
       "path": [
@@ -739,7 +741,7 @@
     "DU": {
       "name": "Dota Underlords",
       "url": "https://en.wikipedia.org/wiki/Dota_Underlords",
-      "dls": "https://store.steampowered.com/app/1046930/Dota_Underlords/",
+      "dnl": "https://store.steampowered.com/app/1046930/Dota_Underlords/",
       "date": "2020-02-25",
       "tags": "Dota",
       "path": [
@@ -760,7 +762,7 @@
     "HL:A": {
       "name": "Half-Life: Alyx",
       "url": "https://en.wikipedia.org/wiki/Half-Life:_Alyx",
-      "dls": "https://store.steampowered.com/app/546560/HalfLife_Alyx/",
+      "dnl": "https://store.steampowered.com/app/546560/HalfLife_Alyx/",
       "date": "2020-03-23",
       "tags": "HalfLife VR",
       "path": [
@@ -781,7 +783,7 @@
   "ArtifactF": {
     "name": "Artifact Foundry",
     "url": "https://en.wikipedia.org/wiki/Artifact_(video_game)",
-    "dls": "https://store.steampowered.com/app/1269260/Artifact_Foundry/",
+    "dnl": "https://store.steampowered.com/app/1269260/Artifact_Foundry/",
     "date": "2021-03-04",
     "tags": "Dota",
     "path": [
@@ -801,7 +803,7 @@
   "Aperture:DJ": {
     "name": "Aperture Desk Job",
     "url": "https://en.wikipedia.org/wiki/Aperture_Desk_Job",
-    "dls": "https://store.steampowered.com/app/1902490/Aperture_Desk_Job/",
+    "dnl": "https://store.steampowered.com/app/1902490/Aperture_Desk_Job/",
     "date": "2022-03-01",
     "tags": "",
     "path": [
@@ -821,7 +823,7 @@
   "Deadlock": {
     "name": "Deadlock (future)",
     "url": "https://en.wikipedia.org/wiki/Deadlock_(video_game)",
-    "dls": "https://store.steampowered.com/app/1422450/Deadlock/",
+    "dnl": "https://store.steampowered.com/app/1422450/Deadlock/",
     "tags": "",
     "path": [
       "core"
@@ -854,7 +856,7 @@
   "GarrysMod": {
     "name": "Garry's Mod",
     "url": "https://en.wikipedia.org/wiki/Garry%27s_Mod",
-    "dls": "https://store.steampowered.com/app/4000/Garrys_Mod/",
+    "dnl": "https://store.steampowered.com/app/4000/Garrys_Mod/",
     "date": "2006-11-29",
     "path": [
       "platform",
@@ -878,7 +880,7 @@
   "Aperture:HL": {
     "name": "Aperture Hand Lab",
     "url": "https://en.wikipedia.org/wiki/Aperture_Hand_Lab",
-    "dls": "https://store.steampowered.com/app/868020/Aperture_Hand_Lab/",
+    "dnl": "https://store.steampowered.com/app/868020/Aperture_Hand_Lab/",
     "date": "2019-06-25",
     "engine": "Unity",
     "tags": "VR",

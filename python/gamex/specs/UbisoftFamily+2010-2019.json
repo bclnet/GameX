@@ -1520,10 +1520,8 @@
     },
     "ACOrigins": {
       "name": "Assassin's Creed Origins",
-      "url": [
-        "https://store.steampowered.com/app/582160",
-        "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Origins"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Origins",
+      "dnl": "https://store.steampowered.com/app/582160",
       "date": "October 27, 2017",
       "files": {
         "key": [
@@ -1701,7 +1699,7 @@
     "Intruder:S": {
       "name": "Intruder",
       "dev": "Superboss Games",
-      "url": "https://store.steampowered.com/app/518150",
+      "dnl": "https://store.steampowered.com/app/518150",
       "date": "March 1, 2019",
       "files": {
         "key": [

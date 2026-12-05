@@ -139,7 +139,7 @@
     },
     "MM2": {
       "name": "Memento Mori 2: Guardians of Immortality",
-      "url": "https://store.steampowered.com/app/237970/Memento_Mori_2/",
+      "dnl": "https://store.steampowered.com/app/237970/Memento_Mori_2/",
       "date": "June 15, 2012"
     },
     "CC:GM": {
@@ -249,7 +249,7 @@
     "AG:R": {
       "name": "Argo",
       "dev": "RocRac",
-      "url": "https://store.steampowered.com/app/2562000",
+      "dnl": "https://store.steampowered.com/app/2562000",
       "date": "November 1, 2023",
       "files": {
         "key": [

@@ -41,10 +41,8 @@
     },
     "Okami:HD": {
       "name": "Ōkami HD",
-      "url": [
-        "https://store.steampowered.com/app/587620",
-        "https://en.wikipedia.org/wiki/%C5%8Ckami_HD"
-      ],
+      "url": "https://en.wikipedia.org/wiki/%C5%8Ckami_HD",
+      "dnl": "https://store.steampowered.com/app/587620",
       "date": "October 30, 2012",
       "arcExt": ".?",
       "files": {
@@ -104,10 +102,8 @@
     },
     "O:W": {
       "name": "Onimusha: Warlords",
-      "url": [
-        "https://store.steampowered.com/app/761600",
-        "https://en.wikipedia.org/wiki/Onimusha:_Warlords"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Onimusha:_Warlords",
+      "dnl": "https://store.steampowered.com/app/761600",
       "date": "January 25, 2001",
       "arcExt": ".?",
       "files": {
@@ -300,10 +296,8 @@
     },
     "RememberMe": {
       "name": "Remember Me",
-      "url": [
-        "https://store.steampowered.com/app/228300",
-        "https://en.wikipedia.org/wiki/Remember_Me_(video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Remember_Me_(video_game)",
+      "dnl": "https://store.steampowered.com/app/228300",
       "date": "June 3, 2013",
       "arcExt": ".?",
       "files": {
@@ -317,10 +311,8 @@
     },
     "RE": {
       "name": "Resident Evil",
-      "url": [
-        "https://store.steampowered.com/app/304240",
-        "https://en.wikipedia.org/wiki/Resident_Evil_(1996_video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Resident_Evil_(1996_video_game)",
+      "dnl": "https://store.steampowered.com/app/304240",
       "date": "March 22, 1996",
       "editions": {
         "+": {
@@ -344,10 +336,8 @@
     },
     "RE2": {
       "name": "Resident Evil 2",
-      "url": [
-        "https://store.steampowered.com/app/883710",
-        "https://en.wikipedia.org/wiki/Resident_Evil_2"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Resident_Evil_2",
+      "dnl": "https://store.steampowered.com/app/883710",
       "date": "January 21, 1998",
       "engine": "RE",
       "arcExt": ".?",
@@ -379,10 +369,8 @@
     },
     "RE3": {
       "name": "Resident Evil 3",
-      "url": [
-        "https://store.steampowered.com/app/952060",
-        "https://en.wikipedia.org/wiki/Resident_Evil_3_(2020_video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Resident_Evil_3_(2020_video_game)",
+      "dnl": "https://store.steampowered.com/app/952060",
       "date": "April 3, 2020",
       "engine": "RE",
       "resource": "RE3_PC_Release",
@@ -400,10 +388,8 @@
     },
     "RE4": {
       "name": "Resident Evil 4",
-      "url": [
-        "https://store.steampowered.com/app/254700",
-        "https://en.wikipedia.org/wiki/Resident_Evil_4"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Resident_Evil_4",
+      "dnl": "https://store.steampowered.com/app/254700",
       "date": "January 11, 2005",
       "engine": "RE",
       "resource": "RE4_PC_Release",
@@ -439,10 +425,8 @@
     },
     "RE5": {
       "name": "Resident Evil 5",
-      "url": [
-        "https://store.steampowered.com/app/21690",
-        "https://en.wikipedia.org/wiki/Resident_Evil_5"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Resident_Evil_5",
+      "dnl": "https://store.steampowered.com/app/21690",
       "date": "March 5, 2009",
       "editions": {
         "G": {
@@ -463,10 +447,8 @@
     },
     "RE6": {
       "name": "Resident Evil 6",
-      "url": [
-        "https://store.steampowered.com/app/221040",
-        "https://en.wikipedia.org/wiki/Resident_Evil_6"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Resident_Evil_6",
+      "dnl": "https://store.steampowered.com/app/221040",
       "date": "October 2, 2012",
       "engine": "MT:2",
       "arcExt": ".?",
@@ -481,10 +463,8 @@
     },
     "RE7": {
       "name": "Resident Evil 7: Biohazard",
-      "url": [
-        "https://store.steampowered.com/app/418370",
-        "https://en.wikipedia.org/wiki/Resident_Evil_7:_Biohazard"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Resident_Evil_7:_Biohazard",
+      "dnl": "https://store.steampowered.com/app/418370",
       "date": "January 24, 2017",
       "arcExt": ".?",
       "files": {
@@ -573,10 +553,8 @@
     },
     "RE:R": {
       "name": "Resident Evil: Revelations",
-      "url": [
-        "https://store.steampowered.com/app/222480",
-        "https://en.wikipedia.org/wiki/Resident_Evil:_Revelations"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Resident_Evil:_Revelations",
+      "dnl": "https://store.steampowered.com/app/222480",
       "date": "January 26, 2012",
       "engine": "MT:2",
       "arcExt": ".?",
@@ -591,10 +569,8 @@
     },
     "RE:R2": {
       "name": "Resident Evil: Revelations 2",
-      "url": [
-        "https://store.steampowered.com/app/287290",
-        "https://en.wikipedia.org/wiki/Resident_Evil:_Revelations_2"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Resident_Evil:_Revelations_2",
+      "dnl": "https://store.steampowered.com/app/287290",
       "date": "February 24, 2015",
       "engine": "MT:2",
       "arcExt": ".?",
@@ -641,10 +617,8 @@
     },
     "RE:V": {
       "name": "Resident Evil Village",
-      "url": [
-        "https://store.steampowered.com/app/1196590",
-        "https://en.wikipedia.org/wiki/Resident_Evil_Village"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Resident_Evil_Village",
+      "dnl": "https://store.steampowered.com/app/1196590",
       "date": "May 7, 2021",
       "arcExt": ".?",
       "files": {
@@ -658,10 +632,8 @@
     },
     "REZ": {
       "name": "Resident Evil Zero",
-      "url": [
-        "https://store.steampowered.com/app/339340",
-        "https://en.wikipedia.org/wiki/Resident_Evil_Zero"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Resident_Evil_Zero",
+      "dnl": "https://store.steampowered.com/app/339340",
       "date": "November 12, 2002",
       "editions": {
         "+": {

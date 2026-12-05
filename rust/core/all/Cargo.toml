@@ -39,6 +39,7 @@ gamex-mythic = { path = "../../families/mythic" }
 gamex-nintendo = { path = "../../families/nintendo" }
 gamex-origin = { path = "../../families/origin" }
 gamex-red = { path = "../../families/red" }
+gamex-renderware = { path = "../../families/renderware" }
 gamex-resource = { path = "../../core/resource" }
 gamex-rockstar = { path = "../../families/rockstar" }
 gamex-ubisoft = { path = "../../families/ubisoft" }

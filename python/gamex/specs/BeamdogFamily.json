@@ -80,10 +80,8 @@
     },
     "ID:EE": {
       "name": "Icewind Dale: Enhanced Edition",
-      "url": [
-        "https://en.wikipedia.org/wiki/Icewind_Dale",
-        "https://store.steampowered.com/app/321800"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Icewind_Dale",
+      "dnl": "https://store.steampowered.com/app/321800",
       "date": "2014-10-30",
       "engine": "Infinity",
       "arcExt": ".key",
@@ -100,10 +98,8 @@
     },
     "P:TEE": {
       "name": "Planescape: Torment Enhanced Edition",
-      "url": [
-        "https://en.wikipedia.org/wiki/Planescape:_Torment#Enhanced_Edition",
-        "https://store.steampowered.com/app/466300"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Planescape:_Torment#Enhanced_Edition",
+      "dnl": "https://store.steampowered.com/app/466300",
       "date": "2017-04-11",
       "engine": "Infinity",
       "arcExt": ".key",

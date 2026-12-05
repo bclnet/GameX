@@ -28,7 +28,7 @@
     },
     "UE1": {
       "name": "Unreal",
-      "url": "https://oldgamesdownload.com/unreal",
+      "dnl": "https://oldgamesdownload.com/unreal",
       "date": "1998-01-01",
       "arcExt": [
         ".unr",
@@ -51,7 +51,7 @@
     },
     "TWoT": {
       "name": "The Wheel of Time",
-      "url": "https://www.gog.com/en/game/the_wheel_of_time",
+      "dnl": "https://www.gog.com/en/game/the_wheel_of_time",
       "date": "1999-11-15",
       "arcExt": ".upk",
       "files": {
@@ -65,7 +65,7 @@
     },
     "DeusEx": {
       "name": "Deus Ex™ GOTY Edition",
-      "url": "https://www.gog.com/en/game/deus_ex",
+      "dnl": "https://www.gog.com/en/game/deus_ex",
       "date": "2000-06-22",
       "arcExt": ".upk",
       "files": {
@@ -79,7 +79,7 @@
     },
     "DeusEx:MD": {
       "name": "Deus Ex: Mankind Divided",
-      "url": "https://www.gog.com/en/game/deus_ex_mankind_divided",
+      "dnl": "https://www.gog.com/en/game/deus_ex_mankind_divided",
       "date": "2016-08-23",
       "arcExt": ".upk",
       "files": {
@@ -95,7 +95,7 @@
     },
     "DeusEx2:IW": {
       "name": "Deus Ex 2: Invisible War",
-      "url": "https://www.gog.com/en/game/deus_ex_invisible_war",
+      "dnl": "https://www.gog.com/en/game/deus_ex_invisible_war",
       "date": "2003-12-02",
       "arcExt": ".upk",
       "files": {
@@ -109,7 +109,7 @@
     },
     "DeusEx:HR": {
       "name": "Deus Ex: Human Revolution - Director's Cut",
-      "url": "https://www.gog.com/en/game/deus_ex_human_revolution_directors_cut",
+      "dnl": "https://www.gog.com/en/game/deus_ex_human_revolution_directors_cut",
       "date": "2013-10-25",
       "arcExt": ".upk",
       "files": {
@@ -123,7 +123,7 @@
     },
     "Rune": {
       "name": "Rune",
-      "url": "https://www.gog.com/en/game/rune_classic",
+      "dnl": "https://www.gog.com/en/game/rune_classic",
       "date": "2000-11-18",
       "arcExt": ".upk",
       "files": {
@@ -137,7 +137,7 @@
     },
     "Undying": {
       "name": "Clive Barker's Undying",
-      "url": "https://www.gog.com/en/game/clive_barkers_undying",
+      "dnl": "https://www.gog.com/en/game/clive_barkers_undying",
       "date": "2001-02-19",
       "arcExt": ".upk",
       "files": {
@@ -154,12 +154,12 @@
     },
     "UT2K": {
       "name": "Unreal Tournament 2003",
-      "url": "https://oldgamesdownload.com/unreal-tournament-2003/",
+      "dnl": "https://oldgamesdownload.com/unreal-tournament-2003/",
       "arcExt": ".upk"
     },
     "UE2": {
       "name": "Unreal II: The Awakening",
-      "url": "https://store.steampowered.com/app/13200/Unreal_2_The_Awakening/",
+      "dnl": "https://store.steampowered.com/app/13200/Unreal_2_The_Awakening/",
       "date": "2003-02-03",
       "arcExt": ".upk"
     },
@@ -168,7 +168,7 @@
     },
     "BioShock": {
       "name": "BioShock",
-      "url": "https://store.steampowered.com/app/7670",
+      "dnl": "https://store.steampowered.com/app/7670",
       "arc": "game:/*.(bsm:u)#BioShock",
       "path": [
         "Maps",
@@ -185,7 +185,7 @@
     },
     "BioShockR": {
       "name": "BioShock Remastered",
-      "url": "https://store.steampowered.com/app/409710",
+      "dnl": "https://store.steampowered.com/app/409710",
       "arcExt": ".upk",
       "files": {
         "key": [
@@ -198,7 +198,7 @@
     },
     "BioShock2": {
       "name": "BioShock 2",
-      "url": "https://store.steampowered.com/app/8850",
+      "dnl": "https://store.steampowered.com/app/8850",
       "arcExt": ".upk",
       "files": {
         "key": [
@@ -211,7 +211,7 @@
     },
     "BioShock2R": {
       "name": "BioShock 2 Remastered",
-      "url": "https://store.steampowered.com/app/409720",
+      "dnl": "https://store.steampowered.com/app/409720",
       "arcExt": ".upk",
       "files": {
         "key": [
@@ -224,7 +224,7 @@
     },
     "BioShock:Inf": {
       "name": "BioShock Infinite",
-      "url": "https://store.steampowered.com/app/8870",
+      "dnl": "https://store.steampowered.com/app/8870",
       "arcExt": ".upk",
       "files": {
         "key": [

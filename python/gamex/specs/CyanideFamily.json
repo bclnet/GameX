@@ -18,7 +18,7 @@
     },
     "TC": {
       "name": "The Council",
-      "url": [
+      "dnl": [
         "https://store.steampowered.com/app/287630",
         "https://www.gog.com/en/game/the_council"
       ],
@@ -41,7 +41,7 @@
     },
     "Werewolf:TA": {
       "name": "Werewolf: The Apocalypse - Earthblood",
-      "url": "https://store.steampowered.com/app/679110",
+      "dnl": "https://store.steampowered.com/app/679110",
       "date": "2022-02-07",
       "arcExt": ".arc",
       "files": {

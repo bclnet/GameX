@@ -18,7 +18,7 @@
     },
     "Fallout": {
       "name": "Fallout",
-      "url": "https://store.steampowered.com/app/38400",
+      "dnl": "https://store.steampowered.com/app/38400",
       "date": "1997-09-30",
       "searchBy": "AllDir",
       "arcExt": ".dat",
@@ -32,7 +32,7 @@
     },
     "Fallout2": {
       "name": "Fallout 2",
-      "url": "https://store.steampowered.com/app/38410",
+      "dnl": "https://store.steampowered.com/app/38410",
       "date": "1998-12-01",
       "searchBy": "AllDir",
       "arcExt": ".dat",
@@ -66,10 +66,8 @@
   },
   "ID": {
     "name": "Icewind Dale",
-    "url": [
-      "https://en.wikipedia.org/wiki/Icewind_Dale",
-      "https://store.steampowered.com/app/321800"
-    ],
+    "url": "https://en.wikipedia.org/wiki/Icewind_Dale",
+    "dnl": "https://store.steampowered.com/app/321800",
     "date": "2000-06-29",
     "engine": "Infinity",
     "arcExt": ".key",
@@ -84,7 +82,9 @@
       "key": [
         "Gog:1207658887",
         "WinReg:GOG.com/Games/1207658887",
-        "Local:Icewind Dale"
+        "Local:Icewind Dale",
+        "Steam:321800",
+        "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 321800"
       ]
     }
   },

@@ -18,7 +18,7 @@
     },
     "AmongUs": {
       "name": "Among Us",
-      "url": "https://store.steampowered.com/app/945360",
+      "dnl": "https://store.steampowered.com/app/945360",
       "files": {
         "key": [
           "Steam:945360",
@@ -30,7 +30,7 @@
     },
     "Cities": {
       "name": "Cities: Skylines",
-      "url": "https://store.steampowered.com/app/255710",
+      "dnl": "https://store.steampowered.com/app/255710",
       "files": {
         "key": [
           "Steam:255710",
@@ -42,7 +42,7 @@
     },
     "Tabletop": {
       "name": "Tabletop Simulator",
-      "url": "https://store.steampowered.com/app/286160",
+      "dnl": "https://store.steampowered.com/app/286160",
       "files": {
         "key": [
           "Steam:286160",
@@ -54,7 +54,7 @@
     },
     "UBoat": {
       "name": "Destroyer: The U-Boat Hunter",
-      "url": "https://store.steampowered.com/app/1272010",
+      "dnl": "https://store.steampowered.com/app/1272010",
       "files": {
         "key": [
           "Steam:1272010",
@@ -68,7 +68,7 @@
     },
     "7D2D": {
       "name": "7 Days to Die",
-      "url": "https://store.steampowered.com/app/251570",
+      "dnl": "https://store.steampowered.com/app/251570",
       "files": {
         "key": [
           "Steam:251570",

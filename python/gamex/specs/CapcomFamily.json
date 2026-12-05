@@ -38,7 +38,7 @@
     },
     "CAS": {
       "name": "Capcom Arcade Stadium",
-      "url": "https://store.steampowered.com/app/1515950",
+      "dnl": "https://store.steampowered.com/app/1515950",
       "date": "May 24, 2021",
       "engine": "RE",
       "resource": "CAS_PC_Release",
@@ -59,7 +59,7 @@
     },
     "Fighting:C": {
       "name": "Capcom Fighting Collection",
-      "url": "https://store.steampowered.com/app/1685750",
+      "dnl": "https://store.steampowered.com/app/1685750",
       "date": "Jun 23, 2022",
       "engine": "MT:2",
       "searchBy": "AllDir",
@@ -75,7 +75,7 @@
     },
     "GnG:R": {
       "name": "Ghosts 'n Goblins Resurrection",
-      "url": "https://store.steampowered.com/app/1375400",
+      "dnl": "https://store.steampowered.com/app/1375400",
       "date": "May 31, 2021",
       "engine": "RE",
       "resource": "GGR_PC_Release",
@@ -90,7 +90,7 @@
     },
     "MM:LC": {
       "name": "Mega Man Legacy Collection",
-      "url": "https://store.steampowered.com/app/363440",
+      "dnl": "https://store.steampowered.com/app/363440",
       "date": "Aug 24, 2015",
       "key": "P091uWEdwe4lI6StDNMNlkodPGvJ38bL3HW6t3BCMYdFi83FXKu7k0NsHP8caDKS",
       "engine": "Zip",
@@ -105,7 +105,7 @@
     },
     "MM:LC2": {
       "name": "Mega Man Legacy Collection 2",
-      "url": "https://store.steampowered.com/app/495050",
+      "dnl": "https://store.steampowered.com/app/495050",
       "date": "Aug 8, 2017",
       "key": "NEED",
       "engine": "Zip",
@@ -120,7 +120,7 @@
     },
     "MM:XD": {
       "name": "Mega Man X DiVE",
-      "url": "https://store.steampowered.com/app/1582620",
+      "dnl": "https://store.steampowered.com/app/1582620",
       "date": "Aug 8, 2017",
       "engine": "Unity",
       "arcExt": ".assets",
@@ -135,7 +135,7 @@
     },
     "MMZX:LC": {
       "name": "Mega Man Zero/ZX Legacy Collection",
-      "url": "https://store.steampowered.com/app/999020",
+      "dnl": "https://store.steampowered.com/app/999020",
       "date": "Feb 25, 2020",
       "engine": "MT:2",
       "searchBy": "AllDir",
@@ -152,7 +152,7 @@
     },
     "MHR": {
       "name": "Monster Hunter Rise",
-      "url": "https://store.steampowered.com/app/1446780",
+      "dnl": "https://store.steampowered.com/app/1446780",
       "date": "Jan 12, 2022",
       "engine": "RE",
       "resource": "MHR_PC_Release",
@@ -168,7 +168,7 @@
     "MH:S2": {
       "name": "Monster Hunter Stories 2: Wings of Ruin",
       "engine": "MT:2",
-      "url": "https://store.steampowered.com/app/1277400",
+      "dnl": "https://store.steampowered.com/app/1277400",
       "date": "Jul 8, 2021",
       "searchBy": "AllDir",
       "arcExt": ".arc",
@@ -185,7 +185,7 @@
     "PWAA:T": {
       "name": "Phoenix Wright: Ace Attorney Trilogy",
       "engine": "Unity",
-      "url": "https://store.steampowered.com/app/787480",
+      "dnl": "https://store.steampowered.com/app/787480",
       "date": "Apr 9, 2019",
       "arcExt": ".assets",
       "files": {
@@ -199,7 +199,7 @@
     },
     "RDR2": {
       "name": "Red Dead Redemption 2",
-      "url": "https://store.steampowered.com/app/1174180",
+      "dnl": "https://store.steampowered.com/app/1174180",
       "date": "Dec 5, 2019",
       "files": {
         "key": [
@@ -212,7 +212,7 @@
     },
     "RER": {
       "name": "Resident Evil Resistance",
-      "url": "https://store.steampowered.com/app/952070",
+      "dnl": "https://store.steampowered.com/app/952070",
       "files": {
         "key": [
           "Steam:952070",
@@ -224,7 +224,7 @@
     },
     "RE:RV": {
       "name": "Resident Evil Re:Verse",
-      "url": "https://store.steampowered.com/app/1236300",
+      "dnl": "https://store.steampowered.com/app/1236300",
       "date": "Oct 27, 2022",
       "files": {
         "key": [
@@ -237,7 +237,7 @@
     },
     "Disney:AC": {
       "name": "The Disney Afternoon Collection",
-      "url": "https://store.steampowered.com/app/525040",
+      "dnl": "https://store.steampowered.com/app/525040",
       "date": "Apr 18, 2017",
       "arcExt": [
         ".pie",
@@ -254,7 +254,7 @@
     },
     "TGAA:C": {
       "name": "The Great Ace Attorney Chronicles",
-      "url": "https://store.steampowered.com/app/1158850",
+      "dnl": "https://store.steampowered.com/app/1158850",
       "date": "Jul 26, 2021",
       "engine": "MT:2",
       "path": "archive",
@@ -270,7 +270,7 @@
     },
     "USF4": {
       "name": "Ultra Street Fighter IV",
-      "url": "https://store.steampowered.com/app/45760",
+      "dnl": "https://store.steampowered.com/app/45760",
       "date": "Aug 7, 2014",
       "files": {
         "key": [

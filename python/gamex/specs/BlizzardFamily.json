@@ -50,7 +50,7 @@
     },
     "SC": {
       "name": "StarCraft",
-      "url": "https://us.shop.battle.net/en-us/product/starcraft",
+      "dnl": "https://us.shop.battle.net/en-us/product/starcraft",
       "date": "1998-03-31",
       "tags": "TBD",
       "editions": {
@@ -75,7 +75,7 @@
     },
     "D2R": {
       "name": "Diablo II: Resurrected",
-      "url": "https://us.shop.battle.net/en-us/product/diablo_ii_resurrected",
+      "dnl": "https://us.shop.battle.net/en-us/product/diablo_ii_resurrected",
       "date": "2000-06-29",
       "tags": "TBD",
       "editions": {
@@ -96,7 +96,7 @@
     },
     "W3": {
       "name": "Warcraft III: Reign of Chaos",
-      "url": "https://us.shop.battle.net/en-us/product/warcraft-iii-reforged",
+      "dnl": "https://us.shop.battle.net/en-us/product/warcraft-iii-reforged",
       "date": "2002-07-03",
       "tags": "TBD",
       "editions": {
@@ -120,7 +120,7 @@
     },
     "WOW": {
       "name": "World of Warcraft",
-      "url": "https://us.shop.battle.net/en-us/family/world-of-warcraft",
+      "dnl": "https://us.shop.battle.net/en-us/family/world-of-warcraft",
       "date": "2004-11-23",
       "tags": "TBD",
       "editions": {
@@ -153,7 +153,7 @@
     },
     "WOWC": {
       "name": "World of Warcraft: Classic",
-      "url": "https://us.shop.battle.net/en-us/family/world-of-warcraft-classic",
+      "dnl": "https://us.shop.battle.net/en-us/family/world-of-warcraft-classic",
       "editions": {
         "wow_classic": {
           "name": "WoW Classic"
@@ -184,7 +184,7 @@
     },
     "SC2": {
       "name": "StarCraft II: Wings of Liberty",
-      "url": "https://us.shop.battle.net/en-us/product/starcraft-ii",
+      "dnl": "https://us.shop.battle.net/en-us/product/starcraft-ii",
       "date": "2010-07-27",
       "tags": "",
       "editions": {
@@ -208,7 +208,7 @@
     },
     "D3": {
       "name": "Diablo III",
-      "url": "https://us.shop.battle.net/en-us/product/diablo-iii",
+      "dnl": "https://us.shop.battle.net/en-us/product/diablo-iii",
       "date": "2012-05-15",
       "tags": "",
       "editions": {
@@ -232,7 +232,7 @@
     },
     "HOTS": {
       "name": "Heroes of the Storm",
-      "url": "https://us.shop.battle.net/en-us/family/heroes-of-the-storm",
+      "dnl": "https://us.shop.battle.net/en-us/family/heroes-of-the-storm",
       "date": "2013-11-05",
       "tags": "",
       "editions": {
@@ -253,7 +253,7 @@
     },
     "HS": {
       "name": "Hearthstone",
-      "url": "https://us.shop.battle.net/en-us/family/hearthstone",
+      "dnl": "https://us.shop.battle.net/en-us/family/hearthstone",
       "date": "2014-03-11",
       "tags": "",
       "editions": {
@@ -271,7 +271,7 @@
     },
     "OW": {
       "name": "Overwatch",
-      "url": "https://us.shop.battle.net/en-us/family/overwatch",
+      "dnl": "https://us.shop.battle.net/en-us/family/overwatch",
       "date": "2016-05-24",
       "editions": {
         "pro": {
@@ -287,7 +287,7 @@
     },
     "CB": {
       "name": "Crash Bandicoot™ 4: It's About Time",
-      "url": "https://us.shop.battle.net/en-us/family/crash-bandicoot-4",
+      "dnl": "https://us.shop.battle.net/en-us/family/crash-bandicoot-4",
       "date": "2020-10-02",
       "editions": {
         "wlby": {
@@ -327,7 +327,7 @@
     },
     "OW2": {
       "name": "Overwatch 2",
-      "url": "https://us.shop.battle.net/en-us/product/overwatch",
+      "dnl": "https://us.shop.battle.net/en-us/product/overwatch",
       "date": "2022-10-04",
       "tags": "",
       "editions": {

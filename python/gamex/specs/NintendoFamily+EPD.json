@@ -8,7 +8,7 @@
     "Z:TFH": {
       "name": "The Legend of Zelda: Tri Force Heroes",
       "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Tri_Force_Heroes",
-      "dls": "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%203DS%20(Decrypted)/Legend%20of%20Zelda%2C%20The%20-%20Tri%20Force%20Heroes%20%28USA%29%20%28En%2CFr%2CEs%29.zip",
+      "dnl": "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%203DS%20(Decrypted)/Legend%20of%20Zelda%2C%20The%20-%20Tri%20Force%20Heroes%20%28USA%29%20%28En%2CFr%2CEs%29.zip",
       "date": "2015-10-22",
       "form": "Console",
       "files": {
@@ -21,19 +21,17 @@
     "AC:AF": {
       "name": "Animal Crossing: Amiibo Festival",
       "url": "https://en.wikipedia.org/wiki/Animal_Crossing:_Amiibo_Festival",
-      "dls": "https://myrient.erista.me/files/Internet%20Archive/teamgt19/nintendo-wii-u-usa-full-set-wua-format-embedded-dlc-updates/Animal%20Crossing%20-%20amiibo%20Festival%20%28USA%29.wua",
+      "dnl": "https://myrient.erista.me/files/Internet%20Archive/teamgt19/nintendo-wii-u-usa-full-set-wua-format-embedded-dlc-updates/Animal%20Crossing%20-%20amiibo%20Festival%20%28USA%29.wua",
       "date": "2015-11-13",
       "form": "Console",
       "files": {
-        "key": [
-          "Archive:Animal Crossing - amiibo Festival (USA).wua#xxx"
-        ]
+        "key": "Archive:Animal Crossing - amiibo Festival (USA).wua#xxx"
       }
     },
     "SFZ": {
       "name": "Star Fox Zero",
       "url": "https://en.wikipedia.org/wiki/Star_Fox_Zero",
-      "dls": [
+      "dnl": [
         "https://myrient.erista.me/files/Internet%20Archive/teamgt19/nintendo-wii-u-usa-full-set-wua-format-embedded-dlc-updates/Star%20Fox%20Zero%20%28USA%29%20%28v16%29.wua",
         "https://myrient.erista.me/files/Internet%20Archive/archiver_2020/wii-u-retail-nus-usa/Star%20Fox%20Zero%20%5B00050000101B0400%5D.7z"
       ],
@@ -41,14 +39,15 @@
       "form": "Console",
       "files": {
         "key": [
-          "Archive:Star Fox Zero (USA) (v16).wua#xxx"
+          "Archive:Star Fox Zero (USA) (v16).wua#xxx",
+          "Archive:Star Fox Zero [00050000101B0400].7z"
         ]
       }
     },
     "SFG": {
       "name": "Star Fox Guard",
       "url": "https://en.wikipedia.org/wiki/Star_Fox_Guard",
-      "dls": [
+      "dnl": [
         "https://myrient.erista.me/files/Internet%20Archive/teamgt19/nintendo-wii-u-usa-full-set-wua-format-embedded-dlc-updates/Star%20Fox%20Guard%20%28USA%29%20%28v16%29.wua",
         "https://myrient.erista.me/files/Internet%20Archive/archiver_2020/wii-u-retail-nus-usa/Star%20Fox%20Guard%20%5B00050000101BEC00%5D.7z"
       ],
@@ -56,7 +55,8 @@
       "form": "Console",
       "files": {
         "key": [
-          "Archive:Star Fox Guard (USA) (v16).wua#xxx"
+          "Archive:Star Fox Guard (USA) (v16).wua#xxx",
+          "Archive:Star Fox Guard [00050000101BEC00].7z"
         ]
       }
     },
@@ -99,7 +99,7 @@
     "Z:BotW": {
       "name": "The Legend of Zelda: Breath of the Wild",
       "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Breath_of_the_Wild",
-      "dls": [
+      "dnl": [
         "https://myrient.erista.me/files/Internet%20Archive/teamgt19/nintendo-wii-u-usa-full-set-wua-format-embedded-dlc-updates/The%20Legend%20of%20Zelda%20-%20Breath%20of%20the%20Wild%20%28USA%29%20%28DLC%29%20%28v208%29.wua",
         "https://myrient.erista.me/files/Internet%20Archive/archiver_2020/wii-u-retail-nus-usa/The%20Legend%20of%20Zelda%20Breath%20of%20the%20Wild%20%5B00050000101C9400%5D.7z"
       ],
@@ -115,7 +115,7 @@
     "MK8D": {
       "name": "Mario Kart 8 Deluxe",
       "url": "https://en.wikipedia.org/wiki/Mario_Kart_8#Mario_Kart_8_Deluxe",
-      "dls": [
+      "dnl": [
         "https://myrient.erista.me/files/Internet%20Archive/teamgt19/nintendo-wii-u-usa-full-set-wua-format-embedded-dlc-updates/MARIO%20KART%208%20%28USA%29%20%28DLC%29%20%28v81%29.wua",
         "https://myrient.erista.me/files/Internet%20Archive/archiver_2020/wii-u-retail-nus-usa/MARIO%20KART%208%20%5B000500001010EC00%5D.7z"
       ],
@@ -123,7 +123,8 @@
       "form": "Console",
       "files": {
         "key": [
-          "Archive:MARIO KART 8 (USA) (DLC) (v81).wua#xxx"
+          "Archive:MARIO KART 8 (USA) (DLC) (v81).wua#xxx",
+          "Archive:MARIO KART 8 [000500001010EC00].7z"
         ]
       }
     },
@@ -160,7 +161,7 @@
     "CaptainToad:TT": {
       "name": "Captain Toad: Treasure Tracker",
       "url": "https://en.wikipedia.org/wiki/Captain_Toad:_Treasure_Tracker",
-      "dls": [
+      "dnl": [
         "https://myrient.erista.me/files/Internet%20Archive/teamgt19/nintendo-wii-u-usa-full-set-wua-format-embedded-dlc-updates/Captain%20Toad%20Treasure%20Tracker%20%28USA%29%20%28v16%29.wua",
         "https://myrient.erista.me/files/Internet%20Archive/archiver_2020/wii-u-retail-nus-usa/Captain%20Toad%20Treasure%20Tracker%20%5B0005000010180600%5D.7z"
       ],
@@ -168,7 +169,8 @@
       "form": "Console",
       "files": {
         "key": [
-          "Archive:Captain Toad Treasure Tracker (USA) (v16).wua#xxx"
+          "Archive:Captain Toad Treasure Tracker (USA) (v16).wua#xxx",
+          "Archive:Captain Toad Treasure Tracker [0005000010180600].7z"
         ]
       }
     },
@@ -187,7 +189,7 @@
     "NSMB:UD": {
       "name": "New Super Mario Bros. U Deluxe",
       "url": "https://en.wikipedia.org/wiki/New_Super_Mario_Bros._U_Deluxe",
-      "dls": [
+      "dnl": [
         "https://myrient.erista.me/files/Internet%20Archive/archiver_2020/wii-u-retail-nus-usa/New%20SUPER%20MARIO%20BROS.%20U%20%5B0005000010101D00%5D.7z",
         "https://myrient.erista.me/files/Internet%20Archive/archiver_2020/wii-u-retail-nus-usa/New%20SUPER%20MARIO%20BROS.%20U%20%2B%20New%20SUPER%20LUIGI%20U%20%5B000500001014B700%5D.7z"
       ],
@@ -195,7 +197,8 @@
       "form": "Console",
       "files": {
         "key": [
-          "Archive:New SUPER MARIO BROS. U [0005000010101D00].7z#xxx"
+          "Archive:New SUPER MARIO BROS. U [0005000010101D00].7z#xxx",
+          "Archive:New SUPER MARIO BROS. U + New SUPER LUIGI U [000500001014B700].7z"
         ]
       }
     },
@@ -232,7 +235,7 @@
     "Pikmin3D": {
       "name": "Pikmin 3 Deluxe",
       "url": "https://en.wikipedia.org/wiki/Pikmin_3_Deluxe",
-      "dls": [
+      "dnl": [
         "https://myrient.erista.me/files/Internet%20Archive/teamgt19/nintendo-wii-u-usa-full-set-wua-format-embedded-dlc-updates/PIKMIN%203%20%28USA%29%20%28DLC%29%20%28v96%29.wua",
         "https://myrient.erista.me/files/Internet%20Archive/archiver_2020/wii-u-retail-nus-usa/PIKMIN%203%20%5B000500001012BD00%5D.7z"
       ],
@@ -240,7 +243,8 @@
       "form": "Console",
       "files": {
         "key": [
-          "Archive:PIKMIN 3 (USA) (DLC) (v96).wua#xxx"
+          "Archive:PIKMIN 3 (USA) (DLC) (v96).wua#xxx",
+          "Archive:PIKMIN 3 [000500001012BD00].7z"
         ]
       }
     },

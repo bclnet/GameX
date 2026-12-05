@@ -32,7 +32,7 @@
       "gameTypex": "GameX.Bethesda.MorrowindGame, GameX.Bethesda",
       "clientType": "GameX.Bethesda.Clients.Morrowind.MorrowindGameClient, GameX.Bethesda",
       "name": "The Elder Scrolls III: Morrowind",
-      "url": "https://store.steampowered.com/app/22320/The_Elder_Scrolls_III_Morrowind_Game_of_the_Year_Edition/",
+      "dnl": "https://store.steampowered.com/app/22320/The_Elder_Scrolls_III_Morrowind_Game_of_the_Year_Edition/",
       "date": "2002-04-29",
       "engine": "Gamebryo",
       "arcExt": [
@@ -60,10 +60,8 @@
     },
     "Oblivion": {
       "name": "The Elder Scrolls IV: Oblivion",
-      "url": [
-        "https://store.steampowered.com/app/22330/The_Elder_Scrolls_IV_Oblivion_Game_of_the_Year_Edition/",
-        "https://en.wikipedia.org/wiki/The_Elder_Scrolls_IV:_Oblivion"
-      ],
+      "url": "https://en.wikipedia.org/wiki/The_Elder_Scrolls_IV:_Oblivion",
+      "dnl": "https://store.steampowered.com/app/22330/The_Elder_Scrolls_IV_Oblivion_Game_of_the_Year_Edition/",
       "date": "2007-09-11",
       "engine": "Gamebryo",
       "arcExt": [
@@ -85,7 +83,7 @@
     },
     "Fallout3": {
       "name": "Fallout 3",
-      "url": "https://store.steampowered.com/app/22370/Fallout_3_Game_of_the_Year_Edition/",
+      "dnl": "https://store.steampowered.com/app/22370/Fallout_3_Game_of_the_Year_Edition/",
       "date": "2009-10-13",
       "engine": "Gamebryo",
       "arcExt": [
@@ -105,7 +103,7 @@
     },
     "FalloutNV": {
       "name": "Fallout New Vegas",
-      "url": "https://store.steampowered.com/app/22380/Fallout_New_Vegas/",
+      "dnl": "https://store.steampowered.com/app/22380/Fallout_New_Vegas/",
       "date": "2010-10-19",
       "engine": "Gamebryo",
       "arcExt": [
@@ -125,7 +123,7 @@
     },
     "Skyrim": {
       "name": "The Elder Scrolls V: Skyrim",
-      "url": "https://store.steampowered.com/app/72850/The_Elder_Scrolls_V_Skyrim/",
+      "dnl": "https://store.steampowered.com/app/72850/The_Elder_Scrolls_V_Skyrim/",
       "date": "2011-11-10",
       "engine": "Creation",
       "arcExt": [
@@ -145,7 +143,7 @@
     },
     "Fallout4": {
       "name": "Fallout 4",
-      "url": "https://store.steampowered.com/app/377160/Fallout_4/",
+      "dnl": "https://store.steampowered.com/app/377160/Fallout_4/",
       "date": "2015-11-09",
       "engine": "Creation",
       "arcExt": [
@@ -165,7 +163,7 @@
     },
     "SkyrimSE": {
       "name": "The Elder Scrolls V: Skyrim - Special Edition",
-      "url": "https://store.steampowered.com/app/489830/The_Elder_Scrolls_V_Skyrim_Special_Edition/",
+      "dnl": "https://store.steampowered.com/app/489830/The_Elder_Scrolls_V_Skyrim_Special_Edition/",
       "date": "2016-10-27",
       "engine": "Creation",
       "arcExt": [
@@ -188,7 +186,7 @@
     },
     "Fallout:S": {
       "name": "Fallout Shelter",
-      "url": "https://store.steampowered.com/app/588430/Fallout_Shelter/",
+      "dnl": "https://store.steampowered.com/app/588430/Fallout_Shelter/",
       "date": "2017-03-29",
       "engine": "Unity",
       "files": {
@@ -201,7 +199,7 @@
     },
     "Fallout4VR": {
       "name": "Fallout 4 VR",
-      "url": "https://store.steampowered.com/app/611660/Fallout_4_VR/",
+      "dnl": "https://store.steampowered.com/app/611660/Fallout_4_VR/",
       "date": "2017-12-11",
       "engine": "Creation",
       "arcExt": [
@@ -221,7 +219,7 @@
     },
     "SkyrimVR": {
       "name": "The Elder Scrolls V: Skyrim VR",
-      "url": "https://store.steampowered.com/app/611670/The_Elder_Scrolls_V_Skyrim_VR/",
+      "dnl": "https://store.steampowered.com/app/611670/The_Elder_Scrolls_V_Skyrim_VR/",
       "date": "2018-04-02",
       "engine": "Creation",
       "arcExt": [
@@ -241,7 +239,7 @@
     },
     "Fallout76": {
       "name": "Fallout 76",
-      "url": "https://store.steampowered.com/app/1151340/Fallout_76/",
+      "dnl": "https://store.steampowered.com/app/1151340/Fallout_76/",
       "engine": "Creation",
       "date": "2020-04-14",
       "arcExt": [
@@ -266,7 +264,7 @@
     },
     "Starfield": {
       "name": "Starfield",
-      "url": "https://store.steampowered.com/app/1716740/Starfield/",
+      "dnl": "https://store.steampowered.com/app/1716740/Starfield/",
       "date": "2023-09-05",
       "engine": "Creation2",
       "arcExt": [
@@ -291,10 +289,8 @@
     },
     "Oblivion:R": {
       "name": "The Elder Scrolls IV: Oblivion Remastered",
-      "url": [
-        "https://store.steampowered.com/app/2623190/The_Elder_Scrolls_IV_Oblivion_Remastered/",
-        "https://en.wikipedia.org/wiki/The_Elder_Scrolls_IV:_Oblivion_Remastered"
-      ],
+      "url": "https://en.wikipedia.org/wiki/The_Elder_Scrolls_IV:_Oblivion_Remastered",
+      "dnl": "https://store.steampowered.com/app/2623190/The_Elder_Scrolls_IV_Oblivion_Remastered/",
       "date": "2025-04-22",
       "engine": "Unreal:5",
       "arcExt": [

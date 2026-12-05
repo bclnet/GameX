@@ -18,12 +18,12 @@
     "AC": {
       "gameType": "GameX.WB.ACGame, GameX.WB",
       "name": "Asheron's Call",
-      "url": "https://en.wikipedia.org/wiki/Asheron%27s_Call",
-      "dls": [
+      "url": [
+        "https://en.wikipedia.org/wiki/Asheron%27s_Call",
         "https://emulator.ac/how-to-play/",
-        "https://content.turbine.com/sites/clientdl/ac1/ac1install.exe",
         "https://www.thwargle.com/"
       ],
+      "dnl": "https://content.turbine.com/sites/clientdl/ac1/ac1install.exe",
       "date": "1999-11-02",
       "arcExt": ".dat",
       "pakx": "game:/client_portal.dat",

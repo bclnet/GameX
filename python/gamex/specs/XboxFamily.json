@@ -198,6 +198,18 @@
       "dev": "Presto Studios",
       "date": "2002-10-08"
     },
+    "Whacked:R": {
+      "name": "Whacked!",
+      "dev": "Backwards Lazy Studios",
+      "dnl": "https://store.steampowered.com/app/3745140",
+      "date": "To be announced",
+      "files": {
+        "key": [
+          "Steam:3745140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3745140"
+        ]
+      }
+    },
     "NBAInsideDrive2003": {
       "name": "NBA Inside Drive 2003",
       "dev": "High Voltage Software",
@@ -403,6 +415,18 @@
       "dev": "Lionhead Studios; Playground Games",
       "date": "2004-09-14"
     },
+    "Fable:R": {
+      "name": "Fable",
+      "dev": "Playground Games",
+      "dnl": "https://store.steampowered.com/app/2769570",
+      "date": "2027-02-23",
+      "files": {
+        "key": [
+          "Steam:2769570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2769570"
+        ]
+      }
+    },
     "KingdomUnderFireCrusaders": {
       "name": "Kingdom Under Fire: The Crusaders",
       "url": "https://en.wikipedia.org/wiki/Kingdom_Under_Fire:_The_Crusaders",
@@ -440,6 +464,18 @@
       "url": "https://en.wikipedia.org/wiki/Forza_Motorsport_(2005_video_game)",
       "dev": "Turn 10 Studios",
       "date": "2005-05-03"
+    },
+    "ForzaMotorsport:R": {
+      "name": "Forza Motorsport",
+      "dev": "Turn 10",
+      "dnl": "https://store.steampowered.com/app/2440510",
+      "date": "2023-10-09",
+      "files": {
+        "key": [
+          "Steam:2440510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2440510"
+        ]
+      }
     },
     "ThinkTanks": {
       "name": "ThinkTanks",
@@ -1028,6 +1064,18 @@
       "dev": "Krome Studios",
       "date": "2010-03-24"
     },
+    "GameRoom:R": {
+      "name": "Game Room",
+      "dev": "Games For Humans",
+      "dnl": "https://store.steampowered.com/app/3460520",
+      "date": "2025-07-18",
+      "files": {
+        "key": [
+          "Steam:3460520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3460520"
+        ]
+      }
+    },
     "LipsILove80s": {
       "name": "Lips: I Love the 80s",
       "url": "https://en.wikipedia.org/wiki/Lips:_I_Love_the_80%27s",
@@ -1248,6 +1296,18 @@
       "name": "Harbor Master",
       "dev": "Imangi Studios",
       "date": "2011-03-19"
+    },
+    "HarborMaster:R": {
+      "name": "Harbor Master",
+      "dev": "J1900 Games",
+      "dnl": "https://store.steampowered.com/app/5169090",
+      "date": "To be announced",
+      "files": {
+        "key": [
+          "Steam:5169090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 5169090"
+        ]
+      }
     },
     "FableCoinGolf": {
       "name": "Fable: Coin Golf",
@@ -1724,6 +1784,18 @@
       "name": "Adera",
       "dev": "HitPoint Studios",
       "date": "2012-08-01"
+    },
+    "Adera:R": {
+      "name": "Adera",
+      "dev": "HitPoint Inc.",
+      "dnl": "https://store.steampowered.com/app/915140",
+      "date": "2018-08-27",
+      "files": {
+        "key": [
+          "Steam:915140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 915140"
+        ]
+      }
     },
     "Deadlight": {
       "name": "Deadlight",
@@ -2316,7 +2388,7 @@
     "AxiomVerge": {
       "name": "Axiom Verge",
       "url": "https://en.wikipedia.org/wiki/Axiom_Verge",
-      "dls": "https://store.steampowered.com/app/332200/Axiom_Verge/",
+      "dnl": "https://store.steampowered.com/app/332200/Axiom_Verge/",
       "dev": "Thomas Happ Games",
       "date": "2015-05-14",
       "form": "Console;Windows",
@@ -2387,7 +2459,7 @@
       "gameType": "GameX.Xbox.StardewValleyGame, GameX.Xbox",
       "name": "Stardew Valley",
       "url": "https://en.wikipedia.org/wiki/Stardew_Valley",
-      "dls": "https://store.steampowered.com/app/413150/Stardew_Valley/",
+      "dnl": "https://store.steampowered.com/app/413150/Stardew_Valley/",
       "dev": "ConcernedApe",
       "date": "2016-02-26",
       "form": "Console;Windows",
@@ -2535,7 +2607,7 @@
     "Celeste": {
       "name": "Celeste",
       "url": "https://en.wikipedia.org/wiki/Celeste_(video_game)",
-      "dls": "https://store.steampowered.com/app/504230/Celeste/",
+      "dnl": "https://store.steampowered.com/app/504230/Celeste/",
       "dev": "Maddy Makes Games",
       "date": "2018-01-25",
       "form": "Console;Windows",
@@ -2864,7 +2936,7 @@
       "gameTypex": "GameX.Xbox.AxiomVerge2Game, GameX.Xbox",
       "name": "Axiom Verge 2",
       "url": "https://en.wikipedia.org/wiki/Axiom_Verge_2",
-      "dls": "https://store.steampowered.com/app/946030/Axiom_Verge_2/",
+      "dnl": "https://store.steampowered.com/app/946030/Axiom_Verge_2/",
       "dev": "Thomas Happ Games",
       "date": "2022-08-11",
       "form": "Console;Windows",
@@ -3242,6 +3314,18 @@
       "name": "Breeze",
       "dev": "Null City Software"
     },
+    "Breeze:R": {
+      "name": "Breeze",
+      "dev": "FOF Game",
+      "dnl": "https://store.steampowered.com/app/2081460",
+      "date": "2022-08-04",
+      "files": {
+        "key": [
+          "Steam:2081460",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2081460"
+        ]
+      }
+    },
     "BulletAsylum": {
       "name": "BulletAsylum",
       "dev": "UberGeekGames"
@@ -3294,6 +3378,18 @@
     "Taptiles": {
       "name": "Taptiles",
       "dev": "Microsoft Studios"
+    },
+    "Taptiles:R": {
+      "name": "Taptiles",
+      "dev": "Arkadium",
+      "dnl": "https://store.steampowered.com/app/940850",
+      "date": "2019-01-24",
+      "files": {
+        "key": [
+          "Steam:940850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 940850"
+        ]
+      }
     },
     "KinectSportsGems3PointContest": {
       "name": "Kinect Sports Gems: 3 Point Contest",

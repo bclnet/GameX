@@ -13,4 +13,4 @@ Saved 2026-12-04 so a later match can use the whole catalog. These files are not
 
 GOG product ids in this file are 10 digits. Seven shorter keys (`4` through `10`) are not product ids. Skip a game with `"pack": true`. `games.lite.json` uses a different key and is not stored here.
 
-`Store.GetPathByKey` returns null for `Xbox` and `Play`. The Xbox and PlayStation lists stay here until that finder opens them. Do not put those prefixes on a spec.
+`Store.GetPathByKey` returns null for `Xbox` and `Play`. A game that already has the store URL in `dnl` still gets `Play:{id}` or `Xbox:{id}` from that URL. These catalogs stay here for games that do not have the URL yet. The finder for those two prefixes is roadmap, with the downloader. The key rule is in `docs/Families/FamilyRule.md`.

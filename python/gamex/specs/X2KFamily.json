@@ -21,7 +21,7 @@
     "M": {
       "name": "Mafia",
       "url": "https://en.wikipedia.org/wiki/Mafia_(video_game)",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/40990/Mafia/",
         "https://www.gog.com/en/game/mafia_definitive_edition"
       ],
@@ -30,7 +30,8 @@
       "form": "Console;Windows",
       "files": {
         "key": [
-          "Steam:40990"
+          "Steam:40990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 40990"
         ]
       }
     },
@@ -65,20 +66,21 @@
     "Stronghold2": {
       "name": "Stronghold 2",
       "url": "https://en.wikipedia.org/wiki/Stronghold_2",
-      "dls": "https://store.steampowered.com/app/40960/Stronghold_2_Steam_Edition/",
+      "dnl": "https://store.steampowered.com/app/40960/Stronghold_2_Steam_Edition/",
       "dev": "Firefly Studios",
       "date": "2005-04-19",
       "form": "Windows",
       "files": {
         "key": [
-          "Steam:40960"
+          "Steam:40960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 40960"
         ]
       }
     },
     "MotocrossMania3": {
       "name": "Motocross Mania 3",
       "url": "https://en.wikipedia.org/wiki/Motocross_Mania_3",
-      "dls": "https://cdromance.org/ps2-iso/motocross-mania-3-usa/",
+      "dnl": "https://cdromance.org/ps2-iso/motocross-mania-3-usa/",
       "dev": "Deibus Studios",
       "date": "2005-04-27",
       "form": "Console"
@@ -114,7 +116,7 @@
     "Conflict:GT": {
       "name": "Conflict: Global Terror",
       "url": "https://en.wikipedia.org/wiki/Conflict:_Global_Terror",
-      "dls": "https://www.myabandonware.com/game/conflict-global-terror-e39",
+      "dnl": "https://www.myabandonware.com/game/conflict-global-terror-e39",
       "dev": "Pivotal Games",
       "date": "2005-10-04",
       "form": "Console;Windows"
@@ -122,7 +124,7 @@
     "SeriousSam2": {
       "name": "Serious Sam 2",
       "url": "https://en.wikipedia.org/wiki/Serious_Sam_2",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/204340/Serious_Sam_2/",
         "https://www.gog.com/en/game/serious_sam_the_second_encounter"
       ],
@@ -131,7 +133,8 @@
       "form": "Console;Windows",
       "files": {
         "key": [
-          "Steam:204340"
+          "Steam:204340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 204340"
         ]
       }
     },
@@ -145,7 +148,7 @@
     "ShatteredUnion": {
       "name": "Shattered Union",
       "url": "https://en.wikipedia.org/wiki/Shattered_Union",
-      "dls": "https://store.steampowered.com/app/3960/Shattered_Union/",
+      "dnl": "https://store.steampowered.com/app/3960/Shattered_Union/",
       "dev": "PopTop Software",
       "date": "2005-10-18",
       "form": "Console;Windows"
@@ -167,20 +170,18 @@
     "Vietcong2": {
       "name": "Vietcong 2",
       "url": "https://en.wikipedia.org/wiki/Vietcong_2",
-      "dls": "https://www.myabandonware.com/game/vietcong-2-eop",
+      "dnl": "https://www.myabandonware.com/game/vietcong-2-eop",
       "dev": "Pterodon;Outsider Development",
       "date": "2005-10-25",
       "form": "Windows",
       "files": {
-        "key": [
-          "Abandon:XXX"
-        ]
+        "key": "Abandon:XXX"
       }
     },
     "SM:C4": {
       "name": "Sid Meier's Civilization IV",
       "url": "https://en.wikipedia.org/wiki/Civilization_IV",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/3900/Sid_Meiers_Civilization_IV/",
         "https://www.gog.com/en/game/sid_meiers_civilization_iv_the_complete_edition"
       ],
@@ -189,7 +190,8 @@
       "form": "Windows",
       "files": {
         "key": [
-          "Steam:3900"
+          "Steam:3900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3900"
         ]
       }
     },
@@ -238,7 +240,7 @@
     "Oblivion": {
       "name": "The Elder Scrolls IV: Oblivion",
       "url": "https://en.wikipedia.org/wiki/The_Elder_Scrolls_IV:_Oblivion",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/22330/The_Elder_Scrolls_IV_Oblivion_Game_of_the_Year_Edition/",
         "https://www.gog.com/en/game/elder_scrolls_iv_oblivion_game_of_the_year_edition_deluxe_the"
       ],
@@ -247,7 +249,8 @@
       "form": "Console;Windows",
       "files": {
         "key": [
-          "Steam:22330"
+          "Steam:22330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 22330"
         ]
       }
     },
@@ -268,20 +271,18 @@
     "TDVC": {
       "name": "The Da Vinci Code",
       "url": "https://en.wikipedia.org/wiki/The_Da_Vinci_Code_(video_game)",
-      "dls": "https://www.myabandonware.com/game/the-da-vinci-code-fjg",
+      "dnl": "https://www.myabandonware.com/game/the-da-vinci-code-fjg",
       "dev": "The Collective",
       "date": "2006-04-15",
       "form": "Console;Windows",
       "files": {
-        "key": [
-          "Abandon:XXX"
-        ]
+        "key": "Abandon:XXX"
       }
     },
     "Prey": {
       "name": "Prey",
       "url": "https://en.wikipedia.org/wiki/Prey_(2006_video_game)",
-      "dls": [
+      "dnl": [
         "https://www.myabandonware.com/game/prey-dd1",
         "https://www.xbox.com/en-US/games/store/prey/BVPGZMMDDZ0M/0001"
       ],
@@ -290,14 +291,15 @@
       "form": "Console;Windows",
       "files": {
         "key": [
-          "Abandon:XXX"
+          "Abandon:XXX",
+          "Xbox:BVPGZMMDDZ0M"
         ]
       }
     },
     "CivCity:R": {
       "name": "CivCity: Rome",
       "url": "https://en.wikipedia.org/wiki/CivCity:_Rome",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/3980/CivCity_Rome/",
         "https://www.gog.com/en/game/civcity_rome"
       ],
@@ -307,6 +309,7 @@
       "files": {
         "key": [
           "Steam:3980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3980",
           "Gog:1367477034",
           "WinReg:GOG.com/Games/1367477034"
         ]
@@ -315,7 +318,7 @@
     "DS2": {
       "name": "Dungeon Siege II: Broken World",
       "url": "https://en.wikipedia.org/wiki/Dungeon_Siege_II:_Broken_World",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/39200/Dungeon_Siege_II/",
         "https://www.gog.com/en/game/dungeon_siege_collection"
       ],
@@ -324,7 +327,8 @@
       "form": "Windows",
       "files": {
         "key": [
-          "Steam:39200"
+          "Steam:39200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 39200"
         ]
       }
     },
@@ -352,7 +356,7 @@
     "SM:R": {
       "name": "Sid Meier's Railroads!",
       "url": "https://en.wikipedia.org/wiki/Sid_Meier%27s_Railroads!",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/7600/Sid_Meiers_Railroads/",
         "https://www.gog.com/en/game/sid_meiers_railroads"
       ],
@@ -362,6 +366,7 @@
       "files": {
         "key": [
           "Steam:7600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7600",
           "Gog:1445250539",
           "WinReg:GOG.com/Games/1445250539"
         ]
@@ -370,20 +375,21 @@
     "StrongholdLegends": {
       "name": "Stronghold Legends",
       "url": "https://en.wikipedia.org/wiki/Stronghold_Legends",
-      "dls": "https://store.steampowered.com/app/40980/Stronghold_Legends_Steam_Edition/",
+      "dnl": "https://store.steampowered.com/app/40980/Stronghold_Legends_Steam_Edition/",
       "dev": "Firefly Studios",
       "date": "2006-10-23",
       "form": "Windows",
       "files": {
         "key": [
-          "Steam:40980"
+          "Steam:40980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 40980"
         ]
       }
     },
     "DS:ToA": {
       "name": "Dungeon Siege: Throne of Agony",
       "url": "https://en.wikipedia.org/wiki/Dungeon_Siege:_Throne_of_Agony",
-      "dls": "https://cdromance.org/psp/dungeon-siege-throne-of-agony/",
+      "dnl": "https://cdromance.org/psp/dungeon-siege-throne-of-agony/",
       "dev": "SuperVillain Studios",
       "date": "2006-10-29",
       "form": "Console"
@@ -405,7 +411,7 @@
     "JE:SE": {
       "name": "Jade Empire: Special Edition",
       "url": "https://en.wikipedia.org/wiki/Jade_Empire#Jade_Empire:_Special_Edition",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/7110/Jade_Empire_Special_Edition/",
         "https://www.gog.com/en/game/jade_empire_special_edition"
       ],
@@ -414,7 +420,8 @@
       "form": "Console",
       "files": {
         "key": [
-          "Steam:7110"
+          "Steam:7110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7110"
         ]
       }
     },
@@ -441,10 +448,8 @@
     },
     "TheDarkness": {
       "name": "The Darkness",
-      "url": [
-        "https://www.xbox.com/en-US/games/store/the-darkness/C035L0NS3SQN",
-        "https://en.wikipedia.org/wiki/The_Darkness_(video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/The_Darkness_(video_game)",
+      "dnl": "https://www.xbox.com/en-US/games/store/the-darkness/C035L0NS3SQN",
       "dev": "Starbreeze Studios",
       "date": "2007-06-25",
       "form": "Console"
@@ -459,7 +464,7 @@
     "BS": {
       "name": "BioShock",
       "url": "https://en.wikipedia.org/wiki/BioShock",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/7670/BioShock/",
         "https://www.xbox.com/en-US/games/store/bioshock/BTBMZQ3FM2V8/0001"
       ],
@@ -468,7 +473,9 @@
       "form": "Console",
       "files": {
         "key": [
-          "Steam:7670"
+          "Steam:7670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7670",
+          "Xbox:BTBMZQ3FM2V8"
         ]
       }
     },
@@ -517,14 +524,12 @@
     "DoND:SVG": {
       "name": "Deal or No Deal: Secret Vault Games",
       "url": "https://gamefaqs.gamespot.com/pc/943587-deal-or-no-deal-secret-vault-games",
-      "dls": "https://www.myabandonware.com/game/deal-or-no-deal-secret-vault-games-imw",
+      "dnl": "https://www.myabandonware.com/game/deal-or-no-deal-secret-vault-games-imw",
       "dev": "Cat Daddy Games",
       "date": "2007-11-29",
       "form": "Console",
       "files": {
-        "key": [
-          "Abandon:XXX"
-        ]
+        "key": "Abandon:XXX"
       }
     },
     "MLB2K8": {
@@ -551,7 +556,7 @@
     "CG": {
       "name": "Carnival Games",
       "url": "https://en.wikipedia.org/wiki/Carnival_Games",
-      "dls": "https://store.steampowered.com/app/1249740/Carnival_Games/",
+      "dnl": "https://store.steampowered.com/app/1249740/Carnival_Games/",
       "dev": "Cat Daddy Games;2K China;Mass Media Games",
       "date": "2008-07-08",
       "form": "Mobile;Console;Windows",
@@ -565,7 +570,7 @@
     "SM:CR": {
       "name": "Sid Meier's Civilization Revolution",
       "url": "https://en.wikipedia.org/wiki/Civilization_Revolution",
-      "dls": "https://www.xbox.com/en-US/games/store/sid-meiers-civilization-revolution/BQ0WGG6B6X2H",
+      "dnl": "https://www.xbox.com/en-US/games/store/sid-meiers-civilization-revolution/BQ0WGG6B6X2H",
       "dev": "Firaxis Games;2K China",
       "date": "2007-10-19",
       "form": "Console;Mobile"
@@ -712,10 +717,8 @@
     },
     "AxelPixel": {
       "name": "Axel & Pixel",
-      "url": [
-        "https://store.steampowered.com/app/8970/Axel__Pixel/",
-        "https://en.wikipedia.org/wiki/Axel_%26_Pixel"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Axel_%26_Pixel",
+      "dnl": "https://store.steampowered.com/app/8970/Axel__Pixel/",
       "dev": "Silver Wish Games",
       "date": "2009-10-14",
       "form": "Console;Windows",
@@ -729,7 +732,7 @@
     "BL": {
       "name": "Borderlands",
       "url": "https://en.wikipedia.org/wiki/Borderlands_(video_game)",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/729040/Borderlands_Game_of_the_Year_Enhanced/",
         "https://www.xbox.com/en-US/games/store/borderlands/C0NDKFJXW9SZ/0001"
       ],
@@ -784,7 +787,7 @@
     "BS2": {
       "name": "BioShock 2",
       "url": "https://en.wikipedia.org/wiki/BioShock_2",
-      "dls": "https://store.steampowered.com/app/8850/BioShock_2/",
+      "dnl": "https://store.steampowered.com/app/8850/BioShock_2/",
       "dev": "2K Marin;2K Australia;Digital Extremes;Arkane Studios;2K Boston",
       "date": "2010-02-09",
       "form": "Console;Windows",
@@ -798,7 +801,7 @@
     "TMoPBW": {
       "name": "The Misadventures of P.B. Winterbottom",
       "url": "https://en.wikipedia.org/wiki/The_Misadventures_of_P.B._Winterbottom",
-      "dls": "https://store.steampowered.com/app/40930/The_Misadventures_of_PB_Winterbottom/",
+      "dnl": "https://store.steampowered.com/app/40930/The_Misadventures_of_PB_Winterbottom/",
       "dev": "The Odd Gentlemen;2K Hangzhou",
       "date": "2010-02-17",
       "form": "Console"
@@ -819,7 +822,7 @@
     "M2": {
       "name": "Mafia II",
       "url": "https://en.wikipedia.org/wiki/Mafia_II",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/50130/Mafia_II_Classic/",
         "https://www.xbox.com/en-US/games/store/mafia-ii/C1H15FFSH2CB/0001"
       ],
@@ -844,7 +847,7 @@
     "SM:C5": {
       "name": "Sid Meier's Civilization V",
       "url": "https://en.wikipedia.org/wiki/Civilization_V",
-      "dls": "https://store.steampowered.com/app/8930/Sid_Meiers_Civilization_V/",
+      "dnl": "https://store.steampowered.com/app/8930/Sid_Meiers_Civilization_V/",
       "dev": "Firaxis Games;2K Shanghai",
       "date": "2010-09-21",
       "form": "Windows",
@@ -910,7 +913,7 @@
     "DukeNukem": {
       "name": "Duke Nukem Forever",
       "url": "https://en.wikipedia.org/wiki/Duke_Nukem_Forever",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/57900/Duke_Nukem_Forever/",
         "https://www.xbox.com/en-US/games/store/duke-nukem-forever/BZ0NBMRKLT18"
       ],
@@ -973,7 +976,7 @@
     "TheDarkness2": {
       "name": "The Darkness II",
       "url": "https://en.wikipedia.org/wiki/The_Darkness_II",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/67370/The_Darkness_II/",
         "https://www.xbox.com/en-US/games/store/the-darkness-ii/C20T418C1T43"
       ],
@@ -983,7 +986,8 @@
       "files": {
         "key": [
           "Steam:67370",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 67370"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 67370",
+          "Xbox:C20T418C1T43"
         ]
       }
     },
@@ -1010,7 +1014,7 @@
     "SpecOps:TL": {
       "name": "Spec Ops: The Line",
       "url": "https://en.wikipedia.org/wiki/Spec_Ops:_The_Line",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/50300/Spec_Ops_The_Line/",
         "https://www.xbox.com/en-US/games/store/spec-ops-the-line/c160k9cdddcw"
       ],
@@ -1040,7 +1044,7 @@
     "BL2": {
       "name": "Borderlands 2",
       "url": "https://en.wikipedia.org/wiki/Borderlands_2",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/49520/Borderlands_2/",
         "https://www.xbox.com/en-US/games/store/borderlands-2/BRC33X34H2C9/0001"
       ],
@@ -1056,7 +1060,8 @@
       "files": {
         "key": [
           "Steam:49520",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 49520"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 49520",
+          "Xbox:BRC33X34H2C9"
         ]
       }
     },
@@ -1088,7 +1093,7 @@
     "XCOM:EU": {
       "name": "XCOM: Enemy Unknown",
       "url": "https://en.wikipedia.org/wiki/XCOM:_Enemy_Unknown",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/200510/XCOM_Enemy_Unknown/",
         "https://www.xbox.com/en-US/games/store/xcom-enemy-unknown/BQZ0V5R1HPXF/0001"
       ],
@@ -1098,7 +1103,8 @@
       "files": {
         "key": [
           "Steam:200510",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 200510"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 200510",
+          "Xbox:BQZ0V5R1HPXF"
         ]
       }
     },
@@ -1149,7 +1155,7 @@
     "BSI": {
       "name": "BioShock Infinite",
       "url": "https://en.wikipedia.org/wiki/BioShock_Infinite",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/8870/BioShock_Infinite/",
         "https://www.xbox.com/en-US/games/store/bioshock-infinite/C4XX6JL0N0DM"
       ],
@@ -1159,7 +1165,8 @@
       "files": {
         "key": [
           "Steam:8870",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 8870"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 8870",
+          "Xbox:C4XX6JL0N0DM"
         ]
       }
     },
@@ -1179,7 +1186,7 @@
     "SM:AP": {
       "name": "Sid Meier's Ace Patrol",
       "url": "https://en.wikipedia.org/wiki/Sid_Meier%27s_Ace_Patrol",
-      "dls": "https://store.steampowered.com/app/244070/Sid_Meiers_Ace_Patrol/",
+      "dnl": "https://store.steampowered.com/app/244070/Sid_Meiers_Ace_Patrol/",
       "dev": "Firaxis Games",
       "date": "2013-05-02",
       "form": "Mobile"
@@ -1200,7 +1207,7 @@
     "XCOM:TBD": {
       "name": "The Bureau: XCOM Declassified",
       "url": "https://en.wikipedia.org/wiki/The_Bureau:_XCOM_Declassified",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/65930/The_Bureau_XCOM_Declassified/",
         "https://www.gog.com/en/game/the_bureau_xcom_declassified",
         "https://www.xbox.com/en-US/games/store/the-bureau/BWGWPKRVZZV2"
@@ -1213,7 +1220,8 @@
           "Steam:65930",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 65930",
           "Gog:1166983063",
-          "WinReg:GOG.com/Games/1166983063"
+          "WinReg:GOG.com/Games/1166983063",
+          "Xbox:BWGWPKRVZZV2"
         ]
       }
     },
@@ -1280,7 +1288,7 @@
     "BL:TPS": {
       "name": "Borderlands: The Pre-Sequel!",
       "url": "https://en.wikipedia.org/wiki/Borderlands:_The_Pre-Sequel",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/261640/Borderlands_The_PreSequel/",
         "https://www.xbox.com/en-US/games/store/borderlands-the-pre-sequel/BT056K0FLWHT"
       ],
@@ -1290,7 +1298,8 @@
       "files": {
         "key": [
           "Steam:261640",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 261640"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 261640",
+          "Xbox:BT056K0FLWHT"
         ]
       }
     },
@@ -1304,7 +1313,7 @@
     "SM:CBE": {
       "name": "Sid Meier's Civilization: Beyond Earth",
       "url": "https://en.wikipedia.org/wiki/Civilization:_Beyond_Earth",
-      "dls": "https://store.steampowered.com/app/65980/Sid_Meiers_Civilization_Beyond_Earth/",
+      "dnl": "https://store.steampowered.com/app/65980/Sid_Meiers_Civilization_Beyond_Earth/",
       "dev": "Firaxis Games",
       "date": "2014-10-24",
       "form": "Windows",
@@ -1331,7 +1340,7 @@
     "Evolve": {
       "name": "Evolve",
       "url": "https://en.wikipedia.org/wiki/Evolve_(video_game)",
-      "dls": "https://www.xbox.com/en-US/games/store/evolve/C4HHJM5JSSJ1/0001",
+      "dnl": "https://www.xbox.com/en-US/games/store/evolve/C4HHJM5JSSJ1/0001",
       "dev": "Turtle Rock Studios;Agora Games;Blind Squirrel Games;Crytek;IllFonic;Mass Media Games",
       "date": "2015-02-10",
       "form": "Console;Windows"
@@ -1339,7 +1348,7 @@
     "SM:S": {
       "name": "Sid Meier's Starships",
       "url": "https://en.wikipedia.org/wiki/Sid_Meier%27s_Starships",
-      "dls": "https://store.steampowered.com/app/282210/Sid_Meiers_Starships/",
+      "dnl": "https://store.steampowered.com/app/282210/Sid_Meiers_Starships/",
       "dev": "Firaxis Games",
       "date": "2015-03-12",
       "form": "Console"
@@ -1347,7 +1356,7 @@
     "BL:THC": {
       "name": "Borderlands: The Handsome Collection",
       "url": "https://en.wikipedia.org/wiki/Borderlands:_The_Handsome_Collection",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/bundle/8133/Borderlands_The_Handsome_Collection/",
         "https://www.xbox.com/en-US/games/store/borderlands-the-handsome-collection/C4DQHRNN1ZN5"
       ],
@@ -1397,7 +1406,7 @@
     "XCOM2": {
       "name": "XCOM 2",
       "url": "https://en.wikipedia.org/wiki/XCOM_2",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/268500/XCOM_2/",
         "https://www.gog.com/en/game/xcom_2",
         "https://www.xbox.com/en-US/games/store/xcom-2-collection/C46J5M9FS4N6"
@@ -1410,7 +1419,8 @@
           "Steam:268500",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 268500",
           "Gog:1482002159",
-          "WinReg:GOG.com/Games/1482002159"
+          "WinReg:GOG.com/Games/1482002159",
+          "Xbox:C46J5M9FS4N6"
         ]
       }
     },
@@ -1435,14 +1445,14 @@
     "Battleborn": {
       "name": "Battleborn",
       "url": "https://en.wikipedia.org/wiki/Battleborn_(video_game)",
-      "dls": "https://store.steampowered.com/app/394230/Battleborn/",
+      "dnl": "https://store.steampowered.com/app/394230/Battleborn/",
       "dev": "Gearbox Software",
       "date": "2016-05-03",
       "form": "Console;Windows"
     },
     "EvolveStage2": {
       "name": "Evolve Stage 2",
-      "url": "https://store.steampowered.com/app/273350/Evolve_Stage_2/",
+      "dnl": "https://store.steampowered.com/app/273350/Evolve_Stage_2/",
       "dev": "Turtle Rock Studios",
       "date": "2016-07-07",
       "form": "Windows"
@@ -1463,7 +1473,7 @@
     "BS:TC": {
       "name": "BioShock: The Collection",
       "url": "https://en.wikipedia.org/wiki/BioShock:_The_Collection",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/sub/127633/",
         "https://www.xbox.com/en-US/games/store/bioshock-the-collection/C2HCDG7L1469",
         "https://store.epicgames.com/en-US/bundles/bioshock-the-collection"
@@ -1475,7 +1485,7 @@
     "BS:R": {
       "name": "BioShock Remastered",
       "url": "https://en.wikipedia.org/wiki/BioShock",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/409710/BioShock_Remastered/",
         "https://www.gog.com/en/game/bioshock_remastered",
         "https://www.xbox.com/en-US/games/store/bioshock-remastered/BNCBCS5RJWH7"
@@ -1486,14 +1496,15 @@
       "files": {
         "key": [
           "Steam:409710",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 409710"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 409710",
+          "Xbox:BNCBCS5RJWH7"
         ]
       }
     },
     "BS2:R": {
       "name": "BioShock 2 Remastered",
       "url": "https://en.wikipedia.org/wiki/BioShock_2",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/409720/BioShock_2_Remastered/",
         "https://www.gog.com/en/game/bioshock_2_remastered",
         "https://www.xbox.com/en-US/games/store/bioshock-2-remastered/BP8T903FZL2X"
@@ -1504,7 +1515,8 @@
       "files": {
         "key": [
           "Steam:409720",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 409720"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 409720",
+          "Xbox:BP8T903FZL2X"
         ]
       }
     },
@@ -1517,8 +1529,10 @@
     },
     "M3": {
       "name": "Mafia III",
-      "url": "https://en.wikipedia.org/wiki/Mafia_III",
-      "dls": "https://www.playstation.com/en-us/games/mafia-iii/",
+      "url": [
+        "https://en.wikipedia.org/wiki/Mafia_III",
+        "https://www.playstation.com/en-us/games/mafia-iii/"
+      ],
       "dev": "Hangar 13;2K Czech;22nd Century Toys;Blind Squirrel Games;Certain Affinity;Mass Media Games",
       "date": "2016-10-07",
       "form": "Console;Windows"
@@ -1545,7 +1559,7 @@
     "SM:C6": {
       "name": "Sid Meier's Civilization VI",
       "url": "https://en.wikipedia.org/wiki/Civilization_VI",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/289070/Sid_Meiers_Civilization_VI/",
         "https://www.xbox.com/en-US/games/store/sid-meiers-civilization-vi/9n4rsg99kv1x"
       ],
@@ -1555,17 +1569,18 @@
       "files": {
         "key": [
           "Steam:289070",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 289070"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 289070",
+          "Xbox:9n4rsg99kv1x"
         ]
       }
     },
     "CG:VR": {
       "name": "Carnival Games VR",
-      "url": "https://en.wikipedia.org/wiki/Carnival_Games",
-      "dls": [
-        "https://store.steampowered.com/app/458920/Carnival_Games_VR/",
+      "url": [
+        "https://en.wikipedia.org/wiki/Carnival_Games",
         "https://www.meta.com/experiences/carnival-adventure-vr/5722284594538668/"
       ],
+      "dnl": "https://store.steampowered.com/app/458920/Carnival_Games_VR/",
       "dev": "Cat Daddy Games;Wahoo Studios",
       "date": "2016-10-28",
       "form": "Console;Windows",
@@ -1578,11 +1593,11 @@
     },
     "NBA2K:VR": {
       "name": "NBA 2KVR Experience",
-      "url": "https://en.wikipedia.org/wiki/NBA_2KVR_Experience",
-      "dls": [
-        "https://store.steampowered.com/app/519490/NBA_2KVR_Experience/",
+      "url": [
+        "https://en.wikipedia.org/wiki/NBA_2KVR_Experience",
         "https://www.meta.com/experiences/pcvr/nba-2kvr-experience/1096989123704521/"
       ],
+      "dnl": "https://store.steampowered.com/app/519490/NBA_2KVR_Experience/",
       "dev": "Specular Interactive;Visual Concepts",
       "date": "2016-11-22",
       "form": "Console"
@@ -1669,7 +1684,7 @@
     "NBA2K:P2": {
       "name": "NBA 2K Playgrounds 2",
       "url": "https://en.wikipedia.org/wiki/NBA_2K_Playgrounds_2",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/726590/NBA_2K_Playgrounds_2/",
         "https://www.xbox.com/en-US/games/store/nba-2k-playgrounds-2/BSC0RPMPF8VH"
       ],
@@ -1687,7 +1702,7 @@
     "BL2:VR": {
       "name": "Borderlands 2 VR",
       "url": "https://en.wikipedia.org/wiki/Borderlands_2#PlayStation_VR_port",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/991260/Borderlands_2_VR/",
         "https://store.playstation.com/en-us/product/UP1001-CUSA13897_00-000000000000BLVR"
       ],
@@ -1711,7 +1726,7 @@
     "BL3": {
       "name": "Borderlands 3",
       "url": "https://en.wikipedia.org/wiki/Borderlands_3",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/397540/Borderlands_3/",
         "https://www.xbox.com/en-US/games/store/borderlands-3/C34NB0F1B5WQ",
         "https://store.epicgames.com/en-US/p/borderlands-3"
@@ -1722,7 +1737,8 @@
       "files": {
         "key": [
           "Steam:397540",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 397540"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 397540",
+          "Xbox:C34NB0F1B5WQ"
         ]
       }
     },
@@ -1736,7 +1752,7 @@
     "XCOM:CS": {
       "name": "XCOM: Chimera Squad",
       "url": "https://en.wikipedia.org/wiki/XCOM:_Chimera_Squad",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/882100/XCOM_Chimera_Squad/",
         "https://www.gog.com/en/game/xcom_chimera_squad"
       ],
@@ -1775,7 +1791,7 @@
     "WWE2K:B": {
       "name": "WWE 2K Battlegrounds",
       "url": "https://en.wikipedia.org/wiki/WWE_2K_Battlegrounds",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/1142100/WWE_2K_BATTLEGROUNDS/",
         "https://store.playstation.com/en-us/product/UP1001-CUSA16767_00-WWEBATTLEGROUNDS",
         "https://www.xbox.com/en-US/games/store/wwe-2k-battlegrounds/9PLGHH2VNRLX"
@@ -1787,7 +1803,7 @@
     "M:DE": {
       "name": "Mafia: Definitive Edition",
       "url": "https://en.wikipedia.org/wiki/Mafia:_Definitive_Edition",
-      "dls": "https://store.steampowered.com/app/1030840/Mafia_Definitive_Edition/",
+      "dnl": "https://store.steampowered.com/app/1030840/Mafia_Definitive_Edition/",
       "dev": "Hangar 13;Climax Studios;Snappers Systems",
       "date": "2020-09-25",
       "form": "Console;Windows",
@@ -1802,11 +1818,11 @@
     },
     "M2:DE": {
       "name": "Mafia II: Definitive Edition",
-      "url": "https://en.wikipedia.org/wiki/Mafia_II:_Definitive_Edition",
-      "dls": [
-        "https://store.steampowered.com/app/1030830/Mafia_II_Definitive_Edition/",
+      "url": [
+        "https://en.wikipedia.org/wiki/Mafia_II:_Definitive_Edition",
         "https://www.playstation.com/en-us/games/mafia-ii-remaster/"
       ],
+      "dnl": "https://store.steampowered.com/app/1030830/Mafia_II_Definitive_Edition/",
       "dev": "Hangar 13;D3T",
       "date": "2020-05-19",
       "form": "Console;Windows",
@@ -1833,7 +1849,7 @@
     "M3:DE": {
       "name": "Mafia III: Definitive Edition",
       "url": "https://en.wikipedia.org/wiki/Mafia_III",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/360430/Mafia_III_Definitive_Edition/",
         "https://store.playstation.com/en-us/product/UP1001-CUSA03652_00-MAFIA3DEFINITIVE",
         "https://www.gog.com/en/game/mafia_iii_definitive_edition",
@@ -1847,7 +1863,9 @@
           "Steam:360430",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 360430",
           "Gog:1578751750",
-          "WinReg:GOG.com/Games/1578751750"
+          "WinReg:GOG.com/Games/1578751750",
+          "Play:UP1001-CUSA03652_00-MAFIA3DEFINITIVE",
+          "Xbox:BVZLS7XZ68KF"
         ]
       }
     },
@@ -1861,7 +1879,7 @@
     "TTW": {
       "name": "Tiny Tina's Wonderlands",
       "url": "https://en.wikipedia.org/wiki/Tiny_Tina%27s_Wonderlands",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/1286680/Tiny_Tinas_Wonderlands/",
         "https://www.xbox.com/en-US/games/store/tiny-tinas-wonderlands/9NFRN3NDXR2D/0010"
       ],
@@ -1871,14 +1889,15 @@
       "files": {
         "key": [
           "Steam:1286680",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1286680"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1286680",
+          "Xbox:9NFRN3NDXR2D"
         ]
       }
     },
     "TheQuarry": {
       "name": "The Quarry",
       "url": "https://en.wikipedia.org/wiki/The_Quarry_(video_game)",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/1577120/The_Quarry/",
         "https://www.xbox.com/en-US/games/store/the-quarry-for-xbox-series-xs/9N5HDNDWVV34/0010",
         "https://www.xbox.com/en-US/games/store/the-quarry-for-xbox-one/9N833N5FFF9P/0010"
@@ -1889,14 +1908,16 @@
       "files": {
         "key": [
           "Steam:1577120",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1577120"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1577120",
+          "Xbox:9N5HDNDWVV34",
+          "Xbox:9N833N5FFF9P"
         ]
       }
     },
     "NBA2K23": {
       "name": "NBA 2K23",
       "url": "https://en.wikipedia.org/wiki/NBA_2K23",
-      "dls": "https://store.steampowered.com/app/1919590/NBA_2K23/",
+      "dnl": "https://store.steampowered.com/app/1919590/NBA_2K23/",
       "dev": "Visual Concepts",
       "date": "2022-09-09",
       "form": "Console;Windows"
@@ -1915,7 +1936,7 @@
     "BL:NT": {
       "name": "New Tales from the Borderlands",
       "url": "https://en.wikipedia.org/wiki/New_Tales_from_the_Borderlands",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/1454970/New_Tales_from_the_Borderlands/",
         "https://www.xbox.com/en-US/games/store/new-tales-from-the-borderlands/9NTZV27BDFCP"
       ],
@@ -1925,14 +1946,15 @@
       "files": {
         "key": [
           "Steam:1454970",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1454970"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1454970",
+          "Xbox:9NTZV27BDFCP"
         ]
       }
     },
     "Marvel:MS": {
       "name": "Marvel's Midnight Suns",
       "url": "https://en.wikipedia.org/wiki/Marvel%27s_Midnight_Suns",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/368260/Marvels_Midnight_Suns/",
         "https://www.xbox.com/en-US/games/store/marvels-midnight-suns-for-xbox-one/9NS10SXBG0HX/0010"
       ],
@@ -1942,14 +1964,15 @@
       "files": {
         "key": [
           "Steam:368260",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 368260"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 368260",
+          "Xbox:9NS10SXBG0HX"
         ]
       }
     },
     "WWE2K23": {
       "name": "WWE 2K23",
       "url": "https://en.wikipedia.org/wiki/WWE_2K23",
-      "dls": "https://store.steampowered.com/app/1942660/WWE_2K23/",
+      "dnl": "https://store.steampowered.com/app/1942660/WWE_2K23/",
       "dev": "Visual Concepts",
       "date": "2022-12-02",
       "form": "Console;Windows"
@@ -1957,7 +1980,7 @@
     "Lego2KDrive": {
       "name": "Lego 2K Drive",
       "url": "https://en.wikipedia.org/wiki/Lego_2K_Drive",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/1451810/LEGO_2K_Drive/",
         "https://store.playstation.com/en-us/product/UP1001-PPSA04048_00-CROSSGENEDPS4PS5",
         "https://www.xbox.com/en-US/games/store/lego-2k-drive-for-xbox-one/9PNH6BGC71FP"
@@ -1969,7 +1992,7 @@
     "NBA2K24": {
       "name": "NBA 2K24",
       "url": "https://en.wikipedia.org/wiki/NBA_2K24",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/2338770/NBA_2K24/",
         "https://store.playstation.com/en-us/product/UP1001-PPSA15301_00-NBA2K24000000000",
         "https://www.xbox.com/en-US/games/store/nba-2k24-for-xbox-series-xs/9NT7FNZ0WJM1"
@@ -1981,7 +2004,7 @@
     "WWE2K24": {
       "name": "WWE 2K24",
       "url": "https://en.wikipedia.org/wiki/WWE_2K24",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/2315690/WWE_2K24/",
         "https://store.playstation.com/en-us/product/UP1001-PPSA16306_00-WWE2K24CROSSGEN0",
         "https://www.xbox.com/en-US/games/store/wwe-2k24-cross-gen-digital-edition/9nbffpwtxbtj"
@@ -1992,14 +2015,16 @@
       "files": {
         "key": [
           "Steam:2315690",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2315690"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2315690",
+          "Play:UP1001-PPSA16306_00-WWE2K24CROSSGEN0",
+          "Xbox:9nbffpwtxbtj"
         ]
       }
     },
     "TopSpin2K25": {
       "name": "TopSpin 2K25",
       "url": "https://en.wikipedia.org/wiki/TopSpin_2K25",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/1785650/TopSpin_2K25/",
         "https://store.playstation.com/en-us/product/UP1001-PPSA06898_00-TS2K25CROSSGENED",
         "https://www.xbox.com/en-US/games/store/topspin-2k25-cross-gen-digital-edition/9n6kxjpxft38"
@@ -2010,14 +2035,16 @@
       "files": {
         "key": [
           "Steam:1785650",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1785650"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1785650",
+          "Play:UP1001-PPSA06898_00-TS2K25CROSSGENED",
+          "Xbox:9n6kxjpxft38"
         ]
       }
     },
     "NBA2K25": {
       "name": "NBA 2K25",
       "url": "https://en.wikipedia.org/wiki/NBA_2K25",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/2878980/NBA_2K25/",
         "https://store.playstation.com/en-us/product/UP1001-PPSA22120_00-NBA2K25STANDARD0",
         "https://www.xbox.com/en-US/games/store/nba-2k25-standard-edition/9PL2XQ4GF10R/0010"
@@ -2028,11 +2055,11 @@
     },
     "M:TOC": {
       "name": "Mafia: The Old Country",
-      "url": "https://en.wikipedia.org/wiki/Mafia:_The_Old_Country",
-      "dls": [
-        "https://store.steampowered.com/app/1941540/Mafia_The_Old_Country/",
+      "url": [
+        "https://en.wikipedia.org/wiki/Mafia:_The_Old_Country",
         "https://www.playstation.com/en-us/games/mafia-the-old-country/"
       ],
+      "dnl": "https://store.steampowered.com/app/1941540/Mafia_The_Old_Country/",
       "dev": "Hangar 13",
       "date": "2025-01-01",
       "form": "Console;Windows",

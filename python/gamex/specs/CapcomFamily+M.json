@@ -93,10 +93,8 @@
     },
     "MVC:I": {
       "name": "Marvel vs. Capcom: Infinite",
-      "url": [
-        "https://store.steampowered.com/app/493840",
-        "https://en.wikipedia.org/wiki/Marvel_vs._Capcom:_Infinite"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Marvel_vs._Capcom:_Infinite",
+      "dnl": "https://store.steampowered.com/app/493840",
       "date": "September 19, 2017",
       "path": "Paks",
       "arcExt": ".arc",
@@ -196,10 +194,8 @@
     },
     "MM11": {
       "name": "Mega Man 11",
-      "url": [
-        "https://store.steampowered.com/app/742300",
-        "https://en.wikipedia.org/wiki/Mega_Man_11"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_11",
+      "dnl": "https://store.steampowered.com/app/742300",
       "date": "October 2, 2018",
       "engine": "MT:2",
       "path": "arc",
@@ -356,10 +352,8 @@
     },
     "MMX:LC": {
       "name": "Mega Man X Legacy Collection",
-      "url": [
-        "https://store.steampowered.com/app/743890",
-        "https://en.wikipedia.org/wiki/Mega_Man_X_Legacy_Collection"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_X_Legacy_Collection",
+      "dnl": "https://store.steampowered.com/app/743890",
       "date": "July 24, 2018",
       "engine": "MT:2",
       "path": [
@@ -381,10 +375,8 @@
     },
     "MMX:LC2": {
       "name": "Mega Man X Legacy Collection 2",
-      "url": [
-        "https://store.steampowered.com/app/743900",
-        "https://en.wikipedia.org/wiki/Mega_Man_X_Legacy_Collection_2"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_X_Legacy_Collection_2",
+      "dnl": "https://store.steampowered.com/app/743900",
       "date": "July 24, 2018",
       "engine": "MT:2",
       "path": [
@@ -515,7 +507,7 @@
     "Mercs:PP": {
       "name": "MERCS",
       "dev": "Pickled People Productions",
-      "url": "https://store.steampowered.com/app/2189810",
+      "dnl": "https://store.steampowered.com/app/2189810",
       "date": "Coming soon",
       "files": {
         "key": [
@@ -664,10 +656,8 @@
     },
     "MH:W": {
       "name": "Monster Hunter: World",
-      "url": [
-        "https://store.steampowered.com/app/582010",
-        "https://en.wikipedia.org/wiki/Monster_Hunter:_World"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Monster_Hunter:_World",
+      "dnl": "https://store.steampowered.com/app/582010",
       "date": "January 26, 2018",
       "engine": "MT:2",
       "arcExt": ".bin",

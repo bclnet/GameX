@@ -17,11 +17,14 @@
   "games": {
     "*": {
       "archiveType": "GameX.IW.IWArchive, GameX.IW",
-      "arcExt": [".iwd", ".ff"]
+      "arcExt": [
+        ".iwd",
+        ".ff"
+      ]
     },
     "COD": {
       "name": "Call of Duty",
-      "url": [
+      "dnl": [
         "https://store.steampowered.com/app/2620",
         "https://store.steampowered.com/app/2640"
       ],
@@ -44,7 +47,7 @@
     },
     "COD2": {
       "name": "Call of Duty 2",
-      "url": "https://store.steampowered.com/app/2630",
+      "dnl": "https://store.steampowered.com/app/2630",
       "date": "2005-10-25",
       "tags": "WorldWarII COD2",
       "files": {
@@ -63,7 +66,7 @@
     },
     "COD4": {
       "name": "Call of Duty 4: Modern Warfare",
-      "url": "https://store.steampowered.com/app/7940",
+      "dnl": "https://store.steampowered.com/app/7940",
       "date": "2007-11-07",
       "tags": "ModernWarfare COD4",
       "files": {
@@ -84,7 +87,7 @@
     },
     "WaW": {
       "name": "Call of Duty: World at War",
-      "url": "https://store.steampowered.com/app/10090",
+      "dnl": "https://store.steampowered.com/app/10090",
       "date": "2008-11-11",
       "tags": "BlackOps COD:WaW",
       "files": {
@@ -101,7 +104,7 @@
     },
     "MW2": {
       "name": "Call of Duty: Modern Warfare 2",
-      "url": "https://store.steampowered.com/app/10180",
+      "dnl": "https://store.steampowered.com/app/10180",
       "date": "2009-11-11",
       "tags": "ModernWarfare MW2",
       "files": {
@@ -118,7 +121,7 @@
     },
     "BO": {
       "name": "Call of Duty: Black Ops",
-      "url": "https://store.steampowered.com/app/42700",
+      "dnl": "https://store.steampowered.com/app/42700",
       "date": "2010-11-09",
       "tags": "BlackOps COD:BO",
       "key": "hex:1ac1d12d527c59b40eca619120ff8217ccff09cd16896f81b829c7f52793405d",
@@ -137,7 +140,7 @@
     },
     "MW3": {
       "name": "Call of Duty: Modern Warfare 3",
-      "url": "https://store.steampowered.com/app/42680",
+      "dnl": "https://store.steampowered.com/app/42680",
       "date": "2011-11-08",
       "tags": "ModernWarfare MW3",
       "files": {
@@ -154,7 +157,7 @@
     },
     "BO2": {
       "name": "Call of Duty: Black Ops II",
-      "url": "https://store.steampowered.com/app/202970",
+      "dnl": "https://store.steampowered.com/app/202970",
       "date": "2012-05-01",
       "tags": "BlackOps COD:BO2",
       "key": "hex:641D8A2FE31D3AA63622BBC9CE8587229D42B0F8ED9B924130BF88B65EDC50BE",
@@ -173,7 +176,7 @@
     },
     "Ghosts": {
       "name": "Call of Duty: Ghosts",
-      "url": "https://store.steampowered.com/app/209160",
+      "dnl": "https://store.steampowered.com/app/209160",
       "date": "2013-11-05",
       "tags": "Standalone Ghosts",
       "files": {
@@ -190,7 +193,7 @@
     },
     "AW": {
       "name": "Call of Duty: Advanced Warfare",
-      "url": "https://store.steampowered.com/app/209650",
+      "dnl": "https://store.steampowered.com/app/209650",
       "date": "2014-11-04",
       "tags": "Standalone COD:AW",
       "files": {
@@ -207,7 +210,7 @@
     },
     "BO3": {
       "name": "Call of Duty: Black Ops III",
-      "url": "https://store.steampowered.com/app/311210",
+      "dnl": "https://store.steampowered.com/app/311210",
       "date": "2015-11-06",
       "tags": "BlackOps COD:BO3",
       "files": {
@@ -223,7 +226,7 @@
     },
     "IW": {
       "name": "Call of Duty: Infinite Warfare",
-      "url": "https://store.steampowered.com/app/292730",
+      "dnl": "https://store.steampowered.com/app/292730",
       "date": "2016-11-04",
       "tags": "Standalone COD:IW",
       "files": {
@@ -240,7 +243,7 @@
     },
     "WWII": {
       "name": "Call of Duty: WWII",
-      "url": "https://store.steampowered.com/app/476600",
+      "dnl": "https://store.steampowered.com/app/476600",
       "date": "2017-11-03",
       "tags": "WorldWarII WWII",
       "arc": "game:/ui.ff",
@@ -261,7 +264,7 @@
     "BO4": {
       "vfxType": "GameX.Blizzard.BlizzardFileSystem, GameX.Blizzard",
       "name": "Call of Duty: Black Ops 4",
-      "url": "https://us.shop.battle.net/en-us/product/call-of-duty-black-ops-4",
+      "dnl": "https://us.shop.battle.net/en-us/product/call-of-duty-black-ops-4",
       "date": "2018-10-12",
       "tags": "BlackOps COD:BO4",
       "editions": {
@@ -279,7 +282,7 @@
     },
     "MW": {
       "name": "Call of Duty: Modern Warfare",
-      "url": "https://store.steampowered.com/app/393080",
+      "dnl": "https://store.steampowered.com/app/393080",
       "date": "2019-10-25",
       "tags": "ModernWarfare MW",
       "files": {
@@ -297,7 +300,7 @@
     "BOCW": {
       "vfxType": "GameX.Blizzard.BlizzardFileSystem, GameX.Blizzard",
       "name": "Call of Duty: Black Ops Cold War",
-      "url": "https://us.shop.battle.net/en-us/product/call-of-duty-black-ops-cold-war",
+      "dnl": "https://us.shop.battle.net/en-us/product/call-of-duty-black-ops-cold-war",
       "date": "2020-11-13",
       "tags": "BlackOps BOCW",
       "editions": {
@@ -318,7 +321,7 @@
     "Vanguard": {
       "vfxType": "GameX.Blizzard.BlizzardFileSystem, GameX.Blizzard",
       "name": "Call of Duty: Vanguard",
-      "url": "https://us.shop.battle.net/en-us/product/call-of-duty-vanguard",
+      "dnl": "https://us.shop.battle.net/en-us/product/call-of-duty-vanguard",
       "date": "2021-11-05",
       "tags": "WorldWarII Vanguard",
       "editions": {
@@ -338,7 +341,7 @@
     },
     "COD:MW2": {
       "name": "Call of Duty: Modern Warfare II",
-      "url": "https://store.steampowered.com/app/1938090",
+      "dnl": "https://store.steampowered.com/app/1938090",
       "date": "2022-10-28",
       "tags": "ModernWarfare COD:MW2",
       "files": {

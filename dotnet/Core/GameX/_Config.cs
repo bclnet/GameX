@@ -27,6 +27,7 @@
 //#define Nintendo
 //#define Origin
 //#define Red
+//#define RenderWare
 //#define Rockstar
 //#define Ubisoft
 //#define Uncore
@@ -378,7 +379,104 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "EA",
-        Game = "xx", // xx
+        //Game = "MULE", // M.U.L.E.
+        //Game = "TimothyLearySMindMirror", // Timothy Leary's Mind Mirror
+        //Game = "TKO", // TKO
+        //Game = "TrainEscapeNormandy", // The Train: Escape to Normandy
+        //Game = "ZanyGolf", // Zany Golf
+        //Game = "BattleSquadron", // Battle Squadron
+        //Game = "BattleChessIIChineseChess", // Battle Chess II: Chinese Chess
+        //Game = "RiskyWoods", // Risky Woods
+        //Game = "Noctropolis", // Noctropolis
+        //Game = "Cyberia", // Cyberia
+        //Game = "CommandConquerRemasteredCollection", // Command & Conquer Remastered Collection
+        //Game = "RiskFactions", // Risk: Factions
+        //Game = "RocketArena", // Rocket Arena
+        //Game = "Nox", // Nox
+        //Game = "MaddenNFL21", // Madden NFL 21
+        //Game = "StarWarsSquadrons", // Star Wars: Squadrons
+        //Game = "SidMeierSAlphaCentauriPlanetaryPack", // Sid Meier's Alpha Centauri Planetary Pack
+        //Game = "CommandConquer4TiberianTwilight", // Command & Conquer 4: Tiberian Twilight
+        //Game = "ItTakesTwo", // It Takes Two
+        //Game = "KnockoutCity", // Knockout City
+        //Game = "MaddenNFL22", // Madden NFL 22
+        //Game = "LostRandom", // Lost in Random
+        //Game = "FIFA22", // FIFA 22
+        //Game = "DeathSpank", // DeathSpank
+        //Game = "DragonSLair", // Dragon's Lair
+        //Game = "MaddenNFL23", // Madden NFL 23
+        //Game = "Shank", // Shank
+        //Game = "WildHearts", // Wild Hearts
+        //Game = "EASportsPGATour", // EA Sports PGA Tour
+        //Game = "SuperMegaBaseball4", // Super Mega Baseball 4
+        //Game = "MaddenNFL24", // Madden NFL 24
+        //Game = "ImmortalsAveum", // Immortals of Aveum
+        //Game = "EASportsFC24", // EA Sports FC 24
+        //Game = "TalesKenzeraZau", // Tales of Kenzera: Zau
+        //Game = "DeltaForceLandWarrior", // Delta Force: Land Warrior
+        //Game = "FIFAManager11", // FIFA Manager 11
+        //Game = "EASportsFC25", // EA Sports FC 25
+        //Game = "SplitFiction", // Split Fiction
+        //Game = "EASportsFC26", // EA Sports FC 26
+        //Game = "Battlefield6", // Battlefield 6
+        //Game = "PlantsVsZombiesReplanted", // Plants vs. Zombies: Replanted
+        //Game = "EASportsCollegeFootball27", // EA Sports College Football 27
+        //Game = "DeadSpace2", // Dead Space 2
+        //Game = "Bulletstorm", // Bulletstorm
+        //Game = "EASportsFC27", // EA Sports FC 27
+        //Game = "Crysis2", // Crysis 2
+        //Game = "SubCommand", // Sub Command
+        //Game = "Shift2Unleashed", // Shift 2: Unleashed
+        //Game = "AliceMadnessReturns", // Alice: Madness Returns
+        //Game = "Immortal", // The Immortal
+        //Game = "Comanche4", // Comanche 4
+        //Game = "CommandConquerRenegade", // Command & Conquer: Renegade
+        //Game = "KingdomsAmalurReckoning", // Kingdoms of Amalur: Reckoning
+        //Game = "Shank2", // Shank 2
+        //Game = "Warp", // Warp
+        //Game = "CommandConquerTiberiumAlliances", // Command & Conquer: Tiberium Alliances
+        //Game = "TyTasmanianTiger", // Ty the Tasmanian Tiger
+        //Game = "DeadSpace3", // Dead Space 3
+        //Game = "Crysis3", // Crysis 3
+        //Game = "CommandConquerGenerals", // Command & Conquer: Generals
+        //Game = "Bejeweled3", // Bejeweled 3
+        //Game = "CommandConquerGeneralsZeroHour", // Command & Conquer: Generals – Zero Hour
+        //Game = "FreedomFighters", // Freedom Fighters
+        //Game = "BattlefieldHardline", // Battlefield Hardline
+        //Game = "NeedSpeed", // Need for Speed
+        //Game = "Unravel", // Unravel
+        //Game = "AloneDark2", // Alone in the Dark 2
+        //Game = "NeedSpeedPayback", // Need for Speed Payback
+        //Game = "Fe", // Fe
+        //Game = "KnightsHonor", // Knights of Honor
+        //Game = "WayOut", // A Way Out
+        //Game = "UnravelTwo", // Unravel Two
+        //Game = "MedalHonorPacificAssault", // Medal of Honor: Pacific Assault
+        //Game = "SeaSolitude", // Sea of Solitude
+        //Game = "PlantsVsZombiesBattleNeighborville", // Plants vs. Zombies: Battle for Neighborville
+        //Game = "MotoRacer", // Moto Racer
+        //Game = "WarhammerDarkOmen", // Warhammer: Dark Omen
+        //Game = "MotoRacer2", // Moto Racer 2
+        //Game = "CommandConquer3TiberiumWars", // Command & Conquer 3: Tiberium Wars
+        //Game = "LandsLoreIII", // Lands of Lore III
+        //Game = "MedalHonorAirborne", // Medal of Honor: Airborne
+        //Game = "MySims", // MySims
+        //Game = "F22Lightning3", // F-22 Lightning 3
+        //Game = "Crysis", // Crysis
+        //Game = "DeltaForce2", // Delta Force 2
+        //Game = "CommandConquer3KaneSWrath", // Command & Conquer 3: Kane's Wrath
+        //Game = "CommandConquerRedAlert3", // Command & Conquer: Red Alert 3
+        //Game = "MySimsKingdom", // MySims Kingdom
+        //Game = "FIFAManager09", // FIFA Manager 09
+        //Game = "NeedSpeedUndercover", // Need for Speed: Undercover
+        //Game = "CommandConquerRedAlert3Uprising", // Command & Conquer: Red Alert 3 – Uprising
+        //Game = "BattleForge", // BattleForge
+        //Game = "Sims3", // The Sims 3
+        //Game = "NeedSpeedShift", // Need for Speed: Shift
+        //Game = "BrTalLegend", // Brütal Legend
+        //Game = "JewelQuestMysteries", // Jewel Quest Mysteries
+        //Game = "Auditorium", // Auditorium
+        //Game = "Saboteur", // The Saboteur
     };
 #elif Epic
     public static GlobalOption Option = new() {
@@ -664,6 +762,14 @@ public partial class FamilyManager {
         //Game = "Witcher3", // The Witcher 3: Wild Hunt
         //Game = "CP77", // Cyberpunk 2077
         //Game = "Witcher4", // The Witcher 4 Polaris (future)
+    };
+#elif RenderWare
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "RenderWare",
+        Game = "xx"
     };
 #elif Rockstar
     public static GlobalOption Option = new() {
@@ -962,9 +1068,17 @@ public partial class FamilyManager {
         //Game = "GearsWarEDay", // Gears of War: E-Day
         //Game = "ClockworkRevolution", // Clockwork Revolution
         //Game = "Senua", // Senua
+        //Game = "Adera:R", // Adera [HitPoint Inc.]
+        //Game = "Taptiles:R", // Taptiles [Arkadium]
+        //Game = "Breeze:R", // Breeze [FOF Game]
+        //Game = "ForzaMotorsport:R", // Forza Motorsport [Turn 10]
+        //Game = "GameRoom:R", // Game Room [Games For Humans]
+        //Game = "Fable:R", // Fable [Playground Games]
+        //Game = "Whacked:R", // Whacked! [Backwards Lazy Studios]
+        //Game = "HarborMaster:R", // Harbor Master [J1900 Games]
     };
 #else
     public static GlobalOption Option = new() { };
 #endif
-    static readonly string[] FamilyIds = ["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "ID", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox"];
+    static readonly string[] FamilyIds = ["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "ID", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox"];
 }

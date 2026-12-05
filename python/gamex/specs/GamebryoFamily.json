@@ -53,10 +53,8 @@
     },
     "Oddworld:MO": {
       "name": "Oddworld: Munch's Oddysee",
-      "url": [
-        "https://en.wikipedia.org/wiki/Oddworld:_Munch%27s_Oddysee",
-        "https://www.gog.com/en/game/oddworld_munchs_oddysee"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Oddworld:_Munch%27s_Oddysee",
+      "dnl": "https://www.gog.com/en/game/oddworld_munchs_oddysee",
       "dev": "Oddworld Inhabitants",
       "date": "November 15, 2001",
       "files": {

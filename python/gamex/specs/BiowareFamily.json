@@ -30,7 +30,7 @@
     },
     "SS": {
       "name": "Shattered Steel",
-      "url": "https://www.gog.com/en/game/shattered_steel",
+      "dnl": "https://www.gog.com/en/game/shattered_steel",
       "date": "1996-09-30",
       "files": {
         "key": [
@@ -44,7 +44,7 @@
     },
     "BG": {
       "name": "Baldur's Gate",
-      "url": "https://www.gog.com/en/game/baldurs_gate_enhanced_edition",
+      "dnl": "https://www.gog.com/en/game/baldurs_gate_enhanced_edition",
       "date": "2013-01-16",
       "engine": "Infinity",
       "arcExt": ".key",
@@ -58,7 +58,7 @@
     },
     "MDK2": {
       "name": "MDK2",
-      "url": "https://www.gog.com/en/game/mdk_2",
+      "dnl": "https://www.gog.com/en/game/mdk_2",
       "date": "2000-05-30",
       "engine": "Omen",
       "arcExt": ".zip",
@@ -74,7 +74,7 @@
     },
     "BG2": {
       "name": "Baldur's Gate II: Shadows of Amn",
-      "url": "https://www.gog.com/en/game/baldurs_gate_2_enhanced_edition",
+      "dnl": "https://www.gog.com/en/game/baldurs_gate_2_enhanced_edition",
       "date": "2013-11-15",
       "engine": "Infinity",
       "arcExt": ".key",
@@ -88,7 +88,7 @@
     },
     "NWN": {
       "name": "Neverwinter Nights",
-      "url": [
+      "dnl": [
         "https://store.steampowered.com/app/704450",
         "https://www.gog.com/en/game/neverwinter_nights_enhanced_edition_pack"
       ],
@@ -111,7 +111,7 @@
     },
     "KotOR": {
       "name": "Star Wars: Knights of the Old Republic",
-      "url": [
+      "dnl": [
         "https://store.steampowered.com/app/32370",
         "https://www.gog.com/en/game/star_wars_knights_of_the_old_republic"
       ],
@@ -138,7 +138,7 @@
     },
     "JE": {
       "name": "Jade Empire",
-      "url": "https://www.gog.com/en/game/jade_empire_special_edition",
+      "dnl": "https://www.gog.com/en/game/jade_empire_special_edition",
       "date": "2007-02-26",
       "engine": "Odyssey",
       "arcExt": ".key",
@@ -152,7 +152,7 @@
     },
     "ME": {
       "name": "Mass Effect",
-      "url": "https://store.steampowered.com/app/17460",
+      "dnl": "https://store.steampowered.com/app/17460",
       "date": "2008-05-28",
       "engine": "Unreal",
       "arcExt": ".upk",
@@ -167,7 +167,7 @@
     "NWN2": {
       "name": "Neverwinter Nights 2",
       "engine": "Aurora",
-      "url": "https://www.gog.com/en/game/neverwinter_nights_2_complete",
+      "dnl": "https://www.gog.com/en/game/neverwinter_nights_2_complete",
       "date": "2006-10-31",
       "tag": "Electron Engine",
       "arcExt": ".zip",
@@ -195,10 +195,13 @@
     },
     "DA:O": {
       "name": "Dragon Age: Origins",
-      "url": "https://store.steampowered.com/app/47810",
+      "dnl": "https://store.steampowered.com/app/47810",
       "date": "2010-10-26",
       "engine": "Eclipse",
-      "arcExt": [".erf", ".rim"],
+      "arcExt": [
+        ".erf",
+        ".rim"
+      ],
       "files": {
         "key": [
           "Steam:47810",
@@ -209,7 +212,7 @@
     },
     "ME2": {
       "name": "Mass Effect 2",
-      "url": "https://store.steampowered.com/app/24980",
+      "dnl": "https://store.steampowered.com/app/24980",
       "date": "2010-01-26",
       "engine": "Unreal",
       "arcExt": ".pcc",
@@ -223,10 +226,8 @@
     },
     "DA2": {
       "name": "Dragon Age II",
-      "url": [
-        "https://en.wikipedia.org/wiki/Dragon_Age_II",
-        "https://store.steampowered.com/app/1238040"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Dragon_Age_II",
+      "dnl": "https://store.steampowered.com/app/1238040",
       "date": "2011-03-08",
       "engine": "Eclipse",
       "arcExt": ".erf",
@@ -247,7 +248,7 @@
     "SWTOR": {
       "name": "Star Wars: The Old Republic",
       "engine": "Hero",
-      "url": "https://store.steampowered.com/app/1286830",
+      "dnl": "https://store.steampowered.com/app/1286830",
       "date": "2011-12-20",
       "tags": "StarWars",
       "arcExt": ".tor",
@@ -262,10 +263,13 @@
     },
     "ME3": {
       "name": "Mass Effect 3",
-      "url": "https://store.steampowered.com/app/1238020",
+      "dnl": "https://store.steampowered.com/app/1238020",
       "date": "2012-03-06",
       "engine": "Unreal",
-      "arcExt": [".pcc", ".sfar"],
+      "arcExt": [
+        ".pcc",
+        ".sfar"
+      ],
       "files": {
         "key": [
           "Steam:1238020",
@@ -289,10 +293,14 @@
     },
     "DA:I": {
       "name": "Dragon Age: Inquisition",
-      "url": "https://store.steampowered.com/app/1222690",
+      "dnl": "https://store.steampowered.com/app/1222690",
       "date": "2014-11-18",
       "engine": "Frostbite",
-      "arcExt": [".toc", ".sb", ".cas"],
+      "arcExt": [
+        ".toc",
+        ".sb",
+        ".cas"
+      ],
       "files": {
         "key": [
           "Steam:1222690",
@@ -309,10 +317,14 @@
     },
     "ME:A": {
       "name": "Mass Effect: Andromeda",
-      "url": "https://store.steampowered.com/app/1238000",
+      "dnl": "https://store.steampowered.com/app/1238000",
       "date": "2017-03-20",
       "engine": "Frostbite",
-      "arcExt": [".toc", ".sb", ".cas"],
+      "arcExt": [
+        ".toc",
+        ".sb",
+        ".cas"
+      ],
       "files": {
         "key": [
           "Steam:1238000",
@@ -324,10 +336,14 @@
     },
     "A": {
       "name": "Anthem",
-      "url": "https://www.ea.com/games/anthem/buy/pc",
+      "dnl": "https://www.ea.com/games/anthem/buy/pc",
       "date": "2019-02-21",
       "engine": "Frostbite",
-      "arcExt": [".toc", ".sb", ".cas"],
+      "arcExt": [
+        ".toc",
+        ".sb",
+        ".cas"
+      ],
       "files": {
         "key": [
           "Unknown:0",
@@ -339,7 +355,7 @@
     },
     "ME:LE": {
       "name": "Mass Effect: Legendary Edition",
-      "url": "https://store.steampowered.com/app/1328670",
+      "dnl": "https://store.steampowered.com/app/1328670",
       "date": "2021-05-14",
       "engine": "Unreal",
       "arcExt": ".pcc",

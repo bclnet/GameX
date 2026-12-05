@@ -25,7 +25,7 @@
       "date": "October 26, 2007",
       "engine": "Aurora",
       "url": "https://en.wikipedia.org/wiki/The_Witcher_(video_game)",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/20900/The_Witcher_Enhanced_Edition_Directors_Cut/",
         "https://www.gog.com/en/game/the_witcher"
       ],
@@ -34,6 +34,7 @@
       "files": {
         "key": [
           "Steam:20900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 20900",
           "Gog:1207658924",
           "WinReg:CD Projekt RED/The Witcher",
           "WinReg:GOG.com/Games/1207658924",
@@ -46,7 +47,7 @@
       "name": "The Witcher 2",
       "engine": "REDengine",
       "url": "https://en.wikipedia.org/wiki/The_Witcher_2:_Assassins_of_Kings",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/20920/The_Witcher_2_Assassins_of_Kings_Enhanced_Edition/",
         "https://www.gog.com/en/game/the_witcher_2"
       ],
@@ -56,6 +57,7 @@
       "files": {
         "key": [
           "Steam:20920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 20920",
           "Gog:1207658930",
           "WinReg:CD Projekt RED/The Witcher 2",
           "WinReg:GOG.com/Games/1207658930",
@@ -67,7 +69,7 @@
     "Witcher3": {
       "name": "The Witcher 3: Wild Hunt",
       "url": "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/292030/The_Witcher_3_Wild_Hunt/",
         "https://www.gog.com/en/game/the_witcher_3_wild_hunt",
         "https://www.gog.com/en/game/the_witcher_3_wild_hunt_game_of_the_year_edition"
@@ -80,6 +82,7 @@
       "files": {
         "key": [
           "Steam:292030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 292030",
           "Gog:1207664643",
           "Gog:1495134320",
           "WinReg:GOG.com/Games/1207664643",
@@ -93,7 +96,7 @@
     "CP77": {
       "name": "Cyberpunk 2077",
       "url": "https://en.wikipedia.org/wiki/Cyberpunk_2077",
-      "dls": [
+      "dnl": [
         "https://store.steampowered.com/app/1091500/Cyberpunk_2077/",
         "https://www.gog.com/en/game/cyberpunk_2077"
       ],

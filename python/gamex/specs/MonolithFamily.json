@@ -25,7 +25,7 @@
     },
     "FEAR": {
       "name": "F.E.A.R.",
-      "url": "https://store.steampowered.com/app/21090",
+      "dnl": "https://store.steampowered.com/app/21090",
       "pakEtx": ".Arch00",
       "files": {
         "key": [
@@ -37,7 +37,7 @@
     },
     "FEAR:EP": {
       "name": "F.E.A.R.: Extraction Point",
-      "url": "https://store.steampowered.com/app/21110",
+      "dnl": "https://store.steampowered.com/app/21110",
       "files": {
         "key": [
           "Steam:21110",
@@ -48,7 +48,7 @@
     },
     "FEAR:PM": {
       "name": "F.E.A.R.: Perseus Mandate",
-      "url": "https://store.steampowered.com/app/21120",
+      "dnl": "https://store.steampowered.com/app/21120",
       "files": {
         "key": [
           "Steam:21120",
@@ -59,7 +59,7 @@
     },
     "FEAR2": {
       "name": "F.E.A.R. 2: Project Origin",
-      "url": "https://store.steampowered.com/app/16450",
+      "dnl": "https://store.steampowered.com/app/16450",
       "files": {
         "key": [
           "Steam:16450",
@@ -70,7 +70,7 @@
     },
     "FEAR3": {
       "name": "F.E.A.R. 3",
-      "url": "https://store.steampowered.com/app/21100",
+      "dnl": "https://store.steampowered.com/app/21100",
       "files": {
         "key": [
           "Steam:21100",

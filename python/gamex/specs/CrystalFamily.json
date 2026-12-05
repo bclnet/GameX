@@ -83,7 +83,10 @@
       "url": "https://en.wikipedia.org/wiki/Gex_(video_game)",
       "date": "1995-04-01",
       "tag": "Platform",
-      "arcExt": [".pak", ".car"],
+      "arcExt": [
+        ".pak",
+        ".car"
+      ],
       "files": {
         "key": [
           "Steam:3183970",
@@ -156,7 +159,10 @@
       "url": "https://en.wikipedia.org/wiki/Gex:_Enter_the_Gecko",
       "date": "1998-01-01",
       "tag": "Platform",
-      "arcExt": [".pak", ".car"],
+      "arcExt": [
+        ".pak",
+        ".car"
+      ],
       "files": {
         "key": [
           "Steam:3183970",
@@ -178,7 +184,10 @@
       "url": "https://en.wikipedia.org/wiki/Gex_3:_Deep_Cover_Gecko",
       "date": "1999-03-01",
       "tag": "Platform",
-      "arcExt": [".pak", ".car"],
+      "arcExt": [
+        ".pak",
+        ".car"
+      ],
       "files": {
         "key": [
           "Steam:3183970",
@@ -440,10 +449,8 @@
     },
     "TR:TBA": {
       "name": "Tomb Raider: Legacy of Atlantis",
-      "url": [
-        "https://en.wikipedia.org/wiki/Tomb_Raider",
-        "https://store.steampowered.com/app/3558670"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider",
+      "dnl": "https://store.steampowered.com/app/3558670",
       "tag": "TBA",
       "date": "2027-02-12",
       "files": {

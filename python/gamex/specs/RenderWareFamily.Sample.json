@@ -1,0 +1,30 @@
+﻿{
+  "GTA3": {
+    "name": "Grand Theft Auto III",
+    "files": []
+  },
+  "GTA:VC": {
+    "name": "Grand Theft Auto: Vice City",
+    "files": []
+  },
+  "MH": {
+    "name": "Manhunt",
+    "files": []
+  },
+  "GTA:SA": {
+    "name": "Grand Theft Auto: San Andreas",
+    "files": []
+  },
+  "TW": {
+    "name": "The Warriors",
+    "files": []
+  },
+  "B": {
+    "name": "Bully",
+    "files": []
+  },
+  "MH2": {
+    "name": "Manhunt 2",
+    "files": []
+  }
+}

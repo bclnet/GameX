@@ -1,16 +1,16 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: bfca8ff756c28982
+// PORT-SHA: bfdc2b14d882bea4
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
 // opens with.
 //
-// The C# is a 39-branch `#if` / `#elif` chain over family names, with
+// The C# is a 40-branch `#if` / `#elif` chain over family names, with
 // `#define Crystal` at the top of the file choosing one. Every branch assigns the
 // same `static GlobalOption Option`.
 //
 // PORTED AS A RUNTIME TABLE, deliberately. Cargo features are additive and not
-// mutually exclusive, so 39 `#[cfg(feature = ...)]` blocks assigning one
+// mutually exclusive, so 40 `#[cfg(feature = ...)]` blocks assigning one
 // static would either fail to compile with two features on or silently pick
 // one. A lookup table with a default is the honest translation: the same data,
 // selectable without editing source.
@@ -188,7 +188,7 @@ pub static Options: &[(&str, GlobalOption)] = &[
         engine: Some("GL"),
         findKey: None,
         family: Some("EA"),
-        game: Some("xx"),
+        game: None,
         edition: None,
         forcePath: Some("sample:*"),
         forceOpen: true,
@@ -324,6 +324,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         findKey: None,
         family: Some("Red"),
         game: Some("Witcher"),
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("RenderWare", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("RenderWare"),
+        game: None,
         edition: None,
         forcePath: Some("sample:*"),
         forceOpen: true,
@@ -619,6 +628,104 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Crytek", "FarCry6", "Far Cry 6"),
     ("Cyanide", "Council", "Council"),
     ("Cyanide", "Werewolf:TA", "Werewolf: The Apocalypse - Earthblood"),
+    ("EA", "MULE", "M.U.L.E."),
+    ("EA", "TimothyLearySMindMirror", "Timothy Leary's Mind Mirror"),
+    ("EA", "TKO", "TKO"),
+    ("EA", "TrainEscapeNormandy", "The Train: Escape to Normandy"),
+    ("EA", "ZanyGolf", "Zany Golf"),
+    ("EA", "BattleSquadron", "Battle Squadron"),
+    ("EA", "BattleChessIIChineseChess", "Battle Chess II: Chinese Chess"),
+    ("EA", "RiskyWoods", "Risky Woods"),
+    ("EA", "Noctropolis", "Noctropolis"),
+    ("EA", "Cyberia", "Cyberia"),
+    ("EA", "CommandConquerRemasteredCollection", "Command & Conquer Remastered Collection"),
+    ("EA", "RiskFactions", "Risk: Factions"),
+    ("EA", "RocketArena", "Rocket Arena"),
+    ("EA", "Nox", "Nox"),
+    ("EA", "MaddenNFL21", "Madden NFL 21"),
+    ("EA", "StarWarsSquadrons", "Star Wars: Squadrons"),
+    ("EA", "SidMeierSAlphaCentauriPlanetaryPack", "Sid Meier's Alpha Centauri Planetary Pack"),
+    ("EA", "CommandConquer4TiberianTwilight", "Command & Conquer 4: Tiberian Twilight"),
+    ("EA", "ItTakesTwo", "It Takes Two"),
+    ("EA", "KnockoutCity", "Knockout City"),
+    ("EA", "MaddenNFL22", "Madden NFL 22"),
+    ("EA", "LostRandom", "Lost in Random"),
+    ("EA", "FIFA22", "FIFA 22"),
+    ("EA", "DeathSpank", "DeathSpank"),
+    ("EA", "DragonSLair", "Dragon's Lair"),
+    ("EA", "MaddenNFL23", "Madden NFL 23"),
+    ("EA", "Shank", "Shank"),
+    ("EA", "WildHearts", "Wild Hearts"),
+    ("EA", "EASportsPGATour", "EA Sports PGA Tour"),
+    ("EA", "SuperMegaBaseball4", "Super Mega Baseball 4"),
+    ("EA", "MaddenNFL24", "Madden NFL 24"),
+    ("EA", "ImmortalsAveum", "Immortals of Aveum"),
+    ("EA", "EASportsFC24", "EA Sports FC 24"),
+    ("EA", "TalesKenzeraZau", "Tales of Kenzera: Zau"),
+    ("EA", "DeltaForceLandWarrior", "Delta Force: Land Warrior"),
+    ("EA", "FIFAManager11", "FIFA Manager 11"),
+    ("EA", "EASportsFC25", "EA Sports FC 25"),
+    ("EA", "SplitFiction", "Split Fiction"),
+    ("EA", "EASportsFC26", "EA Sports FC 26"),
+    ("EA", "Battlefield6", "Battlefield 6"),
+    ("EA", "PlantsVsZombiesReplanted", "Plants vs. Zombies: Replanted"),
+    ("EA", "EASportsCollegeFootball27", "EA Sports College Football 27"),
+    ("EA", "DeadSpace2", "Dead Space 2"),
+    ("EA", "Bulletstorm", "Bulletstorm"),
+    ("EA", "EASportsFC27", "EA Sports FC 27"),
+    ("EA", "Crysis2", "Crysis 2"),
+    ("EA", "SubCommand", "Sub Command"),
+    ("EA", "Shift2Unleashed", "Shift 2: Unleashed"),
+    ("EA", "AliceMadnessReturns", "Alice: Madness Returns"),
+    ("EA", "Immortal", "The Immortal"),
+    ("EA", "Comanche4", "Comanche 4"),
+    ("EA", "CommandConquerRenegade", "Command & Conquer: Renegade"),
+    ("EA", "KingdomsAmalurReckoning", "Kingdoms of Amalur: Reckoning"),
+    ("EA", "Shank2", "Shank 2"),
+    ("EA", "Warp", "Warp"),
+    ("EA", "CommandConquerTiberiumAlliances", "Command & Conquer: Tiberium Alliances"),
+    ("EA", "TyTasmanianTiger", "Ty the Tasmanian Tiger"),
+    ("EA", "DeadSpace3", "Dead Space 3"),
+    ("EA", "Crysis3", "Crysis 3"),
+    ("EA", "CommandConquerGenerals", "Command & Conquer: Generals"),
+    ("EA", "Bejeweled3", "Bejeweled 3"),
+    ("EA", "CommandConquerGeneralsZeroHour", "Command & Conquer: Generals – Zero Hour"),
+    ("EA", "FreedomFighters", "Freedom Fighters"),
+    ("EA", "BattlefieldHardline", "Battlefield Hardline"),
+    ("EA", "NeedSpeed", "Need for Speed"),
+    ("EA", "Unravel", "Unravel"),
+    ("EA", "AloneDark2", "Alone in the Dark 2"),
+    ("EA", "NeedSpeedPayback", "Need for Speed Payback"),
+    ("EA", "Fe", "Fe"),
+    ("EA", "KnightsHonor", "Knights of Honor"),
+    ("EA", "WayOut", "A Way Out"),
+    ("EA", "UnravelTwo", "Unravel Two"),
+    ("EA", "MedalHonorPacificAssault", "Medal of Honor: Pacific Assault"),
+    ("EA", "SeaSolitude", "Sea of Solitude"),
+    ("EA", "PlantsVsZombiesBattleNeighborville", "Plants vs. Zombies: Battle for Neighborville"),
+    ("EA", "MotoRacer", "Moto Racer"),
+    ("EA", "WarhammerDarkOmen", "Warhammer: Dark Omen"),
+    ("EA", "MotoRacer2", "Moto Racer 2"),
+    ("EA", "CommandConquer3TiberiumWars", "Command & Conquer 3: Tiberium Wars"),
+    ("EA", "LandsLoreIII", "Lands of Lore III"),
+    ("EA", "MedalHonorAirborne", "Medal of Honor: Airborne"),
+    ("EA", "MySims", "MySims"),
+    ("EA", "F22Lightning3", "F-22 Lightning 3"),
+    ("EA", "Crysis", "Crysis"),
+    ("EA", "DeltaForce2", "Delta Force 2"),
+    ("EA", "CommandConquer3KaneSWrath", "Command & Conquer 3: Kane's Wrath"),
+    ("EA", "CommandConquerRedAlert3", "Command & Conquer: Red Alert 3"),
+    ("EA", "MySimsKingdom", "MySims Kingdom"),
+    ("EA", "FIFAManager09", "FIFA Manager 09"),
+    ("EA", "NeedSpeedUndercover", "Need for Speed: Undercover"),
+    ("EA", "CommandConquerRedAlert3Uprising", "Command & Conquer: Red Alert 3 – Uprising"),
+    ("EA", "BattleForge", "BattleForge"),
+    ("EA", "Sims3", "The Sims 3"),
+    ("EA", "NeedSpeedShift", "Need for Speed: Shift"),
+    ("EA", "BrTalLegend", "Brütal Legend"),
+    ("EA", "JewelQuestMysteries", "Jewel Quest Mysteries"),
+    ("EA", "Auditorium", "Auditorium"),
+    ("EA", "Saboteur", "The Saboteur"),
     ("Epic", "BioShock", "BioShock"),
     ("Epic", "BioShockR", "BioShock Remastered"),
     ("Epic", "BioShock2", "BioShock 2"),
@@ -1013,10 +1120,18 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Xbox", "GearsWarEDay", "Gears of War: E-Day"),
     ("Xbox", "ClockworkRevolution", "Clockwork Revolution"),
     ("Xbox", "Senua", "Senua"),
+    ("Xbox", "Adera:R", "Adera [HitPoint Inc.]"),
+    ("Xbox", "Taptiles:R", "Taptiles [Arkadium]"),
+    ("Xbox", "Breeze:R", "Breeze [FOF Game]"),
+    ("Xbox", "ForzaMotorsport:R", "Forza Motorsport [Turn 10]"),
+    ("Xbox", "GameRoom:R", "Game Room [Games For Humans]"),
+    ("Xbox", "Fable:R", "Fable [Playground Games]"),
+    ("Xbox", "Whacked:R", "Whacked! [Backwards Lazy Studios]"),
+    ("Xbox", "HarborMaster:R", "Harbor Master [J1900 Games]"),
 ];
 
 /// C# `FamilyManager.FamilyIds`.
-pub static FamilyIds: &[&str] = &["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "ID", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox"];
+pub static FamilyIds: &[&str] = &["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "ID", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox"];
 
 /// C# `FamilyManager.Option` — the selected option.
 pub fn option() -> GlobalOption {
@@ -1055,7 +1170,7 @@ mod tests {
 
     #[test]
     fn everyBranchWasExtracted() {
-        assert_eq!(Options.len(), 39);
+        assert_eq!(Options.len(), 40);
     }
 
     #[test]
@@ -1096,7 +1211,7 @@ mod tests {
 
     #[test]
     fn theAlternativesRegistrySurvivedExtraction() {
-        assert_eq!(Alternatives.len(), 596);
+        assert_eq!(Alternatives.len(), 702);
         // The ids that resolved the rename question elsewhere.
         let arkane: Vec<&str> = Alternatives.iter()
             .filter(|(f, _, _)| *f == "Arkane").map(|(_, g, _)| *g).collect();

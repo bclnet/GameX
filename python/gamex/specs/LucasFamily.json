@@ -37,19 +37,15 @@
     },
     "RoF": {
       "name": "Rescue on Fractalus!",
-      "url": [
-        "https://www.myabandonware.com/game/rescue-on-fractalus-528",
-        "https://en.wikipedia.org/wiki/Rescue_on_Fractalus!"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Rescue_on_Fractalus!",
+      "dnl": "https://www.myabandonware.com/game/rescue-on-fractalus-528",
       "date": "1985-01-01",
       "tag": "Abandon"
     },
     "TE": {
       "name": "The Eidolon",
-      "url": [
-        "https://www.myabandonware.com/game/the-eidolon-5ia",
-        "https://en.wikipedia.org/wiki/The_Eidolon"
-      ],
+      "url": "https://en.wikipedia.org/wiki/The_Eidolon",
+      "dnl": "https://www.myabandonware.com/game/the-eidolon-5ia",
       "date": "1985-01-01",
       "tag": "Abandon"
     },
@@ -60,32 +56,28 @@
     },
     "KR": {
       "name": "Koronis Rift",
-      "url": [
-        "https://www.myabandonware.com/game/koronis-rift-5y0",
-        "https://en.wikipedia.org/wiki/Koronis_Rift"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Koronis_Rift",
+      "dnl": "https://www.myabandonware.com/game/koronis-rift-5y0",
       "date": "1985-12-01",
       "tag": "Abandon"
     },
     "L:TCG": {
       "name": "Labyrinth: The Computer Game",
-      "url": [
-        "https://www.myabandonware.com/game/labyrinth-601",
-        "https://en.wikipedia.org/wiki/Labyrinth:_The_Computer_Game"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Labyrinth:_The_Computer_Game",
+      "dnl": "https://www.myabandonware.com/game/labyrinth-601",
       "date": "1986-01-01",
       "tag": "Abandon"
     },
     "PP": {
       "name": "PHM Pegasus",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/PHM_Pegasus",
+      "dnl": [
         "https://www.myabandonware.com/game/phm-pegasus-hr",
-        "https://en.wikipedia.org/wiki/PHM_Pegasus"
+        "https://www.myabandonware.com/download/hq-phm-pegasus"
       ],
       "date": "1986-01-01",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/hq-phm-pegasus",
         "key": [
           "Abandon:PHM-Pegasus_DOS_EN.zip#zip",
           "Local:PHM-Pegasus_DOS_EN.zip#zip"
@@ -96,10 +88,8 @@
     "MM": {
       "name": "Maniac Mansion",
       "engine": "SPUTM",
-      "url": [
-        "https://store.steampowered.com/app/529890",
-        "https://en.wikipedia.org/wiki/Maniac_Mansion"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Maniac_Mansion",
+      "dnl": "https://store.steampowered.com/app/529890",
       "date": "October 5, 1987",
       "searchBy": "Arc",
       "arcExt": "00.lfl",
@@ -279,14 +269,14 @@
     },
     "SF": {
       "name": "Strike Fleet",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Strike_Fleet",
+      "dnl": [
         "https://www.myabandonware.com/game/strike-fleet-j2",
-        "https://en.wikipedia.org/wiki/Strike_Fleet"
+        "https://www.myabandonware.com/download/j1-strike-fleet"
       ],
       "date": "1988-01-01",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/j1-strike-fleet",
         "key": [
           "Abandon:Strike-Fleet_DOS_EN.zip#zip",
           "Local:Strike-Fleet_DOS_EN.zip#zip"
@@ -296,14 +286,14 @@
     },
     "B1942": {
       "name": "Battlehawks 1942",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Battlehawks_1942",
+      "dnl": [
         "https://www.myabandonware.com/game/battlehawks-1942-eu",
-        "https://en.wikipedia.org/wiki/Battlehawks_1942"
+        "https://www.myabandonware.com/download/et-battlehawks-1942"
       ],
       "date": "October 1, 1988",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/et-battlehawks-1942",
         "key": [
           "Abandon:Battlehawks-1942_DOS_EN.zip#zip",
           "Local:Battlehawks-1942_DOS_EN.zip#zip"
@@ -314,10 +304,8 @@
     "ZMatAM": {
       "name": "Zak McKracken and the Alien Mindbenders",
       "engine": "SPUTM",
-      "url": [
-        "https://store.steampowered.com/app/559070",
-        "https://en.wikipedia.org/wiki/Zak_McKracken_and_the_Alien_Mindbenders"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Zak_McKracken_and_the_Alien_Mindbenders",
+      "dnl": "https://store.steampowered.com/app/559070",
       "date": "October 1, 1988",
       "searchBy": "Arc",
       "arcExt": "00.lfl",
@@ -475,14 +463,14 @@
     },
     "IJatLC:TAG": {
       "name": "Indiana Jones and the Last Crusade: The Action Game",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Last_Crusade:_The_Action_Game",
+      "dnl": [
         "https://www.myabandonware.com/game/indiana-jones-and-the-last-crusade-the-action-game-2fd",
-        "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Last_Crusade:_The_Action_Game"
+        "https://www.myabandonware.com/download/2fa-indiana-jones-and-the-last-crusade-the-action-game"
       ],
       "date": "1989-01-01",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/2fa-indiana-jones-and-the-last-crusade-the-action-game",
         "key": [
           "Abandon:Indiana-Jones-and-The-Last-Crusade-The-Action-Game_DOS_EN.zip#zip",
           "Local:Indiana-Jones-and-The-Last-Crusade-The-Action-Game_DOS_EN.zip#zip"
@@ -505,10 +493,8 @@
     "IJatLC": {
       "name": "Indiana Jones and the Last Crusade: The Graphic Adventure",
       "engine": "SPUTM",
-      "url": [
-        "https://store.steampowered.com/app/32310",
-        "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Last_Crusade:_The_Graphic_Adventure"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Last_Crusade:_The_Graphic_Adventure",
+      "dnl": "https://store.steampowered.com/app/32310",
       "date": "July 1, 1989",
       "arcExt": "01.lfl",
       "detectors": {
@@ -621,17 +607,15 @@
     },
     "TFH": {
       "name": "Their Finest Hour",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Their_Finest_Hour_(video_game)",
+      "dnl": [
         "https://www.myabandonware.com/game/their-finest-hour-the-battle-of-britain-sb",
-        "https://en.wikipedia.org/wiki/Their_Finest_Hour_(video_game)"
+        "https://www.myabandonware.com/download/s9-their-finest-hour-the-battle-of-britain",
+        "https://www.myabandonware.com/download/k18-their-finest-hour-the-battle-of-britain"
       ],
       "date": "October 1, 1989",
       "tag": "Abandon",
       "files": {
-        "download": [
-          "https://www.myabandonware.com/download/s9-their-finest-hour-the-battle-of-britain",
-          "https://www.myabandonware.com/download/k18-their-finest-hour-the-battle-of-britain"
-        ],
         "key": [
           "Abandon:Their-Finest-Hour-The-Battle-of-Britain_DOS_EN.zip#zip",
           "Local:Their-Finest-Hour-The-Battle-of-Britain_DOS_EN.zip#zip"
@@ -641,14 +625,14 @@
     },
     "TFM:V1": {
       "name": "Their Finest Missions: Volume One",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Their_Finest_Hour_(video_game)",
+      "dnl": [
         "https://www.myabandonware.com/game/their-finest-missions-volume-one-7i9",
-        "https://en.wikipedia.org/wiki/Their_Finest_Hour_(video_game)"
+        "https://www.myabandonware.com/download/k1d-their-finest-missions-volume-one"
       ],
       "date": "October 1, 1989",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/k1d-their-finest-missions-volume-one",
         "key": [
           "Abandon:Their-Finest-Missions-Volume-One_DOS_EN_35-Disk-Image.zip#zip",
           "Local:Their-Finest-Missions-Volume-One_DOS_EN_35-Disk-Image.zip#zip"
@@ -659,10 +643,8 @@
     "L": {
       "name": "Loom",
       "engine": "SPUTM",
-      "url": [
-        "https://store.steampowered.com/app/32340",
-        "https://en.wikipedia.org/wiki/Loom_(video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Loom_(video_game)",
+      "dnl": "https://store.steampowered.com/app/32340",
       "date": "January 1, 1990",
       "detectors": {
         "iso": {
@@ -800,14 +782,14 @@
     },
     "M": {
       "name": "Masterblazer",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Masterblazer",
+      "dnl": [
         "https://www.myabandonware.com/game/masterblazer-17d",
-        "https://en.wikipedia.org/wiki/Masterblazer"
+        "https://www.myabandonware.com/download/17b-masterblazer"
       ],
       "date": "1990-01-01",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/17b-masterblazer",
         "key": [
           "Abandon:Masterblazer_DOS_EN.zip#zip",
           "Local:Masterblazer_DOS_EN.zip#zip"
@@ -817,14 +799,14 @@
     },
     "NS": {
       "name": "Night Shift",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Night_Shift_(video_game)",
+      "dnl": [
         "https://www.abandonwaredos.com/abandonware-game.php?abandonware=Night+Shift&gid=1553",
-        "https://en.wikipedia.org/wiki/Night_Shift_(video_game)"
+        "https://www.abandonwaredos.com/abandonware-game.php?abandonware=Night+Shift&gid=1553#"
       ],
       "date": "October 1, 1990",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.abandonwaredos.com/abandonware-game.php?abandonware=Night+Shift&gid=1553#",
         "key": [
           "Abandon:Night_Shift.zip#zip",
           "Local:Night_Shift.zip#zip"
@@ -987,9 +969,10 @@
     },
     "SWotL": {
       "name": "Secret Weapons of the Luftwaffe",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Secret_Weapons_of_the_Luftwaffe",
+      "dnl": [
         "https://www.myabandonware.com/game/secret-weapons-of-the-luftwaffe-1xo",
-        "https://en.wikipedia.org/wiki/Secret_Weapons_of_the_Luftwaffe"
+        "https://www.myabandonware.com/download/1xl-secret-weapons-of-the-luftwaffe"
       ],
       "date": "August 1, 1991",
       "tag": "Abandon",
@@ -1012,7 +995,6 @@
         }
       },
       "files": {
-        "download": "https://www.myabandonware.com/download/1xl-secret-weapons-of-the-luftwaffe",
         "key": [
           "Abandon:Secret-Weapons-of-the-Luftwaffe_DOS_EN.zip#zip",
           "Local:Secret-Weapons-of-the-Luftwaffe_DOS_EN.zip#zip"
@@ -1027,10 +1009,8 @@
     },
     "MI2:LR": {
       "name": "Monkey Island 2: LeChuck's Revenge",
-      "url": [
-        "https://store.steampowered.com/app/32460",
-        "https://en.wikipedia.org/wiki/Monkey_Island_2:_LeChuck%27s_Revenge"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Monkey_Island_2:_LeChuck%27s_Revenge",
+      "dnl": "https://store.steampowered.com/app/32460",
       "date": "December 1, 1991",
       "editionsx": {
         "": {
@@ -1097,10 +1077,8 @@
     "IJatFoA": {
       "name": "Indiana Jones and the Fate of Atlantis",
       "engine": "SPUTM",
-      "url": [
-        "https://store.steampowered.com/app/6010",
-        "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Fate_of_Atlantis"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Fate_of_Atlantis",
+      "dnl": "https://store.steampowered.com/app/6010",
       "date": "June 1, 1992",
       "editionsx": {
         "": {
@@ -1194,10 +1172,8 @@
     },
     "LCA": {
       "name": "LucasArts Classic Adventures (bundle)",
-      "url": [
-        "https://www.myabandonware.com/game/lucasarts-classic-adventures-2x4",
-        "https://en.wikipedia.org/wiki/LucasArts#Adventure_games"
-      ],
+      "url": "https://en.wikipedia.org/wiki/LucasArts#Adventure_games",
+      "dnl": "https://www.myabandonware.com/game/lucasarts-classic-adventures-2x4",
       "date": "1992-01-01",
       "tag": "Bundle, Abandon"
     },
@@ -1227,10 +1203,8 @@
     },
     "SW:XW": {
       "name": "Star Wars: X-Wing",
-      "url": [
-        "https://store.steampowered.com/app/354430",
-        "https://en.wikipedia.org/wiki/Star_Wars:_X-Wing_(video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_X-Wing_(video_game)",
+      "dnl": "https://store.steampowered.com/app/354430",
       "date": "February 1, 1993",
       "dlcs": {
         "IP": {
@@ -1252,10 +1226,8 @@
     "DotT": {
       "name": "Day of the Tentacle",
       "engine": "SPUTM",
-      "url": [
-        "https://store.steampowered.com/app/388210",
-        "https://en.wikipedia.org/wiki/Day_of_the_Tentacle"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Day_of_the_Tentacle",
+      "dnl": "https://store.steampowered.com/app/388210",
       "date": "June 25, 1993",
       "detectors": {
         "scumm": {
@@ -1355,10 +1327,8 @@
     },
     "ZAMN": {
       "name": "Zombies Ate My Neighbors",
-      "url": [
-        "https://store.steampowered.com/app/1137970",
-        "https://en.wikipedia.org/wiki/Zombies_Ate_My_Neighbors"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Zombies_Ate_My_Neighbors",
+      "dnl": "https://store.steampowered.com/app/1137970",
       "date": "September 1, 1993",
       "files": {
         "key": [
@@ -1371,10 +1341,8 @@
     "SaMHtR": {
       "name": "Sam & Max Hit the Road",
       "engine": "SPUTM",
-      "url": [
-        "https://store.steampowered.com/app/355170",
-        "https://en.wikipedia.org/wiki/Sam_%26_Max_Hit_the_Road"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Sam_%26_Max_Hit_the_Road",
+      "dnl": "https://store.steampowered.com/app/355170",
       "date": "November 1, 1993",
       "editionsx": {
         "Floppy": {
@@ -1470,14 +1438,14 @@
     },
     "SWC": {
       "name": "Star Wars Chess",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Chess",
+      "dnl": [
         "https://www.myabandonware.com/game/the-software-toolworks-star-wars-chess-2dk",
-        "https://en.wikipedia.org/wiki/Star_Wars_Chess"
+        "https://www.myabandonware.com/download/2dh-the-software-toolworks-star-wars-chess"
       ],
       "date": "1993-01-01",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/2dh-the-software-toolworks-star-wars-chess",
         "key": [
           "Abandon:The-Software-Toolworks-Star-Wars-Chess_DOS_EN.zip#zip",
           "Local:The-Software-Toolworks-Star-Wars-Chess_DOS_EN.zip#zip"
@@ -1487,10 +1455,8 @@
     },
     "ACC": {
       "name": "Air Combat Classics (bundle)",
-      "url": [
-        "https://archive.org/details/air_combat_classics_kfx",
-        "https://en.wikipedia.org/wiki/LucasArts#Simulation_games"
-      ],
+      "url": "https://en.wikipedia.org/wiki/LucasArts#Simulation_games",
+      "dnl": "https://archive.org/details/air_combat_classics_kfx",
       "date": "1994-01-01",
       "tag": "Bundle Abandon"
     },
@@ -1508,10 +1474,8 @@
     },
     "SW:TF": {
       "name": "Star Wars: TIE Fighter",
-      "url": [
-        "https://store.steampowered.com/app/355250",
-        "https://en.wikipedia.org/wiki/Star_Wars:_TIE_Fighter"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_TIE_Fighter",
+      "dnl": "https://store.steampowered.com/app/355250",
       "date": "July 1, 1994",
       "dlcs": {
         "DotE": {
@@ -1539,10 +1503,8 @@
     },
     "GP": {
       "name": "Ghoul Patrol",
-      "url": [
-        "https://store.steampowered.com/app/1137970",
-        "https://en.wikipedia.org/wiki/Ghoul_Patrol"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Ghoul_Patrol",
+      "dnl": "https://store.steampowered.com/app/1137970",
       "date": "November 1, 1994",
       "files": {
         "key": [
@@ -1555,10 +1517,8 @@
     "SW:DF": {
       "name": "Star Wars: Dark Forces",
       "engine": "Jedi",
-      "url": [
-        "https://store.steampowered.com/app/32400",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Dark_Forces"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Dark_Forces",
+      "dnl": "https://store.steampowered.com/app/32400",
       "date": "February 28, 1995",
       "arcExt": [
         ".gob",
@@ -1582,10 +1542,8 @@
     "FT": {
       "name": "Full Throttle",
       "engine": "SPUTM",
-      "url": [
-        "https://store.steampowered.com/app/228360",
-        "https://en.wikipedia.org/wiki/Full_Throttle_(1995_video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Full_Throttle_(1995_video_game)",
+      "dnl": "https://store.steampowered.com/app/228360",
       "date": "April 30, 1995",
       "editionsx": {
         "": {
@@ -1645,10 +1603,8 @@
     "TD": {
       "name": "The Dig",
       "engine": "SPUTM",
-      "url": [
-        "https://store.steampowered.com/app/6040",
-        "https://en.wikipedia.org/wiki/The_Dig_(video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/The_Dig_(video_game)",
+      "dnl": "https://store.steampowered.com/app/6040",
       "date": "November 30, 1995",
       "detectors": {
         "scumm": {
@@ -1679,10 +1635,8 @@
     },
     "SW:RA2": {
       "name": "Star Wars: Rebel Assault II: The Hidden Empire",
-      "url": [
-        "https://store.steampowered.com/app/456540",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Rebel_Assault_II:_The_Hidden_Empire"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Rebel_Assault_II:_The_Hidden_Empire",
+      "dnl": "https://store.steampowered.com/app/456540",
       "date": "November 1, 1995",
       "files": {
         "key": [
@@ -1695,14 +1649,14 @@
     },
     "IJaHDA": {
       "name": "Indiana Jones and His Desktop Adventures",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Indiana_Jones_and_His_Desktop_Adventures",
+      "dnl": [
         "https://www.myabandonware.com/game/indiana-jones-and-his-desktop-adventures-3lf",
-        "https://en.wikipedia.org/wiki/Indiana_Jones_and_His_Desktop_Adventures"
+        "https://www.myabandonware.com/download/ilz-indiana-jones-and-his-desktop-adventures"
       ],
       "date": "April 1, 1996",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/ilz-indiana-jones-and-his-desktop-adventures",
         "key": [
           "Abandon:Indiana-Jones-and-his-Desktop-Adventures_Win-3x_EN.zip#setup",
           "Local:Indiana-Jones-and-his-Desktop-Adventures_Win-3x_EN.zip#setup"
@@ -1712,10 +1666,8 @@
     },
     "A": {
       "name": "Afterlife",
-      "url": [
-        "https://www.gog.com/en/game/afterlife",
-        "https://en.wikipedia.org/wiki/Afterlife_(video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Afterlife_(video_game)",
+      "dnl": "https://www.gog.com/en/game/afterlife",
       "date": "July 1, 1996",
       "files": {
         "key": [
@@ -1727,14 +1679,14 @@
     },
     "MatRotM": {
       "name": "Mortimer and the Riddles of the Medallion",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Mortimer_and_the_Riddles_of_the_Medallion",
+      "dnl": [
         "https://www.myabandonware.com/game/mortimer-and-the-riddles-of-the-medallion-3na",
-        "https://en.wikipedia.org/wiki/Mortimer_and_the_Riddles_of_the_Medallion"
+        "https://www.myabandonware.com/download/g2k-mortimer-and-the-riddles-of-the-medallion"
       ],
       "date": "1993-01-01",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/g2k-mortimer-and-the-riddles-of-the-medallion",
         "key": [
           "Abandon:Mortimer-and-the-Riddles-of-the-Medallion_Win_EN_ISO-Version.zip#zipiso",
           "Local:Mortimer-and-the-Riddles-of-the-Medallion_Win_EN_ISO-Version.zip#zipiso"
@@ -1744,10 +1696,8 @@
     },
     "SW:SotE": {
       "name": "Star Wars: Shadows of the Empire",
-      "url": [
-        "https://store.steampowered.com/app/560170",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Shadows_of_the_Empire_(video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Shadows_of_the_Empire_(video_game)",
+      "dnl": "https://store.steampowered.com/app/560170",
       "date": "December 3, 1996",
       "files": {
         "key": [
@@ -1761,14 +1711,14 @@
     },
     "SW:YS": {
       "name": "Star Wars: Yoda Stories",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Yoda_Stories",
+      "dnl": [
         "https://www.myabandonware.com/game/star-wars-yoda-stories-bcn",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Yoda_Stories"
+        "https://www.myabandonware.com/download/k7i-star-wars-yoda-stories"
       ],
       "date": "March 12, 1997",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/k7i-star-wars-yoda-stories",
         "key": [
           "Abandon:Star-Wars-Yoda-Stories_Win_EN_ISO-Version.zip#zipiso",
           "Abandon:Star-Wars-Yoda-Stories_Win_EN_RIP-Version.zip#zipiso",
@@ -1780,10 +1730,8 @@
     "O": {
       "name": "Outlaws",
       "engine": "Jedi",
-      "url": [
-        "https://store.steampowered.com/app/559620",
-        "https://en.wikipedia.org/wiki/Outlaws_(1997_video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Outlaws_(1997_video_game)",
+      "dnl": "https://store.steampowered.com/app/559620",
       "date": "April 7, 1997",
       "arcExt": ".lab",
       "files": {
@@ -1802,10 +1750,8 @@
     },
     "SW:XvT": {
       "name": "Star Wars: X-Wing vs. TIE Fighter",
-      "url": [
-        "https://store.steampowered.com/app/361690",
-        "https://en.wikipedia.org/wiki/Star_Wars:_X-Wing_vs._TIE_Fighter"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_X-Wing_vs._TIE_Fighter",
+      "dnl": "https://store.steampowered.com/app/361690",
       "date": "April 30, 1997",
       "dlcs": {
         "BoPC": {
@@ -1832,10 +1778,8 @@
     },
     "SWJK:DF2": {
       "name": "Star Wars Jedi Knight: Dark Forces II",
-      "url": [
-        "https://store.steampowered.com/app/32380",
-        "https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight:_Dark_Forces_II"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight:_Dark_Forces_II",
+      "dnl": "https://store.steampowered.com/app/32380",
       "date": "October 10, 1997",
       "files": {
         "key": [
@@ -1847,14 +1791,14 @@
     },
     "MSW": {
       "name": "Monopoly Star Wars",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Monopoly_Star_Wars",
+      "dnl": [
         "https://www.myabandonware.com/game/star-wars-monopoly-jal",
-        "https://en.wikipedia.org/wiki/Monopoly_Star_Wars"
+        "https://www.myabandonware.com/download/zs7-star-wars-monopoly"
       ],
       "date": "October 31, 1997",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/zs7-star-wars-monopoly",
         "key": [
           "Abandon:Star-Wars-Monopoly_Win_EN_ISO-Version.zip#zipiso",
           "Local:Star-Wars-Monopoly_Win_EN_ISO-Version.zip#zipiso"
@@ -1871,10 +1815,8 @@
     "TCoMI": {
       "name": "The Curse of Monkey Island",
       "engine": "SPUTM",
-      "url": [
-        "https://store.steampowered.com/app/730820",
-        "https://en.wikipedia.org/wiki/The_Curse_of_Monkey_Island"
-      ],
+      "url": "https://en.wikipedia.org/wiki/The_Curse_of_Monkey_Island",
+      "dnl": "https://store.steampowered.com/app/730820",
       "date": "November 11, 1997",
       "detectors": {
         "scumm": {
@@ -1905,10 +1847,8 @@
     },
     "SWJK:MotS": {
       "name": "Star Wars Jedi Knight: Mysteries of the Sith",
-      "url": [
-        "https://store.steampowered.com/app/32390",
-        "https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight:_Mysteries_of_the_Sith"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight:_Mysteries_of_the_Sith",
+      "dnl": "https://store.steampowered.com/app/32390",
       "date": "February 17, 1998",
       "files": {
         "key": [
@@ -1920,10 +1860,8 @@
     },
     "SW:R": {
       "name": "Star Wars: Rebellion",
-      "url": [
-        "https://store.steampowered.com/app/441550",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Rebellion_(video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Rebellion_(video_game)",
+      "dnl": "https://store.steampowered.com/app/441550",
       "date": "March 25, 1998",
       "files": {
         "key": [
@@ -1935,20 +1873,19 @@
     },
     "SW:BtM": {
       "name": "Star Wars: Behind the Magic",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Behind_the_Magic",
+      "dnl": [
         "https://archive.org/details/btm-cd-1",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Behind_the_Magic"
+        "https://archive.org/download/btm-cd-1/BTM_CD1.iso",
+        "https://archive.org/download/btm-cd-1/BTM_CD2.iso"
       ],
       "date": "September 1, 1998",
       "tag": "Abandon",
       "files": {
-        "download": [
-          "https://archive.org/download/btm-cd-1/BTM_CD1.iso",
-          "https://archive.org/download/btm-cd-1/BTM_CD2.iso"
-        ],
         "key": [
-          "Abandon:BTM_CD1.iso#iso",
-          "Local:BTM_CD1.iso#iso"
+          "Archive:BTM_CD1.iso#iso",
+          "Local:BTM_CD1.iso#iso",
+          "Archive:BTM_CD2.iso"
         ],
         "path": [
           "BTM_CD1.iso",
@@ -1958,14 +1895,14 @@
     },
     "SW:DW": {
       "name": "Star Wars: DroidWorks",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Droid_Works",
+      "dnl": [
         "https://www.myabandonware.com/game/star-wars-droidworks-3qo",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Droid_Works"
+        "https://www.myabandonware.com/download/p9i-star-wars-droidworks"
       ],
       "date": "1993-01-01",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/p9i-star-wars-droidworks",
         "key": [
           "Abandon:Star-Wars-DroidWorks_Win_EN_ISO-Version.zip#zipiso",
           "Local:Star-Wars-DroidWorks_Win_EN_ISO-Version.zip#zipiso"
@@ -1976,10 +1913,8 @@
     "GF": {
       "name": "Grim Fandango",
       "engine": "GrimE",
-      "url": [
-        "https://store.steampowered.com/app/316790",
-        "https://en.wikipedia.org/wiki/Grim_Fandango"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Grim_Fandango",
+      "dnl": "https://store.steampowered.com/app/316790",
       "date": "October 30, 1998",
       "files": {
         "key": [
@@ -1997,10 +1932,8 @@
     },
     "SW:RS": {
       "name": "Star Wars: Rogue Squadron",
-      "url": [
-        "https://store.steampowered.com/app/455910",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Rogue_Squadron"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Rogue_Squadron",
+      "dnl": "https://store.steampowered.com/app/455910",
       "date": "December 3, 1998",
       "files": {
         "key": [
@@ -2013,10 +1946,8 @@
     },
     "SW:XA": {
       "name": "Star Wars: X-Wing Alliance",
-      "url": [
-        "https://store.steampowered.com/app/361670",
-        "https://en.wikipedia.org/wiki/Star_Wars:_X-Wing_Alliance"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_X-Wing_Alliance",
+      "dnl": "https://store.steampowered.com/app/361670",
       "date": "March 15, 1999",
       "files": {
         "key": [
@@ -2030,14 +1961,14 @@
     },
     "SW1:TPM": {
       "name": "Star Wars Episode I: The Phantom Menace",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Episode_I_%E2%80%93_The_Phantom_Menace_(video_game)",
+      "dnl": [
         "https://www.myabandonware.com/game/star-wars-episode-i-the-phantom-menace-lv8",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Episode_I_%E2%80%93_The_Phantom_Menace_(video_game)"
+        "https://www.myabandonware.com/download/17a6-star-wars-episode-i-the-phantom-menace"
       ],
       "date": "May 18, 1999",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/17a6-star-wars-episode-i-the-phantom-menace",
         "type": "",
         "key": [
           "Abandon:Star-Wars-Episode-I-The-Phantom-Menace_Win_EN_ISO.zip#zipiso",
@@ -2048,14 +1979,13 @@
     },
     "SW1:R": {
       "name": "Star Wars Episode I: Racer",
-      "url": [
-        "https://store.steampowered.com/app/808910",
-        "https://en.wikipedia.org/wiki/Star_Wars_Episode_I:_Racer"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Episode_I:_Racer",
+      "dnl": "https://store.steampowered.com/app/808910",
       "date": "May 18, 1999",
       "files": {
         "key": [
           "Steam:808910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 808910",
           "Gog:1288119483",
           "WinReg:GOG.com/Games/1288119483"
         ],
@@ -2065,14 +1995,14 @@
     },
     "SW1:TGF": {
       "name": "Star Wars Episode I: The Gungan Frontier",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Episode_I:_The_Gungan_Frontier",
+      "dnl": [
         "https://www.myabandonware.com/game/star-wars-episode-i-the-gungan-frontier-3qq",
-        "https://en.wikipedia.org/wiki/Star_Wars_Episode_I:_The_Gungan_Frontier"
+        "https://www.myabandonware.com/download/nx8-star-wars-episode-i-the-gungan-frontier"
       ],
       "date": "May 24, 1999",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/nx8-star-wars-episode-i-the-gungan-frontier",
         "key": [
           "Abandon:Star-Wars-Episode-I-The-Gungan-Frontier_Win_EN_ISO-Version.zip#zipiso",
           "Local:Star-Wars-Episode-I-The-Gungan-Frontier_Win_EN_ISO-Version.zip#zipiso"
@@ -2086,11 +2016,13 @@
     },
     "SW:YCAC": {
       "name": "Star Wars: Yoda's Challenge Activity Center",
-      "url": "https://www.myabandonware.com/game/star-wars-yoda-s-challenge-activity-center-3qt",
+      "dnl": [
+        "https://www.myabandonware.com/game/star-wars-yoda-s-challenge-activity-center-3qt",
+        "https://www.myabandonware.com/download/gmx-star-wars-yoda-s-challenge-activity-center"
+      ],
       "date": "August 17, 1999",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/gmx-star-wars-yoda-s-challenge-activity-center",
         "key": [
           "Abandon:Star-Wars-Yodas-Challenge---Activity-Center_Win_EN.zip#zip",
           "Local:Star-Wars-Yodas-Challenge---Activity-Center_Win_EN.zip#zip"
@@ -2100,14 +2032,14 @@
     },
     "SW:PD": {
       "name": "Star Wars: Pit Droids",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Pit_Droids",
+      "dnl": [
         "https://www.myabandonware.com/game/star-wars-pit-droids-403",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Pit_Droids"
+        "https://www.myabandonware.com/download/4jz-star-wars-pit-droids"
       ],
       "date": "1993-01-01",
       "tag": "Abandon",
       "files": {
-        "download": "https://www.myabandonware.com/download/4jz-star-wars-pit-droids",
         "key": [
           "Abandon:Star-Wars-Pit-Droids_Win_EN_ISO-Version.zip#zipiso",
           "Local:Star-Wars-Pit-Droids_Win_EN_ISO-Version.zip#zipiso"
@@ -2117,10 +2049,8 @@
     },
     "IJatIM": {
       "name": "Indiana Jones and the Infernal Machine",
-      "url": [
-        "https://store.steampowered.com/app/904540",
-        "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Infernal_Machine"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Infernal_Machine",
+      "dnl": "https://store.steampowered.com/app/904540",
       "date": "September 13, 1999",
       "files": {
         "key": [
@@ -2134,16 +2064,16 @@
     },
     "SW:FC": {
       "name": "Star Wars: Force Commander",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Force_Commander",
+      "dnl": [
         "https://archive.org/details/star-wars-force-commander-windows-10-compatible",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Force_Commander"
+        "https://archive.org/download/star-wars-force-commander-windows-10-compatible/Star%20Wars%20-%20Force%20Commander%20Setup.exe"
       ],
       "date": "March 17, 2000",
       "tag": "Abandon",
       "files": {
-        "download": "https://archive.org/download/star-wars-force-commander-windows-10-compatible/Star%20Wars%20-%20Force%20Commander%20Setup.exe",
         "key": [
-          "Abandon:XX",
+          "Archive:Star Wars - Force Commander Setup.exe",
           "Local:."
         ]
       }
@@ -2182,10 +2112,8 @@
     "EfMI": {
       "name": "Escape from Monkey Island",
       "engine": "GrimE",
-      "url": [
-        "https://store.steampowered.com/app/730830",
-        "https://en.wikipedia.org/wiki/Escape_from_Monkey_Island"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Escape_from_Monkey_Island",
+      "dnl": "https://store.steampowered.com/app/730830",
       "date": "November 8, 2000",
       "files": {
         "key": [
@@ -2221,10 +2149,8 @@
     },
     "SW:S": {
       "name": "Star Wars: Starfighter",
-      "url": [
-        "https://store.steampowered.com/app/32350",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Starfighter"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Starfighter",
+      "dnl": "https://store.steampowered.com/app/32350",
       "date": "February 19, 2001",
       "files": {
         "key": [
@@ -2245,10 +2171,8 @@
     },
     "SWGB": {
       "name": "Star Wars: Galactic Battlegrounds",
-      "url": [
-        "https://store.steampowered.com/app/356500",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Galactic_Battlegrounds"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Galactic_Battlegrounds",
+      "dnl": "https://store.steampowered.com/app/356500",
       "date": "November 9, 2001",
       "dlcs": {
         "CC": {
@@ -2291,10 +2215,8 @@
     },
     "SWJK2:JO": {
       "name": "Star Wars Jedi Knight II: Jedi Outcast",
-      "url": [
-        "https://store.steampowered.com/app/6030",
-        "https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight_II:_Jedi_Outcast"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight_II:_Jedi_Outcast",
+      "dnl": "https://store.steampowered.com/app/6030",
       "date": "March 26, 2002",
       "files": {
         "key": [
@@ -2341,10 +2263,8 @@
     },
     "IJatET": {
       "name": "Indiana Jones and the Emperor's Tomb",
-      "url": [
-        "https://store.steampowered.com/app/560430",
-        "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Emperor%27s_Tomb"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Emperor%27s_Tomb",
+      "dnl": "https://store.steampowered.com/app/560430",
       "date": "February 24, 2003",
       "files": {
         "key": [
@@ -2366,6 +2286,7 @@
     "SWG": {
       "name": "Star Wars Galaxies (closed)",
       "url": "https://en.wikipedia.org/wiki/Star_Wars_Galaxies",
+      "dnl": "https://www.myabandonware.com/download/kc7-star-wars-galaxies-an-empire-divided",
       "date": "June 26, 2003",
       "tag": "Abandon MMO Closed",
       "dlcs": {
@@ -2391,7 +2312,6 @@
         }
       },
       "files": {
-        "download": "https://www.myabandonware.com/download/kc7-star-wars-galaxies-an-empire-divided",
         "key": [
           "Abandon:Star-Wars-Galaxies---An-Empire-Divided_Win_EN_ISO-Version.zip#zipiso",
           "Local:Star-Wars-Galaxies---An-Empire-Divided_Win_EN_ISO-Version.zip#zipiso"
@@ -2405,10 +2325,8 @@
     },
     "SW:KotOR": {
       "name": "Star Wars: Knights of the Old Republic",
-      "url": [
-        "https://store.steampowered.com/app/32370",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Knights_of_the_Old_Republic_(video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Knights_of_the_Old_Republic_(video_game)",
+      "dnl": "https://store.steampowered.com/app/32370",
       "date": "July 15, 2003",
       "files": {
         "key": [
@@ -2425,10 +2343,8 @@
     },
     "SWJK:JA": {
       "name": "Star Wars Jedi Knight: Jedi Academy",
-      "url": [
-        "https://store.steampowered.com/app/6020",
-        "https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight:_Jedi_Academy"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight:_Jedi_Academy",
+      "dnl": "https://store.steampowered.com/app/6020",
       "date": "September 17, 2003",
       "files": {
         "key": [
@@ -2466,10 +2382,8 @@
     },
     "AaD": {
       "name": "Armed and Dangerous",
-      "url": [
-        "https://store.steampowered.com/app/6090",
-        "https://en.wikipedia.org/wiki/Armed_and_Dangerous_(video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Armed_and_Dangerous_(video_game)",
+      "dnl": "https://store.steampowered.com/app/6090",
       "date": "December 2, 2003",
       "files": {
         "key": [
@@ -2487,10 +2401,8 @@
     },
     "SW:B": {
       "name": "Star Wars: Battlefront",
-      "url": [
-        "https://store.steampowered.com/app/1237980",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Battlefront_(2004_video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Battlefront_(2004_video_game)",
+      "dnl": "https://store.steampowered.com/app/1237980",
       "date": "September 21, 2004",
       "files": {
         "key": [
@@ -2508,10 +2420,8 @@
     },
     "SW:KotOR2": {
       "name": "Star Wars Knights of the Old Republic II: The Sith Lords",
-      "url": [
-        "https://store.steampowered.com/app/208580",
-        "https://en.wikipedia.org/wiki/Star_Wars_Knights_of_the_Old_Republic_II:_The_Sith_Lords"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Knights_of_the_Old_Republic_II:_The_Sith_Lords",
+      "dnl": "https://store.steampowered.com/app/208580",
       "date": "December 6, 2004",
       "files": {
         "key": [
@@ -2531,10 +2441,8 @@
     },
     "SW:RC": {
       "name": "Star Wars: Republic Commando",
-      "url": [
-        "https://store.steampowered.com/app/6000",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Republic_Commando"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Republic_Commando",
+      "dnl": "https://store.steampowered.com/app/6000",
       "date": "February 17, 2005",
       "files": {
         "key": [
@@ -2560,10 +2468,10 @@
     },
     "SW:B2": {
       "name": "Star Wars: Battlefront II",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Battlefront_II_(2005_video_game)",
+      "dnl": [
         "https://store.steampowered.com/app/6060",
-        "https://store.steampowered.com/app/1237950",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Battlefront_II_(2005_video_game)"
+        "https://store.steampowered.com/app/1237950"
       ],
       "date": "November 1, 2005",
       "files": {
@@ -2578,10 +2486,8 @@
     },
     "SW:EaW": {
       "name": "Star Wars: Empire at War",
-      "url": [
-        "https://store.steampowered.com/app/32470",
-        "https://en.wikipedia.org/wiki/Star_Wars:_Empire_at_War"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Empire_at_War",
+      "dnl": "https://store.steampowered.com/app/32470",
       "date": "February 16, 2006",
       "dlcs": {
         "FoC": {
@@ -2635,10 +2541,8 @@
     },
     "T:OtR": {
       "name": "Thrillville: Off the Rails",
-      "url": [
-        "https://store.steampowered.com/app/6080",
-        "https://en.wikipedia.org/wiki/Thrillville:_Off_the_Rails"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Thrillville:_Off_the_Rails",
+      "dnl": "https://store.steampowered.com/app/6080",
       "date": "October 9, 2007",
       "files": {
         "key": [
@@ -2652,10 +2556,8 @@
     },
     "LSW:TCS": {
       "name": "Lego Star Wars: The Complete Saga",
-      "url": [
-        "https://store.steampowered.com/app/32440",
-        "https://en.wikipedia.org/wiki/Lego_Star_Wars:_The_Complete_Saga"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Lego_Star_Wars:_The_Complete_Saga",
+      "dnl": "https://store.steampowered.com/app/32440",
       "date": "November 6, 2007",
       "files": {
         "key": [
@@ -2669,10 +2571,8 @@
     },
     "LIJ:TOA": {
       "name": "Lego Indiana Jones: The Original Adventures",
-      "url": [
-        "https://store.steampowered.com/app/32330",
-        "https://en.wikipedia.org/wiki/Lego_Indiana_Jones:_The_Original_Adventures"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Lego_Indiana_Jones:_The_Original_Adventures",
+      "dnl": "https://store.steampowered.com/app/32330",
       "date": "June 3, 2008",
       "files": {
         "key": [
@@ -2686,10 +2586,10 @@
     },
     "SW:TFU": {
       "name": "Star Wars: The Force Unleashed",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_The_Force_Unleashed",
+      "dnl": [
         "https://store.steampowered.com/app/32430",
-        "https://www.gog.com/en/game/star_wars_the_force_unleashed_ultimate_sith_edition",
-        "https://en.wikipedia.org/wiki/Star_Wars:_The_Force_Unleashed"
+        "https://www.gog.com/en/game/star_wars_the_force_unleashed_ultimate_sith_edition"
       ],
       "date": "September 16, 2008",
       "files": {
@@ -2735,10 +2635,10 @@
     },
     "ToMI": {
       "name": "Tales of Monkey Island",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Monkey_Island",
+      "dnl": [
         "https://store.steampowered.com/app/31170",
-        "https://www.gog.com/en/game/tales_of_monkey_island",
-        "https://en.wikipedia.org/wiki/Tales_of_Monkey_Island"
+        "https://www.gog.com/en/game/tales_of_monkey_island"
       ],
       "date": "July 7, 2009",
       "files": {
@@ -2754,10 +2654,10 @@
     },
     "TSoMI:SE": {
       "name": "The Secret of Monkey Island: Special Edition",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/The_Secret_of_Monkey_Island:_Special_Edition",
+      "dnl": [
         "https://store.steampowered.com/app/32360",
-        "https://www.gog.com/en/game/the_secret_of_monkey_island_special_edition",
-        "https://en.wikipedia.org/wiki/The_Secret_of_Monkey_Island:_Special_Edition"
+        "https://www.gog.com/en/game/the_secret_of_monkey_island_special_edition"
       ],
       "date": "July 15, 2009",
       "files": {
@@ -2773,10 +2673,8 @@
     },
     "SWTCW:RH": {
       "name": "Star Wars: The Clone Wars - Republic Heroes",
-      "url": [
-        "https://store.steampowered.com/app/32420",
-        "https://en.wikipedia.org/wiki/Star_Wars:_The_Clone_Wars_%E2%80%93_Republic_Heroes"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_The_Clone_Wars_%E2%80%93_Republic_Heroes",
+      "dnl": "https://store.steampowered.com/app/32420",
       "date": "October 6, 2009",
       "files": {
         "key": [
@@ -2788,10 +2686,8 @@
     },
     "LU": {
       "name": "Lucidity",
-      "url": [
-        "https://store.steampowered.com/app/32410",
-        "https://en.wikipedia.org/wiki/Lucidity_(video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Lucidity_(video_game)",
+      "dnl": "https://store.steampowered.com/app/32410",
       "date": "October 7, 2009",
       "files": {
         "key": [
@@ -2809,14 +2705,13 @@
     },
     "LIJ2:TAC": {
       "name": "Lego Indiana Jones 2: The Adventure Continues",
-      "url": [
-        "https://store.steampowered.com/app/32450",
-        "https://en.wikipedia.org/wiki/Lego_Indiana_Jones_2:_The_Adventure_Continues"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Lego_Indiana_Jones_2:_The_Adventure_Continues",
+      "dnl": "https://store.steampowered.com/app/32450",
       "date": "November 17, 2009",
       "files": {
         "key": [
           "Steam:32450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 32450",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 324500",
           "Local:.",
           "Gog:1432943043",
@@ -2827,10 +2722,8 @@
     "MI2SE:LCR": {
       "name": "Monkey Island 2 Special Edition: LeChuck's Revenge",
       "engine": "SPUTM",
-      "url": [
-        "https://store.steampowered.com/app/32460",
-        "https://en.wikipedia.org/wiki/Monkey_Island_2:_LeChuck%27s_Revenge#Special_Edition"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Monkey_Island_2:_LeChuck%27s_Revenge#Special_Edition",
+      "dnl": "https://store.steampowered.com/app/32460",
       "date": "July 7, 2010",
       "files": {
         "key": [
@@ -2850,10 +2743,8 @@
     },
     "SW:TFU2": {
       "name": "Star Wars: The Force Unleashed II",
-      "url": [
-        "https://store.steampowered.com/app/32500",
-        "https://en.wikipedia.org/wiki/Star_Wars:_The_Force_Unleashed_II"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_The_Force_Unleashed_II",
+      "dnl": "https://store.steampowered.com/app/32500",
       "date": "October 26, 2010",
       "files": {
         "key": [
@@ -2867,10 +2758,8 @@
     },
     "LS3:TCW": {
       "name": "Lego Star Wars III: The Clone Wars",
-      "url": [
-        "https://store.steampowered.com/app/32510",
-        "https://en.wikipedia.org/wiki/Lego_Star_Wars_III:_The_Clone_Wars"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Lego_Star_Wars_III:_The_Clone_Wars",
+      "dnl": "https://store.steampowered.com/app/32510",
       "date": "March 22, 2011",
       "files": {
         "key": [
@@ -2884,10 +2773,8 @@
     },
     "SW:TOR": {
       "name": "Star Wars: The Old Republic",
-      "url": [
-        "https://store.steampowered.com/app/1286830",
-        "https://en.wikipedia.org/wiki/Star_Wars:_The_Old_Republic"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_The_Old_Republic",
+      "dnl": "https://store.steampowered.com/app/1286830",
       "date": "December 20, 2011",
       "files": {
         "key": [

@@ -1,0 +1,90 @@
+﻿{
+  "id": "RenderWare",
+  "name": "RenderWare",
+  "studio": "Criterion Software",
+  "description": "The file formats used by RenderWare. These seven games are the Rockstar titles in Wikipedia's RenderWare category. The same ids stay in Rockstar. The category has 179 pages, and the rest are not filed here.",
+  "history": [
+    { "date": "1993", "event": "RenderWare is released by Criterion Software, then a Canon subsidiary" },
+    { "date": "1993-12", "event": "David Lau-Kee founds Criterion Software as a Canon subsidiary" },
+    { "date": "1996-01", "event": "Criterion Studios, the games division, is established. It is later named Criterion Games" },
+    { "date": "2000", "event": "RenderWare 3 is the first version with full game-engine capabilities. The binary model formats follow" },
+    { "date": "2002-05-30", "event": "Criterion announces it will acquire MathEngine. Karma physics is integrated into RenderWare" },
+    { "date": "2004-03-23", "event": "RenderWare 4 is shown at GDC" },
+    { "date": "2004-07", "event": "EA announces it will buy Criterion Software from Canon" },
+    { "date": "2004-10-19", "event": "The sale closes. EA pays $68 million. RenderWare leaves the commercial middleware market and is kept inside EA. EA is too large, so this id stays RenderWare" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/RenderWare",
+  "samples": [
+    "RenderWareFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.RenderWare.RenderWareArchive, GameX.RenderWare",
+      "engine": "RenderWare",
+      "arcExt": ".img"
+    },
+    "GTA3": {
+      "name": "Grand Theft Auto III",
+      "url": [
+        "https://www.rockstargames.com/games/grandtheftauto3",
+        "https://en.wikipedia.org/wiki/Grand_Theft_Auto_III"
+      ],
+      "dev": "DMA Design",
+      "date": "2001-10-22"
+    },
+    "GTA:VC": {
+      "name": "Grand Theft Auto: Vice City",
+      "url": [
+        "https://www.rockstargames.com/games/vicecity",
+        "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City"
+      ],
+      "dev": "Rockstar North",
+      "date": "2002-10-29"
+    },
+    "MH": {
+      "name": "Manhunt",
+      "url": [
+        "https://www.rockstargames.com/games/manhunt",
+        "https://en.wikipedia.org/wiki/Manhunt_(video_game)"
+      ],
+      "dev": "Rockstar North",
+      "date": "2003-11-18"
+    },
+    "GTA:SA": {
+      "name": "Grand Theft Auto: San Andreas",
+      "url": [
+        "https://www.rockstargames.com/games/sanandreas",
+        "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_San_Andreas"
+      ],
+      "dev": "Rockstar North",
+      "date": "2004-10-26"
+    },
+    "TW": {
+      "name": "The Warriors",
+      "url": [
+        "https://www.rockstargames.com/games/thewarriors",
+        "https://en.wikipedia.org/wiki/The_Warriors_(video_game)"
+      ],
+      "dev": "Rockstar Toronto;Rockstar Leeds",
+      "date": "2005-10-17"
+    },
+    "B": {
+      "name": "Bully",
+      "url": [
+        "https://www.rockstargames.com/bully",
+        "https://en.wikipedia.org/wiki/Bully_(video_game)"
+      ],
+      "dev": "Rockstar Vancouver",
+      "date": "2006-10-17"
+    },
+    "MH2": {
+      "name": "Manhunt 2",
+      "url": [
+        "https://www.rockstargames.com/games/manhunt2",
+        "https://en.wikipedia.org/wiki/Manhunt_2"
+      ],
+      "dev": "Rockstar London;Rockstar North;Rockstar Leeds;Rockstar Toronto",
+      "date": "2007-10-30"
+    }
+  }
+}

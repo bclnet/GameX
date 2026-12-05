@@ -45,6 +45,7 @@
     <ProjectReference Include="..\..\Families\GameX.Nintendo\GameX.Nintendo.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Origin\GameX.Origin.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Red\GameX.Red.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.RenderWare\GameX.RenderWare.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Rockstar\GameX.Rockstar.csproj" />
 	<ProjectReference Include="..\..\Families\GameX.Ubisoft\GameX.Ubisoft.csproj" />
 	<ProjectReference Include="..\..\Families\GameX.Uncore\GameX.Uncore.csproj" />

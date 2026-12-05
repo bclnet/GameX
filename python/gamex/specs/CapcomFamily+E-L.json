@@ -95,17 +95,18 @@
     },
     "Exoprimal": {
       "name": "Exoprimal",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Exoprimal",
+      "dnl": [
         "https://store.steampowered.com/app/1286320/Exoprimal/",
-        "https://www.xbox.com/en-US/games/store/exoprimal/9NMFRHJX5JCZ/0010",
-        "https://en.wikipedia.org/wiki/Exoprimal"
+        "https://www.xbox.com/en-US/games/store/exoprimal/9NMFRHJX5JCZ/0010"
       ],
       "date": "2023-07-23",
       "form": "Console;Windows",
       "files": {
         "key": [
           "Steam:1286320",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1286320"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1286320",
+          "Xbox:9NMFRHJX5JCZ"
         ]
       }
     },
@@ -226,10 +227,10 @@
     },
     "Flock": {
       "name": "Flock!",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Flock!",
+      "dnl": [
         "https://store.steampowered.com/app/21640/Flock/",
-        "https://www.xbox.com/en-US/games/store/flock/BQ9VPBCMLZ2Q/0001",
-        "https://en.wikipedia.org/wiki/Flock!"
+        "https://www.xbox.com/en-US/games/store/flock/BQ9VPBCMLZ2Q/0001"
       ],
       "date": "2009-04-09",
       "form": "Console;Windows",
@@ -238,7 +239,8 @@
         "key": [
           "Steam:21640",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 21640",
-          "Local:FLOCK"
+          "Local:FLOCK",
+          "Xbox:BQ9VPBCMLZ2Q"
         ]
       }
     },
@@ -336,17 +338,18 @@
     },
     "GhostTrick": {
       "name": "Ghost Trick: Phantom Detective",
-      "url": [
+      "url": "https://en.wikipedia.org/wiki/Ghost_Trick:_Phantom_Detective",
+      "dnl": [
         "https://store.steampowered.com/app/1967430/Ghost_Trick_Phantom_Detective/",
-        "https://www.xbox.com/en-US/games/store/ghost-trick-phantom-detective/9NQ8Q7H7S40B/0010",
-        "https://en.wikipedia.org/wiki/Ghost_Trick:_Phantom_Detective"
+        "https://www.xbox.com/en-US/games/store/ghost-trick-phantom-detective/9NQ8Q7H7S40B/0010"
       ],
       "date": "2023-06-30",
       "form": "Console;Windows",
       "files": {
         "key": [
           "Steam:1967430",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1967430"
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1967430",
+          "Xbox:9NQ8Q7H7S40B"
         ]
       }
     },
@@ -386,10 +389,8 @@
     },
     "GoW": {
       "name": "God of War",
-      "url": [
-        "https://store.steampowered.com/app/1593500/God_of_War/",
-        "https://en.wikipedia.org/wiki/God_of_War_(2005_video_game)"
-      ],
+      "url": "https://en.wikipedia.org/wiki/God_of_War_(2005_video_game)",
+      "dnl": "https://store.steampowered.com/app/1593500/God_of_War/",
       "dev": "Santa Monica Studio",
       "date": "2005-11-17",
       "form": "Console;Windows",
@@ -621,10 +622,8 @@
     "LP:EC": {
       "name": "Lost Planet: Extreme Condition",
       "engine": "MT:1",
-      "url": [
-        "https://store.steampowered.com/app/6510/Lost_Planet_Extreme_Condition/",
-        "https://en.wikipedia.org/wiki/Lost_Planet:_Extreme_Condition"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Lost_Planet:_Extreme_Condition",
+      "dnl": "https://store.steampowered.com/app/6510/Lost_Planet_Extreme_Condition/",
       "date": "2008-02-21",
       "form": "XX",
       "path": [
@@ -656,10 +655,8 @@
     },
     "LP3": {
       "name": "Lost Planet 3",
-      "url": [
-        "https://store.steampowered.com/app/226720/LOST_PLANET_3/",
-        "https://en.wikipedia.org/wiki/Lost_Planet_3"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Lost_Planet_3",
+      "dnl": "https://store.steampowered.com/app/226720/LOST_PLANET_3/",
       "date": "2013-08-27",
       "form": "XX",
       "arcExt": ".txt",

@@ -57,7 +57,7 @@
     },
     "BF": {
       "name": "Bullfrogger",
-      "url": "https://www.gog.com/index.php/game/dishonored_2",
+      "dnl": "https://www.gog.com/index.php/game/dishonored_2",
       "date": "September 1, 1991",
       "tag": "Amiga"
     },
@@ -81,14 +81,14 @@
     },
     "PS": {
       "name": "Psycho Santa",
-      "url": "https://www.gog.com/en/game/dishonored_death_of_the_outsider",
+      "dnl": "https://www.gog.com/en/game/dishonored_death_of_the_outsider",
       "date": "2017-09-15",
       "tag": "Amiga"
     },
     "PS:SH": {
       "name": "Psycho Santa",
       "dev": "Shadow Hand Games",
-      "url": "https://store.steampowered.com/app/5606560",
+      "dnl": "https://store.steampowered.com/app/5606560",
       "date": "2026-12-21",
       "files": {
         "key": [
@@ -183,7 +183,7 @@
     "GeneWars": {
       "name": "GeneWars",
       "dev": "Maker製造機",
-      "url": "https://store.steampowered.com/app/2093980",
+      "dnl": "https://store.steampowered.com/app/2093980",
       "date": "October 24, 2023",
       "files": {
         "key": [

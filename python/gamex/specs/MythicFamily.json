@@ -65,7 +65,7 @@
     "ST": {
       "name": "Starship Troopers: Battlespace",
       "date": "1998-01-01",
-      "url": "https://www.gog.com/dreamlist/game/starship-troopers-battlespace-1998"
+      "dnl": "https://www.gog.com/dreamlist/game/starship-troopers-battlespace-1998"
     },
     "DF": {
       "name": "Darkness Falls: The Crusade",
@@ -147,7 +147,6 @@
           "WinReg:EA GAMES/Ultima Online: Samurai Empire/1.0",
           "WinReg:EA GAMES/Ultima Online: Samurai Empire/1.00.0000",
           "WinReg:EA Games/Ultima Online: Mondain's Legacy/1.0",
-          "WinReg:EA Games/Ultima Online: Mondain's Legacy/1.00.0000",
           "WinReg:Origin Worlds Online/Ultima Online Samurai Empire BETA/2d/1.0",
           "WinReg:Origin Worlds Online/Ultima Online Samurai Empire BETA/3d/1.0",
           "WinReg:Origin Worlds Online/Ultima Online Samurai Empire/2d/1.0",
@@ -162,10 +161,8 @@
     "DA2": {
       "name": "Dragon Age II",
       "date": "2011-03-08",
-      "url": [
-        "https://en.wikipedia.org/wiki/Dragon_Age_II",
-        "https://store.steampowered.com/app/1238040"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Dragon_Age_II",
+      "dnl": "https://store.steampowered.com/app/1238040",
       "files": {
         "key": [
           "Steam:1238040",

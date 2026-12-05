@@ -41,6 +41,7 @@ members = [
     "families/nintendo",
     "families/origin",
     "families/red",
+    "families/renderware",
     "families/rockstar",
     "families/ubisoft",
     "families/uncore",

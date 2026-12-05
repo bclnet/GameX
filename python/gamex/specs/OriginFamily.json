@@ -124,7 +124,7 @@
     "Windwalker:R": {
       "name": "Windwalker",
       "dev": "Rev Dev Studios",
-      "url": "https://store.steampowered.com/app/2377890",
+      "dnl": "https://store.steampowered.com/app/2377890",
       "date": "October 20, 2023",
       "files": {
         "key": [
@@ -261,7 +261,7 @@
     },
     "WCA": {
       "name": "Wing Commander Academy",
-      "url": "https://www.gog.com/en/game/wing_commander_academy",
+      "dnl": "https://www.gog.com/en/game/wing_commander_academy",
       "date": "August 27, 1993",
       "files": {
         "key": [
@@ -313,10 +313,8 @@
     "U8": {
       "gameType": "GameX.Origin.U8Game, GameX.Origin",
       "name": "Pagan: Ultima VIII",
-      "url": [
-        "https://en.wikipedia.org/wiki/Ultima_VIII:_Pagan",
-        "https://www.gog.com/en/game/ultima_8_gold_edition"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Ultima_VIII:_Pagan",
+      "dnl": "https://www.gog.com/en/game/ultima_8_gold_edition",
       "date": "September 1, 1993",
       "dlcs": {
         "dlc1": {
@@ -528,13 +526,11 @@
           "WinReg:EA GAMES/Ultima Online: Samurai Empire/1.0",
           "WinReg:EA GAMES/Ultima Online: Samurai Empire/1.00.0000",
           "WinReg:EA Games/Ultima Online: Mondain's Legacy/1.0",
-          "WinReg:EA Games/Ultima Online: Mondain's Legacy/1.00.0000",
           "WinReg:Origin Worlds Online/Ultima Online Samurai Empire BETA/2d/1.0",
           "WinReg:Origin Worlds Online/Ultima Online Samurai Empire BETA/3d/1.0",
           "WinReg:Origin Worlds Online/Ultima Online Samurai Empire/2d/1.0",
           "WinReg:Origin Worlds Online/Ultima Online Samurai Empire/3d/1.0",
           "WinReg:Electronic Arts/EA Games/Ultima Online Stygian Abyss Classic",
-          "WinReg:Electronic Arts/EA Games/Ultima Online Classic",
           "Local:Ultima Online Classic",
           "Local:Ultima Online Enhanced"
         ]
@@ -567,10 +563,8 @@
     "U9": {
       "gameType": "GameX.Origin.U9Game, GameX.Origin",
       "name": "Ultima IX: Ascension",
-      "url": [
-        "https://en.wikipedia.org/wiki/Ultima_IX:_Ascension",
-        "https://www.gog.com/en/game/ultima_9_ascension"
-      ],
+      "url": "https://en.wikipedia.org/wiki/Ultima_IX:_Ascension",
+      "dnl": "https://www.gog.com/en/game/ultima_9_ascension",
       "date": "November 23, 1999",
       "searchBy": "DirDown",
       "arcExt": [

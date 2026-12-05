@@ -207,7 +207,7 @@ todo	151	054f0fc7ae5561b3	Core/GameX.FileSystems/_/Casc/CascLib.cs	core/filesyst
 todo	172	9620647059c76fe0	Core/GameX.FileSystems/_/Casc/CascStructs.cs	core/filesystems/src/m/casc/casc_structs.rs	gamex-filesystems
 todo	23	ecd9666c5e60c613	Families/GameX.Firaxis/Firaxis.cs	families/firaxis/src/firaxis.rs	gamex-firaxis
 todo	23	fff3bc37c4afff00	Families/GameX.FourA/FourA.cs	families/foura/src/foura.rs	gamex-foura
-todo	23	df16facbd56baf4a	Families/GameX.Frictional/Frictional.cs	families/frictional/src/frictional.rs	gamex-frictional
+partial	33	c54a570ff60f5a97	Families/GameX.Frictional/Frictional.cs	families/frictional/src/frictional.rs	gamex-frictional
 todo	23	7e64ae5027ecc657	Families/GameX.FromSoftware/FromSoftware.cs	families/fromsoftware/src/from_software.rs	gamex-fromsoftware
 todo	23	08ce9f999822d25e	Families/GameX.Frontier/Frontier.cs	families/frontier/src/frontier.rs	gamex-frontier
 done	3263	819ee5fa3e230c82	Families/GameX.Gamebryo/Formats/Nif.cs	families/gamebryo/src/formats/nif.rs	gamex-gamebryo

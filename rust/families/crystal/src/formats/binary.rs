@@ -27,7 +27,7 @@ impl ArcBinary for Binary_Car {
         Box::pin(async move {
             let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
             let length = streamLen(r)?;
-            if length < 16 * SECTOR + USER_AT + USER { return Err(Error::new(ErrorKind::InvalidData, "Binary_Car: no sample")); }
+            if length < 16 * SECTOR + USER_AT + USER as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Car: no sample")); }
             let head = readAt(r, 0, 16)?;
             if head[0] != 0 || head[1] != 0xFF || head[15] != 2 {
                 let magic = u32::from_le_bytes(head[0..4].try_into().unwrap());

@@ -435,7 +435,7 @@ fn keyReadKey(source: &BinaryArchive, r: &mut dyn VfsRead, files: &mut Vec<Arc<F
 }
 
 // bifPath keeps the NWN parent-folder bif. A relative binPath then opens through the archive VFS.
-fn keyLocateBif(source: &BinaryArchive, rel: &str) -> Option<(String, Box<dyn VfsRead + '_>)> {
+fn keyLocateBif<'a>(source: &'a BinaryArchive, rel: &str) -> Option<(String, Box<dyn VfsRead + 'a>)> {
     let full = bifPath(&source.base.binPath, rel);
     if std::path::Path::new(&full).is_file() {
         let file = std::fs::File::open(&full).ok()?;

@@ -1698,6 +1698,18 @@
         ]
       }
     },
+    "Intruder:S": {
+      "name": "Intruder",
+      "dev": "Superboss Games",
+      "url": "https://store.steampowered.com/app/518150",
+      "date": "March 1, 2019",
+      "files": {
+        "key": [
+          "Steam:518150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 518150"
+        ]
+      }
+    },
     "TCTD2": {
       "name": "Tom Clancy's The Division 2",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_The_Division_2",

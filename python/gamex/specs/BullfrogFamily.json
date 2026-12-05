@@ -80,6 +80,18 @@
       "date": "2017-09-15",
       "tag": "Amiga"
     },
+    "PS:SH": {
+      "name": "Psycho Santa",
+      "dev": "Shadow Hand Games",
+      "url": "https://store.steampowered.com/app/5606560",
+      "date": "2026-12-21",
+      "files": {
+        "key": [
+          "Steam:5606560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 5606560"
+        ]
+      }
+    },
     "S": {
       "gameType": "GameX.Bullfrog.SGame, GameX.Bullfrog",
       "name": "Syndicate",
@@ -162,6 +174,18 @@
       "name": "Genewars",
       "url": "https://en.wikipedia.org/wiki/Genewars",
       "date": "June 24, 1996"
+    },
+    "GeneWars": {
+      "name": "GeneWars",
+      "dev": "Maker製造機",
+      "url": "https://store.steampowered.com/app/2093980",
+      "date": "October 24, 2023",
+      "files": {
+        "key": [
+          "Steam:2093980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2093980"
+        ]
+      }
     },
     "S2": {
       "name": "Syndicate Wars",

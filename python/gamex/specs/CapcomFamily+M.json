@@ -512,6 +512,18 @@
       "url": "https://en.wikipedia.org/wiki/Mercs",
       "date": "April 01, 1990"
     },
+    "Mercs:PP": {
+      "name": "MERCS",
+      "dev": "Pickled People Productions",
+      "url": "https://store.steampowered.com/app/2189810",
+      "date": "Coming soon",
+      "files": {
+        "key": [
+          "Steam:2189810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2189810"
+        ]
+      }
+    },
     "MetalWalker": {
       "name": "Metal Walker",
       "url": "https://en.wikipedia.org/wiki/Metal_Walker",

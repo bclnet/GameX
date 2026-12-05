@@ -116,6 +116,18 @@
       "url": "https://en.wikipedia.org/wiki/Windwalker_(video_game)",
       "date": "December 1, 1989"
     },
+    "Windwalker:R": {
+      "name": "Windwalker",
+      "dev": "Rev Dev Studios",
+      "url": "https://store.steampowered.com/app/2377890",
+      "date": "October 20, 2023",
+      "files": {
+        "key": [
+          "Steam:2377890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2377890"
+        ]
+      }
+    },
     "BadBlood": {
       "name": "Bad Blood",
       "url": "https://en.wikipedia.org/wiki/Bad_Blood_(video_game)",

@@ -242,6 +242,18 @@
       "url": "https://en.wikipedia.org/wiki/Argo_(video_game)",
       "date": "June 22, 2017"
     },
+    "AG:R": {
+      "name": "Argo",
+      "dev": "RocRac",
+      "url": "https://store.steampowered.com/app/2562000",
+      "date": "November 1, 2023",
+      "files": {
+        "key": [
+          "Steam:2562000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2562000"
+        ]
+      }
+    },
     "DZ": {
       "name": "DayZ",
       "url": "https://en.wikipedia.org/wiki/DayZ_(video_game)",

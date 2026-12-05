@@ -156,6 +156,20 @@
       "url": "https://en.wikipedia.org/wiki/Turok_(video_game)",
       "date": "February 5, 2008"
     },
+    "Turok:DH": {
+      "name": "Turok",
+      "dev": "Iguana Entertainment;Nightdive Studios",
+      "url": "https://store.steampowered.com/app/405820",
+      "date": "December 17, 2015",
+      "files": {
+        "key": [
+          "Steam:405820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 405820",
+          "Gog:1444038183",
+          "WinReg:GOG.com/Games/1444038183"
+        ]
+      }
+    },
     "UNSquadron": {
       "name": "U.N. Squadron",
       "url": "https://en.wikipedia.org/wiki/U.N._Squadron",

@@ -1,5 +1,5 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: c86e58aa12133934
+// PORT-SHA: 000038e0dfc5fa20
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
@@ -23,7 +23,7 @@
 // Comments are stripped first now.
 //
 // Those commented alternatives turned out to be the most useful thing in the
-// file — 459 game ids with descriptions, which is the
+// file — 467 game ids with descriptions, which is the
 // closest thing to a game-id registry in the repository. They are preserved in
 // [`Alternatives`] because they resolved an open question elsewhere; see the
 // note on the `Height` rename in PORTING.md.
@@ -473,6 +473,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Bohemia", "AR", "Arma Reforger"),
     ("Bohemia", "SYR", "Someday You'll Return [unreal]"),
     ("Bohemia", "SL", "Silica"),
+    ("Bohemia", "AG:R", "Argo [RocRac]"),
     ("Bullfrog", "P", "Populous"),
     ("Bullfrog", "P2", "Populous II: Trials of the Olympian Gods"),
     ("Bullfrog", "MC", "Magic Carpet"),
@@ -483,6 +484,8 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Bullfrog", "DK", "Dungeon Keeper"),
     ("Bullfrog", "P3", "Populous: The Beginning"),
     ("Bullfrog", "DK2", "Dungeon Keeper 2"),
+    ("Bullfrog", "PS:SH", "Psycho Santa [Shadow Hand Games]"),
+    ("Bullfrog", "GeneWars", "GeneWars"),
     ("Capcom", "AAI:ME", "Ace Attorney Investigations: Miles Edgeworth"),
     ("Capcom", "AoB", "Age of Booty [console]"),
     ("Capcom", "AJ:AA", "Apollo Justice: Ace Attorney"),
@@ -534,14 +537,23 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Capcom", "Disney:AC", "The Disney Afternoon Collection"),
     ("Capcom", "TGAA:C", "The Great Ace Attorney Chronicles"),
     ("Capcom", "USF4", "Ultra Street Fighter IV"),
+    ("Capcom", "Mercs:PP", "MERCS"),
+    ("Capcom", "Turok:DH", "Turok"),
     ("Cryptic", "STO", "Star Trek Online [open, read]"),
     ("Cryptic", "NVW", "Neverwinter [open, read]"),
     ("Crystal", "CnB", "Crash 'n Burn"),
     ("Crystal", "TE", "Total Eclipse"),
     ("Crystal", "OWI", "Off-World Interceptor"),
     ("Crystal", "SS", "Samurai Shodown"),
+    ("Crystal", "Horde", "The Horde"),
+    ("Crystal", "SC2", "Star Control II"),
     ("Crystal", "SE", "Solar Eclipse"),
+    ("Crystal", "SNJ95", "Slam 'N Jam '95"),
+    ("Crystal", "SNJ96", "Slam 'N Jam '96 Featuring Magic & Kareem"),
     ("Crystal", "3DBB", "3D Baseball"),
+    ("Crystal", "BD", "Blazing Dragons"),
+    ("Crystal", "P1", "Pandemonium"),
+    ("Crystal", "LoK:BO", "Blood Omen: Legacy of Kain"),
     ("Crystal", "P2", "Pandemonium 2"),
     ("Crystal", "Gex:2", "Gex: Enter the Gecko"),
     ("Crystal", "Akuji", "Akuji the Heartless"),
@@ -565,15 +577,8 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Crystal", "TR:R", "Rise of the Tomb Raider"),
     ("Crystal", "TR:S", "Shadow of the Tomb Raider"),
     ("Crystal", "Avengers", "Marvel's Avengers"),
-    ("Crystal", "PDark", "Perfect Dark"),
     ("Crystal", "TR:TBA", "Tomb Raider: Legacy of Atlantis"),
-    ("Crystal", "Horde", "The Horde"),
-    ("Crystal", "SC2", "Star Control II"),
-    ("Crystal", "SNJ95", "Slam 'N Jam '95"),
-    ("Crystal", "SNJ96", "Slam 'N Jam '96 Featuring Magic & Kareem"),
-    ("Crystal", "BD", "Blazing Dragons"),
-    ("Crystal", "P1", "Pandemonium"),
-    ("Crystal", "LoK:BO", "Blood Omen: Legacy of Kain"),
+    ("Crystal", "PDark", "Perfect Dark"),
     ("Crytek", "FarCry", "Far Cry"),
     ("Crytek", "CrysisWarhead", "Crysis Warhead"),
     ("Crytek", "Warface", "Warface: Clutch"),
@@ -742,6 +747,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Nintendo", "XX", "XX"),
     ("Origin", "U8", "Ultima 8"),
     ("Origin", "U9", "Ultima IX"),
+    ("Origin", "Windwalker:R", "Windwalker [Rev Dev Studios]"),
     ("Red", "Witcher2", "The Witcher 2"),
     ("Red", "Witcher3", "The Witcher 3: Wild Hunt"),
     ("Red", "CP77", "Cyberpunk 2077"),
@@ -794,6 +800,8 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Rockstar", "RDR2", "Red Dead Redemption 2"),
     ("Rockstar", "RDO", "Red Dead Online"),
     ("Ubisoft", "XX", "xx"),
+    ("Ubisoft", "Intruder:S", "Intruder [Superboss Games]"),
+    ("Ubisoft", "Fred:R", "Fred [Regen]"),
     ("Unity", "AmongUs", "Among Us"),
     ("Unity", "Cities", "Cities: Skylines"),
     ("Unity", "Tabletop", "Tabletop Simulator"),
@@ -913,7 +921,7 @@ mod tests {
     #[test]
     fn theActiveGameIsReadFromTheUncommentedLine() {
         // A regex over the raw block reads the last `Game =`, which is a
-        // commented-out `LoK:BO`. The active value is `Gex`.
+        // commented-out id. The active value is `Gex`.
         assert_eq!(option().game, Some("Gex"));
         assert_ne!(option().game, Some("LoK:BO"));
     }
@@ -941,7 +949,7 @@ mod tests {
 
     #[test]
     fn theAlternativesRegistrySurvivedExtraction() {
-        assert_eq!(Alternatives.len(), 459);
+        assert_eq!(Alternatives.len(), 467);
         // The ids that resolved the rename question elsewhere.
         let arkane: Vec<&str> = Alternatives.iter()
             .filter(|(f, _, _)| *f == "Arkane").map(|(_, g, _)| *g).collect();

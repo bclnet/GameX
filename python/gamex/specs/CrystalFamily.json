@@ -38,6 +38,39 @@
       "date": "1994-01-01",
       "tag": "Fighting"
     },
+    "Horde": {
+      "name": "The Horde",
+      "url": "https://en.wikipedia.org/wiki/The_Horde_(video_game)",
+      "date": "1994-01-01",
+      "tag": "Published, Toys for Bob"
+    },
+    "SC2": {
+      "name": "Star Control II",
+      "url": "https://en.wikipedia.org/wiki/Star_Control_II",
+      "date": "1994-01-01",
+      "tag": "Published, Toys for Bob",
+      "files": {
+        "key": [
+          "Steam:358920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 358920",
+          "Gog:1207658925",
+          "WinReg:GOG.com/Games/1207658925",
+          "Local:Star Control Classic"
+        ]
+      }
+    },
+    "SE": {
+      "name": "Solar Eclipse",
+      "url": "https://en.wikipedia.org/wiki/Solar_Eclipse_(video_game)",
+      "date": "1995-01-01",
+      "tag": "Shooter"
+    },
+    "SNJ95": {
+      "name": "Slam 'N Jam '95",
+      "url": "https://en.wikipedia.org/wiki/Slam_'N_Jam_'95",
+      "date": "1995-01-01",
+      "tag": "Published, Left Field Productions"
+    },
     "Gex": {
       "name": "Gex",
       "url": "https://en.wikipedia.org/wiki/Gex_(video_game)",
@@ -54,17 +87,50 @@
         ]
       }
     },
-    "SE": {
-      "name": "Solar Eclipse",
-      "url": "https://en.wikipedia.org/wiki/Solar_Eclipse_(video_game)",
-      "date": "1995-01-01",
-      "tag": "Shooter"
+    "SNJ96": {
+      "name": "Slam 'N Jam '96 Featuring Magic & Kareem",
+      "url": "https://en.wikipedia.org/wiki/Slam_'N_Jam_'96_Featuring_Magic_%26_Kareem",
+      "date": "1996-08-09",
+      "tag": "Published, Left Field Productions"
     },
     "3DBB": {
       "name": "3D Baseball",
       "url": "https://en.wikipedia.org/wiki/3D_Baseball",
       "date": "1996-10-31",
       "tag": "Sports"
+    },
+    "BD": {
+      "name": "Blazing Dragons",
+      "url": "https://en.wikipedia.org/wiki/Blazing_Dragons_(video_game)",
+      "date": "1996-10-31",
+      "tag": "Published, The Illusions Gaming Company"
+    },
+    "P1": {
+      "name": "Pandemonium",
+      "url": "https://en.wikipedia.org/wiki/Pandemonium_(video_game)",
+      "date": "1996-10-31",
+      "tag": "Published, Toys for Bob",
+      "files": {
+        "key": [
+          "Steam:243020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 243020",
+          "Gog:1207659054",
+          "WinReg:GOG.com/Games/1207659054",
+          "Local:Pandemonium"
+        ]
+      }
+    },
+    "LoK:BO": {
+      "name": "Blood Omen: Legacy of Kain",
+      "url": "https://en.wikipedia.org/wiki/Blood_Omen:_Legacy_of_Kain",
+      "date": "1996-11-15",
+      "tag": "Published, Silicon Knights",
+      "files": {
+        "key": [
+          "Gog:1837805079",
+          "WinReg:GOG.com/Games/1837805079"
+        ]
+      }
     },
     "P2": {
       "name": "Pandemonium 2",
@@ -365,11 +431,6 @@
         ]
       }
     },
-    "PDark": {
-      "name": "Perfect Dark",
-      "url": "https://en.wikipedia.org/wiki/Perfect_Dark_(cancelled_video_game)",
-      "tag": "Cancelled"
-    },
     "TR:TBA": {
       "name": "Tomb Raider: Legacy of Atlantis",
       "url": [
@@ -385,71 +446,10 @@
         ]
       }
     },
-    "Horde": {
-      "name": "The Horde",
-      "url": "https://en.wikipedia.org/wiki/The_Horde_(video_game)",
-      "date": "1994-01-01",
-      "tag": "Published, Toys for Bob"
-    },
-    "SC2": {
-      "name": "Star Control II",
-      "url": "https://en.wikipedia.org/wiki/Star_Control_II",
-      "date": "1994-01-01",
-      "tag": "Published, Toys for Bob",
-      "files": {
-        "key": [
-          "Steam:358920",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 358920",
-          "Gog:1207658925",
-          "WinReg:GOG.com/Games/1207658925",
-          "Local:Star Control Classic"
-        ]
-      }
-    },
-    "SNJ95": {
-      "name": "Slam 'N Jam '95",
-      "url": "https://en.wikipedia.org/wiki/Slam_'N_Jam_'95",
-      "date": "1995-01-01",
-      "tag": "Published, Left Field Productions"
-    },
-    "SNJ96": {
-      "name": "Slam 'N Jam '96 Featuring Magic & Kareem",
-      "url": "https://en.wikipedia.org/wiki/Slam_'N_Jam_'96_Featuring_Magic_%26_Kareem",
-      "date": "1996-08-09",
-      "tag": "Published, Left Field Productions"
-    },
-    "BD": {
-      "name": "Blazing Dragons",
-      "url": "https://en.wikipedia.org/wiki/Blazing_Dragons_(video_game)",
-      "date": "1996-10-31",
-      "tag": "Published, The Illusions Gaming Company"
-    },
-    "P1": {
-      "name": "Pandemonium",
-      "url": "https://en.wikipedia.org/wiki/Pandemonium_(video_game)",
-      "date": "1996-10-31",
-      "tag": "Published, Toys for Bob",
-      "files": {
-        "key": [
-          "Steam:243020",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 243020",
-          "Gog:1207659054",
-          "WinReg:GOG.com/Games/1207659054",
-          "Local:Pandemonium"
-        ]
-      }
-    },
-    "LoK:BO": {
-      "name": "Blood Omen: Legacy of Kain",
-      "url": "https://en.wikipedia.org/wiki/Blood_Omen:_Legacy_of_Kain",
-      "date": "1996-11-15",
-      "tag": "Published, Silicon Knights",
-      "files": {
-        "key": [
-          "Gog:1837805079",
-          "WinReg:GOG.com/Games/1837805079"
-        ]
-      }
+    "PDark": {
+      "name": "Perfect Dark",
+      "url": "https://en.wikipedia.org/wiki/Perfect_Dark_(cancelled_video_game)",
+      "tag": "Cancelled"
     }
   }
 }

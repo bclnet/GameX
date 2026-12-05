@@ -177,6 +177,7 @@ match __current__:
             #Game = "AR", # Arma Reforger
             #Game = "SYR", # Someday You'll Return [unreal]
             #Game = "SL", # Silica
+            #Game = "AG:R", # Argo [RocRac]
         )
     case 'Bullfrog':
         option = GlobalOption(
@@ -195,6 +196,8 @@ match __current__:
             # Game = "DK", # Dungeon Keeper
             # Game = "P3", # Populous: The Beginning
             # Game = "DK2", # Dungeon Keeper 2
+            # Game = "PS:SH", # Psycho Santa [Shadow Hand Games]
+            # Game = "GeneWars", # GeneWars
         )
     case 'Capcom':
         option = GlobalOption(
@@ -239,6 +242,8 @@ match __current__:
             # Game = "DMC:DMC", # XX
             # Game = "Dragon", # XX
             # Game = "DT:R", # XX
+            # Game = "Mercs:PP", # MERCS
+            # Game = "Turok:DH", # Turok
         )
     case 'Cig':
         option = GlobalOption(
@@ -271,9 +276,16 @@ match __current__:
             # Game = "TE", # Total Eclipse
             # Game = "OWI", # Off-World Interceptor
             # Game = "SS", # Samurai Shodown
-            Game = "Gex", # Gex
+            # Game = "Horde", # The Horde
+            # Game = "SC2", # Star Control II
             # Game = "SE", # Solar Eclipse
+            # Game = "SNJ95", # Slam 'N Jam '95
+            Game = "Gex", # Gex
+            # Game = "SNJ96", # Slam 'N Jam '96 Featuring Magic & Kareem
             # Game = "3DBB", # 3D Baseball
+            # Game = "BD", # Blazing Dragons
+            # Game = "P1", # Pandemonium
+            # Game = "LoK:BO", # Blood Omen: Legacy of Kain
             # Game = "P2", # Pandemonium 2
             # Game = "Gex:2", # Gex: Enter the Gecko
             # Game = "Akuji", # Akuji the Heartless
@@ -297,15 +309,8 @@ match __current__:
             # Game = "TR:R", # Rise of the Tomb Raider
             # Game = "TR:S", # Shadow of the Tomb Raider
             # Game = "Avengers", # Marvel's Avengers
-            # Game = "PDark", # Perfect Dark
             # Game = "TR:TBA", # Tomb Raider: Legacy of Atlantis
-            # Game = "Horde", # The Horde
-            # Game = "SC2", # Star Control II
-            # Game = "SNJ95", # Slam 'N Jam '95
-            # Game = "SNJ96", # Slam 'N Jam '96 Featuring Magic & Kareem
-            # Game = "BD", # Blazing Dragons
-            # Game = "P1", # Pandemonium
-            # Game = "LoK:BO", # Blood Omen: Legacy of Kain
+            # Game = "PDark", # Perfect Dark
         )
     case 'Crytek':
         option = GlobalOption(
@@ -576,6 +581,7 @@ match __current__:
             # Game = "U8", # Ultima 8
             Game = "UO", # Ultima Online
             # Game = "U9", # Ultima IX
+            # Game = "Windwalker:R", # Windwalker [Rev Dev Studios]
         )
     case 'Red':
         option = GlobalOption(
@@ -651,6 +657,8 @@ match __current__:
             ForcePath = "sample:*",
             Family = "Ubisoft",
             # Game = "XX", # xx
+            # Game = "Intruder:S", # Intruder [Superboss Games]
+            # Game = "Fred:R", # Fred [Regen]
         )
     case 'Unity':
         option = GlobalOption(

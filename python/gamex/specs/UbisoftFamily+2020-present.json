@@ -359,6 +359,18 @@
     },
     "UntitledACmobilegame": {
       "name": "Untitled Assassin's Creed mobile game"
+    },
+    "Fred:R": {
+      "name": "Fred",
+      "dev": "Regen",
+      "url": "https://store.steampowered.com/app/5139240",
+      "date": "To be announced",
+      "files": {
+        "key": [
+          "Steam:5139240",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 5139240"
+        ]
+      }
     }
   }
 }

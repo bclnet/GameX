@@ -1413,16 +1413,19 @@ dependencies = [
  "gamex-capcom",
  "gamex-cig",
  "gamex-cryptic",
+ "gamex-crystal",
  "gamex-crytek",
  "gamex-cyanide",
  "gamex-ea",
  "gamex-epic",
  "gamex-firaxis",
  "gamex-frictional",
+ "gamex-fromsoftware",
  "gamex-frontier",
  "gamex-gamebryo",
  "gamex-id",
  "gamex-iw",
+ "gamex-larian",
  "gamex-lucas",
  "gamex-monolith",
  "gamex-mythic",
@@ -1463,6 +1466,7 @@ dependencies = [
  "gamex-bioware",
  "gamex-black",
  "gamex-cig-explorer",
+ "gamex-crystal",
  "gamex-engine-godot",
  "gamex-engine-o3de",
  "gamex-engine-ogre",
@@ -1471,6 +1475,7 @@ dependencies = [
  "gamex-engine-stride",
  "gamex-engine-unity",
  "gamex-engine-unreal",
+ "gamex-frictional",
  "gamex-id",
  "gamex-uncore",
  "image",
@@ -1549,6 +1554,8 @@ dependencies = [
  "gamex",
  "gamex-resource",
  "gamex-uncore",
+ "glam",
+ "openx-gfx",
  "openx-vfx",
  "ruzstd",
 ]
@@ -1559,6 +1566,7 @@ version = "0.1.0"
 dependencies = [
  "bytemuck",
  "gamex",
+ "gamex-bioware",
  "gamex-uncore",
  "openx-gfx",
  "openx-poly",
@@ -1641,6 +1649,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "gamex-crystal"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+ "openx-vfx",
+]
+
+[[package]]
 name = "gamex-crytek"
 version = "0.1.0"
 dependencies = [
@@ -1672,6 +1689,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-bevy",
@@ -1684,6 +1702,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-bgfx",
@@ -1696,6 +1715,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-diligent",
@@ -1708,6 +1728,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-eginx",
@@ -1720,6 +1741,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-godot",
@@ -1731,6 +1753,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-mg",
@@ -1744,6 +1767,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-o3de",
@@ -1756,6 +1780,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-ogre",
@@ -1769,6 +1794,7 @@ dependencies = [
  "gamex",
  "gamex-arkane",
  "gamex-beamdog",
+ "gamex-bioware",
  "gamex-gamebryo",
  "gamex-id",
  "glam",
@@ -1785,6 +1811,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-raylib",
@@ -1797,6 +1824,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-sdl",
@@ -1809,6 +1837,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-stride",
@@ -1823,6 +1852,7 @@ dependencies = [
  "gamex",
  "gamex-arkane",
  "gamex-beamdog",
+ "gamex-bioware",
  "gamex-black",
  "gamex-gamebryo",
  "gamex-id",
@@ -1836,6 +1866,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-unreal",
@@ -1848,6 +1879,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-vulkan",
@@ -1860,6 +1892,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-arkane",
+ "gamex-bioware",
  "gamex-id",
  "glam",
  "openx-engine-wgpu",
@@ -1895,6 +1928,14 @@ dependencies = [
 
 [[package]]
 name = "gamex-frictional"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+]
+
+[[package]]
+name = "gamex-fromsoftware"
 version = "0.1.0"
 dependencies = [
  "gamex",
@@ -1942,6 +1983,14 @@ dependencies = [
  "openx-poly",
  "openx-vfx",
  "sha1",
+]
+
+[[package]]
+name = "gamex-larian"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
 ]
 
 [[package]]

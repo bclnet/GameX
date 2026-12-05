@@ -1,8 +1,8 @@
 from __future__ import annotations
-import os
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
 from gamex.families.GameX_Uncore import UncoreArchive
+from gamex.families.Uncore.formats.binary import Binary_Snd, Binary_Txt
 
 # FrictionalArchive
 class FrictionalArchive(BinaryArchive):
@@ -14,11 +14,17 @@ class FrictionalArchive(BinaryArchive):
 
     @staticmethod
     def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
-        pass
+        match extension:
+            case '': return None
+            case _: raise ValueError(extension)
 
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
-        match _pathExtension(source.path).lower():
+        ext = _pathExtension(source.path).lower()
+        if ext.startswith('.hpm'): return (0, Binary_Txt.factory)
+        match ext:
+            case '.ogg': return (0, Binary_Snd.factory)
+            case '.beam' | '.bnt' | '.cg' | '.collcach' | '.comment' | '.dae' | '.dae_anim' | '.dat' | '.def' | '.ent' | '.flash' | '.fnt' | '.glsl' | '.gui' | '.ho' | '.hpc' | '.hpe' | '.hps' | '.hpsl' | '.hud' | '.json' | '.lang' | '.lnt' | '.map' | '.mat' | '.nodes' | '.obj' | '.ps' | '.rope' | '.skin' | '.snt' | '.snv' | '.sps' | '.voice': return (0, Binary_Txt.factory)
             case _: return UncoreArchive.assetFactory(source, game)
 
     #endregion

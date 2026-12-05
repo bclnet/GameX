@@ -1,11 +1,249 @@
 ﻿{
   "P:O": {
     "name": "Penumbra: Overture",
-    "files": []
+    "files": [
+      {
+        "path": "core/textures/core_spot_negative_reject.tga",
+        "type": "Texture"
+      },
+      {
+        "path": "textures/iron_mine/iron_mine_chain.beam",
+        "type": "Text"
+      },
+      {
+        "path": "core/textures/PointLight2D.bmp",
+        "type": "Image"
+      },
+      {
+        "path": "billboards/boat_window_halo.bnt",
+        "type": "Text"
+      },
+      {
+        "path": "materials.cfg",
+        "type": "Text"
+      },
+      {
+        "path": "core/programs/Ambient_Color_fp.cg",
+        "type": "Text"
+      },
+      {
+        "path": "core/cache/base_entrance_man.collcach",
+        "type": "Text"
+      },
+      {
+        "path": "maps/level00_01_boat_cabin.dae",
+        "type": "Text"
+      },
+      {
+        "path": "sounds/EnemySounds.dat",
+        "type": "Text"
+      },
+      {
+        "path": "models/iron_mine/Thumbs.db",
+        "type": "Unknown"
+      },
+      {
+        "path": "alut.dll",
+        "type": "Unknown"
+      },
+      {
+        "path": "models/base_entrance/base_entrance_man.ent",
+        "type": "Text"
+      },
+      {
+        "path": "Penumbra.exe",
+        "type": "Unknown"
+      },
+      {
+        "path": "fonts/viewer.fnt",
+        "type": "Text"
+      },
+      {
+        "path": "textures/water_cave/water_cave_animated_water.gif",
+        "type": "Image"
+      },
+      {
+        "path": "maps/global_script.hps",
+        "type": "Text"
+      },
+      {
+        "path": "models/hud_objects/hud_object_broom.hud",
+        "type": "Text"
+      },
+      {
+        "path": "penumbra.ico",
+        "type": "Unknown"
+      },
+      {
+        "path": "billboards/boat_window_halo.jpg",
+        "type": "Image"
+      },
+      {
+        "path": "config/English.lang",
+        "type": "Text"
+      },
+      {
+        "path": "lights/base_entrance_spotlight.lnt",
+        "type": "Text"
+      },
+      {
+        "path": "billboards/boat_window_halo.mat",
+        "type": "Text"
+      },
+      {
+        "path": "maps/level01_03_shafts_Dog.nodes",
+        "type": "Text"
+      },
+      {
+        "path": "music/music_theme.ogg",
+        "type": "Sound"
+      },
+      {
+        "path": "models/kitchen/kitchen_ration_can.png",
+        "type": "Image"
+      },
+      {
+        "path": "particles/particle_acid_mist.ps",
+        "type": "Text"
+      },
+      {
+        "path": "textures/mine/mine_iron_bolt.psd",
+        "type": "Unknown"
+      },
+      {
+        "path": "sounds/base_entrance/base_attack.snt",
+        "type": "Text"
+      },
+      {
+        "path": "sounds/gui/gui_notebook_close1.wav",
+        "type": "Sound"
+      }
+    ]
   },
   "P:BP": {
     "name": "Penumbra: Black Plague",
-    "files": []
+    "files": [
+      {
+        "path": "core/textures/core_spot_negative_reject.tga",
+        "type": "Texture"
+      },
+      {
+        "path": "expansion01/textures/beam/beam2_level01.beam",
+        "type": "Text"
+      },
+      {
+        "path": "core/textures/PointLight2D.bmp",
+        "type": "Image"
+      },
+      {
+        "path": "billboards/blue_lightray.bnt",
+        "type": "Text"
+      },
+      {
+        "path": "materials.cfg",
+        "type": "Text"
+      },
+      {
+        "path": "core/programs/Ambient_Color_fp.cg",
+        "type": "Text"
+      },
+      {
+        "path": "core/cache/17_platform.collcach",
+        "type": "Text"
+      },
+      {
+        "path": "expansion01/maps/level00.dae",
+        "type": "Text"
+      },
+      {
+        "path": "sounds/EnemySounds.dat",
+        "type": "Text"
+      },
+      {
+        "path": "textures/decals/Thumbs.db",
+        "type": "Unknown"
+      },
+      {
+        "path": "alut.dll",
+        "type": "Unknown"
+      },
+      {
+        "path": "expansion01/models/door/door_emergency_door_exp.ent",
+        "type": "Text"
+      },
+      {
+        "path": "Penumbra.exe",
+        "type": "Unknown"
+      },
+      {
+        "path": "fonts/schmup.fnt",
+        "type": "Text"
+      },
+      {
+        "path": "expansion01/interfaces/level02_gui.gui",
+        "type": "Text"
+      },
+      {
+        "path": "expansion01/interfaces/level02_gui.hps",
+        "type": "Text"
+      },
+      {
+        "path": "models/hud_objects/hud_object_dynamite.hud",
+        "type": "Text"
+      },
+      {
+        "path": "penumbra.ico",
+        "type": "Unknown"
+      },
+      {
+        "path": "billboards/blue_lightray.jpg",
+        "type": "Image"
+      },
+      {
+        "path": "config/English.lang",
+        "type": "Text"
+      },
+      {
+        "path": "expansion01/lights/end_door_light.lnt",
+        "type": "Text"
+      },
+      {
+        "path": "billboards/blue_lightray.mat",
+        "type": "Text"
+      },
+      {
+        "path": "maps/level01_cells_Infected.nodes",
+        "type": "Text"
+      },
+      {
+        "path": "expansion01/music/penumbra_requiem_A1.ogg",
+        "type": "Sound"
+      },
+      {
+        "path": "models/kitchen/kitchen_ration_can.png",
+        "type": "Image"
+      },
+      {
+        "path": "expansion01/particles/glow.ps",
+        "type": "Text"
+      },
+      {
+        "path": "gui/gui_default.skin",
+        "type": "Text"
+      },
+      {
+        "path": "expansion01/sounds/general/general_comradio.snt",
+        "type": "Text"
+      },
+      {
+        "path": "soundenvs/EnvPreset000_Generic.snv",
+        "type": "Text"
+      },
+      {
+        "path": "expansion01/sounds/level06/exp06_ball1.wav",
+        "type": "Sound"
+      }
+    ]
   },
   "P:R": {
     "name": "Penumbra: Requiem",
@@ -13,6 +251,147 @@
   },
   "A:TDD": {
     "name": "Amnesia: The Dark Descent",
+    "files": [
+      {
+        "path": "billboards/bb_lightblue_lightray.dds",
+        "type": "Texture"
+      },
+      {
+        "path": "entities/character/agrippa/animations/hanging.anm",
+        "type": "Unknown"
+      },
+      {
+        "path": "materials.cfg",
+        "type": "Text"
+      },
+      {
+        "path": "commentary/00_thomas_introduction.comment",
+        "type": "Text"
+      },
+      {
+        "path": "core/models/core_12_12_sphere.dae",
+        "type": "Text"
+      },
+      {
+        "path": "entities/character/agrippa/animations/hanging.dae_anim",
+        "type": "Text"
+      },
+      {
+        "path": "sounds/EnemySounds.dat",
+        "type": "Text"
+      },
+      {
+        "path": "alut.dll",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/bottle/amnesia/amnesia_bottle.ent",
+        "type": "Text"
+      },
+      {
+        "path": "Amnesia.exe",
+        "type": "Unknown"
+      },
+      {
+        "path": "flashbacks/CH01L02_JourneyToSanctum01.flash",
+        "type": "Text"
+      },
+      {
+        "path": "fonts/font_default.fnt",
+        "type": "Text"
+      },
+      {
+        "path": "core/shaders/deferred_base_frag.glsl",
+        "type": "Text"
+      },
+      {
+        "path": "models/hand_objects/lantern/lantern.ho",
+        "type": "Text"
+      },
+      {
+        "path": "maps/main/global.hps",
+        "type": "Text"
+      },
+      {
+        "path": "editor/textures/editor_body_shape_default.jpg",
+        "type": "Image"
+      },
+      {
+        "path": "config/base_brazilian_portuguese.lang",
+        "type": "Text"
+      },
+      {
+        "path": "main_menu/main/menu_bg.map",
+        "type": "Text"
+      },
+      {
+        "path": "main_menu/main/menu_bg.map_cache",
+        "type": "Unknown"
+      },
+      {
+        "path": "billboards/bb_lightblue_lightray.mat",
+        "type": "Text"
+      },
+      {
+        "path": "core/models/core_12_12_sphere.msh",
+        "type": "Unknown"
+      },
+      {
+        "path": "maps/main/ch01/03_archives_servant_grunt.nodes",
+        "type": "Text"
+      },
+      {
+        "path": "commentary/00_thomas_introduction.ogg",
+        "type": "Sound"
+      },
+      {
+        "path": "Remember - Short Story Collection.pdf",
+        "type": "Unknown"
+      },
+      {
+        "path": "core/textures/core_falloff_linear.png",
+        "type": "Image"
+      },
+      {
+        "path": "particles/ps_acid_container_bubbles.ps",
+        "type": "Text"
+      },
+      {
+        "path": "super_secret.rar",
+        "type": "Unknown"
+      },
+      {
+        "path": "misc/rope_default_chain.rope",
+        "type": "Text"
+      },
+      {
+        "path": "gui/default/gui_default.skin",
+        "type": "Text"
+      },
+      {
+        "path": "sounds/00/00_creak.snt",
+        "type": "Text"
+      },
+      {
+        "path": "misc/rolling_fog_normal.sps",
+        "type": "Text"
+      },
+      {
+        "path": "core/textures/core_dissolve.tga",
+        "type": "Texture"
+      },
+      {
+        "path": "1.3_ChangeLog.txt",
+        "type": "Text"
+      },
+      {
+        "path": "sounds/ptest/level01/cell_alois.wav",
+        "type": "Sound"
+      }
+    ]
+  },
+  "A:J": {
+    "name": "Amnesia: Justine",
     "files": []
   },
   "A:AMFP": {
@@ -21,10 +400,648 @@
   },
   "SOMA": {
     "name": "SOMA",
-    "files": []
+    "files": [
+      {
+        "path": "billboards/halo_anamorphic.dds",
+        "type": "Texture"
+      },
+      {
+        "path": "core/anno/en_lexicon.alex",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/character/deepsea_diver/deepsea_diver_monster/animations/eats_player.anm",
+        "type": "Unknown"
+      },
+      {
+        "path": "lang/eng/voices/00_00_intro/lipsync/general_10_sitdown_002_player_001.anno",
+        "type": "Unknown"
+      },
+      {
+        "path": "maps/chapter01/01_02_upsilon_inside/01_02_upsilon_inside.hps.bak",
+        "type": "Unknown"
+      },
+      {
+        "path": "SomaDev.bat",
+        "type": "Unknown"
+      },
+      {
+        "path": "MainEditorSettings.cfg",
+        "type": "Text"
+      },
+      {
+        "path": "combos/oceanbottom/02_01_elevator/02_01_elevator.cmb",
+        "type": "Unknown"
+      },
+      {
+        "path": "detail_meshes/corals/brain/brain01.dae",
+        "type": "Text"
+      },
+      {
+        "path": "entities/character/deepsea_diver/deepsea_diver_monster/animations/eats_player.dae_anim",
+        "type": "Text"
+      },
+      {
+        "path": "sounds/ai_reaction_sounds.dat",
+        "type": "Text"
+      },
+      {
+        "path": "entities/station/ornaments/akers_medicine/Thumbs.db",
+        "type": "Unknown"
+      },
+      {
+        "path": "editor/userclasses/AreaClasses.def",
+        "type": "Text"
+      },
+      {
+        "path": "BlackBox.dll",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/shipwreck/details/net_cover_square_torn.dxf",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/character/deepsea_diver/deepsea_diver_arm_left.ent",
+        "type": "Text"
+      },
+      {
+        "path": "LevelEditor.exe",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/character/player/energy_tentacle/energy_tentacle.fbx",
+        "type": "Unknown"
+      },
+      {
+        "path": "music/00_00/00_introsequence.fdp",
+        "type": "Unknown"
+      },
+      {
+        "path": "sounds/entities/Entities_Urban.fdt",
+        "type": "Unknown"
+      },
+      {
+        "path": "music/00_00/00_introsequence.fev",
+        "type": "Unknown"
+      },
+      {
+        "path": "fonts/default_medium_outline.fnt",
+        "type": "Text"
+      },
+      {
+        "path": "music/00_00/00_introsequence_stream.fsb",
+        "type": "Unknown"
+      },
+      {
+        "path": "core/shaders/base_frag.glsl",
+        "type": "Text"
+      },
+      {
+        "path": "terminals/00_01_apartment_laptop.gui",
+        "type": "Text"
+      },
+      {
+        "path": "core/anno/HiQ40_20_38generic.hmm",
+        "type": "Unknown"
+      },
+      {
+        "path": "mods/MinimalAddOnMod/entry.hpc",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_Area",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_Billboard",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_Compound",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_Decal",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_DetailMeshes",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_Entity",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_ExposureArea",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_FogArea",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_LensFlare",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_Light",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_LightMask",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_ParticleSystem",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_Primitive",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_Sound",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_StaticComboArea",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_StaticObject",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_StaticObjectBatches",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.hpm_Terrain",
+        "type": "Text"
+      },
+      {
+        "path": "hps_api.hps",
+        "type": "Text"
+      },
+      {
+        "path": "core/shaders/hpsl/base_frag.hpsl",
+        "type": "Text"
+      },
+      {
+        "path": "_shadersource/shadersource.hpss",
+        "type": "Unknown"
+      },
+      {
+        "path": "editor/textures/editor_default_diffuse.jpg",
+        "type": "Image"
+      },
+      {
+        "path": "config/base_brazilian_portuguese.lang",
+        "type": "Text"
+      },
+      {
+        "path": "editor/StaticObjectDefaults.lst",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/station/furniture/noticeboard_freestanding/noticeboard_freestanding.lxo",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/shipwreck/furniture/cabinet_life_vest/cabinet_life_vest_shipwreck.ma",
+        "type": "Unknown"
+      },
+      {
+        "path": "editor/sample_maps/teaser/map/teaser.map",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.map_cache",
+        "type": "Unknown"
+      },
+      {
+        "path": "billboards/halo_anamorphic.mat",
+        "type": "Text"
+      },
+      {
+        "path": "core/models/core_12_12_sphere.msh",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/oceanbottom/special/05_01_phi_gun/05_01_phi_gun_shell_low.mtl",
+        "type": "Unknown"
+      },
+      {
+        "path": "maps/chapter00/00_02_subway/00_02_subway_humanoid.nodes",
+        "type": "Text"
+      },
+      {
+        "path": "entities/oceanbottom/tech/research_site_dynamic_generator_probe/research_site_dynamic_generator_probe.obj",
+        "type": "Text"
+      },
+      {
+        "path": "editor/sample_maps/teaser/sounds/teaser_breath_slow.ogg",
+        "type": "Sound"
+      },
+      {
+        "path": "editor/sample_maps/teaser/map/teaser_diffusecolorblend.png",
+        "type": "Image"
+      },
+      {
+        "path": "maps/chapter00/00_00_intro/00_00_intro.preload_cache",
+        "type": "Unknown"
+      },
+      {
+        "path": "particles/blood/attach_brain_hat_oneshot.ps",
+        "type": "Text"
+      },
+      {
+        "path": "entities/oceanbottom/panels/panel_slidedoor_medium_rusty.psd",
+        "type": "Unknown"
+      },
+      {
+        "path": "_supersecret.rar",
+        "type": "Unknown"
+      },
+      {
+        "path": "particles/water/materials/water_jet_med_alpha.sct",
+        "type": "Unknown"
+      },
+      {
+        "path": "gui/gui_default.skin",
+        "type": "Text"
+      },
+      {
+        "path": "editor/sample_maps/teaser/sounds/teaser_breath_slow.snt",
+        "type": "Text"
+      },
+      {
+        "path": "entities/station/medical/surgery_clamp/.mayaSwatches/surgery_clamp.dds.swatch",
+        "type": "Unknown"
+      },
+      {
+        "path": "core/textures/core_bokeh.tga",
+        "type": "Texture"
+      },
+      {
+        "path": "core/anno/anno.trig",
+        "type": "Unknown"
+      },
+      {
+        "path": "editor/default.tum",
+        "type": "Unknown"
+      },
+      {
+        "path": "licenses.txt",
+        "type": "Text"
+      },
+      {
+        "path": "maps/global_voice.voice",
+        "type": "Text"
+      },
+      {
+        "path": "hps.xml",
+        "type": "Text"
+      }
+    ]
   },
   "A:R": {
     "name": "Amnesia: Rebirth",
-    "files": []
+    "files": [
+      {
+        "path": "billboards/halo/blur_test.dds",
+        "type": "Texture"
+      },
+      {
+        "path": "lib64/libIL.so.1.1.0",
+        "type": "Unknown"
+      },
+      {
+        "path": "lib64/libIL.so.1",
+        "type": "Unknown"
+      },
+      {
+        "path": "lib64/libtheora.so.0.3.10",
+        "type": "Unknown"
+      },
+      {
+        "path": "lib64/libvorbisfile.so.3",
+        "type": "Unknown"
+      },
+      {
+        "path": "lib64/libvorbisfile.so.3.3.5",
+        "type": "Unknown"
+      },
+      {
+        "path": "lib64/libvorbis.so.0.4.6",
+        "type": "Unknown"
+      },
+      {
+        "path": "lib64/libangelscript.a",
+        "type": "Unknown"
+      },
+      {
+        "path": "core/anno/en_lexicon.alex",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/arabic_fort/special/02_04_ballista_trap/animation/ballista_trap_fire.anm",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/character/player/player_body/animation/check_baby_loop_upper_body.anm_info",
+        "type": "Unknown"
+      },
+      {
+        "path": "lang/eng/voices/01_00_intro/lipsync/background_dialogue_exclamations_001_fairchild_001.anno",
+        "type": "Unknown"
+      },
+      {
+        "path": "MainEditorSettings.cfg",
+        "type": "Text"
+      },
+      {
+        "path": "detail_meshes/caves/caves_small_rocks/cave_small_rocks_01.dae",
+        "type": "Text"
+      },
+      {
+        "path": "entities/character/player/hand/animations/climb_attach.dae_anim",
+        "type": "Text"
+      },
+      {
+        "path": "sounds/ai_reaction_sounds.dat",
+        "type": "Text"
+      },
+      {
+        "path": "editor/userclasses/AreaClasses.def",
+        "type": "Text"
+      },
+      {
+        "path": "BlackBox.dll",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/arabic_fort/debris/ab_barricade_plank_2.ent",
+        "type": "Text"
+      },
+      {
+        "path": "entities/french_colonization/organic/corpse_french_03/dead_soldier.entpos",
+        "type": "Unknown"
+      },
+      {
+        "path": "AmnesiaRebirth.exe",
+        "type": "Unknown"
+      },
+      {
+        "path": "maps/chapter_01/01_02_caves_b/cameraanim.expobj",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/arabic_fort/debris/barbed_wire/barbed_wire.fbx",
+        "type": "Unknown"
+      },
+      {
+        "path": "sounds/creatures/creatures.fdp",
+        "type": "Unknown"
+      },
+      {
+        "path": "sounds/creatures/creatures.fev",
+        "type": "Unknown"
+      },
+      {
+        "path": "fonts/angelic.fnt",
+        "type": "Text"
+      },
+      {
+        "path": "sounds/creatures/creatures.fsb",
+        "type": "Unknown"
+      },
+      {
+        "path": "maps/chapter_03/03_04_pillar_room/03_04_pillar_room.gen_node_cache",
+        "type": "Unknown"
+      },
+      {
+        "path": "core/shaders/base_frag.glsl",
+        "type": "Text"
+      },
+      {
+        "path": "core/shaders/hpsl/fxaa/FXAA3_11.h",
+        "type": "Unknown"
+      },
+      {
+        "path": "core/anno/HiQ40_20_38generic.hmm",
+        "type": "Unknown"
+      },
+      {
+        "path": "mods/official_adventuremode/entry.hpc",
+        "type": "Text"
+      },
+      {
+        "path": "entities/survivors/tech/bandages/bandages_jar.hpe",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_Area",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_Billboard",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_Compound",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_Decal",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_DetailMeshes",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_Entity",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_ExposureArea",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_FogArea",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_LensFlare",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_Light",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_LightMask",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_ParticleSystem",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_Primitive",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_Sound",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_StaticComboArea",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_StaticObject",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_StaticObjectBatches",
+        "type": "Text"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.hpm_Terrain",
+        "type": "Text"
+      },
+      {
+        "path": "hps_api.hps",
+        "type": "Text"
+      },
+      {
+        "path": "core/shaders/hpsl/base_frag.hpsl",
+        "type": "Text"
+      },
+      {
+        "path": "entities/tin_hinan/storage/box_tin_hinan_medium/desktop.ini",
+        "type": "Text"
+      },
+      {
+        "path": "editor/textures/editor_default_diffuse.jpg",
+        "type": "Image"
+      },
+      {
+        "path": "entities/character/npc/salim_dream/salim_dream_2.json",
+        "type": "Text"
+      },
+      {
+        "path": "config/base_brazilian_portuguese.lang",
+        "type": "Text"
+      },
+      {
+        "path": "editor/StaticObjectDefaults.lst",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/french_colonization/furniture/arab_chair_03/arab_chair_03.lxo",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/tribal/ornaments/candle_clay/candle_clay.ma",
+        "type": "Unknown"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.map_cache",
+        "type": "Unknown"
+      },
+      {
+        "path": "billboards/halo/blur_test.mat",
+        "type": "Text"
+      },
+      {
+        "path": "core/models/core_12_12_sphere.msh",
+        "type": "Unknown"
+      },
+      {
+        "path": "maps/chapter_02/02_04_living_quarters/02_04_living_quarters_Ghoul.nodes",
+        "type": "Text"
+      },
+      {
+        "path": "lang/eng/voices/01_00_intro/01_01_intro_crash_MITCHELL1.ogg",
+        "type": "Sound"
+      },
+      {
+        "path": "editor/gui/button_camto.png",
+        "type": "Image"
+      },
+      {
+        "path": "maps/chapter_01/01_00_intro/01_00_intro.preload_cache",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/nonexclusive/gameplay/match_lit/particles/match_flame_fade_smoke.ps",
+        "type": "Text"
+      },
+      {
+        "path": "static_objects/tth/tth_window_small.msh.r10958",
+        "type": "Unknown"
+      },
+      {
+        "path": "_super_secret.rar",
+        "type": "Unknown"
+      },
+      {
+        "path": "gui/gui_default.skin",
+        "type": "Text"
+      },
+      {
+        "path": "lib64/libfmodevent64-4.44.50.so",
+        "type": "Unknown"
+      },
+      {
+        "path": "entities/arabic_fort/door/arabic_lock/.mayaSwatches/arabic_lock.dds_hcm.swatch",
+        "type": "Unknown"
+      },
+      {
+        "path": "core/textures/core_bokeh.tga",
+        "type": "Texture"
+      },
+      {
+        "path": "entities/tin_hinan/special/vitae_station_milkmachine_notes/ps5AC0.tmp",
+        "type": "Unknown"
+      },
+      {
+        "path": "core/anno/anno.trig",
+        "type": "Unknown"
+      },
+      {
+        "path": "editor/default.tum",
+        "type": "Unknown"
+      },
+      {
+        "path": "licenses.txt",
+        "type": "Text"
+      },
+      {
+        "path": "maps/global_voice.voice",
+        "type": "Text"
+      },
+      {
+        "path": "Amnesia2.bin.x86_64",
+        "type": "Unknown"
+      },
+      {
+        "path": "hps.xml",
+        "type": "Text"
+      }
+    ]
   }
 }

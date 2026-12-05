@@ -1,17 +1,14 @@
 ﻿{
-  "id": "Insomniac",
+  "id": "Sony+Insomniac",
   "name": "Insomniac Games",
   "studio": "Insomniac Games",
   "description": "Insomniac Games games from the Wikipedia developed list. Later games run on the in-house Insomniac Engine. No archive extension is set until a reader exists.",
   "history": [
     {"date": "1994-02-28", "event": "Founded by Ted Price as Xtreme Software"},
     {"date": "1995", "event": "Renamed Insomniac Games after another company claimed the Xtreme Software name"},
-    {"date": "2019-11-15", "event": "Sony Interactive Entertainment completes the acquisition announced on 2019-08-19. The sale is not accepted, so the id stays Insomniac"}
+    {"date": "2019-11-15", "event": "Sony Interactive Entertainment completes the acquisition announced on 2019-08-19. The sale is accepted. The games stay Sony+Insomniac"}
   ],
   "url": "https://en.wikipedia.org/wiki/Insomniac_Games",
-  "samples": [
-    "InsomniacFamily.Sample.json"
-  ],
   "games": {
     "*": {
       "archiveType": "GameX.Insomniac.InsomniacArchive, GameX.Insomniac"

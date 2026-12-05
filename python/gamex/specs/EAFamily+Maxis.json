@@ -1,20 +1,17 @@
 ﻿{
-  "id": "Maxis",
+  "id": "EA+Maxis",
   "name": "Maxis",
   "studio": "Maxis",
   "description": "Maxis games. SimCity (2013) uses GlassBox and RenderWare. The Sims uses a dimetric engine, and The Sims 2 is full 3D. No archive extension is set until a reader exists.",
-  "history": [
-    {"date": "1987", "event": "Founded by Will Wright and Jeff Braun"},
-    {"date": "1996", "event": "Acquires Cinematronics and renames it Maxis South"},
-    {"date": "1997-07-28", "event": "EA completes the acquisition. EA is too large, so the id stays Maxis"},
-    {"date": "2000", "event": "Maxis South in Austin is closed"},
-    {"date": "2004", "event": "The Walnut Creek studio is closed"},
-    {"date": "2014", "event": "EA dissolves the Maxis group at EA Salt Lake"},
-    {"date": "2015", "event": "The Emeryville studio is closed"}
-  ],
   "url": "https://en.wikipedia.org/wiki/Maxis",
-  "samples": [
-    "MaxisFamily.Sample.json"
+  "history": [
+    { "date": "1987", "event": "Founded by Will Wright and Jeff Braun" },
+    { "date": "1996", "event": "Acquires Cinematronics and renames it Maxis South" },
+    { "date": "1997-07-28", "event": "EA completes the acquisition. The sale is accepted. The games stay EA+Maxis" },
+    { "date": "2000", "event": "Maxis South in Austin is closed" },
+    { "date": "2004", "event": "The Walnut Creek studio is closed" },
+    { "date": "2014", "event": "EA dissolves the Maxis group at EA Salt Lake" },
+    { "date": "2015", "event": "The Emeryville studio is closed" }
   ],
   "games": {
     "*": {

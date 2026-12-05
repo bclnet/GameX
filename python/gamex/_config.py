@@ -4,23 +4,17 @@ __version__ = "0.0.1"
 # __current__ = "Arkane"
 __current__ = "Beamdog"
 # __current__ = "Bethesda"
-# __current__ = "Bioware"
 # __current__ = "Black"
 # __current__ = "Blizzard"
 # __current__ = "Bohemia"
-# __current__ = "Bullfrog"
-# __current__ = "Bungie"
 # __current__ = "Capcom"
 # __current__ = "Cig"
-# __current__ = "CreativeAssembly"
 # __current__ = "Cryptic"
 # __current__ = "Crystal"
 # __current__ = "Crytek"
 # __current__ = "Cyanide"
-# __current__ = "DICE"
 # __current__ = "EA"
 # __current__ = "Epic"
-# __current__ = "Firaxis"
 # __current__ = "Frictional"
 # __current__ = "FromSoftware"
 # __current__ = "Frontier"
@@ -32,14 +26,14 @@ __current__ = "Beamdog"
 # __current__ = "Larian"
 # __current__ = "Lucas"
 # __current__ = "Monolith"
-# __current__ = "Mythic"
 # __current__ = "Nintendo"
-# __current__ = "Origin"
 # __current__ = "Paradox"
 # __current__ = "Red"
 # __current__ = "Remedy"
 # __current__ = "RenderWare"
-# __current__ = "Rockstar"
+# __current__ = "Sega"
+# __current__ = "Sony"
+# __current__ = "TakeTwo"
 # __current__ = "Ubisoft"
 # __current__ = "Unity"
 # __current__ = "Uncore"
@@ -47,7 +41,6 @@ __current__ = "Beamdog"
 # __current__ = "Volition"
 # __current__ = "Warhorse"
 # __current__ = "WB"
-# __current__ = "X2K"
 # __current__ = "X4A"
 # __current__ = "Xbox"
 
@@ -113,31 +106,6 @@ match __current__:
             # Game = "Fallout76", # Fallout 76
             # Game = "Starfield", # Starfield
         )
-    case 'Bioware':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "Bioware",
-            # Game = "SS", # Shattered Steel
-            # Game = "BG", # Baldur's Gate
-            # Game = "MDK2", # MDK2
-            # Game = "BG2", # Baldur's Gate II: Shadows of Amn
-            # Game = "NWN", # Neverwinter Nights
-            # Game = "KotOR", # Star Wars: Knights of the Old Republic
-            # Game = "JE", # Jade Empire
-            # Game = "ME", # Mass Effect
-            # Game = "NWN2", # Neverwinter Nights 2
-            # Game = "DA:O", # Dragon Age: Origins
-            # Game = "ME2", # Mass Effect 2
-            # Game = "DA2", # Dragon Age II
-            Game = "SWTOR", # Star Wars: The Old Republic
-            # Game = "ME3", # Mass Effect 3
-            # Game = "DA:I", # Dragon Age: Inquisition
-            # Game = "ME:A", # Mass Effect: Andromeda
-            # Game = "A", # Anthem
-            # Game = "ME:LE", # Mass Effect: Legendary Edition
-        )
     case 'Black':
         option = GlobalOption(
             Engine = "GL",
@@ -190,35 +158,6 @@ match __current__:
             #Game = "SYR", # Someday You'll Return [unreal]
             #Game = "SL", # Silica
             #Game = "AG:R", # Argo [RocRac]
-        )
-    case 'Bullfrog':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:0",
-            Family = "Bullfrog",
-            # Game = "P", # Populous
-            # Game = "P2", # Populous II: Trials of the Olympian Gods
-            Game = "S", # Syndicate
-            # Game = "MC", # Magic Carpet
-            # Game = "TP", # Theme Park
-            # Game = "MC2", # Magic Carpet 2
-            # Game = "S2", # Syndicate Wars
-            # Game = "TH", # Theme Hospital
-            # Game = "DK", # Dungeon Keeper
-            # Game = "P3", # Populous: The Beginning
-            # Game = "DK2", # Dungeon Keeper 2
-            # Game = "PS:SH", # Psycho Santa [Shadow Hand Games]
-            # Game = "GeneWars", # GeneWars
-        )
-    case 'Bungie':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "Bungie",
-            # Game = "Destiny2", # Destiny 2
-            # Game = "Marathon:R", # Marathon
         )
     case 'Capcom':
         option = GlobalOption(
@@ -276,29 +215,6 @@ match __current__:
             ForcePath = "sample:*",
             Family = "Cig",
             Game = "StarCitizen", # Star Citizen
-        )
-    case 'CreativeAssembly':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "CreativeAssembly",
-            # Game = "RomeTotalWar", # Rome: Total War
-            # Game = "RomeTotalWarAlexander", # Rome: Total War: Alexander
-            # Game = "VikingBattleForAsgard", # Viking: Battle for Asgard
-            # Game = "TotalWarShogun2", # Total War: Shogun 2
-            # Game = "TotalWarBattlesShogun", # Total War Battles: Shogun
-            # Game = "AlienIsolation", # Alien: Isolation
-            # Game = "TotalWarAttila", # Total War: Attila
-            # Game = "TotalWarArena", # Total War: Arena
-            # Game = "TotalWarWarhammer", # Total War: Warhammer
-            # Game = "TotalWarWarhammerII", # Total War: Warhammer II
-            # Game = "TotalWarThreeKingdoms", # Total War: Three Kingdoms
-            # Game = "TotalWarWarhammerIII", # Total War: Warhammer III
-            # Game = "TotalWarPharaoh", # Total War: Pharaoh
-            # Game = "AlienIsolation2", # Alien: Isolation 2
-            # Game = "TotalWarWarhammer40000", # Total War: Warhammer 40,000
-            # Game = "Hyenas", # Hyenas
         )
     case 'Cryptic':
         option = GlobalOption(
@@ -392,27 +308,6 @@ match __current__:
             Family = "Cyanide",
             # Game = "Council", # Council
             # Game = "Werewolf:TA", # Werewolf: The Apocalypse - Earthblood
-        )
-    case 'DICE':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "DICE",
-            # Game = "Motorhead", # Motorhead
-            # Game = "BF2", # Battlefield 2
-            # Game = "ME", # Mirror's Edge
-            # Game = "BF:BC2", # Battlefield: Bad Company 2
-            # Game = "BF3", # Battlefield 3
-            # Game = "BF4", # Battlefield 4
-            # Game = "BattlefieldHardline", # Battlefield Hardline
-            # Game = "SWB", # Star Wars Battlefront
-            # Game = "MEC", # Mirror's Edge Catalyst
-            # Game = "BF1", # Battlefield 1
-            # Game = "SWB2", # Star Wars Battlefront II
-            # Game = "BFV", # Battlefield V
-            # Game = "BF2042", # Battlefield 2042
-            # Game = "Battlefield6", # Battlefield 6
         )
     case 'EA':
         option = GlobalOption(
@@ -518,6 +413,61 @@ match __current__:
             # Game = "JewelQuestMysteries", # Jewel Quest Mysteries
             # Game = "Auditorium", # Auditorium
             # Game = "Saboteur", # The Saboteur
+            # Game = "SS", # Shattered Steel [BioWare]
+            # Game = "BG", # Baldur's Gate [BioWare]
+            # Game = "MDK2", # MDK2 [BioWare]
+            # Game = "BG2", # Baldur's Gate II: Shadows of Amn [BioWare]
+            # Game = "NWN", # Neverwinter Nights [BioWare]
+            # Game = "KotOR", # Star Wars: Knights of the Old Republic [BioWare]
+            # Game = "JE", # Jade Empire [BioWare]
+            # Game = "ME", # Mass Effect [BioWare]
+            # Game = "NWN2", # Neverwinter Nights 2 [BioWare]
+            # Game = "DA:O", # Dragon Age: Origins [BioWare]
+            # Game = "ME2", # Mass Effect 2 [BioWare]
+            # Game = "DA2", # Dragon Age II [BioWare]
+            # Game = "SWTOR", # Star Wars: The Old Republic [BioWare]
+            # Game = "ME3", # Mass Effect 3 [BioWare]
+            # Game = "DA:I", # Dragon Age: Inquisition [BioWare]
+            # Game = "ME:A", # Mass Effect: Andromeda [BioWare]
+            # Game = "A", # Anthem [BioWare]
+            # Game = "ME:LE", # Mass Effect: Legendary Edition [BioWare]
+            # Game = "P", # Populous [Bullfrog]
+            # Game = "P2", # Populous II: Trials of the Olympian Gods [Bullfrog]
+            # Game = "S", # Syndicate [Bullfrog]
+            # Game = "MC", # Magic Carpet [Bullfrog]
+            # Game = "TP", # Theme Park [Bullfrog]
+            # Game = "MC2", # Magic Carpet 2 [Bullfrog]
+            # Game = "S2", # Syndicate Wars [Bullfrog]
+            # Game = "TH", # Theme Hospital [Bullfrog]
+            # Game = "DK", # Dungeon Keeper [Bullfrog]
+            # Game = "P3", # Populous: The Beginning [Bullfrog]
+            # Game = "DK2", # Dungeon Keeper 2 [Bullfrog]
+            # Game = "PS:SH", # Psycho Santa [Shadow Hand Games] [Bullfrog]
+            # Game = "GeneWars", # GeneWars [Bullfrog]
+            # Game = "Motorhead", # Motorhead [DICE]
+            # Game = "BF2", # Battlefield 2 [DICE]
+            # Game = "MiE", # Mirror's Edge [DICE]
+            # Game = "BF:BC2", # Battlefield: Bad Company 2 [DICE]
+            # Game = "BF3", # Battlefield 3 [DICE]
+            # Game = "BF4", # Battlefield 4 [DICE]
+            # Game = "BattlefieldHardline", # Battlefield Hardline [DICE]
+            # Game = "SWB", # Star Wars Battlefront [DICE]
+            # Game = "MEC", # Mirror's Edge Catalyst [DICE]
+            # Game = "BF1", # Battlefield 1 [DICE]
+            # Game = "SWB2", # Star Wars Battlefront II [DICE]
+            # Game = "BFV", # Battlefield V [DICE]
+            # Game = "BF2042", # Battlefield 2042 [DICE]
+            # Game = "Battlefield6", # Battlefield 6 [DICE]
+            # Game = "RM", # Rolemaster: Magestorm [Mythic]
+            # Game = "AO", # Aliens Online [Mythic]
+            # Game = "GO", # Godzilla Online [Mythic]
+            # Game = "DAoC", # Dark Age of Camelot [Mythic]
+            # Game = "WAR", # Warhammer Online: Age of Reckoning [Mythic]
+            # Game = "UO:SA", # Ultima Online: Stygian Abyss [Mythic]
+            # Game = "U8", # Ultima 8 [Origin]
+            # Game = "UO", # Ultima Online [Origin]
+            # Game = "U9", # Ultima IX [Origin]
+            # Game = "Windwalker:R", # Windwalker [Rev Dev Studios] [Origin]
         )
     case 'Epic':
         option = GlobalOption(
@@ -525,19 +475,6 @@ match __current__:
             ForceOpen = True,
             ForcePath = "sample:*",
             Family = "Epic",
-            Game = "UE1", # Unreal
-            # Game = "BioShock", # BioShock
-            # Game = "BioShockR", # BioShock Remastered
-            # Game = "BioShock2", # BioShock 2
-            # Game = "BioShock2R", # BioShock 2 Remastered
-            # Game = "BioShock:Inf", # BioShock Infinite
-        )
-    case 'Firaxis':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "Firaxis",
             Game = "UE1", # Unreal
             # Game = "BioShock", # BioShock
             # Game = "BioShockR", # BioShock Remastered
@@ -771,20 +708,6 @@ match __current__:
             # Game = "FEAR2", # F.E.A.R. 2: Project Origin
             # Game = "FEAR3", # F.E.A.R. 3
         )
-    case 'Mythic':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:0",
-            Family = "Mythic",
-            # Game = "RM", # Rolemaster: Magestorm
-            # Game = "AO", # Aliens Online
-            # Game = "GO", # Godzilla Online
-            # Game = "DAoC", # Dark Age of Camelot
-            # Game = "WAR", # Warhammer Online: Age of Reckoning
-            Game = "UO", # Ultima Online: Stygian Abyss
-            # Game = "DA2", # Dragon Age II
-        )
     case 'Nintendo':
         option = GlobalOption(
             Engine = "GL",
@@ -792,17 +715,6 @@ match __current__:
             ForcePath = "sample:*",
             Family = "Nintendo",
             # Game = "XX", # XX
-        )
-    case 'Origin':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:0",
-            Family = "Origin",
-            # Game = "U8", # Ultima 8
-            Game = "UO", # Ultima Online
-            # Game = "U9", # Ultima IX
-            # Game = "Windwalker:R", # Windwalker [Rev Dev Studios]
         )
     case 'Paradox':
         option = GlobalOption(
@@ -861,60 +773,99 @@ match __current__:
             Family = "RenderWare",
             Game = "xx"
         )
-    case 'Rockstar':
+    case 'Sega':
         option = GlobalOption(
             Engine = "GL",
             ForceOpen = True,
             ForcePath = "sample:*",
-            Family = "Rockstar",
-            # Game = "GTA", # Grand Theft Auto
-            # Game = "MTM64", # Monster Truck Madness 64
-            # Game = "GTA2", # Grand Theft Auto 2
-            # Game = "CP77", # Cyberpunk 2077
-            # Game = "EWJ3D", # Earthworm Jim 3D
-            # Game = "TSaD", # Thrasher: Skate and Destroy
-            # Game = "EK", # Evel Knievel
-            # Game = "AP:OB", # Austin Powers: Oh, Behave!
-            # Game = "AP:WtMUL", # Austin Powers: Welcome to My Underground Lair!
-            # Game = "MC:SR", # Midnight Club: Street Racing
-            # Game = "SR", # Smuggler's Run
-            # Game = "SH", # Surfing H3O
-            # Game = "ON", # Oni
-            # Game = "YDKJ", # You Don't Know Jack
-            # Game = "GTA3", # Grand Theft Auto III
-            # Game = "SR2", # Smuggler's Run 2: Hostile Territory
-            # Game = "MP", # Max Payne
-            # Game = "TIJ", # The Italian Job
-            # Game = "SoE", # State of Emergency
-            # Game = "SR:W", # Smuggler's Run: Warzones
-            # Game = "GTA:VC", # Grand Theft Auto: Vice City
-            # Game = "MC2", # Midnight Club II
-            # Game = "MP2", # Max Payne 2: The Fall of Max Payne
-            # Game = "MH", # Manhunt
-            # Game = "RDV", # Red Dead Revolver
-            # Game = "GTA:A", # Grand Theft Auto Advance
-            # Game = "GTA:SA", # Grand Theft Auto: San Andreas
-            # Game = "MC3:DE", # Midnight Club 3: DUB Edition
-            # Game = "TW", # The Warriors
-            # Game = "GTA:LCS", # Grand Theft Auto: Liberty City Stories
-            # Game = "MC3:DER", # Midnight Club 3: DUB Edition Remix
-            # Game = "RTT", # Rockstar Games Presents Table Tennis
-            # Game = "B", # Bully
-            # Game = "GTA:VCS", # Grand Theft Auto: Vice City Stories
-            # Game = "MH2", # Manhunt 2
-            # Game = "B:SE", # Bully: Scholarship Edition
-            # Game = "GTA4", # Grand Theft Auto IV
-            # Game = "MC:LA", # Midnight Club: Los Angeles
-            # Game = "GTA:CW", # Grand Theft Auto: Chinatown Wars
-            # Game = "BTR", # Beaterator
-            # Game = "RDR", # Red Dead Redemption
-            # Game = "LAN", # L.A. Noire
-            # Game = "MP3", # Max Payne 3
-            # Game = "GTA5", # Grand Theft Auto V
-            # Game = "GTAO", # Grand Theft Auto Online
-            # Game = "LAN:VR", # L.A. Noire: The VR Case Files
-            # Game = "RDR2", # Red Dead Redemption 2
-            # Game = "RDO", # Red Dead Online
+            Family = "Sega",
+            # Game = "RomeTotalWar", # Rome: Total War [Creative Assembly]
+            # Game = "RomeTotalWarAlexander", # Rome: Total War: Alexander [Creative Assembly]
+            # Game = "VikingBattleForAsgard", # Viking: Battle for Asgard [Creative Assembly]
+            # Game = "TotalWarShogun2", # Total War: Shogun 2 [Creative Assembly]
+            # Game = "TotalWarBattlesShogun", # Total War Battles: Shogun [Creative Assembly]
+            # Game = "AlienIsolation", # Alien: Isolation [Creative Assembly]
+            # Game = "TotalWarAttila", # Total War: Attila [Creative Assembly]
+            # Game = "TotalWarArena", # Total War: Arena [Creative Assembly]
+            # Game = "TotalWarWarhammer", # Total War: Warhammer [Creative Assembly]
+            # Game = "TotalWarWarhammerII", # Total War: Warhammer II [Creative Assembly]
+            # Game = "TotalWarThreeKingdoms", # Total War: Three Kingdoms [Creative Assembly]
+            # Game = "TotalWarWarhammerIII", # Total War: Warhammer III [Creative Assembly]
+            # Game = "TotalWarPharaoh", # Total War: Pharaoh [Creative Assembly]
+            # Game = "AlienIsolation2", # Alien: Isolation 2 [Creative Assembly]
+            # Game = "TotalWarWarhammer40000", # Total War: Warhammer 40,000 [Creative Assembly]
+            # Game = "Hyenas", # Hyenas [Creative Assembly]
+        )
+    case 'Sony':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "Sony",
+            # Game = "Destiny2", # Destiny 2 [Bungie]
+            # Game = "Marathon:R", # Marathon [Bungie]
+        )
+    case 'TakeTwo':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "TakeTwo",
+            # Game = "UE1", # Unreal [Firaxis]
+            # Game = "BioShock", # BioShock [Firaxis]
+            # Game = "BioShockR", # BioShock Remastered [Firaxis]
+            # Game = "BioShock2", # BioShock 2 [Firaxis]
+            # Game = "BioShock2R", # BioShock 2 Remastered [Firaxis]
+            # Game = "BioShock:Inf", # BioShock Infinite [Firaxis]
+            # Game = "GTA", # Grand Theft Auto [Rockstar]
+            # Game = "MTM64", # Monster Truck Madness 64 [Rockstar]
+            # Game = "GTA2", # Grand Theft Auto 2 [Rockstar]
+            # Game = "CP77", # Cyberpunk 2077 [Rockstar]
+            # Game = "EWJ3D", # Earthworm Jim 3D [Rockstar]
+            # Game = "TSaD", # Thrasher: Skate and Destroy [Rockstar]
+            # Game = "EK", # Evel Knievel [Rockstar]
+            # Game = "AP:OB", # Austin Powers: Oh, Behave! [Rockstar]
+            # Game = "AP:WtMUL", # Austin Powers: Welcome to My Underground Lair! [Rockstar]
+            # Game = "MC:SR", # Midnight Club: Street Racing [Rockstar]
+            # Game = "SR", # Smuggler's Run [Rockstar]
+            # Game = "SH", # Surfing H3O [Rockstar]
+            # Game = "ON", # Oni [Rockstar]
+            # Game = "YDKJ", # You Don't Know Jack [Rockstar]
+            # Game = "GTA3", # Grand Theft Auto III [Rockstar]
+            # Game = "SR2", # Smuggler's Run 2: Hostile Territory [Rockstar]
+            # Game = "MP", # Max Payne [Rockstar]
+            # Game = "TIJ", # The Italian Job [Rockstar]
+            # Game = "SoE", # State of Emergency [Rockstar]
+            # Game = "SR:W", # Smuggler's Run: Warzones [Rockstar]
+            # Game = "GTA:VC", # Grand Theft Auto: Vice City [Rockstar]
+            # Game = "MC2", # Midnight Club II [Rockstar]
+            # Game = "MP2", # Max Payne 2: The Fall of Max Payne [Rockstar]
+            # Game = "MH", # Manhunt [Rockstar]
+            # Game = "RDV", # Red Dead Revolver [Rockstar]
+            # Game = "GTA:A", # Grand Theft Auto Advance [Rockstar]
+            # Game = "GTA:SA", # Grand Theft Auto: San Andreas [Rockstar]
+            # Game = "MC3:DE", # Midnight Club 3: DUB Edition [Rockstar]
+            # Game = "TW", # The Warriors [Rockstar]
+            # Game = "GTA:LCS", # Grand Theft Auto: Liberty City Stories [Rockstar]
+            # Game = "MC3:DER", # Midnight Club 3: DUB Edition Remix [Rockstar]
+            # Game = "RTT", # Rockstar Games Presents Table Tennis [Rockstar]
+            # Game = "B", # Bully [Rockstar]
+            # Game = "GTA:VCS", # Grand Theft Auto: Vice City Stories [Rockstar]
+            # Game = "MH2", # Manhunt 2 [Rockstar]
+            # Game = "B:SE", # Bully: Scholarship Edition [Rockstar]
+            # Game = "GTA4", # Grand Theft Auto IV [Rockstar]
+            # Game = "MC:LA", # Midnight Club: Los Angeles [Rockstar]
+            # Game = "GTA:CW", # Grand Theft Auto: Chinatown Wars [Rockstar]
+            # Game = "BTR", # Beaterator [Rockstar]
+            # Game = "RDR", # Red Dead Redemption [Rockstar]
+            # Game = "LAN", # L.A. Noire [Rockstar]
+            # Game = "MP3", # Max Payne 3 [Rockstar]
+            # Game = "GTA5", # Grand Theft Auto V [Rockstar]
+            # Game = "GTAO", # Grand Theft Auto Online [Rockstar]
+            # Game = "LAN:VR", # L.A. Noire: The VR Case Files [Rockstar]
+            # Game = "RDR2", # Red Dead Redemption 2 [Rockstar]
+            # Game = "RDO", # Red Dead Online [Rockstar]
+            Game = "XX", # XX [X2K]
         )
     case 'Ubisoft':
         option = GlobalOption(
@@ -1037,14 +988,6 @@ match __current__:
             ForcePath = "sample:*",
             Family = "WB",
             Game = "AC", # Asheron's Call [open, read, texture:GL]
-        )
-    case 'X2K':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "X2K",
-            # Game = "XX", # XX
         )
     case 'X4A':
         option = GlobalOption(
@@ -1193,4 +1136,4 @@ match __current__:
     case _:
         option = GlobalOption()
 
-familyIds = [ "Activision", "Beamdog", "Bioware", "Black", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "IO", "Larian", "Lucas", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "X4A", "Xbox", "ZeniMax" ]
+familyIds = [ "Activision", "Beamdog", "Black", "Bohemia", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "IO", "Larian", "Lucas", "Nintendo", "Paradox", "Red", "Remedy", "RenderWare", "Sega", "Sony", "TakeTwo", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X4A", "Xbox", "ZeniMax" ]

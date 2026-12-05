@@ -1,4 +1,8 @@
 ﻿{
+  "Fusion": {
+    "name": "Fusion",
+    "files": []
+  },
   "P": {
     "name": "Populous",
     "files": [
@@ -7,6 +11,18 @@
         "type": "Image"
       }
     ]
+  },
+  "Flood": {
+    "name": "Flood",
+    "files": []
+  },
+  "PM": {
+    "name": "Powermonger",
+    "files": []
+  },
+  "BF": {
+    "name": "Bullfrogger",
+    "files": []
   },
   "P2": {
     "name": "Populous II: Trials of the Olympian Gods",
@@ -32,6 +48,14 @@
         "type": "Video"
       }
     ]
+  },
+  "PS": {
+    "name": "Psycho Santa",
+    "files": []
+  },
+  "PS:SH": {
+    "name": "Psycho Santa",
+    "files": []
   },
   "S": {
     "name": "Syndicate",
@@ -124,6 +148,14 @@
       }
     ]
   },
+  "Tube": {
+    "name": "Tube",
+    "files": []
+  },
+  "HO": {
+    "name": "Hi-Octane",
+    "files": []
+  },
   "MC2": {
     "name": "Magic Carpet 2",
     "files": [
@@ -133,6 +165,14 @@
       }
     ]
   },
+  "GW": {
+    "name": "Genewars",
+    "files": []
+  },
+  "GeneWars": {
+    "name": "GeneWars",
+    "files": []
+  },
   "S2": {
     "name": "Syndicate Wars",
     "files": [
@@ -141,6 +181,10 @@
         "type": "Image"
       }
     ]
+  },
+  "TH": {
+    "name": "Theme Hospital",
+    "files": []
   },
   "DK": {
     "name": "Dungeon Keeper",
@@ -216,6 +260,10 @@
       }
     ]
   },
+  "TA": {
+    "name": "Theme Aquarium",
+    "files": []
+  },
   "DK2": {
     "name": "Dungeon Keeper 2",
     "files": [
@@ -224,5 +272,13 @@
         "type": "Creature"
       }
     ]
+  },
+  "TP:W": {
+    "name": "Theme Park World",
+    "files": []
+  },
+  "TP:I": {
+    "name": "Theme Park Inc.",
+    "files": []
   }
 }

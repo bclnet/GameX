@@ -1,18 +1,15 @@
 ﻿{
-  "id": "Bungie",
+  "id": "Sony+Bungie",
   "name": "Bungie",
   "studio": "Bungie",
   "description": "Bungie games from the Wikipedia developed list. Marathon, Myth, Oni, Halo, and Destiny do not share one archive. No archive extension is set until a reader exists.",
   "history": [
     { "date": "1991-05", "event": "Founded by Alex Seropian in Chicago. Jason Jones joins as co-founder" },
-    { "date": "2000-06-19", "event": "Microsoft acquires Bungie. Microsoft is too large, so this id stays Bungie" },
+    { "date": "2000-06-19", "event": "Microsoft acquires Bungie. Microsoft is too large, so the games are not filed under Xbox" },
     { "date": "2007-10-01", "event": "Bungie announces it is leaving Microsoft and becoming independent Bungie LLC. Microsoft keeps the Halo franchise" },
-    { "date": "2022-07-15", "event": "Sony Interactive Entertainment completes the acquisition announced on 2022-01-31. The sale is not accepted. This id stays Bungie" }
+    { "date": "2022-07-15", "event": "Sony Interactive Entertainment completes the acquisition announced on 2022-01-31. The sale is accepted. The games stay Sony+Bungie" }
   ],
   "url": "https://en.wikipedia.org/wiki/Bungie",
-  "samples": [
-    "BungieFamily.Sample.json"
-  ],
   "games": {
     "*": {
       "archiveType": "GameX.Bungie.BungieArchive, GameX.Bungie"

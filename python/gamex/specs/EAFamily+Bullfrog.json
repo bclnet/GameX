@@ -1,19 +1,16 @@
 ﻿{
-  "id": "Bullfrog",
+  "id": "EA+Bullfrog",
   "name": "Bullfrog Productions",
   "studio": "Bullfrog Productions",
   "description": "The file formats used by Bullfrog",
-  "history": [
-    { "date": "1987", "event": "Founded" },
-    { "date": "1995", "event": "EA acquires Bullfrog" },
-    { "date": "2001", "event": "EA closes the studio" }
-  ],
   "url": [
     "https://en.wikipedia.org/wiki/Bullfrog_Productions",
     "https://en.wikipedia.org/wiki/List_of_Bullfrog_Productions_games"
   ],
-  "samples": [
-    "BullfrogFamily.Sample.json"
+  "history": [
+    { "date": "1987", "event": "Founded" },
+    { "date": "1995", "event": "EA acquires Bullfrog. The sale is accepted. The games stay EA+Bullfrog" },
+    { "date": "2001", "event": "EA closes the studio" }
   ],
   "engines": {
     "Danae": {},

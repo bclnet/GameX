@@ -1,4 +1,144 @@
 ﻿{
+  "CoC": {
+    "name": "Caverns of Callisto",
+    "files": []
+  },
+  "U3": {
+    "name": "Ultima III: Exodus",
+    "files": []
+  },
+  "Moebius": {
+    "name": "Moebius: The Orb of Celestial Harmony",
+    "files": []
+  },
+  "U4": {
+    "name": "Ultima IV: Quest of the Avatar",
+    "files": []
+  },
+  "AutoDuel": {
+    "name": "AutoDuel",
+    "files": []
+  },
+  "Ogre": {
+    "name": "Ogre",
+    "files": []
+  },
+  "RingQuest": {
+    "name": "Ring Quest",
+    "files": []
+  },
+  "U1": {
+    "name": "Ultima I: The First Age of Darkness",
+    "files": []
+  },
+  "2400AD": {
+    "name": "2400 A.D.",
+    "files": []
+  },
+  "ToL": {
+    "name": "Times of Lore",
+    "files": []
+  },
+  "U5": {
+    "name": "Ultima V: Warriors of Destiny",
+    "files": []
+  },
+  "KoL": {
+    "name": "Knights of Legend",
+    "files": []
+  },
+  "Omega": {
+    "name": "Omega",
+    "files": []
+  },
+  "TangledTales:TMoaWA": {
+    "name": "Tangled Tales: The Misadventures of a Wizard's Apprentice",
+    "files": []
+  },
+  "Windwalker": {
+    "name": "Windwalker",
+    "files": []
+  },
+  "Windwalker:R": {
+    "name": "Windwalker",
+    "files": []
+  },
+  "BadBlood": {
+    "name": "Bad Blood",
+    "files": []
+  },
+  "U6": {
+    "name": "Ultima VI: The False Prophet",
+    "files": []
+  },
+  "WC": {
+    "name": "Wing Commander",
+    "files": []
+  },
+  "U:TSE": {
+    "name": "Worlds of Ultima: The Savage Empire",
+    "files": []
+  },
+  "U:WoA2": {
+    "name": "Ultima: Worlds of Adventure 2: Martian Dreams",
+    "files": []
+  },
+  "WC2:VotK": {
+    "name": "Wing Commander II: Vengeance of the Kilrathi",
+    "files": []
+  },
+  "U:RoV": {
+    "name": "Ultima: Runes of Virtue",
+    "files": []
+  },
+  "U7:FoV": {
+    "name": "Ultima VII: Forge of Virtue",
+    "files": []
+  },
+  "U7": {
+    "name": "Ultima VII: The Black Gate",
+    "files": []
+  },
+  "UU:TSA": {
+    "name": "Ultima Underworld: The Stygian Abyss",
+    "files": []
+  },
+  "ShadowCaster": {
+    "name": "ShadowCaster",
+    "files": []
+  },
+  "SC": {
+    "name": "Strike Commander",
+    "files": []
+  },
+  "U7:SI": {
+    "name": "Ultima VII Part Two: Serpent Isle",
+    "files": []
+  },
+  "UU:LoW": {
+    "name": "Ultima Underworld II: Labyrinth of Worlds",
+    "files": []
+  },
+  "WCA": {
+    "name": "Wing Commander Academy",
+    "files": []
+  },
+  "WC:P": {
+    "name": "Wing Commander: Privateer",
+    "files": []
+  },
+  "U:RoV2": {
+    "name": "Ultima: Runes of Virtue II",
+    "files": []
+  },
+  "MetalMorph": {
+    "name": "Metal Morph",
+    "files": []
+  },
+  "PacificStrike": {
+    "name": "Pacific Strike",
+    "files": []
+  },
   "U8": {
     "name": "Ultima™ 8 Gold Edition",
     "files": [
@@ -11,6 +151,62 @@
         "type": "Test"
       }
     ]
+  },
+  "WC:S": {
+    "name": "Super Wing Commander",
+    "files": []
+  },
+  "SS:O": {
+    "name": "System Shock",
+    "files": []
+  },
+  "WC:A": {
+    "name": "Wing Commander: Armada",
+    "files": []
+  },
+  "WC3": {
+    "name": "Wing Commander III: Heart of the Tiger",
+    "files": []
+  },
+  "BioForge": {
+    "name": "BioForge",
+    "files": []
+  },
+  "C:NR": {
+    "name": "Crusader: No Remorse",
+    "files": []
+  },
+  "CyberMage": {
+    "name": "CyberMage: Darklight Awakening",
+    "files": []
+  },
+  "WoG": {
+    "name": "Wings of Glory",
+    "files": []
+  },
+  "Abuse": {
+    "name": "Abuse",
+    "files": []
+  },
+  "C:NR2": {
+    "name": "Crusader: No Regret",
+    "files": []
+  },
+  "J:L": {
+    "name": "Jane's AH-64D Longbow",
+    "files": []
+  },
+  "Transland": {
+    "name": "Transland",
+    "files": []
+  },
+  "WC4": {
+    "name": "Wing Commander IV: The Price of Freedom",
+    "files": []
+  },
+  "J:L2": {
+    "name": "Jane's Combat Simulations: Longbow 2",
+    "files": []
   },
   "UO": {
     "name": "Ultima Online",
@@ -140,6 +336,10 @@
         "type": "ServerContainer"
       }
     ]
+  },
+  "WC:P2": {
+    "name": "Wing Commander: Prophecy",
+    "files": []
   },
   "U9": {
     "name": "Ultima IX",

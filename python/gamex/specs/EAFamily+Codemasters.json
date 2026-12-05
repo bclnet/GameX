@@ -1,23 +1,20 @@
 ﻿{
-  "id": "Codemasters",
+  "id": "EA+Codemasters",
   "name": "Codemasters",
   "studio": "Codemasters",
   "description": "Codemasters games. The DiRT, GRID, and F1 series are known for the EGO engine. No archive extension is set until a reader exists.",
-  "history": [
-    {"date": "1986-10", "event": "Founded by Richard Darling and David Darling, with their father James, in Banbury as Code Masters"},
-    {"date": "2007-06-14", "event": "Balderton Capital acquires Codemasters on 2007-06-14. The sale is not accepted, so the id stays Codemasters"},
-    {"date": "2008-04-25", "event": "Acquires Sega Racing Studio"},
-    {"date": "2010-04-05", "event": "Reliance Big Entertainment acquires a 50 percent stake"},
-    {"date": "2013-06-09", "event": "Reliance Entertainment acquires Codemasters on 2013-06-09. The sale is not accepted, so the id stays Codemasters"},
-    {"date": "2018-06-01", "event": "Lists on the London Stock Exchange AIM. Reliance holds 29.5 percent"},
-    {"date": "2019-11-19", "event": "Reliance sells its remaining stake and ends the relationship"},
-    {"date": "2019-11-28", "event": "Acquires Slightly Mad Studios, the Project CARS developer, for about $30 million"},
-    {"date": "2021-02-18", "event": "EA completes the acquisition. EA is too large, so the id stays Codemasters"},
-    {"date": "2022-05-12", "event": "EA merges Codemasters Cheshire into Criterion. That closing is not a sale of Codemasters"}
-  ],
   "url": "https://en.wikipedia.org/wiki/Codemasters",
-  "samples": [
-    "CodemastersFamily.Sample.json"
+  "history": [
+    { "date": "1986-10", "event": "Founded by Richard Darling and David Darling, with their father James, in Banbury as Code Masters" },
+    { "date": "2007-06-14", "event": "Balderton Capital acquires Codemasters on 2007-06-14. That buyer is not the family. The games stay EA+Codemasters" },
+    { "date": "2008-04-25", "event": "Acquires Sega Racing Studio" },
+    { "date": "2010-04-05", "event": "Reliance Big Entertainment acquires a 50 percent stake" },
+    { "date": "2013-06-09", "event": "Reliance Entertainment acquires Codemasters on 2013-06-09. That buyer is not the family. The games stay EA+Codemasters" },
+    { "date": "2018-06-01", "event": "Lists on the London Stock Exchange AIM. Reliance holds 29.5 percent" },
+    { "date": "2019-11-19", "event": "Reliance sells its remaining stake and ends the relationship" },
+    { "date": "2019-11-28", "event": "Acquires Slightly Mad Studios, the Project CARS developer, for about $30 million" },
+    { "date": "2021-02-18", "event": "EA completes the acquisition. The sale is accepted. The games stay EA+Codemasters" },
+    { "date": "2022-05-12", "event": "EA merges Codemasters Cheshire into Criterion. That closing is not a sale of Codemasters" }
   ],
   "games": {
     "*": {

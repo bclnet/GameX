@@ -1,17 +1,14 @@
 ﻿{
-  "id": "NaughtyDog",
+  "id": "Sony+NaughtyDog",
   "name": "Naughty Dog",
   "studio": "Naughty Dog",
   "description": "Naughty Dog games. Crash Bandicoot uses GOOL, Jak and Daxter uses GOAL, and Uncharted and The Last of Us use the Naughty Dog Engine. No archive extension is set until a reader exists.",
   "history": [
     {"date": "1984", "event": "Founded as JAM Software by Andy Gavin and Jason Rubin in McLean, Virginia"},
     {"date": "1989", "event": "Renamed Naughty Dog"},
-    {"date": "2001-01-22", "event": "Sony Computer Entertainment acquires Naughty Dog on 2001-01-22. The sale is not accepted, so the id stays NaughtyDog."}
+    {"date": "2001-01-22", "event": "Sony Computer Entertainment acquires Naughty Dog. The sale is accepted. The games stay Sony+NaughtyDog"}
   ],
   "url": "https://en.wikipedia.org/wiki/Naughty_Dog",
-  "samples": [
-    "NaughtyDogFamily.Sample.json"
-  ],
   "games": {
     "*": {
       "archiveType": "GameX.NaughtyDog.NaughtyDogArchive, GameX.NaughtyDog"

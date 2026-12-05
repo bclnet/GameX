@@ -1,0 +1,902 @@
+﻿{
+  "M": {
+    "name": "Mafia",
+    "files": []
+  },
+  "MLB2K5": {
+    "name": "Major League Baseball 2K5",
+    "files": []
+  },
+  "FordRacing3": {
+    "name": "Ford Racing 3",
+    "files": []
+  },
+  "CloseCombat:FtF": {
+    "name": "Close Combat: First to Fight",
+    "files": []
+  },
+  "FordMustang:TLL": {
+    "name": "Ford Mustang: The Legend Lives",
+    "files": []
+  },
+  "Stronghold2": {
+    "name": "Stronghold 2",
+    "files": []
+  },
+  "MotocrossMania3": {
+    "name": "Motocross Mania 3",
+    "files": []
+  },
+  "SM:P": {
+    "name": "Sid Meier's Pirates!",
+    "files": []
+  },
+  "NHL2K6": {
+    "name": "NHL 2K6",
+    "files": []
+  },
+  "NBA2K6": {
+    "name": "NBA 2K6",
+    "files": []
+  },
+  "TopSpin": {
+    "name": "Top Spin",
+    "files": []
+  },
+  "Conflict:GT": {
+    "name": "Conflict: Global Terror",
+    "files": []
+  },
+  "SeriousSam2": {
+    "name": "Serious Sam 2",
+    "files": []
+  },
+  "MLB2K5:WSE": {
+    "name": "Major League Baseball 2K5: World Series Edition",
+    "files": []
+  },
+  "ShatteredUnion": {
+    "name": "Shattered Union",
+    "files": []
+  },
+  "WorldPokerTour": {
+    "name": "World Poker Tour",
+    "files": []
+  },
+  "CoC:DCotE": {
+    "name": "Call of Cthulhu: Dark Corners of the Earth",
+    "files": []
+  },
+  "Vietcong2": {
+    "name": "Vietcong 2",
+    "files": []
+  },
+  "SM:C4": {
+    "name": "Sid Meier's Civilization IV",
+    "files": []
+  },
+  "Zathura": {
+    "name": "Zathura",
+    "files": []
+  },
+  "FvC": {
+    "name": "Ford vs Chevy",
+    "files": []
+  },
+  "Amped3": {
+    "name": "Amped 3",
+    "files": []
+  },
+  "Hoops2K6": {
+    "name": "College Hoops 2K6",
+    "files": []
+  },
+  "Torino2006": {
+    "name": "Torino 2006",
+    "files": []
+  },
+  "X24:TG": {
+    "name": "24: The Game",
+    "files": []
+  },
+  "Oblivion": {
+    "name": "The Elder Scrolls IV: Oblivion",
+    "files": []
+  },
+  "TopSpin2": {
+    "name": "Top Spin 2",
+    "files": []
+  },
+  "MLB2K6": {
+    "name": "Major League Baseball 2K6",
+    "files": []
+  },
+  "TDVC": {
+    "name": "The Da Vinci Code",
+    "files": []
+  },
+  "Prey": {
+    "name": "Prey",
+    "files": []
+  },
+  "DS2": {
+    "name": "Dungeon Siege II: Broken World",
+    "files": []
+  },
+  "NHL2K7": {
+    "name": "NHL 2K7",
+    "files": []
+  },
+  "NBA2K7": {
+    "name": "NBA 2K7",
+    "files": []
+  },
+  "FGVG": {
+    "name": "Family Guy Video Game!",
+    "files": []
+  },
+  "SM:R": {
+    "name": "Sid Meier's Railroads!",
+    "files": []
+  },
+  "StrongholdLegends": {
+    "name": "Stronghold Legends",
+    "files": []
+  },
+  "DS:ToA": {
+    "name": "Dungeon Siege: Throne of Agony",
+    "files": []
+  },
+  "Hoops2K7": {
+    "name": "College Hoops 2K7",
+    "files": []
+  },
+  "GhostRider": {
+    "name": "Ghost Rider",
+    "files": []
+  },
+  "JE:SE": {
+    "name": "Jade Empire: Special Edition",
+    "files": []
+  },
+  "MLB2K7": {
+    "name": "Major League Baseball 2K7",
+    "files": []
+  },
+  "FF:RotSS": {
+    "name": "Fantastic Four: Rise of the Silver Surfer",
+    "files": []
+  },
+  "TheBigs": {
+    "name": "The Bigs",
+    "files": []
+  },
+  "TheDarkness": {
+    "name": "The Darkness",
+    "files": []
+  },
+  "Football2K8": {
+    "name": "All-Pro Football 2K8",
+    "files": []
+  },
+  "BS": {
+    "name": "BioShock",
+    "files": []
+  },
+  "NHL2K8": {
+    "name": "NHL 2K8",
+    "files": []
+  },
+  "NBA2K8": {
+    "name": "NBA 2K8",
+    "files": []
+  },
+  "MLB::PP": {
+    "name": "MLB Power Pros",
+    "files": []
+  },
+  "DtE:DStM": {
+    "name": "Dora the Explorer: Dora Saves the Mermaids",
+    "files": []
+  },
+  "GDG:SR": {
+    "name": "Go, Diego, Go! Safari Rescue",
+    "files": []
+  },
+  "Hoops2K8": {
+    "name": "College Hoops 2K8",
+    "files": []
+  },
+  "DoND:SVG": {
+    "name": "Deal or No Deal: Secret Vault Games",
+    "files": []
+  },
+  "MLB2K8": {
+    "name": "Major League Baseball 2K8",
+    "files": []
+  },
+  "DKP:P": {
+    "name": "Don King Presents: Prizefighter",
+    "files": []
+  },
+  "TopSpin3": {
+    "name": "Top Spin 3",
+    "files": []
+  },
+  "CG": {
+    "name": "Carnival Games",
+    "files": []
+  },
+  "SM:CR": {
+    "name": "Sid Meier's Civilization Revolution",
+    "files": []
+  },
+  "MLB2K8:PP": {
+    "name": "MLB Power Pros 2008",
+    "files": []
+  },
+  "NHL2K9": {
+    "name": "NHL 2K9",
+    "files": []
+  },
+  "NBA2K9": {
+    "name": "NBA 2K9",
+    "files": []
+  },
+  "MLB:SB": {
+    "name": "MLB Stickball",
+    "files": []
+  },
+  "CG:MG": {
+    "name": "Carnival Games: Mini-Golf",
+    "files": []
+  },
+  "DtE:DStSP": {
+    "name": "Dora the Explorer: Dora Saves the Snow Princess",
+    "files": []
+  },
+  "GDG:GDR": {
+    "name": "Go, Diego, Go! Great Dinosaur Rescue",
+    "files": []
+  },
+  "WP:StA": {
+    "name": "Wonder Pets! Save the Animals!",
+    "files": []
+  },
+  "MLB:SS": {
+    "name": "MLB Superstars",
+    "files": []
+  },
+  "MLB:FOM": {
+    "name": "MLB Front Office Manager",
+    "files": []
+  },
+  "MLB2K9": {
+    "name": "Major League Baseball 2K9",
+    "files": []
+  },
+  "MLB2K9:FAS": {
+    "name": "Major League Baseball 2K9: Fantasy All-Stars",
+    "files": []
+  },
+  "BS2:SitS": {
+    "name": "There's Something in the Sea",
+    "files": []
+  },
+  "DKB": {
+    "name": "Don King Boxing",
+    "files": []
+  },
+  "TheBigs2": {
+    "name": "The Bigs 2",
+    "files": []
+  },
+  "BPB": {
+    "name": "Birthday Party Bash",
+    "files": []
+  },
+  "NBA2K10:DC": {
+    "name": "NBA 2K10: Draft Combine",
+    "files": []
+  },
+  "NHL2K10": {
+    "name": "NHL 2K10",
+    "files": []
+  },
+  "BaseballBlast": {
+    "name": "Baseball Blast!",
+    "files": []
+  },
+  "NBA2K10": {
+    "name": "NBA 2K10",
+    "files": []
+  },
+  "AxelPixel": {
+    "name": "Axel & Pixel",
+    "files": []
+  },
+  "BL": {
+    "name": "Borderlands",
+    "files": []
+  },
+  "DoraPuppy": {
+    "name": "Dora Puppy",
+    "files": []
+  },
+  "DtE:DStCK": {
+    "name": "Dora the Explorer: Dora Saves the Crystal Kingdom",
+    "files": []
+  },
+  "NHKL:NYC": {
+    "name": "Ni Hao, Kai-Lan: New Year Celebration",
+    "files": []
+  },
+  "NHKL:SGDay": {
+    "name": "Ni Hao, Kai-Lan: Super Game Day",
+    "files": []
+  },
+  "TheBackyardigans": {
+    "name": "The Backyardigans",
+    "files": []
+  },
+  "RBaBB:CFAE": {
+    "name": "Ringling Bros. and Barnum & Bailey: Circus Friends - Asian Elephants",
+    "files": []
+  },
+  "RBaBB:TGSoEarth": {
+    "name": "Ringling Bros. and Barnum & Bailey: The Greatest Show on Earth",
+    "files": []
+  },
+  "BS2": {
+    "name": "BioShock 2",
+    "files": []
+  },
+  "TMoPBW": {
+    "name": "The Misadventures of P.B. Winterbottom",
+    "files": []
+  },
+  "MLB2K10": {
+    "name": "Major League Baseball 2K10",
+    "files": []
+  },
+  "DtE:DBBA": {
+    "name": "Dora the Explorer: Dora's Big Birthday Adventure",
+    "files": []
+  },
+  "M2": {
+    "name": "Mafia II",
+    "files": []
+  },
+  "NHL2K11": {
+    "name": "NHL 2K11",
+    "files": []
+  },
+  "CG:N": {
+    "name": "New Carnival Games",
+    "files": []
+  },
+  "SM:C5": {
+    "name": "Sid Meier's Civilization V",
+    "files": []
+  },
+  "NBA2K11": {
+    "name": "NBA 2K11",
+    "files": []
+  },
+  "DCC": {
+    "name": "Dora's Cooking Club",
+    "files": []
+  },
+  "MB:DBaR": {
+    "name": "Mega Bloks: Diego's Build and Rescue",
+    "files": []
+  },
+  "NickFit": {
+    "name": "Nickelodeon Fit",
+    "files": []
+  },
+  "CG:V2": {
+    "name": "Carnival Games Volume II",
+    "files": []
+  },
+  "MLB2K11": {
+    "name": "Major League Baseball 2K11",
+    "files": []
+  },
+  "TopSpin4": {
+    "name": "Top Spin 4",
+    "files": []
+  },
+  "DukeNudem": {
+    "name": "Duke Nudem",
+    "files": []
+  },
+  "DukeNukem": {
+    "name": "Duke Nukem Forever",
+    "files": []
+  },
+  "SM:CW": {
+    "name": "Sid Meier's Civilization World",
+    "files": []
+  },
+  "NicktoonsMLB": {
+    "name": "Nicktoons MLB",
+    "files": []
+  },
+  "NBA2K12": {
+    "name": "NBA 2K12",
+    "files": []
+  },
+  "DKL:PS": {
+    "name": "Dora & Kai-Lan's Pet Shelter",
+    "files": []
+  },
+  "TeamUmizoomi": {
+    "name": "Team Umizoomi",
+    "files": []
+  },
+  "NickelodeonDance": {
+    "name": "Nickelodeon Dance",
+    "files": []
+  },
+  "LetsCheer": {
+    "name": "Let's Cheer!",
+    "files": []
+  },
+  "CG:WW3": {
+    "name": "Carnival Games: Wild West 3D",
+    "files": []
+  },
+  "TheDarkness2": {
+    "name": "The Darkness II",
+    "files": []
+  },
+  "CG:MSMD": {
+    "name": "Carnival Games: Monkey See, Monkey Do",
+    "files": []
+  },
+  "MLB2K12": {
+    "name": "Major League Baseball 2K12",
+    "files": []
+  },
+  "NicktoonsMLB3D": {
+    "name": "Nicktoons MLB 3D",
+    "files": []
+  },
+  "SpecOps:TL": {
+    "name": "Spec Ops: The Line",
+    "files": []
+  },
+  "CCIG": {
+    "name": "Comedy Central's Indecision Game",
+    "files": []
+  },
+  "NBA2K:AS": {
+    "name": "NBA 2K All Stars",
+    "files": []
+  },
+  "HPfFtC": {
+    "name": "House Pest featuring Fiasco the Cat",
+    "files": []
+  },
+  "BL2": {
+    "name": "Borderlands 2",
+    "files": []
+  },
+  "GridBlock": {
+    "name": "GridBlock",
+    "files": []
+  },
+  "NBA2K13": {
+    "name": "NBA 2K13",
+    "files": []
+  },
+  "NBA2K:ML": {
+    "name": "NBA 2K MyLIFE",
+    "files": []
+  },
+  "NBA2K:M": {
+    "name": "MyNBA 2K",
+    "files": []
+  },
+  "XCOM:EU": {
+    "name": "XCOM: Enemy Unknown",
+    "files": []
+  },
+  "BLL": {
+    "name": "Borderlands Legends",
+    "files": []
+  },
+  "BubbleGuppies": {
+    "name": "Bubble Guppies",
+    "files": []
+  },
+  "NickDance2": {
+    "name": "Nickelodeon Dance 2",
+    "files": []
+  },
+  "TUD:FF": {
+    "name": "Team Umizoomi & Dora's Fantastic Flight",
+    "files": []
+  },
+  "Herd3": {
+    "name": "Herd, Herd, Herd",
+    "files": []
+  },
+  "BSI:IR": {
+    "name": "BioShock Infinite: Industrial Revolution",
+    "files": []
+  },
+  "MLB2K13": {
+    "name": "Major League Baseball 2K13",
+    "files": []
+  },
+  "BSI": {
+    "name": "BioShock Infinite",
+    "files": []
+  },
+  "Baseball2K:P": {
+    "name": "Pro Baseball 2K",
+    "files": []
+  },
+  "SM:AP": {
+    "name": "Sid Meier's Ace Patrol",
+    "files": []
+  },
+  "Beejumbled": {
+    "name": "Beejumbled",
+    "files": []
+  },
+  "TurdBirds": {
+    "name": "Turd Birds",
+    "files": []
+  },
+  "XCOM:TBD": {
+    "name": "The Bureau: XCOM Declassified",
+    "files": []
+  },
+  "2KDrive": {
+    "name": "2K Drive",
+    "files": []
+  },
+  "NBA2K14": {
+    "name": "NBA 2K14",
+    "files": []
+  },
+  "WWE2K14": {
+    "name": "WWE 2K14",
+    "files": []
+  },
+  "NBA2K14:M": {
+    "name": "MyNBA 2K14",
+    "files": []
+  },
+  "SenseiWars": {
+    "name": "Sensei Wars",
+    "files": []
+  },
+  "SM:CR2": {
+    "name": "Sid Meier's Civilization Revolution 2",
+    "files": []
+  },
+  "WWE:SC": {
+    "name": "WWE SuperCard",
+    "files": []
+  },
+  "NBA2K15": {
+    "name": "NBA 2K15",
+    "files": []
+  },
+  "NBA2K15:M": {
+    "name": "MyNBA 2K15",
+    "files": []
+  },
+  "BL:TPS": {
+    "name": "Borderlands: The Pre-Sequel!",
+    "files": []
+  },
+  "NHL2K": {
+    "name": "NHL 2K",
+    "files": []
+  },
+  "SM:CBE": {
+    "name": "Sid Meier's Civilization: Beyond Earth",
+    "files": []
+  },
+  "WWE2K15": {
+    "name": "WWE 2K15",
+    "files": []
+  },
+  "Evolve:HQ": {
+    "name": "Evolve: Hunter's Quest",
+    "files": []
+  },
+  "Evolve": {
+    "name": "Evolve",
+    "files": []
+  },
+  "SM:S": {
+    "name": "Sid Meier's Starships",
+    "files": []
+  },
+  "BL:THC": {
+    "name": "Borderlands: The Handsome Collection",
+    "files": []
+  },
+  "WWE2K": {
+    "name": "WWE 2K",
+    "files": []
+  },
+  "NBA2K16": {
+    "name": "NBA 2K16",
+    "files": []
+  },
+  "NBA2K16:M": {
+    "name": "MyNBA 2K16",
+    "files": []
+  },
+  "NHL:SC": {
+    "name": "NHL SuperCard",
+    "files": []
+  },
+  "WWE2K16": {
+    "name": "WWE 2K16",
+    "files": []
+  },
+  "SM:CO": {
+    "name": "Sid Meier's Civilization Online",
+    "files": []
+  },
+  "XCOM:EUP": {
+    "name": "XCOM: Enemy Unknown Plus",
+    "files": []
+  },
+  "SM:CR2P": {
+    "name": "Sid Meier's Civilization Revolution 2 Plus",
+    "files": []
+  },
+  "BattlebornTap": {
+    "name": "Battleborn Tap",
+    "files": []
+  },
+  "Battleborn": {
+    "name": "Battleborn",
+    "files": []
+  },
+  "EvolveStage2": {
+    "name": "Evolve Stage 2",
+    "files": []
+  },
+  "NBA2K17:M": {
+    "name": "MyNBA 2K17",
+    "files": []
+  },
+  "NBA2K17:TP": {
+    "name": "NBA 2K17: The Prelude",
+    "files": []
+  },
+  "BS:TC": {
+    "name": "BioShock: The Collection",
+    "files": []
+  },
+  "BS:R": {
+    "name": "BioShock Remastered",
+    "files": []
+  },
+  "BS2:R": {
+    "name": "BioShock 2 Remastered",
+    "files": []
+  },
+  "NBA2K17": {
+    "name": "NBA 2K17",
+    "files": []
+  },
+  "M3": {
+    "name": "Mafia III",
+    "files": []
+  },
+  "M3:R": {
+    "name": "Mafia III: Rivals",
+    "files": []
+  },
+  "WWE2K17": {
+    "name": "WWE 2K17",
+    "files": []
+  },
+  "NHL2K17:SC": {
+    "name": "NHL SuperCard 2K17",
+    "files": []
+  },
+  "SM:C6": {
+    "name": "Sid Meier's Civilization VI",
+    "files": []
+  },
+  "CG:VR": {
+    "name": "Carnival Games VR",
+    "files": []
+  },
+  "NBA2K:VR": {
+    "name": "NBA 2KVR Experience",
+    "files": []
+  },
+  "Battleborn:FT": {
+    "name": "Battleborn: Free Trial",
+    "files": []
+  },
+  "NBA2K18:M": {
+    "name": "MyNBA 2K18",
+    "files": []
+  },
+  "NBA2K18:TP": {
+    "name": "NBA 2K18: The Prelude",
+    "files": []
+  },
+  "NBA2K18": {
+    "name": "NBA 2K18",
+    "files": []
+  },
+  "NHL2K18:SC": {
+    "name": "NHL SuperCard 2K18",
+    "files": []
+  },
+  "WWE2K18": {
+    "name": "WWE 2K18",
+    "files": []
+  },
+  "NBA2K:O2": {
+    "name": "NBA 2K Online 2",
+    "files": []
+  },
+  "TGC2019:fPT": {
+    "name": "The Golf Club 2019 featuring PGA Tour",
+    "files": []
+  },
+  "NBA2K19:M": {
+    "name": "MyNBA 2K19",
+    "files": []
+  },
+  "NBA2K19:TP": {
+    "name": "NBA 2K19: The Prelude",
+    "files": []
+  },
+  "NBA2K19": {
+    "name": "NBA 2K19",
+    "files": []
+  },
+  "WWE2K19": {
+    "name": "WWE 2K19",
+    "files": []
+  },
+  "NBA2K:P2": {
+    "name": "NBA 2K Playgrounds 2",
+    "files": []
+  },
+  "NBA2K:MB": {
+    "name": "NBA 2K Mobile",
+    "files": []
+  },
+  "BL2:VR": {
+    "name": "Borderlands 2 VR",
+    "files": []
+  },
+  "NBA2K20:M": {
+    "name": "MyNBA 2K20",
+    "files": []
+  },
+  "NBA2K20": {
+    "name": "NBA 2K20",
+    "files": []
+  },
+  "BL3": {
+    "name": "Borderlands 3",
+    "files": []
+  },
+  "WWE2K20": {
+    "name": "WWE 2K20",
+    "files": []
+  },
+  "PGATour2K21": {
+    "name": "PGA Tour 2K21",
+    "files": []
+  },
+  "NBA2K21:M": {
+    "name": "MyNBA 2K21",
+    "files": []
+  },
+  "NBA2K21": {
+    "name": "NBA 2K21",
+    "files": []
+  },
+  "WWE2K:B": {
+    "name": "WWE 2K Battlegrounds",
+    "files": []
+  },
+  "M:DE": {
+    "name": "Mafia: Definitive Edition",
+    "files": []
+  },
+  "M2:DE": {
+    "name": "Mafia II: Definitive Edition",
+    "files": []
+  },
+  "NBA:SC": {
+    "name": "NBA SuperCard",
+    "files": []
+  },
+  "NBA2K22": {
+    "name": "NBA 2K22",
+    "files": []
+  },
+  "M3:DE": {
+    "name": "Mafia III: Definitive Edition",
+    "files": []
+  },
+  "WWE2K22": {
+    "name": "WWE 2K22",
+    "files": []
+  },
+  "TTW": {
+    "name": "Tiny Tina's Wonderlands",
+    "files": []
+  },
+  "TheQuarry": {
+    "name": "The Quarry",
+    "files": []
+  },
+  "NBA2K23": {
+    "name": "NBA 2K23",
+    "files": []
+  },
+  "PGATour2K23": {
+    "name": "PGA Tour 2K23",
+    "files": []
+  },
+  "BL:NT": {
+    "name": "New Tales from the Borderlands",
+    "files": []
+  },
+  "Marvel:MS": {
+    "name": "Marvel's Midnight Suns",
+    "files": []
+  },
+  "WWE2K23": {
+    "name": "WWE 2K23",
+    "files": []
+  },
+  "Lego2KDrive": {
+    "name": "Lego 2K Drive",
+    "files": []
+  },
+  "NBA2K24": {
+    "name": "NBA 2K24",
+    "files": []
+  },
+  "WWE2K24": {
+    "name": "WWE 2K24",
+    "files": []
+  },
+  "TopSpin2K25": {
+    "name": "TopSpin 2K25",
+    "files": []
+  },
+  "NBA2K25": {
+    "name": "NBA 2K25",
+    "files": []
+  },
+  "M:TOC": {
+    "name": "Mafia: The Old Country",
+    "files": []
+  },
+  "UK:3U": {
+    "name": "Untitled (31st Union)",
+    "files": []
+  },
+  "UK:BS": {
+    "name": "Untitled (BioShock)",
+    "files": []
+  },
+  "UK:NFL2K": {
+    "name": "Untitled NFL 2K",
+    "files": []
+  }
+}

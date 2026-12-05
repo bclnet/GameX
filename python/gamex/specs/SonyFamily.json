@@ -1,0 +1,31 @@
+﻿{
+  "id": "Sony",
+  "name": "Sony Interactive Entertainment",
+  "studio": "Sony Interactive Entertainment",
+  "description": "PlayStation studios. Each studio is a Sony+ split.",
+  "history": [
+    { "date": "1999-01-01", "event": "Santa Monica Studio is founded as a Sony first-party studio. The games stay Sony+SantaMonica" },
+    { "date": "2001-01-22", "event": "Sony Computer Entertainment acquires Naughty Dog. The sale is accepted. The games stay Sony+NaughtyDog" },
+    { "date": "2005-12-07", "event": "Sony Computer Entertainment acquires Guerrilla Games. The sale is accepted. The games stay Sony+Guerrilla" },
+    { "date": "2011-08-02", "event": "Sony acquires Sucker Punch Productions. The sale is accepted. The games stay Sony+SuckerPunch" },
+    { "date": "2019-11-15", "event": "Sony Interactive Entertainment completes the Insomniac acquisition announced on 2019-08-19. The sale is accepted. The games stay Sony+Insomniac" },
+    { "date": "2022-07-15", "event": "Sony Interactive Entertainment completes the Bungie acquisition announced on 2022-01-31. The sale is accepted. The games stay Sony+Bungie" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Sony_Interactive_Entertainment",
+  "samples": [
+    "SonyFamily+Insomniac.Sample.json",
+    "SonyFamily+NaughtyDog.Sample.json",
+    "SonyFamily+Guerrilla.Sample.json",
+    "SonyFamily+SuckerPunch.Sample.json",
+    "SonyFamily+SantaMonica.Sample.json",
+    "SonyFamily+Bungie.Sample.json"
+  ],
+  "specs": [
+    "SonyFamily+Insomniac.json",
+    "SonyFamily+NaughtyDog.json",
+    "SonyFamily+Guerrilla.json",
+    "SonyFamily+SuckerPunch.json",
+    "SonyFamily+SantaMonica.json",
+    "SonyFamily+Bungie.json"
+  ]
+}

@@ -1,18 +1,15 @@
 ﻿{
-  "id": "X2K",
-  "name": "Rockstar Games",
-  "studio": "Rockstar Games",
-  "description": "",
-  "history": [
-    { "date": "2005", "event": "Take-Two forms the 2K label" },
-    { "date": "", "event": "No later sale. The label starts inside Take-Two" }
-  ],
+  "id": "TakeTwo+X2K",
+  "name": "2K",
+  "studio": "2K",
+  "description": "2K games. The label starts inside Take-Two.",
   "url": [
     "https://en.wikipedia.org/wiki/2K_(company)",
     "https://en.wikipedia.org/wiki/List_of_2K_games"
   ],
-  "samples": [
-    "X2KFamily.Sample.json"
+  "history": [
+    { "date": "2005", "event": "Take-Two forms the 2K label. The games stay TakeTwo+X2K" },
+    { "date": "", "event": "No later sale. The label starts inside Take-Two" }
   ],
   "games": {
     "*": {
@@ -293,25 +290,6 @@
         "key": [
           "Abandon:XXX",
           "Xbox:BVPGZMMDDZ0M"
-        ]
-      }
-    },
-    "CivCity:R": {
-      "name": "CivCity: Rome",
-      "url": "https://en.wikipedia.org/wiki/CivCity:_Rome",
-      "dnl": [
-        "https://store.steampowered.com/app/3980/CivCity_Rome/",
-        "https://www.gog.com/en/game/civcity_rome"
-      ],
-      "dev": "Firefly Studios;Firaxis Games",
-      "date": "2006-07-26",
-      "form": "Windows",
-      "files": {
-        "key": [
-          "Steam:3980",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3980",
-          "Gog:1367477034",
-          "WinReg:GOG.com/Games/1367477034"
         ]
       }
     },
@@ -1170,13 +1148,6 @@
         ]
       }
     },
-    "HauntedHollow": {
-      "name": "Haunted Hollow",
-      "url": "https://en.wikipedia.org/wiki/Haunted_Hollow",
-      "dev": "Firaxis Games",
-      "date": "2013-05-02",
-      "form": "Mobile"
-    },
     "Baseball2K:P": {
       "name": "Pro Baseball 2K",
       "dev": "Nexon",
@@ -1402,27 +1373,6 @@
       "dev": "XL Games",
       "date": "2015-12-02",
       "form": "Windows"
-    },
-    "XCOM2": {
-      "name": "XCOM 2",
-      "url": "https://en.wikipedia.org/wiki/XCOM_2",
-      "dnl": [
-        "https://store.steampowered.com/app/268500/XCOM_2/",
-        "https://www.gog.com/en/game/xcom_2",
-        "https://www.xbox.com/en-US/games/store/xcom-2-collection/C46J5M9FS4N6"
-      ],
-      "dev": "Firaxis Games;The Workshop;Blind Squirrel Games",
-      "date": "2016-02-05",
-      "form": "Console;Windows",
-      "files": {
-        "key": [
-          "Steam:268500",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 268500",
-          "Gog:1482002159",
-          "WinReg:GOG.com/Games/1482002159",
-          "Xbox:C46J5M9FS4N6"
-        ]
-      }
     },
     "XCOM:EUP": {
       "name": "XCOM: Enemy Unknown Plus",
@@ -1748,25 +1698,6 @@
       "dev": "Visual Concepts;HB Studios;Saber Interactive",
       "date": "2019-10-22",
       "form": "Console;Windows"
-    },
-    "XCOM:CS": {
-      "name": "XCOM: Chimera Squad",
-      "url": "https://en.wikipedia.org/wiki/XCOM:_Chimera_Squad",
-      "dnl": [
-        "https://store.steampowered.com/app/882100/XCOM_Chimera_Squad/",
-        "https://www.gog.com/en/game/xcom_chimera_squad"
-      ],
-      "dev": "Firaxis Games",
-      "date": "2020-04-24",
-      "form": "Windows",
-      "files": {
-        "key": [
-          "Steam:882100",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 882100",
-          "Gog:1914671919",
-          "WinReg:GOG.com/Games/1914671919"
-        ]
-      }
     },
     "PGATour2K21": {
       "name": "PGA Tour 2K21",

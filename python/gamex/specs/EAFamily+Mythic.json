@@ -1,16 +1,13 @@
 ﻿{
-  "id": "Mythic",
+  "id": "EA+Mythic",
   "name": "Mythic Entertainment",
   "studio": "Mythic Entertainment",
   "description": "an American video game developer based in Fairfax, Virginia that was most widely recognized for developing the 2001 massively multiplayer online role-playing.",
+  "url": "https://en.wikipedia.org/wiki/Mythic_Entertainment",
   "history": [
     { "date": "1995", "event": "Founded" },
-    { "date": "2006-06", "event": "EA acquires Mythic" },
+    { "date": "2006-06", "event": "EA acquires Mythic. The sale is accepted. The games stay EA+Mythic" },
     { "date": "2014", "event": "EA closes Mythic" }
-  ],
-  "url": "https://en.wikipedia.org/wiki/Mythic_Entertainment",
-  "samples": [
-    "MythicFamily.Sample.json"
   ],
   "games": {
     "*": {
@@ -129,7 +126,7 @@
         ]
       }
     },
-    "UO": {
+    "UO:SA": {
       "name": "Ultima Online: Stygian Abyss",
       "date": "2009-09-08",
       "url": "https://en.wikipedia.org/wiki/Ultima_Online_expansions#Stygian_Abyss",
@@ -158,32 +155,10 @@
         ]
       }
     },
-    "DA2": {
-      "name": "Dragon Age II",
-      "date": "2011-03-08",
-      "url": "https://en.wikipedia.org/wiki/Dragon_Age_II",
-      "dnl": "https://store.steampowered.com/app/1238040",
-      "files": {
-        "key": [
-          "Steam:1238040",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1238040",
-          "Local:Dragon Age II"
-        ]
-      }
-    },
     "UF:QftA": {
       "name": "Ultima Forever: Quest for the Avatar",
       "date": "2013-08-07",
       "url": "https://en.wikipedia.org/wiki/Ultima_Forever:_Quest_for_the_Avatar"
-    },
-    "DK": {
-      "name": "Dungeon Keeper",
-      "date": "2014-01-30",
-      "url": "https://en.wikipedia.org/wiki/Dungeon_Keeper_(2014_video_game)",
-      "dnl": [
-        "https://dungeon-keeper.en.uptodown.com/android/download",
-        "https://dungeon-keeper-ue3.en.softonic.com/android/download"
-      ]
     }
   }
 }

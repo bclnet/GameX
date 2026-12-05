@@ -12,12 +12,27 @@
     "https://en.wikipedia.org/wiki/List_of_Electronic_Arts_games"
   ],
   "samples": [
-    "EAFamily.Sample.json"
+    "EAFamily.Sample.json",
+    "EAFamily+Bioware.Sample.json",
+    "EAFamily+Bullfrog.Sample.json",
+    "EAFamily+Origin.Sample.json",
+    "EAFamily+Mythic.Sample.json",
+    "EAFamily+DICE.Sample.json",
+    "EAFamily+Maxis.Sample.json",
+    "EAFamily+Respawn.Sample.json",
+    "EAFamily+Codemasters.Sample.json"
   ],
-  "engines": {
-    "Danae": {},
-    "Void": {}
-  },
+  "specs": [
+    "EAFamily+Bioware.json",
+    "EAFamily+Bullfrog.json",
+    "EAFamily+Origin.json",
+    "EAFamily+Mythic.json",
+    "EAFamily+DICE.json",
+    "EAFamily+Maxis.json",
+    "EAFamily+Respawn.json",
+    "EAFamily+Codemasters.json"
+  ],
+  "engines": {},
   "games": {
     "*": {
       "archiveType": "GameX.EA.EAArchive, GameX.EA"
@@ -2435,17 +2450,6 @@
       "url": "https://en.wikipedia.org/wiki/Cause_of_Death_(video_game)",
       "dev": "EA Mobile"
     },
-    "Battlefield6": {
-      "name": "Battlefield 6",
-      "url": "https://en.wikipedia.org/wiki/Battlefield_6",
-      "dev": "Battlefield Studios",
-      "files": {
-        "key": [
-          "Steam:2807960",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2807960"
-        ]
-      }
-    },
     "ElectronicArtsTopTenFamilyFunPack": {
       "name": "Electronic Arts Top Ten Family Fun Pack",
       "dev": "Various"
@@ -3715,17 +3719,6 @@
       "name": "Soulcalibur II",
       "url": "https://en.wikipedia.org/wiki/Soulcalibur_II",
       "dev": "Namco"
-    },
-    "BattlefieldHardline": {
-      "name": "Battlefield Hardline",
-      "url": "https://en.wikipedia.org/wiki/Battlefield_Hardline",
-      "dev": "Visceral Games",
-      "files": {
-        "key": [
-          "Steam:1238880",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1238880"
-        ]
-      }
     },
     "RoadRash1994": {
       "name": "Road Rash (1994)",

@@ -1,5 +1,5 @@
 ﻿{
-  "id": "Guerrilla",
+  "id": "Sony+Guerrilla",
   "name": "Guerrilla Games",
   "studio": "Guerrilla Games",
   "description": "Guerrilla Games games. Later games use the Decima engine. Earlier games used other tech. No archive extension is set until a reader exists.",
@@ -8,12 +8,9 @@
     {"date": "2001", "event": "Spun off as an independent studio when Lost Boys merged with IconMediaLab"},
     {"date": "2003", "event": "Media Republic acquires 75 percent of Lost Boys Games"},
     {"date": "2003-07", "event": "Renamed Guerrilla Games"},
-    {"date": "2005-12-07", "event": "Sony Computer Entertainment acquires Guerrilla Games on 2005-12-07. The sale is not accepted, so the id stays Guerrilla"}
+    {"date": "2005-12-07", "event": "Sony Computer Entertainment acquires Guerrilla Games. The sale is accepted. The games stay Sony+Guerrilla"}
   ],
   "url": "https://en.wikipedia.org/wiki/Guerrilla_Games",
-  "samples": [
-    "GuerrillaFamily.Sample.json"
-  ],
   "games": {
     "*": {
       "archiveType": "GameX.Guerrilla.GuerrillaArchive, GameX.Guerrilla"

@@ -1,0 +1,22 @@
+﻿{
+  "id": "TakeTwo",
+  "name": "Take-Two Interactive",
+  "studio": "Take-Two Interactive",
+  "description": "Take-Two labels and studios. Each one is a TakeTwo+ split.",
+  "history": [
+    { "date": "1998", "event": "Rockstar is founded as a Take-Two label. The games stay TakeTwo+Rockstar" },
+    { "date": "2005", "event": "Take-Two forms the 2K label. The games stay TakeTwo+X2K" },
+    { "date": "2005-11", "event": "Take-Two acquires Firaxis. The sale is accepted. The games stay TakeTwo+Firaxis" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Take-Two_Interactive",
+  "samples": [
+    "TakeTwoFamily+X2K.Sample.json",
+    "TakeTwoFamily+Rockstar.Sample.json",
+    "TakeTwoFamily+Firaxis.Sample.json"
+  ],
+  "specs": [
+    "TakeTwoFamily+X2K.json",
+    "TakeTwoFamily+Rockstar.json",
+    "TakeTwoFamily+Firaxis.json"
+  ]
+}

@@ -1,16 +1,13 @@
 ﻿{
-  "id": "SuckerPunch",
+  "id": "Sony+SuckerPunch",
   "name": "Sucker Punch Productions",
   "studio": "Sucker Punch Productions",
   "description": "Sucker Punch Productions games. Rocket, Sly Cooper, Infamous, and Ghost of Tsushima use the studio's in-house engine. No archive extension is set until a reader exists.",
   "history": [
     {"date": "1997-10", "event": "Founded by Brian Fleming, Bruce Oberg, Darrell Plank, Tom Saxton, Cathy Saxton, and Chris Zimmerman"},
-    {"date": "2011-08-02", "event": "Sony acquires Sucker Punch Productions on 2011-08-02. The sale is not accepted, so the id stays SuckerPunch"}
+    {"date": "2011-08-02", "event": "Sony acquires Sucker Punch Productions. The sale is accepted. The games stay Sony+SuckerPunch"}
   ],
   "url": "https://en.wikipedia.org/wiki/Sucker_Punch_Productions",
-  "samples": [
-    "SuckerPunchFamily.Sample.json"
-  ],
   "games": {
     "*": {
       "archiveType": "GameX.SuckerPunch.SuckerPunchArchive, GameX.SuckerPunch"

@@ -8,21 +8,17 @@ A studio name that starts with a digit is not a legal code id. Prefix `X`. 2K is
 
 ## What a sale does
 
-A sale moves the studio into the buyer's family, unless the buyer is a holding group or too large to be one family.
+A sale moves the studio into the buyer's family. Bring that sale to the owner. Ask before changing the family id, the games, or the configs. That includes EA, Microsoft, Sony, and Take-Two. Wait for a yes. Until then the family id stays, and the games stay with it.
 
-A holding group does not become a family. Embracer is the example. Crystal stays Crystal after Embracer bought it. Record the sale in `history`. Do not ask to move the studio.
+A holding group does not become a family. Embracer is the example, and Embracer is not a family. Crystal stays Crystal after Embracer bought it. Record the sale in `history`. Do not create an Embracer family. Ask before moving one of its studios into some other buyer.
 
-EA and Microsoft are too large. A studio they buy stays its own family. Bullfrog, Origin, BioWare, and Mythic stay themselves under EA. id, Arkane, Bethesda, Blizzard, and Infinity Ward stay themselves under Microsoft. Record the sale. Do not ask to move the studio.
-
-Criterion Software made RenderWare. EA bought Criterion on 2004-10-19. EA is too large, so Criterion's games stay out of `EA`. The format family is `RenderWare`, not Criterion. DICE, Maxis, Respawn, and Codemasters stay future families and are not rows inside `EA`.
-
-Any other sale moves the studio. Do not move it until the owner says yes for that studio. Until then the family id stays, and the games stay with it.
+Criterion Software made RenderWare. EA bought Criterion on 2004-10-19. Criterion stays `RenderWare`. The format family is `RenderWare`, not Criterion.
 
 `history` on the family spec is the record of those sales. The C#, Python, and Rust loaders do not read it. It is there so the next session can see the buyer before asking.
 
 Closing a studio is not a sale. Record it. Leave the family where it is.
 
-A minority stake is not a sale. Record it. Do not ask to move the studio.
+A minority stake is not a sale. Record it. Leave the studio where it is.
 
 ## Where a game goes
 
@@ -34,17 +30,17 @@ The same id may also stay in a second family. One row is the publisher. The othe
 
 `files.key` stays on the row whose library holds that install. An `Archive` key looks under `E:\ArchiveLibrary\{family}`, so the same file name on the second family is a different folder. A store id for a remaster that uses another engine stays on the publisher row. The Definitive Edition Steam ids for GTA III, Vice City, and San Andreas stay on `Rockstar`. The RenderWare row for GTA III names the developer DMA Design. The Rockstar row still names War Drum Studios, the studio on the Definitive Edition.
 
-Do not invent a family that only dumps a publisher's whole catalog, and do not move a studio into that publisher. EA and Xbox keep their own lists. A studio they own that already has a family stays in that family. A holding group such as Embracer is not a family.
+Do not invent a family that only dumps a publisher's whole catalog. EA and Xbox keep their own lists. A studio they own moves into that buyer only after a yes. A holding group such as Embracer is not a family.
 
 ## How the tree already does this
 
-Bullfrog, Origin, and BioWare stayed themselves because EA is too large. id, Arkane, Bethesda, Blizzard, and Infinity Ward stayed themselves because Microsoft is too large. Crystal stayed itself because Embracer is a holding group. Firaxis stayed itself after Take-Two, and Monolith stayed itself after Warner Bros. Those two are still a sale that would move the studio, and they have not been accepted.
+These sales are accepted as splits of the buyer. Activision+ is IW, Blizzard, Treyarch, Sledgehammer, Raven, and Beenox. ZeniMax+ is ID, Arkane, and Bethesda. WB+ includes Monolith. Sega+ includes Creative Assembly. EA+ is BioWare, Bullfrog, Origin, Mythic, DICE, Maxis, Respawn, and Codemasters. Sony+ is Insomniac, Naughty Dog, Guerrilla, Sucker Punch, Santa Monica, and Bungie. TakeTwo+ is X2K, Rockstar, and Firaxis. Crystal stays Crystal because Embracer is a holding group. The forward rule is still: ask, then wait for a yes.
 
 `Xbox` is Xbox Game Studios. Its list includes that division's games and the studios Microsoft bought that do not already have a family. The MonoGame games stay in that list. `WB` is Turbine. It is not every Warner game.
 
 `RenderWare` lists the seven Rockstar titles that Wikipedia's RenderWare category also lists. The category has 179 pages. The rest are not filed yet. The readers for `.dff`, `.txd`, `.col`, `.ifp`, `.img`, `.dir`, `.ide`, `.ipl`, `.scm`, and `.gxt` are still to do, in `GameX.RenderWare`. `GameX.Rockstar` stays the empty stub.
 
-`Paradox`, `DICE`, `IO`, `Remedy`, `CreativeAssembly`, `Bungie`, `HoYoverse`, `X4A`, and `Warhorse` are studio families. `X4A` is 4A Games, under the digit rule above. DICE stays DICE after EA bought it on 2006-10-02. Creative Assembly stays itself after Sega (2005-03-09), and Bungie stays itself after Sony (2022-07-15). Those two sales are not accepted. X4A and Warhorse stay themselves because Embracer is a holding group. Kingdom Come: Deliverance and Kingdom Come: Deliverance II are also in `Crytek`, with `dev` set, because they use CryEngine. Their store keys stay on the Warhorse rows.
+`Paradox`, `IO`, `Remedy`, `HoYoverse`, `X4A`, and `Warhorse` have not moved. `X4A` is 4A Games, under the digit rule above. X4A and Warhorse stay themselves because Embracer is a holding group. Ask before moving one of those studios. Kingdom Come: Deliverance and Kingdom Come: Deliverance II are also in `Crytek`, with `dev` set, because they use CryEngine. Their store keys stay on the Warhorse rows.
 
 ## Where files come from
 
@@ -86,4 +82,4 @@ The twenty EA pages from this pass, and the titles that were never unique, are l
 
 ## Asking
 
-When `history` gains a sale, and the buyer is not a holding group and not EA or Microsoft, name the studio, the buyer, the date, and the family the studio would move into. Wait for a yes before changing the id, the games, or the configs.
+When `history` gains a sale, name the studio, the buyer, the date, and the family the studio would move into. Ask before changing the family id, the games, or the configs. That includes EA, Microsoft, Sony, and Take-Two. A holding group still does not become a family. Wait for a yes.

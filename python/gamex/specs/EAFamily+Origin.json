@@ -1,16 +1,13 @@
 ﻿{
-  "id": "Origin",
+  "id": "EA+Origin",
   "name": "Origin Systems",
   "studio": "Origin Systems",
   "description": "Origin Systems file formats",
+  "url": "https://en.wikipedia.org/wiki/Origin_Systems",
   "history": [
     { "date": "1983", "event": "Founded" },
-    { "date": "1992", "event": "EA acquires Origin Systems" },
+    { "date": "1992", "event": "EA acquires Origin Systems. The sale is accepted. The games stay EA+Origin" },
     { "date": "2004", "event": "EA closes Origin Systems" }
-  ],
-  "url": "https://en.wikipedia.org/wiki/Origin_Systems",
-  "samples": [
-    "OriginFamily.Sample.json"
   ],
   "games": {
     "*": {
@@ -340,7 +337,7 @@
       "name": "Super Wing Commander",
       "date": "1994-01-01"
     },
-    "SS": {
+    "SS:O": {
       "name": "System Shock",
       "url": "https://en.wikipedia.org/wiki/System_Shock",
       "date": "September 23, 1994",

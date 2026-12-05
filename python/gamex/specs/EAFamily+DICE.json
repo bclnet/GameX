@@ -1,17 +1,14 @@
 ﻿{
-  "id": "DICE",
+  "id": "EA+DICE",
   "name": "DICE",
   "studio": "EA Digital Illusions CE",
   "description": "DICE (EA Digital Illusions CE) games. Battlefield, Mirror's Edge, and the DICE Star Wars Battlefront games use Frostbite. Earlier games use other formats in the same studio family. Star Wars Battlefront .toc and .sb are the archive extensions. The reader checks that magic and does not list files.",
+  "url": "https://en.wikipedia.org/wiki/DICE_(company)",
   "history": [
     { "date": "1992-05", "event": "Founded in Växjö as Digital Illusions by Olof Gustafsson, Markus Nyström, Fredrik Liljegren, and Andreas Axelsson" },
     { "date": "2000", "event": "Acquires Refraction Games and the in-development Battlefield 1942" },
     { "date": "2005-01-25", "event": "EA raises its stake to 59.8 percent" },
-    { "date": "2006-10-02", "event": "EA completes the acquisition. EA is too large, so the id stays DICE" }
-  ],
-  "url": "https://en.wikipedia.org/wiki/DICE_(company)",
-  "samples": [
-    "DICEFamily.Sample.json"
+    { "date": "2006-10-02", "event": "EA completes the acquisition. The sale is accepted. The games stay EA+DICE" }
   ],
   "games": {
     "*": {
@@ -149,7 +146,7 @@
       "url": "https://en.wikipedia.org/wiki/Battlefield:_Bad_Company",
       "date": "2008-01-01"
     },
-    "ME": {
+    "MiE": {
       "name": "Mirror's Edge",
       "url": "https://en.wikipedia.org/wiki/Mirror%27s_Edge",
       "date": "2008-01-01",

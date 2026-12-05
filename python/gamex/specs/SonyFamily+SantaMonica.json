@@ -1,15 +1,12 @@
 ﻿{
-  "id": "SantaMonica",
+  "id": "Sony+SantaMonica",
   "name": "Santa Monica Studio",
   "studio": "Santa Monica Studio",
   "description": "Santa Monica Studio games. Kinetica and the first two God of War games use the Kinetica engine. Later games use the studio's in-house engine. No archive extension is set until a reader exists.",
   "history": [
-    {"date": "1999-01-01", "event": "Founded by Allan Becker as a Sony first-party studio. Sony is not the family, so the id stays SantaMonica"}
+    {"date": "1999-01-01", "event": "Founded by Allan Becker as a Sony first-party studio. The games stay Sony+SantaMonica"}
   ],
   "url": "https://en.wikipedia.org/wiki/Santa_Monica_Studio",
-  "samples": [
-    "SantaMonicaFamily.Sample.json"
-  ],
   "games": {
     "*": {
       "archiveType": "GameX.SantaMonica.SantaMonicaArchive, GameX.SantaMonica"

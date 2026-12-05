@@ -1,5 +1,4 @@
 ﻿using GameX.Formats.IUnknown;
-using GameX.Paradox.Formats;
 using GameX.Transforms;
 using GameX.Uncore;
 using System;
@@ -18,15 +17,21 @@ public class ParadoxArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
     /// </summary>
     /// <param name="parent">The parent.</param>
     /// <param name="state">The state.</param>
-    public ParadoxArchive(Archive parent, BinaryState state) : base(parent, state, Binary_Paradox.Current) {
+    public ParadoxArchive(Archive parent, BinaryState state) : base(parent, state, GetArcBinary(state.Game, Path.GetExtension(state.Path).ToLowerInvariant())) {
         AssetFactoryFunc = AssetFactory;
     }
 
     #region Factories
 
+    static ArcBinary GetArcBinary(FamilyGame game, string extension)
+        => extension switch {
+            "" => null,
+            _ => throw new ArgumentOutOfRangeException(nameof(extension)),
+        };
+
     static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game)
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
-            _ => UncoreArchive.AssetFactory(source, game),
+            _ => UncoreArchive.AssetFactory(source, game, null),
         };
 
     #endregion

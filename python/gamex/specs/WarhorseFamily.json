@@ -2,7 +2,7 @@
   "id": "Warhorse",
   "name": "Warhorse Studios",
   "studio": "Warhorse Studios",
-  "description": "Warhorse Studios games. Kingdom Come: Deliverance uses CryEngine. Kingdom Come: Deliverance II uses CryEngine. No archive extension is set until a reader exists.",
+  "description": "Warhorse Studios games. Kingdom Come: Deliverance uses CryEngine. Kingdom Come: Deliverance II uses CryEngine. The archive extension is .pak.",
   "history": [
     { "date": "2011-07-25", "event": "Founded by Daniel Vávra and Martin Klíma" },
     { "date": "2019-02-13", "event": "Koch Media acquires Warhorse for €42.8 million. Koch Media is renamed Plaion in 2022. Plaion is part of Embracer, a holding group, so the id stays Warhorse" }
@@ -20,6 +20,8 @@
       "url": "https://en.wikipedia.org/wiki/Kingdom_Come:_Deliverance",
       "date": "2018-02-13",
       "dev": "Warhorse Studios",
+      "engine": "CryEngine",
+      "arcExt": ".pak",
       "files": {
         "key": [
           "Steam:379430",
@@ -34,6 +36,8 @@
       "url": "https://en.wikipedia.org/wiki/Kingdom_Come:_Deliverance_II",
       "date": "2025-02-04",
       "dev": "Warhorse Studios",
+      "engine": "CryEngine",
+      "arcExt": ".pak",
       "files": {
         "key": [
           "Steam:1771300",

@@ -14,11 +14,13 @@ class ParadoxArchive(BinaryArchive):
 
     @staticmethod
     def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
-        pass
+        match extension:
+            case '': return None
+            case _: raise ValueError(extension)
 
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
-            case _: return UncoreArchive.assetFactory(source, game)
+            case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

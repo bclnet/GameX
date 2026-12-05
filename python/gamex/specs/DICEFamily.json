@@ -2,7 +2,7 @@
   "id": "DICE",
   "name": "DICE",
   "studio": "EA Digital Illusions CE",
-  "description": "DICE (EA Digital Illusions CE) games. Battlefield, Mirror's Edge, and the DICE Star Wars Battlefront games use Frostbite. Earlier games use other formats in the same studio family. No archive extension is set until a reader exists.",
+  "description": "DICE (EA Digital Illusions CE) games. Battlefield, Mirror's Edge, and the DICE Star Wars Battlefront games use Frostbite. Earlier games use other formats in the same studio family. Star Wars Battlefront .toc and .sb are the archive extensions. The reader checks that magic and does not list files.",
   "history": [
     { "date": "1992-05", "event": "Founded in Växjö as Digital Illusions by Olof Gustafsson, Markus Nyström, Fredrik Liljegren, and Andreas Axelsson" },
     { "date": "2000", "event": "Acquires Refraction Games and the in-development Battlefield 1942" },
@@ -235,6 +235,10 @@
       "name": "Star Wars Battlefront",
       "url": "https://en.wikipedia.org/wiki/Star_Wars_Battlefront_(2015_video_game)",
       "date": "2015-01-01",
+      "arcExt": [
+        ".toc",
+        ".sb"
+      ],
       "files": {
         "key": [
           "Steam:1237980",
@@ -268,6 +272,10 @@
       "name": "Star Wars Battlefront II",
       "url": "https://en.wikipedia.org/wiki/Star_Wars_Battlefront_II_(2017_video_game)",
       "date": "2017-01-01",
+      "arcExt": [
+        ".toc",
+        ".sb"
+      ],
       "files": {
         "key": [
           "Steam:1237950",

@@ -1410,12 +1410,15 @@ dependencies = [
  "gamex-blizzard",
  "gamex-bohemia",
  "gamex-bullfrog",
+ "gamex-bungie",
  "gamex-capcom",
  "gamex-cig",
+ "gamex-creativeassembly",
  "gamex-cryptic",
  "gamex-crystal",
  "gamex-crytek",
  "gamex-cyanide",
+ "gamex-dice",
  "gamex-ea",
  "gamex-epic",
  "gamex-firaxis",
@@ -1423,7 +1426,9 @@ dependencies = [
  "gamex-fromsoftware",
  "gamex-frontier",
  "gamex-gamebryo",
+ "gamex-hoyoverse",
  "gamex-id",
+ "gamex-io",
  "gamex-iw",
  "gamex-larian",
  "gamex-lucas",
@@ -1431,7 +1436,10 @@ dependencies = [
  "gamex-mythic",
  "gamex-nintendo",
  "gamex-origin",
+ "gamex-paradox",
  "gamex-red",
+ "gamex-remedy",
+ "gamex-renderware",
  "gamex-resource",
  "gamex-rockstar",
  "gamex-ubisoft",
@@ -1439,8 +1447,10 @@ dependencies = [
  "gamex-unity",
  "gamex-valve",
  "gamex-volition",
+ "gamex-warhorse",
  "gamex-wb",
  "gamex-x2k",
+ "gamex-x4a",
  "gamex-xbox",
 ]
 
@@ -1605,6 +1615,14 @@ name = "gamex-bullfrog-game"
 version = "0.1.0"
 
 [[package]]
+name = "gamex-bungie"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+]
+
+[[package]]
 name = "gamex-capcom"
 version = "0.1.0"
 dependencies = [
@@ -1641,6 +1659,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "gamex-creativeassembly"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+ "openx-vfx",
+]
+
+[[package]]
 name = "gamex-cryptic"
 version = "0.1.0"
 dependencies = [
@@ -1673,6 +1700,15 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-uncore",
+]
+
+[[package]]
+name = "gamex-dice"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+ "openx-vfx",
 ]
 
 [[package]]
@@ -1966,6 +2002,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "gamex-hoyoverse"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+]
+
+[[package]]
 name = "gamex-id"
 version = "0.1.0"
 dependencies = [
@@ -1975,6 +2019,16 @@ dependencies = [
  "glam",
  "openx-gfx",
  "openx-poly",
+ "openx-vfx",
+]
+
+[[package]]
+name = "gamex-io"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+ "md-5",
  "openx-vfx",
 ]
 
@@ -1997,6 +2051,7 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-uncore",
+ "openx-vfx",
 ]
 
 [[package]]
@@ -2044,6 +2099,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "gamex-paradox"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+]
+
+[[package]]
 name = "gamex-red"
 version = "0.1.0"
 dependencies = [
@@ -2051,6 +2114,23 @@ dependencies = [
  "gamex-bioware",
  "gamex-resource",
  "gamex-uncore",
+]
+
+[[package]]
+name = "gamex-remedy"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+]
+
+[[package]]
+name = "gamex-renderware"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+ "openx-vfx",
 ]
 
 [[package]]
@@ -2138,6 +2218,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "gamex-warhorse"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-crytek",
+ "gamex-uncore",
+ "openx-vfx",
+]
+
+[[package]]
 name = "gamex-wb"
 version = "0.1.0"
 dependencies = [
@@ -2162,6 +2252,15 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-uncore",
+]
+
+[[package]]
+name = "gamex-x4a"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+ "openx-vfx",
 ]
 
 [[package]]

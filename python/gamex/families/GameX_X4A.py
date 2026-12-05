@@ -1,7 +1,7 @@
 from __future__ import annotations
-import os
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
+from gamex.families.X4A.formats.binary import Binary_Vfx
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # X4AArchive
@@ -14,11 +14,13 @@ class X4AArchive(BinaryArchive):
 
     @staticmethod
     def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
-        pass
+        match extension:
+            case '': return None
+            case '.vfx': return Binary_Vfx()
+            case _: raise ValueError(extension)
 
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
-        match _pathExtension(source.path).lower():
-            case _: return UncoreArchive.assetFactory(source, game)
+        return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

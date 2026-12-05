@@ -2,7 +2,7 @@
   "id": "IO",
   "name": "IO Interactive",
   "studio": "IO Interactive",
-  "description": "IO Interactive games. Glacier is the studio engine. No archive extension is set until a reader exists.",
+  "description": "IO Interactive games. Glacier is the studio engine. Hitman: Absolution uses .pc_headerlib.",
   "history": [
     { "date": "1998-09-16", "event": "Founded in Copenhagen as a joint venture of the Reto-Moto team and Nordisk Film" },
     { "date": "2004-03-31", "event": "Eidos Interactive acquires the studio. Square Enix buys Eidos in April 2009 and the publisher becomes Square Enix Europe" },
@@ -118,6 +118,7 @@
       "name": "Hitman: Absolution",
       "url": "https://en.wikipedia.org/wiki/Hitman:_Absolution",
       "date": "2012-01-01",
+      "arcExt": ".pc_headerlib",
       "files": {
         "key": [
           "Steam:203140",

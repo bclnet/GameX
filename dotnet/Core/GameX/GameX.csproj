@@ -57,6 +57,8 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FiraxisFamily.Sample.json" Link="Specs\FiraxisFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FrictionalFamily.json" Link="Specs\FrictionalFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FrictionalFamily.Sample.json" Link="Specs\FrictionalFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\FromSoftwareFamily.json" Link="Specs\FromSoftwareFamily.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\FromSoftwareFamily.Sample.json" Link="Specs\FromSoftwareFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FrontierFamily.json" Link="Specs\FrontierFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FrontierFamily.Sample.json" Link="Specs\FrontierFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\GamebryoFamily.json" Link="Specs\GamebryoFamily.json" />
@@ -65,6 +67,8 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\IDFamily.Sample.json" Link="Specs\IDFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\IWFamily.json" Link="Specs\IWFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\IWFamily.Sample.json" Link="Specs\IWFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\LarianFamily.json" Link="Specs\LarianFamily.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\LarianFamily.Sample.json" Link="Specs\LarianFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\LucasFamily.json" Link="Specs\LucasFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\LucasFamily.Sample.json" Link="Specs\LucasFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\MythicFamily.json" Link="Specs\MythicFamily.json" />

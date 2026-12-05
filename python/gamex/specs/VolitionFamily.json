@@ -3,6 +3,13 @@
   "name": "Volition",
   "studio": "Deep Silver Volition, LLC",
   "description": "The file formats used in the Volition family",
+  "history": [
+    { "date": "1996", "event": "Founded from Parallax Software" },
+    { "date": "", "event": "THQ acquires Volition" },
+    { "date": "2013-01", "event": "Deep Silver buys Volition out of the THQ bankruptcy" },
+    { "date": "2018", "event": "Embracer acquires Koch Media, which owns Deep Silver" },
+    { "date": "2023-08-31", "event": "Embracer closes Volition" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/Volition_(company)",
     "https://en.wikipedia.org/wiki/List_of_Volition_games"

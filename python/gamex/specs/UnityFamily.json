@@ -3,6 +3,10 @@
   "name": "Unity",
   "studio": "Unity",
   "description": "Unity formats",
+  "history": [
+    { "date": "2004", "event": "Unity Technologies founded" },
+    { "date": "", "event": "Engine family. No studio sale" }
+  ],
   "url": "https://steamdb.info/tech/Engine/Unity/",
   "samples": [
     "UnityFamily.Sample.json"

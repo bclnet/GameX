@@ -2,7 +2,15 @@
   "id": "Cryptic",
   "name": "Cryptic",
   "studio": "Cryptic Studios",
-  "description": "Cryptic Studios is an American video game developer specializing in massively multiplayer online role-playing games. It is headquartered in Los Gatos, California and was a wholly owned Perfect World subsidiary,[2] and is now owned by Embracer Group through its subsidiary Gearbox Entertainment.",
+  "description": "Cryptic Studios is an American video game developer specializing in massively multiplayer online role-playing games. It is headquartered in Los Gatos, California Project Golden Arc owns it as of 2025-11-26. The sales are in history.",
+  "history": [
+    { "date": "2000", "event": "Founded" },
+    { "date": "2008", "event": "Atari acquires Cryptic" },
+    { "date": "2011", "event": "Perfect World acquires Cryptic" },
+    { "date": "2021-12", "event": "Embracer acquires Perfect World Entertainment, including Cryptic" },
+    { "date": "2024-03", "event": "Take-Two buys Gearbox. Cryptic stays with Embracer" },
+    { "date": "2025-11-26", "event": "Embracer sells Cryptic to Project Golden Arc, financed by XD Inc." }
+  ],
   "url": "https://en.wikipedia.org/wiki/Cryptic_Studios",
   "samples": [
     "CrypticFamily.Sample.json"

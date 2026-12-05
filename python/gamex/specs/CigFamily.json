@@ -3,6 +3,10 @@
   "name": "Cloud Imperium Games",
   "studio": "Cloud Imperium Games",
   "description": "CIG formats used in StarCitizen",
+  "history": [
+    { "date": "2012", "event": "Cloud Imperium Games founded" },
+    { "date": "", "event": "No sale. Still independent" }
+  ],
   "url": "https://starcitizen.fandom.com/wiki/Cloud_Imperium_Games_Corporation",
   "samples": [
     "CigFamily.Sample.json"

@@ -3,6 +3,9 @@
   "name": "Uncore",
   "studio": "",
   "description": "Uncore formats",
+  "history": [
+    { "date": "", "event": "Not a studio. Shared formats that have no family of their own" }
+  ],
   "familyType": "GameX.Uncore.UncoreFamily, GameX.Uncore",
   "samples": [
     "UncoreFamily.Sample.json"

@@ -16,7 +16,7 @@ done	183	6f4c4365263f54a7	Core/GameX/Meta.cs	core/gamex/src/meta.rs	gamex
 done	400	1e064917bedaf2cd	Core/GameX/Store.cs	core/gamex/src/store.rs	gamex
 todo	9	e6a95fbe28938834	Core/GameX/Transforms/UnknownTransform.cs	core/gamex/src/transforms/unknown_transform.rs	gamex
 done	173	8f7ab9954542a057	Core/GameX/Util.cs	core/gamex/src/util.rs	gamex
-done	825	000038e0dfc5fa20	Core/GameX/_Config.cs	core/gamex/src/config.rs	gamex
+done	970	bfca8ff756c28982	Core/GameX/_Config.cs	core/gamex/src/config.rs	gamex
 todo	364	4f53d8c43cff889d	Core/GameX/_LIB/Collada/Collada.cs	core/gamex/src/vendor/collada/collada.rs	gamex
 todo	206	7af2a6ee064461b0	Core/GameX/_LIB/Collada/Collada_B_Rep.cs	core/gamex/src/vendor/collada/collada_b_rep.rs	gamex
 todo	686	5e81dc547ad94b50	Core/GameX/_LIB/Collada/Collada_Core.cs	core/gamex/src/vendor/collada/collada_core.rs	gamex
@@ -204,6 +204,7 @@ todo	151	054f0fc7ae5561b3	Core/GameX.FileSystems/_/Casc/CascLib.cs	core/filesyst
 todo	172	9620647059c76fe0	Core/GameX.FileSystems/_/Casc/CascStructs.cs	core/filesystems/src/m/casc/casc_structs.rs	gamex-filesystems
 todo	23	ecd9666c5e60c613	Families/GameX.Firaxis/Firaxis.cs	families/firaxis/src/firaxis.rs	gamex-firaxis
 todo	23	df16facbd56baf4a	Families/GameX.Frictional/Frictional.cs	families/frictional/src/frictional.rs	gamex-frictional
+todo	23	7e64ae5027ecc657	Families/GameX.FromSoftware/FromSoftware.cs	families/fromsoftware/src/from_software.rs	gamex-fromsoftware
 todo	23	08ce9f999822d25e	Families/GameX.Frontier/Frontier.cs	families/frontier/src/frontier.rs	gamex-frontier
 done	3263	819ee5fa3e230c82	Families/GameX.Gamebryo/Formats/Nif.cs	families/gamebryo/src/formats/nif.rs	gamex-gamebryo
 done	3173	b862973ab9639351	Families/GameX.Gamebryo/Formats/Nif.o.cs	families/gamebryo/src/formats/nif_o.rs	gamex-gamebryo
@@ -216,6 +217,7 @@ todo	46	c3dec055c01efbc2	Families/GameX.ID/ID.cs	families/id/src/id.rs	gamex-id
 todo	277	f36f11a8651477bb	Families/GameX.IW/ZoneUnused/FastFile.cs	families/iw/src/formats/fast_file.rs	gamex-iw
 todo	656	f59ba82df59b0e9c	Families/GameX.IW/Formats/Binary.cs	families/iw/src/formats/binary.rs	gamex-iw
 todo	25	757584843dc8ca46	Families/GameX.IW/IW.cs	families/iw/src/iw.rs	gamex-iw
+todo	23	4fa51dc953a69b0d	Families/GameX.Larian/Larian.cs	families/larian/src/larian.rs	gamex-larian
 todo	31	cc9c588e57cffe3f	Families/GameX.Lucas/Lucas.cs	families/lucas/src/lucas.rs	gamex-lucas
 todo	28	7cea0a7490c7661e	Families/GameX.Monolith/Monolith.cs	families/monolith/src/monolith.rs	gamex-monolith
 todo	34	10efb04bc670401d	Families/GameX.Mythic/Mythic.cs	families/mythic/src/mythic.rs	gamex-mythic

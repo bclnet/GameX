@@ -3,6 +3,10 @@
   "name": "Firaxis Games",
   "studio": "Firaxis Games",
   "description": "Firaxis Games is an American video game developer based in Sparks, Maryland.",
+  "history": [
+    { "date": "1996", "event": "Founded" },
+    { "date": "2005-11", "event": "Take-Two acquires Firaxis. 2K is the label" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/Firaxis_Games",
     "https://en.wikipedia.org/wiki/List_of_games_by_Firaxis_Games"

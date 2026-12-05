@@ -3,6 +3,10 @@
   "name": "Epic",
   "studio": "Epic Games",
   "description": "Epic formats",
+  "history": [
+    { "date": "1991", "event": "Founded as Potomac Computer Systems" },
+    { "date": "2012-06", "event": "Tencent buys about 40 percent. Not a controlling sale" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/Epic_Games",
     "https://wiki.beyondunreal.com/List_of_Unreal_Engine_games"

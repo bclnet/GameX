@@ -3,6 +3,13 @@
   "name": "Bethesda Game Studios",
   "studio": "Bethesda Game Studios",
   "description": "File formats used by Bethesda",
+  "history": [
+    { "date": "1986", "event": "Bethesda Softworks founded" },
+    { "date": "1999", "event": "ZeniMax Media founded" },
+    { "date": "2001", "event": "Bethesda Game Studios founded" },
+    { "date": "2020-09-21", "event": "Microsoft announces the ZeniMax acquisition" },
+    { "date": "2021-03-09", "event": "Microsoft completes the ZeniMax acquisition" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Bethesda_Game_Studios",
   "samples": [
     "BethesdaFamily.Sample.json"

@@ -3,6 +3,9 @@
   "name": "Gamebryo",
   "studio": "Gamebryo",
   "description": "The file formats used by Gamebryo",
+  "history": [
+    { "date": "", "event": "Engine lineage: NDL NetImmerse, renamed Gamebryo, then Emergent, then Gamebase. Not a studio sale" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Gamebryo",
   "samples": [
     "GamebryoFamily.Sample.json"

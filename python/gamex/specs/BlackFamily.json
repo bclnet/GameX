@@ -3,6 +3,11 @@
   "name": "Black Isle Studios",
   "studio": "Black Isle Studios",
   "description": "",
+  "history": [
+    { "date": "1998", "event": "Founded as an Interplay division" },
+    { "date": "2003", "event": "Interplay closes the studio" },
+    { "date": "2007", "event": "Interplay sells the Fallout IP to Bethesda. The studio was not sold" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Black_Isle_Studios",
   "samples": [
     "BlackFamily.Sample.json"

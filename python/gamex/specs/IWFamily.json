@@ -3,6 +3,10 @@
   "name": "Infinity Ward",
   "studio": "Infinity Ward",
   "description": "Infinity Ward file formats",
+  "history": [
+    { "date": "2002", "event": "Founded inside Activision" },
+    { "date": "2023-10-13", "event": "Microsoft completes the Activision Blizzard acquisition" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/Infinity_Ward",
     "https://en.wikipedia.org/wiki/IW_(game_engine)"

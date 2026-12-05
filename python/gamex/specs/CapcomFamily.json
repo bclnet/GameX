@@ -3,6 +3,10 @@
   "name": "Capcom",
   "studio": "Capcom",
   "description": "Capcom file formats",
+  "history": [
+    { "date": "1979", "event": "Founded" },
+    { "date": "", "event": "No sale. Still independent" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/Capcom",
     "https://en.wikipedia.org/wiki/List_of_Capcom_games"

@@ -1,0 +1,112 @@
+﻿{
+  "id": "Larian",
+  "name": "Larian Studios",
+  "studio": "Larian Studios",
+  "description": "Larian Studios games. Original Sin onward uses the Divinity Engine. Earlier games use other formats in the same studio family. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "1996", "event": "Founded by Swen Vincke" },
+    { "date": "", "event": "Tencent holds a minority stake. That stake is not a sale of control" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Larian_Studios",
+  "samples": [
+    "LarianFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Larian.LarianArchive, GameX.Larian"
+    },
+    "LED": {
+      "name": "The L.E.D. Wars",
+      "url": "https://en.wikipedia.org/wiki/The_L.E.D._Wars",
+      "date": "1997-01-01"
+    },
+    "DD": {
+      "name": "Divine Divinity",
+      "url": "https://en.wikipedia.org/wiki/Divine_Divinity",
+      "date": "2002-01-01",
+      "files": {
+        "key": [
+          "Steam:214170",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 214170",
+          "Gog:1207658805",
+          "WinReg:GOG.com/Games/1207658805"
+        ]
+      }
+    },
+    "BD": {
+      "name": "Beyond Divinity",
+      "url": "https://en.wikipedia.org/wiki/Beyond_Divinity",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Steam:219760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 219760",
+          "Gog:1207658806",
+          "WinReg:GOG.com/Games/1207658806"
+        ]
+      }
+    },
+    "D2": {
+      "name": "Divinity II: Ego Draconis",
+      "url": "https://en.wikipedia.org/wiki/Divinity_II",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:27220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 27220"
+        ]
+      }
+    },
+    "D2:FoV": {
+      "name": "Divinity II: Flames of Vengeance",
+      "url": "https://en.wikipedia.org/wiki/Divinity_II",
+      "date": "2010-01-01"
+    },
+    "D:DC": {
+      "name": "Divinity: Dragon Commander",
+      "url": "https://en.wikipedia.org/wiki/Divinity:_Dragon_Commander",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:243950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 243950",
+          "Gog:1207659263",
+          "WinReg:GOG.com/Games/1207659263"
+        ]
+      }
+    },
+    "DOS": {
+      "name": "Divinity: Original Sin",
+      "url": "https://en.wikipedia.org/wiki/Divinity:_Original_Sin",
+      "date": "2014-01-01"
+    },
+    "DOS2": {
+      "name": "Divinity: Original Sin II",
+      "url": "https://en.wikipedia.org/wiki/Divinity:_Original_Sin_II",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:435150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 435150"
+        ]
+      }
+    },
+    "BG3": {
+      "name": "Baldur's Gate 3",
+      "url": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:1086940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1086940",
+          "Gog:1456460669",
+          "WinReg:GOG.com/Games/1456460669"
+        ]
+      }
+    },
+    "Divinity": {
+      "name": "Divinity",
+      "url": "https://en.wikipedia.org/wiki/Divinity_(upcoming_video_game)"
+    }
+  }
+}

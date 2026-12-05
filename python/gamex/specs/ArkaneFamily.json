@@ -3,6 +3,12 @@
   "name": "Arkane Studios",
   "studio": "Arkane Studios",
   "description": "The file formats used in the Void engine",
+  "history": [
+    { "date": "1999", "event": "Founded in Lyon" },
+    { "date": "2010-08", "event": "ZeniMax acquires Arkane" },
+    { "date": "2021-03-09", "event": "Microsoft completes the ZeniMax acquisition" },
+    { "date": "2024-05", "event": "Arkane Austin closes. Arkane Lyon stays" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Arkane_Studios",
   "samples": [
     "ArkaneFamily.Sample.json"

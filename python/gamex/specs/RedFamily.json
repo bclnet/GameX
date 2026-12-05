@@ -3,6 +3,11 @@
   "name": "REDengine",
   "studio": "CD Projekt Red",
   "description": "REDengine file formats including the Witcher Series",
+  "history": [
+    { "date": "1994", "event": "CD Projekt founded" },
+    { "date": "2002", "event": "CD Projekt Red studio" },
+    { "date": "", "event": "No sale. Still independent" }
+  ],
   "url": "https://en.wikipedia.org/wiki/CD_Projekt",
   "samples": [
     "RedFamily.Sample.json"
@@ -25,10 +30,7 @@
         "https://www.gog.com/en/game/the_witcher"
       ],
       "arcExt": ".key",
-      //"arc": "game:/*.key"
       "arc": "game:/main.key",
-      //"pakZ": "game:/attackeffects.2da",
-      //"arc": "game:/dialog_3.tlk",
       "files": {
         "key": [
           "Steam:20900",

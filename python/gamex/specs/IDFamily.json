@@ -2,6 +2,11 @@
   "id": "ID",
   "name": "ID",
   "studio": "id Software",
+  "history": [
+    { "date": "1991", "event": "Founded" },
+    { "date": "2009-06-24", "event": "ZeniMax acquires id Software" },
+    { "date": "2021-03-09", "event": "Microsoft completes the ZeniMax acquisition" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/Id_Software",
     "https://en.wikipedia.org/wiki/List_of_id_Software_games"

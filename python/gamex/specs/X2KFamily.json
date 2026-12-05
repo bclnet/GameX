@@ -3,6 +3,10 @@
   "name": "Rockstar Games",
   "studio": "Rockstar Games",
   "description": "",
+  "history": [
+    { "date": "2005", "event": "Take-Two forms the 2K label" },
+    { "date": "", "event": "No later sale. The label starts inside Take-Two" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/2K_(company)",
     "https://en.wikipedia.org/wiki/List_of_2K_games"

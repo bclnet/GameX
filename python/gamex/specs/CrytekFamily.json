@@ -3,6 +3,10 @@
   "name": "Crytek",
   "studio": "Crytek",
   "description": "The file formats used in Cry and Lumberyard",
+  "history": [
+    { "date": "1999", "event": "Founded" },
+    { "date": "2014", "event": "Crytek UK is sold and becomes Deep Silver Dambuster. Crytek itself is not sold" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Crytek",
   "samples": [
     "CrytekFamily.Sample.json"

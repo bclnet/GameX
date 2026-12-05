@@ -27,10 +27,12 @@ gamex-ea = { path = "../../families/ea" }
 gamex-epic = { path = "../../families/epic" }
 gamex-firaxis = { path = "../../families/firaxis" }
 gamex-frictional = { path = "../../families/frictional" }
+gamex-fromsoftware = { path = "../../families/fromsoftware" }
 gamex-frontier = { path = "../../families/frontier" }
 gamex-gamebryo = { path = "../../families/gamebryo" }
 gamex-id = { path = "../../families/id" }
 gamex-iw = { path = "../../families/iw" }
+gamex-larian = { path = "../../families/larian" }
 gamex-lucas = { path = "../../families/lucas" }
 gamex-monolith = { path = "../../families/monolith" }
 gamex-mythic = { path = "../../families/mythic" }

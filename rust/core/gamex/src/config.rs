@@ -1,21 +1,21 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: 000038e0dfc5fa20
+// PORT-SHA: bfca8ff756c28982
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
 // opens with.
 //
-// The C# is a 37-branch `#if` / `#elif` chain over family names, with
+// The C# is a 39-branch `#if` / `#elif` chain over family names, with
 // `#define Crystal` at the top of the file choosing one. Every branch assigns the
 // same `static GlobalOption Option`.
 //
 // PORTED AS A RUNTIME TABLE, deliberately. Cargo features are additive and not
-// mutually exclusive, so 37 `#[cfg(feature = ...)]` blocks assigning one
+// mutually exclusive, so 39 `#[cfg(feature = ...)]` blocks assigning one
 // static would either fail to compile with two features on or silently pick
 // one. A lookup table with a default is the honest translation: the same data,
 // selectable without editing source.
 //
-// The 37 entries below were extracted from the C# by script, not
+// The 39 entries below were extracted from the C# by script, not
 // transcribed. First attempt got that wrong in a way worth recording: each
 // branch carries several **commented-out** `Game = "..."` alternatives, and a
 // regex over the raw block reads the last one, so `Arkane` came out as `RF`
@@ -220,6 +220,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
+    ("FromSoftware", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("FromSoftware"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("Frontier", GlobalOption {
         engine: Some("GL"),
         findKey: None,
@@ -252,6 +261,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         findKey: None,
         family: Some("IW"),
         game: Some("BO4"),
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("Larian", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Larian"),
+        game: None,
         edition: None,
         forcePath: Some("sample:*"),
         forceOpen: true,
@@ -618,6 +636,17 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Frictional", "A:AMFP", "Amnesia: A Machine for Pigs"),
     ("Frictional", "SOMA", "SOMA"),
     ("Frictional", "A:R", "Amnesia: Rebirth"),
+    ("FromSoftware", "AC:LR", "Armored Core: Last Raven"),
+    ("FromSoftware", "CH", "Chromehounds"),
+    ("FromSoftware", "AC4", "Armored Core 4"),
+    ("FromSoftware", "NB", "Ninja Blade"),
+    ("FromSoftware", "DS2", "Dark Souls II"),
+    ("FromSoftware", "DS2:S", "Dark Souls II: Scholar of the First Sin"),
+    ("FromSoftware", "DS3", "Dark Souls III"),
+    ("FromSoftware", "Sekiro", "Sekiro: Shadows Die Twice"),
+    ("FromSoftware", "ER", "Elden Ring"),
+    ("FromSoftware", "AC6", "Armored Core VI: Fires of Rubicon"),
+    ("FromSoftware", "ER:NR", "Elden Ring Nightreign"),
     ("ID", "Q2", "Quake II [25]"),
     ("ID", "Q3", "Quake III Arena [3]"),
     ("ID", "D3", "Doom 3 [4]"),
@@ -642,6 +671,12 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("IW", "WWII", "Call of Duty: WWII"),
     ("IW", "BOCW", "Call of Duty Black Ops Cold War"),
     ("IW", "Vanguard", "Call of Duty Vanguard"),
+    ("Larian", "DD", "Divine Divinity"),
+    ("Larian", "BD", "Beyond Divinity"),
+    ("Larian", "D2", "Divinity II: Ego Draconis"),
+    ("Larian", "D:DC", "Divinity: Dragon Commander"),
+    ("Larian", "DOS2", "Divinity: Original Sin II"),
+    ("Larian", "BG3", "Baldur's Gate 3"),
     ("Lucas", "PP", "PHM Pegasus"),
     ("Lucas", "SF", "Strike Fleet"),
     ("Lucas", "B1942", "Battlehawks 1942"),
@@ -863,13 +898,125 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Volition", "AoM", "Agents of Mayhem"),
     ("Volition", "RF:GR", "Red Faction: Guerrilla Re-Mars-tered"),
     ("Volition", "SR", "Saints Row"),
+    ("Xbox", "DungeonSiege", "Dungeon Siege"),
+    ("Xbox", "ImpossibleCreatures", "Impossible Creatures"),
+    ("Xbox", "Sudeki", "Sudeki"),
+    ("Xbox", "KingdomUnderFireCrusaders", "Kingdom Under Fire: The Crusaders"),
+    ("Xbox", "DungeonSiegeII", "Dungeon Siege II"),
+    ("Xbox", "FableLostChapters", "Fable: The Lost Chapters"),
+    ("Xbox", "KingdomUnderFireHeroes", "Kingdom Under Fire: Heroes"),
+    ("Xbox", "MutantStormReloaded", "Mutant Storm Reloaded"),
+    ("Xbox", "Braid", "Braid"),
+    ("Xbox", "KingdomKeflings", "A Kingdom for Keflings"),
+    ("Xbox", "DeathTank", "Death Tank"),
+    ("Xbox", "ToySoldiers", "Toy Soldiers"),
+    ("Xbox", "AlanWake", "Alan Wake"),
+    ("Xbox", "SnoopyFlyingAce", "Snoopy Flying Ace"),
+    ("Xbox", "AncientsOoga", "Ancients of Ooga"),
+    ("Xbox", "RocketRiot", "Rocket Riot"),
+    ("Xbox", "FableIII", "Fable III"),
+    ("Xbox", "PinballFX2", "Pinball FX2"),
+    ("Xbox", "WorldKeflings", "A World of Keflings"),
+    ("Xbox", "Torchlight", "Torchlight"),
+    ("Xbox", "DishwasherVampireSmile", "The Dishwasher: Vampire Smile"),
+    ("Xbox", "IronBrigade", "Iron Brigade"),
+    ("Xbox", "MsSplosionMan", "Ms. Splosion Man"),
+    ("Xbox", "InsanelyTwistedShadowPlanet", "Insanely Twisted Shadow Planet"),
+    ("Xbox", "AgeEmpiresOnline", "Age of Empires Online"),
+    ("Xbox", "ToySoldiersColdWar", "Toy Soldiers: Cold War"),
+    ("Xbox", "RadiantSilvergun", "Radiant Silvergun"),
+    ("Xbox", "WormsUltimateMayhem", "Worms: Ultimate Mayhem"),
+    ("Xbox", "OrcsMustDie", "Orcs Must Die!"),
+    ("Xbox", "FarmFrenzy2", "Farm Frenzy 2"),
+    ("Xbox", "AlanWakeSAmericanNightmare", "Alan Wake's American Nightmare"),
+    ("Xbox", "SineMora", "Sine Mora"),
+    ("Xbox", "MicrosoftFlight", "Microsoft Flight"),
+    ("Xbox", "AnomalyWarzoneEarth", "Anomaly: Warzone Earth"),
+    ("Xbox", "Fez", "Fez"),
+    ("Xbox", "DragonSLair", "Dragon's Lair"),
+    ("Xbox", "Spelunky", "Spelunky"),
+    ("Xbox", "DustElysianTail", "Dust: An Elysian Tail"),
+    ("Xbox", "Shoot1UP", "Shoot 1UP"),
+    ("Xbox", "MarkNinja", "Mark of the Ninja"),
+    ("Xbox", "JoeDanger2Movie", "Joe Danger 2: The Movie"),
+    ("Xbox", "HappyWars", "Happy Wars"),
+    ("Xbox", "SkullsShogun", "Skulls of the Shogun"),
+    ("Xbox", "BattleBlockTheater", "BattleBlock Theater"),
+    ("Xbox", "CastleStorm", "CastleStorm"),
+    ("Xbox", "StateDecay", "State of Decay"),
+    ("Xbox", "TYTasmanianTiger", "TY the Tasmanian Tiger"),
+    ("Xbox", "HaloSpartanAssault", "Halo: Spartan Assault"),
+    ("Xbox", "CharlieMurder", "Charlie Murder"),
+    ("Xbox", "AscendHandKul", "Ascend: Hand of Kul"),
+    ("Xbox", "KillerInstinct", "Killer Instinct"),
+    ("Xbox", "LocoCycle", "LocoCycle"),
+    ("Xbox", "MaxCurseBrotherhood", "Max: The Curse of Brotherhood"),
+    ("Xbox", "FableAnniversary", "Fable: Anniversary"),
+    ("Xbox", "Warface", "Warface"),
+    ("Xbox", "AgeMythologyExtendedEdition", "Age of Mythology: Extended Edition"),
+    ("Xbox", "RiseNationsExtendedEdition", "Rise of Nations: Extended Edition"),
+    ("Xbox", "JetCarStunts", "Jet Car Stunts"),
+    ("Xbox", "D4DarkDreamsDonTDie", "D4: Dark Dreams Don't Die"),
+    ("Xbox", "SunsetOverdrive", "Sunset Overdrive"),
+    ("Xbox", "HaloMasterChiefCollection", "Halo: The Master Chief Collection"),
+    ("Xbox", "Kalimba", "Kalimba"),
+    ("Xbox", "OriBlindForest", "Ori and the Blind Forest"),
+    ("Xbox", "HaloSpartanStrike", "Halo: Spartan Strike"),
     ("Xbox", "AxiomVerge", "Axiom Verge"),
+    ("Xbox", "WorldTanks", "World of Tanks"),
+    ("Xbox", "Cobalt", "Cobalt"),
+    ("Xbox", "HaloWarsDefinitiveEdition", "Halo Wars: Definitive Edition"),
+    ("Xbox", "DisneylandAdventures", "Disneyland Adventures"),
+    ("Xbox", "RushDisneyPixarAdventure", "Rush: A Disney Pixar Adventure"),
+    ("Xbox", "SuperLuckySTale", "Super Lucky's Tale"),
     ("Xbox", "Celeste", "Celeste"),
+    ("Xbox", "AgeEmpiresDefinitiveEdition", "Age of Empires: Definitive Edition"),
+    ("Xbox", "SeaThieves", "Sea of Thieves"),
+    ("Xbox", "StateDecay2", "State of Decay 2"),
+    ("Xbox", "ReCoreDefinitiveEdition", "ReCore: Definitive Edition"),
+    ("Xbox", "ForzaHorizon4", "Forza Horizon 4"),
+    ("Xbox", "Gears5", "Gears 5"),
+    ("Xbox", "OriBlindForestDefinitiveEdition", "Ori and the Blind Forest: Definitive Edition"),
+    ("Xbox", "AgeEmpiresIIDefinitiveEdition", "Age of Empires II: Definitive Edition"),
+    ("Xbox", "WastelandRemastered", "Wasteland Remastered"),
+    ("Xbox", "OriWillWisps", "Ori and the Will of the Wisps"),
+    ("Xbox", "BleedingEdge", "Bleeding Edge"),
+    ("Xbox", "GearsTactics", "Gears Tactics"),
+    ("Xbox", "MinecraftDungeons", "Minecraft Dungeons"),
+    ("Xbox", "Battletoads", "Battletoads"),
+    ("Xbox", "TellMeWhy", "Tell Me Why"),
+    ("Xbox", "AgeEmpiresIIIDefinitiveEdition", "Age of Empires III: Definitive Edition"),
+    ("Xbox", "Psychonauts2", "Psychonauts 2"),
+    ("Xbox", "ForzaHorizon5", "Forza Horizon 5"),
+    ("Xbox", "HaloInfinite", "Halo Infinite"),
+    ("Xbox", "AsDuskFalls", "As Dusk Falls"),
     ("Xbox", "AxiomVerge2", "Axiom Verge 2"),
+    ("Xbox", "Grounded", "Grounded"),
+    ("Xbox", "AgeEmpiresIVAnniversaryEdition", "Age of Empires IV: Anniversary Edition"),
+    ("Xbox", "Pentiment", "Pentiment"),
+    ("Xbox", "MinecraftLegends", "Minecraft Legends"),
+    ("Xbox", "AgeMythologyRetold", "Age of Mythology: Retold"),
+    ("Xbox", "AraHistoryUntold", "Ara: History Untold"),
+    ("Xbox", "MicrosoftFlightSimulator2024", "Microsoft Flight Simulator 2024"),
+    ("Xbox", "Avowed", "Avowed"),
+    ("Xbox", "SouthMidnight", "South of Midnight"),
+    ("Xbox", "HellbladeSenuaSSacrifice", "Hellblade: Senua's Sacrifice"),
+    ("Xbox", "GearsWarReloaded", "Gears of War: Reloaded"),
+    ("Xbox", "Keeper", "Keeper"),
+    ("Xbox", "NinjaGaiden4", "Ninja Gaiden 4"),
+    ("Xbox", "OuterWorlds2", "The Outer Worlds 2"),
+    ("Xbox", "Towerborne", "Towerborne"),
+    ("Xbox", "Kiln", "Kiln"),
+    ("Xbox", "ForzaHorizon6", "Forza Horizon 6"),
+    ("Xbox", "HaloCampaignEvolved", "Halo: Campaign Evolved"),
+    ("Xbox", "MinecraftDungeonsII", "Minecraft Dungeons II"),
+    ("Xbox", "GearsWarEDay", "Gears of War: E-Day"),
+    ("Xbox", "ClockworkRevolution", "Clockwork Revolution"),
+    ("Xbox", "Senua", "Senua"),
 ];
 
 /// C# `FamilyManager.FamilyIds`.
-pub static FamilyIds: &[&str] = &["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "Frontier", "Gamebryo", "ID", "IW", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox"];
+pub static FamilyIds: &[&str] = &["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "ID", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox"];
 
 /// C# `FamilyManager.Option` — the selected option.
 pub fn option() -> GlobalOption {
@@ -908,7 +1055,7 @@ mod tests {
 
     #[test]
     fn everyBranchWasExtracted() {
-        assert_eq!(Options.len(), 37);
+        assert_eq!(Options.len(), 39);
     }
 
     #[test]
@@ -949,7 +1096,7 @@ mod tests {
 
     #[test]
     fn theAlternativesRegistrySurvivedExtraction() {
-        assert_eq!(Alternatives.len(), 467);
+        assert_eq!(Alternatives.len(), 596);
         // The ids that resolved the rename question elsewhere.
         let arkane: Vec<&str> = Alternatives.iter()
             .filter(|(f, _, _)| *f == "Arkane").map(|(_, g, _)| *g).collect();

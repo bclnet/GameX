@@ -3,6 +3,10 @@
   "name": "Beamdog",
   "studio": "Beamdog",
   "description": "",
+  "history": [
+    { "date": "2009", "event": "Founded by Trent Oster and Cameron Tofer" },
+    { "date": "", "event": "No sale. Still independent" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Beamdog",
   "samples": [
     "BeamdogFamily.Sample.json"

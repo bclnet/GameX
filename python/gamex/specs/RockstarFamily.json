@@ -3,6 +3,10 @@
   "name": "Rockstar Games",
   "studio": "Rockstar Games",
   "description": "",
+  "history": [
+    { "date": "1998", "event": "Founded as a Take-Two label" },
+    { "date": "", "event": "No later sale. Take-Two already owned it" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/Rockstar_Games",
     "https://en.wikipedia.org/wiki/List_of_video_games_published_by_Rockstar_Games"

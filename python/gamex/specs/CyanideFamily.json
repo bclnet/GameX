@@ -3,6 +3,11 @@
   "name": "Cyanide",
   "studio": "Cyanide",
   "description": "Cyanide Formats",
+  "history": [
+    { "date": "2000", "event": "Founded" },
+    { "date": "2018-05-14", "event": "Bigben Interactive, now Nacon, acquires Cyanide" },
+    { "date": "2026-03", "event": "Cyanide files for insolvency while still owned by Nacon" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Cyanide_(company)",
   "samples": [
     "CyanideFamily.Sample.json"

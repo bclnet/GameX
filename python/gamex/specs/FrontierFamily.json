@@ -3,6 +3,10 @@
   "name": "Frontier Developments",
   "studio": "Frontier Developments",
   "description": "Frontier Games file formats",
+  "history": [
+    { "date": "1994", "event": "Founded by David Braben" },
+    { "date": "", "event": "No controlling sale" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Frontier_Developments",
   "samples": [
     "FrontierFamily.Sample.json"

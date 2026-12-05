@@ -2,6 +2,12 @@
   "id": "Lucas",
   "name": "Lucas Arts",
   "studio": "Lucas Arts",
+  "history": [
+    { "date": "1982", "event": "Founded as Lucasfilm Games" },
+    { "date": "1990", "event": "Renamed LucasArts" },
+    { "date": "2012-10-30", "event": "Disney acquires Lucasfilm" },
+    { "date": "2013-04", "event": "Disney closes LucasArts as a developer and keeps the name for licensing" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/Lucasfilm_Games",
     "https://en.wikipedia.org/wiki/List_of_LucasArts_games"

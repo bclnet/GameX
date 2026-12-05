@@ -3,6 +3,10 @@
   "name": "HPL Engine",
   "studio": "Frictional Games",
   "description": "Frictional Games file formats",
+  "history": [
+    { "date": "2006", "event": "Founded" },
+    { "date": "", "event": "No sale. Still independent" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Frictional_Games",
   "samples": [
     "FrictionalFamily.Sample.json"

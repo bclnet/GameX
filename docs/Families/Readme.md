@@ -2,7 +2,7 @@ Families
 ===
 Families are the primary grouping mechanism for interacting with the asset services.
 
-Usually file formats center around the game developer or game engine being used, and are modified, instead of replaced, as the studio releases new versions.
+Usually file formats center around the game developer or game engine being used, and are modified, instead of replaced, as the studio releases new versions. The grouping rule, and when a sale moves a studio, is [FamilyRule.md](FamilyRule.md).
 
 The following are the current families:
 

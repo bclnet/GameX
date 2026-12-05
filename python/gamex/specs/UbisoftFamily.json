@@ -3,6 +3,10 @@
   "name": "Ubisoft",
   "studio": "Ubisoft",
   "description": "MonolithTech is a game engine developed by Monolith Productions and comparable with the Quake and Unreal engines",
+  "history": [
+    { "date": "1986", "event": "Founded" },
+    { "date": "", "event": "No controlling sale. Tencent holds a minority stake" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/Ubisoft",
     "https://en.wikipedia.org/wiki/List_of_Ubisoft_games"

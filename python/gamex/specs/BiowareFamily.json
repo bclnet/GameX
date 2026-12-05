@@ -3,6 +3,10 @@
   "name": "BioWare",
   "studio": "BioWare",
   "description": "Infinity, Aurora, Odyssey, Eclipse, Omen, and Hero, plus Unreal and Frostbite",
+  "history": [
+    { "date": "1995", "event": "Founded" },
+    { "date": "2007-10-11", "event": "EA acquires BioWare" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/BioWare",
     "https://en.wikipedia.org/wiki/List_of_BioWare_video_games"

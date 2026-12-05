@@ -3,6 +3,10 @@
   "name": "Nintendo",
   "studio": "Nintendo",
   "description": "",
+  "history": [
+    { "date": "1889", "event": "Founded" },
+    { "date": "", "event": "No sale. Still independent" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Nintendo",
   "samples": [
     "NintendoFamily.Sample.json"

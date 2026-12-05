@@ -3,6 +3,11 @@
   "name": "Origin Systems",
   "studio": "Origin Systems",
   "description": "Origin Systems file formats",
+  "history": [
+    { "date": "1983", "event": "Founded" },
+    { "date": "1992", "event": "EA acquires Origin Systems" },
+    { "date": "2004", "event": "EA closes Origin Systems" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Origin_Systems",
   "samples": [
     "OriginFamily.Sample.json"

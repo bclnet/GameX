@@ -33,10 +33,12 @@
     <ProjectReference Include="..\..\Families\GameX.Epic\GameX.Epic.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Firaxis\GameX.Firaxis.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Frictional\GameX.Frictional.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.FromSoftware\GameX.FromSoftware.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Frontier\GameX.Frontier.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Gamebryo\GameX.Gamebryo.csproj" />
     <ProjectReference Include="..\..\Families\GameX.ID\GameX.ID.csproj" />
     <ProjectReference Include="..\..\Families\GameX.IW\GameX.IW.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Larian\GameX.Larian.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Lucas\GameX.Lucas.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Monolith\GameX.Monolith.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Mythic\GameX.Mythic.csproj" />

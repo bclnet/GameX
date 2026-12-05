@@ -3,6 +3,13 @@
   "name": "Crystal Dynamics",
   "studio": "Crystal Dynamics",
   "description": "Crystal Dynamics games. Gex .pak is a zip and .car is a Mode 2 disc.",
+  "history": [
+    { "date": "1992", "event": "Founded" },
+    { "date": "1998", "event": "Eidos acquires Crystal Dynamics" },
+    { "date": "2009", "event": "Square Enix acquires Eidos" },
+    { "date": "2022-08", "event": "Embracer acquires Crystal Dynamics from Square Enix" },
+    { "date": "2025-05", "event": "Embracer says this group will be renamed Fellowship Entertainment. That rename is a plan, not a completed sale" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/Crystal_Dynamics",
     "https://en.wikipedia.org/wiki/List_of_Crystal_Dynamics_games"

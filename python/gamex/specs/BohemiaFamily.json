@@ -2,6 +2,10 @@
   "id": "Bohemia",
   "name": "Bohemia Interactive",
   "studio": "Bohemia Interactive",
+  "history": [
+    { "date": "1999", "event": "Founded" },
+    { "date": "", "event": "No sale. Still independent" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Bohemia_Interactive",
   "samples": [
     "BohemiaFamily.Sample.json"

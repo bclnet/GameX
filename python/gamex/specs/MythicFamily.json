@@ -3,6 +3,11 @@
   "name": "Mythic Entertainment",
   "studio": "Mythic Entertainment",
   "description": "an American video game developer based in Fairfax, Virginia that was most widely recognized for developing the 2001 massively multiplayer online role-playing.",
+  "history": [
+    { "date": "1995", "event": "Founded" },
+    { "date": "2006-06", "event": "EA acquires Mythic" },
+    { "date": "2014", "event": "EA closes Mythic" }
+  ],
   "url": "https://en.wikipedia.org/wiki/Mythic_Entertainment",
   "samples": [
     "MythicFamily.Sample.json"

@@ -3,6 +3,13 @@
   "name": "Xbox Game Studios",
   "studio": "Xbox Game Studios",
   "description": "Xbox Game Studios is the video game publishing division of Microsoft, responsible for developing and publishing games for Xbox consoles and PC",
+  "history": [
+    { "date": "2000-03", "event": "Microsoft Games is formed from the Games Group" },
+    { "date": "2001", "event": "Renamed Microsoft Game Studios" },
+    { "date": "2011-06", "event": "Renamed Microsoft Studios" },
+    { "date": "2019-02-05", "event": "Renamed Xbox Game Studios" },
+    { "date": "", "event": "Studios that already have a family stay in that family. This list is the Xbox Game Studios catalog, including studios Microsoft bought that do not have their own family" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/Xbox_Game_Studios",
     "https://en.wikipedia.org/wiki/List_of_Xbox_Game_Studios_video_games",
@@ -15,6 +22,2297 @@
     "*": {
       "archiveType": "GameX.Xbox.XboxArchive, GameX.Xbox"
     },
+    "MicrosoftBicycleSeries": {
+      "name": "Microsoft Bicycle Series",
+      "dev": "Random Games, Compulsive Development",
+      "date": "2001-01-01"
+    },
+    "MagicSchoolBusDiscoversFlight": {
+      "name": "Magic School Bus Discovers Flight",
+      "dev": "KnowWonder",
+      "date": "2001-04-24"
+    },
+    "MagicSchoolBusWhalesDolphins": {
+      "name": "Magic School Bus Whales and Dolphins",
+      "dev": "KnowWonder",
+      "date": "2001-04-24"
+    },
+    "MicrosoftTrainSimulator": {
+      "name": "Microsoft Train Simulator",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Train_Simulator",
+      "dev": "Kuju Entertainment",
+      "date": "2001-06-01"
+    },
+    "MechCommander2": {
+      "name": "MechCommander 2",
+      "url": "https://en.wikipedia.org/wiki/MechCommander_2",
+      "dev": "FASA Studio",
+      "date": "2001-07-17"
+    },
+    "MagicSchoolBusVolcanoAdventure": {
+      "name": "Magic School Bus Volcano Adventure",
+      "dev": "KnowWonder",
+      "date": "2001-07-31"
+    },
+    "LinksChampionshipEdition": {
+      "name": "Links: Championship Edition",
+      "dev": "Indie Built",
+      "date": "2001-09-19"
+    },
+    "Links2001": {
+      "name": "Links 2001",
+      "url": "https://en.wikipedia.org/wiki/Links_2001",
+      "dev": "Access Software",
+      "date": "2001-10-01"
+    },
+    "MicrosoftFlightSimulator2002": {
+      "name": "Microsoft Flight Simulator 2002",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Flight_Simulator_2002",
+      "dev": "Microsoft",
+      "date": "2001-11-01"
+    },
+    "BicycleBoardGames": {
+      "name": "Bicycle Board Games",
+      "dev": "Random Games",
+      "date": "2001-11-14"
+    },
+    "BicycleCardGames": {
+      "name": "Bicycle Card Games",
+      "dev": "Compulsive Development",
+      "date": "2001-11-14"
+    },
+    "BicycleCasinoGames": {
+      "name": "Bicycle Casino Games",
+      "dev": "Compulsive Development, Glass Eye Entertainment",
+      "date": "2001-11-14"
+    },
+    "DeadOrAlive3": {
+      "name": "Dead or Alive 3",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_3",
+      "dev": "Team Ninja",
+      "date": "2001-11-15"
+    },
+    "FuzionFrenzy": {
+      "name": "Fuzion Frenzy",
+      "url": "https://en.wikipedia.org/wiki/Fuzion_Frenzy",
+      "dev": "Blitz Games",
+      "date": "2001-11-15"
+    },
+    "NFLFever2002": {
+      "name": "NFL Fever 2002",
+      "url": "https://en.wikipedia.org/wiki/NFL_Fever_2002",
+      "dev": "Microsoft",
+      "date": "2001-11-15"
+    },
+    "ProjectGothamRacing": {
+      "name": "Project Gotham Racing",
+      "url": "https://en.wikipedia.org/wiki/Project_Gotham_Racing_(video_game)",
+      "dev": "Bizarre Creations",
+      "date": "2001-11-15"
+    },
+    "AmpedFreestyleSnowboarding": {
+      "name": "Amped: Freestyle Snowboarding",
+      "url": "https://en.wikipedia.org/wiki/Amped:_Freestyle_Snowboarding",
+      "dev": "Indie Built",
+      "date": "2001-11-20"
+    },
+    "AzurikRisePerathia": {
+      "name": "Azurik: Rise of Perathia",
+      "url": "https://en.wikipedia.org/wiki/Azurik:_Rise_of_Perathia",
+      "dev": "Adrenium Games",
+      "date": "2001-11-28"
+    },
+    "NightcasterDefeatDarkness": {
+      "name": "Nightcaster: Defeat the Darkness",
+      "url": "https://en.wikipedia.org/wiki/NightCaster",
+      "dev": "VR1 Entertainment",
+      "date": "2001-12-26"
+    },
+    "BloodWake": {
+      "name": "Blood Wake",
+      "url": "https://en.wikipedia.org/wiki/Blood_Wake",
+      "dev": "Stormfront Studios",
+      "date": "2001-12-30"
+    },
+    "NBAInsideDrive2002": {
+      "name": "NBA Inside Drive 2002",
+      "dev": "High Voltage Software",
+      "date": "2002-01-01"
+    },
+    "Sneakers": {
+      "name": "Sneakers",
+      "url": "https://en.wikipedia.org/wiki/Sneakers_(2002_video_game)",
+      "dev": "Media.Vision",
+      "date": "2002-02-22"
+    },
+    "RalliSportChallenge": {
+      "name": "RalliSport Challenge",
+      "url": "https://en.wikipedia.org/wiki/RalliSport_Challenge",
+      "dev": "Digital Illusions CE",
+      "date": "2002-03-14"
+    },
+    "DungeonSiege": {
+      "name": "Dungeon Siege",
+      "url": "https://en.wikipedia.org/wiki/Dungeon_Siege",
+      "dev": "Gas Powered Games",
+      "date": "2002-04-05",
+      "files": {
+        "key": [
+          "Steam:39190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 39190"
+        ]
+      }
+    },
+    "MagicSchoolBusExploresWorldAnimals": {
+      "name": "Magic School Bus Explores the World of Animals",
+      "dev": "KnowWonder",
+      "date": "2002-06-15"
+    },
+    "NFLFever2003": {
+      "name": "NFL Fever 2003",
+      "url": "https://en.wikipedia.org/wiki/NFL_Fever_2003",
+      "dev": "Microsoft Game Studios",
+      "date": "2002-08-01"
+    },
+    "BlinxTimeSweeper": {
+      "name": "Blinx: The Time Sweeper",
+      "url": "https://en.wikipedia.org/wiki/Blinx:_The_Time_Sweeper",
+      "dev": "Artoon",
+      "date": "2002-09-08"
+    },
+    "QuantumRedshift": {
+      "name": "Quantum Redshift",
+      "url": "https://en.wikipedia.org/wiki/Quantum_Redshift",
+      "dev": "Curly Monsters",
+      "date": "2002-09-16"
+    },
+    "Links2003": {
+      "name": "Links 2003",
+      "url": "https://en.wikipedia.org/wiki/Links_2003",
+      "dev": "Indie Built",
+      "date": "2002-10-01"
+    },
+    "Whacked": {
+      "name": "Whacked!",
+      "url": "https://en.wikipedia.org/wiki/Whacked!",
+      "dev": "Presto Studios",
+      "date": "2002-10-08"
+    },
+    "NBAInsideDrive2003": {
+      "name": "NBA Inside Drive 2003",
+      "dev": "High Voltage Software",
+      "date": "2002-10-15"
+    },
+    "MicrosoftCombatFlightSimulator3BattleEurope": {
+      "name": "Microsoft Combat Flight Simulator 3: Battle for Europe",
+      "url": "https://en.wikipedia.org/wiki/Combat_Flight_Simulator_3:_Battle_for_Europe",
+      "dev": "Microsoft Game Studios",
+      "date": "2002-10-24"
+    },
+    "AgeMythology": {
+      "name": "Age of Mythology",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Mythology",
+      "dev": "Ensemble Studios",
+      "date": "2002-10-30"
+    },
+    "MechWarrior4Mercenaries": {
+      "name": "MechWarrior 4: Mercenaries",
+      "url": "https://en.wikipedia.org/wiki/MechWarrior_4:_Mercenaries",
+      "dev": "Cyberlore; FASA Studio",
+      "date": "2002-11-08"
+    },
+    "KakutoChojinBackAlleyBrutal": {
+      "name": "Kakuto Chojin: Back Alley Brutal",
+      "url": "https://en.wikipedia.org/wiki/Kakuto_Chojin:_Back_Alley_Brutal",
+      "dev": "Dream Publishing",
+      "date": "2002-11-11"
+    },
+    "MechAssault": {
+      "name": "MechAssault",
+      "url": "https://en.wikipedia.org/wiki/MechAssault",
+      "dev": "Day 1 Studios",
+      "date": "2002-11-15"
+    },
+    "ImpossibleCreatures": {
+      "name": "Impossible Creatures",
+      "url": "https://en.wikipedia.org/wiki/Impossible_Creatures",
+      "dev": "Relic Entertainment",
+      "date": "2003-01-07",
+      "files": {
+        "key": [
+          "Steam:324680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 324680",
+          "Gog:1448280463",
+          "WinReg:GOG.com/Games/1448280463"
+        ]
+      }
+    },
+    "KungFuChaos": {
+      "name": "Kung Fu Chaos",
+      "url": "https://en.wikipedia.org/wiki/Kung_Fu_Chaos",
+      "dev": "Just Add Monsters",
+      "date": "2003-02-25"
+    },
+    "Freelancer": {
+      "name": "Freelancer",
+      "url": "https://en.wikipedia.org/wiki/Freelancer_(video_game)",
+      "dev": "Digital Anvil",
+      "date": "2003-03-04"
+    },
+    "TaoFengFistLotus": {
+      "name": "Tao Feng: Fist of the Lotus",
+      "url": "https://en.wikipedia.org/wiki/Tao_Feng:_Fist_of_the_Lotus",
+      "dev": "Studio Gigante",
+      "date": "2003-03-18"
+    },
+    "NUDENaturalUltimateDigitalExperiment": {
+      "name": "N.U.D.E.@: Natural Ultimate Digital Experiment",
+      "url": "https://en.wikipedia.org/wiki/N.U.D.E.%40_Natural_Ultimate_Digital_Experiment",
+      "dev": "Red Entertainment",
+      "date": "2003-04-24"
+    },
+    "InsidePitch2003": {
+      "name": "Inside Pitch 2003",
+      "dev": "Indie Built",
+      "date": "2003-05-20"
+    },
+    "RiseNations": {
+      "name": "Rise of Nations",
+      "url": "https://en.wikipedia.org/wiki/Rise_of_Nations",
+      "dev": "Big Huge Games",
+      "date": "2003-05-20"
+    },
+    "BruteForce": {
+      "name": "Brute Force",
+      "url": "https://en.wikipedia.org/wiki/Brute_Force_(video_game)",
+      "dev": "Digital Anvil",
+      "date": "2003-05-27"
+    },
+    "MidtownMadness3": {
+      "name": "Midtown Madness 3",
+      "url": "https://en.wikipedia.org/wiki/Midtown_Madness_3",
+      "dev": "Digital Illusions CE",
+      "date": "2003-06-17"
+    },
+    "MicrosoftFlightSimulator2004CenturyFlight": {
+      "name": "Microsoft Flight Simulator 2004: A Century of Flight",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Flight_Simulator_2004:_A_Century_of_Flight",
+      "dev": "Microsoft Game Studios",
+      "date": "2003-07-29"
+    },
+    "NFLFever2004": {
+      "name": "NFL Fever 2004",
+      "url": "https://en.wikipedia.org/wiki/NFL_Fever_2004",
+      "dev": "Microsoft Game Studios",
+      "date": "2003-08-26"
+    },
+    "NBAInsideDrive2004": {
+      "name": "NBA Inside Drive 2004",
+      "url": "https://en.wikipedia.org/wiki/NBA_Inside_Drive_2004",
+      "dev": "High Voltage Software",
+      "date": "2003-09-03"
+    },
+    "VoodooVince": {
+      "name": "Voodoo Vince",
+      "url": "https://en.wikipedia.org/wiki/Voodoo_Vince",
+      "dev": "Beep Industries",
+      "date": "2003-09-22"
+    },
+    "Amped2": {
+      "name": "Amped 2",
+      "url": "https://en.wikipedia.org/wiki/Amped_2",
+      "dev": "Access Software",
+      "date": "2003-10-20"
+    },
+    "CrimsonSkiesHighRoadRevenge": {
+      "name": "Crimson Skies: High Road to Revenge",
+      "url": "https://en.wikipedia.org/wiki/Crimson_Skies:_High_Road_to_Revenge",
+      "dev": "FASA Studio",
+      "date": "2003-10-21"
+    },
+    "GrabbedByGhoulies": {
+      "name": "Grabbed by the Ghoulies",
+      "url": "https://en.wikipedia.org/wiki/Grabbed_by_the_Ghoulies",
+      "dev": "Rare",
+      "date": "2003-10-21"
+    },
+    "XboxMusicMixer": {
+      "name": "Xbox Music Mixer",
+      "url": "https://en.wikipedia.org/wiki/Xbox_Music_Mixer",
+      "dev": "WildTangent Games",
+      "date": "2003-10-27"
+    },
+    "MaximumChase": {
+      "name": "Maximum Chase",
+      "url": "https://en.wikipedia.org/wiki/Maximum_Chase",
+      "dev": "Genki",
+      "date": "2003-11-06"
+    },
+    "Links2004": {
+      "name": "Links 2004",
+      "url": "https://en.wikipedia.org/wiki/Links_2004",
+      "dev": "Indie Built",
+      "date": "2003-11-11"
+    },
+    "ProjectGothamRacing2": {
+      "name": "Project Gotham Racing 2",
+      "url": "https://en.wikipedia.org/wiki/Project_Gotham_Racing_2",
+      "dev": "Bizarre Creations",
+      "date": "2003-11-17"
+    },
+    "Magatama": {
+      "name": "Magatama",
+      "dev": "Microsoft Game Studios Japan",
+      "date": "2003-11-20"
+    },
+    "NHLRivals2004": {
+      "name": "NHL Rivals 2004",
+      "url": "https://en.wikipedia.org/wiki/NHL_Rivals_2004",
+      "dev": "Microsoft Game Studios",
+      "date": "2003-11-20"
+    },
+    "RalliSportChallenge2": {
+      "name": "RalliSport Challenge 2",
+      "url": "https://en.wikipedia.org/wiki/RalliSport_Challenge_2",
+      "dev": "Digital Illusions CE",
+      "date": "2004-05-21"
+    },
+    "OutRun2": {
+      "name": "OutRun 2",
+      "url": "https://en.wikipedia.org/wiki/OutRun_2",
+      "dev": "Sumo Digital",
+      "date": "2004-06-25"
+    },
+    "Sudeki": {
+      "name": "Sudeki",
+      "url": "https://en.wikipedia.org/wiki/Sudeki",
+      "dev": "Climax Studios",
+      "date": "2004-07-20",
+      "files": {
+        "key": [
+          "Steam:233350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 233350",
+          "Gog:1207664353",
+          "WinReg:GOG.com/Games/1207664353"
+        ]
+      }
+    },
+    "Fable": {
+      "name": "Fable",
+      "url": "https://en.wikipedia.org/wiki/Fable_(2004_video_game)",
+      "dev": "Lionhead Studios; Playground Games",
+      "date": "2004-09-14"
+    },
+    "KingdomUnderFireCrusaders": {
+      "name": "Kingdom Under Fire: The Crusaders",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Under_Fire:_The_Crusaders",
+      "dev": "Phantagram",
+      "date": "2004-10-12",
+      "files": {
+        "key": [
+          "Steam:1121420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1121420",
+          "Gog:1819647818",
+          "WinReg:GOG.com/Games/1819647818"
+        ]
+      }
+    },
+    "Blinx2MastersTimeSpace": {
+      "name": "Blinx 2: Masters of Time and Space",
+      "url": "https://en.wikipedia.org/wiki/Blinx_2:_Masters_of_Time_and_Space",
+      "dev": "Artoon",
+      "date": "2004-11-18"
+    },
+    "MechAssault2LoneWolf": {
+      "name": "MechAssault 2: Lone Wolf",
+      "url": "https://en.wikipedia.org/wiki/MechAssault_2:_Lone_Wolf",
+      "dev": "Day 1 Studios",
+      "date": "2004-12-28"
+    },
+    "PhantomDust": {
+      "name": "Phantom Dust",
+      "url": "https://en.wikipedia.org/wiki/Phantom_Dust",
+      "dev": "Microsoft Game Studios Japan; Code Mystics",
+      "date": "2005-03-15"
+    },
+    "ForzaMotorsport": {
+      "name": "Forza Motorsport",
+      "url": "https://en.wikipedia.org/wiki/Forza_Motorsport_(2005_video_game)",
+      "dev": "Turn 10 Studios",
+      "date": "2005-05-03"
+    },
+    "ThinkTanks": {
+      "name": "ThinkTanks",
+      "dev": "Bravetree Productions",
+      "date": "2005-05-09"
+    },
+    "ConkerLiveReloaded": {
+      "name": "Conker: Live & Reloaded",
+      "url": "https://en.wikipedia.org/wiki/Conker:_Live_%26_Reloaded",
+      "dev": "Rare",
+      "date": "2005-06-21"
+    },
+    "DoubleSTELSecondClash": {
+      "name": "Double S.T.E.A.L: The Second Clash",
+      "dev": "Bunkasha Games",
+      "date": "2005-08-04"
+    },
+    "DungeonSiegeII": {
+      "name": "Dungeon Siege II",
+      "url": "https://en.wikipedia.org/wiki/Dungeon_Siege_II",
+      "dev": "Gas Powered Games",
+      "date": "2005-08-16",
+      "files": {
+        "key": [
+          "Steam:39200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 39200"
+        ]
+      }
+    },
+    "FableLostChapters": {
+      "name": "Fable: The Lost Chapters",
+      "dev": "Lionhead Studios",
+      "date": "2005-09-20",
+      "files": {
+        "key": [
+          "Steam:204030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 204030"
+        ]
+      }
+    },
+    "KingdomUnderFireHeroes": {
+      "name": "Kingdom Under Fire: Heroes",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Under_Fire:_Heroes",
+      "dev": "Blueside; Phantagram",
+      "date": "2005-09-20",
+      "files": {
+        "key": [
+          "Steam:1315200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1315200",
+          "Gog:1664426576",
+          "WinReg:GOG.com/Games/1664426576"
+        ]
+      }
+    },
+    "MutantStormReloaded": {
+      "name": "Mutant Storm Reloaded",
+      "url": "https://en.wikipedia.org/wiki/Mutant_Storm_Reloaded",
+      "dev": "PomPom Software",
+      "date": "2005-10-03",
+      "files": {
+        "key": [
+          "Steam:110630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 110630"
+        ]
+      }
+    },
+    "AgeEmpiresIII": {
+      "name": "Age of Empires III",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Empires_III",
+      "dev": "Ensemble Studios",
+      "date": "2005-10-18"
+    },
+    "Hexic": {
+      "name": "Hexic",
+      "url": "https://en.wikipedia.org/wiki/Hexic",
+      "dev": "Carbonated Games",
+      "date": "2005-11-22"
+    },
+    "ProjectGothamRacing3": {
+      "name": "Project Gotham Racing 3",
+      "url": "https://en.wikipedia.org/wiki/Project_Gotham_Racing_3",
+      "dev": "Bizarre Creations",
+      "date": "2005-11-22"
+    },
+    "Kameo": {
+      "name": "Kameo",
+      "url": "https://en.wikipedia.org/wiki/Kameo",
+      "dev": "Rare",
+      "date": "2005-11-22"
+    },
+    "PerfectDarkZero": {
+      "name": "Perfect Dark Zero",
+      "url": "https://en.wikipedia.org/wiki/Perfect_Dark_Zero",
+      "dev": "Rare",
+      "date": "2005-11-22"
+    },
+    "EveryParty": {
+      "name": "Every Party",
+      "url": "https://en.wikipedia.org/wiki/Every_Party",
+      "dev": "Game Republic",
+      "date": "2005-12-10"
+    },
+    "RiseNationsRiseLegends": {
+      "name": "Rise of Nations: Rise of Legends",
+      "url": "https://en.wikipedia.org/wiki/Rise_of_Nations:_Rise_of_Legends",
+      "dev": "Big Huge Games",
+      "date": "2006-05-09"
+    },
+    "N3NinetyNineNights": {
+      "name": "N3: Ninety-Nine Nights",
+      "url": "https://en.wikipedia.org/wiki/Ninety-Nine_Nights",
+      "dev": "Q Entertainment; Phantagram",
+      "date": "2006-08-15"
+    },
+    "TotemBall": {
+      "name": "TotemBall",
+      "url": "https://en.wikipedia.org/wiki/TotemBall",
+      "dev": "Freeverse",
+      "date": "2006-10-04"
+    },
+    "MicrosoftFlightSimulatorX": {
+      "name": "Microsoft Flight Simulator X",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Flight_Simulator_X",
+      "dev": "Aces Game Studio",
+      "date": "2006-10-17"
+    },
+    "GearsWar": {
+      "name": "Gears of War",
+      "url": "https://en.wikipedia.org/wiki/Gears_of_War_(video_game)",
+      "dev": "Epic Games; Psyonix; Epic Games; People Can Fly",
+      "date": "2006-11-07"
+    },
+    "VivaPiAta": {
+      "name": "Viva Piñata",
+      "url": "https://en.wikipedia.org/wiki/Viva_Pi%C3%B1ata_(video_game)",
+      "dev": "Rare; Climax Studios",
+      "date": "2006-11-09"
+    },
+    "BigBumpin": {
+      "name": "Big Bumpin'",
+      "url": "https://en.wikipedia.org/wiki/Big_Bumpin%27",
+      "dev": "Blitz Games",
+      "date": "2006-11-19"
+    },
+    "PocketBikeRacer": {
+      "name": "PocketBike Racer",
+      "url": "https://en.wikipedia.org/wiki/PocketBike_Racer",
+      "dev": "Blitz Games",
+      "date": "2006-11-19"
+    },
+    "SneakKing": {
+      "name": "Sneak King",
+      "url": "https://en.wikipedia.org/wiki/Sneak_King",
+      "dev": "Blitz Games",
+      "date": "2006-11-19"
+    },
+    "SmallArms": {
+      "name": "Small Arms",
+      "url": "https://en.wikipedia.org/wiki/Small_Arms_(video_game)",
+      "dev": "Gastronaut Studios",
+      "date": "2006-11-22"
+    },
+    "FuzionFrenzy2": {
+      "name": "Fuzion Frenzy 2",
+      "url": "https://en.wikipedia.org/wiki/Fuzion_Frenzy_2",
+      "dev": "Hudson Soft",
+      "date": "2007-01-30"
+    },
+    "Crackdown": {
+      "name": "Crackdown",
+      "url": "https://en.wikipedia.org/wiki/Crackdown_(video_game)",
+      "dev": "Realtime Worlds; Denki",
+      "date": "2007-02-20"
+    },
+    "JetpacRefuelled": {
+      "name": "Jetpac Refuelled",
+      "url": "https://en.wikipedia.org/wiki/Jetpac_Refuelled",
+      "dev": "Rare",
+      "date": "2007-03-28"
+    },
+    "EetsChowdown": {
+      "name": "Eets: Chowdown",
+      "dev": "Klei Entertainment",
+      "date": "2007-04-25"
+    },
+    "AegisWing": {
+      "name": "Aegis Wing",
+      "url": "https://en.wikipedia.org/wiki/Aegis_Wing",
+      "dev": "Carbonated Games",
+      "date": "2007-05-16"
+    },
+    "ForzaMotorsport2": {
+      "name": "Forza Motorsport 2",
+      "url": "https://en.wikipedia.org/wiki/Forza_Motorsport_2",
+      "dev": "Turn 10 Studios",
+      "date": "2007-05-29"
+    },
+    "Shadowrun": {
+      "name": "Shadowrun",
+      "url": "https://en.wikipedia.org/wiki/Shadowrun_(2007_video_game)",
+      "dev": "FASA Studio",
+      "date": "2007-05-29"
+    },
+    "TenchuZ": {
+      "name": "Tenchu Z",
+      "url": "https://en.wikipedia.org/wiki/Tenchu_Z",
+      "dev": "K2 LLC",
+      "date": "2007-06-12"
+    },
+    "BandBugs": {
+      "name": "Band of Bugs",
+      "url": "https://en.wikipedia.org/wiki/Band_of_Bugs",
+      "dev": "NinjaBee",
+      "date": "2007-06-20"
+    },
+    "VampireRain": {
+      "name": "Vampire Rain",
+      "url": "https://en.wikipedia.org/wiki/Vampire_Rain",
+      "dev": "Artoon",
+      "date": "2007-07-03"
+    },
+    "ProjectSylpheedArcDeception": {
+      "name": "Project Sylpheed: Arc of Deception",
+      "dev": "Game Arts; SETA",
+      "date": "2007-07-10"
+    },
+    "Marathon2Durandal": {
+      "name": "Marathon 2: Durandal",
+      "url": "https://en.wikipedia.org/wiki/Marathon_2:_Durandal",
+      "dev": "Freeverse",
+      "date": "2007-08-01"
+    },
+    "SpyglassBoardGames": {
+      "name": "Spyglass Board Games",
+      "url": "https://en.wikipedia.org/wiki/Spyglass_Board_Games",
+      "dev": "Freeverse",
+      "date": "2007-08-01"
+    },
+    "Hexic2": {
+      "name": "Hexic 2",
+      "url": "https://en.wikipedia.org/wiki/Hexic_2",
+      "dev": "Carbonated Games",
+      "date": "2007-08-15"
+    },
+    "BlueDragon": {
+      "name": "Blue Dragon",
+      "url": "https://en.wikipedia.org/wiki/Blue_Dragon_(video_game)",
+      "dev": "Mistwalker; Artoon",
+      "date": "2007-08-28"
+    },
+    "ProjectGothamRacing4": {
+      "name": "Project Gotham Racing 4",
+      "url": "https://en.wikipedia.org/wiki/Project_Gotham_Racing_4",
+      "dev": "Bizarre Creations",
+      "date": "2007-10-02"
+    },
+    "TetrisSplash": {
+      "name": "Tetris Splash",
+      "url": "https://en.wikipedia.org/wiki/Tetris_Splash",
+      "dev": "Tetris Online",
+      "date": "2007-10-03"
+    },
+    "Yaris": {
+      "name": "Yaris",
+      "url": "https://en.wikipedia.org/wiki/Yaris_(video_game)",
+      "dev": "Castaway Entertainment",
+      "date": "2007-10-10"
+    },
+    "VivaPiAtaPartyAnimals": {
+      "name": "Viva Piñata: Party Animals",
+      "url": "https://en.wikipedia.org/wiki/Viva_Pi%C3%B1ata:_Party_Animals",
+      "dev": "Krome Studios",
+      "date": "2007-10-30"
+    },
+    "SceneItLightsCameraAction": {
+      "name": "Scene It? Lights, Camera, Action",
+      "url": "https://en.wikipedia.org/wiki/Scene_It%3F_Lights,_Camera,_Action",
+      "dev": "WXP Games",
+      "date": "2007-11-06"
+    },
+    "KingdomUnderFireCircleDoom": {
+      "name": "Kingdom Under Fire: Circle of Doom",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Under_Fire:_Circle_of_Doom",
+      "dev": "Blueside",
+      "date": "2007-12-13"
+    },
+    "RezHD": {
+      "name": "Rez HD",
+      "url": "https://en.wikipedia.org/wiki/Rez_(video_game)",
+      "dev": "Q Entertainment; HexaDrive",
+      "date": "2008-01-30"
+    },
+    "PokerSmash": {
+      "name": "Poker Smash",
+      "url": "https://en.wikipedia.org/wiki/Poker_Smash",
+      "dev": "Void Star Creations",
+      "date": "2008-02-06"
+    },
+    "LostOdyssey": {
+      "name": "Lost Odyssey",
+      "url": "https://en.wikipedia.org/wiki/Lost_Odyssey",
+      "dev": "Mistwalker; Feelplus",
+      "date": "2008-02-12"
+    },
+    "RockyBullwinkle": {
+      "name": "Rocky and Bullwinkle",
+      "url": "https://en.wikipedia.org/wiki/Rocky_and_Bullwinkle_(video_game)",
+      "dev": "Zen Studios",
+      "date": "2008-04-16"
+    },
+    "BukuSudoku": {
+      "name": "Buku Sudoku",
+      "url": "https://en.wikipedia.org/wiki/Buku_Sudoku",
+      "dev": "Absolutist",
+      "date": "2008-05-28"
+    },
+    "GoGoBreakSteady": {
+      "name": "Go! Go! Break Steady",
+      "url": "https://en.wikipedia.org/wiki/Go!_Go!_Break_Steady",
+      "dev": "Little Boy Games",
+      "date": "2008-07-23"
+    },
+    "Braid": {
+      "name": "Braid",
+      "url": "https://en.wikipedia.org/wiki/Braid_(video_game)",
+      "dev": "Number None",
+      "date": "2008-08-06",
+      "files": {
+        "key": [
+          "Steam:26800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 26800",
+          "Gog:1461061433",
+          "WinReg:GOG.com/Games/1461061433"
+        ]
+      }
+    },
+    "FableIIPubGames": {
+      "name": "Fable II: Pub Games",
+      "url": "https://en.wikipedia.org/wiki/Fable_II_Pub_Games",
+      "dev": "Lionhead Studios",
+      "date": "2008-08-13"
+    },
+    "TooHuman": {
+      "name": "Too Human",
+      "url": "https://en.wikipedia.org/wiki/Too_Human",
+      "dev": "Silicon Knights",
+      "date": "2008-08-19"
+    },
+    "VivaPiAtaTroubleParadise": {
+      "name": "Viva Piñata: Trouble in Paradise",
+      "url": "https://en.wikipedia.org/wiki/Viva_Pi%C3%B1ata:_Trouble_in_Paradise",
+      "dev": "Rare",
+      "date": "2008-09-02"
+    },
+    "DominoMaster": {
+      "name": "Domino Master",
+      "url": "https://en.wikipedia.org/wiki/Domino_Master",
+      "dev": "TikGames",
+      "date": "2008-09-17"
+    },
+    "Tinker": {
+      "name": "Tinker",
+      "dev": "Fuel Games",
+      "date": "2008-09-23"
+    },
+    "CrazyMouse": {
+      "name": "Crazy Mouse",
+      "url": "https://en.wikipedia.org/wiki/Crazy_Mouse",
+      "dev": "UltiZen Games",
+      "date": "2008-10-15"
+    },
+    "FableII": {
+      "name": "Fable II",
+      "url": "https://en.wikipedia.org/wiki/Fable_II",
+      "dev": "Lionhead Studios",
+      "date": "2008-10-21"
+    },
+    "SceneItBoxOfficeSmash": {
+      "name": "Scene It? Box Office Smash!",
+      "url": "https://en.wikipedia.org/wiki/Scene_It%3F_Box_Office_Smash",
+      "dev": "Krome Studios; Screenlife",
+      "date": "2008-10-28"
+    },
+    "GearsWar2": {
+      "name": "Gears of War 2",
+      "url": "https://en.wikipedia.org/wiki/Gears_of_War_2",
+      "dev": "Epic Games; People Can Fly",
+      "date": "2008-11-07"
+    },
+    "BanjoKazooieNutsBolts": {
+      "name": "Banjo-Kazooie: Nuts & Bolts",
+      "url": "https://en.wikipedia.org/wiki/Banjo-Kazooie:_Nuts_%26_Bolts",
+      "dev": "Rare",
+      "date": "2008-11-11"
+    },
+    "Lips": {
+      "name": "Lips",
+      "url": "https://en.wikipedia.org/wiki/Lips_(video_game)",
+      "dev": "Inis Corporation",
+      "date": "2008-11-18"
+    },
+    "KingdomKeflings": {
+      "name": "A Kingdom for Keflings",
+      "url": "https://en.wikipedia.org/wiki/A_Kingdom_for_Keflings",
+      "dev": "NinjaBee",
+      "date": "2008-11-19",
+      "files": {
+        "key": [
+          "Steam:202050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 202050"
+        ]
+      }
+    },
+    "BanjoKazooie": {
+      "name": "Banjo-Kazooie",
+      "url": "https://en.wikipedia.org/wiki/Banjo-Kazooie_(video_game)",
+      "dev": "4J Studios",
+      "date": "2008-12-03"
+    },
+    "DoritosDashDestruction": {
+      "name": "Doritos: Dash of Destruction",
+      "dev": "NinjaBee",
+      "date": "2008-12-17"
+    },
+    "InterpolTrailDrChaos": {
+      "name": "Interpol: The Trail of Dr. Chaos",
+      "url": "https://en.wikipedia.org/wiki/Interpol:_The_Trail_of_Dr._Chaos",
+      "dev": "TikGames",
+      "date": "2009-01-07"
+    },
+    "FunTownMahjong": {
+      "name": "FunTown Mahjong",
+      "url": "https://en.wikipedia.org/wiki/FunTown_Mahjong",
+      "dev": "FunTown World",
+      "date": "2009-01-28"
+    },
+    "MinesweeperFlags": {
+      "name": "Minesweeper Flags",
+      "dev": "TikGames",
+      "date": "2009-02-11"
+    },
+    "DeathTank": {
+      "name": "Death Tank",
+      "url": "https://en.wikipedia.org/wiki/Death_Tank",
+      "dev": "Snowblind Studios",
+      "date": "2009-02-18",
+      "files": {
+        "key": [
+          "Steam:43800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 43800"
+        ]
+      }
+    },
+    "HaloWars": {
+      "name": "Halo Wars",
+      "url": "https://en.wikipedia.org/wiki/Halo_Wars",
+      "dev": "Ensemble Studios",
+      "date": "2009-03-03"
+    },
+    "GerbilPhysics": {
+      "name": "Gerbil Physics",
+      "url": "https://en.wikipedia.org/wiki/Gerbil_Physics",
+      "dev": "Pencel Games",
+      "date": "2009-03-14"
+    },
+    "UnoRush": {
+      "name": "Uno Rush",
+      "url": "https://en.wikipedia.org/wiki/Uno_Rush",
+      "dev": "Carbonated Games",
+      "date": "2009-03-25"
+    },
+    "TiQal": {
+      "name": "TiQal",
+      "url": "https://en.wikipedia.org/wiki/TiQal",
+      "dev": "Slapdash Games",
+      "date": "2009-03-26"
+    },
+    "DishwasherDeadSamurai": {
+      "name": "The Dishwasher: Dead Samurai",
+      "url": "https://en.wikipedia.org/wiki/The_Dishwasher:_Dead_Samurai",
+      "dev": "Ska Studios",
+      "date": "2009-04-01"
+    },
+    "BanjoTooie": {
+      "name": "Banjo-Tooie",
+      "url": "https://en.wikipedia.org/wiki/Banjo-Tooie",
+      "dev": "4J Studios",
+      "date": "2009-04-29"
+    },
+    "WitsWagers": {
+      "name": "Wits and Wagers",
+      "url": "https://en.wikipedia.org/wiki/Wits_and_Wagers_(video_game)",
+      "dev": "Hidden Path Entertainment",
+      "date": "2009-05-07"
+    },
+    "BlazingBirds": {
+      "name": "Blazing Birds",
+      "dev": "Vector 2 Games",
+      "date": "2009-05-20"
+    },
+    "TrialsHD": {
+      "name": "Trials HD",
+      "url": "https://en.wikipedia.org/wiki/Trials_HD",
+      "dev": "RedLynx",
+      "date": "2009-08-12"
+    },
+    "ShadowComplex": {
+      "name": "Shadow Complex",
+      "url": "https://en.wikipedia.org/wiki/Shadow_Complex",
+      "dev": "Chair Entertainment",
+      "date": "2009-08-19"
+    },
+    "SouthParkLetSGoTowerDefensePlay": {
+      "name": "South Park: Let's Go Tower Defense Play!",
+      "url": "https://en.wikipedia.org/wiki/South_Park_Let%27s_Go_Tower_Defense_Play!",
+      "dev": "Doublesix",
+      "date": "2009-10-07"
+    },
+    "LipsNumberOneHits": {
+      "name": "Lips: Number One Hits",
+      "url": "https://en.wikipedia.org/wiki/Lips:_Number_One_Hits",
+      "dev": "Inis Corporation",
+      "date": "2009-10-20"
+    },
+    "TowerBloxxDeluxe3D": {
+      "name": "Tower Bloxx Deluxe 3D",
+      "dev": "Digital Chocolate",
+      "date": "2009-10-21"
+    },
+    "ForzaMotorsport3": {
+      "name": "Forza Motorsport 3",
+      "url": "https://en.wikipedia.org/wiki/Forza_Motorsport_3",
+      "dev": "Turn 10 Studios",
+      "date": "2009-10-27"
+    },
+    "LipsDeutschePartyknaller": {
+      "name": "Lips: Deutsche Partyknaller",
+      "dev": "Inis Corporation",
+      "date": "2009-10-30"
+    },
+    "LipsCantaEnEspaOl": {
+      "name": "Lips: Canta en Español",
+      "url": "https://en.wikipedia.org/wiki/Lips:_Canta_en_Espa%C3%B1ol",
+      "dev": "Inis Corporation",
+      "date": "2009-11-13"
+    },
+    "N1Vs100": {
+      "name": "1 vs. 100",
+      "url": "https://en.wikipedia.org/wiki/1_vs._100_(2009_video_game)",
+      "dev": "Microsoft Game Studios",
+      "date": "2009-11-19"
+    },
+    "MahjongTalesAncientWisdom": {
+      "name": "Mahjong Tales: Ancient Wisdom",
+      "url": "https://en.wikipedia.org/wiki/Mahjong_Tales:_Ancient_Wisdom",
+      "dev": "Creat Studios",
+      "date": "2010-02-22"
+    },
+    "LipsPartyClassics": {
+      "name": "Lips: Party Classics",
+      "url": "https://en.wikipedia.org/wiki/Lips:_Party_Classics",
+      "dev": "Inis Corporation",
+      "date": "2010-03-02"
+    },
+    "ToySoldiers": {
+      "name": "Toy Soldiers",
+      "url": "https://en.wikipedia.org/wiki/Toy_Soldiers_(video_game)",
+      "dev": "Signal Studios",
+      "date": "2010-03-03",
+      "files": {
+        "key": [
+          "Steam:98300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 98300"
+        ]
+      }
+    },
+    "ScrapMetal": {
+      "name": "Scrap Metal",
+      "url": "https://en.wikipedia.org/wiki/Scrap_Metal_(video_game)",
+      "dev": "Slick Entertainment",
+      "date": "2010-03-10"
+    },
+    "GameRoom": {
+      "name": "Game Room",
+      "url": "https://en.wikipedia.org/wiki/Game_Room",
+      "dev": "Krome Studios",
+      "date": "2010-03-24"
+    },
+    "LipsILove80s": {
+      "name": "Lips: I Love the 80s",
+      "url": "https://en.wikipedia.org/wiki/Lips:_I_Love_the_80%27s",
+      "dev": "Inis Corporation",
+      "date": "2010-04-02"
+    },
+    "AlanWake": {
+      "name": "Alan Wake",
+      "url": "https://en.wikipedia.org/wiki/Alan_Wake",
+      "dev": "Remedy Entertainment",
+      "date": "2010-05-18",
+      "files": {
+        "key": [
+          "Steam:108710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 108710",
+          "Gog:1207659037",
+          "WinReg:GOG.com/Games/1207659037"
+        ]
+      }
+    },
+    "Aqua": {
+      "name": "Aqua",
+      "url": "https://en.wikipedia.org/wiki/Aqua_(video_game)",
+      "dev": "Games Distillery",
+      "date": "2010-05-19"
+    },
+    "SnoopyFlyingAce": {
+      "name": "Snoopy Flying Ace",
+      "url": "https://en.wikipedia.org/wiki/Snoopy_Flying_Ace",
+      "dev": "WildWorks",
+      "date": "2010-06-12",
+      "files": {
+        "key": [
+          "Steam:94100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 94100"
+        ]
+      }
+    },
+    "SpaceArk": {
+      "name": "Space Ark",
+      "url": "https://en.wikipedia.org/wiki/Space_Ark",
+      "dev": "Strawdog Studios",
+      "date": "2010-06-16"
+    },
+    "AncientsOoga": {
+      "name": "Ancients of Ooga",
+      "url": "https://en.wikipedia.org/wiki/Ancients_of_Ooga",
+      "dev": "NinjaBee",
+      "date": "2010-06-30",
+      "files": {
+        "key": [
+          "Steam:91810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 91810"
+        ]
+      }
+    },
+    "Crackdown2": {
+      "name": "Crackdown 2",
+      "url": "https://en.wikipedia.org/wiki/Crackdown_2",
+      "dev": "Ruffian Games",
+      "date": "2010-07-06"
+    },
+    "Limbo": {
+      "name": "Limbo",
+      "url": "https://en.wikipedia.org/wiki/Limbo_(video_game)",
+      "dev": "Playdead",
+      "date": "2010-07-21"
+    },
+    "MondayNightCombat": {
+      "name": "Monday Night Combat",
+      "url": "https://en.wikipedia.org/wiki/Monday_Night_Combat",
+      "dev": "Uber Entertainment",
+      "date": "2010-08-11"
+    },
+    "Hydrophobia": {
+      "name": "Hydrophobia",
+      "url": "https://en.wikipedia.org/wiki/Hydrophobia_(video_game)",
+      "dev": "Dark Energy Digital",
+      "date": "2010-09-29"
+    },
+    "ComicJumper": {
+      "name": "Comic Jumper",
+      "url": "https://en.wikipedia.org/wiki/Comic_Jumper:_The_Adventures_of_Captain_Smiley",
+      "dev": "Twisted Pixel Games",
+      "date": "2010-10-06"
+    },
+    "RocketRiot": {
+      "name": "Rocket Riot",
+      "url": "https://en.wikipedia.org/wiki/Rocket_Riot",
+      "dev": "Codeglue",
+      "date": "2010-10-21",
+      "files": {
+        "key": [
+          "Steam:460190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 460190"
+        ]
+      }
+    },
+    "FableIII": {
+      "name": "Fable III",
+      "url": "https://en.wikipedia.org/wiki/Fable_III",
+      "dev": "Lionhead Studios",
+      "date": "2010-10-26",
+      "files": {
+        "key": [
+          "Steam:105400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 105400"
+        ]
+      }
+    },
+    "PinballFX2": {
+      "name": "Pinball FX2",
+      "url": "https://en.wikipedia.org/wiki/Pinball_FX_2",
+      "dev": "Zen Studios",
+      "date": "2010-10-27",
+      "files": {
+        "key": [
+          "Steam:226980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 226980"
+        ]
+      }
+    },
+    "KinectAdventures": {
+      "name": "Kinect Adventures!",
+      "url": "https://en.wikipedia.org/wiki/Kinect_Adventures!",
+      "dev": "Iron Galaxy Studios; Smoking Gun Interactive",
+      "date": "2010-11-04"
+    },
+    "KinectJoyRide": {
+      "name": "Kinect Joy Ride",
+      "url": "https://en.wikipedia.org/wiki/Kinect_Joy_Ride",
+      "dev": "BigPark",
+      "date": "2010-11-04"
+    },
+    "KinectSports": {
+      "name": "Kinect Sports",
+      "url": "https://en.wikipedia.org/wiki/Kinect_Sports",
+      "dev": "Rare",
+      "date": "2010-11-04"
+    },
+    "Ilomilo": {
+      "name": "Ilomilo",
+      "url": "https://en.wikipedia.org/wiki/Ilomilo",
+      "dev": "SouthEnd Interactive",
+      "date": "2010-11-08"
+    },
+    "DoritosCrashCourse": {
+      "name": "Doritos Crash Course",
+      "url": "https://en.wikipedia.org/wiki/Doritos_Crash_Course",
+      "dev": "Behaviour Interactive Chile",
+      "date": "2010-12-08"
+    },
+    "DoritosCrashCourseGo": {
+      "name": "Doritos Crash Course Go!",
+      "dev": "Behaviour Interactive Chile",
+      "date": "2010-12-08"
+    },
+    "HarmsWay": {
+      "name": "Harms Way",
+      "url": "https://en.wikipedia.org/wiki/Harms_Way_(video_game)",
+      "dev": "Bongfish",
+      "date": "2010-12-08"
+    },
+    "WorldKeflings": {
+      "name": "A World of Keflings",
+      "url": "https://en.wikipedia.org/wiki/A_World_of_Keflings",
+      "dev": "NinjaBee",
+      "date": "2010-12-22",
+      "files": {
+        "key": [
+          "Steam:3238580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3238580"
+        ]
+      }
+    },
+    "Raskulls": {
+      "name": "Raskulls",
+      "url": "https://en.wikipedia.org/wiki/Raskulls",
+      "dev": "Halfbrick Studios",
+      "date": "2010-12-29"
+    },
+    "IBlastMoki": {
+      "name": "iBlast Moki",
+      "url": "https://en.wikipedia.org/wiki/iBlast_Moki",
+      "dev": "Godzilab",
+      "date": "2011-01-01"
+    },
+    "Zombies": {
+      "name": "Zombies",
+      "url": "https://en.wikipedia.org/wiki/Zombies_(video_game)",
+      "dev": "Babaroga",
+      "date": "2011-01-12"
+    },
+    "IDigIt": {
+      "name": "I Dig It",
+      "dev": "InMotion Software",
+      "date": "2011-01-15"
+    },
+    "Torchlight": {
+      "name": "Torchlight",
+      "url": "https://en.wikipedia.org/wiki/Torchlight",
+      "dev": "Runic Games",
+      "date": "2011-03-09",
+      "files": {
+        "key": [
+          "Gog:1207659069",
+          "WinReg:GOG.com/Games/1207659069"
+        ]
+      }
+    },
+    "FullHousePoker": {
+      "name": "Full House Poker",
+      "url": "https://en.wikipedia.org/wiki/Full_House_Poker",
+      "dev": "Krome Studios",
+      "date": "2011-03-16"
+    },
+    "HarborMaster": {
+      "name": "Harbor Master",
+      "dev": "Imangi Studios",
+      "date": "2011-03-19"
+    },
+    "FableCoinGolf": {
+      "name": "Fable: Coin Golf",
+      "dev": "Ideaworks Game Studio; Lionhead Studios",
+      "date": "2011-03-30"
+    },
+    "IslandsWakfu": {
+      "name": "Islands of Wakfu",
+      "url": "https://en.wikipedia.org/wiki/Islands_of_Wakfu",
+      "dev": "Ankama",
+      "date": "2011-03-30"
+    },
+    "Wordament": {
+      "name": "Wordament",
+      "dev": "You vs. the Internet",
+      "date": "2011-04-01"
+    },
+    "DishwasherVampireSmile": {
+      "name": "The Dishwasher: Vampire Smile",
+      "url": "https://en.wikipedia.org/wiki/The_Dishwasher:_Vampire_Smile",
+      "dev": "Ska Studios",
+      "date": "2011-04-06",
+      "files": {
+        "key": [
+          "Steam:268990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 268990"
+        ]
+      }
+    },
+    "GeoDefense": {
+      "name": "GeoDefense",
+      "url": "https://en.wikipedia.org/wiki/GeoDefense",
+      "dev": "Critical Thought Games",
+      "date": "2011-05-01"
+    },
+    "AngryBirds": {
+      "name": "Angry Birds",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_(video_game)",
+      "dev": "Innogiant",
+      "date": "2011-05-27"
+    },
+    "KinectFunLabsBobbleHead": {
+      "name": "Kinect Fun Labs: Bobble Head",
+      "dev": "Good Science Studio",
+      "date": "2011-06-06"
+    },
+    "KinectFunLabsBuildBuddy": {
+      "name": "Kinect Fun Labs: Build a Buddy",
+      "dev": "Good Science Studio",
+      "date": "2011-06-06"
+    },
+    "KinectFunLabsKinectGooglyEyes": {
+      "name": "Kinect Fun Labs: Kinect Googly Eyes",
+      "dev": "Smoking Gun Interactive",
+      "date": "2011-06-06"
+    },
+    "KinectFunLabsKinectMe": {
+      "name": "Kinect Fun Labs: Kinect Me",
+      "dev": "Smoking Gun Interactive",
+      "date": "2011-06-06"
+    },
+    "IronBrigade": {
+      "name": "Iron Brigade",
+      "url": "https://en.wikipedia.org/wiki/Iron_Brigade_(video_game)",
+      "dev": "Double Fine Productions; Other Ocean Interactive",
+      "date": "2011-06-22",
+      "files": {
+        "key": [
+          "Steam:115120",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 115120"
+        ]
+      }
+    },
+    "HalfMinuteHeroSuperMegaNeoClimax": {
+      "name": "Half-Minute Hero: Super Mega Neo Climax",
+      "dev": "Marvelous Entertainment",
+      "date": "2011-06-29"
+    },
+    "BeardsBeaks": {
+      "name": "Beards & Beaks",
+      "dev": "Microsoft Game Studios",
+      "date": "2011-07-13"
+    },
+    "MsSplosionMan": {
+      "name": "Ms. Splosion Man",
+      "url": "https://en.wikipedia.org/wiki/Ms._Splosion_Man",
+      "dev": "Twisted Pixel Games; Iron Galaxy Studios; Panic Button",
+      "date": "2011-07-13",
+      "files": {
+        "key": [
+          "Steam:105420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 105420"
+        ]
+      }
+    },
+    "KinectFunLabsAvatarKinect": {
+      "name": "Kinect Fun Labs: Avatar Kinect",
+      "dev": "Good Science Studio",
+      "date": "2011-07-25"
+    },
+    "KinectFunLabsKinectSparkler": {
+      "name": "Kinect Fun Labs: Kinect Sparkler",
+      "dev": "Smoking Gun Interactive",
+      "date": "2011-07-28"
+    },
+    "InsanelyTwistedShadowPlanet": {
+      "name": "Insanely Twisted Shadow Planet",
+      "url": "https://en.wikipedia.org/wiki/Insanely_Twisted_Shadow_Planet",
+      "dev": "Fuelcell",
+      "date": "2011-08-03",
+      "files": {
+        "key": [
+          "Steam:205730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 205730"
+        ]
+      }
+    },
+    "FruitNinjaKinect": {
+      "name": "Fruit Ninja Kinect",
+      "dev": "Halfbrick Studios",
+      "date": "2011-08-10"
+    },
+    "AgeEmpiresOnline": {
+      "name": "Age of Empires Online",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Empires_Online",
+      "dev": "Gas Powered Games; Robot Entertainment",
+      "date": "2011-08-16",
+      "files": {
+        "key": [
+          "Steam:105430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 105430"
+        ]
+      }
+    },
+    "ToySoldiersColdWar": {
+      "name": "Toy Soldiers: Cold War",
+      "url": "https://en.wikipedia.org/wiki/Toy_Soldiers:_Cold_War",
+      "dev": "Signal Studios",
+      "date": "2011-08-17",
+      "files": {
+        "key": [
+          "Steam:216230",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 216230"
+        ]
+      }
+    },
+    "KinectFunLabsAirBand": {
+      "name": "Kinect Fun Labs: Air Band",
+      "dev": "Relentless Software",
+      "date": "2011-08-22"
+    },
+    "CrimsonAlliance": {
+      "name": "Crimson Alliance",
+      "url": "https://en.wikipedia.org/wiki/Crimson_Alliance",
+      "dev": "Certain Affinity",
+      "date": "2011-09-07"
+    },
+    "Gunstringer": {
+      "name": "The Gunstringer",
+      "url": "https://en.wikipedia.org/wiki/The_Gunstringer",
+      "dev": "Twisted Pixel Games",
+      "date": "2011-09-13"
+    },
+    "RadiantSilvergun": {
+      "name": "Radiant Silvergun",
+      "url": "https://en.wikipedia.org/wiki/Radiant_Silvergun",
+      "dev": "Treasure",
+      "date": "2011-09-14",
+      "files": {
+        "key": [
+          "Steam:2450820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2450820"
+        ]
+      }
+    },
+    "GearsWar3": {
+      "name": "Gears of War 3",
+      "url": "https://en.wikipedia.org/wiki/Gears_of_War_3",
+      "dev": "Epic Games; People Can Fly",
+      "date": "2011-09-20"
+    },
+    "CroMagRally": {
+      "name": "Cro-Mag Rally",
+      "url": "https://en.wikipedia.org/wiki/Cro-Mag_Rally",
+      "dev": "Citizen12",
+      "date": "2011-09-23"
+    },
+    "KinectFunLabsMutationStation": {
+      "name": "Kinect Fun Labs: Mutation Station",
+      "dev": "Relentless Software",
+      "date": "2011-09-26"
+    },
+    "WormsUltimateMayhem": {
+      "name": "Worms: Ultimate Mayhem",
+      "url": "https://en.wikipedia.org/wiki/Worms_Ultimate_Mayhem",
+      "dev": "Team17",
+      "date": "2011-09-28",
+      "files": {
+        "key": [
+          "Steam:70600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 70600"
+        ]
+      }
+    },
+    "OrcsMustDie": {
+      "name": "Orcs Must Die!",
+      "url": "https://en.wikipedia.org/wiki/Orcs_Must_Die!",
+      "dev": "Robot Entertainment",
+      "date": "2011-10-05",
+      "files": {
+        "key": [
+          "Steam:102600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 102600"
+        ]
+      }
+    },
+    "ForzaMotorsport4": {
+      "name": "Forza Motorsport 4",
+      "url": "https://en.wikipedia.org/wiki/Forza_Motorsport_4",
+      "dev": "Turn 10 Studios",
+      "date": "2011-10-11"
+    },
+    "FusionSentient": {
+      "name": "Fusion: Sentient",
+      "dev": "Wahoo Studios",
+      "date": "2011-10-12"
+    },
+    "KinectFunLabsMusicalFeet": {
+      "name": "Kinect Fun Labs: Musical Feet",
+      "dev": "Smoking Gun Interactive",
+      "date": "2011-10-24"
+    },
+    "KinectSportsSeasonTwo": {
+      "name": "Kinect Sports: Season Two",
+      "url": "https://en.wikipedia.org/wiki/Kinect_Sports:_Season_Two",
+      "dev": "Rare; BigPark",
+      "date": "2011-10-25"
+    },
+    "FarmFrenzy2": {
+      "name": "Farm Frenzy 2",
+      "dev": "Alawar Entertainment",
+      "date": "2011-11-01",
+      "files": {
+        "key": [
+          "Steam:38130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 38130"
+        ]
+      }
+    },
+    "FusionGenesis": {
+      "name": "Fusion: Genesis",
+      "dev": "Starfire Studios",
+      "date": "2011-11-09"
+    },
+    "HaloCombatEvolvedAnniversary": {
+      "name": "Halo: Combat Evolved Anniversary",
+      "url": "https://en.wikipedia.org/wiki/Halo:_Combat_Evolved_Anniversary",
+      "dev": "343 Industries; Saber Interactive",
+      "date": "2011-11-15"
+    },
+    "MiniSquadron": {
+      "name": "MiniSquadron",
+      "url": "https://en.wikipedia.org/wiki/MiniSquadron",
+      "dev": "Supermono Studios",
+      "date": "2011-11-19"
+    },
+    "KinectFunLabsBattleStuff": {
+      "name": "Kinect Fun Labs: Battle Stuff",
+      "dev": "Smoking Gun Interactive",
+      "date": "2011-11-28"
+    },
+    "ZombiesPhone": {
+      "name": "Zombies (On the Phone)",
+      "dev": "Ska Studios",
+      "date": "2011-11-29"
+    },
+    "Haunt": {
+      "name": "Haunt",
+      "url": "https://en.wikipedia.org/wiki/Haunt_(video_game)",
+      "dev": "NanaOn-Sha",
+      "date": "2012-01-18"
+    },
+    "BurnRope": {
+      "name": "Burn the Rope",
+      "dev": "Big Blue Bubble",
+      "date": "2012-01-27"
+    },
+    "DoubleFineHappyActionTheater": {
+      "name": "Double Fine Happy Action Theater",
+      "url": "https://en.wikipedia.org/wiki/Double_Fine_Happy_Action_Theater",
+      "dev": "Double Fine Productions",
+      "date": "2012-02-01"
+    },
+    "KinectFunLabsJunkFu": {
+      "name": "Kinect Fun Labs: Junk Fu",
+      "dev": "Wahoo Studios",
+      "date": "2012-02-20"
+    },
+    "AlanWakeSAmericanNightmare": {
+      "name": "Alan Wake's American Nightmare",
+      "url": "https://en.wikipedia.org/wiki/Alan_Wake%27s_American_Nightmare",
+      "dev": "Remedy Entertainment",
+      "date": "2012-02-22",
+      "files": {
+        "key": [
+          "Steam:202750",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 202750",
+          "Gog:1207659038",
+          "WinReg:GOG.com/Games/1207659038"
+        ]
+      }
+    },
+    "KinectRushDisneyPixarAdventure": {
+      "name": "Kinect Rush: A Disney Pixar Adventure",
+      "dev": "Asobo Studio",
+      "date": "2012-03-20"
+    },
+    "SineMora": {
+      "name": "Sine Mora",
+      "url": "https://en.wikipedia.org/wiki/Sine_Mora",
+      "dev": "Digital Reality",
+      "date": "2012-03-21",
+      "files": {
+        "key": [
+          "Steam:207040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 207040"
+        ]
+      }
+    },
+    "KinectFunLabsIAmSuper": {
+      "name": "Kinect Fun Labs: I Am Super!",
+      "dev": "Smoking Gun Interactive",
+      "date": "2012-03-26"
+    },
+    "SouthParkTenormanSRevenge": {
+      "name": "South Park: Tenorman's Revenge",
+      "url": "https://en.wikipedia.org/wiki/South_Park:_Tenorman%27s_Revenge",
+      "dev": "Other Ocean Interactive",
+      "date": "2012-03-30"
+    },
+    "MicrosoftFlight": {
+      "name": "Microsoft Flight",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Flight",
+      "dev": "Microsoft Game Studios Vancouver",
+      "date": "2012-04-03",
+      "files": {
+        "key": [
+          "Steam:203850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 203850"
+        ]
+      }
+    },
+    "DiabolicalPitch": {
+      "name": "Diabolical Pitch",
+      "url": "https://en.wikipedia.org/wiki/Diabolical_Pitch",
+      "dev": "Grasshopper Manufacture",
+      "date": "2012-04-04"
+    },
+    "AnomalyWarzoneEarth": {
+      "name": "Anomaly: Warzone Earth",
+      "url": "https://en.wikipedia.org/wiki/Anomaly:_Warzone_Earth",
+      "dev": "11 Bit Studios",
+      "date": "2012-04-06",
+      "files": {
+        "key": [
+          "Steam:91200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 91200",
+          "Gog:1207659035",
+          "WinReg:GOG.com/Games/1207659035"
+        ]
+      }
+    },
+    "KinectRushSnapshot": {
+      "name": "Kinect Rush: Snapshot",
+      "dev": "Asobo Studio",
+      "date": "2012-04-06"
+    },
+    "Splatters": {
+      "name": "The Splatters",
+      "url": "https://en.wikipedia.org/wiki/The_Splatters",
+      "dev": "SpikySnail",
+      "date": "2012-04-11"
+    },
+    "Fez": {
+      "name": "Fez",
+      "url": "https://en.wikipedia.org/wiki/Fez_(video_game)",
+      "dev": "Polytron",
+      "date": "2012-04-13",
+      "files": {
+        "key": [
+          "Steam:224760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 224760"
+        ]
+      }
+    },
+    "Bloodforge": {
+      "name": "Bloodforge",
+      "url": "https://en.wikipedia.org/wiki/Bloodforge",
+      "dev": "Climax Studios",
+      "date": "2012-04-25"
+    },
+    "FableHeroes": {
+      "name": "Fable Heroes",
+      "url": "https://en.wikipedia.org/wiki/Fable_Heroes",
+      "dev": "Lionhead Studios",
+      "date": "2012-05-02"
+    },
+    "GeoDefenseSwarm": {
+      "name": "GeoDefense Swarm",
+      "url": "https://en.wikipedia.org/wiki/GeoDefense_Swarm",
+      "dev": "Critical Thought Games",
+      "date": "2012-05-07"
+    },
+    "MinecraftXbox360Edition": {
+      "name": "Minecraft: Xbox 360 Edition",
+      "dev": "4J Studios",
+      "date": "2012-05-09"
+    },
+    "DragonSLair": {
+      "name": "Dragon's Lair",
+      "url": "https://en.wikipedia.org/wiki/Dragon%27s_Lair_(1983_video_game)",
+      "dev": "Advanced Microcomputer Systems",
+      "date": "2012-05-18",
+      "files": {
+        "key": [
+          "Steam:227380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 227380"
+        ]
+      }
+    },
+    "JoyRideTurbo": {
+      "name": "Joy Ride Turbo",
+      "url": "https://en.wikipedia.org/wiki/Joy_Ride_Turbo",
+      "dev": "BigPark",
+      "date": "2012-05-23"
+    },
+    "KinectFunLabs5MicroLabChallenge": {
+      "name": "Kinect Fun Labs: 5 Micro Lab Challenge",
+      "dev": "N-Space",
+      "date": "2012-07-02"
+    },
+    "Spelunky": {
+      "name": "Spelunky",
+      "url": "https://en.wikipedia.org/wiki/Spelunky",
+      "dev": "Mossmouth",
+      "date": "2012-07-04",
+      "files": {
+        "key": [
+          "Steam:239350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 239350",
+          "Gog:1207659257",
+          "WinReg:GOG.com/Games/1207659257"
+        ]
+      }
+    },
+    "LodeRunner": {
+      "name": "Lode Runner",
+      "url": "https://en.wikipedia.org/wiki/Lode_Runner",
+      "dev": "Studio Voltz",
+      "date": "2012-07-10"
+    },
+    "KinectFunLabsMarsRoverLanding": {
+      "name": "Kinect Fun Labs: Mars Rover Landing",
+      "dev": "Smoking Gun Interactive",
+      "date": "2012-07-16"
+    },
+    "Wreckateer": {
+      "name": "Wreckateer",
+      "url": "https://en.wikipedia.org/wiki/Wreckateer",
+      "dev": "Iron Galaxy Studios",
+      "date": "2012-07-25"
+    },
+    "Adera": {
+      "name": "Adera",
+      "dev": "HitPoint Studios",
+      "date": "2012-08-01"
+    },
+    "Deadlight": {
+      "name": "Deadlight",
+      "url": "https://en.wikipedia.org/wiki/Deadlight_(video_game)",
+      "dev": "Tequila Works",
+      "date": "2012-08-01"
+    },
+    "DustElysianTail": {
+      "name": "Dust: An Elysian Tail",
+      "url": "https://en.wikipedia.org/wiki/Dust:_An_Elysian_Tail",
+      "dev": "Humble Hearts",
+      "date": "2012-08-15",
+      "files": {
+        "key": [
+          "Steam:236090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 236090",
+          "Gog:1207660094",
+          "WinReg:GOG.com/Games/1207660094"
+        ]
+      }
+    },
+    "Shoot1UP": {
+      "name": "Shoot 1UP",
+      "dev": "Mommy's Best Games",
+      "date": "2012-08-20",
+      "files": {
+        "key": [
+          "Steam:373610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 373610"
+        ]
+      }
+    },
+    "MarkNinja": {
+      "name": "Mark of the Ninja",
+      "url": "https://en.wikipedia.org/wiki/Mark_of_the_Ninja",
+      "dev": "Klei Entertainment",
+      "date": "2012-09-07",
+      "files": {
+        "key": [
+          "Steam:214560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 214560"
+        ]
+      }
+    },
+    "CrimsonDragonSideStory": {
+      "name": "Crimson Dragon: Side Story",
+      "dev": "Grounding",
+      "date": "2012-09-12"
+    },
+    "JoeDanger2Movie": {
+      "name": "Joe Danger 2: The Movie",
+      "url": "https://en.wikipedia.org/wiki/Joe_Danger_2:_The_Movie",
+      "dev": "Hello Games",
+      "date": "2012-09-14",
+      "files": {
+        "key": [
+          "Steam:242110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 242110"
+        ]
+      }
+    },
+    "KinectNatGeoTV": {
+      "name": "Kinect Nat Geo TV",
+      "url": "https://en.wikipedia.org/wiki/Kinect_Nat_Geo_TV",
+      "dev": "Relentless Software; SkyBox Labs",
+      "date": "2012-09-18"
+    },
+    "KinectSesameStreetTV": {
+      "name": "Kinect Sesame Street TV",
+      "url": "https://en.wikipedia.org/wiki/Kinect_Sesame_Street_TV",
+      "dev": "Soho Productions",
+      "date": "2012-09-18"
+    },
+    "RecklessRacingUltimate": {
+      "name": "Reckless Racing: Ultimate",
+      "dev": "Pixelbite",
+      "date": "2012-10-01"
+    },
+    "ContreJour": {
+      "name": "Contre Jour",
+      "url": "https://en.wikipedia.org/wiki/Contre_Jour",
+      "dev": "Clarity Consulting",
+      "date": "2012-10-09"
+    },
+    "FableJourney": {
+      "name": "Fable: The Journey",
+      "url": "https://en.wikipedia.org/wiki/Fable:_The_Journey",
+      "dev": "Lionhead Studios",
+      "date": "2012-10-09"
+    },
+    "HappyWars": {
+      "name": "Happy Wars",
+      "url": "https://en.wikipedia.org/wiki/Happy_Wars",
+      "dev": "Toylogic",
+      "date": "2012-10-12",
+      "files": {
+        "key": [
+          "Steam:246280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 246280"
+        ]
+      }
+    },
+    "ForzaHorizon": {
+      "name": "Forza Horizon",
+      "url": "https://en.wikipedia.org/wiki/Forza_Horizon",
+      "dev": "Playground Games; Turn 10 Studios",
+      "date": "2012-10-23"
+    },
+    "HydroThunderHurricane": {
+      "name": "Hydro Thunder Hurricane",
+      "url": "https://en.wikipedia.org/wiki/Hydro_Thunder_Hurricane",
+      "dev": "Vector Unit",
+      "date": "2012-10-26"
+    },
+    "MicrosoftMahjong": {
+      "name": "Microsoft Mahjong",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Mahjong",
+      "dev": "Arkadium",
+      "date": "2012-10-26"
+    },
+    "MicrosoftMinesweeper": {
+      "name": "Microsoft Minesweeper",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Minesweeper",
+      "dev": "Arkadium",
+      "date": "2012-10-26"
+    },
+    "MicrosoftSolitaireCollection": {
+      "name": "Microsoft Solitaire Collection",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Solitaire_Collection",
+      "dev": "Arkadium; Smoking Gun Interactive",
+      "date": "2012-10-26"
+    },
+    "MicrosoftUltimateWordGames": {
+      "name": "Microsoft Ultimate Word Games",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Ultimate_Word_Games",
+      "dev": "You vs. the Internet; Behaviour Interactive",
+      "date": "2012-10-26"
+    },
+    "NikeKinectTraining": {
+      "name": "Nike+ Kinect Training",
+      "url": "https://en.wikipedia.org/wiki/Nike%2B_Kinect_Training",
+      "dev": "Sumo Digital; Ruffian Games",
+      "date": "2012-11-02"
+    },
+    "Halo4": {
+      "name": "Halo 4",
+      "url": "https://en.wikipedia.org/wiki/Halo_4",
+      "dev": "343 Industries; Certain Affinity; Digital Extremes",
+      "date": "2012-11-06"
+    },
+    "GunstringerDeadManRunning": {
+      "name": "The Gunstringer: Dead Man Running",
+      "dev": "Other Ocean Interactive",
+      "date": "2012-12-14"
+    },
+    "KinectParty": {
+      "name": "Kinect Party",
+      "url": "https://en.wikipedia.org/wiki/Kinect_Party",
+      "dev": "Double Fine Productions",
+      "date": "2012-12-18"
+    },
+    "SkullsShogun": {
+      "name": "Skulls of the Shogun",
+      "url": "https://en.wikipedia.org/wiki/Skulls_of_the_Shogun",
+      "dev": "17-Bit",
+      "date": "2013-01-30",
+      "files": {
+        "key": [
+          "Steam:228960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 228960"
+        ]
+      }
+    },
+    "MonstersLoveCandy": {
+      "name": "Monsters Love Candy",
+      "dev": "Other Ocean Interactive",
+      "date": "2013-02-21"
+    },
+    "GearsWarJudgment": {
+      "name": "Gears of War: Judgment",
+      "url": "https://en.wikipedia.org/wiki/Gears_of_War:_Judgment",
+      "dev": "People Can Fly; Epic Games; Pitbull Studio",
+      "date": "2013-03-19"
+    },
+    "BattleBlockTheater": {
+      "name": "BattleBlock Theater",
+      "url": "https://en.wikipedia.org/wiki/BattleBlock_Theater",
+      "dev": "The Behemoth",
+      "date": "2013-04-03",
+      "files": {
+        "key": [
+          "Steam:238460",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 238460"
+        ]
+      }
+    },
+    "AgeEmpiresIIHDEdition": {
+      "name": "Age of Empires II: HD Edition",
+      "dev": "Hidden Path Entertainment",
+      "date": "2013-04-09"
+    },
+    "MotocrossMadness": {
+      "name": "Motocross Madness",
+      "url": "https://en.wikipedia.org/wiki/Motocross_Madness_(2013_video_game)",
+      "dev": "Bongfish",
+      "date": "2013-04-10"
+    },
+    "DoritosCrashCourse2": {
+      "name": "Doritos Crash Course 2",
+      "dev": "Behaviour Interactive",
+      "date": "2013-05-08"
+    },
+    "HydroThunderGO": {
+      "name": "Hydro Thunder: GO",
+      "dev": "Pixelbite",
+      "date": "2013-05-15"
+    },
+    "CastleStorm": {
+      "name": "CastleStorm",
+      "url": "https://en.wikipedia.org/wiki/CastleStorm",
+      "dev": "Zen Studios",
+      "date": "2013-05-29",
+      "files": {
+        "key": [
+          "Steam:241410",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 241410"
+        ]
+      }
+    },
+    "StateDecay": {
+      "name": "State of Decay",
+      "url": "https://en.wikipedia.org/wiki/State_of_Decay_(video_game)",
+      "dev": "Undead Labs",
+      "date": "2013-06-05",
+      "files": {
+        "key": [
+          "Steam:241540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 241540"
+        ]
+      }
+    },
+    "TYTasmanianTiger": {
+      "name": "TY the Tasmanian Tiger",
+      "dev": "Krome Studios",
+      "date": "2013-06-18",
+      "files": {
+        "key": [
+          "Steam:411960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 411960"
+        ]
+      }
+    },
+    "HaloSpartanAssault": {
+      "name": "Halo: Spartan Assault",
+      "url": "https://en.wikipedia.org/wiki/Halo:_Spartan_Assault",
+      "dev": "343 Industries",
+      "date": "2013-07-18",
+      "files": {
+        "key": [
+          "Steam:277430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 277430"
+        ]
+      }
+    },
+    "CharlieMurder": {
+      "name": "Charlie Murder",
+      "url": "https://en.wikipedia.org/wiki/Charlie_Murder",
+      "dev": "Ska Studios",
+      "date": "2013-08-14",
+      "files": {
+        "key": [
+          "Steam:405290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 405290"
+        ]
+      }
+    },
+    "WorldSeriesPokerFullHousePro": {
+      "name": "World Series of Poker: Full House Pro",
+      "url": "https://en.wikipedia.org/wiki/World_Series_of_Poker:_Full_House_Pro",
+      "dev": "Pipeworks Studios",
+      "date": "2013-09-04"
+    },
+    "AscendHandKul": {
+      "name": "Ascend: Hand of Kul",
+      "url": "https://en.wikipedia.org/wiki/Ascend:_Hand_of_Kul",
+      "dev": "Signal Studios",
+      "date": "2013-09-25",
+      "files": {
+        "key": [
+          "Steam:233630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 233630"
+        ]
+      }
+    },
+    "CrimsonDragon": {
+      "name": "Crimson Dragon",
+      "url": "https://en.wikipedia.org/wiki/Crimson_Dragon",
+      "dev": "Grounding",
+      "date": "2013-11-22"
+    },
+    "ForzaMotorsport5": {
+      "name": "Forza Motorsport 5",
+      "url": "https://en.wikipedia.org/wiki/Forza_Motorsport_5",
+      "dev": "Turn 10 Studios; Playground Games",
+      "date": "2013-11-22"
+    },
+    "KillerInstinct": {
+      "name": "Killer Instinct",
+      "url": "https://en.wikipedia.org/wiki/Killer_Instinct_(2013_video_game)",
+      "dev": "Double Helix Games",
+      "date": "2013-11-22",
+      "files": {
+        "key": [
+          "Steam:577940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 577940"
+        ]
+      }
+    },
+    "LocoCycle": {
+      "name": "LocoCycle",
+      "url": "https://en.wikipedia.org/wiki/LocoCycle",
+      "dev": "Twisted Pixel Games",
+      "date": "2013-11-22",
+      "files": {
+        "key": [
+          "Steam:224040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 224040"
+        ]
+      }
+    },
+    "PowerstarGolf": {
+      "name": "Powerstar Golf",
+      "url": "https://en.wikipedia.org/wiki/Powerstar_Golf",
+      "dev": "Zoë Mode",
+      "date": "2013-11-22"
+    },
+    "XboxFitness": {
+      "name": "Xbox Fitness",
+      "url": "https://en.wikipedia.org/wiki/Xbox_Fitness",
+      "dev": "Sumo Digital",
+      "date": "2013-11-22"
+    },
+    "MinecraftPlayStation3Edition": {
+      "name": "Minecraft: PlayStation 3 Edition",
+      "dev": "4J Studios",
+      "date": "2013-12-17"
+    },
+    "MaxCurseBrotherhood": {
+      "name": "Max: The Curse of Brotherhood",
+      "url": "https://en.wikipedia.org/wiki/Max:_The_Curse_of_Brotherhood",
+      "dev": "Press Play",
+      "date": "2013-12-20",
+      "files": {
+        "key": [
+          "Steam:255390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 255390"
+        ]
+      }
+    },
+    "ColdAlley": {
+      "name": "Cold Alley",
+      "dev": "Atypical Games",
+      "date": "2013-12-27"
+    },
+    "ThroneTogether": {
+      "name": "Throne Together",
+      "dev": "Rogue Rocket Games",
+      "date": "2014-01-03"
+    },
+    "FableAnniversary": {
+      "name": "Fable: Anniversary",
+      "dev": "Lionhead Studios",
+      "date": "2014-02-07",
+      "files": {
+        "key": [
+          "Steam:288470",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 288470"
+        ]
+      }
+    },
+    "WorldTanksXbox360Edition": {
+      "name": "World of Tanks: Xbox 360 Edition",
+      "dev": "Wargaming West",
+      "date": "2014-02-12"
+    },
+    "Warface": {
+      "name": "Warface",
+      "url": "https://en.wikipedia.org/wiki/Warface",
+      "dev": "Crytek Ukraine",
+      "date": "2014-03-26",
+      "files": {
+        "key": [
+          "Steam:3889960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3889960"
+        ]
+      }
+    },
+    "KinectSportsRivals": {
+      "name": "Kinect Sports Rivals",
+      "url": "https://en.wikipedia.org/wiki/Kinect_Sports_Rivals",
+      "dev": "Rare",
+      "date": "2014-04-08"
+    },
+    "WordamentSnapAttack": {
+      "name": "Wordament Snap Attack",
+      "dev": "You vs. the Internet",
+      "date": "2014-05-06"
+    },
+    "AgeMythologyExtendedEdition": {
+      "name": "Age of Mythology: Extended Edition",
+      "dev": "Ensemble Studios",
+      "date": "2014-05-08",
+      "files": {
+        "key": [
+          "Steam:266840",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 266840"
+        ]
+      }
+    },
+    "RiseNationsExtendedEdition": {
+      "name": "Rise of Nations: Extended Edition",
+      "dev": "Big Huge Games; SkyBox Labs",
+      "date": "2014-06-12",
+      "files": {
+        "key": [
+          "Steam:287450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 287450"
+        ]
+      }
+    },
+    "JetCarStunts": {
+      "name": "Jet Car Stunts",
+      "url": "https://en.wikipedia.org/wiki/Jet_Car_Stunts",
+      "dev": "True Axis",
+      "date": "2014-07-11",
+      "files": {
+        "key": [
+          "Steam:274880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 274880"
+        ]
+      }
+    },
+    "MicrosoftJigsaw": {
+      "name": "Microsoft Jigsaw",
+      "dev": "Arkadium",
+      "date": "2014-07-11"
+    },
+    "Magic2015DuelsPlaneswalkers": {
+      "name": "Magic 2015: Duels of the Planeswalkers",
+      "dev": "Stainless Games",
+      "date": "2014-07-16"
+    },
+    "TeenageMutantNinjaTurtlesTrainingLair": {
+      "name": "Teenage Mutant Ninja Turtles: Training Lair",
+      "dev": "Krome Studios",
+      "date": "2014-07-22"
+    },
+    "DanceCentralSpotlight": {
+      "name": "Dance Central Spotlight",
+      "url": "https://en.wikipedia.org/wiki/Dance_Central_Spotlight",
+      "dev": "Harmonix",
+      "date": "2014-09-02"
+    },
+    "MinecraftPlayStation4Edition": {
+      "name": "Minecraft: PlayStation 4 Edition",
+      "dev": "4J Studios",
+      "date": "2014-09-03"
+    },
+    "MinecraftXboxOneEdition": {
+      "name": "Minecraft: Xbox One Edition",
+      "dev": "4J Studios",
+      "date": "2014-09-05"
+    },
+    "AgeEmpiresCastleSiege": {
+      "name": "Age of Empires: Castle Siege",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Empires:_Castle_Siege",
+      "dev": "Smoking Gun Interactive",
+      "date": "2014-09-17"
+    },
+    "ForzaHorizon2": {
+      "name": "Forza Horizon 2",
+      "url": "https://en.wikipedia.org/wiki/Forza_Horizon_2",
+      "dev": "Sumo Digital; Turn 10 Studios",
+      "date": "2014-09-30"
+    },
+    "ProjectSpark": {
+      "name": "Project Spark",
+      "url": "https://en.wikipedia.org/wiki/Project_Spark",
+      "dev": "SkyBox Labs",
+      "date": "2014-10-07"
+    },
+    "MinecraftPlayStationVitaEdition": {
+      "name": "Minecraft: PlayStation Vita Edition",
+      "dev": "4J Studios",
+      "date": "2014-10-14"
+    },
+    "D4DarkDreamsDonTDie": {
+      "name": "D4: Dark Dreams Don't Die",
+      "url": "https://en.wikipedia.org/wiki/D4:_Dark_Dreams_Don%27t_Die",
+      "dev": "Access Games",
+      "date": "2014-10-18",
+      "files": {
+        "key": [
+          "Steam:358090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 358090"
+        ]
+      }
+    },
+    "VoiceCommander": {
+      "name": "Voice Commander",
+      "dev": "Microsoft Foundry Intern Program",
+      "date": "2014-10-22"
+    },
+    "SunsetOverdrive": {
+      "name": "Sunset Overdrive",
+      "url": "https://en.wikipedia.org/wiki/Sunset_Overdrive",
+      "dev": "Insomniac Games; Blind Squirrel Games",
+      "date": "2014-10-28",
+      "files": {
+        "key": [
+          "Steam:847370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 847370"
+        ]
+      }
+    },
+    "HaloMasterChiefCollection": {
+      "name": "Halo: The Master Chief Collection",
+      "url": "https://en.wikipedia.org/wiki/Halo:_The_Master_Chief_Collection",
+      "dev": "343 Industries; Blur Studio; Certain Affinity; Ruffian Games; Saber Interactive; United Front Games; 343 Industries; Ruffian Games; Splash Damage; 343 Industries",
+      "date": "2014-11-11",
+      "files": {
+        "key": [
+          "Steam:976730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 976730"
+        ]
+      }
+    },
+    "MinecraftPocketEdition": {
+      "name": "Minecraft: Pocket Edition",
+      "dev": "Mojang",
+      "date": "2014-12-09"
+    },
+    "Kalimba": {
+      "name": "Kalimba",
+      "url": "https://en.wikipedia.org/wiki/Kalimba_(video_game)",
+      "dev": "Press Play",
+      "date": "2014-12-17",
+      "files": {
+        "key": [
+          "Steam:324140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 324140"
+        ]
+      }
+    },
+    "OriBlindForest": {
+      "name": "Ori and the Blind Forest",
+      "url": "https://en.wikipedia.org/wiki/Ori_and_the_Blind_Forest",
+      "dev": "Moon Studios",
+      "date": "2015-03-11",
+      "files": {
+        "key": [
+          "Steam:261570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 261570"
+        ]
+      }
+    },
+    "ForzaHorizon2PresentsFastFurious": {
+      "name": "Forza Horizon 2 Presents Fast & Furious",
+      "dev": "Sumo Digital",
+      "date": "2015-03-27"
+    },
+    "HaloSpartanStrike": {
+      "name": "Halo: Spartan Strike",
+      "url": "https://en.wikipedia.org/wiki/Halo:_Spartan_Strike",
+      "dev": "343 Industries",
+      "date": "2015-04-16",
+      "files": {
+        "key": [
+          "Steam:324570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 324570"
+        ]
+      }
+    },
+    "StateDecayYearOneSurvivalEdition": {
+      "name": "State of Decay: Year-One Survival Edition",
+      "url": "https://en.wikipedia.org/wiki/State_of_Decay:_Year-One_Survival_Edition",
+      "dev": "Undead Labs",
+      "date": "2015-05-12"
+    },
     "AxiomVerge": {
       "name": "Axiom Verge",
       "url": "https://en.wikipedia.org/wiki/Axiom_Verge",
@@ -25,9 +2323,64 @@
       "files": {
         "key": [
           "Steam:332200",
-          "Local:Axiom Verge"
+          "Local:Axiom Verge",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 332200"
         ],
         "path": "Content"
+      }
+    },
+    "WorldTanks": {
+      "name": "World of Tanks",
+      "url": "https://en.wikipedia.org/wiki/World_of_Tanks",
+      "dev": "Wargaming West",
+      "date": "2015-07-28",
+      "files": {
+        "key": [
+          "Steam:1407200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1407200"
+        ]
+      }
+    },
+    "RareReplay": {
+      "name": "Rare Replay",
+      "url": "https://en.wikipedia.org/wiki/Rare_Replay",
+      "dev": "Rare",
+      "date": "2015-08-04"
+    },
+    "GearsWarUltimateEdition": {
+      "name": "Gears of War: Ultimate Edition",
+      "url": "https://en.wikipedia.org/wiki/Gears_of_War:_Ultimate_Edition",
+      "dev": "The Coalition; Splash Damage; The Coalition",
+      "date": "2015-08-25"
+    },
+    "ForzaMotorsport6": {
+      "name": "Forza Motorsport 6",
+      "url": "https://en.wikipedia.org/wiki/Forza_Motorsport_6",
+      "dev": "Turn 10 Studios",
+      "date": "2015-09-15"
+    },
+    "Halo5Guardians": {
+      "name": "Halo 5: Guardians",
+      "url": "https://en.wikipedia.org/wiki/Halo_5:_Guardians",
+      "dev": "343 Industries",
+      "date": "2015-10-27"
+    },
+    "MinecraftWiiUEdition": {
+      "name": "Minecraft: Wii U Edition",
+      "url": "https://en.wikipedia.org/wiki/Minecraft:_Wii_U_Edition",
+      "dev": "Mojang",
+      "date": "2015-12-17"
+    },
+    "Cobalt": {
+      "name": "Cobalt",
+      "url": "https://en.wikipedia.org/wiki/Cobalt_(video_game)",
+      "dev": "Oxeye Game Studio",
+      "date": "2016-02-02",
+      "files": {
+        "key": [
+          "Steam:357340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 357340"
+        ]
       }
     },
     "StardewValley": {
@@ -43,9 +2396,140 @@
           "Steam:413150",
           "Local:Stardew Valley",
           "Gog:1453375253",
-          "WinReg:GOG.com/Games/1453375253"
+          "WinReg:GOG.com/Games/1453375253",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 413150"
         ],
         "path": "Content"
+      }
+    },
+    "QuantumBreak": {
+      "name": "Quantum Break",
+      "url": "https://en.wikipedia.org/wiki/Quantum_Break",
+      "dev": "Remedy Entertainment; Asobo Studio",
+      "date": "2016-04-05"
+    },
+    "ForzaMotorsport6Apex": {
+      "name": "Forza Motorsport 6: Apex",
+      "url": "https://en.wikipedia.org/wiki/Forza_Motorsport_6",
+      "dev": "Turn 10 Studios",
+      "date": "2016-09-06"
+    },
+    "Halo5Forge": {
+      "name": "Halo 5: Forge",
+      "dev": "343 Industries; SkyBox Labs",
+      "date": "2016-09-08"
+    },
+    "ReCore": {
+      "name": "ReCore",
+      "url": "https://en.wikipedia.org/wiki/ReCore",
+      "dev": "Armature Studio; Comcept; Asobo Studio",
+      "date": "2016-09-13"
+    },
+    "ForzaHorizon3": {
+      "name": "Forza Horizon 3",
+      "url": "https://en.wikipedia.org/wiki/Forza_Horizon_3",
+      "dev": "Playground Games; Sumo Digital",
+      "date": "2016-09-27"
+    },
+    "GearsWar4": {
+      "name": "Gears of War 4",
+      "url": "https://en.wikipedia.org/wiki/Gears_of_War_4",
+      "dev": "The Coalition; Splash Damage",
+      "date": "2016-10-11"
+    },
+    "MinecraftEducationEdition": {
+      "name": "Minecraft: Education Edition",
+      "url": "https://en.wikipedia.org/wiki/Minecraft:_Education_Edition",
+      "dev": "Mojang; Mojang Studios",
+      "date": "2016-11-01"
+    },
+    "MinecraftBedrockEdition": {
+      "name": "Minecraft: Bedrock Edition",
+      "dev": "Mojang; SkyBox Labs",
+      "date": "2016-11-11"
+    },
+    "KillerInstinctDefinitiveEdition": {
+      "name": "Killer Instinct: Definitive Edition",
+      "dev": "Iron Galaxy Studios",
+      "date": "2016-12-09"
+    },
+    "HaloWarsDefinitiveEdition": {
+      "name": "Halo Wars: Definitive Edition",
+      "dev": "343 Industries; Ensemble Studios; Behaviour Interactive",
+      "date": "2016-12-19",
+      "files": {
+        "key": [
+          "Steam:459220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 459220"
+        ]
+      }
+    },
+    "HaloWars2": {
+      "name": "Halo Wars 2",
+      "url": "https://en.wikipedia.org/wiki/Halo_Wars_2",
+      "dev": "Creative Assembly; 343 Industries",
+      "date": "2017-02-21"
+    },
+    "MinecraftNintendoSwitchEdition": {
+      "name": "Minecraft: Nintendo Switch Edition",
+      "dev": "4J Studios; Mojang",
+      "date": "2017-05-11"
+    },
+    "MinecraftNewNintendo3DSEdition": {
+      "name": "Minecraft: New Nintendo 3DS Edition",
+      "dev": "Other Ocean Interactive",
+      "date": "2017-09-13"
+    },
+    "ForzaMotorsport7": {
+      "name": "Forza Motorsport 7",
+      "url": "https://en.wikipedia.org/wiki/Forza_Motorsport_7",
+      "dev": "Turn 10 Studios; Sumo Digital",
+      "date": "2017-10-03"
+    },
+    "HaloRecruit": {
+      "name": "Halo: Recruit",
+      "dev": "343 Industries",
+      "date": "2017-10-17"
+    },
+    "DisneylandAdventures": {
+      "name": "Disneyland Adventures",
+      "dev": "Asobo Studio",
+      "date": "2017-10-31",
+      "files": {
+        "key": [
+          "Steam:630610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 630610"
+        ]
+      }
+    },
+    "RushDisneyPixarAdventure": {
+      "name": "Rush: A Disney Pixar Adventure",
+      "url": "https://en.wikipedia.org/wiki/Rush:_A_Disney%E2%80%93Pixar_Adventure",
+      "dev": "Asobo Studio",
+      "date": "2017-10-31",
+      "files": {
+        "key": [
+          "Steam:579490",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 579490"
+        ]
+      }
+    },
+    "ZooTycoonUltimateAnimalCollection": {
+      "name": "Zoo Tycoon: Ultimate Animal Collection",
+      "url": "https://en.wikipedia.org/wiki/Zoo_Tycoon_(2013_video_game)",
+      "dev": "Asobo Studio",
+      "date": "2017-10-31"
+    },
+    "SuperLuckySTale": {
+      "name": "Super Lucky's Tale",
+      "url": "https://en.wikipedia.org/wiki/Super_Lucky%27s_Tale",
+      "dev": "Playful",
+      "date": "2017-11-07",
+      "files": {
+        "key": [
+          "Steam:847360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 847360"
+        ]
       }
     },
     "Celeste": {
@@ -58,10 +2542,323 @@
       "files": {
         "key": [
           "Steam:504230",
-          "Local:Celeste"
+          "Local:Celeste",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 504230"
         ],
         "path": "Content"
       }
+    },
+    "AgeEmpiresDefinitiveEdition": {
+      "name": "Age of Empires: Definitive Edition",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Empires:_Definitive_Edition",
+      "dev": "Ensemble Studios; Forgotten Empires; Tantalus Media",
+      "date": "2018-02-20",
+      "files": {
+        "key": [
+          "Steam:1017900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1017900"
+        ]
+      }
+    },
+    "SeaThieves": {
+      "name": "Sea of Thieves",
+      "url": "https://en.wikipedia.org/wiki/Sea_of_Thieves",
+      "dev": "Rare",
+      "date": "2018-03-20",
+      "files": {
+        "key": [
+          "Steam:1172620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1172620"
+        ]
+      }
+    },
+    "ForzaStreet": {
+      "name": "Forza Street",
+      "url": "https://en.wikipedia.org/wiki/Forza_Street",
+      "dev": "Electric Square",
+      "date": "2018-05-08"
+    },
+    "StateDecay2": {
+      "name": "State of Decay 2",
+      "url": "https://en.wikipedia.org/wiki/State_of_Decay_2",
+      "dev": "Undead Labs",
+      "date": "2018-05-22",
+      "files": {
+        "key": [
+          "Steam:495420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 495420"
+        ]
+      }
+    },
+    "PlayerUnknownSBattlegrounds": {
+      "name": "PlayerUnknown's Battlegrounds",
+      "url": "https://en.wikipedia.org/wiki/PlayerUnknown%27s_Battlegrounds",
+      "dev": "PUBG Corporation",
+      "date": "2018-09-04"
+    },
+    "ReCoreDefinitiveEdition": {
+      "name": "ReCore: Definitive Edition",
+      "dev": "Comcept; Armature Studio",
+      "date": "2018-09-14",
+      "files": {
+        "key": [
+          "Steam:537450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 537450"
+        ]
+      }
+    },
+    "ForzaHorizon4": {
+      "name": "Forza Horizon 4",
+      "url": "https://en.wikipedia.org/wiki/Forza_Horizon_4",
+      "dev": "Playground Games; Panic Button",
+      "date": "2018-10-02",
+      "files": {
+        "key": [
+          "Steam:1293830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1293830"
+        ]
+      }
+    },
+    "MicrosoftWordament": {
+      "name": "Microsoft Wordament",
+      "dev": "Behaviour Interactive",
+      "date": "2018-11-26"
+    },
+    "Crackdown3": {
+      "name": "Crackdown 3",
+      "url": "https://en.wikipedia.org/wiki/Crackdown_3",
+      "dev": "Sumo Digital; Certain Affinity; Cloudgine; Ruffian Games",
+      "date": "2019-02-15"
+    },
+    "GearsPOP": {
+      "name": "Gears POP!",
+      "url": "https://en.wikipedia.org/wiki/Gears_Pop!",
+      "dev": "Mediatonic",
+      "date": "2019-08-22"
+    },
+    "Gears5": {
+      "name": "Gears 5",
+      "url": "https://en.wikipedia.org/wiki/Gears_5",
+      "dev": "The Coalition; Behaviour Interactive; Splash Damage; The Coalition",
+      "date": "2019-09-10",
+      "files": {
+        "key": [
+          "Steam:1097840",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1097840"
+        ]
+      }
+    },
+    "OriBlindForestDefinitiveEdition": {
+      "name": "Ori and the Blind Forest: Definitive Edition",
+      "dev": "Moon Studios",
+      "date": "2019-09-27",
+      "files": {
+        "key": [
+          "Steam:387290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 387290",
+          "Gog:1384944984",
+          "WinReg:GOG.com/Games/1384944984"
+        ]
+      }
+    },
+    "MinecraftEarthEarlyAccess": {
+      "name": "Minecraft Earth (Early Access)",
+      "url": "https://en.wikipedia.org/wiki/Minecraft_Earth",
+      "dev": "Mojang Studios",
+      "date": "2019-10-17"
+    },
+    "AgeEmpiresIIDefinitiveEdition": {
+      "name": "Age of Empires II: Definitive Edition",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Empires_II:_Definitive_Edition",
+      "dev": "Forgotten Empires; Tantalus Media; Wicked Witch; World's Edge; World's Edge; Tantalus Media; Forgotten Empires; Tantalus Media",
+      "date": "2019-11-14",
+      "files": {
+        "key": [
+          "Steam:813780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 813780"
+        ]
+      }
+    },
+    "WastelandRemastered": {
+      "name": "Wasteland Remastered",
+      "url": "https://en.wikipedia.org/wiki/Wasteland_Remastered",
+      "dev": "InXile Entertainment; Krome Studios",
+      "date": "2020-02-25",
+      "files": {
+        "key": [
+          "Steam:875800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 875800",
+          "Gog:1975049297",
+          "WinReg:GOG.com/Games/1975049297"
+        ]
+      }
+    },
+    "OriWillWisps": {
+      "name": "Ori and the Will of the Wisps",
+      "url": "https://en.wikipedia.org/wiki/Ori_and_the_Will_of_the_Wisps",
+      "dev": "Moon Studios",
+      "date": "2020-03-11",
+      "files": {
+        "key": [
+          "Steam:1057090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1057090"
+        ]
+      }
+    },
+    "BleedingEdge": {
+      "name": "Bleeding Edge",
+      "url": "https://en.wikipedia.org/wiki/Bleeding_Edge_(video_game)",
+      "dev": "Ninja Theory",
+      "date": "2020-03-24",
+      "files": {
+        "key": [
+          "Steam:1189800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1189800"
+        ]
+      }
+    },
+    "GearsTactics": {
+      "name": "Gears Tactics",
+      "url": "https://en.wikipedia.org/wiki/Gears_Tactics",
+      "dev": "Splash Damage; The Coalition",
+      "date": "2020-04-28",
+      "files": {
+        "key": [
+          "Steam:1184050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1184050"
+        ]
+      }
+    },
+    "MinecraftDungeons": {
+      "name": "Minecraft Dungeons",
+      "url": "https://en.wikipedia.org/wiki/Minecraft_Dungeons",
+      "dev": "Mojang Studios; Double Eleven",
+      "date": "2020-05-26",
+      "files": {
+        "key": [
+          "Steam:1672970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1672970"
+        ]
+      }
+    },
+    "BardSTaleRemasteredResnarkled": {
+      "name": "The Bard's Tale: Remastered and Resnarkled",
+      "url": "https://en.wikipedia.org/wiki/The_Bard%27s_Tale_(2004_video_game)",
+      "dev": "InXile Entertainment",
+      "date": "2020-06-18"
+    },
+    "MicrosoftFlightSimulator": {
+      "name": "Microsoft Flight Simulator",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Flight_Simulator_(2020_video_game)",
+      "dev": "Asobo Studio",
+      "date": "2020-08-18"
+    },
+    "Battletoads": {
+      "name": "Battletoads",
+      "url": "https://en.wikipedia.org/wiki/Battletoads_(2020_video_game)",
+      "dev": "Dlala Studios; Rare",
+      "date": "2020-08-20",
+      "files": {
+        "key": [
+          "Steam:1244950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1244950"
+        ]
+      }
+    },
+    "TellMeWhy": {
+      "name": "Tell Me Why",
+      "url": "https://en.wikipedia.org/wiki/Tell_Me_Why_(video_game)",
+      "dev": "Dontnod Entertainment",
+      "date": "2020-08-27",
+      "files": {
+        "key": [
+          "Steam:1180660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1180660"
+        ]
+      }
+    },
+    "AgeEmpiresIIIDefinitiveEdition": {
+      "name": "Age of Empires III: Definitive Edition",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Empires_III:_Definitive_Edition",
+      "dev": "Tantalus Media; World's Edge",
+      "date": "2020-10-15",
+      "files": {
+        "key": [
+          "Steam:933110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 933110"
+        ]
+      }
+    },
+    "MahjongByMicrosoft": {
+      "name": "Mahjong by Microsoft",
+      "dev": "Smoking Gun Interactive",
+      "date": "2020-12-15"
+    },
+    "AgeEmpiresIIDefinitiveEditionLordsWest": {
+      "name": "Age of Empires II: Definitive Edition – Lords of the West",
+      "dev": "Forgotten Empires; Tantalus Media; Wicked Witch",
+      "date": "2021-01-26"
+    },
+    "Psychonauts2": {
+      "name": "Psychonauts 2",
+      "url": "https://en.wikipedia.org/wiki/Psychonauts_2",
+      "dev": "Double Fine Productions",
+      "date": "2021-08-25",
+      "files": {
+        "key": [
+          "Steam:607080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 607080"
+        ]
+      }
+    },
+    "AgeEmpiresIV": {
+      "name": "Age of Empires IV",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Empires_IV",
+      "dev": "Relic Entertainment; World's Edge; World's Edge; Relic Entertainment",
+      "date": "2021-10-28"
+    },
+    "ForzaHorizon5": {
+      "name": "Forza Horizon 5",
+      "url": "https://en.wikipedia.org/wiki/Forza_Horizon_5",
+      "dev": "Playground Games; Playground Games; Panic Button",
+      "date": "2021-11-09",
+      "files": {
+        "key": [
+          "Steam:1551360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1551360"
+        ]
+      }
+    },
+    "HaloInfinite": {
+      "name": "Halo Infinite",
+      "url": "https://en.wikipedia.org/wiki/Halo_Infinite",
+      "dev": "343 Industries; Certain Affinity; SkyBox Labs; The Coalition",
+      "date": "2021-12-08",
+      "files": {
+        "key": [
+          "Steam:1240440",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1240440"
+        ]
+      }
+    },
+    "AsDuskFalls": {
+      "name": "As Dusk Falls",
+      "url": "https://en.wikipedia.org/wiki/As_Dusk_Falls",
+      "dev": "Interior Night",
+      "date": "2022-07-19",
+      "files": {
+        "key": [
+          "Steam:1341820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1341820",
+          "Gog:1952126335",
+          "WinReg:GOG.com/Games/1952126335"
+        ]
+      }
+    },
+    "ForzaHorizon5HotWheels": {
+      "name": "Forza Horizon 5: Hot Wheels",
+      "dev": "Playground Games",
+      "date": "2022-07-19"
     },
     "AxiomVerge2": {
       "gameTypex": "GameX.Xbox.AxiomVerge2Game, GameX.Xbox",
@@ -74,10 +2871,543 @@
       "files": {
         "key": [
           "Steam:946030",
-          "Local:Axiom Verge 2"
+          "Local:Axiom Verge 2",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 946030"
         ],
         "path": "Content"
       }
+    },
+    "Grounded": {
+      "name": "Grounded",
+      "url": "https://en.wikipedia.org/wiki/Grounded_(video_game)",
+      "dev": "Obsidian Entertainment",
+      "date": "2022-09-27",
+      "files": {
+        "key": [
+          "Steam:962130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 962130"
+        ]
+      }
+    },
+    "AgeEmpiresIVAnniversaryEdition": {
+      "name": "Age of Empires IV: Anniversary Edition",
+      "dev": "Relic Entertainment; World's Edge",
+      "date": "2022-10-25",
+      "files": {
+        "key": [
+          "Steam:1466860",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1466860"
+        ]
+      }
+    },
+    "Pentiment": {
+      "name": "Pentiment",
+      "url": "https://en.wikipedia.org/wiki/Pentiment_(video_game)",
+      "dev": "Obsidian Entertainment",
+      "date": "2022-11-15",
+      "files": {
+        "key": [
+          "Steam:1205520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1205520"
+        ]
+      }
+    },
+    "GoldenEye007": {
+      "name": "GoldenEye 007",
+      "url": "https://en.wikipedia.org/wiki/GoldenEye_007_(1997_video_game)",
+      "dev": "Rare Ltd.",
+      "date": "2023-01-12"
+    },
+    "ForzaHorizon5RallyAdventures": {
+      "name": "Forza Horizon 5: Rally Adventures",
+      "dev": "Playground Games",
+      "date": "2023-03-29"
+    },
+    "MinecraftLegends": {
+      "name": "Minecraft Legends",
+      "url": "https://en.wikipedia.org/wiki/Minecraft_Legends",
+      "dev": "Mojang Studios; Blackbird Interactive",
+      "date": "2023-04-18",
+      "files": {
+        "key": [
+          "Steam:1928870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1928870"
+        ]
+      }
+    },
+    "KillerInstinctAnniversaryEdition": {
+      "name": "Killer Instinct: Anniversary Edition",
+      "url": "https://en.wikipedia.org/wiki/Killer_Instinct_(2013_video_game)",
+      "dev": "Iron Galaxy Studios",
+      "date": "2023-11-28"
+    },
+    "AgeEmpiresIIDefinitiveEditionVictorsVanquished": {
+      "name": "Age of Empires II: Definitive Edition – Victors and Vanquished",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Empires_II:_Definitive_Edition",
+      "dev": "World's Edge",
+      "date": "2024-03-14"
+    },
+    "SenuaSSagaHellbladeII": {
+      "name": "Senua's Saga: Hellblade II",
+      "url": "https://en.wikipedia.org/wiki/Senua%27s_Saga:_Hellblade_II",
+      "dev": "Ninja Theory",
+      "date": "2024-05-21"
+    },
+    "AgeMythologyRetold": {
+      "name": "Age of Mythology: Retold",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Mythology:_Retold",
+      "dev": "World's Edge; World's Edge; Forgotten Empires",
+      "date": "2024-09-04",
+      "files": {
+        "key": [
+          "Steam:1934680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1934680"
+        ]
+      }
+    },
+    "AraHistoryUntold": {
+      "name": "Ara: History Untold",
+      "url": "https://en.wikipedia.org/wiki/Ara:_History_Untold",
+      "dev": "Oxide Games",
+      "date": "2024-09-24",
+      "files": {
+        "key": [
+          "Steam:2021880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2021880"
+        ]
+      }
+    },
+    "AgeEmpiresMobile": {
+      "name": "Age of Empires Mobile",
+      "dev": "Timi Studios; World's Edge",
+      "date": "2024-10-17"
+    },
+    "MicrosoftFlightSimulator2024": {
+      "name": "Microsoft Flight Simulator 2024",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Flight_Simulator_2024",
+      "dev": "Asobo Studio",
+      "date": "2024-11-19",
+      "files": {
+        "key": [
+          "Steam:2537590",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2537590"
+        ]
+      }
+    },
+    "Avowed": {
+      "name": "Avowed",
+      "url": "https://en.wikipedia.org/wiki/Avowed",
+      "dev": "Obsidian Entertainment",
+      "date": "2025-02-18",
+      "files": {
+        "key": [
+          "Steam:2457220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2457220"
+        ]
+      }
+    },
+    "SouthMidnight": {
+      "name": "South of Midnight",
+      "url": "https://en.wikipedia.org/wiki/South_of_Midnight",
+      "dev": "Compulsion Games",
+      "date": "2025-04-08",
+      "files": {
+        "key": [
+          "Steam:1934570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1934570"
+        ]
+      }
+    },
+    "RetroClassics": {
+      "name": "Retro Classics",
+      "url": "https://en.wikipedia.org/wiki/Retro_Classics",
+      "dev": "Antstream",
+      "date": "2025-05-21"
+    },
+    "HellbladeSenuaSSacrifice": {
+      "name": "Hellblade: Senua's Sacrifice",
+      "url": "https://en.wikipedia.org/wiki/Hellblade:_Senua%27s_Sacrifice",
+      "dev": "Ninja Theory",
+      "date": "2025-08-12",
+      "files": {
+        "key": [
+          "Steam:414340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 414340"
+        ]
+      }
+    },
+    "GearsWarReloaded": {
+      "name": "Gears of War: Reloaded",
+      "url": "https://en.wikipedia.org/wiki/Gears_of_War:_Reloaded",
+      "dev": "The Coalition; Sumo Digital",
+      "date": "2025-08-26",
+      "files": {
+        "key": [
+          "Steam:2523720",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2523720"
+        ]
+      }
+    },
+    "Keeper": {
+      "name": "Keeper",
+      "url": "https://en.wikipedia.org/wiki/Keeper_(video_game)",
+      "dev": "Double Fine",
+      "date": "2025-10-17",
+      "files": {
+        "key": [
+          "Gog:1428536898",
+          "WinReg:GOG.com/Games/1428536898"
+        ]
+      }
+    },
+    "NinjaGaiden4": {
+      "name": "Ninja Gaiden 4",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_4",
+      "dev": "Koei Tecmo; Team Ninja; PlatinumGames",
+      "date": "2025-10-21",
+      "files": {
+        "key": [
+          "Steam:2627260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2627260"
+        ]
+      }
+    },
+    "OuterWorlds2": {
+      "name": "The Outer Worlds 2",
+      "url": "https://en.wikipedia.org/wiki/The_Outer_Worlds_2",
+      "dev": "Obsidian Entertainment",
+      "date": "2025-10-29",
+      "files": {
+        "key": [
+          "Steam:1449110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1449110"
+        ]
+      }
+    },
+    "Towerborne": {
+      "name": "Towerborne",
+      "url": "https://en.wikipedia.org/wiki/Towerborne",
+      "dev": "Stoic",
+      "date": "2026-02-26",
+      "files": {
+        "key": [
+          "Steam:2458830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2458830"
+        ]
+      }
+    },
+    "Kiln": {
+      "name": "Kiln",
+      "url": "https://en.wikipedia.org/wiki/Kiln_(video_game)",
+      "dev": "Double Fine",
+      "date": "2026-04-13",
+      "files": {
+        "key": [
+          "Steam:1165990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1165990"
+        ]
+      }
+    },
+    "ForzaHorizon6": {
+      "name": "Forza Horizon 6",
+      "url": "https://en.wikipedia.org/wiki/Forza_Horizon_6",
+      "dev": "Playground Games; Turn 10 Studios",
+      "date": "2026-05-19",
+      "files": {
+        "key": [
+          "Steam:2483190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2483190"
+        ]
+      }
+    },
+    "HaloCampaignEvolved": {
+      "name": "Halo: Campaign Evolved",
+      "url": "https://en.wikipedia.org/wiki/Halo:_Campaign_Evolved",
+      "dev": "Halo Studios",
+      "date": "2026-07-28",
+      "files": {
+        "key": [
+          "Steam:2806050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2806050"
+        ]
+      }
+    },
+    "MinecraftDungeonsII": {
+      "name": "Minecraft Dungeons II",
+      "url": "https://en.wikipedia.org/wiki/Minecraft_Dungeons_II",
+      "dev": "Mojang Studios",
+      "date": "2026-09-29",
+      "files": {
+        "key": [
+          "Steam:1912410",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1912410"
+        ]
+      }
+    },
+    "GearsWarEDay": {
+      "name": "Gears of War: E-Day",
+      "url": "https://en.wikipedia.org/wiki/Gears_of_War:_E-Day",
+      "dev": "The Coalition; People Can Fly",
+      "date": "2026-10-06",
+      "files": {
+        "key": [
+          "Steam:3010850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3010850"
+        ]
+      }
+    },
+    "ClockworkRevolution": {
+      "name": "Clockwork Revolution",
+      "url": "https://en.wikipedia.org/wiki/Clockwork_Revolution",
+      "dev": "inXile Entertainment",
+      "date": "2027-01-01",
+      "files": {
+        "key": [
+          "Steam:2439280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2439280"
+        ]
+      }
+    },
+    "Senua": {
+      "name": "Senua",
+      "url": "https://en.wikipedia.org/wiki/Senua_(video_game)",
+      "dev": "Ninja Theory",
+      "date": "2027-01-01",
+      "files": {
+        "key": [
+          "Steam:3676410",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3676410"
+        ]
+      }
+    },
+    "Flowerz": {
+      "name": "Flowerz",
+      "dev": "Microsoft Studios"
+    },
+    "HexicRush": {
+      "name": "Hexic Rush",
+      "dev": "Microsoft Studios"
+    },
+    "Harvest": {
+      "name": "The Harvest",
+      "dev": "Microsoft Studios"
+    },
+    "RevenantsCorridorSouls": {
+      "name": "The Revenants: Corridor of Souls",
+      "dev": "Chaotic Moon Studios"
+    },
+    "GameChestSolitaireEdition": {
+      "name": "Game Chest: Solitaire Edition",
+      "dev": "Microsoft Studios"
+    },
+    "RiseGlory": {
+      "name": "Rise of Glory",
+      "dev": "Revo Solutions Games"
+    },
+    "GameChestLogicGames": {
+      "name": "Game Chest: Logic Games",
+      "dev": "Microsoft Studios"
+    },
+    "Revolution": {
+      "name": "Revolution",
+      "url": "https://en.wikipedia.org/wiki/Revolution_(video_game)",
+      "dev": "Microsoft Studios"
+    },
+    "BurnItAll": {
+      "name": "Burn It All!",
+      "dev": "PastaGames"
+    },
+    "Sudoku": {
+      "name": "Sudoku",
+      "dev": "Babaroga"
+    },
+    "FightGameRivals": {
+      "name": "Fight Game: Rivals",
+      "dev": "Microsoft Studios"
+    },
+    "HoleWall": {
+      "name": "Hole in the Wall",
+      "url": "https://en.wikipedia.org/wiki/Hole_in_the_Wall_(video_game)",
+      "dev": "Ludia"
+    },
+    "Implode": {
+      "name": "Implode!",
+      "dev": "IUGO Games"
+    },
+    "ShuffleParty": {
+      "name": "Shuffle Party",
+      "dev": "Babaroga"
+    },
+    "Breeze": {
+      "name": "Breeze",
+      "dev": "Null City Software"
+    },
+    "BulletAsylum": {
+      "name": "BulletAsylum",
+      "dev": "UberGeekGames"
+    },
+    "ChickensCanTFly": {
+      "name": "Chickens Can't Fly",
+      "dev": "Amused Sloth"
+    },
+    "ToySoldiersBootCamp": {
+      "name": "Toy Soldiers: Boot Camp",
+      "dev": "Signal Studios"
+    },
+    "Mush": {
+      "name": "Mush",
+      "url": "https://en.wikipedia.org/wiki/Mush_(video_game)",
+      "dev": "Angry Mango Games"
+    },
+    "DungeonFighterLIVEFallHendonMyre": {
+      "name": "Dungeon Fighter LIVE: Fall of Hendon Myre",
+      "dev": "NEXON"
+    },
+    "KinectSportsUltimateCollection": {
+      "name": "Kinect Sports: Ultimate Collection",
+      "dev": "Rare"
+    },
+    "FireProWrestling": {
+      "name": "Fire Pro Wrestling",
+      "dev": "Spike Chunsoft"
+    },
+    "TentaclesEnterDolphin": {
+      "name": "Tentacles: Enter The Dolphin",
+      "dev": "Press Play"
+    },
+    "CrackingSands": {
+      "name": "Cracking Sands",
+      "dev": "Polarbit"
+    },
+    "IntelDiscovered": {
+      "name": "Intel Discovered",
+      "dev": "Wahoo Studios"
+    },
+    "HomeRunStars": {
+      "name": "Home Run Stars",
+      "dev": "Smoking Gun Interactive"
+    },
+    "RocketRiot3D": {
+      "name": "Rocket Riot 3D",
+      "dev": "Codeglue"
+    },
+    "Taptiles": {
+      "name": "Taptiles",
+      "dev": "Microsoft Studios"
+    },
+    "KinectSportsGems3PointContest": {
+      "name": "Kinect Sports Gems: 3 Point Contest",
+      "dev": "Rare"
+    },
+    "KinectSportsGemsDartsVsZombies": {
+      "name": "Kinect Sports Gems: Darts vs. Zombies",
+      "dev": "Rare"
+    },
+    "KinectSportsGemsSkiRace": {
+      "name": "Kinect Sports Gems: Ski Race",
+      "dev": "Rare"
+    },
+    "RedBullCrashedIceKinect": {
+      "name": "Red Bull Crashed Ice Kinect",
+      "dev": "Bongfish"
+    },
+    "AlphaJax": {
+      "name": "AlphaJax",
+      "dev": "Marker Metro; Frima Studio"
+    },
+    "WavyTubeManChronicles": {
+      "name": "The Wavy Tube Man Chronicles",
+      "dev": "Twisted Pixel Games"
+    },
+    "KinectSportsGemsFieldGoalContest": {
+      "name": "Kinect Sports Gems: Field Goal Contest",
+      "dev": "Rare"
+    },
+    "KinectSportsGemsPrizeDriver": {
+      "name": "Kinect Sports Gems: Prize Driver",
+      "dev": "Rare"
+    },
+    "KinectSportsGemsReactionRally": {
+      "name": "Kinect Sports Gems: Reaction Rally",
+      "dev": "Rare"
+    },
+    "DisneyFairiesHiddenTreasures": {
+      "name": "Disney Fairies: Hidden Treasures",
+      "dev": "HitPoint Studios"
+    },
+    "GalacticReign": {
+      "name": "Galactic Reign",
+      "dev": "Slant Six Games"
+    },
+    "KinectSportsGems10FrameBowling": {
+      "name": "Kinect Sports Gems: 10 Frame Bowling",
+      "dev": "Rare"
+    },
+    "KinectSportsGemsPenaltySaver": {
+      "name": "Kinect Sports Gems: Penalty Saver",
+      "dev": "Rare"
+    },
+    "KinectSportsGemsPingPong": {
+      "name": "Kinect Sports Gems: Ping Pong",
+      "dev": "Rare"
+    },
+    "TeamCrossword": {
+      "name": "Team Crossword",
+      "dev": "Frima Studio"
+    },
+    "EndlessSkater": {
+      "name": "Endless Skater",
+      "dev": "SuperVillain Studios"
+    },
+    "FieldStreamFishing": {
+      "name": "Field & Stream Fishing",
+      "dev": "Merge Interactive"
+    },
+    "DisneyLittleMermaidUnderseaTreasures": {
+      "name": "Disney The Little Mermaid: Undersea Treasures!",
+      "dev": "HitPoint Studios"
+    },
+    "MicrosoftBingo": {
+      "name": "Microsoft Bingo",
+      "dev": "Microsoft Casual Games; Frima Studio"
+    },
+    "KinectimalsUnleashed": {
+      "name": "Kinectimals Unleashed",
+      "dev": "Frontier Developments"
+    },
+    "QuizToWin": {
+      "name": "QuizToWin",
+      "dev": "Microsoft Game Studios"
+    },
+    "MicrosoftTreasureHunt": {
+      "name": "Microsoft Treasure Hunt",
+      "dev": "Arkadium"
+    },
+    "SecretsTreasureLostCities": {
+      "name": "Secrets and Treasure: The Lost Cities",
+      "dev": "Mediatonic"
+    },
+    "MicrosoftSudoku": {
+      "name": "Microsoft Sudoku",
+      "dev": "Arkadium"
+    },
+    "TentaclesEnterMind": {
+      "name": "Tentacles: Enter the Mind",
+      "dev": "Press Play"
+    },
+    "MicrosoftJackpot": {
+      "name": "Microsoft Jackpot",
+      "dev": "Arkadium"
+    },
+    "OD": {
+      "name": "OD",
+      "url": "https://en.wikipedia.org/wiki/OD_(video_game)",
+      "dev": "Kojima Productions"
+    },
+    "Physint": {
+      "name": "Physint",
+      "url": "https://en.wikipedia.org/wiki/Physint",
+      "dev": "Kojima Productions"
     }
   }
 }

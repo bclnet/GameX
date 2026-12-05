@@ -3,6 +3,12 @@
   "name": "Blizzard Entertainment",
   "studio": "Blizzard Activision",
   "description": "Blizzard file formats",
+  "history": [
+    { "date": "1991", "event": "Founded as Silicon & Synapse" },
+    { "date": "1994", "event": "Renamed Blizzard. Davidson & Associates acquires it" },
+    { "date": "2008-07-09", "event": "Activision Blizzard merger" },
+    { "date": "2023-10-13", "event": "Microsoft completes the Activision Blizzard acquisition" }
+  ],
   "url": [
     "https://en.wikipedia.org/wiki/Blizzard_Entertainment",
     "https://en.wikipedia.org/wiki/List_of_Blizzard_Entertainment_games"

@@ -1,0 +1,58 @@
+﻿{
+  "TTA:DCQ": {
+    "name": "Tiny Toon Adventures: Dizzy's Candy Quest",
+    "files": []
+  },
+  "RR": {
+    "name": "Rhino Rumble",
+    "files": []
+  },
+  "BBC": {
+    "name": "Black Belt Challenge",
+    "files": []
+  },
+  "Invader": {
+    "name": "Invader",
+    "files": []
+  },
+  "S:N67": {
+    "name": "Shellshock: Nam '67",
+    "files": []
+  },
+  "KZ": {
+    "name": "Killzone",
+    "files": []
+  },
+  "KZ:L": {
+    "name": "Killzone: Liberation",
+    "files": []
+  },
+  "KZ2": {
+    "name": "Killzone 2",
+    "files": []
+  },
+  "KZ3": {
+    "name": "Killzone 3",
+    "files": []
+  },
+  "KZSF": {
+    "name": "Killzone Shadow Fall",
+    "files": []
+  },
+  "HZD": {
+    "name": "Horizon Zero Dawn",
+    "files": []
+  },
+  "HFW": {
+    "name": "Horizon Forbidden West",
+    "files": []
+  },
+  "HCotM": {
+    "name": "Horizon Call of the Mountain",
+    "files": []
+  },
+  "LHA": {
+    "name": "Lego Horizon Adventures",
+    "files": []
+  }
+}

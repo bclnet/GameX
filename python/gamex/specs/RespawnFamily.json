@@ -1,0 +1,103 @@
+﻿{
+  "id": "Respawn",
+  "name": "Respawn Entertainment",
+  "studio": "Respawn Entertainment",
+  "description": "Respawn Entertainment games. Titanfall, Titanfall 2, and Apex Legends use a modified Source engine. Star Wars Jedi: Fallen Order, Star Wars Jedi: Survivor, and Medal of Honor: Above and Beyond use Unreal Engine 4. Titanfall: Assault uses Unity. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "2010-04-12", "event": "Founded by Jason West and Vince Zampella"},
+    {"date": "2017-12-01", "event": "EA completes the acquisition. EA is too large, so the id stays Respawn."}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Respawn_Entertainment",
+  "samples": [
+    "RespawnFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Respawn.RespawnArchive, GameX.Respawn"
+    },
+    "TF": {
+      "name": "Titanfall",
+      "url": "https://en.wikipedia.org/wiki/Titanfall_(video_game)",
+      "date": "2014-03-11",
+      "dev": "Respawn Entertainment",
+      "dnl": "https://store.steampowered.com/app/1454890/",
+      "files": {
+        "key": [
+          "Steam:1454890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1454890"
+        ]
+      }
+    },
+    "TF2": {
+      "name": "Titanfall 2",
+      "url": "https://en.wikipedia.org/wiki/Titanfall_2",
+      "date": "2016-10-28",
+      "dev": "Respawn Entertainment",
+      "dnl": "https://store.steampowered.com/app/1237970/",
+      "files": {
+        "key": [
+          "Steam:1237970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1237970"
+        ]
+      }
+    },
+    "TF:A": {
+      "name": "Titanfall: Assault",
+      "url": "https://en.wikipedia.org/wiki/Titanfall:_Assault",
+      "date": "2017-08-10",
+      "dev": "Respawn Entertainment"
+    },
+    "Apex": {
+      "name": "Apex Legends",
+      "url": "https://en.wikipedia.org/wiki/Apex_Legends",
+      "date": "2019-02-04",
+      "dev": "Respawn Entertainment",
+      "dnl": "https://store.steampowered.com/app/1172470/",
+      "files": {
+        "key": [
+          "Steam:1172470",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1172470"
+        ]
+      }
+    },
+    "SWJ:FO": {
+      "name": "Star Wars Jedi: Fallen Order",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Jedi:_Fallen_Order",
+      "date": "2019-11-15",
+      "dev": "Respawn Entertainment",
+      "dnl": "https://store.steampowered.com/app/1172380/",
+      "files": {
+        "key": [
+          "Steam:1172380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1172380"
+        ]
+      }
+    },
+    "MoH:AAB": {
+      "name": "Medal of Honor: Above and Beyond",
+      "url": "https://en.wikipedia.org/wiki/Medal_of_Honor:_Above_and_Beyond",
+      "date": "2020-12-11",
+      "dev": "Respawn Entertainment",
+      "dnl": "https://store.steampowered.com/app/1402320/",
+      "files": {
+        "key": [
+          "Steam:1402320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1402320"
+        ]
+      }
+    },
+    "SWJ:S": {
+      "name": "Star Wars Jedi: Survivor",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Jedi:_Survivor",
+      "date": "2023-04-28",
+      "dev": "Respawn Entertainment",
+      "dnl": "https://store.steampowered.com/app/1774580/",
+      "files": {
+        "key": [
+          "Steam:1774580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1774580"
+        ]
+      }
+    }
+  }
+}

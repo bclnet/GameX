@@ -1,0 +1,113 @@
+﻿{
+  "id": "Guerrilla",
+  "name": "Guerrilla Games",
+  "studio": "Guerrilla Games",
+  "description": "Guerrilla Games games. Later games use the Decima engine. Earlier games used other tech. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "2000-01-01", "event": "Founded as Lost Boys Games by the merger of Orange Games, Digital Infinity, and Formula Game Development"},
+    {"date": "2001", "event": "Spun off as an independent studio when Lost Boys merged with IconMediaLab"},
+    {"date": "2003", "event": "Media Republic acquires 75 percent of Lost Boys Games"},
+    {"date": "2003-07", "event": "Renamed Guerrilla Games"},
+    {"date": "2005-12-07", "event": "Sony Computer Entertainment acquires Guerrilla Games on 2005-12-07. The sale is not accepted, so the id stays Guerrilla"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Guerrilla_Games",
+  "samples": [
+    "GuerrillaFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Guerrilla.GuerrillaArchive, GameX.Guerrilla"
+    },
+    "TTA:DCQ": {
+      "name": "Tiny Toon Adventures: Dizzy's Candy Quest",
+      "url": "https://en.wikipedia.org/wiki/Tiny_Toon_Adventures:_Dizzy%27s_Candy_Quest",
+      "date": "2001-01-01",
+      "dev": "Lost Boys Games"
+    },
+    "RR": {
+      "name": "Rhino Rumble",
+      "url": "https://en.wikipedia.org/wiki/Rhino_Rumble",
+      "date": "2002-01-01",
+      "dev": "Lost Boys Games"
+    },
+    "BBC": {
+      "name": "Black Belt Challenge",
+      "url": "https://www.mobygames.com/game/13680/black-belt-challenge/",
+      "date": "2002-01-01",
+      "dev": "Lost Boys Games"
+    },
+    "Invader": {
+      "name": "Invader",
+      "url": "https://www.mobygames.com/game/13682/invader/",
+      "date": "2002-01-01",
+      "dev": "Lost Boys Games"
+    },
+    "S:N67": {
+      "name": "Shellshock: Nam '67",
+      "url": "https://en.wikipedia.org/wiki/Shellshock:_Nam_%2767",
+      "date": "2004-01-01",
+      "dev": "Guerrilla Games"
+    },
+    "KZ": {
+      "name": "Killzone",
+      "url": "https://en.wikipedia.org/wiki/Killzone_(video_game)",
+      "date": "2004-01-01",
+      "dev": "Guerrilla Games"
+    },
+    "KZ:L": {
+      "name": "Killzone: Liberation",
+      "url": "https://en.wikipedia.org/wiki/Killzone:_Liberation",
+      "date": "2006-01-01",
+      "dev": "Guerrilla Games"
+    },
+    "KZ2": {
+      "name": "Killzone 2",
+      "url": "https://en.wikipedia.org/wiki/Killzone_2",
+      "date": "2009-01-01",
+      "dev": "Guerrilla Games"
+    },
+    "KZ3": {
+      "name": "Killzone 3",
+      "url": "https://en.wikipedia.org/wiki/Killzone_3",
+      "date": "2011-01-01",
+      "dev": "Guerrilla Games"
+    },
+    "KZSF": {
+      "name": "Killzone Shadow Fall",
+      "url": "https://en.wikipedia.org/wiki/Killzone_Shadow_Fall",
+      "date": "2013-01-01",
+      "dev": "Guerrilla Games"
+    },
+    "HZD": {
+      "name": "Horizon Zero Dawn",
+      "url": "https://en.wikipedia.org/wiki/Horizon_Zero_Dawn",
+      "date": "2017-01-01",
+      "dev": "Guerrilla Games"
+    },
+    "HFW": {
+      "name": "Horizon Forbidden West",
+      "url": "https://en.wikipedia.org/wiki/Horizon_Forbidden_West",
+      "date": "2022-01-01",
+      "dev": "Guerrilla Games"
+    },
+    "HCotM": {
+      "name": "Horizon Call of the Mountain",
+      "url": "https://en.wikipedia.org/wiki/Horizon_Call_of_the_Mountain",
+      "date": "2023-01-01",
+      "dev": "Guerrilla Games"
+    },
+    "LHA": {
+      "name": "Lego Horizon Adventures",
+      "url": "https://en.wikipedia.org/wiki/Lego_Horizon_Adventures",
+      "date": "2024-01-01",
+      "dev": "Guerrilla Games",
+      "dnl": "https://store.steampowered.com/app/2428810/",
+      "files": {
+        "key": [
+          "Steam:2428810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2428810"
+        ]
+      }
+    }
+  }
+}

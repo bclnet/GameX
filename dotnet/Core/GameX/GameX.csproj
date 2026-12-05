@@ -88,6 +88,11 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily.json" Link="Specs\NintendoFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily.Sample.json" Link="Specs\NintendoFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily+EPD.json" Link="Specs\NintendoFamily+EPD.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily+Retro.json" Link="Specs\NintendoFamily+Retro.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily+MonolithSoft.json" Link="Specs\NintendoFamily+MonolithSoft.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily+NextLevel.json" Link="Specs\NintendoFamily+NextLevel.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily+NST.json" Link="Specs\NintendoFamily+NST.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily+1UP.json" Link="Specs\NintendoFamily+1UP.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\OriginFamily.json" Link="Specs\OriginFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\OriginFamily.Sample.json" Link="Specs\OriginFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ParadoxFamily.json" Link="Specs\ParadoxFamily.json" />
@@ -118,6 +123,12 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WarhorseFamily.Sample.json" Link="Specs\WarhorseFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily.json" Link="Specs\WBFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily.Sample.json" Link="Specs\WBFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Boston.json" Link="Specs\WBFamily+Boston.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Rocksteady.json" Link="Specs\WBFamily+Rocksteady.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+NetherRealm.json" Link="Specs\WBFamily+NetherRealm.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+TT.json" Link="Specs\WBFamily+TT.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Avalanche.json" Link="Specs\WBFamily+Avalanche.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Montreal.json" Link="Specs\WBFamily+Montreal.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\X2KFamily.json" Link="Specs\X2KFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\X2KFamily.Sample.json" Link="Specs\X2KFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\X4AFamily.json" Link="Specs\X4AFamily.json" />

@@ -1,0 +1,71 @@
+﻿{
+  "id": "WB+Rocksteady",
+  "url": "https://en.wikipedia.org/wiki/Rocksteady_Studios",
+  "games": {
+    "*": {
+      "archiveType": "GameX.WB.WBArchive, GameX.WB"
+    },
+    "UC:RR": {
+      "name": "Urban Chaos: Riot Response",
+      "url": "https://en.wikipedia.org/wiki/Urban_Chaos:_Riot_Response",
+      "date": "2006-05-19",
+      "form": "Console"
+    },
+    "B:AA": {
+      "name": "Batman: Arkham Asylum",
+      "url": "https://en.wikipedia.org/wiki/Batman:_Arkham_Asylum",
+      "date": "2009-08-25",
+      "form": "Console"
+    },
+    "B:AC": {
+      "name": "Batman: Arkham City",
+      "url": "https://en.wikipedia.org/wiki/Batman:_Arkham_City",
+      "date": "2011-10-18",
+      "form": "Console"
+    },
+    "B:AK": {
+      "name": "Batman: Arkham Knight",
+      "url": "https://en.wikipedia.org/wiki/Batman:_Arkham_Knight",
+      "date": "2015-06-23",
+      "form": "Console",
+      "dnl": [
+        "https://store.steampowered.com/app/208650/",
+        "https://www.gog.com/en/game/batman_arkham_knight"
+      ],
+      "files": {
+        "key": [
+          "Steam:208650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 208650",
+          "Gog:1881970704",
+          "WinReg:GOG.com/Games/1881970704"
+        ]
+      }
+    },
+    "B:AVR": {
+      "name": "Batman: Arkham VR",
+      "url": "https://en.wikipedia.org/wiki/Batman:_Arkham_VR",
+      "date": "2016-10-11",
+      "form": "Console",
+      "dnl": "https://store.steampowered.com/app/502820/",
+      "files": {
+        "key": [
+          "Steam:502820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 502820"
+        ]
+      }
+    },
+    "SS:KTJL": {
+      "name": "Suicide Squad: Kill the Justice League",
+      "url": "https://en.wikipedia.org/wiki/Suicide_Squad:_Kill_the_Justice_League",
+      "date": "2024-02-02",
+      "form": "Console",
+      "dnl": "https://store.steampowered.com/app/315210/",
+      "files": {
+        "key": [
+          "Steam:315210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 315210"
+        ]
+      }
+    }
+  }
+}

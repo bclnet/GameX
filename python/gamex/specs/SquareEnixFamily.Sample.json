@@ -1,0 +1,818 @@
+﻿{
+  "DeathTrap": {
+    "name": "The Death Trap",
+    "files": []
+  },
+  "Will:DeathTrap2": {
+    "name": "Will: The Death Trap II",
+    "files": []
+  },
+  "Genesis": {
+    "name": "Genesis",
+    "files": []
+  },
+  "CruiseChaserBlassty": {
+    "name": "Cruise Chaser Blassty",
+    "files": []
+  },
+  "Alpha": {
+    "name": "Alpha",
+    "files": []
+  },
+  "KingsKnight": {
+    "name": "King's Knight",
+    "files": []
+  },
+  "SuishoDragon": {
+    "name": "Suishō no Dragon",
+    "files": []
+  },
+  "X3-DBattlesOfWorldRunner": {
+    "name": "The 3-D Battles of WorldRunner",
+    "files": []
+  },
+  "AppleTownStory": {
+    "name": "Apple Town Story",
+    "files": []
+  },
+  "KingsKnightSpecial": {
+    "name": "King's Knight Special",
+    "files": []
+  },
+  "Aliens:Alien2": {
+    "name": "Aliens: Alien 2",
+    "files": []
+  },
+  "CleopatraMaho": {
+    "name": "Cleopatra no Mahō",
+    "files": []
+  },
+  "RadRacer": {
+    "name": "Rad Racer",
+    "files": []
+  },
+  "NakayamaMihoTokimekiHighSchool": {
+    "name": "Nakayama Miho no Tokimeki High School",
+    "files": []
+  },
+  "JJ:TobidaseDaisakusenPart2": {
+    "name": "JJ: Tobidase Daisakusen Part II",
+    "files": []
+  },
+  "FinalFantasy": {
+    "name": "Final Fantasy",
+    "files": []
+  },
+  "HanjukuHero": {
+    "name": "Hanjuku Hero",
+    "files": []
+  },
+  "FinalFantasy2": {
+    "name": "Final Fantasy II",
+    "files": []
+  },
+  "SquaresTomSawyer": {
+    "name": "Square's Tom Sawyer",
+    "files": []
+  },
+  "FinalFantasyLegend": {
+    "name": "The Final Fantasy Legend",
+    "files": []
+  },
+  "FinalFantasy3": {
+    "name": "Final Fantasy III",
+    "files": []
+  },
+  "RadRacer2": {
+    "name": "Rad Racer II",
+    "files": []
+  },
+  "FinalFantasyLegend2": {
+    "name": "Final Fantasy Legend II",
+    "files": []
+  },
+  "FinalFantasyAdventure": {
+    "name": "Final Fantasy Adventure",
+    "files": []
+  },
+  "FinalFantasy4": {
+    "name": "Final Fantasy IV",
+    "files": []
+  },
+  "FinalFantasy4Easytype": {
+    "name": "Final Fantasy IV Easytype",
+    "files": []
+  },
+  "FinalFantasyLegend3": {
+    "name": "Final Fantasy Legend III",
+    "files": []
+  },
+  "RomancingSaGa": {
+    "name": "Romancing SaGa",
+    "files": []
+  },
+  "FinalFantasyMysticQuest": {
+    "name": "Final Fantasy Mystic Quest",
+    "files": []
+  },
+  "FinalFantasy5": {
+    "name": "Final Fantasy V",
+    "files": []
+  },
+  "HanjukuHero:AaSekaiyoHanjukunare": {
+    "name": "Hanjuku Hero: Aa, Sekaiyo Hanjukunare...!",
+    "files": []
+  },
+  "SecretOfMana": {
+    "name": "Secret of Mana",
+    "files": []
+  },
+  "RomancingSaGa2": {
+    "name": "Romancing SaGa 2",
+    "files": []
+  },
+  "FinalFantasy1And2": {
+    "name": "Final Fantasy I & II",
+    "files": []
+  },
+  "FinalFantasy6": {
+    "name": "Final Fantasy VI",
+    "files": []
+  },
+  "LiveALive": {
+    "name": "Live A Live",
+    "files": []
+  },
+  "ChronoTrigger": {
+    "name": "Chrono Trigger",
+    "files": []
+  },
+  "TrialsOfMana": {
+    "name": "Trials of Mana",
+    "files": []
+  },
+  "SecretOfEvermore": {
+    "name": "Secret of Evermore",
+    "files": []
+  },
+  "RomancingSaGa3": {
+    "name": "Romancing SaGa 3",
+    "files": []
+  },
+  "DynamiTracer": {
+    "name": "Dynami Tracer",
+    "files": []
+  },
+  "KoiWaBalance": {
+    "name": "Koi wa Balance",
+    "files": []
+  },
+  "RadicalDreamers:NusumenaiHoseki": {
+    "name": "Radical Dreamers: Nusumenai Hōseki",
+    "files": []
+  },
+  "BahamutLagoon": {
+    "name": "Bahamut Lagoon",
+    "files": []
+  },
+  "TreasureConflix": {
+    "name": "Treasure Conflix",
+    "files": []
+  },
+  "SuperMarioRPG": {
+    "name": "Super Mario RPG",
+    "files": []
+  },
+  "TreasureOfRudras": {
+    "name": "Treasure of the Rudras",
+    "files": []
+  },
+  "FinalFantasy7": {
+    "name": "Final Fantasy VII",
+    "files": []
+  },
+  "FinalFantasyTactics": {
+    "name": "Final Fantasy Tactics",
+    "files": []
+  },
+  "SaGaFrontier": {
+    "name": "SaGa Frontier",
+    "files": []
+  },
+  "FinalFantasy7International": {
+    "name": "Final Fantasy VII International",
+    "files": []
+  },
+  "Einhander": {
+    "name": "Einhänder",
+    "files": []
+  },
+  "FrontMissionAlternative": {
+    "name": "Front Mission Alternative",
+    "files": []
+  },
+  "ChocobosMysteriousDungeon": {
+    "name": "Chocobo's Mysterious Dungeon",
+    "files": []
+  },
+  "Xenogears": {
+    "name": "Xenogears",
+    "files": []
+  },
+  "ParasiteEve": {
+    "name": "Parasite Eve",
+    "files": []
+  },
+  "FinalFantasy7:1998": {
+    "name": "Final Fantasy VII (Microsoft Windows)",
+    "files": []
+  },
+  "BraveFencerMusashi": {
+    "name": "Brave Fencer Musashi",
+    "files": []
+  },
+  "AnotherMind": {
+    "name": "Another Mind",
+    "files": []
+  },
+  "ChocobosDungeon2": {
+    "name": "Chocobo's Dungeon 2",
+    "files": []
+  },
+  "FinalFantasy8": {
+    "name": "Final Fantasy VIII",
+    "files": []
+  },
+  "ChocoboWorld": {
+    "name": "Chocobo World (included with Final Fantasy VIII)",
+    "files": []
+  },
+  "ChocoboRacing": {
+    "name": "Chocobo Racing",
+    "files": []
+  },
+  "SaGaFrontier2": {
+    "name": "SaGa Frontier 2",
+    "files": []
+  },
+  "GoGoDigger": {
+    "name": "Go Go Digger (included with SaGa Frontier 2)",
+    "files": []
+  },
+  "RacingLagoon": {
+    "name": "Racing Lagoon",
+    "files": []
+  },
+  "LegendOfMana": {
+    "name": "Legend of Mana",
+    "files": []
+  },
+  "RingRingLand": {
+    "name": "Ring Ring Land (included with Legend of Mana)",
+    "files": []
+  },
+  "FrontMission3": {
+    "name": "Front Mission 3",
+    "files": []
+  },
+  "FinalFantasyAnthology": {
+    "name": "Final Fantasy Anthology",
+    "files": []
+  },
+  "ThreadsOfFate": {
+    "name": "Threads of Fate",
+    "files": []
+  },
+  "ChronoCross": {
+    "name": "Chrono Cross",
+    "files": []
+  },
+  "ParasiteEve2": {
+    "name": "Parasite Eve II",
+    "files": []
+  },
+  "ChocoboCollection": {
+    "name": "Chocobo Collection",
+    "files": []
+  },
+  "FinalFantasy8:2000": {
+    "name": "Final Fantasy VIII (Microsoft Windows)",
+    "files": []
+  },
+  "VagrantStory": {
+    "name": "Vagrant Story",
+    "files": []
+  },
+  "AllStarPro-Wrestling": {
+    "name": "All Star Pro-Wrestling",
+    "files": []
+  },
+  "FinalFantasy9": {
+    "name": "Final Fantasy IX",
+    "files": []
+  },
+  "GekikuukanProBaseball:AtEndOfCentury1999": {
+    "name": "Gekikuukan Pro Baseball: At the End of the Century 1999",
+    "files": []
+  },
+  "HatarakuChocobo": {
+    "name": "Hataraku Chocobo",
+    "files": []
+  },
+  "FinalFantasy:2000": {
+    "name": "Final Fantasy (WonderSwan Color)",
+    "files": []
+  },
+  "WildCard": {
+    "name": "Wild Card",
+    "files": []
+  },
+  "FinalFantasy2:2001": {
+    "name": "Final Fantasy II (WonderSwan Color)",
+    "files": []
+  },
+  "BlueWingBlitz": {
+    "name": "Blue Wing Blitz",
+    "files": []
+  },
+  "FinalFantasy10": {
+    "name": "Final Fantasy X",
+    "files": []
+  },
+  "AllStarPro-Wrestling2": {
+    "name": "All Star Pro-Wrestling II",
+    "files": []
+  },
+  "RomancingSaGa:2001": {
+    "name": "Romancing SaGa (WonderSwan Color)",
+    "files": []
+  },
+  "FinalFantasy10International": {
+    "name": "Final Fantasy X International",
+    "files": []
+  },
+  "KingdomHearts": {
+    "name": "Kingdom Hearts",
+    "files": []
+  },
+  "NeichibeikanProfessionalBaseballFinalLeague": {
+    "name": "Neichibeikan Professional Baseball Final League",
+    "files": []
+  },
+  "FinalFantasy11": {
+    "name": "Final Fantasy XI",
+    "files": []
+  },
+  "WorldFantasista": {
+    "name": "World Fantasista",
+    "files": []
+  },
+  "FinalFantasy:2002": {
+    "name": "Final Fantasy (PlayStation)",
+    "files": []
+  },
+  "FinalFantasy2:2002": {
+    "name": "Final Fantasy II (PlayStation)",
+    "files": []
+  },
+  "FinalFantasy11:2002": {
+    "name": "Final Fantasy XI (Microsoft Windows)",
+    "files": []
+  },
+  "ChocoboLand:AGameOfDice": {
+    "name": "Chocobo Land: A Game of Dice",
+    "files": []
+  },
+  "UnlimitedSaga": {
+    "name": "Unlimited Saga",
+    "files": []
+  },
+  "FinalFantasyTacticsAdvance": {
+    "name": "Final Fantasy Tactics Advance",
+    "files": []
+  },
+  "HanjukuHeroTai3D": {
+    "name": "Hanjuku Hero Tai 3D",
+    "files": []
+  },
+  "AllStarPro-Wrestling3": {
+    "name": "All Star Pro-Wrestling III",
+    "files": []
+  },
+  "FinalFantasyCrystalChronicles": {
+    "name": "Final Fantasy Crystal Chronicles",
+    "files": []
+  },
+  "FrontMission": {
+    "name": "Front Mission",
+    "files": []
+  },
+  "FrontMission4": {
+    "name": "Front Mission 4",
+    "files": []
+  },
+  "KingdomHearts:ChainOfMemories": {
+    "name": "Kingdom Hearts: Chain of Memories",
+    "files": []
+  },
+  "DragonQuestAndFinalFantasyInItadakiStreetSpecial": {
+    "name": "Dragon Quest & Final Fantasy in Itadaki Street Special",
+    "files": []
+  },
+  "Musashi:SamuraiLegend": {
+    "name": "Musashi: Samurai Legend",
+    "files": []
+  },
+  "RomancingSaGa:2005": {
+    "name": "Romancing SaGa (PlayStation 2)",
+    "files": []
+  },
+  "FrontMission:Online": {
+    "name": "Front Mission: Online",
+    "files": []
+  },
+  "HanjukuHero4:7-JinHanjukuHero": {
+    "name": "Hanjuku Hero 4: 7-Jin no Hanjuku Hero",
+    "files": []
+  },
+  "CodeAgeCommanders": {
+    "name": "Code Age Commanders",
+    "files": []
+  },
+  "KingdomHearts2": {
+    "name": "Kingdom Hearts II",
+    "files": []
+  },
+  "FrontMission5:ScarsOfWar": {
+    "name": "Front Mission 5: Scars of the War",
+    "files": []
+  },
+  "DirgeOfCerberus:FinalFantasy7": {
+    "name": "Dirge of Cerberus: Final Fantasy VII",
+    "files": []
+  },
+  "FinalFantasy12": {
+    "name": "Final Fantasy XII",
+    "files": []
+  },
+  "FinalFantasy11:2006": {
+    "name": "Final Fantasy XI (Xbox 360)",
+    "files": []
+  },
+  "MarioHoops3-on-3": {
+    "name": "Mario Hoops 3-on-3",
+    "files": []
+  },
+  "DawnOfMana": {
+    "name": "Dawn of Mana",
+    "files": []
+  },
+  "KingdomHearts2FinalMix": {
+    "name": "Kingdom Hearts II Final Mix+",
+    "files": []
+  },
+  "FinalFantasyTactics:WarOfLions": {
+    "name": "Final Fantasy Tactics: The War of the Lions",
+    "files": []
+  },
+  "WorldEndsWithYou": {
+    "name": "The World Ends with You",
+    "files": []
+  },
+  "FinalFantasy12InternationalZodiacJobSystem": {
+    "name": "Final Fantasy XII International Zodiac Job System",
+    "files": []
+  },
+  "FinalFantasyCrystalChronicles:RingOfFates": {
+    "name": "Final Fantasy Crystal Chronicles: Ring of Fates",
+    "files": []
+  },
+  "CrisisCore:FinalFantasy7": {
+    "name": "Crisis Core: Final Fantasy VII",
+    "files": []
+  },
+  "FinalFantasyTacticsA2:GrimoireOfRift": {
+    "name": "Final Fantasy Tactics A2: Grimoire of the Rift",
+    "files": []
+  },
+  "YosuminDS": {
+    "name": "Yosumin DS",
+    "files": []
+  },
+  "FinalFantasyCrystalChronicles:MyLifeAsAKing": {
+    "name": "Final Fantasy Crystal Chronicles: My Life as a King",
+    "files": []
+  },
+  "SoulEater:MonotonePrincess": {
+    "name": "Soul Eater: Monotone Princess",
+    "files": []
+  },
+  "SnoopyDS:LetsGoMeetSnoopyAndHisFriends": {
+    "name": "Snoopy DS: Let's Go Meet Snoopy and His Friends!",
+    "files": []
+  },
+  "PingusWonderfulCarnival": {
+    "name": "Pingu's Wonderful Carnival!",
+    "files": []
+  },
+  "LastRemnant": {
+    "name": "The Last Remnant",
+    "files": []
+  },
+  "DissidiaFinalFantasy": {
+    "name": "Dissidia Final Fantasy",
+    "files": []
+  },
+  "CrystalDefenders": {
+    "name": "Crystal Defenders",
+    "files": []
+  },
+  "FinalFantasyCrystalChronicles:EchoesOfTime": {
+    "name": "Final Fantasy Crystal Chronicles: Echoes of Time",
+    "files": []
+  },
+  "Kuroshitsuji:PhantomAndGhost": {
+    "name": "Kuroshitsuji: Phantom & Ghost",
+    "files": []
+  },
+  "FinalFantasyCrystalChronicles:MyLifeAsADarklord": {
+    "name": "Final Fantasy Crystal Chronicles: My Life as a Darklord",
+    "files": []
+  },
+  "LordOfVermilion2": {
+    "name": "Lord of Vermilion II",
+    "files": []
+  },
+  "Dissidia:FinalFantasyUniversalTuning": {
+    "name": "Dissidia: Final Fantasy Universal Tuning",
+    "files": []
+  },
+  "FinalFantasyCrystalChronicles:CrystalBearers": {
+    "name": "Final Fantasy Crystal Chronicles: The Crystal Bearers",
+    "files": []
+  },
+  "Gyromancer": {
+    "name": "Gyromancer",
+    "files": []
+  },
+  "FinalFantasy13": {
+    "name": "Final Fantasy XIII",
+    "files": []
+  },
+  "KingdomHeartsBirthBySleep": {
+    "name": "Kingdom Hearts Birth by Sleep",
+    "files": []
+  },
+  "TalesOfBearsworthManor": {
+    "name": "The Tales of Bearsworth Manor",
+    "files": []
+  },
+  "DenshaDeGoTokubetsu-hen:FukkatsuShouwaYamatesen": {
+    "name": "Densha de Go! Tokubetsu-hen: Fukkatsu Shouwa no Yamatesen",
+    "files": []
+  },
+  "FinalFantasy14": {
+    "name": "Final Fantasy XIV",
+    "files": []
+  },
+  "TacticsOgre:LetUsClingTogether": {
+    "name": "Tactics Ogre: Let Us Cling Together",
+    "files": []
+  },
+  "MarioSportsMix": {
+    "name": "Mario Sports Mix",
+    "files": []
+  },
+  "X3rdBirthday": {
+    "name": "The 3rd Birthday",
+    "files": []
+  },
+  "KingdomHeartsBirthBySleepFinalMix": {
+    "name": "Kingdom Hearts Birth by Sleep Final Mix",
+    "files": []
+  },
+  "Dissidia012FinalFantasy": {
+    "name": "Dissidia 012 Final Fantasy",
+    "files": []
+  },
+  "FinalFantasy4:CompleteCollection": {
+    "name": "Final Fantasy IV: The Complete Collection",
+    "files": []
+  },
+  "IkenieYoru": {
+    "name": "Ikenie no Yoru",
+    "files": []
+  },
+  "FinalFantasyType-0": {
+    "name": "Final Fantasy Type-0",
+    "files": []
+  },
+  "FinalFantasy13-2": {
+    "name": "Final Fantasy XIII-2",
+    "files": []
+  },
+  "KingdomHearts3D:DreamDropDistance": {
+    "name": "Kingdom Hearts 3D: Dream Drop Distance",
+    "files": []
+  },
+  "DragonQuest10": {
+    "name": "Dragon Quest X",
+    "files": []
+  },
+  "FinalFantasy7:2012": {
+    "name": "Final Fantasy VII (Windows)",
+    "files": []
+  },
+  "FinalFantasy3:2012": {
+    "name": "Final Fantasy III (PlayStation Portable)",
+    "files": []
+  },
+  "KingdomHeartsHD15Remix": {
+    "name": "Kingdom Hearts HD 1.5 Remix",
+    "files": []
+  },
+  "DiffusionMillionArthur": {
+    "name": "Diffusion Million Arthur",
+    "files": []
+  },
+  "KingdomHeartsChi": {
+    "name": "Kingdom Hearts χ",
+    "files": []
+  },
+  "FinalFantasy14:ARealmReborn": {
+    "name": "Final Fantasy XIV: A Realm Reborn",
+    "files": []
+  },
+  "LightningReturns:FinalFantasy13": {
+    "name": "Lightning Returns: Final Fantasy XIII",
+    "files": []
+  },
+  "FinalFantasy10-10-2HDRemaster": {
+    "name": "Final Fantasy X/X-2 HD Remaster",
+    "files": []
+  },
+  "PuzzleAndDragonsBattleTournament": {
+    "name": "Puzzle & Dragons Battle Tournament",
+    "files": []
+  },
+  "KingdomHeartsHD25Remix": {
+    "name": "Kingdom Hearts HD 2.5 Remix",
+    "files": []
+  },
+  "DeadmansCross": {
+    "name": "Deadman's Cross",
+    "files": []
+  },
+  "FinalFantasyType-0HD": {
+    "name": "Final Fantasy Type-0 HD",
+    "files": []
+  },
+  "ImperialSaGa": {
+    "name": "Imperial SaGa",
+    "files": []
+  },
+  "Figureheads": {
+    "name": "Figureheads",
+    "files": []
+  },
+  "DragonQuest8": {
+    "name": "Dragon Quest VIII",
+    "files": []
+  },
+  "SchoolOfRagnarok": {
+    "name": "School of Ragnarok",
+    "files": []
+  },
+  "DragonQuestBuilders": {
+    "name": "Dragon Quest Builders",
+    "files": []
+  },
+  "RomancingSaGa2:2016": {
+    "name": "Romancing SaGa 2 (PlayStation Vita)",
+    "files": []
+  },
+  "MobiusFinalFantasy": {
+    "name": "Mobius Final Fantasy",
+    "files": []
+  },
+  "FinalFantasy15": {
+    "name": "Final Fantasy XV",
+    "files": []
+  },
+  "SaGa:ScarletGrace": {
+    "name": "SaGa: Scarlet Grace",
+    "files": []
+  },
+  "KingdomHeartsHD28FinalChapterPrologue": {
+    "name": "Kingdom Hearts HD 2.8 Final Chapter Prologue",
+    "files": []
+  },
+  "FinalFantasy12:ZodiacAge": {
+    "name": "Final Fantasy XII: The Zodiac Age",
+    "files": []
+  },
+  "DragonQuest11": {
+    "name": "Dragon Quest XI",
+    "files": []
+  },
+  "FinalFantasy9:2017": {
+    "name": "Final Fantasy IX (PlayStation 4)",
+    "files": []
+  },
+  "MillionArthurArcanaBlood": {
+    "name": "Million Arthur Arcana Blood",
+    "files": []
+  },
+  "MonsterOfDeep:FinalFantasy15": {
+    "name": "Monster of the Deep: Final Fantasy XV",
+    "files": []
+  },
+  "FinalFantasy15:PocketEdition": {
+    "name": "Final Fantasy XV: Pocket Edition",
+    "files": []
+  },
+  "WorldEndsWithYou:FinalRemix": {
+    "name": "The World Ends with You: Final Remix",
+    "files": []
+  },
+  "StarwingParadox": {
+    "name": "Starwing Paradox",
+    "files": []
+  },
+  "DragonQuestBuilders2": {
+    "name": "Dragon Quest Builders 2",
+    "files": []
+  },
+  "KingdomHearts3": {
+    "name": "Kingdom Hearts III",
+    "files": []
+  },
+  "ChocobosMysteryDungeonEveryBuddy": {
+    "name": "Chocobo's Mystery Dungeon Every Buddy!",
+    "files": []
+  },
+  "DragonQuest11S": {
+    "name": "Dragon Quest XI S",
+    "files": []
+  },
+  "ImperialSaGa:Eclipse": {
+    "name": "Imperial SaGa: Eclipse",
+    "files": []
+  },
+  "RomancingSaGa3:2019": {
+    "name": "Romancing SaGa 3 (Windows)",
+    "files": []
+  },
+  "FinalFantasy7Remake": {
+    "name": "Final Fantasy VII Remake",
+    "files": []
+  },
+  "KingdomHearts:MelodyOfMemory": {
+    "name": "Kingdom Hearts: Melody of Memory",
+    "files": []
+  },
+  "CollectionOfSaGa:FinalFantasyLegend": {
+    "name": "Collection of SaGa: Final Fantasy Legend",
+    "files": []
+  },
+  "Neo:WorldEndsWithYou": {
+    "name": "Neo: The World Ends with You",
+    "files": []
+  },
+  "ActraiserRenaissance": {
+    "name": "Actraiser Renaissance",
+    "files": []
+  },
+  "Forspoken": {
+    "name": "Forspoken",
+    "files": []
+  },
+  "SquareEnixAITechPreview:PortopiaSerialMurderCase": {
+    "name": "Square Enix AI Tech Preview: The Portopia Serial Murder Case",
+    "files": []
+  },
+  "FinalFantasy16": {
+    "name": "Final Fantasy XVI",
+    "files": []
+  },
+  "KetsugouDanshi:ElementsWithEmotions": {
+    "name": "Ketsugou Danshi: Elements with Emotions",
+    "files": []
+  },
+  "FinalFantasy7Rebirth": {
+    "name": "Final Fantasy VII Rebirth",
+    "files": []
+  },
+  "SaGa:EmeraldBeyond": {
+    "name": "SaGa: Emerald Beyond",
+    "files": []
+  },
+  "Emberstoria": {
+    "name": "Emberstoria",
+    "files": []
+  },
+  "FinalFantasyTactics:IvaliceChronicles": {
+    "name": "Final Fantasy Tactics: The Ivalice Chronicles",
+    "files": []
+  }
+}

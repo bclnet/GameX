@@ -1,0 +1,584 @@
+﻿{
+  "id": "WB+TT",
+  "url": "https://en.wikipedia.org/wiki/TT_Games",
+  "games": {
+    "*": {
+      "archiveType": "GameX.WB.WBArchive, GameX.WB"
+    },
+    "Leander": {
+      "name": "Leander",
+      "url": "https://en.wikipedia.org/wiki/Leander_(video_game)",
+      "date": "1991-01-01",
+      "form": "Console"
+    },
+    "BSD": {
+      "name": "Bram Stoker's Dracula",
+      "url": "https://en.wikipedia.org/wiki/Bram_Stoker%27s_Dracula_(video_game)",
+      "date": "1993-09-01",
+      "form": "Console"
+    },
+    "Puggsy": {
+      "name": "Puggsy",
+      "url": "https://en.wikipedia.org/wiki/Puggsy",
+      "date": "1993-11-19",
+      "form": "Console"
+    },
+    "MickeyMania": {
+      "name": "Mickey Mania: The Timeless Adventures of Mickey Mouse",
+      "url": "https://en.wikipedia.org/wiki/Mickey_Mania",
+      "date": "1994-10-28",
+      "form": "Console"
+    },
+    "TS": {
+      "name": "Toy Story",
+      "url": "https://en.wikipedia.org/wiki/Toy_Story_(video_game)",
+      "date": "1995-11-21",
+      "form": "Console"
+    },
+    "S3DB": {
+      "name": "Sonic 3D Blast",
+      "url": "https://en.wikipedia.org/wiki/Sonic_3D_Blast",
+      "date": "1996-11-07",
+      "form": "Console"
+    },
+    "SonicR": {
+      "name": "Sonic R",
+      "url": "https://en.wikipedia.org/wiki/Sonic_R",
+      "date": "1997-11-18",
+      "form": "Console"
+    },
+    "Rascal": {
+      "name": "Rascal",
+      "url": "https://en.wikipedia.org/wiki/Rascal_(video_game)",
+      "date": "1998-03-24",
+      "form": "Console"
+    },
+    "ABL": {
+      "name": "A Bug's Life",
+      "url": "https://en.wikipedia.org/wiki/A_Bug%27s_Life_(video_game)",
+      "date": "1998-11-24",
+      "form": "Console"
+    },
+    "TS2": {
+      "name": "Toy Story 2: Buzz Lightyear to the Rescue",
+      "url": "https://en.wikipedia.org/wiki/Toy_Story_2:_Buzz_Lightyear_to_the_Rescue",
+      "date": "1999-11-16",
+      "form": "Console"
+    },
+    "MR": {
+      "name": "Muppet RaceMania",
+      "url": "https://en.wikipedia.org/wiki/Muppet_RaceMania",
+      "date": "2000-04-21",
+      "form": "Console"
+    },
+    "BLSC": {
+      "name": "Buzz Lightyear of Star Command",
+      "url": "https://en.wikipedia.org/wiki/Buzz_Lightyear_of_Star_Command_(video_game)",
+      "date": "2000-10-04",
+      "form": "Console"
+    },
+    "TSR": {
+      "name": "Toy Story Racer",
+      "url": "https://en.wikipedia.org/wiki/Toy_Story_Racer",
+      "date": "2001-03-02",
+      "form": "Console"
+    },
+    "WL": {
+      "name": "The Weakest Link",
+      "url": "https://en.wikipedia.org/wiki/The_Weakest_Link_(video_game)",
+      "date": "2001-09-28",
+      "form": "Console"
+    },
+    "Crash:WotC": {
+      "name": "Crash Bandicoot: The Wrath of Cortex",
+      "url": "https://en.wikipedia.org/wiki/Crash_Bandicoot:_The_Wrath_of_Cortex",
+      "date": "2001-10-30",
+      "form": "Console"
+    },
+    "Haven": {
+      "name": "Haven: Call of the King",
+      "url": "https://en.wikipedia.org/wiki/Haven:_Call_of_the_King",
+      "date": "2002-11-18",
+      "form": "Console"
+    },
+    "FN": {
+      "name": "Finding Nemo",
+      "url": "https://en.wikipedia.org/wiki/Finding_Nemo_(video_game)",
+      "dnl": "https://store.steampowered.com/app/331450/",
+      "date": "2003-05-09",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:331450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 331450"
+        ]
+      }
+    },
+    "Crash:T": {
+      "name": "Crash Twinsanity",
+      "url": "https://en.wikipedia.org/wiki/Crash_Twinsanity",
+      "date": "2004-09-28",
+      "form": "Console"
+    },
+    "F1GP": {
+      "name": "F1 Grand Prix",
+      "url": "https://en.wikipedia.org/wiki/F1_Grand_Prix_(2005_video_game)",
+      "date": "2005-09-01",
+      "form": "Console"
+    },
+    "Narnia:LWW": {
+      "name": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+      "url": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_The_Lion,_the_Witch_and_the_Wardrobe_(video_game)",
+      "date": "2005-11-15",
+      "form": "Console"
+    },
+    "WRC": {
+      "name": "World Rally Championship",
+      "url": "https://en.wikipedia.org/wiki/World_Rally_Championship_(2005_video_game)",
+      "date": "2005-11-18",
+      "form": "Console"
+    },
+    "SMBA": {
+      "name": "Super Monkey Ball Adventure",
+      "url": "https://en.wikipedia.org/wiki/Super_Monkey_Ball_Adventure",
+      "date": "2006-06-30",
+      "form": "Console"
+    },
+    "BH": {
+      "name": "Bionicle Heroes",
+      "url": "https://en.wikipedia.org/wiki/Bionicle_Heroes",
+      "date": "2006-11-14",
+      "form": "Console"
+    },
+    "TF": {
+      "name": "Transformers: The Game",
+      "url": "https://en.wikipedia.org/wiki/Transformers:_The_Game",
+      "date": "2007-06-26",
+      "form": "Console"
+    },
+    "Narnia:PC": {
+      "name": "The Chronicles of Narnia: Prince Caspian",
+      "url": "https://en.wikipedia.org/wiki/The_Chronicles_of_Narnia:_Prince_Caspian_(video_game)",
+      "dnl": "https://store.steampowered.com/app/320890/",
+      "date": "2008-05-15",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:320890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 320890"
+        ]
+      }
+    },
+    "LB": {
+      "name": "Lego Batman: The Videogame",
+      "url": "https://en.wikipedia.org/wiki/Lego_Batman:_The_Videogame",
+      "dnl": [
+        "https://store.steampowered.com/app/21000/",
+        "https://www.gog.com/en/game/lego_batman_the_videogame"
+      ],
+      "date": "2008-09-23",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:21000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 21000",
+          "Gog:1423058542",
+          "WinReg:GOG.com/Games/1423058542"
+        ]
+      }
+    },
+    "GWR": {
+      "name": "Guinness World Records: The Videogame",
+      "url": "https://en.wikipedia.org/wiki/Guinness_World_Records:_The_Videogame",
+      "date": "2008-11-07",
+      "form": "Console"
+    },
+    "LRB": {
+      "name": "Lego Rock Band",
+      "url": "https://en.wikipedia.org/wiki/Lego_Rock_Band",
+      "date": "2009-11-03",
+      "form": "Console"
+    },
+    "LHP:Y1": {
+      "name": "Lego Harry Potter: Years 1–4",
+      "url": "https://en.wikipedia.org/wiki/Lego_Harry_Potter:_Years_1%E2%80%934",
+      "dnl": [
+        "https://store.steampowered.com/app/21130/",
+        "https://www.gog.com/en/game/lego_harry_potter_years_14"
+      ],
+      "date": "2010-06-25",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:21130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 21130",
+          "Gog:1423058817",
+          "WinReg:GOG.com/Games/1423058817"
+        ]
+      }
+    },
+    "LotR:AQ": {
+      "name": "The Lord of the Rings: Aragorn's Quest",
+      "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_Aragorn%27s_Quest",
+      "date": "2010-09-14",
+      "form": "Console"
+    },
+    "LPotC": {
+      "name": "Lego Pirates of the Caribbean: The Video Game",
+      "url": "https://en.wikipedia.org/wiki/Lego_Pirates_of_the_Caribbean:_The_Video_Game",
+      "dnl": [
+        "https://store.steampowered.com/app/311770/",
+        "https://www.gog.com/en/game/lego_pirates_of_the_caribbean_the_video_game"
+      ],
+      "date": "2011-05-10",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:311770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 311770",
+          "Gog:1976029387",
+          "WinReg:GOG.com/Games/1976029387"
+        ]
+      }
+    },
+    "LHP:Y5": {
+      "name": "Lego Harry Potter: Years 5–7",
+      "url": "https://en.wikipedia.org/wiki/Lego_Harry_Potter:_Years_5%E2%80%937",
+      "dnl": [
+        "https://store.steampowered.com/app/204120/",
+        "https://www.gog.com/en/game/lego_harry_potter_years_57"
+      ],
+      "date": "2011-11-11",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:204120",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 204120",
+          "Gog:1423058931",
+          "WinReg:GOG.com/Games/1423058931"
+        ]
+      }
+    },
+    "LB2": {
+      "name": "Lego Batman 2: DC Super Heroes",
+      "url": "https://en.wikipedia.org/wiki/Lego_Batman_2:_DC_Super_Heroes",
+      "dnl": [
+        "https://store.steampowered.com/app/213330/",
+        "https://www.gog.com/en/game/legor_batman_2_dc_super_heroes"
+      ],
+      "date": "2012-06-19",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:213330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 213330",
+          "Gog:1193585573",
+          "WinReg:GOG.com/Games/1193585573"
+        ]
+      }
+    },
+    "SH": {
+      "name": "Spy Hunter",
+      "url": "https://en.wikipedia.org/wiki/Spy_Hunter_(2012_video_game)",
+      "date": "2012-10-09",
+      "form": "Console"
+    },
+    "L:LotR": {
+      "name": "Lego The Lord of the Rings",
+      "url": "https://en.wikipedia.org/wiki/Lego_The_Lord_of_the_Rings_(video_game)",
+      "dnl": [
+        "https://store.steampowered.com/app/214510/",
+        "https://www.gog.com/en/game/lego_the_lord_of_the_rings"
+      ],
+      "date": "2012-10-30",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:214510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 214510",
+          "Gog:2095741221",
+          "WinReg:GOG.com/Games/2095741221"
+        ]
+      }
+    },
+    "LCU": {
+      "name": "Lego City Undercover",
+      "url": "https://en.wikipedia.org/wiki/Lego_City_Undercover",
+      "dnl": [
+        "https://store.steampowered.com/app/578330/",
+        "https://www.gog.com/en/game/lego_city_undercover"
+      ],
+      "date": "2013-03-18",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:578330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 578330",
+          "Gog:1077527220",
+          "WinReg:GOG.com/Games/1077527220"
+        ]
+      }
+    },
+    "LCU:CB": {
+      "name": "Lego City Undercover: The Chase Begins",
+      "url": "https://en.wikipedia.org/wiki/Lego_City_Undercover:_The_Chase_Begins",
+      "date": "2013-04-21",
+      "form": "Console"
+    },
+    "LLC": {
+      "name": "Lego Legends of Chima: Laval's Journey",
+      "url": "https://en.wikipedia.org/wiki/Lego_Legends_of_Chima:_Laval%27s_Journey",
+      "date": "2013-06-21",
+      "form": "Console"
+    },
+    "LMSH": {
+      "name": "Lego Marvel Super Heroes",
+      "url": "https://en.wikipedia.org/wiki/Lego_Marvel_Super_Heroes",
+      "dnl": "https://store.steampowered.com/app/249130/",
+      "date": "2013-10-22",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:249130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 249130"
+        ]
+      }
+    },
+    "LMV": {
+      "name": "The Lego Movie Videogame",
+      "url": "https://en.wikipedia.org/wiki/The_Lego_Movie_Videogame",
+      "dnl": [
+        "https://store.steampowered.com/app/267530/",
+        "https://www.gog.com/en/game/the_lego_movie_videogame"
+      ],
+      "date": "2014-02-07",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:267530",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 267530",
+          "Gog:1476906899",
+          "WinReg:GOG.com/Games/1476906899"
+        ]
+      }
+    },
+    "LHobbit": {
+      "name": "Lego The Hobbit",
+      "url": "https://en.wikipedia.org/wiki/Lego_The_Hobbit",
+      "dnl": [
+        "https://store.steampowered.com/app/285160/",
+        "https://www.gog.com/en/game/lego_the_hobbit"
+      ],
+      "date": "2014-04-08",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:285160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 285160",
+          "Gog:1753068551",
+          "WinReg:GOG.com/Games/1753068551"
+        ]
+      }
+    },
+    "LF:TM": {
+      "name": "Lego Fusion Town Master",
+      "url": "https://en.wikipedia.org/wiki/Lego_Fusion_Town_Master",
+      "date": "2014-08-01",
+      "form": "Mobile"
+    },
+    "LB3": {
+      "name": "Lego Batman 3: Beyond Gotham",
+      "url": "https://en.wikipedia.org/wiki/Lego_Batman_3:_Beyond_Gotham",
+      "dnl": [
+        "https://store.steampowered.com/app/313690/",
+        "https://www.gog.com/en/game/lego_batman_3_beyond_gotham"
+      ],
+      "date": "2014-11-11",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:313690",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 313690",
+          "Gog:1597568554",
+          "WinReg:GOG.com/Games/1597568554"
+        ]
+      }
+    },
+    "LN:SoR": {
+      "name": "Lego Ninjago: Shadow of Ronin",
+      "url": "https://en.wikipedia.org/wiki/Lego_Ninjago:_Shadow_of_Ronin",
+      "date": "2015-03-24",
+      "form": "Console"
+    },
+    "LJW": {
+      "name": "Lego Jurassic World",
+      "url": "https://en.wikipedia.org/wiki/Lego_Jurassic_World",
+      "dnl": "https://store.steampowered.com/app/352400/",
+      "date": "2015-06-12",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:352400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 352400"
+        ]
+      }
+    },
+    "LD": {
+      "name": "Lego Dimensions",
+      "url": "https://en.wikipedia.org/wiki/Lego_Dimensions",
+      "date": "2015-09-27",
+      "form": "Console"
+    },
+    "LMA": {
+      "name": "Lego Marvel's Avengers",
+      "url": "https://en.wikipedia.org/wiki/Lego_Marvel%27s_Avengers",
+      "dnl": "https://store.steampowered.com/app/405310/",
+      "date": "2016-01-26",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:405310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 405310"
+        ]
+      }
+    },
+    "LSW:TFA": {
+      "name": "Lego Star Wars: The Force Awakens",
+      "url": "https://en.wikipedia.org/wiki/Lego_Star_Wars:_The_Force_Awakens",
+      "dnl": "https://store.steampowered.com/app/438640/",
+      "date": "2016-06-28",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:438640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 438640"
+        ]
+      }
+    },
+    "LW": {
+      "name": "Lego Worlds",
+      "url": "https://en.wikipedia.org/wiki/Lego_Worlds",
+      "dnl": "https://store.steampowered.com/app/332310/",
+      "date": "2017-03-07",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:332310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 332310"
+        ]
+      }
+    },
+    "LNMV": {
+      "name": "The Lego Ninjago Movie Video Game",
+      "url": "https://en.wikipedia.org/wiki/The_Lego_Ninjago_Movie_Video_Game",
+      "dnl": [
+        "https://store.steampowered.com/app/640590/",
+        "https://www.gog.com/en/game/the_lego_ninjago_movie_video_game"
+      ],
+      "date": "2017-09-22",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:640590",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 640590",
+          "Gog:1756157136",
+          "WinReg:GOG.com/Games/1756157136"
+        ]
+      }
+    },
+    "LMSH2": {
+      "name": "Lego Marvel Super Heroes 2",
+      "url": "https://en.wikipedia.org/wiki/Lego_Marvel_Super_Heroes_2",
+      "dnl": "https://store.steampowered.com/app/647830/",
+      "date": "2017-11-14",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:647830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 647830"
+        ]
+      }
+    },
+    "LTI": {
+      "name": "Lego The Incredibles",
+      "url": "https://en.wikipedia.org/wiki/Lego_The_Incredibles",
+      "dnl": "https://store.steampowered.com/app/818320/",
+      "date": "2018-06-15",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:818320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 818320"
+        ]
+      }
+    },
+    "LDC": {
+      "name": "Lego DC Super-Villains",
+      "url": "https://en.wikipedia.org/wiki/Lego_DC_Super-Villains",
+      "dnl": [
+        "https://store.steampowered.com/app/829110/",
+        "https://www.gog.com/en/game/lego_dc_supervillains"
+      ],
+      "date": "2018-10-16",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:829110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 829110",
+          "Gog:1700723103",
+          "WinReg:GOG.com/Games/1700723103"
+        ]
+      }
+    },
+    "LM2": {
+      "name": "The Lego Movie 2 Videogame",
+      "url": "https://en.wikipedia.org/wiki/The_Lego_Movie_2_Videogame",
+      "dnl": [
+        "https://store.steampowered.com/app/881320/",
+        "https://www.gog.com/en/game/the_lego_movie_2_videogame"
+      ],
+      "date": "2019-02-26",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:881320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 881320",
+          "Gog:1637297034",
+          "WinReg:GOG.com/Games/1637297034"
+        ]
+      }
+    },
+    "LSW:B": {
+      "name": "Lego Star Wars Battles",
+      "url": "https://en.wikipedia.org/wiki/Lego_Star_Wars_Battles",
+      "date": "2019-09-03",
+      "form": "Mobile"
+    },
+    "LSW:TSS": {
+      "name": "Lego Star Wars: The Skywalker Saga",
+      "url": "https://en.wikipedia.org/wiki/Lego_Star_Wars:_The_Skywalker_Saga",
+      "dnl": "https://store.steampowered.com/app/920210/",
+      "date": "2022-04-05",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:920210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 920210"
+        ]
+      }
+    },
+    "LB:LotDK": {
+      "name": "Lego Batman: Legacy of the Dark Knight",
+      "url": "https://en.wikipedia.org/wiki/Lego_Batman:_Legacy_of_the_Dark_Knight",
+      "dnl": "https://store.steampowered.com/app/2215200/",
+      "date": "2026-05-22",
+      "form": "Console",
+      "files": {
+        "key": [
+          "Steam:2215200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2215200"
+        ]
+      }
+    }
+  }
+}

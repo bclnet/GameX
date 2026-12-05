@@ -1,0 +1,46 @@
+﻿{
+  "Rocket": {
+    "name": "Rocket: Robot on Wheels",
+    "files": []
+  },
+  "Sly": {
+    "name": "Sly Cooper and the Thievius Raccoonus",
+    "files": []
+  },
+  "Sly2": {
+    "name": "Sly 2: Band of Thieves",
+    "files": []
+  },
+  "Sly3": {
+    "name": "Sly 3: Honor Among Thieves",
+    "files": []
+  },
+  "IF": {
+    "name": "Infamous",
+    "files": []
+  },
+  "IF2": {
+    "name": "Infamous 2",
+    "files": []
+  },
+  "IF:FoB": {
+    "name": "Infamous: Festival of Blood",
+    "files": []
+  },
+  "IF:SS": {
+    "name": "Infamous Second Son",
+    "files": []
+  },
+  "IF:FL": {
+    "name": "Infamous First Light",
+    "files": []
+  },
+  "GoT": {
+    "name": "Ghost of Tsushima",
+    "files": []
+  },
+  "GoY": {
+    "name": "Ghost of Yōtei",
+    "files": []
+  }
+}

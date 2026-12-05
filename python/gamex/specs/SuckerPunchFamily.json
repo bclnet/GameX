@@ -1,0 +1,85 @@
+﻿{
+  "id": "SuckerPunch",
+  "name": "Sucker Punch Productions",
+  "studio": "Sucker Punch Productions",
+  "description": "Sucker Punch Productions games. Rocket, Sly Cooper, Infamous, and Ghost of Tsushima use the studio's in-house engine. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "1997-10", "event": "Founded by Brian Fleming, Bruce Oberg, Darrell Plank, Tom Saxton, Cathy Saxton, and Chris Zimmerman"},
+    {"date": "2011-08-02", "event": "Sony acquires Sucker Punch Productions on 2011-08-02. The sale is not accepted, so the id stays SuckerPunch"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Sucker_Punch_Productions",
+  "samples": [
+    "SuckerPunchFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.SuckerPunch.SuckerPunchArchive, GameX.SuckerPunch"
+    },
+    "Rocket": {
+      "name": "Rocket: Robot on Wheels",
+      "url": "https://en.wikipedia.org/wiki/Rocket:_Robot_on_Wheels",
+      "date": "1999-11-12",
+      "dev": "Sucker Punch Productions"
+    },
+    "Sly": {
+      "name": "Sly Cooper and the Thievius Raccoonus",
+      "url": "https://en.wikipedia.org/wiki/Sly_Cooper_and_the_Thievius_Raccoonus",
+      "date": "2002-09-24",
+      "dev": "Sucker Punch Productions"
+    },
+    "Sly2": {
+      "name": "Sly 2: Band of Thieves",
+      "url": "https://en.wikipedia.org/wiki/Sly_2:_Band_of_Thieves",
+      "date": "2004-09-14",
+      "dev": "Sucker Punch Productions"
+    },
+    "Sly3": {
+      "name": "Sly 3: Honor Among Thieves",
+      "url": "https://en.wikipedia.org/wiki/Sly_3:_Honor_Among_Thieves",
+      "date": "2005-09-26",
+      "dev": "Sucker Punch Productions"
+    },
+    "IF": {
+      "name": "Infamous",
+      "url": "https://en.wikipedia.org/wiki/Infamous_(video_game)",
+      "date": "2009-05-26",
+      "dev": "Sucker Punch Productions"
+    },
+    "IF2": {
+      "name": "Infamous 2",
+      "url": "https://en.wikipedia.org/wiki/Infamous_2",
+      "date": "2011-06-07",
+      "dev": "Sucker Punch Productions"
+    },
+    "IF:FoB": {
+      "name": "Infamous: Festival of Blood",
+      "url": "https://en.wikipedia.org/wiki/Infamous:_Festival_of_Blood",
+      "date": "2011-10-25",
+      "dev": "Sucker Punch Productions"
+    },
+    "IF:SS": {
+      "name": "Infamous Second Son",
+      "url": "https://en.wikipedia.org/wiki/Infamous_Second_Son",
+      "date": "2014-03-21",
+      "dev": "Sucker Punch Productions"
+    },
+    "IF:FL": {
+      "name": "Infamous First Light",
+      "url": "https://en.wikipedia.org/wiki/Infamous_First_Light",
+      "date": "2014-08-26",
+      "dev": "Sucker Punch Productions"
+    },
+    "GoT": {
+      "name": "Ghost of Tsushima",
+      "url": "https://en.wikipedia.org/wiki/Ghost_of_Tsushima",
+      "date": "2020-07-17",
+      "dev": "Sucker Punch Productions"
+    },
+    "GoY": {
+      "name": "Ghost of Yōtei",
+      "url": "https://en.wikipedia.org/wiki/Ghost_of_Yōtei",
+      "date": "2025-10-02",
+      "dev": "Sucker Punch Productions"
+    }
+  }
+}

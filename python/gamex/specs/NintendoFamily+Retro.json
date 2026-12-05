@@ -1,0 +1,57 @@
+﻿{
+  "id": "Nintendo+Retro",
+  "url": "https://en.wikipedia.org/wiki/Retro_Studios",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Nintendo.NintendoArchive, GameX.Nintendo"
+    },
+    "MP": {
+      "name": "Metroid Prime",
+      "url": "https://en.wikipedia.org/wiki/Metroid_Prime",
+      "date": "2002-11-18",
+      "form": "Console"
+    },
+    "MP2": {
+      "name": "Metroid Prime 2: Echoes",
+      "url": "https://en.wikipedia.org/wiki/Metroid_Prime_2:_Echoes",
+      "date": "2004-11-15",
+      "form": "Console"
+    },
+    "MP3": {
+      "name": "Metroid Prime 3: Corruption",
+      "url": "https://en.wikipedia.org/wiki/Metroid_Prime_3:_Corruption",
+      "date": "2007-08-27",
+      "form": "Console"
+    },
+    "MP:T": {
+      "name": "Metroid Prime: Trilogy",
+      "url": "https://en.wikipedia.org/wiki/Metroid_Prime:_Trilogy",
+      "date": "2009-08-24",
+      "form": "Console"
+    },
+    "DKCR": {
+      "name": "Donkey Kong Country Returns",
+      "url": "https://en.wikipedia.org/wiki/Donkey_Kong_Country_Returns",
+      "date": "2010-11-21",
+      "form": "Console"
+    },
+    "DKCTF": {
+      "name": "Donkey Kong Country: Tropical Freeze",
+      "url": "https://en.wikipedia.org/wiki/Donkey_Kong_Country:_Tropical_Freeze",
+      "date": "2014-02-13",
+      "form": "Console"
+    },
+    "MP:R": {
+      "name": "Metroid Prime Remastered",
+      "url": "https://en.wikipedia.org/wiki/Metroid_Prime#Remaster",
+      "date": "2023-02-08",
+      "form": "Console"
+    },
+    "MP4": {
+      "name": "Metroid Prime 4: Beyond",
+      "url": "https://en.wikipedia.org/wiki/Metroid_Prime_4:_Beyond",
+      "date": "2025-12-04",
+      "form": "Console"
+    }
+  }
+}

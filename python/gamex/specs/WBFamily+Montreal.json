@@ -1,0 +1,52 @@
+﻿{
+  "id": "WB+Montreal",
+  "url": "https://en.wikipedia.org/wiki/WB_Games_Montr%C3%A9al",
+  "games": {
+    "*": {
+      "archiveType": "GameX.WB.WBArchive, GameX.WB"
+    },
+    "CU": {
+      "name": "Cartoon Universe",
+      "url": "https://en.wikipedia.org/wiki/WB_Games_Montr%C3%A9al",
+      "date": "2013-01-01",
+      "form": "Console"
+    },
+    "LLC:O": {
+      "name": "Lego Legends of Chima Online",
+      "url": "https://en.wikipedia.org/wiki/Lego_Legends_of_Chima_Online",
+      "date": "2013-10-11",
+      "form": "Console"
+    },
+    "B:AO": {
+      "name": "Batman: Arkham Origins",
+      "url": "https://en.wikipedia.org/wiki/Batman:_Arkham_Origins",
+      "date": "2013-10-25",
+      "form": "Console",
+      "dnl": [
+        "https://store.steampowered.com/app/209000/",
+        "https://www.gog.com/en/game/batman_arkham_origins"
+      ],
+      "files": {
+        "key": [
+          "Steam:209000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 209000",
+          "Gog:1908486934",
+          "WinReg:GOG.com/Games/1908486934"
+        ]
+      }
+    },
+    "GK": {
+      "name": "Gotham Knights",
+      "url": "https://en.wikipedia.org/wiki/Gotham_Knights_(video_game)",
+      "date": "2022-10-21",
+      "form": "Console",
+      "dnl": "https://store.steampowered.com/app/1496790/",
+      "files": {
+        "key": [
+          "Steam:1496790",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1496790"
+        ]
+      }
+    }
+  }
+}

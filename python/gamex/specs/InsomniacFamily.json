@@ -1,0 +1,269 @@
+﻿{
+  "id": "Insomniac",
+  "name": "Insomniac Games",
+  "studio": "Insomniac Games",
+  "description": "Insomniac Games games from the Wikipedia developed list. Later games run on the in-house Insomniac Engine. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "1994-02-28", "event": "Founded by Ted Price as Xtreme Software"},
+    {"date": "1995", "event": "Renamed Insomniac Games after another company claimed the Xtreme Software name"},
+    {"date": "2019-11-15", "event": "Sony Interactive Entertainment completes the acquisition announced on 2019-08-19. The sale is not accepted, so the id stays Insomniac"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Insomniac_Games",
+  "samples": [
+    "InsomniacFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Insomniac.InsomniacArchive, GameX.Insomniac"
+    },
+    "Disruptor": {
+      "name": "Disruptor",
+      "url": "https://en.wikipedia.org/wiki/Disruptor_(video_game)",
+      "date": "1996-01-01",
+      "dev": "Insomniac Games"
+    },
+    "Spyro": {
+      "name": "Spyro the Dragon",
+      "url": "https://en.wikipedia.org/wiki/Spyro_the_Dragon",
+      "date": "1998-01-01",
+      "dev": "Insomniac Games"
+    },
+    "Spyro2": {
+      "name": "Spyro 2: Ripto's Rage!",
+      "url": "https://en.wikipedia.org/wiki/Spyro_2:_Ripto's_Rage!",
+      "date": "1999-01-01",
+      "dev": "Insomniac Games"
+    },
+    "Spyro:YotD": {
+      "name": "Spyro: Year of the Dragon",
+      "url": "https://en.wikipedia.org/wiki/Spyro:_Year_of_the_Dragon",
+      "date": "2000-01-01",
+      "dev": "Insomniac Games"
+    },
+    "RC": {
+      "name": "Ratchet & Clank",
+      "url": "https://en.wikipedia.org/wiki/Ratchet_%26_Clank_(2002_video_game)",
+      "date": "2002-01-01",
+      "dev": "Insomniac Games"
+    },
+    "RC:GC": {
+      "name": "Ratchet & Clank: Going Commando",
+      "url": "https://en.wikipedia.org/wiki/Ratchet_%26_Clank:_Going_Commando",
+      "date": "2003-01-01",
+      "dev": "Insomniac Games"
+    },
+    "RC:UYA": {
+      "name": "Ratchet & Clank: Up Your Arsenal",
+      "url": "https://en.wikipedia.org/wiki/Ratchet_%26_Clank:_Up_Your_Arsenal",
+      "date": "2004-01-01",
+      "dev": "Insomniac Games"
+    },
+    "R:DL": {
+      "name": "Ratchet: Deadlocked",
+      "url": "https://en.wikipedia.org/wiki/Ratchet:_Deadlocked",
+      "date": "2005-01-01",
+      "dev": "Insomniac Games"
+    },
+    "R:FoM": {
+      "name": "Resistance: Fall of Man",
+      "url": "https://en.wikipedia.org/wiki/Resistance:_Fall_of_Man",
+      "date": "2006-01-01",
+      "dev": "Insomniac Games"
+    },
+    "RC:ToD": {
+      "name": "Ratchet & Clank Future: Tools of Destruction",
+      "url": "https://en.wikipedia.org/wiki/Ratchet_%26_Clank_Future:_Tools_of_Destruction",
+      "date": "2007-01-01",
+      "dev": "Insomniac Games"
+    },
+    "RC:QfB": {
+      "name": "Ratchet & Clank Future: Quest for Booty",
+      "url": "https://en.wikipedia.org/wiki/Ratchet_%26_Clank_Future:_Quest_for_Booty",
+      "date": "2008-01-01",
+      "dev": "Insomniac Games"
+    },
+    "R2": {
+      "name": "Resistance 2",
+      "url": "https://en.wikipedia.org/wiki/Resistance_2",
+      "date": "2008-01-01",
+      "dev": "Insomniac Games"
+    },
+    "RC:CiT": {
+      "name": "Ratchet & Clank Future: A Crack in Time",
+      "url": "https://en.wikipedia.org/wiki/Ratchet_%26_Clank_Future:_A_Crack_in_Time",
+      "date": "2009-01-01",
+      "dev": "Insomniac Games"
+    },
+    "R3": {
+      "name": "Resistance 3",
+      "url": "https://en.wikipedia.org/wiki/Resistance_3",
+      "date": "2011-01-01",
+      "dev": "Insomniac Games"
+    },
+    "RC:A4O": {
+      "name": "Ratchet & Clank: All 4 One",
+      "url": "https://en.wikipedia.org/wiki/Ratchet_%26_Clank:_All_4_One",
+      "date": "2011-01-01",
+      "dev": "Insomniac Games"
+    },
+    "RC:FFA": {
+      "name": "Ratchet & Clank: Full Frontal Assault",
+      "url": "https://en.wikipedia.org/wiki/Ratchet_%26_Clank:_Full_Frontal_Assault",
+      "date": "2012-01-01",
+      "dev": "Insomniac Games"
+    },
+    "RC:ItN": {
+      "name": "Ratchet & Clank: Into the Nexus",
+      "url": "https://en.wikipedia.org/wiki/Ratchet_%26_Clank:_Into_the_Nexus",
+      "date": "2013-01-01",
+      "dev": "Insomniac Games"
+    },
+    "SDB": {
+      "name": "Slow Down, Bull",
+      "url": "https://fr.wikipedia.org/wiki/Slow_Down,_Bull",
+      "date": "2015-01-01",
+      "dev": "Insomniac Games",
+      "dnl": "https://store.steampowered.com/app/333580/",
+      "files": {
+        "key": [
+          "Steam:333580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 333580"
+        ]
+      }
+    },
+    "FruitFusion": {
+      "name": "Fruit Fusion",
+      "date": "2015-01-01",
+      "dev": "Insomniac Games"
+    },
+    "BadDinos": {
+      "name": "Bad Dinos",
+      "url": "https://fr.wikipedia.org/wiki/Bad_Dinos",
+      "date": "2015-01-01",
+      "dev": "Insomniac Games"
+    },
+    "DigitDash": {
+      "name": "Digit & Dash",
+      "url": "https://fr.wikipedia.org/wiki/Digit_and_Dash",
+      "date": "2015-01-01",
+      "dev": "Insomniac Games"
+    },
+    "RC16": {
+      "name": "Ratchet & Clank",
+      "url": "https://en.wikipedia.org/wiki/Ratchet_%26_Clank_(2016_video_game)",
+      "date": "2016-01-01",
+      "dev": "Insomniac Games"
+    },
+    "SotD": {
+      "name": "Song of the Deep",
+      "url": "https://en.wikipedia.org/wiki/Song_of_the_Deep",
+      "date": "2016-01-01",
+      "dev": "Insomniac Games",
+      "dnl": "https://store.steampowered.com/app/460700/",
+      "files": {
+        "key": [
+          "Steam:460700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 460700"
+        ]
+      }
+    },
+    "EoN": {
+      "name": "Edge of Nowhere",
+      "url": "https://en.wikipedia.org/wiki/Edge_of_Nowhere",
+      "date": "2016-01-01",
+      "dev": "Insomniac Games"
+    },
+    "Unspoken": {
+      "name": "The Unspoken",
+      "url": "https://www.mobygames.com/game/137368/the-unspoken/",
+      "date": "2016-01-01",
+      "dev": "Insomniac Games"
+    },
+    "FeralRites": {
+      "name": "Feral Rites",
+      "url": "https://www.mobygames.com/game/137371/feral-rites/",
+      "date": "2016-01-01",
+      "dev": "Insomniac Games"
+    },
+    "MSM": {
+      "name": "Marvel's Spider-Man",
+      "url": "https://en.wikipedia.org/wiki/Marvel%27s_Spider-Man_(video_game)",
+      "date": "2018-01-01",
+      "dev": "Insomniac Games"
+    },
+    "Seedling": {
+      "name": "Seedling",
+      "date": "2018-01-01",
+      "dev": "Insomniac Games"
+    },
+    "Stormland": {
+      "name": "Stormland",
+      "url": "https://en.wikipedia.org/wiki/Stormland_(video_game)",
+      "date": "2019-01-01",
+      "dev": "Insomniac Games"
+    },
+    "Strangelets": {
+      "name": "Strangelets",
+      "date": "2019-01-01",
+      "dev": "Insomniac Games"
+    },
+    "MSM:MM": {
+      "name": "Marvel's Spider-Man: Miles Morales",
+      "url": "https://en.wikipedia.org/wiki/Marvel%27s_Spider-Man:_Miles_Morales",
+      "date": "2020-01-01",
+      "dev": "Insomniac Games",
+      "dnl": "https://store.steampowered.com/app/1817190/",
+      "files": {
+        "key": [
+          "Steam:1817190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1817190"
+        ]
+      }
+    },
+    "MSM:R": {
+      "name": "Marvel's Spider-Man Remastered",
+      "url": "https://en.wikipedia.org/wiki/Marvel%27s_Spider-Man_(video_game)#Marvel's_Spider-Man_Remastered",
+      "date": "2020-01-01",
+      "dev": "Insomniac Games",
+      "dnl": "https://store.steampowered.com/app/1817070/",
+      "files": {
+        "key": [
+          "Steam:1817070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1817070"
+        ]
+      }
+    },
+    "RC:RA": {
+      "name": "Ratchet & Clank: Rift Apart",
+      "url": "https://en.wikipedia.org/wiki/Ratchet_%26_Clank:_Rift_Apart",
+      "date": "2021-01-01",
+      "dev": "Insomniac Games",
+      "dnl": "https://store.steampowered.com/app/1895880/",
+      "files": {
+        "key": [
+          "Steam:1895880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1895880"
+        ]
+      }
+    },
+    "MSM2": {
+      "name": "Marvel's Spider-Man 2",
+      "url": "https://en.wikipedia.org/wiki/Marvel%27s_Spider-Man_2",
+      "date": "2023-01-01",
+      "dev": "Insomniac Games",
+      "dnl": "https://store.steampowered.com/app/2651280/",
+      "files": {
+        "key": [
+          "Steam:2651280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2651280"
+        ]
+      }
+    },
+    "Wolverine": {
+      "name": "Marvel's Wolverine",
+      "url": "https://en.wikipedia.org/wiki/Marvel%27s_Wolverine",
+      "date": "2026-01-01",
+      "dev": "Insomniac Games"
+    }
+  }
+}

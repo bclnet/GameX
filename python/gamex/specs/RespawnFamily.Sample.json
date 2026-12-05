@@ -1,0 +1,30 @@
+﻿{
+  "TF": {
+    "name": "Titanfall",
+    "files": []
+  },
+  "TF2": {
+    "name": "Titanfall 2",
+    "files": []
+  },
+  "TF:A": {
+    "name": "Titanfall: Assault",
+    "files": []
+  },
+  "Apex": {
+    "name": "Apex Legends",
+    "files": []
+  },
+  "SWJ:FO": {
+    "name": "Star Wars Jedi: Fallen Order",
+    "files": []
+  },
+  "MoH:AAB": {
+    "name": "Medal of Honor: Above and Beyond",
+    "files": []
+  },
+  "SWJ:S": {
+    "name": "Star Wars Jedi: Survivor",
+    "files": []
+  }
+}

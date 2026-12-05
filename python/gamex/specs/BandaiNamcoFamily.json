@@ -1,0 +1,3146 @@
+﻿{
+  "id": "BandaiNamco",
+  "name": "Bandai Namco",
+  "studio": "Bandai Namco",
+  "description": "Bandai Namco games. Namco arcade boards and the Tales, Tekken, Soulcalibur, Ridge Racer, and Ace Combat series use in-house formats. Later Bandai Namco Studios games use Unreal. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "1950-07-05", "event": "Bandai founded by Naoharu Yamashina as Bandai-ya"},
+    {"date": "1955-06-01", "event": "Namco founded by Masaya Nakamura as Nakamura Manufacturing"},
+    {"date": "2005-09-29", "event": "Bandai and Namco merge into Bandai Namco Holdings. The merger is history, so the id stays BandaiNamco"},
+    {"date": "2006-03-31", "event": "Video game operations join as Namco Bandai Games"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Bandai_Namco_Entertainment",
+  "samples": [
+    "BandaiNamcoFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.BandaiNamco.BandaiNamcoArchive, GameX.BandaiNamco"
+    },
+    "Periscope": {
+      "name": "Periscope",
+      "url": "https://en.wikipedia.org/wiki/Periscope_(arcade_game)",
+      "date": "1965-01-01",
+      "dev": "Namco"
+    },
+    "F1": {
+      "name": "F-1",
+      "url": "https://en.wikipedia.org/wiki/F-1_(arcade_game)",
+      "date": "1976-10-01",
+      "dev": "Namco"
+    },
+    "ShootAway": {
+      "name": "Shoot Away",
+      "url": "https://en.wikipedia.org/wiki/Shoot_Away",
+      "date": "1977-01-01",
+      "dev": "Namco"
+    },
+    "ClayChamp": {
+      "name": "Clay Champ",
+      "date": "1978-01-01",
+      "dev": "Namco"
+    },
+    "Submarine": {
+      "name": "Submarine",
+      "url": "https://en.wikipedia.org/wiki/Submarine_(arcade_game)",
+      "date": "1978-01-01",
+      "dev": "Namco"
+    },
+    "GeeBee": {
+      "name": "Gee Bee",
+      "url": "https://en.wikipedia.org/wiki/Gee_Bee_(video_game)",
+      "date": "1978-10-01",
+      "dev": "Namco"
+    },
+    "BombBee": {
+      "name": "Bomb Bee",
+      "url": "https://en.wikipedia.org/wiki/Bomb_Bee",
+      "date": "1979-06-01",
+      "dev": "Namco"
+    },
+    "Galaxian": {
+      "name": "Galaxian",
+      "url": "https://en.wikipedia.org/wiki/Galaxian",
+      "date": "1979-09-15",
+      "dev": "Namco"
+    },
+    "SOS": {
+      "name": "SOS",
+      "url": "https://en.wikipedia.org/wiki/SOS_(arcade_game)",
+      "date": "1979-10-01",
+      "dev": "Namco",
+      "dnl": "https://store.steampowered.com/app/619080/",
+      "files": {
+        "key": [
+          "Steam:619080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 619080"
+        ]
+      }
+    },
+    "CutieQ": {
+      "name": "Cutie Q",
+      "url": "https://en.wikipedia.org/wiki/Cutie_Q",
+      "date": "1979-11-01",
+      "dev": "Namco"
+    },
+    "PitchIn": {
+      "name": "Pitch In",
+      "date": "1980-01-01",
+      "dev": "Namco"
+    },
+    "RallyX": {
+      "name": "Rally-X",
+      "url": "https://en.wikipedia.org/wiki/Rally-X",
+      "date": "1980-01-01",
+      "dev": "Namco"
+    },
+    "Navarone": {
+      "name": "Navarone",
+      "url": "https://en.wikipedia.org/wiki/Navarone_(video_game)",
+      "date": "1980-02-01",
+      "dev": "Namco"
+    },
+    "KaiteiTakaraSagashi": {
+      "name": "Kaitei Takara Sagashi",
+      "date": "1980-05-01",
+      "dev": "Namco"
+    },
+    "KingBalloon": {
+      "name": "King & Balloon",
+      "url": "https://en.wikipedia.org/wiki/King_%26_Balloon",
+      "date": "1980-06-01",
+      "dev": "Namco"
+    },
+    "PacMan": {
+      "name": "Pac-Man",
+      "url": "https://en.wikipedia.org/wiki/Pac-Man",
+      "date": "1980-07-01",
+      "dev": "Namco"
+    },
+    "TankBattalion": {
+      "name": "Tank Battalion",
+      "url": "https://en.wikipedia.org/wiki/Tank_Battalion",
+      "date": "1980-10-01",
+      "dev": "Namco"
+    },
+    "NewRallyX": {
+      "name": "New Rally-X",
+      "url": "https://en.wikipedia.org/wiki/New_Rally-X",
+      "date": "1981-02-01",
+      "dev": "Namco"
+    },
+    "SweetLicks": {
+      "name": "Sweet Licks",
+      "url": "https://en.wikipedia.org/wiki/Sweet_Licks",
+      "date": "1981-04-01",
+      "dev": "Namco"
+    },
+    "WarpWarp": {
+      "name": "Warp & Warp",
+      "url": "https://en.wikipedia.org/wiki/Warp_%26_Warp",
+      "date": "1981-07-01",
+      "dev": "Namco"
+    },
+    "Galaga": {
+      "name": "Galaga",
+      "url": "https://en.wikipedia.org/wiki/Galaga",
+      "date": "1981-09-01",
+      "dev": "Namco"
+    },
+    "Bosconian": {
+      "name": "Bosconian",
+      "url": "https://en.wikipedia.org/wiki/Bosconian",
+      "date": "1981-11-20",
+      "dev": "Namco"
+    },
+    "DigDug": {
+      "name": "Dig Dug",
+      "url": "https://en.wikipedia.org/wiki/Dig_Dug",
+      "date": "1982-02-20",
+      "dev": "Namco",
+      "dnl": "https://store.steampowered.com/app/47550/",
+      "files": {
+        "key": [
+          "Steam:47550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 47550"
+        ]
+      }
+    },
+    "PolePosition": {
+      "name": "Pole Position",
+      "url": "https://en.wikipedia.org/wiki/Pole_Position_(video_game)",
+      "date": "1982-07-01",
+      "dev": "Namco"
+    },
+    "SuperPacMan": {
+      "name": "Super Pac-Man",
+      "url": "https://en.wikipedia.org/wiki/Super_Pac-Man",
+      "date": "1982-08-11",
+      "dev": "Namco"
+    },
+    "Xevious": {
+      "name": "Xevious",
+      "url": "https://en.wikipedia.org/wiki/Xevious",
+      "date": "1982-12-10",
+      "dev": "Namco"
+    },
+    "Mappy": {
+      "name": "Mappy",
+      "url": "https://en.wikipedia.org/wiki/Mappy",
+      "date": "1983-03-20",
+      "dev": "Namco"
+    },
+    "PacPal": {
+      "name": "Pac & Pal",
+      "url": "https://en.wikipedia.org/wiki/Pac_%26_Pal",
+      "date": "1983-07-30",
+      "dev": "Namco"
+    },
+    "Phozon": {
+      "name": "Phozon",
+      "url": "https://en.wikipedia.org/wiki/Phozon",
+      "date": "1983-08-01",
+      "dev": "Namco"
+    },
+    "LibbleRabble": {
+      "name": "Libble Rabble",
+      "url": "https://en.wikipedia.org/wiki/Libble_Rabble",
+      "date": "1983-10-01",
+      "dev": "Namco"
+    },
+    "PolePositionII": {
+      "name": "Pole Position II",
+      "url": "https://en.wikipedia.org/wiki/Pole_Position_II",
+      "date": "1983-12-01",
+      "dev": "Namco"
+    },
+    "SuperXevious": {
+      "name": "Super Xevious",
+      "url": "https://en.wikipedia.org/wiki/Super_Xevious",
+      "date": "1984-01-01",
+      "dev": "Namco"
+    },
+    "Cosmoswat": {
+      "name": "Cosmoswat",
+      "url": "https://en.wikipedia.org/wiki/Shoot_Away",
+      "date": "1984-01-01",
+      "dev": "Namco"
+    },
+    "Gaplus": {
+      "name": "Gaplus",
+      "url": "https://en.wikipedia.org/wiki/Gaplus",
+      "date": "1984-04-01",
+      "dev": "Namco"
+    },
+    "TowerDruaga": {
+      "name": "The Tower of Druaga",
+      "url": "https://en.wikipedia.org/wiki/The_Tower_of_Druaga",
+      "date": "1984-06-01",
+      "dev": "Namco"
+    },
+    "PacLand": {
+      "name": "Pac-Land",
+      "url": "https://en.wikipedia.org/wiki/Pac-Land",
+      "date": "1984-08-01",
+      "dev": "Namco"
+    },
+    "PicPac": {
+      "name": "Pic Pac",
+      "date": "1984-11-01",
+      "dev": "Namco"
+    },
+    "Grobda": {
+      "name": "Grobda",
+      "url": "https://en.wikipedia.org/wiki/Grobda",
+      "date": "1984-11-01",
+      "dev": "Namco"
+    },
+    "DragonBuster": {
+      "name": "Dragon Buster",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Buster",
+      "date": "1984-12-20",
+      "dev": "Namco"
+    },
+    "DigDugII": {
+      "name": "Dig Dug II",
+      "url": "https://en.wikipedia.org/wiki/Dig_Dug_II",
+      "date": "1985-03-12",
+      "dev": "Namco"
+    },
+    "MetroCross": {
+      "name": "Metro-Cross",
+      "url": "https://en.wikipedia.org/wiki/Metro-Cross",
+      "date": "1985-05-01",
+      "dev": "Namco"
+    },
+    "Baraduke": {
+      "name": "Baraduke",
+      "url": "https://en.wikipedia.org/wiki/Baraduke",
+      "date": "1985-07-01",
+      "dev": "Namco"
+    },
+    "Warpman": {
+      "name": "Warpman",
+      "url": "https://en.wikipedia.org/wiki/Warpman",
+      "date": "1985-07-12",
+      "dev": "Namco"
+    },
+    "BattleCity": {
+      "name": "Battle City",
+      "url": "https://en.wikipedia.org/wiki/Battle_City_(video_game)",
+      "date": "1985-09-09",
+      "dev": "Namco"
+    },
+    "Motos": {
+      "name": "Motos",
+      "url": "https://en.wikipedia.org/wiki/Motos",
+      "date": "1985-09-20",
+      "dev": "Namco"
+    },
+    "Burgertime": {
+      "name": "BurgerTime",
+      "url": "https://en.wikipedia.org/wiki/BurgerTime",
+      "date": "1985-11-27",
+      "dev": "Namco"
+    },
+    "SkyKid": {
+      "name": "Sky Kid",
+      "url": "https://en.wikipedia.org/wiki/Sky_Kid",
+      "date": "1985-12-01",
+      "dev": "Namco"
+    },
+    "StarLuster": {
+      "name": "Star Luster",
+      "url": "https://en.wikipedia.org/wiki/Star_Luster",
+      "date": "1985-12-06",
+      "dev": "Namco"
+    },
+    "SuperDimensionFortressMacross": {
+      "name": "The Super Dimension Fortress Macross",
+      "url": "https://en.wikipedia.org/wiki/The_Super_Dimension_Fortress_Macross_(1985_video_game)",
+      "date": "1985-12-10",
+      "dev": "Namco"
+    },
+    "SkyKidDeluxe": {
+      "name": "Sky Kid Deluxe",
+      "url": "https://en.wikipedia.org/wiki/Sky_Kid_Deluxe",
+      "date": "1986-02-01",
+      "dev": "Namco"
+    },
+    "HoppingMappy": {
+      "name": "Hopping Mappy",
+      "url": "https://en.wikipedia.org/wiki/Hopping_Mappy",
+      "date": "1986-03-01",
+      "dev": "Namco"
+    },
+    "ToyPop": {
+      "name": "Toy Pop",
+      "url": "https://en.wikipedia.org/wiki/Toy_Pop",
+      "date": "1986-04-01",
+      "dev": "Namco"
+    },
+    "TagTeamProWrestling": {
+      "name": "Tag Team Pro Wrestling",
+      "url": "https://en.wikipedia.org/wiki/Tag_Team_Wrestling",
+      "date": "1986-04-02",
+      "dev": "Namco"
+    },
+    "SuperChinese": {
+      "name": "Super Chinese",
+      "url": "https://en.wikipedia.org/wiki/Kung_Fu_Heroes",
+      "date": "1986-06-20",
+      "dev": "Namco"
+    },
+    "ThunderCeptor": {
+      "name": "Thunder Ceptor",
+      "url": "https://en.wikipedia.org/wiki/Thunder_Ceptor",
+      "date": "1986-07-01",
+      "dev": "Namco"
+    },
+    "ReturnIshtar": {
+      "name": "The Return of Ishtar",
+      "url": "https://en.wikipedia.org/wiki/The_Return_of_Ishtar",
+      "date": "1986-07-08",
+      "dev": "Namco"
+    },
+    "TowerBabel": {
+      "name": "Tower of Babel",
+      "url": "https://en.wikipedia.org/wiki/Tower_of_Babel_(1986_video_game)",
+      "date": "1986-07-18",
+      "dev": "Namco"
+    },
+    "ValkyrieNoBKen:TokiNoKagiDensetsu": {
+      "name": "Valkyrie no Bōken: Toki no Kagi Densetsu",
+      "url": "https://en.wikipedia.org/wiki/Valkyrie_no_B%C5%8Dken:_Toki_no_Kagi_Densetsu",
+      "date": "1986-08-01",
+      "dev": "Namco"
+    },
+    "GenpeiTMaDen": {
+      "name": "Genpei Tōma Den",
+      "url": "https://en.wikipedia.org/wiki/Genpei_T%C5%8Dma_Den",
+      "date": "1986-10-01",
+      "dev": "Namco"
+    },
+    "X3DThunderCeptorII": {
+      "name": "3-D Thunder Ceptor II",
+      "url": "https://en.wikipedia.org/wiki/3-D_Thunder_Ceptor_II",
+      "date": "1986-12-01",
+      "dev": "Namco"
+    },
+    "RollingThunder": {
+      "name": "Rolling Thunder",
+      "url": "https://en.wikipedia.org/wiki/Rolling_Thunder_(video_game)",
+      "date": "1986-12-01",
+      "dev": "Namco"
+    },
+    "ProYakyFamilyStadium": {
+      "name": "Pro Yakyū Family Stadium",
+      "url": "https://en.wikipedia.org/wiki/Family_Stadium",
+      "date": "1986-12-10",
+      "dev": "Namco"
+    },
+    "WonderMomo": {
+      "name": "Wonder Momo",
+      "url": "https://en.wikipedia.org/wiki/Wonder_Momo",
+      "date": "1987-02-24",
+      "dev": "Namco"
+    },
+    "YokaiDochuki": {
+      "name": "Yokai Dochuki",
+      "url": "https://en.wikipedia.org/wiki/Yokai_Dochuki",
+      "date": "1987-04-01",
+      "dev": "Namco"
+    },
+    "SanmaNoMeitantei": {
+      "name": "Sanma no Meitantei",
+      "url": "https://en.wikipedia.org/wiki/Sanma_no_Meitantei",
+      "date": "1987-04-02",
+      "dev": "Namco"
+    },
+    "FamilyJockey": {
+      "name": "Family Jockey",
+      "date": "1987-04-24",
+      "dev": "Namco"
+    },
+    "SweetLand": {
+      "name": "Sweet Land",
+      "url": "https://en.wikipedia.org/wiki/Sweet_Land_(arcade_game)",
+      "date": "1987-06-01",
+      "dev": "Namco"
+    },
+    "DragonSpirit": {
+      "name": "Dragon Spirit",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Spirit",
+      "date": "1987-06-20",
+      "dev": "Namco"
+    },
+    "Blazer": {
+      "name": "Blazer",
+      "url": "https://en.wikipedia.org/wiki/Blazer_(video_game)",
+      "date": "1987-07-01",
+      "dev": "Namco"
+    },
+    "DragonSlayerIV:DrasleFamily": {
+      "name": "Dragon Slayer IV: Drasle Family",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Slayer_IV:_Drasle_Family",
+      "date": "1987-07-17",
+      "dev": "Namco"
+    },
+    "FamilyBoxing": {
+      "name": "Family Boxing",
+      "url": "https://en.wikipedia.org/wiki/Family_Boxing",
+      "date": "1987-07-19",
+      "dev": "Namco"
+    },
+    "Quester": {
+      "name": "Quester",
+      "url": "https://en.wikipedia.org/wiki/Quester",
+      "date": "1987-09-01",
+      "dev": "Namco"
+    },
+    "SidePocket": {
+      "name": "Side Pocket",
+      "url": "https://en.wikipedia.org/wiki/Side_Pocket",
+      "date": "1987-10-30",
+      "dev": "Namco"
+    },
+    "LupinIII:PandoraNoIsan": {
+      "name": "Lupin III: Pandora no Isan",
+      "date": "1987-11-06",
+      "dev": "Namco"
+    },
+    "PacMania": {
+      "name": "Pac-Mania",
+      "url": "https://en.wikipedia.org/wiki/Pac-Mania",
+      "date": "1987-11-30",
+      "dev": "Namco"
+    },
+    "Galaga88": {
+      "name": "Galaga '88",
+      "url": "https://en.wikipedia.org/wiki/Galaga_%2788",
+      "date": "1987-12-01",
+      "dev": "Namco"
+    },
+    "FinalLap": {
+      "name": "Final Lap",
+      "url": "https://en.wikipedia.org/wiki/Final_Lap",
+      "date": "1987-12-01",
+      "dev": "Namco"
+    },
+    "FamilyTennis": {
+      "name": "Family Tennis",
+      "date": "1987-12-11",
+      "dev": "Namco"
+    },
+    "Karnov": {
+      "name": "Karnov",
+      "url": "https://en.wikipedia.org/wiki/Karnov",
+      "date": "1987-12-18",
+      "dev": "Namco"
+    },
+    "GatorPanic": {
+      "name": "Gator Panic",
+      "url": "https://en.wikipedia.org/wiki/Gator_Panic",
+      "date": "1988-02-01",
+      "dev": "Namco"
+    },
+    "WorldStadium": {
+      "name": "World Stadium",
+      "url": "https://en.wikipedia.org/wiki/World_Stadium",
+      "date": "1988-03-01",
+      "dev": "Namco"
+    },
+    "Assault": {
+      "name": "Assault",
+      "url": "https://en.wikipedia.org/wiki/Assault_(1988_video_game)",
+      "date": "1988-04-01",
+      "dev": "Namco",
+      "dnl": "https://store.steampowered.com/app/1519610/",
+      "files": {
+        "key": [
+          "Steam:1519610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1519610"
+        ]
+      }
+    },
+    "Bravoman": {
+      "name": "Bravoman",
+      "url": "https://en.wikipedia.org/wiki/Bravoman",
+      "date": "1988-05-20",
+      "dev": "Namco"
+    },
+    "BaradukeII": {
+      "name": "Baraduke II",
+      "url": "https://en.wikipedia.org/wiki/Baraduke_II",
+      "date": "1988-08-01",
+      "dev": "Namco"
+    },
+    "Ordyne": {
+      "name": "Ordyne",
+      "url": "https://en.wikipedia.org/wiki/Ordyne",
+      "date": "1988-09-01",
+      "dev": "Namco"
+    },
+    "MetalHawk": {
+      "name": "Metal Hawk",
+      "url": "https://en.wikipedia.org/wiki/Metal_Hawk",
+      "date": "1988-09-01",
+      "dev": "Namco"
+    },
+    "WorldCourt": {
+      "name": "World Court",
+      "url": "https://en.wikipedia.org/wiki/World_Court_(arcade_game)",
+      "date": "1988-10-01",
+      "dev": "Namco"
+    },
+    "MiraiNinja": {
+      "name": "Mirai Ninja",
+      "url": "https://en.wikipedia.org/wiki/Mirai_Ninja_(video_game)",
+      "date": "1988-11-01",
+      "dev": "Namco"
+    },
+    "Phelios": {
+      "name": "Phelios",
+      "url": "https://en.wikipedia.org/wiki/Phelios",
+      "date": "1988-12-01",
+      "dev": "Namco"
+    },
+    "FaceOff": {
+      "name": "Face Off",
+      "url": "https://en.wikipedia.org/wiki/Face_Off_(arcade_game)",
+      "date": "1988-12-01",
+      "dev": "Namco"
+    },
+    "WinningRun": {
+      "name": "Winning Run",
+      "url": "https://en.wikipedia.org/wiki/Winning_Run",
+      "date": "1988-12-01",
+      "dev": "Namco"
+    },
+    "WorldStadium89": {
+      "name": "World Stadium '89",
+      "url": "https://en.wikipedia.org/wiki/World_Stadium_%2789",
+      "date": "1989-01-01",
+      "dev": "Namco"
+    },
+    "WinningRunSuzukaGP": {
+      "name": "Winning Run Suzuka GP",
+      "url": "https://en.wikipedia.org/wiki/Winning_Run",
+      "date": "1989-01-01",
+      "dev": "Namco"
+    },
+    "FamicomJump:HeroRetsuden": {
+      "name": "Famicom Jump: Hero Retsuden",
+      "url": "https://en.wikipedia.org/wiki/Famicom_Jump:_Hero_Retsuden",
+      "date": "1989-01-01",
+      "dev": "Bandai"
+    },
+    "Rompers": {
+      "name": "Rompers",
+      "url": "https://en.wikipedia.org/wiki/Rompers_(arcade_game)",
+      "date": "1989-02-01",
+      "dev": "Namco"
+    },
+    "Hydlide3:YamiKaraNoHoumonsha": {
+      "name": "Hydlide 3: Yami Kara No Houmonsha",
+      "url": "https://en.wikipedia.org/wiki/Hydlide",
+      "date": "1989-02-17",
+      "dev": "Namco"
+    },
+    "BlastOff": {
+      "name": "Blast Off",
+      "date": "1989-03-01",
+      "dev": "Namco"
+    },
+    "ValkyrieNoDensetsu": {
+      "name": "Valkyrie No Densetsu",
+      "url": "https://en.wikipedia.org/wiki/Valkyrie_No_Densetsu",
+      "date": "1989-04-01",
+      "dev": "Namco"
+    },
+    "DirtFox": {
+      "name": "Dirt Fox",
+      "url": "https://en.wikipedia.org/wiki/Dirt_Fox",
+      "date": "1989-06-01",
+      "dev": "Namco"
+    },
+    "DragonNinja": {
+      "name": "Dragon Ninja",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Ninja",
+      "date": "1989-07-14",
+      "dev": "Namco"
+    },
+    "FamilyStadium89:KaimakuBan": {
+      "name": "Family Stadium '89: Kaimaku Ban",
+      "url": "https://en.wikipedia.org/wiki/Family_Stadium",
+      "date": "1989-07-28",
+      "dev": "Namco"
+    },
+    "FinestHour": {
+      "name": "Finest Hour",
+      "url": "https://en.wikipedia.org/wiki/Finest_Hour_(arcade_game)",
+      "date": "1989-09-01",
+      "dev": "Namco"
+    },
+    "BurningForce": {
+      "name": "Burning Force",
+      "url": "https://en.wikipedia.org/wiki/Burning_Force",
+      "date": "1989-11-01",
+      "dev": "Namco"
+    },
+    "FourTrax": {
+      "name": "Four Trax",
+      "url": "https://en.wikipedia.org/wiki/Four_Trax",
+      "date": "1989-11-01",
+      "dev": "Namco"
+    },
+    "DangerousSeed": {
+      "name": "Dangerous Seed",
+      "url": "https://en.wikipedia.org/wiki/Dangerous_Seed",
+      "date": "1989-12-01",
+      "dev": "Namco"
+    },
+    "MarvelLand": {
+      "name": "Marvel Land",
+      "url": "https://en.wikipedia.org/wiki/Marvel_Land",
+      "date": "1989-12-01",
+      "dev": "Namco"
+    },
+    "MappyKids": {
+      "name": "Mappy Kids",
+      "url": "https://en.wikipedia.org/wiki/Mappy_Kids",
+      "date": "1989-12-22",
+      "dev": "Namco"
+    },
+    "WorldStadium90": {
+      "name": "World Stadium '90",
+      "url": "https://en.wikipedia.org/wiki/World_Stadium_%2790",
+      "date": "1990-01-01",
+      "dev": "Namco"
+    },
+    "Galaxian3": {
+      "name": "Galaxian 3",
+      "url": "https://en.wikipedia.org/wiki/Galaxian_3",
+      "date": "1990-04-01",
+      "dev": "Namco"
+    },
+    "KyuukaiDouchuuki": {
+      "name": "Kyuukai Douchuuki",
+      "url": "https://en.wikipedia.org/wiki/Kyuukai_Douchuuki",
+      "date": "1990-05-01",
+      "dev": "Namco"
+    },
+    "FinalLap2": {
+      "name": "Final Lap 2",
+      "url": "https://en.wikipedia.org/wiki/Final_Lap_2",
+      "date": "1990-08-01",
+      "dev": "Namco"
+    },
+    "Klax": {
+      "name": "Klax",
+      "url": "https://en.wikipedia.org/wiki/Klax_(video_game)",
+      "date": "1990-09-07",
+      "dev": "Namco"
+    },
+    "PistolDaimyoNoBouken": {
+      "name": "Pistol Daimyo no Bouken",
+      "url": "https://en.wikipedia.org/wiki/Pistol_Daimyo_no_Bouken",
+      "date": "1990-10-01",
+      "dev": "Namco"
+    },
+    "SteelGunner": {
+      "name": "Steel Gunner",
+      "url": "https://en.wikipedia.org/wiki/Steel_Gunner",
+      "date": "1990-10-03",
+      "dev": "Namco"
+    },
+    "RollingThunder2": {
+      "name": "Rolling Thunder 2",
+      "url": "https://en.wikipedia.org/wiki/Rolling_Thunder_2",
+      "date": "1990-12-01",
+      "dev": "Namco"
+    },
+    "DragonSaber": {
+      "name": "Dragon Saber",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Saber",
+      "date": "1990-12-10",
+      "dev": "Namco"
+    },
+    "SuperWorldStadium": {
+      "name": "Super World Stadium",
+      "url": "https://en.wikipedia.org/wiki/Super_World_Stadium",
+      "date": "1991-01-01",
+      "dev": "Namco"
+    },
+    "DS5000DrivingSimulator": {
+      "name": "DS-5000 Driving Simulator",
+      "date": "1991-01-01",
+      "dev": "Namco"
+    },
+    "WinningRun91": {
+      "name": "Winning Run '91",
+      "url": "https://en.wikipedia.org/wiki/Winning_Run",
+      "date": "1991-01-01",
+      "dev": "Namco"
+    },
+    "DriversEyes": {
+      "name": "Driver's Eyes",
+      "url": "https://en.wikipedia.org/wiki/Driver%27s_Eyes",
+      "date": "1991-02-01",
+      "dev": "Namco"
+    },
+    "Wrestleball": {
+      "name": "Wrestleball",
+      "url": "https://en.wikipedia.org/wiki/Powerball_(video_game)",
+      "date": "1991-02-08",
+      "dev": "Namco"
+    },
+    "Nadia:SecretBlueWater": {
+      "name": "Nadia: The Secret of Blue Water",
+      "url": "https://en.wikipedia.org/wiki/Nadia:_The_Secret_of_Blue_Water_(video_game)",
+      "date": "1991-03-19",
+      "dev": "Namco"
+    },
+    "GollyGhost": {
+      "name": "Golly! Ghost!",
+      "url": "https://en.wikipedia.org/wiki/Golly!_Ghost!",
+      "date": "1991-07-01",
+      "dev": "Namco"
+    },
+    "Starblade": {
+      "name": "Starblade",
+      "url": "https://en.wikipedia.org/wiki/Starblade",
+      "date": "1991-09-01",
+      "dev": "Namco"
+    },
+    "TankForce": {
+      "name": "Tank Force",
+      "url": "https://en.wikipedia.org/wiki/Tank_Force",
+      "date": "1991-12-01",
+      "dev": "Namco"
+    },
+    "Solvalou": {
+      "name": "Solvalou",
+      "url": "https://en.wikipedia.org/wiki/Solvalou",
+      "date": "1991-12-01",
+      "dev": "Namco"
+    },
+    "HeiseiTensaiBakabon": {
+      "name": "Heisei Tensai Bakabon",
+      "url": "https://en.wikipedia.org/wiki/Heisei_Tensai_Bakabon",
+      "date": "1991-12-06",
+      "dev": "Namco"
+    },
+    "BubbleTrouble:GollyGhost2": {
+      "name": "Bubble Trouble: Golly! Ghost! 2",
+      "url": "https://en.wikipedia.org/wiki/Golly!_Ghost!",
+      "date": "1992-01-01",
+      "dev": "Namco"
+    },
+    "SuperWorldStadium92": {
+      "name": "Super World Stadium '92",
+      "url": "https://en.wikipedia.org/wiki/Super_World_Stadium_%2792",
+      "date": "1992-01-01",
+      "dev": "Namco"
+    },
+    "ShootAwayII": {
+      "name": "Shoot Away II",
+      "url": "https://en.wikipedia.org/wiki/Shoot_Away",
+      "date": "1992-01-01",
+      "dev": "Namco"
+    },
+    "ChibiMarukoChan:WakuWakuShopping": {
+      "name": "Chibi Maruko-chan: Waku Waku Shopping",
+      "url": "https://en.wikipedia.org/wiki/Chibi_Maruko-chan:_Waku_Waku_Shopping",
+      "date": "1992-01-14",
+      "dev": "Namco"
+    },
+    "SteelGunner2": {
+      "name": "Steel Gunner 2",
+      "url": "https://en.wikipedia.org/wiki/Steel_Gunner_2",
+      "date": "1992-03-09",
+      "dev": "Namco"
+    },
+    "CosmoGangVideo": {
+      "name": "Cosmo Gang the Video",
+      "url": "https://en.wikipedia.org/wiki/Cosmo_Gang_the_Video",
+      "date": "1992-03-18",
+      "dev": "Namco"
+    },
+    "SuperFamista": {
+      "name": "Super Famista",
+      "url": "https://en.wikipedia.org/wiki/Family_Stadium",
+      "date": "1992-03-27",
+      "dev": "Namco"
+    },
+    "BakuretsuQuizMaQDaiBKen": {
+      "name": "Bakuretsu Quiz Ma-Q Dai Bōken",
+      "date": "1992-07-01",
+      "dev": "Namco"
+    },
+    "FinalLap3": {
+      "name": "Final Lap 3",
+      "url": "https://en.wikipedia.org/wiki/Final_Lap_3",
+      "date": "1992-09-01",
+      "dev": "Namco"
+    },
+    "GreatGreed": {
+      "name": "Great Greed",
+      "url": "https://en.wikipedia.org/wiki/Great_Greed",
+      "date": "1992-09-17",
+      "dev": "Namco"
+    },
+    "FA": {
+      "name": "F/A",
+      "url": "https://en.wikipedia.org/wiki/F%2FA",
+      "date": "1992-10-01",
+      "dev": "Namco"
+    },
+    "Suzuka8Hours": {
+      "name": "Suzuka 8 Hours",
+      "url": "https://en.wikipedia.org/wiki/Suzuka_8_Hours_(arcade_game)",
+      "date": "1992-10-10",
+      "dev": "Namco"
+    },
+    "CosmoGangPuzzle": {
+      "name": "Cosmo Gang the Puzzle",
+      "url": "https://en.wikipedia.org/wiki/Cosmo_Gang_the_Puzzle",
+      "date": "1992-11-01",
+      "dev": "Namco"
+    },
+    "Exvania": {
+      "name": "Exvania",
+      "date": "1992-12-01",
+      "dev": "Namco"
+    },
+    "LuckyWild": {
+      "name": "Lucky & Wild",
+      "url": "https://en.wikipedia.org/wiki/Lucky_%26_Wild",
+      "date": "1992-12-01",
+      "dev": "Namco"
+    },
+    "SuperWorldCourt": {
+      "name": "Super World Court",
+      "url": "https://en.wikipedia.org/wiki/Super_World_Court",
+      "date": "1992-12-01",
+      "dev": "Namco"
+    },
+    "KnuckleHeads": {
+      "name": "Knuckle Heads",
+      "url": "https://en.wikipedia.org/wiki/Knuckle_Heads",
+      "date": "1992-12-01",
+      "dev": "Namco"
+    },
+    "SuperWorldStadium93": {
+      "name": "Super World Stadium '93",
+      "url": "https://en.wikipedia.org/wiki/Super_World_Stadium_%2793",
+      "date": "1993-01-01",
+      "dev": "Namco"
+    },
+    "XDay": {
+      "name": "X-Day",
+      "date": "1993-01-01",
+      "dev": "Namco"
+    },
+    "MagicEdgeHornet1": {
+      "name": "Magic Edge Hornet 1",
+      "date": "1993-01-01",
+      "dev": "Namco"
+    },
+    "MagicEdgeF18": {
+      "name": "Magic Edge F18",
+      "date": "1993-01-01",
+      "dev": "Namco"
+    },
+    "MagicEdgeX21": {
+      "name": "Magic Edge X21",
+      "date": "1993-01-01",
+      "dev": "Namco"
+    },
+    "AirCombat": {
+      "name": "Air Combat",
+      "url": "https://en.wikipedia.org/wiki/Air_Combat_(arcade_game)",
+      "date": "1993-02-01",
+      "dev": "Namco"
+    },
+    "Galaxian:ProjectDragoon": {
+      "name": "Galaxian³: Project Dragoon",
+      "url": "https://en.wikipedia.org/wiki/Galaxian%C2%B3:_Project_Dragoon",
+      "date": "1993-03-01",
+      "dev": "Namco"
+    },
+    "CyberSled": {
+      "name": "Cyber Sled",
+      "url": "https://en.wikipedia.org/wiki/Cyber_Sled",
+      "date": "1993-03-27",
+      "dev": "Namco"
+    },
+    "SmashTennis": {
+      "name": "Smash Tennis",
+      "url": "https://en.wikipedia.org/wiki/Smash_Tennis",
+      "date": "1993-06-25",
+      "dev": "Namco"
+    },
+    "Emeraldia": {
+      "name": "Emeraldia",
+      "url": "https://en.wikipedia.org/wiki/Emeraldia",
+      "date": "1993-07-01",
+      "dev": "Namco"
+    },
+    "NettouGekitouQuiztou": {
+      "name": "Nettou! Gekitou! Quiztou!!",
+      "date": "1993-09-01",
+      "dev": "Namco"
+    },
+    "NumanAthletics": {
+      "name": "Numan Athletics",
+      "url": "https://en.wikipedia.org/wiki/Numan_Athletics",
+      "date": "1993-09-01",
+      "dev": "Namco"
+    },
+    "MsPacMan": {
+      "name": "Ms. Pac-Man",
+      "url": "https://en.wikipedia.org/wiki/Ms._Pac-Man",
+      "date": "1993-10-01",
+      "dev": "Namco"
+    },
+    "PacAttack": {
+      "name": "Pac-Attack",
+      "url": "https://en.wikipedia.org/wiki/Pac-Attack",
+      "date": "1993-10-01",
+      "dev": "Namco"
+    },
+    "RidgeRacer": {
+      "name": "Ridge Racer",
+      "url": "https://en.wikipedia.org/wiki/Ridge_Racer_(video_game)",
+      "date": "1993-10-30",
+      "dev": "Namco"
+    },
+    "Suzuka8Hours2": {
+      "name": "Suzuka 8 Hours 2",
+      "url": "https://en.wikipedia.org/wiki/Suzuka_8_Hours_2",
+      "date": "1993-11-01",
+      "dev": "Namco"
+    },
+    "GreatSluggers": {
+      "name": "Great Sluggers",
+      "date": "1993-11-01",
+      "dev": "Namco"
+    },
+    "FinalLapR": {
+      "name": "Final Lap R",
+      "url": "https://en.wikipedia.org/wiki/Final_Lap_R",
+      "date": "1993-12-01",
+      "dev": "Namco"
+    },
+    "TinklePit": {
+      "name": "Tinkle Pit",
+      "url": "https://en.wikipedia.org/wiki/Tinkle_Pit",
+      "date": "1993-12-01",
+      "dev": "Namco"
+    },
+    "MetalMarines": {
+      "name": "Metal Marines",
+      "url": "https://en.wikipedia.org/wiki/Metal_Marines",
+      "date": "1993-12-01",
+      "dev": "Namco"
+    },
+    "YuYuHakusho": {
+      "name": "Yu Yu Hakusho",
+      "url": "https://en.wikipedia.org/wiki/List_of_Yu_Yu_Hakusho_video_games",
+      "date": "1993-12-22",
+      "dev": "Namco"
+    },
+    "AttackZolgear": {
+      "name": "Attack of the Zolgear",
+      "url": "https://en.wikipedia.org/wiki/Attack_of_the_Zolgear",
+      "date": "1994-01-01",
+      "dev": "Namco"
+    },
+    "CyberCommando": {
+      "name": "Cyber Commando",
+      "url": "https://en.wikipedia.org/wiki/Cyber_Commando",
+      "date": "1994-01-01",
+      "dev": "Namco"
+    },
+    "Nebulasray": {
+      "name": "NebulasRay",
+      "url": "https://en.wikipedia.org/wiki/NebulasRay",
+      "date": "1994-03-01",
+      "dev": "Namco"
+    },
+    "GreatSluggers94": {
+      "name": "Great Sluggers '94",
+      "date": "1994-06-01",
+      "dev": "Namco"
+    },
+    "YuYuHakusho2:KakutoNoSho": {
+      "name": "Yu Yu Hakusho 2: Kakuto no Sho",
+      "url": "https://en.wikipedia.org/wiki/List_of_Yu_Yu_Hakusho_video_games",
+      "date": "1994-06-10",
+      "dev": "Namco"
+    },
+    "RidgeRacer2": {
+      "name": "Ridge Racer 2",
+      "url": "https://en.wikipedia.org/wiki/Ridge_Racer_2",
+      "date": "1994-07-08",
+      "dev": "Namco"
+    },
+    "PacMan2:NewAdventures": {
+      "name": "Pac-Man 2: The New Adventures",
+      "url": "https://en.wikipedia.org/wiki/Pac-Man_2:_The_New_Adventures",
+      "date": "1994-08-26",
+      "dev": "Namco"
+    },
+    "JLeagueSoccerVShoot": {
+      "name": "J-League Soccer V-Shoot",
+      "date": "1994-09-01",
+      "dev": "Namco"
+    },
+    "AlpineRacer": {
+      "name": "Alpine Racer",
+      "url": "https://en.wikipedia.org/wiki/Alpine_Racer",
+      "date": "1994-09-11",
+      "dev": "Namco"
+    },
+    "PointBlank": {
+      "name": "Point Blank",
+      "url": "https://en.wikipedia.org/wiki/Point_Blank_(1994_video_game)",
+      "date": "1994-10-01",
+      "dev": "Namco"
+    },
+    "AceDriver": {
+      "name": "Ace Driver",
+      "url": "https://en.wikipedia.org/wiki/Ace_Driver",
+      "date": "1994-11-01",
+      "dev": "Namco"
+    },
+    "Tekken": {
+      "name": "Tekken",
+      "url": "https://en.wikipedia.org/wiki/Tekken_(video_game)",
+      "date": "1994-12-09",
+      "dev": "Namco"
+    },
+    "YuYuHakusho:TokubetsuHen": {
+      "name": "Yu Yu Hakusho: Tokubetsu Hen",
+      "url": "https://en.wikipedia.org/wiki/List_of_Yu_Yu_Hakusho_video_games",
+      "date": "1994-12-22",
+      "dev": "Namco"
+    },
+    "MachBreakers": {
+      "name": "Mach Breakers",
+      "url": "https://en.wikipedia.org/wiki/Mach_Breakers",
+      "date": "1995-01-01",
+      "dev": "Namco"
+    },
+    "CyberCycles": {
+      "name": "Cyber Cycles",
+      "url": "https://en.wikipedia.org/wiki/Cyber_Cycles",
+      "date": "1995-01-01",
+      "dev": "Namco"
+    },
+    "AirCombat22": {
+      "name": "Air Combat 22",
+      "url": "https://en.wikipedia.org/wiki/Air_Combat_22",
+      "date": "1995-03-01",
+      "dev": "Namco"
+    },
+    "TheOutfoxies": {
+      "name": "The Outfoxies",
+      "url": "https://en.wikipedia.org/wiki/The_Outfoxies",
+      "date": "1995-03-01",
+      "dev": "Namco"
+    },
+    "YuYuHakushoFinal:MakaiSaikyoRetsuden": {
+      "name": "Yu Yu Hakusho Final: Makai Saikyo Retsuden",
+      "url": "https://en.wikipedia.org/wiki/List_of_Yu_Yu_Hakusho_video_games",
+      "date": "1995-03-24",
+      "dev": "Namco"
+    },
+    "AceCombat": {
+      "name": "Ace Combat",
+      "url": "https://en.wikipedia.org/wiki/Air_Combat",
+      "date": "1995-06-30",
+      "dev": "Namco"
+    },
+    "SuperWorldStadium95": {
+      "name": "Super World Stadium '95",
+      "url": "https://en.wikipedia.org/wiki/Super_World_Stadium_%2795",
+      "date": "1995-07-01",
+      "dev": "Namco"
+    },
+    "RaveRacer": {
+      "name": "Rave Racer",
+      "url": "https://en.wikipedia.org/wiki/Rave_Racer",
+      "date": "1995-07-16",
+      "dev": "Namco"
+    },
+    "Tekken2": {
+      "name": "Tekken 2",
+      "url": "https://en.wikipedia.org/wiki/Tekken_2",
+      "date": "1995-08-03",
+      "dev": "Namco"
+    },
+    "SpeedRacer": {
+      "name": "Speed Racer",
+      "url": "https://en.wikipedia.org/wiki/Speed_Racer_(1995_video_game)",
+      "date": "1995-10-07",
+      "dev": "Namco"
+    },
+    "NamcoClassicCollectionVol1": {
+      "name": "Namco Classic Collection Vol. 1",
+      "url": "https://en.wikipedia.org/wiki/Namco_Classic_Collection_Vol._1",
+      "date": "1995-11-01",
+      "dev": "Namco"
+    },
+    "NamcoMuseumVol1": {
+      "name": "Namco Museum Vol. 1",
+      "url": "https://en.wikipedia.org/wiki/Namco_Museum",
+      "date": "1995-11-22",
+      "dev": "Namco"
+    },
+    "AceDriver:VictoryLap": {
+      "name": "Ace Driver: Victory Lap",
+      "url": "https://en.wikipedia.org/wiki/Ace_Driver:_Victory_Lap",
+      "date": "1995-12-01",
+      "dev": "Namco"
+    },
+    "DirtDash": {
+      "name": "Dirt Dash",
+      "url": "https://en.wikipedia.org/wiki/Dirt_Dash",
+      "date": "1995-12-01",
+      "dev": "Namco"
+    },
+    "TimeCrisis": {
+      "name": "Time Crisis",
+      "url": "https://en.wikipedia.org/wiki/Time_Crisis",
+      "date": "1995-12-01",
+      "dev": "Namco"
+    },
+    "SoulEdge": {
+      "name": "Soul Edge",
+      "url": "https://en.wikipedia.org/wiki/Soul_Edge",
+      "date": "1995-12-01",
+      "dev": "Project Soul"
+    },
+    "RidgeRacerRevolution": {
+      "name": "Ridge Racer Revolution",
+      "url": "https://en.wikipedia.org/wiki/Ridge_Racer_Revolution",
+      "date": "1995-12-03",
+      "dev": "Namco"
+    },
+    "AbnormalCheck": {
+      "name": "Abnormal Check",
+      "date": "1996-01-01",
+      "dev": "Namco"
+    },
+    "SuperWorldStadium96": {
+      "name": "Super World Stadium '96",
+      "url": "https://en.wikipedia.org/wiki/Super_World_Stadium_%2796",
+      "date": "1996-01-01",
+      "dev": "Namco"
+    },
+    "AquaJet": {
+      "name": "Aqua Jet",
+      "url": "https://en.wikipedia.org/wiki/Aqua_Jet",
+      "date": "1996-01-01",
+      "dev": "Namco"
+    },
+    "PropCycle": {
+      "name": "Prop Cycle",
+      "date": "1996-01-01",
+      "dev": "Namco"
+    },
+    "TokyoWars": {
+      "name": "Tokyo Wars",
+      "url": "https://en.wikipedia.org/wiki/Tokyo_Wars",
+      "date": "1996-01-01",
+      "dev": "Namco"
+    },
+    "DunkMania": {
+      "name": "Dunk Mania",
+      "date": "1996-01-01",
+      "dev": "Namco"
+    },
+    "JLeagueSoccerPrimeGoalEX": {
+      "name": "J-League Soccer Prime Goal EX",
+      "date": "1996-01-01",
+      "dev": "Namco"
+    },
+    "PocketRacer": {
+      "name": "Pocket Racer",
+      "url": "https://en.wikipedia.org/wiki/Pocket_Racer",
+      "date": "1996-01-01",
+      "dev": "Namco"
+    },
+    "NamcoMahjong:SparrowGarden": {
+      "name": "Namco Mahjong: Sparrow Garden",
+      "date": "1996-01-01",
+      "dev": "Namco"
+    },
+    "NamcoMuseumVol2": {
+      "name": "Namco Museum Vol. 2",
+      "url": "https://en.wikipedia.org/wiki/Namco_Museum",
+      "date": "1996-02-09",
+      "dev": "Namco"
+    },
+    "NamcoClassicCollectionVol2": {
+      "name": "Namco Classic Collection Vol. 2",
+      "url": "https://en.wikipedia.org/wiki/Namco_Classic_Collection_Vol._2",
+      "date": "1996-03-01",
+      "dev": "Namco"
+    },
+    "GollyGhostsGoal": {
+      "name": "Golly! Ghosts! Goal!",
+      "date": "1996-03-29",
+      "dev": "Namco"
+    },
+    "Xevious3DG": {
+      "name": "Xevious 3D/G",
+      "url": "https://en.wikipedia.org/wiki/Xevious_3D%2FG",
+      "date": "1996-04-01",
+      "dev": "Namco"
+    },
+    "SoulEdgeVerII": {
+      "name": "Soul Edge Ver. II",
+      "url": "https://en.wikipedia.org/wiki/Soul_Edge",
+      "date": "1996-05-16",
+      "dev": "Project Soul"
+    },
+    "NamcoMuseumVol3": {
+      "name": "Namco Museum Vol. 3",
+      "url": "https://en.wikipedia.org/wiki/Namco_Museum",
+      "date": "1996-06-21",
+      "dev": "Namco"
+    },
+    "AlpineSurfer": {
+      "name": "Alpine Surfer",
+      "url": "https://en.wikipedia.org/wiki/Alpine_Surfer",
+      "date": "1996-07-01",
+      "dev": "Namco"
+    },
+    "KosodateQuizMyAngel": {
+      "name": "Kosodate Quiz My Angel",
+      "date": "1996-07-01",
+      "dev": "Namco"
+    },
+    "DancingEyes": {
+      "name": "Dancing Eyes",
+      "url": "https://en.wikipedia.org/wiki/Dancing_Eyes",
+      "date": "1996-08-27",
+      "dev": "Namco"
+    },
+    "NamcoMuseumVol4": {
+      "name": "Namco Museum Vol. 4",
+      "url": "https://en.wikipedia.org/wiki/Namco_Museum",
+      "date": "1996-11-08",
+      "dev": "Namco"
+    },
+    "RageRacer": {
+      "name": "Rage Racer",
+      "url": "https://en.wikipedia.org/wiki/Rage_Racer",
+      "date": "1996-12-03",
+      "dev": "Namco"
+    },
+    "AlpineRacer2": {
+      "name": "Alpine Racer 2",
+      "url": "https://en.wikipedia.org/wiki/Alpine_Racer_2",
+      "date": "1996-12-06",
+      "dev": "Namco"
+    },
+    "SuperWorldStadium97": {
+      "name": "Super World Stadium '97",
+      "url": "https://en.wikipedia.org/wiki/Super_World_Stadium_%2797",
+      "date": "1997-01-01",
+      "dev": "Namco"
+    },
+    "ArmadilloRacing": {
+      "name": "Armadillo Racing",
+      "url": "https://en.wikipedia.org/wiki/Armadillo_Racing",
+      "date": "1997-01-01",
+      "dev": "Namco"
+    },
+    "FinalFurlong": {
+      "name": "Final Furlong",
+      "url": "https://en.wikipedia.org/wiki/Final_Furlong",
+      "date": "1997-01-01",
+      "dev": "Namco"
+    },
+    "RapidRiver": {
+      "name": "Rapid River",
+      "url": "https://en.wikipedia.org/wiki/Namco_Rapid_River",
+      "date": "1997-01-01",
+      "dev": "Namco"
+    },
+    "MotocrossGo": {
+      "name": "Motocross Go!",
+      "date": "1997-01-01",
+      "dev": "Namco"
+    },
+    "DownhillBikers": {
+      "name": "Downhill Bikers",
+      "date": "1997-01-01",
+      "dev": "Namco"
+    },
+    "PanicPark": {
+      "name": "Panic Park",
+      "url": "https://en.wikipedia.org/wiki/Panic_Park",
+      "date": "1997-01-01",
+      "dev": "Namco"
+    },
+    "Liberogrande": {
+      "name": "LiberoGrande",
+      "url": "https://en.wikipedia.org/wiki/LiberoGrande",
+      "date": "1997-01-01",
+      "dev": "Namco"
+    },
+    "KosodateQuizMyAngel2": {
+      "name": "Kosodate Quiz My Angel 2",
+      "date": "1997-01-01",
+      "dev": "Namco"
+    },
+    "DigimonWorld": {
+      "name": "Digimon World",
+      "url": "https://en.wikipedia.org/wiki/Digimon_World",
+      "date": "1997-01-01",
+      "dev": "BEC"
+    },
+    "NamcoMuseumVol5": {
+      "name": "Namco Museum Vol. 5",
+      "url": "https://en.wikipedia.org/wiki/Namco_Museum",
+      "date": "1997-02-28",
+      "dev": "Namco"
+    },
+    "TimeCrisisII": {
+      "name": "Time Crisis II",
+      "url": "https://en.wikipedia.org/wiki/Time_Crisis_II",
+      "date": "1997-03-01",
+      "dev": "Namco"
+    },
+    "Tekken3": {
+      "name": "Tekken 3",
+      "url": "https://en.wikipedia.org/wiki/Tekken_3",
+      "date": "1997-03-20",
+      "dev": "Namco"
+    },
+    "AceCombat2": {
+      "name": "Ace Combat 2",
+      "url": "https://en.wikipedia.org/wiki/Ace_Combat_2",
+      "date": "1997-05-30",
+      "dev": "Namco"
+    },
+    "NamcoMuseumEncore": {
+      "name": "Namco Museum Encore",
+      "url": "https://en.wikipedia.org/wiki/Namco_Museum",
+      "date": "1997-10-30",
+      "dev": "Namco"
+    },
+    "Famista64": {
+      "name": "Famista 64",
+      "url": "https://en.wikipedia.org/wiki/Famista_64",
+      "date": "1997-11-28",
+      "dev": "Namco"
+    },
+    "Klonoa:DoorPhantomile": {
+      "name": "Klonoa: Door to Phantomile",
+      "url": "https://en.wikipedia.org/wiki/Klonoa:_Door_to_Phantomile",
+      "date": "1997-12-11",
+      "dev": "Namco"
+    },
+    "AnglerKing": {
+      "name": "Angler King",
+      "date": "1998-01-01",
+      "dev": "Namco"
+    },
+    "X500gp": {
+      "name": "500GP",
+      "date": "1998-01-01",
+      "dev": "Namco"
+    },
+    "GunmenWars": {
+      "name": "Gunmen Wars",
+      "date": "1998-01-01",
+      "dev": "Namco"
+    },
+    "RaceOn": {
+      "name": "Race On!",
+      "date": "1998-01-01",
+      "dev": "Namco",
+      "dnl": "https://store.steampowered.com/app/8640/",
+      "files": {
+        "key": [
+          "Steam:8640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 8640"
+        ]
+      }
+    },
+    "FinalFurlong2": {
+      "name": "Final Furlong 2",
+      "date": "1998-01-01",
+      "dev": "Namco"
+    },
+    "DerbyQuiz:MyDreamHorse": {
+      "name": "Derby Quiz: My Dream Horse",
+      "date": "1998-01-01",
+      "dev": "Namco"
+    },
+    "SuperWorldStadium98": {
+      "name": "Super World Stadium '98",
+      "url": "https://en.wikipedia.org/wiki/Super_World_Stadium_%2798",
+      "date": "1998-01-01",
+      "dev": "Namco"
+    },
+    "TenkomoriShooting": {
+      "name": "Tenkomori Shooting",
+      "url": "https://en.wikipedia.org/wiki/Tenkomori_Shooting",
+      "date": "1998-01-01",
+      "dev": "Namco"
+    },
+    "KosodateQuizMyAngel3:MyPet": {
+      "name": "Kosodate Quiz My Angel 3: My Pet",
+      "date": "1998-01-01",
+      "dev": "Namco"
+    },
+    "SuperFamilyGerenade": {
+      "name": "Super Family Gerenade",
+      "date": "1998-02-01",
+      "dev": "Namco"
+    },
+    "TechnoDrive": {
+      "name": "Techno Drive",
+      "url": "https://en.wikipedia.org/wiki/Techno_Drive",
+      "date": "1998-07-01",
+      "dev": "Namco"
+    },
+    "Soulcalibur": {
+      "name": "Soulcalibur",
+      "url": "https://en.wikipedia.org/wiki/Soulcalibur_(video_game)",
+      "date": "1998-07-30",
+      "dev": "Project Soul"
+    },
+    "AnnaKournikovasSmashCourtTennis": {
+      "name": "Anna Kournikova's Smash Court Tennis",
+      "url": "https://en.wikipedia.org/wiki/Anna_Kournikova%27s_Smash_Court_Tennis",
+      "date": "1998-11-12",
+      "dev": "Namco"
+    },
+    "R4:RidgeRacerType4": {
+      "name": "R4: Ridge Racer Type 4",
+      "url": "https://en.wikipedia.org/wiki/R4:_Ridge_Racer_Type_4",
+      "date": "1998-12-03",
+      "dev": "Namco"
+    },
+    "AquaRush": {
+      "name": "Aqua Rush",
+      "date": "1999-01-01",
+      "dev": "Namco"
+    },
+    "KaiunQuiz": {
+      "name": "Kaiun Quiz",
+      "date": "1999-01-01",
+      "dev": "Namco"
+    },
+    "SuperWorldStadium99": {
+      "name": "Super World Stadium '99",
+      "url": "https://en.wikipedia.org/wiki/Super_World_Stadium_%2799",
+      "date": "1999-01-01",
+      "dev": "Namco"
+    },
+    "BalanceTry": {
+      "name": "Balance Try",
+      "date": "1999-01-01",
+      "dev": "Namco"
+    },
+    "CrisisZone": {
+      "name": "Crisis Zone",
+      "url": "https://en.wikipedia.org/wiki/Crisis_Zone",
+      "date": "1999-03-29",
+      "dev": "Namco"
+    },
+    "NamcoCollectionVol1": {
+      "name": "Namco Collection Vol. 1",
+      "date": "1999-04-02",
+      "dev": "Namco"
+    },
+    "GuitarJam": {
+      "name": "Guitar Jam",
+      "date": "1999-04-17",
+      "dev": "Namco"
+    },
+    "NamcoCollectionVol2": {
+      "name": "Namco Collection Vol. 2",
+      "date": "1999-04-30",
+      "dev": "Namco"
+    },
+    "KazeNoKlonoa:MoonlightMuseum": {
+      "name": "Kaze no Klonoa: Moonlight Museum",
+      "url": "https://en.wikipedia.org/wiki/Kaze_no_Klonoa:_Moonlight_Museum",
+      "date": "1999-05-20",
+      "dev": "Namco"
+    },
+    "AceCombat3:Electrosphere": {
+      "name": "Ace Combat 3: Electrosphere",
+      "url": "https://en.wikipedia.org/wiki/Ace_Combat_3:_Electrosphere",
+      "date": "1999-05-27",
+      "dev": "Namco"
+    },
+    "TekkenCardChallenge": {
+      "name": "Tekken Card Challenge",
+      "url": "https://en.wikipedia.org/wiki/Tekken_Card_Challenge",
+      "date": "1999-06-17",
+      "dev": "Namco"
+    },
+    "TekkenTagTournament": {
+      "name": "Tekken Tag Tournament",
+      "url": "https://en.wikipedia.org/wiki/Tekken_Tag_Tournament",
+      "date": "1999-07-01",
+      "dev": "Namco"
+    },
+    "StarIxiom": {
+      "name": "Star Ixiom",
+      "url": "https://en.wikipedia.org/wiki/Star_Ixiom",
+      "date": "1999-09-09",
+      "dev": "Namco"
+    },
+    "MrDriller": {
+      "name": "Mr. Driller",
+      "url": "https://en.wikipedia.org/wiki/Mr._Driller_(video_game)",
+      "date": "1999-10-01",
+      "dev": "Namco"
+    },
+    "PacManWorld": {
+      "name": "Pac-Man World",
+      "url": "https://en.wikipedia.org/wiki/Pac-Man_World",
+      "date": "1999-10-12",
+      "dev": "Namco Hometek"
+    },
+    "DragonValor": {
+      "name": "Dragon Valor",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Valor",
+      "date": "1999-12-02",
+      "dev": "Namco"
+    },
+    "SuperWorldStadium2000": {
+      "name": "Super World Stadium 2000",
+      "url": "https://en.wikipedia.org/wiki/Super_World_Stadium_2000",
+      "date": "2000-01-01",
+      "dev": "Namco"
+    },
+    "WorldKicks": {
+      "name": "World Kicks",
+      "date": "2000-01-01",
+      "dev": "Namco"
+    },
+    "DigimonWorld2": {
+      "name": "Digimon World 2",
+      "url": "https://en.wikipedia.org/wiki/Digimon_World_2",
+      "date": "2000-01-01",
+      "dev": "BEC"
+    },
+    "RidgeRacerV": {
+      "name": "Ridge Racer V",
+      "url": "https://en.wikipedia.org/wiki/Ridge_Racer_V",
+      "date": "2000-03-04",
+      "dev": "Namco"
+    },
+    "RyoriNoTatsujin": {
+      "name": "Ryori no Tatsujin",
+      "url": "https://en.wikipedia.org/wiki/Ryori_no_Tatsujin",
+      "date": "2000-04-01",
+      "dev": "Namco"
+    },
+    "MrDriller2": {
+      "name": "Mr. Driller 2",
+      "url": "https://en.wikipedia.org/wiki/Mr._Driller_2",
+      "date": "2000-07-01",
+      "dev": "Namco"
+    },
+    "Liberogrande2": {
+      "name": "LiberoGrande 2",
+      "date": "2000-09-07",
+      "dev": "Namco"
+    },
+    "MsPacManMazeMadness": {
+      "name": "Ms. Pac-Man Maze Madness",
+      "url": "https://en.wikipedia.org/wiki/Ms._Pac-Man_Maze_Madness",
+      "date": "2000-09-08",
+      "dev": "Namco Hometek"
+    },
+    "Motogp": {
+      "name": "MotoGP",
+      "url": "https://en.wikipedia.org/wiki/MotoGP_(2000_video_game)",
+      "date": "2000-10-12",
+      "dev": "Namco"
+    },
+    "NajavuNoDaiboken:MyFavoriteNamjaTown": {
+      "name": "Najavu no Daiboken: My Favorite Namja Town",
+      "url": "https://en.wikipedia.org/wiki/Namco_Namja_Town",
+      "date": "2000-10-13",
+      "dev": "Namco"
+    },
+    "NinjaAssault": {
+      "name": "Ninja Assault",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Assault",
+      "date": "2000-11-18",
+      "dev": "Namco"
+    },
+    "WideWideClipper": {
+      "name": "Wide Wide Clipper",
+      "url": "https://en.wikipedia.org/wiki/Wide_Wide_Clipper",
+      "date": "2000-12-01",
+      "dev": "Namco"
+    },
+    "PointBlank3": {
+      "name": "Point Blank 3",
+      "url": "https://en.wikipedia.org/wiki/Point_Blank_3",
+      "date": "2000-12-21",
+      "dev": "Namco"
+    },
+    "Golgo13JuuseiNoRequiem": {
+      "name": "Golgo 13 Juusei no Requiem",
+      "date": "2001-01-01",
+      "dev": "Namco"
+    },
+    "SuperWorldStadium2001": {
+      "name": "Super World Stadium 2001",
+      "url": "https://en.wikipedia.org/wiki/Super_World_Stadium_2001",
+      "date": "2001-01-01",
+      "dev": "Namco"
+    },
+    "MobileSuitGundam:ZeonicFront": {
+      "name": "Mobile Suit Gundam: Zeonic Front",
+      "url": "https://en.wikipedia.org/wiki/Mobile_Suit_Gundam:_Zeonic_Front",
+      "date": "2001-01-01",
+      "dev": "BEC"
+    },
+    "WanganMidnight": {
+      "name": "Wangan Midnight",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2001-02-02",
+      "dev": "Namco"
+    },
+    "TaikoNoTatsujin": {
+      "name": "Taiko no Tatsujin",
+      "url": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin",
+      "date": "2001-02-21",
+      "dev": "Bandai Namco Studios"
+    },
+    "Volfoss": {
+      "name": "Volfoss",
+      "url": "https://en.wikipedia.org/wiki/Volfoss",
+      "date": "2001-02-22",
+      "dev": "Namco"
+    },
+    "Klonoa2:LunateasVeil": {
+      "name": "Klonoa 2: Lunatea's Veil",
+      "url": "https://en.wikipedia.org/wiki/Klonoa_2:_Lunatea%27s_Veil",
+      "date": "2001-03-22",
+      "dev": "Namco"
+    },
+    "RyoriNoTatsujin2:HochoNoTatsujin": {
+      "name": "Ryori no Tatsujin 2: Hocho no Tatsujin",
+      "url": "https://en.wikipedia.org/wiki/Ryori_no_Tatsujin",
+      "date": "2001-04-01",
+      "dev": "Namco"
+    },
+    "Tekken4": {
+      "name": "Tekken 4",
+      "url": "https://en.wikipedia.org/wiki/Tekken_4",
+      "date": "2001-07-01",
+      "dev": "Namco"
+    },
+    "Klonoa:EmpireDreams": {
+      "name": "Klonoa: Empire of Dreams",
+      "url": "https://en.wikipedia.org/wiki/Klonoa:_Empire_of_Dreams",
+      "date": "2001-07-19",
+      "dev": "Namco"
+    },
+    "TaikoNoTatsujin2": {
+      "name": "Taiko no Tatsujin 2",
+      "date": "2001-08-06",
+      "dev": "Namco"
+    },
+    "AceCombat04:ShatteredSkies": {
+      "name": "Ace Combat 04: Shattered Skies",
+      "url": "https://en.wikipedia.org/wiki/Ace_Combat_04:_Shattered_Skies",
+      "date": "2001-09-13",
+      "dev": "Namco"
+    },
+    "MrDrillerG": {
+      "name": "Mr. Driller G",
+      "url": "https://en.wikipedia.org/wiki/Mr._Driller_G",
+      "date": "2001-11-22",
+      "dev": "Namco"
+    },
+    "KotobaNoPuzzle:Mojipittan": {
+      "name": "Kotoba no Puzzle: Mojipittan",
+      "url": "https://en.wikipedia.org/wiki/Kotoba_no_Puzzle:_Mojipittan",
+      "date": "2001-12-01",
+      "dev": "Namco"
+    },
+    "WanganMidnightR": {
+      "name": "Wangan Midnight R",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2001-12-20",
+      "dev": "Namco"
+    },
+    "Motogp2": {
+      "name": "MotoGP 2",
+      "url": "https://en.wikipedia.org/wiki/MotoGP_2",
+      "date": "2001-12-20",
+      "dev": "Namco"
+    },
+    "TekkenAdvance": {
+      "name": "Tekken Advance",
+      "url": "https://en.wikipedia.org/wiki/Tekken_Advance",
+      "date": "2001-12-21",
+      "dev": "Namco"
+    },
+    "StarTrigon": {
+      "name": "Star Trigon",
+      "url": "https://en.wikipedia.org/wiki/Star_Trigon",
+      "date": "2002-01-01",
+      "dev": "Namco"
+    },
+    "DragonChronicles": {
+      "name": "Dragon Chronicles",
+      "date": "2002-01-01",
+      "dev": "Namco"
+    },
+    "SamuraiSurfX": {
+      "name": "Samurai Surf X",
+      "date": "2002-01-01",
+      "dev": "Namco"
+    },
+    "ProfessionalBaseball2002": {
+      "name": "Professional Baseball 2002",
+      "date": "2002-01-01",
+      "dev": "Namco"
+    },
+    "SmashCourtTennis": {
+      "name": "Smash Court Tennis",
+      "date": "2002-01-01",
+      "dev": "Namco"
+    },
+    "Mazan:FlashBlade": {
+      "name": "Mazan: Flash Of The Blade",
+      "date": "2002-01-01",
+      "dev": "Namco"
+    },
+    "DigimonWorld3": {
+      "name": "Digimon World 3",
+      "url": "https://en.wikipedia.org/wiki/Digimon_World_3",
+      "date": "2002-01-01",
+      "dev": "BEC"
+    },
+    "TaikoNoTatsujin3": {
+      "name": "Taiko no Tatsujin 3",
+      "date": "2002-03-15",
+      "dev": "Namco"
+    },
+    "KlonoaBeachVolleyball": {
+      "name": "Klonoa Beach Volleyball",
+      "url": "https://en.wikipedia.org/wiki/Klonoa_Beach_Volleyball",
+      "date": "2002-04-25",
+      "dev": "Namco"
+    },
+    "FamistaAdvance": {
+      "name": "Famista Advance",
+      "url": "https://en.wikipedia.org/wiki/Family_Stadium",
+      "date": "2002-06-28",
+      "dev": "Namco"
+    },
+    "Klonoa2:DreamChampTournament": {
+      "name": "Klonoa 2: Dream Champ Tournament",
+      "url": "https://en.wikipedia.org/wiki/Klonoa_2:_Dream_Champ_Tournament",
+      "date": "2002-08-06",
+      "dev": "Namco"
+    },
+    "TimeCrisis3": {
+      "name": "Time Crisis 3",
+      "url": "https://en.wikipedia.org/wiki/Time_Crisis_3",
+      "date": "2002-09-16",
+      "dev": "Namco"
+    },
+    "NamcoSuperWars": {
+      "name": "Namco Super Wars",
+      "url": "https://en.wikipedia.org/wiki/Namco_Super_Wars",
+      "date": "2002-10-31",
+      "dev": "Namco"
+    },
+    "TaikoNoTatsujin4": {
+      "name": "Taiko no Tatsujin 4",
+      "date": "2002-12-12",
+      "dev": "Namco"
+    },
+    "KlonoaHeroes:DensetsuNoStarMedal": {
+      "name": "Klonoa Heroes: Densetsu no Star Medal",
+      "url": "https://en.wikipedia.org/wiki/Klonoa_Heroes:_Densetsu_no_Star_Medal",
+      "date": "2002-12-13",
+      "dev": "Namco"
+    },
+    "MrDrillerDrillLand": {
+      "name": "Mr. Driller Drill Land",
+      "url": "https://en.wikipedia.org/wiki/Mr._Driller_Drill_Land",
+      "date": "2002-12-20",
+      "dev": "Namco"
+    },
+    "FlaminFinger": {
+      "name": "Flamin' Finger",
+      "date": "2003-01-01",
+      "dev": "Namco"
+    },
+    "DragonChroniclesII": {
+      "name": "Dragon Chronicles II",
+      "date": "2003-01-01",
+      "dev": "Namco"
+    },
+    "CounterStrikeNeo": {
+      "name": "Counter Strike Neo",
+      "date": "2003-01-01",
+      "dev": "Namco"
+    },
+    "VenusBraves": {
+      "name": "Venus & Braves",
+      "url": "https://en.wikipedia.org/wiki/Venus_%26_Braves",
+      "date": "2003-02-13",
+      "dev": "Namco"
+    },
+    "Motogp3": {
+      "name": "MotoGP 3",
+      "url": "https://en.wikipedia.org/wiki/MotoGP_3",
+      "date": "2003-02-27",
+      "dev": "Namco"
+    },
+    "YouthQuiz:ColorfulHighSchool": {
+      "name": "Youth Quiz: Colorful High School",
+      "date": "2003-03-20",
+      "dev": "Namco"
+    },
+    "FamilyStadium2003": {
+      "name": "Family Stadium 2003",
+      "url": "https://en.wikipedia.org/wiki/Family_Stadium_2003",
+      "date": "2003-05-30",
+      "dev": "Namco"
+    },
+    "WanganMidnight:MaximumTune": {
+      "name": "Wangan Midnight: Maximum Tune",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2003-07-01",
+      "dev": "Namco"
+    },
+    "TalesSymphonia": {
+      "name": "Tales of Symphonia",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Symphonia",
+      "date": "2003-08-29",
+      "dev": "Namco Tales Studio",
+      "dnl": "https://store.steampowered.com/app/372360/",
+      "files": {
+        "key": [
+          "Steam:372360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 372360"
+        ]
+      }
+    },
+    "TaikoNoTatsujin5": {
+      "name": "Taiko no Tatsujin 5",
+      "date": "2003-10-06",
+      "dev": "Namco"
+    },
+    "KillSwitch": {
+      "name": "Kill Switch",
+      "url": "https://en.wikipedia.org/wiki/Kill_Switch_(video_game)",
+      "date": "2003-10-28",
+      "dev": "Namco Hometek"
+    },
+    "R:RacingEvolution": {
+      "name": "R: Racing Evolution",
+      "url": "https://en.wikipedia.org/wiki/R:_Racing_Evolution",
+      "date": "2003-11-27",
+      "dev": "Namco"
+    },
+    "DonkeyKonga": {
+      "name": "Donkey Konga",
+      "url": "https://en.wikipedia.org/wiki/Donkey_Konga",
+      "date": "2003-12-12",
+      "dev": "Namco"
+    },
+    "KatamariDamacy": {
+      "name": "Katamari Damacy",
+      "url": "https://en.wikipedia.org/wiki/Katamari_Damacy",
+      "date": "2004-03-18",
+      "dev": "Namco"
+    },
+    "WanganMidnight:MaximumTune2": {
+      "name": "Wangan Midnight: Maximum Tune 2",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2004-04-01",
+      "dev": "Namco"
+    },
+    "DonkeyKonga2": {
+      "name": "Donkey Konga 2",
+      "url": "https://en.wikipedia.org/wiki/Donkey_Konga_2",
+      "date": "2004-07-01",
+      "dev": "Namco"
+    },
+    "TaikoNoTatsujin6": {
+      "name": "Taiko no Tatsujin 6",
+      "date": "2004-07-15",
+      "dev": "Namco"
+    },
+    "Tekken5": {
+      "name": "Tekken 5",
+      "url": "https://en.wikipedia.org/wiki/Tekken_5",
+      "date": "2004-09-01",
+      "dev": "Namco"
+    },
+    "AceCombat5:UnsungWar": {
+      "name": "Ace Combat 5: The Unsung War",
+      "url": "https://en.wikipedia.org/wiki/Ace_Combat_5:_The_Unsung_War",
+      "date": "2004-10-21",
+      "dev": "Namco"
+    },
+    "Tekken51": {
+      "name": "Tekken 5.1",
+      "url": "https://en.wikipedia.org/wiki/Tekken_5",
+      "date": "2004-12-09",
+      "dev": "Namco"
+    },
+    "TalesRebirth": {
+      "name": "Tales of Rebirth",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Rebirth",
+      "date": "2004-12-16",
+      "dev": "Namco Tales Studio"
+    },
+    "TaikoNoTatsujin7": {
+      "name": "Taiko no Tatsujin 7",
+      "date": "2005-01-01",
+      "dev": "Namco"
+    },
+    "DruagaOnline:StoryAon": {
+      "name": "Druaga Online: The Story of Aon",
+      "url": "https://en.wikipedia.org/wiki/Babylonian_Castle_Saga",
+      "date": "2005-01-01",
+      "dev": "Namco"
+    },
+    "DeathByDegrees": {
+      "name": "Death by Degrees",
+      "url": "https://en.wikipedia.org/wiki/Death_by_Degrees",
+      "date": "2005-01-27",
+      "dev": "Namco"
+    },
+    "StarFox:Assault": {
+      "name": "Star Fox: Assault",
+      "url": "https://en.wikipedia.org/wiki/Star_Fox:_Assault",
+      "date": "2005-02-14",
+      "dev": "Namco"
+    },
+    "NamcoMuseumBattleCollection": {
+      "name": "Namco Museum Battle Collection",
+      "url": "https://en.wikipedia.org/wiki/Namco_Museum_Battle_Collection",
+      "date": "2005-02-24",
+      "dev": "Namco Tales Studio"
+    },
+    "DonkeyKonga3": {
+      "name": "Donkey Konga 3",
+      "url": "https://en.wikipedia.org/wiki/Donkey_Konga_3",
+      "date": "2005-03-17",
+      "dev": "Namco"
+    },
+    "Motogp4": {
+      "name": "MotoGP 4",
+      "url": "https://en.wikipedia.org/wiki/MotoGP_4",
+      "date": "2005-05-27",
+      "dev": "Namco"
+    },
+    "MarioSuperstarBaseball": {
+      "name": "Mario Superstar Baseball",
+      "url": "https://en.wikipedia.org/wiki/Mario_Superstar_Baseball",
+      "date": "2005-07-21",
+      "dev": "Namco"
+    },
+    "TheIdolmaster": {
+      "name": "The Idolmaster",
+      "url": "https://en.wikipedia.org/wiki/The_Idolmaster",
+      "date": "2005-07-26",
+      "dev": "Namco"
+    },
+    "TalesLegendia": {
+      "name": "Tales of Legendia",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Legendia",
+      "date": "2005-08-25",
+      "dev": "Project MelFes"
+    },
+    "UrbanReign": {
+      "name": "Urban Reign",
+      "url": "https://en.wikipedia.org/wiki/Urban_Reign",
+      "date": "2005-09-13",
+      "dev": "Namco"
+    },
+    "Tekken5:DarkResurrection": {
+      "name": "Tekken 5: Dark Resurrection",
+      "url": "https://en.wikipedia.org/wiki/Tekken_5:_Dark_Resurrection",
+      "date": "2005-09-23",
+      "dev": "Namco"
+    },
+    "MarioKartArcadeGP": {
+      "name": "Mario Kart Arcade GP",
+      "url": "https://en.wikipedia.org/wiki/Mario_Kart_Arcade_GP",
+      "date": "2005-10-10",
+      "dev": "Namco"
+    },
+    "CriticalVelocity": {
+      "name": "Critical Velocity",
+      "date": "2005-10-13",
+      "dev": "Namco"
+    },
+    "SoulcaliburIII": {
+      "name": "Soulcalibur III",
+      "url": "https://en.wikipedia.org/wiki/Soulcalibur_III",
+      "date": "2005-10-25",
+      "dev": "Project Soul"
+    },
+    "RidgeRacer6": {
+      "name": "Ridge Racer 6",
+      "url": "https://en.wikipedia.org/wiki/Ridge_Racer_6",
+      "date": "2005-11-22",
+      "dev": "Namco"
+    },
+    "TalesAbyss": {
+      "name": "Tales of the Abyss",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_the_Abyss",
+      "date": "2005-12-15",
+      "dev": "Namco Tales Studio"
+    },
+    "DigimonWorldDS": {
+      "name": "Digimon World DS",
+      "url": "https://en.wikipedia.org/wiki/Digimon_World_DS",
+      "date": "2006-01-01",
+      "dev": "BEC"
+    },
+    "MobileSuitGundam:Crossfire": {
+      "name": "Mobile Suit Gundam: Crossfire",
+      "url": "https://en.wikipedia.org/wiki/Mobile_Suit_Gundam:_Crossfire",
+      "date": "2006-01-01",
+      "dev": "BEC"
+    },
+    "RidgeRacer7": {
+      "name": "Ridge Racer 7",
+      "url": "https://en.wikipedia.org/wiki/Ridge_Racer_7",
+      "date": "2006-01-01",
+      "dev": "Bandai Namco"
+    },
+    "KidSenshiGundam:SenjNoKizuna": {
+      "name": "Kidō Senshi Gundam: Senjō no Kizuna",
+      "url": "https://en.wikipedia.org/wiki/Kid%C5%8D_Senshi_Gundam:_Senj%C5%8D_no_Kizuna",
+      "date": "2006-01-01",
+      "dev": "Banpresto"
+    },
+    "AceCombatZero:BelkanWar": {
+      "name": "Ace Combat Zero: The Belkan War",
+      "url": "https://en.wikipedia.org/wiki/Ace_Combat_Zero:_The_Belkan_War",
+      "date": "2006-03-23",
+      "dev": "Namco",
+      "dnl": "https://store.steampowered.com/app/5370600/",
+      "files": {
+        "key": [
+          "Steam:5370600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 5370600"
+        ]
+      }
+    },
+    "TimeCrisis4": {
+      "name": "Time Crisis 4",
+      "url": "https://en.wikipedia.org/wiki/Time_Crisis_4",
+      "date": "2006-06-20",
+      "dev": "Namco"
+    },
+    "MarioKartArcadeGP2": {
+      "name": "Mario Kart Arcade GP 2",
+      "url": "https://en.wikipedia.org/wiki/Mario_Kart_Arcade_GP_2",
+      "date": "2007-01-01",
+      "dev": "Bandai Namco"
+    },
+    "WanganMidnight:MaximumTune3": {
+      "name": "Wangan Midnight: Maximum Tune 3",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2007-01-01",
+      "dev": "Namco"
+    },
+    "AnimalKaiser": {
+      "name": "Animal Kaiser",
+      "date": "2007-01-01",
+      "dev": "Bandai Namco"
+    },
+    "TalesTempest": {
+      "name": "Tales of the Tempest",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_the_Tempest",
+      "date": "2007-01-01",
+      "dev": "Namco Tales Studio"
+    },
+    "MizuiroBlood": {
+      "name": "Mizuiro Blood",
+      "url": "https://en.wikipedia.org/wiki/Mizuiro_Blood",
+      "date": "2007-01-01",
+      "dev": "Bandai Namco"
+    },
+    "SoulcaliburLegends": {
+      "name": "Soulcalibur Legends",
+      "url": "https://en.wikipedia.org/wiki/Soulcalibur_Legends",
+      "date": "2007-01-01",
+      "dev": "Project Soul"
+    },
+    "DigimonWorldDawnDusk": {
+      "name": "Digimon World Dawn and Dusk",
+      "url": "https://en.wikipedia.org/wiki/Digimon_World_Dawn_and_Dusk",
+      "date": "2007-01-01",
+      "dev": "BEC"
+    },
+    "Trioncube": {
+      "name": "Trioncube",
+      "url": "https://en.wikipedia.org/wiki/Trioncube",
+      "date": "2007-01-01",
+      "dev": "Bandai Namco"
+    },
+    "DragonBallZ:HarukanaruDensetsu": {
+      "name": "Dragon Ball Z: Harukanaru Densetsu",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z:_Harukanaru_Densetsu",
+      "date": "2007-01-01",
+      "dev": "BEC"
+    },
+    "BeautifulKatamari": {
+      "name": "Beautiful Katamari",
+      "url": "https://en.wikipedia.org/wiki/Beautiful_Katamari",
+      "date": "2007-01-01",
+      "dev": "Bandai Namco"
+    },
+    "AceCombat6:FiresLiberation": {
+      "name": "Ace Combat 6: Fires of Liberation",
+      "url": "https://en.wikipedia.org/wiki/Ace_Combat_6:_Fires_of_Liberation",
+      "date": "2007-01-01",
+      "dev": "Project Aces"
+    },
+    "NamcoMuseumRemix": {
+      "name": "Namco Museum Remix",
+      "url": "https://en.wikipedia.org/wiki/Namco_Museum_Remix",
+      "date": "2007-01-01",
+      "dev": "Bandai Namco"
+    },
+    "NodameCantabile:DreamOrchestra": {
+      "name": "Nodame Cantabile: Dream Orchestra",
+      "url": "https://en.wikipedia.org/wiki/Nodame_Cantabile",
+      "date": "2007-01-01",
+      "dev": "Bandai Namco"
+    },
+    "Tekken6": {
+      "name": "Tekken 6",
+      "url": "https://en.wikipedia.org/wiki/Tekken_6",
+      "date": "2007-01-01",
+      "dev": "Bandai Namco"
+    },
+    "WanganMidnightMaximumTune3": {
+      "name": "Wangan Midnight Maximum Tune 3",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight_Maximum_Tune_3",
+      "date": "2007-01-01",
+      "dev": "Bandai Namco"
+    },
+    "WanganMidnightMaximumTune3DX": {
+      "name": "Wangan Midnight Maximum Tune 3 DX",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight_Maximum_Tune_3_DX",
+      "date": "2007-01-01",
+      "dev": "Bandai Namco"
+    },
+    "WanganMidnight:MaximumTune3DX": {
+      "name": "Wangan Midnight: Maximum Tune 3DX",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2008-01-01",
+      "dev": "Namco"
+    },
+    "TalesInnocence": {
+      "name": "Tales of Innocence",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Innocence",
+      "date": "2008-01-01",
+      "dev": "Bandai Namco"
+    },
+    "WeSki": {
+      "name": "We Ski",
+      "url": "https://en.wikipedia.org/wiki/We_Ski",
+      "date": "2008-01-01",
+      "dev": "Bandai Namco"
+    },
+    "SuperRobotWarsZ": {
+      "name": "Super Robot Wars Z",
+      "url": "https://en.wikipedia.org/wiki/Super_Robot_Wars_Z",
+      "date": "2008-01-01",
+      "dev": "Bandai Namco"
+    },
+    "SoulcaliburIV": {
+      "name": "Soulcalibur IV",
+      "url": "https://en.wikipedia.org/wiki/Soulcalibur_IV",
+      "date": "2008-01-01",
+      "dev": "Project Soul"
+    },
+    "TalesSymphonia:DawnNewWorld": {
+      "name": "Tales of Symphonia: Dawn of the New World",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Symphonia:_Dawn_of_the_New_World",
+      "date": "2008-01-01",
+      "dev": "Namco Tales Studio"
+    },
+    "TalesVesperia": {
+      "name": "Tales of Vesperia",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Vesperia",
+      "date": "2008-01-01",
+      "dev": "Namco Tales Studio"
+    },
+    "TalesHearts": {
+      "name": "Tales of Hearts",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Hearts",
+      "date": "2008-01-01",
+      "dev": "Namco Tales Studio"
+    },
+    "IdolmasterLiveYou": {
+      "name": "The Idolmaster Live For You!",
+      "url": "https://en.wikipedia.org/wiki/The_Idolmaster_Live_For_You!",
+      "date": "2008-01-01",
+      "dev": "Bandai Namco"
+    },
+    "MarioSuperSluggers": {
+      "name": "Mario Super Sluggers",
+      "url": "https://en.wikipedia.org/wiki/Mario_Super_Sluggers",
+      "date": "2008-01-01",
+      "dev": "Bandai Namco"
+    },
+    "AfroSamurai": {
+      "name": "Afro Samurai",
+      "url": "https://en.wikipedia.org/wiki/Afro_Samurai_(video_game)",
+      "date": "2009-01-01",
+      "dev": "Bandai Namco"
+    },
+    "NamcoMuseumEssentials": {
+      "name": "Namco Museum Essentials",
+      "url": "https://en.wikipedia.org/wiki/Namco_Museum_Essentials",
+      "date": "2009-01-01",
+      "dev": "Bandai Namco"
+    },
+    "Soulcalibur:BrokenDestiny": {
+      "name": "Soulcalibur: Broken Destiny",
+      "url": "https://en.wikipedia.org/wiki/Soulcalibur:_Broken_Destiny",
+      "date": "2009-01-01",
+      "dev": "Project Soul"
+    },
+    "Tales": {
+      "name": "Tales of VS",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_VS",
+      "date": "2009-01-01",
+      "dev": "Namco Tales Studio"
+    },
+    "SuperRobotWarsZ:SpecialDisk": {
+      "name": "Super Robot Wars Z: Special Disk",
+      "date": "2009-01-01",
+      "dev": "Banpresoft"
+    },
+    "SuperRobotWarsK": {
+      "name": "Super Robot Wars K",
+      "url": "https://en.wikipedia.org/wiki/Super_Robot_Wars_K",
+      "date": "2009-01-01",
+      "dev": "Banpresoft"
+    },
+    "Tekken6:BloodlineRebellion": {
+      "name": "Tekken 6: Bloodline Rebellion",
+      "url": "https://en.wikipedia.org/wiki/Tekken_6:_Bloodline_Rebellion",
+      "date": "2009-01-01",
+      "dev": "Bandai Namco"
+    },
+    "IdolmasterSP": {
+      "name": "The Idolmaster SP",
+      "url": "https://en.wikipedia.org/wiki/The_Idolmaster_SP",
+      "date": "2009-01-01",
+      "dev": "Bandai Namco"
+    },
+    "SuperroboGakuen": {
+      "name": "SuperRobo Gakuen",
+      "date": "2009-01-01",
+      "dev": "Banpresoft"
+    },
+    "TheMunchables": {
+      "name": "The Munchables",
+      "url": "https://en.wikipedia.org/wiki/The_Munchables",
+      "date": "2009-01-01",
+      "dev": "Bandai Namco"
+    },
+    "TankTankTank": {
+      "name": "Tank! Tank! Tank!",
+      "url": "https://en.wikipedia.org/wiki/Tank!_Tank!_Tank!",
+      "date": "2009-01-01",
+      "dev": "Bandai Namco"
+    },
+    "Fragile:FarewellRuinsMoon": {
+      "name": "Fragile: Farewell Ruins of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Fragile:_Farewell_Ruins_of_the_Moon",
+      "date": "2009-01-01",
+      "dev": "Namco"
+    },
+    "TalesGraces": {
+      "name": "Tales of Graces",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Graces",
+      "date": "2009-01-01",
+      "dev": "Namco Tales Studio"
+    },
+    "TaikoNoTatsujin13": {
+      "name": "Taiko no Tatsujin 13",
+      "url": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin",
+      "date": "2009-01-01",
+      "dev": "Namco"
+    },
+    "WanganMidnight:MaximumTune3DXPlus": {
+      "name": "Wangan Midnight: Maximum Tune 3DX Plus",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2010-01-01",
+      "dev": "Namco"
+    },
+    "MuscleMarch": {
+      "name": "Muscle March",
+      "url": "https://en.wikipedia.org/wiki/Muscle_March",
+      "date": "2010-01-01",
+      "dev": "Bandai Namco"
+    },
+    "SuperRobotWarsL": {
+      "name": "Super Robot Wars L",
+      "url": "https://en.wikipedia.org/wiki/Super_Robot_Wars_L",
+      "date": "2010-01-01",
+      "dev": "Banpresoft"
+    },
+    "TalesGracesF": {
+      "name": "Tales of Graces f",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Graces_f",
+      "date": "2010-01-01",
+      "dev": "Namco Tales Studio"
+    },
+    "TalesPhantasia:NarikiriDungeonX": {
+      "name": "Tales of Phantasia: Narikiri Dungeon X",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Phantasia:_Narikiri_Dungeon_X",
+      "date": "2010-01-01",
+      "dev": "Namco Tales Studio"
+    },
+    "PacManParty": {
+      "name": "Pac-Man Party",
+      "url": "https://en.wikipedia.org/wiki/Pac-Man_Party",
+      "date": "2010-01-01",
+      "dev": "Bandai Namco"
+    },
+    "WanganMidnight:MaximumTune4": {
+      "name": "Wangan Midnight: Maximum Tune 4",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2011-01-01",
+      "dev": "Namco"
+    },
+    "DragonBallHeroes": {
+      "name": "Dragon Ball Heroes",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Heroes",
+      "date": "2011-01-01",
+      "dev": "Bandai"
+    },
+    "Idolmaster2": {
+      "name": "The Idolmaster 2",
+      "url": "https://en.wikipedia.org/wiki/The_Idolmaster_2",
+      "date": "2011-01-01",
+      "dev": "Bandai Namco"
+    },
+    "RidgeRacer3D": {
+      "name": "Ridge Racer 3D",
+      "url": "https://en.wikipedia.org/wiki/Ridge_Racer_3D",
+      "date": "2011-01-01",
+      "dev": "Bandai Namco"
+    },
+    "MobileSuitGundam:ExtremeVs": {
+      "name": "Mobile Suit Gundam: Extreme Vs.",
+      "url": "https://en.wikipedia.org/wiki/Mobile_Suit_Gundam:_Extreme_Vs.",
+      "date": "2011-01-01",
+      "dev": "Bandai Namco"
+    },
+    "X2ndSuperRobotWarsZ": {
+      "name": "2nd Super Robot Wars Z",
+      "url": "https://en.wikipedia.org/wiki/2nd_Super_Robot_Wars_Z",
+      "date": "2011-01-01",
+      "dev": "B.B. Studio"
+    },
+    "GoVacation": {
+      "name": "Go Vacation",
+      "url": "https://en.wikipedia.org/wiki/Go_Vacation",
+      "date": "2011-01-01",
+      "dev": "Bandai Namco"
+    },
+    "AceCombat:AssaultHorizon": {
+      "name": "Ace Combat: Assault Horizon",
+      "url": "https://en.wikipedia.org/wiki/Ace_Combat:_Assault_Horizon",
+      "date": "2011-01-01",
+      "dev": "Project Aces"
+    },
+    "TalesXillia": {
+      "name": "Tales of Xillia",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Xillia",
+      "date": "2011-01-01",
+      "dev": "Namco Tales Studio"
+    },
+    "TekkenTagTournament2": {
+      "name": "Tekken Tag Tournament 2",
+      "url": "https://en.wikipedia.org/wiki/Tekken_Tag_Tournament_2",
+      "date": "2011-01-01",
+      "dev": "Bandai Namco"
+    },
+    "SoulcaliburV": {
+      "name": "Soulcalibur V",
+      "url": "https://en.wikipedia.org/wiki/Soulcalibur_V",
+      "date": "2012-01-01",
+      "dev": "Project Soul"
+    },
+    "SuperRobotWarsOGSaga:MasKishinIIRevelationEvilGod": {
+      "name": "Super Robot Wars OG Saga: Masō Kishin II – Revelation of Evil God",
+      "date": "2012-01-01",
+      "dev": "B.B. Studio"
+    },
+    "Tekken3D:PrimeEdition": {
+      "name": "Tekken 3D: Prime Edition",
+      "url": "https://en.wikipedia.org/wiki/Tekken_3D:_Prime_Edition",
+      "date": "2012-01-01",
+      "dev": "Bandai Namco"
+    },
+    "MobileSuitGundam:BattleOperation": {
+      "name": "Mobile Suit Gundam: Battle Operation",
+      "date": "2012-01-01",
+      "dev": "B.B. Studio"
+    },
+    "TalesHeroes:TwinBrave": {
+      "name": "Tales of the Heroes: Twin Brave",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_the_Heroes:_Twin_Brave",
+      "date": "2012-01-01",
+      "dev": "Bandai Namco"
+    },
+    "MobileSuitGundamSEED:BattleDestiny": {
+      "name": "Mobile Suit Gundam SEED: Battle Destiny",
+      "date": "2012-01-01",
+      "dev": "B.B. Studio"
+    },
+    "IdolmasterShinyFesta": {
+      "name": "The Idolmaster Shiny Festa",
+      "url": "https://en.wikipedia.org/wiki/The_Idolmaster_Shiny_Festa",
+      "date": "2012-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "AccelWorld:GinyokuNoKakusei": {
+      "name": "Accel World: Ginyoku no Kakusei",
+      "url": "https://en.wikipedia.org/wiki/Accel_World",
+      "date": "2012-01-01",
+      "dev": "B.B. Studio"
+    },
+    "X2ndSuperRobotWarsOriginalGeneration": {
+      "name": "2nd Super Robot Wars Original Generation",
+      "url": "https://en.wikipedia.org/wiki/2nd_Super_Robot_Wars_Original_Generation",
+      "date": "2012-01-01",
+      "dev": "B.B. Studio"
+    },
+    "TalesXillia2": {
+      "name": "Tales of Xillia 2",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Xillia_2",
+      "date": "2012-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "MobileSuitGundam:ExtremeFullBoost": {
+      "name": "Mobile Suit Gundam: Extreme Vs. Full Boost",
+      "url": "https://en.wikipedia.org/wiki/Mobile_Suit_Gundam:_Extreme_Vs.",
+      "date": "2012-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "MarioKartArcadeGPDX": {
+      "name": "Mario Kart Arcade GP DX",
+      "url": "https://en.wikipedia.org/wiki/Mario_Kart_Arcade_GP_DX",
+      "date": "2013-01-01",
+      "dev": "Bandai Namco"
+    },
+    "AccelWorld:KasokuNoChTen": {
+      "name": "Accel World: Kasoku no Chōten",
+      "url": "https://en.wikipedia.org/wiki/Accel_World",
+      "date": "2013-01-01",
+      "dev": "B.B. Studio"
+    },
+    "SuperRobotWarsUX": {
+      "name": "Super Robot Wars UX",
+      "url": "https://en.wikipedia.org/wiki/Super_Robot_Wars_UX",
+      "date": "2013-01-01",
+      "dev": "B.B. Studio"
+    },
+    "SuperRobotWarsOperationExtend": {
+      "name": "Super Robot Wars Operation Extend",
+      "url": "https://en.wikipedia.org/wiki/Super_Robot_Wars_Operation_Extend",
+      "date": "2013-01-01",
+      "dev": "B.B. Studio"
+    },
+    "SuperRobotWarsOGSaga:MasKishinIIIPrideJustice": {
+      "name": "Super Robot Wars OG Saga: Masō Kishin III – Pride of Justice",
+      "date": "2013-01-01",
+      "dev": "B.B. Studio"
+    },
+    "TekkenRevolution": {
+      "name": "Tekken Revolution",
+      "url": "https://en.wikipedia.org/wiki/Tekken_Revolution",
+      "date": "2013-01-01",
+      "dev": "Bandai Namco"
+    },
+    "SuperRobotWarsOGInfiniteBattle": {
+      "name": "Super Robot Wars OG Infinite Battle",
+      "date": "2013-01-01",
+      "dev": "B.B. Studio"
+    },
+    "DisneyMagicalWorld": {
+      "name": "Disney Magical World",
+      "url": "https://en.wikipedia.org/wiki/Disney_Magical_World",
+      "date": "2013-01-01",
+      "dev": "Bandai Namco"
+    },
+    "GundamBreaker": {
+      "name": "Gundam Breaker",
+      "url": "https://en.wikipedia.org/wiki/Gundam_Breaker",
+      "date": "2013-01-01",
+      "dev": "B.B. Studio"
+    },
+    "TaikoNoTatsujin:WiiUVersion": {
+      "name": "Taiko no Tatsujin: Wii U Version",
+      "url": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin",
+      "date": "2013-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "WanganMidnight:MaximumTune5": {
+      "name": "Wangan Midnight: Maximum Tune 5",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2014-01-01",
+      "dev": "Namco"
+    },
+    "SuperHeroineChronicle": {
+      "name": "Super Heroine Chronicle",
+      "date": "2014-01-01",
+      "dev": "Banpresto"
+    },
+    "TalesHeartsR": {
+      "name": "Tales of Hearts R",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Hearts_R",
+      "date": "2014-01-01",
+      "dev": "Namco Tales Studio"
+    },
+    "MobileSuitGundamSideStories": {
+      "name": "Mobile Suit Gundam Side Stories",
+      "date": "2014-01-01",
+      "dev": "B.B. Studio"
+    },
+    "MobileSuitGundamSideStory:MissingLink": {
+      "name": "Mobile Suit Gundam Side Story: Missing Link",
+      "date": "2014-01-01",
+      "dev": "B.B. Studio"
+    },
+    "MobileSuitGundam:ExtremeMaxiBoost": {
+      "name": "Mobile Suit Gundam: Extreme Vs. Maxi Boost",
+      "date": "2014-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "TaikoNoTatsujin:DonKatsuNoJikDaibKen": {
+      "name": "Taiko no Tatsujin: Don to Katsu no Jikū Daibōken",
+      "url": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin:_Don_to_Katsu_no_Jik%C5%AB_Daib%C5%8Dken",
+      "date": "2014-01-01",
+      "dev": "Bandai Namco"
+    },
+    "X3rdSuperRobotWarsZ": {
+      "name": "3rd Super Robot Wars Z",
+      "date": "2014-01-01",
+      "dev": "B.B. Studio"
+    },
+    "AceCombatInfinity": {
+      "name": "Ace Combat Infinity",
+      "url": "https://en.wikipedia.org/wiki/Ace_Combat_Infinity",
+      "date": "2014-01-01",
+      "dev": "Project Aces"
+    },
+    "SuperRobotWarsOGSaga:MasKishinFCoffinEnd": {
+      "name": "Super Robot Wars OG Saga: Masō Kishin F – Coffin of the End",
+      "date": "2014-01-01",
+      "dev": "B.B. Studio"
+    },
+    "Soulcalibur:LostSwords": {
+      "name": "Soulcalibur: Lost Swords",
+      "url": "https://en.wikipedia.org/wiki/Soulcalibur:_Lost_Swords",
+      "date": "2014-01-01",
+      "dev": "Project Soul"
+    },
+    "StarWarsBattlePod": {
+      "name": "Star Wars Battle Pod",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Battle_Pod",
+      "date": "2014-01-01",
+      "dev": "Bandai Namco"
+    },
+    "TaikoNoTatsujin:Tokumori": {
+      "name": "Taiko no Tatsujin: Tokumori!",
+      "url": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin",
+      "date": "2014-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "PokkNTournament": {
+      "name": "Pokkén Tournament",
+      "url": "https://en.wikipedia.org/wiki/Pokk%C3%A9n_Tournament",
+      "date": "2015-01-01",
+      "dev": "Namco"
+    },
+    "WanganMidnight:MaximumTune5DX": {
+      "name": "Wangan Midnight: Maximum Tune 5DX",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2015-01-01",
+      "dev": "Namco"
+    },
+    "TalesZestiria": {
+      "name": "Tales of Zestiria",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Zestiria",
+      "date": "2015-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/351970/",
+      "files": {
+        "key": [
+          "Steam:351970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 351970"
+        ]
+      }
+    },
+    "SuperRobotWarsBX": {
+      "name": "Super Robot Wars BX",
+      "url": "https://en.wikipedia.org/wiki/Super_Robot_Wars_BX",
+      "date": "2015-01-01",
+      "dev": "B.B. Studio"
+    },
+    "TaikoNoTatsujin:VVersion": {
+      "name": "Taiko no Tatsujin: V Version",
+      "url": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin:_V_Version",
+      "date": "2015-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "TaikoNoTatsujin:AtsumeteTomodachiDaisakusen": {
+      "name": "Taiko no Tatsujin: Atsumete Tomodachi Daisakusen!",
+      "url": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin",
+      "date": "2015-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "DisneyMagicalWorld2": {
+      "name": "Disney Magical World 2",
+      "url": "https://en.wikipedia.org/wiki/Disney_Magical_World_2",
+      "date": "2015-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "GundamBattleOperationNext": {
+      "name": "Gundam Battle Operation Next",
+      "date": "2015-01-01",
+      "dev": "B.B. Studio"
+    },
+    "LostReavers": {
+      "name": "Lost Reavers",
+      "url": "https://en.wikipedia.org/wiki/Lost_Reavers",
+      "date": "2015-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "RiseIncarnates": {
+      "name": "Rise of Incarnates",
+      "url": "https://en.wikipedia.org/wiki/Rise_of_Incarnates",
+      "date": "2015-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/258160/",
+      "files": {
+        "key": [
+          "Steam:258160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 258160"
+        ]
+      }
+    },
+    "WanganMidnight:MaximumTune5DXPlus": {
+      "name": "Wangan Midnight: Maximum Tune 5DX Plus",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2016-01-01",
+      "dev": "Namco"
+    },
+    "SuperRobotWarsOG:MoonDwellers": {
+      "name": "Super Robot Wars OG: The Moon Dwellers",
+      "url": "https://en.wikipedia.org/wiki/Super_Robot_Wars_OG:_The_Moon_Dwellers",
+      "date": "2016-01-01",
+      "dev": "Banpresto"
+    },
+    "TaikoNoTatsujin:DokodonMysteryAdventure": {
+      "name": "Taiko no Tatsujin: Dokodon! Mystery Adventure",
+      "url": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin",
+      "date": "2016-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "TalesBerseria": {
+      "name": "Tales of Berseria",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Berseria",
+      "date": "2016-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/429660/",
+      "files": {
+        "key": [
+          "Steam:429660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 429660"
+        ]
+      }
+    },
+    "DigimonWorld:NextOrder": {
+      "name": "Digimon World: Next Order",
+      "url": "https://en.wikipedia.org/wiki/Digimon_World:_Next_Order",
+      "date": "2016-01-01",
+      "dev": "B.B. Studio",
+      "dnl": "https://store.steampowered.com/app/1530160/",
+      "files": {
+        "key": [
+          "Steam:1530160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1530160"
+        ]
+      }
+    },
+    "GundamBreaker3": {
+      "name": "Gundam Breaker 3",
+      "url": "https://en.wikipedia.org/wiki/Gundam_Breaker_3",
+      "date": "2016-01-01",
+      "dev": "Banpresto"
+    },
+    "MobileSuitGundam:ExtremeForce": {
+      "name": "Mobile Suit Gundam: Extreme Vs-Force",
+      "url": "https://en.wikipedia.org/wiki/Mobile_Suit_Gundam:_Extreme_Vs.",
+      "date": "2016-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "SuperRobotWarsV": {
+      "name": "Super Robot Wars V",
+      "url": "https://en.wikipedia.org/wiki/Super_Robot_Wars_V",
+      "date": "2017-01-01",
+      "dev": "B.B. Studio",
+      "dnl": "https://store.steampowered.com/app/1031500/",
+      "files": {
+        "key": [
+          "Steam:1031500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1031500"
+        ]
+      }
+    },
+    "Tekken7": {
+      "name": "Tekken 7",
+      "url": "https://en.wikipedia.org/wiki/Tekken_7",
+      "date": "2017-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/389730/",
+      "files": {
+        "key": [
+          "Steam:389730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 389730"
+        ]
+      }
+    },
+    "SummerLesson": {
+      "name": "Summer Lesson",
+      "url": "https://en.wikipedia.org/wiki/Summer_Lesson",
+      "date": "2017-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "TaikoNoTatsujin:DrumSession": {
+      "name": "Taiko no Tatsujin: Drum Session!",
+      "date": "2017-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "TheIdolmaster:StellaStage": {
+      "name": "The Idolmaster: Stella Stage",
+      "date": "2017-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "WanganMidnight:MaximumTune6": {
+      "name": "Wangan Midnight: Maximum Tune 6",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2018-01-01",
+      "dev": "Namco"
+    },
+    "ShootAwayPRO": {
+      "name": "Shoot Away PRO",
+      "url": "https://en.wikipedia.org/wiki/Shoot_Away",
+      "date": "2018-01-01",
+      "dev": "Bandai Namco Amusement"
+    },
+    "SuperRobotWarsX": {
+      "name": "Super Robot Wars X",
+      "url": "https://en.wikipedia.org/wiki/Super_Robot_Wars_X",
+      "date": "2018-01-01",
+      "dev": "B.B. Studio",
+      "dnl": "https://store.steampowered.com/app/1031510/",
+      "files": {
+        "key": [
+          "Steam:1031510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1031510"
+        ]
+      }
+    },
+    "MobileSuitGundam:BattleOperation2": {
+      "name": "Mobile Suit Gundam: Battle Operation 2",
+      "url": "https://en.wikipedia.org/wiki/Mobile_Suit_Gundam:_Battle_Operation_2",
+      "date": "2018-01-01",
+      "dev": "B.B. Studio",
+      "dnl": "https://store.steampowered.com/app/1367080/",
+      "files": {
+        "key": [
+          "Steam:1367080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1367080"
+        ]
+      }
+    },
+    "FullMetalPanicFightWhoDaresWins": {
+      "name": "Full Metal Panic! Fight Who Dares Wins",
+      "date": "2018-01-01",
+      "dev": "B.B. Studio"
+    },
+    "DragonBallZ:XKeeperz": {
+      "name": "Dragon Ball Z: X KeeperZ",
+      "date": "2018-01-01",
+      "dev": "Bandai Namco Online"
+    },
+    "GodEater3": {
+      "name": "God Eater 3",
+      "url": "https://en.wikipedia.org/wiki/God_Eater_3",
+      "date": "2018-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/899440/",
+      "files": {
+        "key": [
+          "Steam:899440",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 899440"
+        ]
+      }
+    },
+    "TaikoNoTatsujin:DrumNFun": {
+      "name": "Taiko no Tatsujin: Drum 'n' Fun!",
+      "url": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin:_Drum_%27n%27_Fun!",
+      "date": "2018-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "SoulcaliburVI": {
+      "name": "Soulcalibur VI",
+      "url": "https://en.wikipedia.org/wiki/Soulcalibur_VI",
+      "date": "2018-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/544750/",
+      "files": {
+        "key": [
+          "Steam:544750",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 544750"
+        ]
+      }
+    },
+    "AceCombat7:SkiesUnknown": {
+      "name": "Ace Combat 7: Skies Unknown",
+      "url": "https://en.wikipedia.org/wiki/Ace_Combat_7:_Skies_Unknown",
+      "date": "2019-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/502500/",
+      "files": {
+        "key": [
+          "Steam:502500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 502500"
+        ]
+      }
+    },
+    "SuperRobotWarsT": {
+      "name": "Super Robot Wars T",
+      "url": "https://en.wikipedia.org/wiki/Super_Robot_Wars_T",
+      "date": "2019-01-01",
+      "dev": "B.B. Studio"
+    },
+    "CodeVein": {
+      "name": "Code Vein",
+      "url": "https://en.wikipedia.org/wiki/Code_Vein",
+      "date": "2019-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/678960/",
+      "files": {
+        "key": [
+          "Steam:678960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 678960"
+        ]
+      }
+    },
+    "NinjaBox": {
+      "name": "Ninja Box",
+      "date": "2019-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "DisneyTsumTsumFestival": {
+      "name": "Disney Tsum Tsum Festival",
+      "url": "https://en.wikipedia.org/wiki/Disney_Tsum_Tsum_Festival",
+      "date": "2019-01-01",
+      "dev": "B.B. Studio"
+    },
+    "WanganMidnightMaximumTune6R": {
+      "name": "Wangan Midnight Maximum Tune 6R",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2020-01-01",
+      "dev": "Bandai Namco Amusement"
+    },
+    "TaikoNoTatsujinPopTapBeat": {
+      "name": "Taiko no Tatsujin Pop Tap Beat",
+      "url": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin_Pop_Tap_Beat",
+      "date": "2021-01-01",
+      "dev": "Bandai Namco Amusement Labs"
+    },
+    "ScarletNexus": {
+      "name": "Scarlet Nexus",
+      "url": "https://en.wikipedia.org/wiki/Scarlet_Nexus",
+      "date": "2021-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/775500/",
+      "files": {
+        "key": [
+          "Steam:775500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 775500"
+        ]
+      }
+    },
+    "TalesArise": {
+      "name": "Tales of Arise",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Arise",
+      "date": "2021-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/740130/",
+      "files": {
+        "key": [
+          "Steam:740130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 740130"
+        ]
+      }
+    },
+    "MSGBOCF": {
+      "name": "Mobile Suit Gundam Battle Operation Code Fairy",
+      "url": "https://en.wikipedia.org/wiki/Gundam",
+      "date": "2021-01-01",
+      "dev": "B.B. Studio"
+    },
+    "IdolmasterStarlitSeason": {
+      "name": "The Idolmaster Starlit Season",
+      "url": "https://en.wikipedia.org/wiki/The_Idolmaster_Starlit_Season",
+      "date": "2021-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "WanganMidnightMaximumTune6RR": {
+      "name": "Wangan Midnight Maximum Tune 6RR",
+      "url": "https://en.wikipedia.org/wiki/Wangan_Midnight",
+      "date": "2021-01-01",
+      "dev": "Bandai Namco Amusement"
+    },
+    "TaikoNoTatsujin:DrumMaster": {
+      "name": "Taiko no Tatsujin: The Drum Master!",
+      "url": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin",
+      "date": "2022-01-01",
+      "dev": "Bandai Namco Amusement Lab"
+    },
+    "TaikoNoTatsujin:RhythmFestival": {
+      "name": "Taiko no Tatsujin: Rhythm Festival",
+      "url": "https://en.wikipedia.org/wiki/Taiko_no_Tatsujin",
+      "date": "2022-01-01",
+      "dev": "Bandai Namco Amusement Lab",
+      "dnl": "https://store.steampowered.com/app/2288630/",
+      "files": {
+        "key": [
+          "Steam:2288630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2288630"
+        ]
+      }
+    },
+    "GundamEvolution": {
+      "name": "Gundam Evolution",
+      "url": "https://en.wikipedia.org/wiki/Gundam_Evolution",
+      "date": "2022-01-01",
+      "dev": "Bandai Namco Online",
+      "dnl": "https://store.steampowered.com/app/1816670/",
+      "files": {
+        "key": [
+          "Steam:1816670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1816670"
+        ]
+      }
+    },
+    "TalesSymphoniaRemastered": {
+      "name": "Tales of Symphonia Remastered",
+      "url": "https://en.wikipedia.org/wiki/Tales_of_Symphonia",
+      "date": "2023-01-01",
+      "dev": "Bandai Namco Entertainment Romania"
+    },
+    "BlueProtocol": {
+      "name": "Blue Protocol",
+      "date": "2023-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/2139230/",
+      "files": {
+        "key": [
+          "Steam:2139230",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2139230"
+        ]
+      }
+    },
+    "Tekken8": {
+      "name": "Tekken 8",
+      "url": "https://en.wikipedia.org/wiki/Tekken_8",
+      "date": "2024-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/1778820/",
+      "files": {
+        "key": [
+          "Steam:1778820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1778820"
+        ]
+      }
+    },
+    "KatamariDamacyRollingLive": {
+      "name": "Katamari Damacy Rolling Live",
+      "url": "https://en.wikipedia.org/wiki/Katamari_Damacy_Rolling_Live",
+      "date": "2025-01-01",
+      "dev": "Bandai Namco"
+    },
+    "MSGSBDR": {
+      "name": "Mobile Suit Gundam SEED Battle Destiny Remastered",
+      "url": "https://en.wikipedia.org/wiki/Kid%C5%8D_Senshi_Gundam_SEED_Battle_Destiny",
+      "date": "2025-01-01",
+      "dev": "Bandai Namco Forge Digitals",
+      "dnl": "https://store.steampowered.com/app/1857740/",
+      "files": {
+        "key": [
+          "Steam:1857740",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1857740"
+        ]
+      }
+    },
+    "ShadowLabyrinth": {
+      "name": "Shadow Labyrinth",
+      "url": "https://en.wikipedia.org/wiki/Shadow_Labyrinth",
+      "date": "2025-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/1859430/",
+      "files": {
+        "key": [
+          "Steam:1859430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1859430"
+        ]
+      }
+    },
+    "SuperRobotWarsY": {
+      "name": "Super Robot Wars Y",
+      "date": "2025-01-01",
+      "dev": "Bandai Namco Forge Digitals",
+      "dnl": "https://store.steampowered.com/app/1909950/",
+      "files": {
+        "key": [
+          "Steam:1909950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1909950"
+        ]
+      }
+    },
+    "CodeVeinII": {
+      "name": "Code Vein II",
+      "url": "https://en.wikipedia.org/wiki/Code_Vein_II",
+      "date": "2026-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/2362060/",
+      "files": {
+        "key": [
+          "Steam:2362060",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2362060"
+        ]
+      }
+    },
+    "AceCombat8:WingsTheve": {
+      "name": "Ace Combat 8: Wings of Theve",
+      "url": "https://en.wikipedia.org/wiki/Ace_Combat_8:_Wings_of_Theve",
+      "date": "2026-01-01",
+      "dev": "Bandai Namco Aces",
+      "dnl": "https://store.steampowered.com/app/2288340/",
+      "files": {
+        "key": [
+          "Steam:2288340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2288340"
+        ]
+      }
+    },
+    "BiohazardRE:2Arcade": {
+      "name": "Biohazard RE:2 Arcade",
+      "url": "https://en.wikipedia.org/wiki/Resident_Evil_2_(2019_video_game)",
+      "date": "2027-01-01",
+      "dev": "Bandai Namco Studios"
+    },
+    "GundamRogueOrbit": {
+      "name": "Gundam Rogue Orbit",
+      "date": "2027-01-01",
+      "dev": "Bandai Namco Studios",
+      "dnl": "https://store.steampowered.com/app/1963680/",
+      "files": {
+        "key": [
+          "Steam:1963680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1963680"
+        ]
+      }
+    }
+  }
+}

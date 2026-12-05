@@ -1,0 +1,752 @@
+﻿{
+  "id": "Codemasters",
+  "name": "Codemasters",
+  "studio": "Codemasters",
+  "description": "Codemasters games. The DiRT, GRID, and F1 series are known for the EGO engine. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "1986-10", "event": "Founded by Richard Darling and David Darling, with their father James, in Banbury as Code Masters"},
+    {"date": "2007-06-14", "event": "Balderton Capital acquires Codemasters on 2007-06-14. The sale is not accepted, so the id stays Codemasters"},
+    {"date": "2008-04-25", "event": "Acquires Sega Racing Studio"},
+    {"date": "2010-04-05", "event": "Reliance Big Entertainment acquires a 50 percent stake"},
+    {"date": "2013-06-09", "event": "Reliance Entertainment acquires Codemasters on 2013-06-09. The sale is not accepted, so the id stays Codemasters"},
+    {"date": "2018-06-01", "event": "Lists on the London Stock Exchange AIM. Reliance holds 29.5 percent"},
+    {"date": "2019-11-19", "event": "Reliance sells its remaining stake and ends the relationship"},
+    {"date": "2019-11-28", "event": "Acquires Slightly Mad Studios, the Project CARS developer, for about $30 million"},
+    {"date": "2021-02-18", "event": "EA completes the acquisition. EA is too large, so the id stays Codemasters"},
+    {"date": "2022-05-12", "event": "EA merges Codemasters Cheshire into Criterion. That closing is not a sale of Codemasters"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Codemasters",
+  "samples": [
+    "CodemastersFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Codemasters.CodemastersArchive, GameX.Codemasters"
+    },
+    "BMX": {
+      "name": "BMX Simulator",
+      "url": "https://en.wikipedia.org/wiki/BMX_Simulator",
+      "date": "1986-01-01",
+      "dev": "Codemasters"
+    },
+    "GPS": {
+      "name": "Grand Prix Simulator",
+      "url": "https://en.wikipedia.org/wiki/Grand_Prix_Simulator",
+      "date": "1987-01-01",
+      "dev": "Codemasters"
+    },
+    "TRAT": {
+      "name": "The Race Against Time",
+      "url": "https://en.wikipedia.org/wiki/The_Race_Against_Time",
+      "date": "1988-01-01",
+      "dev": "Codemasters"
+    },
+    "X4Soccer": {
+      "name": "4 Soccer Simulators",
+      "url": "https://en.wikipedia.org/wiki/4_Soccer_Simulators",
+      "date": "1989-01-01",
+      "dev": "Codemasters"
+    },
+    "Stuntman": {
+      "name": "The Ultimate Stuntman",
+      "url": "https://en.wikipedia.org/wiki/The_Ultimate_Stuntman",
+      "date": "1990-01-01",
+      "dev": "Codemasters"
+    },
+    "Italia1990": {
+      "name": "Italia 1990",
+      "url": "https://en.wikipedia.org/wiki/Italia_1990_(Codemasters)",
+      "date": "1990-01-01",
+      "dev": "Codemasters"
+    },
+    "Tilt": {
+      "name": "Tilt",
+      "url": "https://www.mobygames.com/game/15351/tilt/",
+      "date": "1991-01-01",
+      "dev": "Codemasters"
+    },
+    "MDizzy": {
+      "name": "Magicland Dizzy",
+      "url": "https://en.wikipedia.org/wiki/Magicland_Dizzy",
+      "date": "1991-01-01",
+      "dev": "Codemasters"
+    },
+    "FireHawk": {
+      "name": "FireHawk",
+      "url": "https://en.wikipedia.org/wiki/FireHawk_(video_game)",
+      "date": "1991-01-01",
+      "dev": "Codemasters"
+    },
+    "BigNose": {
+      "name": "Big Nose the Caveman",
+      "url": "https://en.wikipedia.org/wiki/Big_Nose_the_Caveman",
+      "date": "1991-01-01",
+      "dev": "Codemasters"
+    },
+    "FDizzy": {
+      "name": "Fantastic Dizzy",
+      "url": "https://en.wikipedia.org/wiki/Fantastic_Dizzy",
+      "date": "1991-01-01",
+      "dev": "Codemasters"
+    },
+    "MM": {
+      "name": "Micro Machines",
+      "url": "https://en.wikipedia.org/wiki/Micro_Machines_(video_game)",
+      "date": "1991-01-01",
+      "dev": "Codemasters"
+    },
+    "CDynamo": {
+      "name": "Captain Dynamo",
+      "url": "https://en.wikipedia.org/wiki/Captain_Dynamo_(video_game)",
+      "date": "1992-01-01",
+      "dev": "Codemasters"
+    },
+    "Linus": {
+      "name": "Linus Spacehead's Cosmic Crusade",
+      "url": "https://en.wikipedia.org/wiki/Linus_Spacehead's_Cosmic_Crusade",
+      "date": "1992-01-01",
+      "dev": "Codemasters"
+    },
+    "CKDizzy": {
+      "name": "Crystal Kingdom Dizzy",
+      "url": "https://en.wikipedia.org/wiki/Crystal_Kingdom_Dizzy",
+      "date": "1992-01-01",
+      "dev": "Codemasters"
+    },
+    "Bee52": {
+      "name": "Bee 52",
+      "url": "https://en.wikipedia.org/wiki/Bee_52",
+      "date": "1992-01-01",
+      "dev": "Codemasters"
+    },
+    "MM2": {
+      "name": "Micro Machines 2: Turbo Tournament",
+      "url": "https://en.wikipedia.org/wiki/Micro_Machines_2:_Turbo_Tournament",
+      "date": "1994-01-01",
+      "dev": "Codemasters"
+    },
+    "PPinball": {
+      "name": "Psycho Pinball",
+      "url": "https://en.wikipedia.org/wiki/Psycho_Pinball",
+      "date": "1994-01-01",
+      "dev": "Codemasters"
+    },
+    "Sampras96": {
+      "name": "Sampras Tennis 96",
+      "url": "https://en.wikipedia.org/wiki/Sampras_Tennis_96",
+      "date": "1995-01-01",
+      "dev": "Codemasters"
+    },
+    "Sampras97": {
+      "name": "Pete Sampras Tennis '97",
+      "url": "https://en.wikipedia.org/wiki/Pete_Sampras_Tennis_'97",
+      "date": "1996-01-01",
+      "dev": "Codemasters"
+    },
+    "MMV3": {
+      "name": "Micro Machines V3",
+      "url": "https://en.wikipedia.org/wiki/Micro_Machines_V3",
+      "date": "1997-01-01",
+      "dev": "Codemasters"
+    },
+    "TOCA": {
+      "name": "TOCA Touring Car Championship",
+      "url": "https://en.wikipedia.org/wiki/TOCA_Touring_Car_Championship",
+      "date": "1997-01-01",
+      "dev": "Codemasters"
+    },
+    "CMR": {
+      "name": "Colin McRae Rally",
+      "url": "https://en.wikipedia.org/wiki/Colin_McRae_Rally_(1998_video_game)",
+      "date": "1998-01-01",
+      "dev": "Codemasters"
+    },
+    "BLC": {
+      "name": "Brian Lara Cricket",
+      "url": "https://en.wikipedia.org/wiki/Brian_Lara_Cricket_(1998_video_game)",
+      "date": "1998-01-01",
+      "dev": "Codemasters"
+    },
+    "TOCA2": {
+      "name": "TOCA 2: Touring Cars",
+      "url": "https://en.wikipedia.org/wiki/TOCA_2:_Touring_Cars",
+      "date": "1999-01-01",
+      "dev": "Codemasters"
+    },
+    "MManiacs": {
+      "name": "Micro Maniacs",
+      "url": "https://en.wikipedia.org/wiki/Micro_Maniacs",
+      "date": "2000-01-01",
+      "dev": "Codemasters"
+    },
+    "TOCAWTC": {
+      "name": "TOCA World Touring Cars",
+      "url": "https://en.wikipedia.org/wiki/TOCA_World_Touring_Cars",
+      "date": "2000-01-01",
+      "dev": "Codemasters"
+    },
+    "MTBox": {
+      "name": "Mike Tyson Boxing",
+      "url": "https://en.wikipedia.org/wiki/Mike_Tyson_Boxing",
+      "date": "2000-01-01",
+      "dev": "Codemasters"
+    },
+    "CMR2": {
+      "name": "Colin McRae Rally 2.0",
+      "url": "https://en.wikipedia.org/wiki/Colin_McRae_Rally_2.0",
+      "date": "2000-01-01",
+      "dev": "Codemasters"
+    },
+    "OF:RH": {
+      "name": "Operation Flashpoint: Red Hammer",
+      "url": "https://en.wikipedia.org/wiki/Operation_Flashpoint:_Red_Hammer",
+      "date": "2002-01-01",
+      "dev": "Codemasters"
+    },
+    "CMR3": {
+      "name": "Colin McRae Rally 3",
+      "url": "https://en.wikipedia.org/wiki/Colin_McRae_Rally_3",
+      "date": "2002-01-01",
+      "dev": "Codemasters"
+    },
+    "RD": {
+      "name": "TOCA Race Driver",
+      "url": "https://en.wikipedia.org/wiki/TOCA_Race_Driver",
+      "date": "2002-01-01",
+      "dev": "Codemasters"
+    },
+    "CMR04": {
+      "name": "Colin McRae Rally 04",
+      "url": "https://en.wikipedia.org/wiki/Colin_McRae_Rally_04",
+      "date": "2004-01-01",
+      "dev": "Codemasters"
+    },
+    "RD2": {
+      "name": "TOCA Race Driver 2",
+      "url": "https://en.wikipedia.org/wiki/TOCA_Race_Driver_2",
+      "date": "2004-01-01",
+      "dev": "Codemasters"
+    },
+    "EIF": {
+      "name": "England International Football",
+      "url": "https://en.wikipedia.org/wiki/England_International_Football",
+      "date": "2004-01-01",
+      "dev": "Codemasters"
+    },
+    "Indy2005": {
+      "name": "IndyCar Series 2005",
+      "url": "https://en.wikipedia.org/wiki/IndyCar_Series_2005",
+      "date": "2004-01-01",
+      "dev": "Codemasters"
+    },
+    "CMR2005": {
+      "name": "Colin McRae Rally 2005",
+      "url": "https://en.wikipedia.org/wiki/Colin_McRae_Rally_2005",
+      "date": "2004-01-01",
+      "dev": "Codemasters"
+    },
+    "MU2005": {
+      "name": "Manchester United Soccer 2005",
+      "url": "https://en.wikipedia.org/wiki/Club_Football",
+      "date": "2004-01-01",
+      "dev": "Codemasters"
+    },
+    "RD3": {
+      "name": "TOCA Race Driver 3",
+      "url": "https://en.wikipedia.org/wiki/TOCA_Race_Driver_3",
+      "date": "2006-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/11500/",
+      "files": {
+        "key": [
+          "Steam:11500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 11500"
+        ]
+      }
+    },
+    "Dirt": {
+      "name": "Colin McRae: Dirt",
+      "url": "https://en.wikipedia.org/wiki/Colin_McRae:_Dirt",
+      "date": "2007-01-01",
+      "dev": "Codemasters"
+    },
+    "BLIC2007": {
+      "name": "Brian Lara International Cricket 2007",
+      "url": "https://en.wikipedia.org/wiki/Brian_Lara_International_Cricket_2007",
+      "date": "2007-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/11520/",
+      "files": {
+        "key": [
+          "Steam:11520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 11520"
+        ]
+      }
+    },
+    "Grid": {
+      "name": "Race Driver: Grid",
+      "url": "https://en.wikipedia.org/wiki/Race_Driver:_Grid",
+      "date": "2008-01-01",
+      "dev": "Codemasters"
+    },
+    "Dirt2": {
+      "name": "Colin McRae: Dirt 2",
+      "url": "https://en.wikipedia.org/wiki/Colin_McRae:_Dirt_2",
+      "date": "2009-01-01",
+      "dev": "Codemasters"
+    },
+    "OF:DR": {
+      "name": "Operation Flashpoint: Dragon Rising",
+      "url": "https://en.wikipedia.org/wiki/Operation_Flashpoint:_Dragon_Rising",
+      "date": "2009-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/12830/",
+      "files": {
+        "key": [
+          "Steam:12830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 12830"
+        ]
+      }
+    },
+    "F1:2010": {
+      "name": "F1 2010",
+      "url": "https://en.wikipedia.org/wiki/F1_2010_(video_game)",
+      "date": "2010-01-01",
+      "dev": "Codemasters Birmingham",
+      "dnl": "https://store.steampowered.com/app/44310/",
+      "files": {
+        "key": [
+          "Steam:44310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 44310"
+        ]
+      }
+    },
+    "Dirt3": {
+      "name": "Dirt 3",
+      "url": "https://en.wikipedia.org/wiki/Dirt_3",
+      "date": "2011-01-01",
+      "dev": "Codemasters Southam",
+      "dnl": "https://store.steampowered.com/app/44320/",
+      "files": {
+        "key": [
+          "Steam:44320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 44320"
+        ]
+      }
+    },
+    "OF:RR": {
+      "name": "Operation Flashpoint: Red River",
+      "url": "https://en.wikipedia.org/wiki/Operation_Flashpoint:_Red_River",
+      "date": "2011-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/44340/",
+      "files": {
+        "key": [
+          "Steam:44340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 44340"
+        ]
+      }
+    },
+    "Bodycount": {
+      "name": "Bodycount",
+      "url": "https://en.wikipedia.org/wiki/Bodycount_(video_game)",
+      "date": "2011-01-01",
+      "dev": "Codemasters Guildford"
+    },
+    "F1:2011": {
+      "name": "F1 2011",
+      "url": "https://en.wikipedia.org/wiki/F1_2011_(video_game)",
+      "date": "2011-01-01",
+      "dev": "Codemasters Birmingham",
+      "dnl": "https://store.steampowered.com/app/44360/",
+      "files": {
+        "key": [
+          "Steam:44360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 44360"
+        ]
+      }
+    },
+    "DirtS": {
+      "name": "Dirt: Showdown",
+      "url": "https://en.wikipedia.org/wiki/Dirt:_Showdown",
+      "date": "2012-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/201700/",
+      "files": {
+        "key": [
+          "Steam:201700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 201700"
+        ]
+      }
+    },
+    "F1:2012": {
+      "name": "F1 2012",
+      "url": "https://en.wikipedia.org/wiki/F1_2012_(video_game)",
+      "date": "2012-01-01",
+      "dev": "Codemasters Birmingham",
+      "dnl": "https://store.steampowered.com/app/208500/",
+      "files": {
+        "key": [
+          "Steam:208500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 208500"
+        ]
+      }
+    },
+    "F1RS": {
+      "name": "F1 Race Stars",
+      "url": "https://en.wikipedia.org/wiki/F1_Race_Stars",
+      "date": "2012-01-01",
+      "dev": "Codemasters Birmingham",
+      "dnl": "https://store.steampowered.com/app/203680/",
+      "files": {
+        "key": [
+          "Steam:203680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 203680"
+        ]
+      }
+    },
+    "CMR2013": {
+      "name": "Colin McRae Rally",
+      "url": "https://en.wikipedia.org/wiki/Colin_McRae_Rally_(2013_video_game)",
+      "date": "2013-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/287340/",
+      "files": {
+        "key": [
+          "Steam:287340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 287340"
+        ]
+      }
+    },
+    "Grid2": {
+      "name": "Grid 2",
+      "url": "https://en.wikipedia.org/wiki/Grid_2",
+      "date": "2013-01-01",
+      "dev": "Codemasters Southam",
+      "dnl": "https://store.steampowered.com/app/44350/",
+      "files": {
+        "key": [
+          "Steam:44350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 44350"
+        ]
+      }
+    },
+    "F1:2013": {
+      "name": "F1 2013",
+      "url": "https://en.wikipedia.org/wiki/F1_2013_(video_game)",
+      "date": "2013-01-01",
+      "dev": "Codemasters Birmingham",
+      "dnl": "https://store.steampowered.com/app/223670/",
+      "files": {
+        "key": [
+          "Steam:223670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 223670"
+        ]
+      }
+    },
+    "F1RS:PU": {
+      "name": "F1 Race Stars: Powered Up Edition",
+      "url": "https://en.wikipedia.org/wiki/F1_Race_Stars",
+      "date": "2013-01-01",
+      "dev": "Codemasters Birmingham"
+    },
+    "GridA": {
+      "name": "Grid Autosport",
+      "url": "https://en.wikipedia.org/wiki/Grid_Autosport",
+      "date": "2014-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/255220/",
+      "files": {
+        "key": [
+          "Steam:255220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 255220"
+        ]
+      }
+    },
+    "F1:2014": {
+      "name": "F1 2014",
+      "url": "https://en.wikipedia.org/wiki/F1_2014_(video_game)",
+      "date": "2014-01-01",
+      "dev": "Codemasters Birmingham",
+      "dnl": "https://store.steampowered.com/app/226580/",
+      "files": {
+        "key": [
+          "Steam:226580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 226580"
+        ]
+      }
+    },
+    "TTurbos": {
+      "name": "Toybox Turbos",
+      "url": "https://en.wikipedia.org/wiki/Toybox_Turbos",
+      "date": "2014-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/287260/",
+      "files": {
+        "key": [
+          "Steam:287260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 287260"
+        ]
+      }
+    },
+    "F1:2015": {
+      "name": "F1 2015",
+      "url": "https://en.wikipedia.org/wiki/F1_2015_(video_game)",
+      "date": "2015-01-01",
+      "dev": "Codemasters Birmingham",
+      "dnl": "https://store.steampowered.com/app/286570/",
+      "files": {
+        "key": [
+          "Steam:286570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 286570"
+        ]
+      }
+    },
+    "OverlordFOE": {
+      "name": "Overlord: Fellowship of Evil",
+      "url": "https://en.wikipedia.org/wiki/Overlord:_Fellowship_of_Evil",
+      "date": "2015-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/306670/",
+      "files": {
+        "key": [
+          "Steam:306670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 306670"
+        ]
+      }
+    },
+    "DirtR": {
+      "name": "Dirt Rally",
+      "url": "https://en.wikipedia.org/wiki/Dirt_Rally",
+      "date": "2015-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/310560/",
+      "files": {
+        "key": [
+          "Steam:310560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 310560"
+        ]
+      }
+    },
+    "F1:2016": {
+      "name": "F1 2016",
+      "url": "https://en.wikipedia.org/wiki/F1_2016_(video_game)",
+      "date": "2016-01-01",
+      "dev": "Codemasters Birmingham",
+      "dnl": "https://store.steampowered.com/app/391040/",
+      "files": {
+        "key": [
+          "Steam:391040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 391040"
+        ]
+      }
+    },
+    "MMWS": {
+      "name": "Micro Machines World Series",
+      "url": "https://en.wikipedia.org/wiki/Micro_Machines_World_Series",
+      "date": "2017-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/535850/",
+      "files": {
+        "key": [
+          "Steam:535850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 535850"
+        ]
+      }
+    },
+    "Dirt4": {
+      "name": "Dirt 4",
+      "url": "https://en.wikipedia.org/wiki/Dirt_4",
+      "date": "2017-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/421020/",
+      "files": {
+        "key": [
+          "Steam:421020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 421020"
+        ]
+      }
+    },
+    "F1:2017": {
+      "name": "F1 2017",
+      "url": "https://en.wikipedia.org/wiki/F1_2017_(video_game)",
+      "date": "2017-01-01",
+      "dev": "Codemasters Birmingham",
+      "dnl": "https://store.steampowered.com/app/515220/",
+      "files": {
+        "key": [
+          "Steam:515220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 515220"
+        ]
+      }
+    },
+    "Onrush": {
+      "name": "Onrush",
+      "url": "https://en.wikipedia.org/wiki/Onrush",
+      "date": "2018-01-01",
+      "dev": "Codemasters Evo"
+    },
+    "F1:2018": {
+      "name": "F1 2018",
+      "url": "https://en.wikipedia.org/wiki/F1_2018_(video_game)",
+      "date": "2018-01-01",
+      "dev": "Codemasters Birmingham",
+      "dnl": "https://store.steampowered.com/app/737800/",
+      "files": {
+        "key": [
+          "Steam:737800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 737800"
+        ]
+      }
+    },
+    "DirtR2": {
+      "name": "Dirt Rally 2.0",
+      "url": "https://en.wikipedia.org/wiki/Dirt_Rally_2.0",
+      "date": "2019-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/690790/",
+      "files": {
+        "key": [
+          "Steam:690790",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 690790"
+        ]
+      }
+    },
+    "F1:2019": {
+      "name": "F1 2019",
+      "url": "https://en.wikipedia.org/wiki/F1_2019_(video_game)",
+      "date": "2019-01-01",
+      "dev": "Codemasters Birmingham",
+      "dnl": "https://store.steampowered.com/app/928600/",
+      "files": {
+        "key": [
+          "Steam:928600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 928600"
+        ]
+      }
+    },
+    "Grid2019": {
+      "name": "Grid",
+      "url": "https://en.wikipedia.org/wiki/Grid_(2019_video_game)",
+      "date": "2019-01-01",
+      "dev": "Codemasters"
+    },
+    "F1:2020": {
+      "name": "F1 2020",
+      "url": "https://en.wikipedia.org/wiki/F1_2020_(video_game)",
+      "date": "2020-01-01",
+      "dev": "Codemasters Birmingham",
+      "dnl": "https://store.steampowered.com/app/1080110/",
+      "files": {
+        "key": [
+          "Steam:1080110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1080110"
+        ]
+      }
+    },
+    "Dirt5": {
+      "name": "Dirt 5",
+      "url": "https://en.wikipedia.org/wiki/Dirt_5",
+      "date": "2020-01-01",
+      "dev": "Codemasters Cheshire",
+      "dnl": "https://store.steampowered.com/app/1038250/",
+      "files": {
+        "key": [
+          "Steam:1038250",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1038250"
+        ]
+      }
+    },
+    "F1:2021": {
+      "name": "F1 2021",
+      "url": "https://en.wikipedia.org/wiki/F1_2021_(video_game)",
+      "date": "2021-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/1134570/",
+      "files": {
+        "key": [
+          "Steam:1134570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1134570"
+        ]
+      }
+    },
+    "GridL": {
+      "name": "Grid Legends",
+      "url": "https://en.wikipedia.org/wiki/Grid_Legends",
+      "date": "2022-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/1307710/",
+      "files": {
+        "key": [
+          "Steam:1307710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1307710"
+        ]
+      }
+    },
+    "F1:22": {
+      "name": "F1 22",
+      "url": "https://en.wikipedia.org/wiki/F1_22",
+      "date": "2022-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/1692250/",
+      "files": {
+        "key": [
+          "Steam:1692250",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1692250"
+        ]
+      }
+    },
+    "F1:23": {
+      "name": "F1 23",
+      "url": "https://en.wikipedia.org/wiki/F1_23",
+      "date": "2023-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/2108330/",
+      "files": {
+        "key": [
+          "Steam:2108330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2108330"
+        ]
+      }
+    },
+    "WRC": {
+      "name": "EA Sports WRC",
+      "url": "https://en.wikipedia.org/wiki/EA_Sports_WRC",
+      "date": "2023-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/1849250/",
+      "files": {
+        "key": [
+          "Steam:1849250",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1849250"
+        ]
+      }
+    },
+    "F1:24": {
+      "name": "F1 24",
+      "url": "https://en.wikipedia.org/wiki/F1_24",
+      "date": "2024-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/2488620/",
+      "files": {
+        "key": [
+          "Steam:2488620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2488620"
+        ]
+      }
+    },
+    "F1:25": {
+      "name": "F1 25",
+      "url": "https://en.wikipedia.org/wiki/F1_25",
+      "date": "2025-01-01",
+      "dev": "Codemasters",
+      "dnl": "https://store.steampowered.com/app/3059520/",
+      "files": {
+        "key": [
+          "Steam:3059520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3059520"
+        ]
+      }
+    }
+  }
+}

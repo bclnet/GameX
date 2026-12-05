@@ -1,0 +1,153 @@
+﻿{
+  "id": "Nintendo+NST",
+  "url": "https://en.wikipedia.org/wiki/Nintendo_Software_Technology",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Nintendo.NintendoArchive, GameX.Nintendo"
+    },
+    "BC:EF": {
+      "name": "Bionic Commando: Elite Forces",
+      "url": "https://en.wikipedia.org/wiki/Bionic_Commando:_Elite_Forces",
+      "date": "2000-01-24",
+      "form": "Console"
+    },
+    "RR64": {
+      "name": "Ridge Racer 64",
+      "url": "https://en.wikipedia.org/wiki/Ridge_Racer_64",
+      "date": "2000-02-14",
+      "form": "Console"
+    },
+    "Crystalis": {
+      "name": "Crystalis",
+      "url": "https://en.wikipedia.org/wiki/Crystalis",
+      "date": "2000-06-26",
+      "form": "Console"
+    },
+    "PPL": {
+      "name": "Pokémon Puzzle League",
+      "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Puzzle_League",
+      "date": "2000-09-25",
+      "form": "Console"
+    },
+    "WR:BS": {
+      "name": "Wave Race: Blue Storm",
+      "url": "https://en.wikipedia.org/wiki/Wave_Race:_Blue_Storm",
+      "date": "2001-09-14",
+      "form": "Console"
+    },
+    "NPC": {
+      "name": "Nintendo Puzzle Collection",
+      "url": "https://en.wikipedia.org/wiki/Nintendo_Puzzle_Collection",
+      "date": "2003-02-07",
+      "form": "Console"
+    },
+    "Z:CE": {
+      "name": "The Legend of Zelda: Collector's Edition",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Collector%27s_Edition",
+      "date": "2003-11-14",
+      "form": "Console"
+    },
+    "Avalanche": {
+      "name": "1080° Avalanche",
+      "url": "https://en.wikipedia.org/wiki/1080%C2%B0_Avalanche",
+      "date": "2003-11-28",
+      "form": "Console"
+    },
+    "MvDK": {
+      "name": "Mario vs. Donkey Kong",
+      "url": "https://en.wikipedia.org/wiki/Mario_vs._Donkey_Kong",
+      "date": "2004-05-24",
+      "form": "Console"
+    },
+    "RRDS": {
+      "name": "Ridge Racer DS",
+      "url": "https://en.wikipedia.org/wiki/Ridge_Racer_DS",
+      "date": "2004-12-07",
+      "form": "Console"
+    },
+    "MPH": {
+      "name": "Metroid Prime Hunters",
+      "url": "https://en.wikipedia.org/wiki/Metroid_Prime_Hunters",
+      "date": "2006-03-20",
+      "form": "Console"
+    },
+    "MvDK2": {
+      "name": "Mario vs. Donkey Kong 2: March of the Minis",
+      "url": "https://en.wikipedia.org/wiki/Mario_vs._Donkey_Kong_2:_March_of_the_Minis",
+      "date": "2006-09-25",
+      "form": "Console"
+    },
+    "CDS": {
+      "name": "Crosswords DS",
+      "url": "https://en.wikipedia.org/wiki/Crosswords_DS",
+      "date": "2008-05-05",
+      "form": "Console"
+    },
+    "MvDK:MMA": {
+      "name": "Mario vs. Donkey Kong: Minis March Again!",
+      "url": "https://en.wikipedia.org/wiki/Mario_vs._Donkey_Kong:_Minis_March_Again!",
+      "date": "2009-06-08",
+      "form": "Console"
+    },
+    "AAC": {
+      "name": "Aura-Aura Climber",
+      "url": "https://en.wikipedia.org/wiki/Aura-Aura_Climber",
+      "date": "2010-02-22",
+      "form": "Console"
+    },
+    "MvDK:MLM": {
+      "name": "Mario vs. Donkey Kong: Mini-Land Mayhem!",
+      "url": "https://en.wikipedia.org/wiki/Mario_vs._Donkey_Kong:_Mini-Land_Mayhem!",
+      "date": "2010-11-14",
+      "form": "Console"
+    },
+    "CPlus": {
+      "name": "Crosswords Plus",
+      "url": "https://en.wikipedia.org/wiki/Crosswords_Plus",
+      "date": "2012-10-01",
+      "form": "Console"
+    },
+    "MaDK": {
+      "name": "Mario and Donkey Kong: Minis on the Move",
+      "url": "https://en.wikipedia.org/wiki/Mario_and_Donkey_Kong:_Minis_on_the_Move",
+      "date": "2013-05-09",
+      "form": "Console"
+    },
+    "MvDK:TS": {
+      "name": "Mario vs. Donkey Kong: Tipping Stars",
+      "url": "https://en.wikipedia.org/wiki/Mario_vs._Donkey_Kong:_Tipping_Stars",
+      "date": "2015-03-05",
+      "form": "Console"
+    },
+    "MM:AC": {
+      "name": "Mini Mario & Friends: Amiibo Challenge",
+      "url": "https://en.wikipedia.org/wiki/Mini_Mario_%26_Friends:_Amiibo_Challenge",
+      "date": "2016-01-28",
+      "form": "Console"
+    },
+    "SMM3DS": {
+      "name": "Super Mario Maker for Nintendo 3DS",
+      "url": "https://en.wikipedia.org/wiki/Super_Mario_Maker_for_Nintendo_3DS",
+      "date": "2016-12-01",
+      "form": "Console"
+    },
+    "FZ99": {
+      "name": "F-Zero 99",
+      "url": "https://en.wikipedia.org/wiki/F-Zero_99",
+      "date": "2023-09-14",
+      "form": "Console"
+    },
+    "MvDK:R": {
+      "name": "Mario vs. Donkey Kong",
+      "url": "https://en.wikipedia.org/wiki/Mario_vs._Donkey_Kong#Remake",
+      "date": "2024-02-16",
+      "form": "Console"
+    },
+    "SMG": {
+      "name": "Super Mario Galaxy + Super Mario Galaxy 2",
+      "url": "https://www.mariowiki.com/Super_Mario_Galaxy_%2B_Super_Mario_Galaxy_2",
+      "date": "2025-10-02",
+      "form": "Console"
+    }
+  }
+}

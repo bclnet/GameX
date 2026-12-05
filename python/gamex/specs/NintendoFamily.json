@@ -12,6 +12,11 @@
     "NintendoFamily.Sample.json"
   ],
   "specs": [
-    "NintendoFamily+EPD.json"
+    "NintendoFamily+EPD.json",
+    "NintendoFamily+Retro.json",
+    "NintendoFamily+MonolithSoft.json",
+    "NintendoFamily+NextLevel.json",
+    "NintendoFamily+NST.json",
+    "NintendoFamily+1UP.json"
   ]
 }

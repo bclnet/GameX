@@ -1,0 +1,322 @@
+﻿{
+  "BMX": {
+    "name": "BMX Simulator",
+    "files": []
+  },
+  "GPS": {
+    "name": "Grand Prix Simulator",
+    "files": []
+  },
+  "TRAT": {
+    "name": "The Race Against Time",
+    "files": []
+  },
+  "X4Soccer": {
+    "name": "4 Soccer Simulators",
+    "files": []
+  },
+  "Stuntman": {
+    "name": "The Ultimate Stuntman",
+    "files": []
+  },
+  "Italia1990": {
+    "name": "Italia 1990",
+    "files": []
+  },
+  "Tilt": {
+    "name": "Tilt",
+    "files": []
+  },
+  "MDizzy": {
+    "name": "Magicland Dizzy",
+    "files": []
+  },
+  "FireHawk": {
+    "name": "FireHawk",
+    "files": []
+  },
+  "BigNose": {
+    "name": "Big Nose the Caveman",
+    "files": []
+  },
+  "FDizzy": {
+    "name": "Fantastic Dizzy",
+    "files": []
+  },
+  "MM": {
+    "name": "Micro Machines",
+    "files": []
+  },
+  "CDynamo": {
+    "name": "Captain Dynamo",
+    "files": []
+  },
+  "Linus": {
+    "name": "Linus Spacehead's Cosmic Crusade",
+    "files": []
+  },
+  "CKDizzy": {
+    "name": "Crystal Kingdom Dizzy",
+    "files": []
+  },
+  "Bee52": {
+    "name": "Bee 52",
+    "files": []
+  },
+  "MM2": {
+    "name": "Micro Machines 2: Turbo Tournament",
+    "files": []
+  },
+  "PPinball": {
+    "name": "Psycho Pinball",
+    "files": []
+  },
+  "Sampras96": {
+    "name": "Sampras Tennis 96",
+    "files": []
+  },
+  "Sampras97": {
+    "name": "Pete Sampras Tennis '97",
+    "files": []
+  },
+  "MMV3": {
+    "name": "Micro Machines V3",
+    "files": []
+  },
+  "TOCA": {
+    "name": "TOCA Touring Car Championship",
+    "files": []
+  },
+  "CMR": {
+    "name": "Colin McRae Rally",
+    "files": []
+  },
+  "BLC": {
+    "name": "Brian Lara Cricket",
+    "files": []
+  },
+  "TOCA2": {
+    "name": "TOCA 2: Touring Cars",
+    "files": []
+  },
+  "MManiacs": {
+    "name": "Micro Maniacs",
+    "files": []
+  },
+  "TOCAWTC": {
+    "name": "TOCA World Touring Cars",
+    "files": []
+  },
+  "MTBox": {
+    "name": "Mike Tyson Boxing",
+    "files": []
+  },
+  "CMR2": {
+    "name": "Colin McRae Rally 2.0",
+    "files": []
+  },
+  "OF:RH": {
+    "name": "Operation Flashpoint: Red Hammer",
+    "files": []
+  },
+  "CMR3": {
+    "name": "Colin McRae Rally 3",
+    "files": []
+  },
+  "RD": {
+    "name": "TOCA Race Driver",
+    "files": []
+  },
+  "CMR04": {
+    "name": "Colin McRae Rally 04",
+    "files": []
+  },
+  "RD2": {
+    "name": "TOCA Race Driver 2",
+    "files": []
+  },
+  "EIF": {
+    "name": "England International Football",
+    "files": []
+  },
+  "Indy2005": {
+    "name": "IndyCar Series 2005",
+    "files": []
+  },
+  "CMR2005": {
+    "name": "Colin McRae Rally 2005",
+    "files": []
+  },
+  "MU2005": {
+    "name": "Manchester United Soccer 2005",
+    "files": []
+  },
+  "RD3": {
+    "name": "TOCA Race Driver 3",
+    "files": []
+  },
+  "Dirt": {
+    "name": "Colin McRae: Dirt",
+    "files": []
+  },
+  "BLIC2007": {
+    "name": "Brian Lara International Cricket 2007",
+    "files": []
+  },
+  "Grid": {
+    "name": "Race Driver: Grid",
+    "files": []
+  },
+  "Dirt2": {
+    "name": "Colin McRae: Dirt 2",
+    "files": []
+  },
+  "OF:DR": {
+    "name": "Operation Flashpoint: Dragon Rising",
+    "files": []
+  },
+  "F1:2010": {
+    "name": "F1 2010",
+    "files": []
+  },
+  "Dirt3": {
+    "name": "Dirt 3",
+    "files": []
+  },
+  "OF:RR": {
+    "name": "Operation Flashpoint: Red River",
+    "files": []
+  },
+  "Bodycount": {
+    "name": "Bodycount",
+    "files": []
+  },
+  "F1:2011": {
+    "name": "F1 2011",
+    "files": []
+  },
+  "DirtS": {
+    "name": "Dirt: Showdown",
+    "files": []
+  },
+  "F1:2012": {
+    "name": "F1 2012",
+    "files": []
+  },
+  "F1RS": {
+    "name": "F1 Race Stars",
+    "files": []
+  },
+  "CMR2013": {
+    "name": "Colin McRae Rally",
+    "files": []
+  },
+  "Grid2": {
+    "name": "Grid 2",
+    "files": []
+  },
+  "F1:2013": {
+    "name": "F1 2013",
+    "files": []
+  },
+  "F1RS:PU": {
+    "name": "F1 Race Stars: Powered Up Edition",
+    "files": []
+  },
+  "GridA": {
+    "name": "Grid Autosport",
+    "files": []
+  },
+  "F1:2014": {
+    "name": "F1 2014",
+    "files": []
+  },
+  "TTurbos": {
+    "name": "Toybox Turbos",
+    "files": []
+  },
+  "F1:2015": {
+    "name": "F1 2015",
+    "files": []
+  },
+  "OverlordFOE": {
+    "name": "Overlord: Fellowship of Evil",
+    "files": []
+  },
+  "DirtR": {
+    "name": "Dirt Rally",
+    "files": []
+  },
+  "F1:2016": {
+    "name": "F1 2016",
+    "files": []
+  },
+  "MMWS": {
+    "name": "Micro Machines World Series",
+    "files": []
+  },
+  "Dirt4": {
+    "name": "Dirt 4",
+    "files": []
+  },
+  "F1:2017": {
+    "name": "F1 2017",
+    "files": []
+  },
+  "Onrush": {
+    "name": "Onrush",
+    "files": []
+  },
+  "F1:2018": {
+    "name": "F1 2018",
+    "files": []
+  },
+  "DirtR2": {
+    "name": "Dirt Rally 2.0",
+    "files": []
+  },
+  "F1:2019": {
+    "name": "F1 2019",
+    "files": []
+  },
+  "Grid2019": {
+    "name": "Grid",
+    "files": []
+  },
+  "F1:2020": {
+    "name": "F1 2020",
+    "files": []
+  },
+  "Dirt5": {
+    "name": "Dirt 5",
+    "files": []
+  },
+  "F1:2021": {
+    "name": "F1 2021",
+    "files": []
+  },
+  "GridL": {
+    "name": "Grid Legends",
+    "files": []
+  },
+  "F1:22": {
+    "name": "F1 22",
+    "files": []
+  },
+  "F1:23": {
+    "name": "F1 23",
+    "files": []
+  },
+  "WRC": {
+    "name": "EA Sports WRC",
+    "files": []
+  },
+  "F1:24": {
+    "name": "F1 24",
+    "files": []
+  },
+  "F1:25": {
+    "name": "F1 25",
+    "files": []
+  }
+}

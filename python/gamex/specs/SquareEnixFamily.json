@@ -1,0 +1,1478 @@
+﻿{
+  "id": "SquareEnix",
+  "name": "Square Enix",
+  "studio": "Square Enix",
+  "description": "Square Enix games, including titles developed by Square or Enix before the 2003 merger. Final Fantasy XIII uses Crystal Tools. Final Fantasy XV uses the Luminous Engine. Later games use Unreal Engine. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "1975-09-22", "event": "Founded by Yasuhiro Fukushima as Eidansha Boshu Service Center"},
+    {"date": "1982-08-30", "event": "The games subsidiary is renamed Enix and starts publishing video games"},
+    {"date": "1983-09", "event": "Square is started by Masafumi Miyamoto as a computer game division of Den-Yu-Sha"},
+    {"date": "1986-09", "event": "Square Co., Ltd. is spun off from Den-Yu-Sha"},
+    {"date": "2003-04-01", "event": "Square and Enix merge. Enix is the surviving company. The merger is this family, not a move into another family, so the id stays SquareEnix"},
+    {"date": "2005-09", "event": "Square Enix acquires Taito. Taito stays a future studio, so those games stay out and the id stays SquareEnix"},
+    {"date": "2009-04", "event": "Square Enix acquires Eidos. Crystal Dynamics, Eidos, and IO stay their own families, so the id stays SquareEnix"},
+    {"date": "2022-08", "event": "Embracer acquires Crystal Dynamics, Eidos-Montréal, and Square Enix Montréal from Square Enix. Embracer is a holding group, and those studios are not this family, so the id stays SquareEnix"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Square_Enix",
+  "samples": [
+    "SquareEnixFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.SquareEnix.SquareEnixArchive, GameX.SquareEnix"
+    },
+    "DeathTrap": {
+      "name": "The Death Trap",
+      "url": "https://en.wikipedia.org/wiki/The_Death_Trap",
+      "date": "1984-10-31",
+      "dev": "Square"
+    },
+    "Will:DeathTrap2": {
+      "name": "Will: The Death Trap II",
+      "url": "https://en.wikipedia.org/wiki/Will:_The_Death_Trap_II",
+      "date": "1985-06-01",
+      "dev": "Square"
+    },
+    "Genesis": {
+      "name": "Genesis",
+      "date": "1985-09-28",
+      "dev": "Square"
+    },
+    "CruiseChaserBlassty": {
+      "name": "Cruise Chaser Blassty",
+      "url": "https://en.wikipedia.org/wiki/Cruise_Chaser_Blassty",
+      "date": "1986-04-30",
+      "dev": "Square"
+    },
+    "Alpha": {
+      "name": "Alpha",
+      "url": "https://en.wikipedia.org/wiki/Alpha_(video_game)",
+      "date": "1986-07-08",
+      "dev": "Square"
+    },
+    "KingsKnight": {
+      "name": "King's Knight",
+      "url": "https://en.wikipedia.org/wiki/King%27s_Knight",
+      "date": "1986-09-18",
+      "dev": "Square"
+    },
+    "SuishoDragon": {
+      "name": "Suishō no Dragon",
+      "url": "https://en.wikipedia.org/wiki/Suish%C5%8D_no_Dragon",
+      "date": "1986-12-15",
+      "dev": "Square"
+    },
+    "X3-DBattlesOfWorldRunner": {
+      "name": "The 3-D Battles of WorldRunner",
+      "url": "https://en.wikipedia.org/wiki/The_3-D_Battles_of_WorldRunner",
+      "date": "1987-03-12",
+      "dev": "Square"
+    },
+    "AppleTownStory": {
+      "name": "Apple Town Story",
+      "date": "1987-04-03",
+      "dev": "Square"
+    },
+    "KingsKnightSpecial": {
+      "name": "King's Knight Special",
+      "date": "1987-06-01",
+      "dev": "Square"
+    },
+    "Aliens:Alien2": {
+      "name": "Aliens: Alien 2",
+      "date": "1987-06-10",
+      "dev": "Square"
+    },
+    "CleopatraMaho": {
+      "name": "Cleopatra no Mahō",
+      "url": "https://en.wikipedia.org/wiki/Cleopatra_no_Mah%C5%8D",
+      "date": "1987-07-24",
+      "dev": "Square"
+    },
+    "RadRacer": {
+      "name": "Rad Racer",
+      "url": "https://en.wikipedia.org/wiki/Rad_Racer",
+      "date": "1987-08-07",
+      "dev": "Square"
+    },
+    "NakayamaMihoTokimekiHighSchool": {
+      "name": "Nakayama Miho no Tokimeki High School",
+      "url": "https://en.wikipedia.org/wiki/Nakayama_Miho_no_Tokimeki_High_School",
+      "date": "1987-12-01",
+      "dev": "Square"
+    },
+    "JJ:TobidaseDaisakusenPart2": {
+      "name": "JJ: Tobidase Daisakusen Part II",
+      "url": "https://en.wikipedia.org/wiki/JJ_Tobidase_Daisakusen_Part_II",
+      "date": "1987-12-07",
+      "dev": "Square"
+    },
+    "FinalFantasy": {
+      "name": "Final Fantasy",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_(video_game)",
+      "date": "1987-12-18",
+      "dev": "Square",
+      "dnl": "https://store.steampowered.com/app/1173770/",
+      "files": {
+        "key": [
+          "Steam:1173770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1173770"
+        ]
+      }
+    },
+    "HanjukuHero": {
+      "name": "Hanjuku Hero",
+      "date": "1988-12-02",
+      "dev": "Square"
+    },
+    "FinalFantasy2": {
+      "name": "Final Fantasy II",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_II",
+      "date": "1988-12-17",
+      "dev": "Square",
+      "dnl": "https://store.steampowered.com/app/1173780/",
+      "files": {
+        "key": [
+          "Steam:1173780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1173780"
+        ]
+      }
+    },
+    "SquaresTomSawyer": {
+      "name": "Square's Tom Sawyer",
+      "url": "https://en.wikipedia.org/wiki/Square%27s_Tom_Sawyer",
+      "date": "1989-11-30",
+      "dev": "Square"
+    },
+    "FinalFantasyLegend": {
+      "name": "The Final Fantasy Legend",
+      "url": "https://en.wikipedia.org/wiki/The_Final_Fantasy_Legend",
+      "date": "1989-12-15",
+      "dev": "Square"
+    },
+    "FinalFantasy3": {
+      "name": "Final Fantasy III",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_III",
+      "date": "1990-04-27",
+      "dev": "Square",
+      "dnl": "https://store.steampowered.com/app/1173790/",
+      "files": {
+        "key": [
+          "Steam:1173790",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1173790"
+        ]
+      }
+    },
+    "RadRacer2": {
+      "name": "Rad Racer II",
+      "date": "1990-06-01",
+      "dev": "Square"
+    },
+    "FinalFantasyLegend2": {
+      "name": "Final Fantasy Legend II",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Legend_II",
+      "date": "1990-12-14",
+      "dev": "Square"
+    },
+    "FinalFantasyAdventure": {
+      "name": "Final Fantasy Adventure",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Adventure",
+      "date": "1991-06-28",
+      "dev": "Square"
+    },
+    "FinalFantasy4": {
+      "name": "Final Fantasy IV",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IV",
+      "date": "1991-07-19",
+      "dev": "Square",
+      "dnl": "https://store.steampowered.com/app/1173800/",
+      "files": {
+        "key": [
+          "Steam:1173800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1173800"
+        ]
+      }
+    },
+    "FinalFantasy4Easytype": {
+      "name": "Final Fantasy IV Easytype",
+      "date": "1991-11-29",
+      "dev": "Square"
+    },
+    "FinalFantasyLegend3": {
+      "name": "Final Fantasy Legend III",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Legend_III",
+      "date": "1991-12-13",
+      "dev": "Square"
+    },
+    "RomancingSaGa": {
+      "name": "Romancing SaGa",
+      "url": "https://en.wikipedia.org/wiki/Romancing_SaGa",
+      "date": "1992-01-28",
+      "dev": "Square"
+    },
+    "FinalFantasyMysticQuest": {
+      "name": "Final Fantasy Mystic Quest",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Mystic_Quest",
+      "date": "1992-10-05",
+      "dev": "Square"
+    },
+    "FinalFantasy5": {
+      "name": "Final Fantasy V",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_V",
+      "date": "1992-12-06",
+      "dev": "Square"
+    },
+    "HanjukuHero:AaSekaiyoHanjukunare": {
+      "name": "Hanjuku Hero: Aa, Sekaiyo Hanjukunare...!",
+      "url": "https://en.wikipedia.org/wiki/Hanjuku_Hero:_Aa%2C_Sekaiyo_Hanjukunare...%21",
+      "date": "1992-12-19",
+      "dev": "Square"
+    },
+    "SecretOfMana": {
+      "name": "Secret of Mana",
+      "url": "https://en.wikipedia.org/wiki/Secret_of_Mana",
+      "date": "1993-08-06",
+      "dev": "Square",
+      "dnl": "https://store.steampowered.com/app/637670/",
+      "files": {
+        "key": [
+          "Steam:637670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 637670"
+        ]
+      }
+    },
+    "RomancingSaGa2": {
+      "name": "Romancing SaGa 2",
+      "url": "https://en.wikipedia.org/wiki/Romancing_SaGa_2",
+      "date": "1993-12-10",
+      "dev": "Square",
+      "dnl": [
+        "https://store.steampowered.com/app/606370/",
+        "https://www.gog.com/en/game/romancing_saga_2"
+      ],
+      "files": {
+        "key": [
+          "Steam:606370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 606370",
+          "Gog:1759081717",
+          "WinReg:GOG.com/Games/1759081717"
+        ]
+      }
+    },
+    "FinalFantasy1And2": {
+      "name": "Final Fantasy I & II",
+      "date": "1994-02-27",
+      "dev": "Square"
+    },
+    "FinalFantasy6": {
+      "name": "Final Fantasy VI",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VI",
+      "date": "1994-04-02",
+      "dev": "Square"
+    },
+    "LiveALive": {
+      "name": "Live A Live",
+      "url": "https://en.wikipedia.org/wiki/Live_A_Live",
+      "date": "1994-09-02",
+      "dev": "Square",
+      "dnl": "https://store.steampowered.com/app/2014380/",
+      "files": {
+        "key": [
+          "Steam:2014380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2014380"
+        ]
+      }
+    },
+    "ChronoTrigger": {
+      "name": "Chrono Trigger",
+      "url": "https://en.wikipedia.org/wiki/Chrono_Trigger",
+      "date": "1995-03-11",
+      "dev": "Square",
+      "dnl": "https://store.steampowered.com/app/613830/",
+      "files": {
+        "key": [
+          "Steam:613830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 613830"
+        ]
+      }
+    },
+    "TrialsOfMana": {
+      "name": "Trials of Mana",
+      "url": "https://en.wikipedia.org/wiki/Trials_of_Mana",
+      "date": "1995-09-30",
+      "dev": "Square",
+      "dnl": [
+        "https://store.steampowered.com/app/924980/",
+        "https://www.gog.com/en/game/trials_of_mana"
+      ],
+      "files": {
+        "key": [
+          "Steam:924980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 924980",
+          "Gog:1525434144",
+          "WinReg:GOG.com/Games/1525434144"
+        ]
+      }
+    },
+    "SecretOfEvermore": {
+      "name": "Secret of Evermore",
+      "url": "https://en.wikipedia.org/wiki/Secret_of_Evermore",
+      "date": "1995-10-01",
+      "dev": "Square"
+    },
+    "RomancingSaGa3": {
+      "name": "Romancing SaGa 3",
+      "url": "https://en.wikipedia.org/wiki/Romancing_SaGa_3",
+      "date": "1995-11-11",
+      "dev": "Square",
+      "dnl": [
+        "https://store.steampowered.com/app/952540/",
+        "https://www.gog.com/en/game/romancing_saga_3"
+      ],
+      "files": {
+        "key": [
+          "Steam:952540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 952540",
+          "Gog:1771131491",
+          "WinReg:GOG.com/Games/1771131491"
+        ]
+      }
+    },
+    "DynamiTracer": {
+      "name": "Dynami Tracer",
+      "date": "1996-01-27",
+      "dev": "Square"
+    },
+    "KoiWaBalance": {
+      "name": "Koi wa Balance",
+      "date": "1996-01-27",
+      "dev": "Square"
+    },
+    "RadicalDreamers:NusumenaiHoseki": {
+      "name": "Radical Dreamers: Nusumenai Hōseki",
+      "url": "https://en.wikipedia.org/wiki/Radical_Dreamers:_Nusumenai_H%C5%8Dseki",
+      "date": "1996-02-03",
+      "dev": "Square"
+    },
+    "BahamutLagoon": {
+      "name": "Bahamut Lagoon",
+      "url": "https://en.wikipedia.org/wiki/Bahamut_Lagoon",
+      "date": "1996-02-09",
+      "dev": "Square"
+    },
+    "TreasureConflix": {
+      "name": "Treasure Conflix",
+      "date": "1996-02-10",
+      "dev": "Square"
+    },
+    "SuperMarioRPG": {
+      "name": "Super Mario RPG",
+      "url": "https://en.wikipedia.org/wiki/Super_Mario_RPG",
+      "date": "1996-03-09",
+      "dev": "Square"
+    },
+    "TreasureOfRudras": {
+      "name": "Treasure of the Rudras",
+      "date": "1996-04-05",
+      "dev": "Square"
+    },
+    "FinalFantasy7": {
+      "name": "Final Fantasy VII",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VII",
+      "date": "1997-01-31",
+      "dev": "Square",
+      "dnl": [
+        "https://store.steampowered.com/app/3837340/",
+        "https://www.gog.com/en/game/final_fantasy_vii"
+      ],
+      "files": {
+        "key": [
+          "Steam:3837340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3837340",
+          "Gog:1698970154",
+          "WinReg:GOG.com/Games/1698970154"
+        ]
+      }
+    },
+    "FinalFantasyTactics": {
+      "name": "Final Fantasy Tactics",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Tactics",
+      "date": "1997-06-20",
+      "dev": "Square"
+    },
+    "SaGaFrontier": {
+      "name": "SaGa Frontier",
+      "url": "https://en.wikipedia.org/wiki/SaGa_Frontier",
+      "date": "1997-07-11",
+      "dev": "Square"
+    },
+    "FinalFantasy7International": {
+      "name": "Final Fantasy VII International",
+      "date": "1997-10-01",
+      "dev": "Square"
+    },
+    "Einhander": {
+      "name": "Einhänder",
+      "url": "https://en.wikipedia.org/wiki/Einh%C3%A4nder",
+      "date": "1997-11-20",
+      "dev": "Square"
+    },
+    "FrontMissionAlternative": {
+      "name": "Front Mission Alternative",
+      "url": "https://en.wikipedia.org/wiki/Front_Mission_Alternative",
+      "date": "1997-12-18",
+      "dev": "Square"
+    },
+    "ChocobosMysteriousDungeon": {
+      "name": "Chocobo's Mysterious Dungeon",
+      "url": "https://en.wikipedia.org/wiki/Chocobo%27s_Mysterious_Dungeon",
+      "date": "1997-12-23",
+      "dev": "Square"
+    },
+    "Xenogears": {
+      "name": "Xenogears",
+      "url": "https://en.wikipedia.org/wiki/Xenogears",
+      "date": "1998-02-11",
+      "dev": "Square"
+    },
+    "ParasiteEve": {
+      "name": "Parasite Eve",
+      "url": "https://en.wikipedia.org/wiki/Parasite_Eve_(video_game)",
+      "date": "1998-03-29",
+      "dev": "Square"
+    },
+    "FinalFantasy7:1998": {
+      "name": "Final Fantasy VII (Microsoft Windows)",
+      "date": "1998-06-24",
+      "dev": "Square"
+    },
+    "BraveFencerMusashi": {
+      "name": "Brave Fencer Musashi",
+      "url": "https://en.wikipedia.org/wiki/Brave_Fencer_Musashi",
+      "date": "1998-07-26",
+      "dev": "Square"
+    },
+    "AnotherMind": {
+      "name": "Another Mind",
+      "url": "https://en.wikipedia.org/wiki/Another_Mind_(video_game)",
+      "date": "1998-11-12",
+      "dev": "Square"
+    },
+    "ChocobosDungeon2": {
+      "name": "Chocobo's Dungeon 2",
+      "url": "https://en.wikipedia.org/wiki/Chocobo%27s_Dungeon_2",
+      "date": "1998-12-23",
+      "dev": "Square"
+    },
+    "FinalFantasy8": {
+      "name": "Final Fantasy VIII",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VIII",
+      "date": "1999-02-11",
+      "dev": "Square",
+      "dnl": "https://store.steampowered.com/app/39150/",
+      "files": {
+        "key": [
+          "Steam:39150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 39150"
+        ]
+      }
+    },
+    "ChocoboWorld": {
+      "name": "Chocobo World (included with Final Fantasy VIII)",
+      "date": "1999-02-11",
+      "dev": "Square"
+    },
+    "ChocoboRacing": {
+      "name": "Chocobo Racing",
+      "url": "https://en.wikipedia.org/wiki/Chocobo_Racing",
+      "date": "1999-03-18",
+      "dev": "Square"
+    },
+    "SaGaFrontier2": {
+      "name": "SaGa Frontier 2",
+      "url": "https://en.wikipedia.org/wiki/SaGa_Frontier_2",
+      "date": "1999-04-01",
+      "dev": "Square"
+    },
+    "GoGoDigger": {
+      "name": "Go Go Digger (included with SaGa Frontier 2)",
+      "date": "1999-04-01",
+      "dev": "Square"
+    },
+    "RacingLagoon": {
+      "name": "Racing Lagoon",
+      "url": "https://en.wikipedia.org/wiki/Racing_Lagoon",
+      "date": "1999-06-10",
+      "dev": "Square"
+    },
+    "LegendOfMana": {
+      "name": "Legend of Mana",
+      "url": "https://en.wikipedia.org/wiki/Legend_of_Mana",
+      "date": "1999-07-15",
+      "dev": "Square",
+      "dnl": [
+        "https://store.steampowered.com/app/1175830/",
+        "https://www.gog.com/en/game/legend_of_mana"
+      ],
+      "files": {
+        "key": [
+          "Steam:1175830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1175830",
+          "Gog:1868111779",
+          "WinReg:GOG.com/Games/1868111779"
+        ]
+      }
+    },
+    "RingRingLand": {
+      "name": "Ring Ring Land (included with Legend of Mana)",
+      "date": "1999-07-15",
+      "dev": "Square"
+    },
+    "FrontMission3": {
+      "name": "Front Mission 3",
+      "url": "https://en.wikipedia.org/wiki/Front_Mission_3",
+      "date": "1999-09-02",
+      "dev": "Square"
+    },
+    "FinalFantasyAnthology": {
+      "name": "Final Fantasy Anthology",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Anthology",
+      "date": "1999-09-30",
+      "dev": "Square"
+    },
+    "ThreadsOfFate": {
+      "name": "Threads of Fate",
+      "url": "https://en.wikipedia.org/wiki/Threads_of_Fate",
+      "date": "1999-10-14",
+      "dev": "Square"
+    },
+    "ChronoCross": {
+      "name": "Chrono Cross",
+      "url": "https://en.wikipedia.org/wiki/Chrono_Cross",
+      "date": "1999-11-18",
+      "dev": "Square"
+    },
+    "ParasiteEve2": {
+      "name": "Parasite Eve II",
+      "url": "https://en.wikipedia.org/wiki/Parasite_Eve_II",
+      "date": "1999-12-16",
+      "dev": "Square"
+    },
+    "ChocoboCollection": {
+      "name": "Chocobo Collection",
+      "date": "1999-12-22",
+      "dev": "Square"
+    },
+    "FinalFantasy8:2000": {
+      "name": "Final Fantasy VIII (Microsoft Windows)",
+      "date": "2000-01-25",
+      "dev": "Square"
+    },
+    "VagrantStory": {
+      "name": "Vagrant Story",
+      "url": "https://en.wikipedia.org/wiki/Vagrant_Story",
+      "date": "2000-02-10",
+      "dev": "Square"
+    },
+    "AllStarPro-Wrestling": {
+      "name": "All Star Pro-Wrestling",
+      "url": "https://en.wikipedia.org/wiki/All_Star_Pro-Wrestling",
+      "date": "2000-06-08",
+      "dev": "Square"
+    },
+    "FinalFantasy9": {
+      "name": "Final Fantasy IX",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IX",
+      "date": "2000-07-07",
+      "dev": "Square",
+      "dnl": [
+        "https://store.steampowered.com/app/377840/",
+        "https://www.gog.com/en/game/final_fantasy_ix"
+      ],
+      "files": {
+        "key": [
+          "Steam:377840",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 377840",
+          "Gog:1375008492",
+          "WinReg:GOG.com/Games/1375008492"
+        ]
+      }
+    },
+    "GekikuukanProBaseball:AtEndOfCentury1999": {
+      "name": "Gekikuukan Pro Baseball: At the End of the Century 1999",
+      "date": "2000-09-07",
+      "dev": "Square"
+    },
+    "HatarakuChocobo": {
+      "name": "Hataraku Chocobo",
+      "date": "2000-09-21",
+      "dev": "Square"
+    },
+    "FinalFantasy:2000": {
+      "name": "Final Fantasy (WonderSwan Color)",
+      "date": "2000-12-09",
+      "dev": "Square"
+    },
+    "WildCard": {
+      "name": "Wild Card",
+      "url": "https://en.wikipedia.org/wiki/Wild_Card_(video_game)",
+      "date": "2001-03-29",
+      "dev": "Square"
+    },
+    "FinalFantasy2:2001": {
+      "name": "Final Fantasy II (WonderSwan Color)",
+      "date": "2001-05-03",
+      "dev": "Square"
+    },
+    "BlueWingBlitz": {
+      "name": "Blue Wing Blitz",
+      "url": "https://en.wikipedia.org/wiki/Blue_Wing_Blitz",
+      "date": "2001-07-05",
+      "dev": "Square"
+    },
+    "FinalFantasy10": {
+      "name": "Final Fantasy X",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_X",
+      "date": "2001-07-19",
+      "dev": "Square"
+    },
+    "AllStarPro-Wrestling2": {
+      "name": "All Star Pro-Wrestling II",
+      "date": "2001-11-22",
+      "dev": "Square"
+    },
+    "RomancingSaGa:2001": {
+      "name": "Romancing SaGa (WonderSwan Color)",
+      "url": "https://en.wikipedia.org/wiki/Romancing_SaGa",
+      "date": "2001-12-20",
+      "dev": "Square"
+    },
+    "FinalFantasy10International": {
+      "name": "Final Fantasy X International",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_X_International",
+      "date": "2002-01-31",
+      "dev": "Square"
+    },
+    "KingdomHearts": {
+      "name": "Kingdom Hearts",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_(video_game)",
+      "date": "2002-03-28",
+      "dev": "Square"
+    },
+    "NeichibeikanProfessionalBaseballFinalLeague": {
+      "name": "Neichibeikan Professional Baseball Final League",
+      "date": "2002-04-25",
+      "dev": "Square"
+    },
+    "FinalFantasy11": {
+      "name": "Final Fantasy XI",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XI",
+      "date": "2002-05-16",
+      "dev": "Square"
+    },
+    "WorldFantasista": {
+      "name": "World Fantasista",
+      "date": "2002-06-06",
+      "dev": "Square"
+    },
+    "FinalFantasy:2002": {
+      "name": "Final Fantasy (PlayStation)",
+      "date": "2002-10-31",
+      "dev": "Square"
+    },
+    "FinalFantasy2:2002": {
+      "name": "Final Fantasy II (PlayStation)",
+      "date": "2002-10-31",
+      "dev": "Square"
+    },
+    "FinalFantasy11:2002": {
+      "name": "Final Fantasy XI (Microsoft Windows)",
+      "date": "2002-11-07",
+      "dev": "Square"
+    },
+    "ChocoboLand:AGameOfDice": {
+      "name": "Chocobo Land: A Game of Dice",
+      "date": "2002-12-13",
+      "dev": "Square"
+    },
+    "UnlimitedSaga": {
+      "name": "Unlimited Saga",
+      "url": "https://en.wikipedia.org/wiki/Unlimited_Saga",
+      "date": "2002-12-19",
+      "dev": "Square"
+    },
+    "FinalFantasyTacticsAdvance": {
+      "name": "Final Fantasy Tactics Advance",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Tactics_Advance",
+      "date": "2003-02-14",
+      "dev": "Square"
+    },
+    "HanjukuHeroTai3D": {
+      "name": "Hanjuku Hero Tai 3D",
+      "date": "2003-06-26",
+      "dev": "Square Enix"
+    },
+    "AllStarPro-Wrestling3": {
+      "name": "All Star Pro-Wrestling III",
+      "url": "https://en.wikipedia.org/wiki/All_Star_Pro-Wrestling_III",
+      "date": "2003-08-07",
+      "dev": "Square Enix"
+    },
+    "FinalFantasyCrystalChronicles": {
+      "name": "Final Fantasy Crystal Chronicles",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Crystal_Chronicles_(video_game)",
+      "date": "2003-08-08",
+      "dev": "Square Enix"
+    },
+    "FrontMission": {
+      "name": "Front Mission",
+      "url": "https://en.wikipedia.org/wiki/Front_Mission_(video_game)",
+      "date": "2003-10-23",
+      "dev": "Square Enix"
+    },
+    "FrontMission4": {
+      "name": "Front Mission 4",
+      "url": "https://en.wikipedia.org/wiki/Front_Mission_4",
+      "date": "2003-12-18",
+      "dev": "Square Enix"
+    },
+    "KingdomHearts:ChainOfMemories": {
+      "name": "Kingdom Hearts: Chain of Memories",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts:_Chain_of_Memories",
+      "date": "2004-11-11",
+      "dev": "Square Enix"
+    },
+    "DragonQuestAndFinalFantasyInItadakiStreetSpecial": {
+      "name": "Dragon Quest & Final Fantasy in Itadaki Street Special",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Quest_%26_Final_Fantasy_in_Itadaki_Street_Special",
+      "date": "2004-12-22",
+      "dev": "Square Enix"
+    },
+    "Musashi:SamuraiLegend": {
+      "name": "Musashi: Samurai Legend",
+      "url": "https://en.wikipedia.org/wiki/Musashi:_Samurai_Legend",
+      "date": "2005-03-15",
+      "dev": "Square Enix"
+    },
+    "RomancingSaGa:2005": {
+      "name": "Romancing SaGa (PlayStation 2)",
+      "url": "https://en.wikipedia.org/wiki/Romancing_SaGa",
+      "date": "2005-04-21",
+      "dev": "Square Enix"
+    },
+    "FrontMission:Online": {
+      "name": "Front Mission: Online",
+      "url": "https://en.wikipedia.org/wiki/Front_Mission:_Online",
+      "date": "2005-05-12",
+      "dev": "Square Enix"
+    },
+    "HanjukuHero4:7-JinHanjukuHero": {
+      "name": "Hanjuku Hero 4: 7-Jin no Hanjuku Hero",
+      "date": "2005-05-26",
+      "dev": "Square Enix"
+    },
+    "CodeAgeCommanders": {
+      "name": "Code Age Commanders",
+      "url": "https://en.wikipedia.org/wiki/Code_Age_Commanders",
+      "date": "2005-10-13",
+      "dev": "Square Enix"
+    },
+    "KingdomHearts2": {
+      "name": "Kingdom Hearts II",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_II",
+      "date": "2005-12-22",
+      "dev": "Square Enix"
+    },
+    "FrontMission5:ScarsOfWar": {
+      "name": "Front Mission 5: Scars of the War",
+      "url": "https://en.wikipedia.org/wiki/Front_Mission_5:_Scars_of_the_War",
+      "date": "2005-12-29",
+      "dev": "Square Enix"
+    },
+    "DirgeOfCerberus:FinalFantasy7": {
+      "name": "Dirge of Cerberus: Final Fantasy VII",
+      "url": "https://en.wikipedia.org/wiki/Dirge_of_Cerberus:_Final_Fantasy_VII",
+      "date": "2006-01-26",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy12": {
+      "name": "Final Fantasy XII",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XII",
+      "date": "2006-03-16",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy11:2006": {
+      "name": "Final Fantasy XI (Xbox 360)",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XI",
+      "date": "2006-04-18",
+      "dev": "Square Enix"
+    },
+    "MarioHoops3-on-3": {
+      "name": "Mario Hoops 3-on-3",
+      "url": "https://en.wikipedia.org/wiki/Mario_Hoops_3-on-3",
+      "date": "2006-07-27",
+      "dev": "Square Enix"
+    },
+    "DawnOfMana": {
+      "name": "Dawn of Mana",
+      "url": "https://en.wikipedia.org/wiki/Dawn_of_Mana",
+      "date": "2006-12-21",
+      "dev": "Square Enix"
+    },
+    "KingdomHearts2FinalMix": {
+      "name": "Kingdom Hearts II Final Mix+",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_II_Final_Mix%2B",
+      "date": "2007-03-29",
+      "dev": "Square Enix"
+    },
+    "FinalFantasyTactics:WarOfLions": {
+      "name": "Final Fantasy Tactics: The War of the Lions",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Tactics:_The_War_of_the_Lions",
+      "date": "2007-05-10",
+      "dev": "Square Enix"
+    },
+    "WorldEndsWithYou": {
+      "name": "The World Ends with You",
+      "url": "https://en.wikipedia.org/wiki/The_World_Ends_with_You",
+      "date": "2007-07-27",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy12InternationalZodiacJobSystem": {
+      "name": "Final Fantasy XII International Zodiac Job System",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XII_International_Zodiac_Job_System",
+      "date": "2007-08-09",
+      "dev": "Square Enix"
+    },
+    "FinalFantasyCrystalChronicles:RingOfFates": {
+      "name": "Final Fantasy Crystal Chronicles: Ring of Fates",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Crystal_Chronicles:_Ring_of_Fates",
+      "date": "2007-08-23",
+      "dev": "Square Enix"
+    },
+    "CrisisCore:FinalFantasy7": {
+      "name": "Crisis Core: Final Fantasy VII",
+      "url": "https://en.wikipedia.org/wiki/Crisis_Core:_Final_Fantasy_VII",
+      "date": "2007-09-13",
+      "dev": "Square Enix"
+    },
+    "FinalFantasyTacticsA2:GrimoireOfRift": {
+      "name": "Final Fantasy Tactics A2: Grimoire of the Rift",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Tactics_A2:_Grimoire_of_the_Rift",
+      "date": "2007-10-25",
+      "dev": "Square Enix"
+    },
+    "YosuminDS": {
+      "name": "Yosumin DS",
+      "url": "https://en.wikipedia.org/wiki/Yosumin_DS",
+      "date": "2007-11-08",
+      "dev": "Square Enix"
+    },
+    "FinalFantasyCrystalChronicles:MyLifeAsAKing": {
+      "name": "Final Fantasy Crystal Chronicles: My Life as a King",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Crystal_Chronicles:_My_Life_as_a_King",
+      "date": "2008-03-25",
+      "dev": "Square Enix"
+    },
+    "SoulEater:MonotonePrincess": {
+      "name": "Soul Eater: Monotone Princess",
+      "url": "https://en.wikipedia.org/wiki/Soul_Eater:_Monotone_Princess",
+      "date": "2008-09-25",
+      "dev": "Square Enix"
+    },
+    "SnoopyDS:LetsGoMeetSnoopyAndHisFriends": {
+      "name": "Snoopy DS: Let's Go Meet Snoopy and His Friends!",
+      "url": "https://en.wikipedia.org/wiki/Snoopy_DS:_Let%27s_Go_Meet_Snoopy_and_His_Friends%21",
+      "date": "2008-10-09",
+      "dev": "Square Enix"
+    },
+    "PingusWonderfulCarnival": {
+      "name": "Pingu's Wonderful Carnival!",
+      "date": "2008-11-06",
+      "dev": "Square Enix"
+    },
+    "LastRemnant": {
+      "name": "The Last Remnant",
+      "url": "https://en.wikipedia.org/wiki/The_Last_Remnant",
+      "date": "2008-11-20",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/23310/",
+      "files": {
+        "key": [
+          "Steam:23310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 23310"
+        ]
+      }
+    },
+    "DissidiaFinalFantasy": {
+      "name": "Dissidia Final Fantasy",
+      "url": "https://en.wikipedia.org/wiki/Dissidia_Final_Fantasy",
+      "date": "2008-12-18",
+      "dev": "Square Enix"
+    },
+    "CrystalDefenders": {
+      "name": "Crystal Defenders",
+      "url": "https://en.wikipedia.org/wiki/Crystal_Defenders",
+      "date": "2009-01-27",
+      "dev": "Square Enix"
+    },
+    "FinalFantasyCrystalChronicles:EchoesOfTime": {
+      "name": "Final Fantasy Crystal Chronicles: Echoes of Time",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Crystal_Chronicles:_Echoes_of_Time",
+      "date": "2009-01-29",
+      "dev": "Square Enix"
+    },
+    "Kuroshitsuji:PhantomAndGhost": {
+      "name": "Kuroshitsuji: Phantom & Ghost",
+      "date": "2009-03-19",
+      "dev": "Square Enix"
+    },
+    "FinalFantasyCrystalChronicles:MyLifeAsADarklord": {
+      "name": "Final Fantasy Crystal Chronicles: My Life as a Darklord",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Crystal_Chronicles:_My_Life_as_a_Darklord",
+      "date": "2009-06-30",
+      "dev": "Square Enix"
+    },
+    "LordOfVermilion2": {
+      "name": "Lord of Vermilion II",
+      "url": "https://en.wikipedia.org/wiki/Lord_of_Vermilion",
+      "date": "2009-09-30",
+      "dev": "Square Enix"
+    },
+    "Dissidia:FinalFantasyUniversalTuning": {
+      "name": "Dissidia: Final Fantasy Universal Tuning",
+      "date": "2009-11-01",
+      "dev": "Square Enix"
+    },
+    "FinalFantasyCrystalChronicles:CrystalBearers": {
+      "name": "Final Fantasy Crystal Chronicles: The Crystal Bearers",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Crystal_Chronicles:_The_Crystal_Bearers",
+      "date": "2009-11-12",
+      "dev": "Square Enix"
+    },
+    "Gyromancer": {
+      "name": "Gyromancer",
+      "url": "https://en.wikipedia.org/wiki/Gyromancer",
+      "date": "2009-11-18",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/23380/",
+      "files": {
+        "key": [
+          "Steam:23380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 23380"
+        ]
+      }
+    },
+    "FinalFantasy13": {
+      "name": "Final Fantasy XIII",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XIII",
+      "date": "2009-12-17",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/292120/",
+      "files": {
+        "key": [
+          "Steam:292120",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 292120"
+        ]
+      }
+    },
+    "KingdomHeartsBirthBySleep": {
+      "name": "Kingdom Hearts Birth by Sleep",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_Birth_by_Sleep",
+      "date": "2010-01-09",
+      "dev": "Square Enix"
+    },
+    "TalesOfBearsworthManor": {
+      "name": "The Tales of Bearsworth Manor",
+      "url": "https://en.wikipedia.org/wiki/The_Tales_of_Bearsworth_Manor",
+      "date": "2010-06-21",
+      "dev": "Square Enix"
+    },
+    "DenshaDeGoTokubetsu-hen:FukkatsuShouwaYamatesen": {
+      "name": "Densha de Go! Tokubetsu-hen: Fukkatsu Shouwa no Yamatesen",
+      "url": "https://en.wikipedia.org/wiki/Densha_de_Go%21",
+      "date": "2010-07-22",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy14": {
+      "name": "Final Fantasy XIV",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XIV_(2010_video_game)",
+      "date": "2010-09-22",
+      "dev": "Square Enix"
+    },
+    "TacticsOgre:LetUsClingTogether": {
+      "name": "Tactics Ogre: Let Us Cling Together",
+      "url": "https://en.wikipedia.org/wiki/Tactics_Ogre:_Let_Us_Cling_Together_(2010_video_game)",
+      "date": "2010-11-11",
+      "dev": "Square Enix"
+    },
+    "MarioSportsMix": {
+      "name": "Mario Sports Mix",
+      "url": "https://en.wikipedia.org/wiki/Mario_Sports_Mix",
+      "date": "2010-11-25",
+      "dev": "Square Enix"
+    },
+    "X3rdBirthday": {
+      "name": "The 3rd Birthday",
+      "url": "https://en.wikipedia.org/wiki/The_3rd_Birthday",
+      "date": "2010-12-22",
+      "dev": "Square Enix"
+    },
+    "KingdomHeartsBirthBySleepFinalMix": {
+      "name": "Kingdom Hearts Birth by Sleep Final Mix",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_Birth_by_Sleep_Final_Mix",
+      "date": "2011-01-20",
+      "dev": "Square Enix"
+    },
+    "Dissidia012FinalFantasy": {
+      "name": "Dissidia 012 Final Fantasy",
+      "url": "https://en.wikipedia.org/wiki/Dissidia_012_Final_Fantasy",
+      "date": "2011-03-03",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy4:CompleteCollection": {
+      "name": "Final Fantasy IV: The Complete Collection",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IV:_The_Complete_Collection",
+      "date": "2011-03-24",
+      "dev": "Square Enix"
+    },
+    "IkenieYoru": {
+      "name": "Ikenie no Yoru",
+      "url": "https://en.wikipedia.org/wiki/Ikenie_no_Yoru",
+      "date": "2011-03-24",
+      "dev": "Square Enix"
+    },
+    "FinalFantasyType-0": {
+      "name": "Final Fantasy Type-0",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Type-0",
+      "date": "2011-10-27",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy13-2": {
+      "name": "Final Fantasy XIII-2",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XIII-2",
+      "date": "2011-12-15",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/292140/",
+      "files": {
+        "key": [
+          "Steam:292140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 292140"
+        ]
+      }
+    },
+    "KingdomHearts3D:DreamDropDistance": {
+      "name": "Kingdom Hearts 3D: Dream Drop Distance",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_3D:_Dream_Drop_Distance",
+      "date": "2012-03-29",
+      "dev": "Square Enix"
+    },
+    "DragonQuest10": {
+      "name": "Dragon Quest X",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Quest_X",
+      "date": "2012-08-02",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy7:2012": {
+      "name": "Final Fantasy VII (Windows)",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VII",
+      "date": "2012-08-14",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy3:2012": {
+      "name": "Final Fantasy III (PlayStation Portable)",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_III_(2006_video_game)",
+      "date": "2012-09-20",
+      "dev": "Square Enix"
+    },
+    "KingdomHeartsHD15Remix": {
+      "name": "Kingdom Hearts HD 1.5 Remix",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_HD_1.5_Remix",
+      "date": "2013-03-14",
+      "dev": "Square Enix"
+    },
+    "DiffusionMillionArthur": {
+      "name": "Diffusion Million Arthur",
+      "url": "https://en.wikipedia.org/wiki/Diffusion_Million_Arthur",
+      "date": "2013-04-25",
+      "dev": "Square Enix"
+    },
+    "KingdomHeartsChi": {
+      "name": "Kingdom Hearts χ",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_%CF%87",
+      "date": "2013-07-18",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy14:ARealmReborn": {
+      "name": "Final Fantasy XIV: A Realm Reborn",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XIV:_A_Realm_Reborn",
+      "date": "2013-08-27",
+      "dev": "Square Enix"
+    },
+    "LightningReturns:FinalFantasy13": {
+      "name": "Lightning Returns: Final Fantasy XIII",
+      "url": "https://en.wikipedia.org/wiki/Lightning_Returns:_Final_Fantasy_XIII",
+      "date": "2013-11-21",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/345350/",
+      "files": {
+        "key": [
+          "Steam:345350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 345350"
+        ]
+      }
+    },
+    "FinalFantasy10-10-2HDRemaster": {
+      "name": "Final Fantasy X/X-2 HD Remaster",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_X/X-2_HD_Remaster",
+      "date": "2013-12-26",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/359870/",
+      "files": {
+        "key": [
+          "Steam:359870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 359870"
+        ]
+      }
+    },
+    "PuzzleAndDragonsBattleTournament": {
+      "name": "Puzzle & Dragons Battle Tournament",
+      "url": "https://en.wikipedia.org/wiki/Puzzle_%26_Dragons_Battle_Tournament",
+      "date": "2014-04-24",
+      "dev": "Square Enix"
+    },
+    "KingdomHeartsHD25Remix": {
+      "name": "Kingdom Hearts HD 2.5 Remix",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_HD_2.5_Remix",
+      "date": "2014-10-02",
+      "dev": "Square Enix"
+    },
+    "DeadmansCross": {
+      "name": "Deadman's Cross",
+      "url": "https://en.wikipedia.org/wiki/Deadman%27s_Cross",
+      "date": "2014-11-28",
+      "dev": "Square Enix"
+    },
+    "FinalFantasyType-0HD": {
+      "name": "Final Fantasy Type-0 HD",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Type-0_HD",
+      "date": "2015-03-19",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/340170/",
+      "files": {
+        "key": [
+          "Steam:340170",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 340170"
+        ]
+      }
+    },
+    "ImperialSaGa": {
+      "name": "Imperial SaGa",
+      "url": "https://en.wikipedia.org/wiki/Imperial_SaGa",
+      "date": "2015-06-18",
+      "dev": "Square Enix"
+    },
+    "Figureheads": {
+      "name": "Figureheads",
+      "date": "2015-07-08",
+      "dev": "Square Enix"
+    },
+    "DragonQuest8": {
+      "name": "Dragon Quest VIII",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Quest_VIII",
+      "date": "2015-08-27",
+      "dev": "Square Enix"
+    },
+    "SchoolOfRagnarok": {
+      "name": "School of Ragnarok",
+      "date": "2015-08-27",
+      "dev": "Square Enix"
+    },
+    "DragonQuestBuilders": {
+      "name": "Dragon Quest Builders",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Quest_Builders",
+      "date": "2016-01-28",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/2436570/",
+      "files": {
+        "key": [
+          "Steam:2436570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2436570"
+        ]
+      }
+    },
+    "RomancingSaGa2:2016": {
+      "name": "Romancing SaGa 2 (PlayStation Vita)",
+      "url": "https://en.wikipedia.org/wiki/Romancing_SaGa_2",
+      "date": "2016-03-24",
+      "dev": "Square Enix"
+    },
+    "MobiusFinalFantasy": {
+      "name": "Mobius Final Fantasy",
+      "url": "https://en.wikipedia.org/wiki/Mobius_Final_Fantasy",
+      "date": "2016-11-01",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy15": {
+      "name": "Final Fantasy XV",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XV",
+      "date": "2016-11-29",
+      "dev": "Luminous Productions"
+    },
+    "SaGa:ScarletGrace": {
+      "name": "SaGa: Scarlet Grace",
+      "url": "https://en.wikipedia.org/wiki/SaGa:_Scarlet_Grace",
+      "date": "2016-12-15",
+      "dev": "Square Enix"
+    },
+    "KingdomHeartsHD28FinalChapterPrologue": {
+      "name": "Kingdom Hearts HD 2.8 Final Chapter Prologue",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_HD_2.8_Final_Chapter_Prologue",
+      "date": "2017-01-12",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/2552440/",
+      "files": {
+        "key": [
+          "Steam:2552440",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2552440"
+        ]
+      }
+    },
+    "FinalFantasy12:ZodiacAge": {
+      "name": "Final Fantasy XII: The Zodiac Age",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XII",
+      "date": "2017-07-11",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/595520/",
+      "files": {
+        "key": [
+          "Steam:595520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 595520"
+        ]
+      }
+    },
+    "DragonQuest11": {
+      "name": "Dragon Quest XI",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Quest_XI",
+      "date": "2017-07-29",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy9:2017": {
+      "name": "Final Fantasy IX (PlayStation 4)",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_IX",
+      "date": "2017-09-19",
+      "dev": "Square Enix"
+    },
+    "MillionArthurArcanaBlood": {
+      "name": "Million Arthur Arcana Blood",
+      "date": "2017-11-21",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/989550/",
+      "files": {
+        "key": [
+          "Steam:989550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 989550"
+        ]
+      }
+    },
+    "MonsterOfDeep:FinalFantasy15": {
+      "name": "Monster of the Deep: Final Fantasy XV",
+      "url": "https://en.wikipedia.org/wiki/Monster_of_the_Deep:_Final_Fantasy_XV",
+      "date": "2017-11-21",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy15:PocketEdition": {
+      "name": "Final Fantasy XV: Pocket Edition",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XV:_Pocket_Edition",
+      "date": "2018-06-06",
+      "dev": "Square Enix"
+    },
+    "WorldEndsWithYou:FinalRemix": {
+      "name": "The World Ends with You: Final Remix",
+      "date": "2018-09-27",
+      "dev": "Square Enix"
+    },
+    "StarwingParadox": {
+      "name": "Starwing Paradox",
+      "url": "https://en.wikipedia.org/wiki/Starwing_Paradox",
+      "date": "2018-11-21",
+      "dev": "Square Enix"
+    },
+    "DragonQuestBuilders2": {
+      "name": "Dragon Quest Builders 2",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Quest_Builders_2",
+      "date": "2018-12-20",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/1072420/",
+      "files": {
+        "key": [
+          "Steam:1072420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1072420"
+        ]
+      }
+    },
+    "KingdomHearts3": {
+      "name": "Kingdom Hearts III",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts_III",
+      "date": "2019-01-25",
+      "dev": "Square Enix"
+    },
+    "ChocobosMysteryDungeonEveryBuddy": {
+      "name": "Chocobo's Mystery Dungeon Every Buddy!",
+      "url": "https://en.wikipedia.org/wiki/Chocobo%E2%80%99s_Mystery_Dungeon_Every_Buddy%21",
+      "date": "2019-03-20",
+      "dev": "Square Enix"
+    },
+    "DragonQuest11S": {
+      "name": "Dragon Quest XI S",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Quest_XI_S",
+      "date": "2019-09-27",
+      "dev": "Square Enix"
+    },
+    "ImperialSaGa:Eclipse": {
+      "name": "Imperial SaGa: Eclipse",
+      "date": "2019-10-31",
+      "dev": "Square Enix"
+    },
+    "RomancingSaGa3:2019": {
+      "name": "Romancing SaGa 3 (Windows)",
+      "url": "https://en.wikipedia.org/wiki/Romancing_SaGa_3",
+      "date": "2019-11-11",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy7Remake": {
+      "name": "Final Fantasy VII Remake",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VII_Remake",
+      "date": "2020-04-10",
+      "dev": "Square Enix"
+    },
+    "KingdomHearts:MelodyOfMemory": {
+      "name": "Kingdom Hearts: Melody of Memory",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Hearts:_Melody_of_Memory",
+      "date": "2020-11-13",
+      "dev": "Square Enix"
+    },
+    "CollectionOfSaGa:FinalFantasyLegend": {
+      "name": "Collection of SaGa: Final Fantasy Legend",
+      "date": "2020-12-15",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/1642620/",
+      "files": {
+        "key": [
+          "Steam:1642620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1642620"
+        ]
+      }
+    },
+    "Neo:WorldEndsWithYou": {
+      "name": "Neo: The World Ends with You",
+      "url": "https://en.wikipedia.org/wiki/Neo:_The_World_Ends_with_You",
+      "date": "2021-07-27",
+      "dev": "Square Enix",
+      "dnl": [
+        "https://store.steampowered.com/app/1647550/",
+        "https://www.gog.com/en/game/neo_the_world_ends_with_you"
+      ],
+      "files": {
+        "key": [
+          "Steam:1647550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1647550",
+          "Gog:2118525628",
+          "WinReg:GOG.com/Games/2118525628"
+        ]
+      }
+    },
+    "ActraiserRenaissance": {
+      "name": "Actraiser Renaissance",
+      "url": "https://en.wikipedia.org/wiki/Actraiser_Renaissance",
+      "date": "2021-09-23",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/1393370/",
+      "files": {
+        "key": [
+          "Steam:1393370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1393370"
+        ]
+      }
+    },
+    "Forspoken": {
+      "name": "Forspoken",
+      "url": "https://en.wikipedia.org/wiki/Forspoken",
+      "date": "2023-01-24",
+      "dev": "Luminous Productions",
+      "dnl": "https://store.steampowered.com/app/1680880/",
+      "files": {
+        "key": [
+          "Steam:1680880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1680880"
+        ]
+      }
+    },
+    "SquareEnixAITechPreview:PortopiaSerialMurderCase": {
+      "name": "Square Enix AI Tech Preview: The Portopia Serial Murder Case",
+      "date": "2023-04-24",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy16": {
+      "name": "Final Fantasy XVI",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_XVI",
+      "date": "2023-06-22",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/2515020/",
+      "files": {
+        "key": [
+          "Steam:2515020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2515020"
+        ]
+      }
+    },
+    "KetsugouDanshi:ElementsWithEmotions": {
+      "name": "Ketsugou Danshi: Elements with Emotions",
+      "date": "2023-06-29",
+      "dev": "Square Enix"
+    },
+    "FinalFantasy7Rebirth": {
+      "name": "Final Fantasy VII Rebirth",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_VII_Rebirth",
+      "date": "2024-02-29",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/2909400/",
+      "files": {
+        "key": [
+          "Steam:2909400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2909400"
+        ]
+      }
+    },
+    "SaGa:EmeraldBeyond": {
+      "name": "SaGa: Emerald Beyond",
+      "url": "https://en.wikipedia.org/wiki/SaGa:_Emerald_Beyond",
+      "date": "2024-04-25",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/2085000/",
+      "files": {
+        "key": [
+          "Steam:2085000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2085000"
+        ]
+      }
+    },
+    "Emberstoria": {
+      "name": "Emberstoria",
+      "date": "2024-11-27",
+      "dev": "Square Enix"
+    },
+    "FinalFantasyTactics:IvaliceChronicles": {
+      "name": "Final Fantasy Tactics: The Ivalice Chronicles",
+      "url": "https://en.wikipedia.org/wiki/Final_Fantasy_Tactics",
+      "date": "2025-09-30",
+      "dev": "Square Enix",
+      "dnl": "https://store.steampowered.com/app/1004640/",
+      "files": {
+        "key": [
+          "Steam:1004640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1004640"
+        ]
+      }
+    }
+  }
+}

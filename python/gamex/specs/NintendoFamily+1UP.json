@@ -1,0 +1,69 @@
+﻿{
+  "id": "Nintendo+1UP",
+  "url": "https://en.wikipedia.org/wiki/1-UP_Studio",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Nintendo.NintendoArchive, GameX.Nintendo"
+    },
+    "MV": {
+      "name": "Magical Vacation",
+      "url": "https://en.wikipedia.org/wiki/Magical_Vacation",
+      "date": "2001-12-07",
+      "form": "Console"
+    },
+    "SoM": {
+      "name": "Sword of Mana",
+      "url": "https://en.wikipedia.org/wiki/Sword_of_Mana",
+      "date": "2003-08-29",
+      "form": "Console"
+    },
+    "Mother3": {
+      "name": "Mother 3",
+      "url": "https://en.wikipedia.org/wiki/Mother_3",
+      "date": "2006-04-20",
+      "form": "Console"
+    },
+    "MS": {
+      "name": "Magical Starsign",
+      "url": "https://en.wikipedia.org/wiki/Magical_Starsign",
+      "date": "2006-06-22",
+      "form": "Console"
+    },
+    "HoM": {
+      "name": "Heroes of Mana",
+      "url": "https://en.wikipedia.org/wiki/Heroes_of_Mana",
+      "date": "2007-03-08",
+      "form": "Console"
+    },
+    "BDP": {
+      "name": "Blue Dragon Plus",
+      "url": "https://en.wikipedia.org/wiki/Blue_Dragon_Plus",
+      "date": "2008-09-04",
+      "form": "Console"
+    },
+    "PL:LL": {
+      "name": "Professor Layton's London Life",
+      "url": "https://en.wikipedia.org/wiki/Professor_Layton%27s_London_Life",
+      "date": "2009-11-26",
+      "form": "Console"
+    },
+    "AKT": {
+      "name": "A Kappa's Trail",
+      "url": "https://en.wikipedia.org/wiki/A_Kappa%27s_Trail",
+      "date": "2009-12-09",
+      "form": "Console"
+    },
+    "Livly": {
+      "name": "Livly Garden",
+      "url": "https://www.mobygames.com/game/173179/livly-garden/",
+      "date": "2010-01-28",
+      "form": "Console"
+    },
+    "FL": {
+      "name": "Fantasy Life",
+      "url": "https://en.wikipedia.org/wiki/Fantasy_Life",
+      "date": "2012-12-27",
+      "form": "Console"
+    }
+  }
+}

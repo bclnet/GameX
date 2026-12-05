@@ -1,0 +1,261 @@
+﻿{
+  "id": "Maxis",
+  "name": "Maxis",
+  "studio": "Maxis",
+  "description": "Maxis games. SimCity (2013) uses GlassBox and RenderWare. The Sims uses a dimetric engine, and The Sims 2 is full 3D. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "1987", "event": "Founded by Will Wright and Jeff Braun"},
+    {"date": "1996", "event": "Acquires Cinematronics and renames it Maxis South"},
+    {"date": "1997-07-28", "event": "EA completes the acquisition. EA is too large, so the id stays Maxis"},
+    {"date": "2000", "event": "Maxis South in Austin is closed"},
+    {"date": "2004", "event": "The Walnut Creek studio is closed"},
+    {"date": "2014", "event": "EA dissolves the Maxis group at EA Salt Lake"},
+    {"date": "2015", "event": "The Emeryville studio is closed"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Maxis",
+  "samples": [
+    "MaxisFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Maxis.MaxisArchive, GameX.Maxis"
+    },
+    "SkyChase": {
+      "name": "SkyChase",
+      "url": "https://en.wikipedia.org/wiki/SkyChase",
+      "date": "1988-01-01",
+      "dev": "Maxis"
+    },
+    "SimCity": {
+      "name": "SimCity",
+      "url": "https://en.wikipedia.org/wiki/SimCity_(1989_video_game)",
+      "date": "1989-02-01",
+      "dev": "Maxis"
+    },
+    "SimEarth": {
+      "name": "SimEarth: The Living Planet",
+      "url": "https://en.wikipedia.org/wiki/SimEarth",
+      "date": "1990-01-01",
+      "dev": "Maxis"
+    },
+    "RoboSport": {
+      "name": "RoboSport",
+      "url": "https://en.wikipedia.org/wiki/RoboSport",
+      "date": "1991-01-01",
+      "dev": "Maxis"
+    },
+    "SimAnt": {
+      "name": "SimAnt",
+      "url": "https://en.wikipedia.org/wiki/SimAnt",
+      "date": "1991-01-01",
+      "dev": "Maxis"
+    },
+    "Mysterium": {
+      "name": "Mysterium",
+      "url": "https://en.wikipedia.org/wiki/Mysterium_(video_game)",
+      "date": "1991-07-01",
+      "dev": "Maxis"
+    },
+    "SimLife": {
+      "name": "SimLife",
+      "url": "https://en.wikipedia.org/wiki/SimLife",
+      "date": "1992-01-01",
+      "dev": "Maxis"
+    },
+    "SimFarm": {
+      "name": "SimFarm",
+      "url": "https://en.wikipedia.org/wiki/SimFarm",
+      "date": "1993-01-01",
+      "dev": "Maxis"
+    },
+    "Unnatural": {
+      "name": "Unnatural Selection",
+      "url": "https://en.wikipedia.org/wiki/Unnatural_Selection_(video_game)",
+      "date": "1993-01-01",
+      "dev": "Maxis"
+    },
+    "SimCity2000": {
+      "name": "SimCity 2000",
+      "url": "https://en.wikipedia.org/wiki/SimCity_2000",
+      "date": "1993-12-01",
+      "dev": "Maxis"
+    },
+    "SimTown": {
+      "name": "SimTown",
+      "url": "https://en.wikipedia.org/wiki/SimTown",
+      "date": "1995-01-01",
+      "dev": "Maxis"
+    },
+    "SimTunes": {
+      "name": "SimTunes",
+      "url": "https://en.wikipedia.org/wiki/SimTunes",
+      "date": "1996-01-01",
+      "dev": "Maxis"
+    },
+    "FT2": {
+      "name": "Full Tilt! 2 Pinball",
+      "url": "https://www.mobygames.com/game/903/full-tilt-2-pinball/",
+      "date": "1996-01-01",
+      "dev": "Maxis"
+    },
+    "SC2000:NE": {
+      "name": "SimCity 2000: Network Edition",
+      "url": "https://www.mobygames.com/game/24355/simcity-2000-network-edition/",
+      "date": "1996-06-26",
+      "dev": "Maxis"
+    },
+    "SimPark": {
+      "name": "SimPark",
+      "url": "https://en.wikipedia.org/wiki/SimPark",
+      "date": "1996-10-31",
+      "dev": "Maxis"
+    },
+    "SimCopter": {
+      "name": "SimCopter",
+      "url": "https://en.wikipedia.org/wiki/SimCopter",
+      "date": "1996-11-20",
+      "dev": "Maxis"
+    },
+    "Fathom": {
+      "name": "Fathom: The Game of Tiles",
+      "url": "https://www.mobygames.com/game/19563/fathom-the-game-of-tiles/",
+      "date": "1997-01-01",
+      "dev": "Maxis"
+    },
+    "MarbleDrop": {
+      "name": "Marble Drop",
+      "url": "https://en.wikipedia.org/wiki/Marble_Drop",
+      "date": "1997-02-28",
+      "dev": "Maxis South"
+    },
+    "Streets": {
+      "name": "Streets of SimCity",
+      "url": "https://en.wikipedia.org/wiki/Streets_of_SimCity",
+      "date": "1997-11-04",
+      "dev": "Maxis"
+    },
+    "SimSafari": {
+      "name": "SimSafari",
+      "url": "https://en.wikipedia.org/wiki/SimSafari",
+      "date": "1998-03-19",
+      "dev": "Maxis"
+    },
+    "SimCity3000": {
+      "name": "SimCity 3000",
+      "url": "https://en.wikipedia.org/wiki/SimCity_3000",
+      "date": "1999-02-01",
+      "dev": "Maxis"
+    },
+    "Sims": {
+      "name": "The Sims",
+      "url": "https://en.wikipedia.org/wiki/The_Sims_(video_game)",
+      "date": "2000-02-04",
+      "dev": "Maxis"
+    },
+    "SC3000:U": {
+      "name": "SimCity 3000 Unlimited",
+      "url": "https://www.mobygames.com/game/1677/simcity-3000-unlimited/",
+      "date": "2000-05-16",
+      "dev": "Maxis",
+      "dnl": [
+        "https://store.steampowered.com/app/2741560/",
+        "https://www.gog.com/en/game/simcity_3000"
+      ],
+      "files": {
+        "key": [
+          "Steam:2741560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2741560",
+          "Gog:2086050016",
+          "WinReg:GOG.com/Games/2086050016"
+        ]
+      }
+    },
+    "SimsOnline": {
+      "name": "The Sims Online",
+      "url": "https://en.wikipedia.org/wiki/The_Sims_Online",
+      "date": "2002-12-17",
+      "dev": "Maxis"
+    },
+    "SimCity4": {
+      "name": "SimCity 4",
+      "url": "https://en.wikipedia.org/wiki/SimCity_4",
+      "date": "2003-01-14",
+      "dev": "Maxis"
+    },
+    "Sims2": {
+      "name": "The Sims 2",
+      "url": "https://en.wikipedia.org/wiki/The_Sims_2",
+      "date": "2004-09-14",
+      "dev": "Maxis Redwood Shores"
+    },
+    "Urbz": {
+      "name": "The Urbz: Sims in the City",
+      "url": "https://en.wikipedia.org/wiki/The_Urbz:_Sims_in_the_City",
+      "date": "2004-11-05",
+      "dev": "Maxis"
+    },
+    "Sims:PS": {
+      "name": "The Sims: Pet Stories",
+      "url": "https://en.wikipedia.org/wiki/The_Sims_Pet_Stories",
+      "date": "2007-06-19",
+      "dev": "Maxis Redwood Shores"
+    },
+    "SporeCC": {
+      "name": "Spore Creature Creator",
+      "url": "https://en.wikipedia.org/wiki/Spore_Creature_Creator",
+      "date": "2008-06-17",
+      "dev": "Maxis"
+    },
+    "Spore": {
+      "name": "Spore",
+      "url": "https://en.wikipedia.org/wiki/Spore_(2008_video_game)",
+      "date": "2008-09-04",
+      "dev": "Maxis",
+      "dnl": "https://store.steampowered.com/app/17390/",
+      "files": {
+        "key": [
+          "Steam:17390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 17390"
+        ]
+      }
+    },
+    "Darkspore": {
+      "name": "Darkspore",
+      "url": "https://en.wikipedia.org/wiki/Darkspore",
+      "date": "2011-04-26",
+      "dev": "Maxis Emeryville",
+      "dnl": "https://store.steampowered.com/app/99890/",
+      "files": {
+        "key": [
+          "Steam:99890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 99890"
+        ]
+      }
+    },
+    "SimCity:2013": {
+      "name": "SimCity (2013)",
+      "url": "https://en.wikipedia.org/wiki/SimCity_(2013_video_game)",
+      "date": "2013-03-05",
+      "dev": "Maxis Emeryville"
+    },
+    "Sims4": {
+      "name": "The Sims 4",
+      "url": "https://en.wikipedia.org/wiki/The_Sims_4",
+      "date": "2014-09-02",
+      "dev": "Maxis",
+      "dnl": "https://store.steampowered.com/app/1222670/",
+      "files": {
+        "key": [
+          "Steam:1222670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1222670"
+        ]
+      }
+    },
+    "SimsMobile": {
+      "name": "The Sims Mobile",
+      "url": "https://en.wikipedia.org/wiki/The_Sims_Mobile",
+      "date": "2018-03-06",
+      "dev": "Maxis"
+    }
+  }
+}

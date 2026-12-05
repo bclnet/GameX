@@ -1,0 +1,61 @@
+﻿{
+  "id": "SantaMonica",
+  "name": "Santa Monica Studio",
+  "studio": "Santa Monica Studio",
+  "description": "Santa Monica Studio games. Kinetica and the first two God of War games use the Kinetica engine. Later games use the studio's in-house engine. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "1999-01-01", "event": "Founded by Allan Becker as a Sony first-party studio. Sony is not the family, so the id stays SantaMonica"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Santa_Monica_Studio",
+  "samples": [
+    "SantaMonicaFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.SantaMonica.SantaMonicaArchive, GameX.SantaMonica"
+    },
+    "Kinetica": {
+      "name": "Kinetica",
+      "url": "https://en.wikipedia.org/wiki/Kinetica",
+      "date": "2001-10-16",
+      "dev": "Santa Monica Studio"
+    },
+    "GoW3": {
+      "name": "God of War III",
+      "url": "https://en.wikipedia.org/wiki/God_of_War_III",
+      "date": "2010-03-16",
+      "dev": "Santa Monica Studio"
+    },
+    "GoW:A": {
+      "name": "God of War: Ascension",
+      "url": "https://en.wikipedia.org/wiki/God_of_War:_Ascension",
+      "date": "2013-03-12",
+      "dev": "Santa Monica Studio"
+    },
+    "GoW:2018": {
+      "name": "God of War (2018)",
+      "url": "https://en.wikipedia.org/wiki/God_of_War_(2018_video_game)",
+      "date": "2018-04-20",
+      "dev": "Santa Monica Studio"
+    },
+    "GoW:R": {
+      "name": "God of War Ragnarök",
+      "url": "https://en.wikipedia.org/wiki/God_of_War_Ragnarök",
+      "date": "2022-11-09",
+      "dev": "Santa Monica Studio",
+      "dnl": "https://store.steampowered.com/app/2322010/",
+      "files": {
+        "key": [
+          "Steam:2322010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2322010"
+        ]
+      }
+    },
+    "GoW:SoS": {
+      "name": "God of War Sons of Sparta",
+      "url": "https://en.wikipedia.org/wiki/God_of_War_Sons_of_Sparta",
+      "date": "2026-02-12",
+      "dev": "Santa Monica Studio;Mega Cat Studios"
+    }
+  }
+}

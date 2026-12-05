@@ -1,0 +1,106 @@
+﻿{
+  "id": "Treyarch",
+  "name": "Treyarch",
+  "studio": "Treyarch",
+  "description": "Treyarch games. Treyarch NGL is based on id Tech 3. From 2008 the studio uses the IW engine. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "1996", "event": "Founded by Peter Akemann and Doğan Köslü"},
+    {"date": "2001-10-03", "event": "Activision acquires Treyarch. There is no Activision family, so the id stays Treyarch"},
+    {"date": "2005", "event": "Gray Matter Studios is merged into Treyarch"},
+    {"date": "2023-10-13", "event": "Microsoft completes the Activision Blizzard acquisition. Microsoft is too large, so the id stays Treyarch"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Treyarch",
+  "samples": [
+    "TreyarchFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Treyarch.TreyarchArchive, GameX.Treyarch"
+    },
+    "OH98": {
+      "name": "Olympic Hockey '98",
+      "url": "https://en.wikipedia.org/wiki/Olympic_Hockey_%2798",
+      "date": "1998-01-01",
+      "dev": "Treyarch"
+    },
+    "DBTS": {
+      "name": "Die by the Sword",
+      "url": "https://en.wikipedia.org/wiki/Die_by_the_Sword",
+      "date": "1998-01-01",
+      "dev": "Treyarch"
+    },
+    "DBTS:LfL": {
+      "name": "Die by the Sword: Limb from Limb",
+      "url": "https://en.wikipedia.org/wiki/Die_by_the_Sword",
+      "date": "1998-01-01",
+      "dev": "Treyarch",
+      "dnl": "https://www.gog.com/en/game/die_by_the_sword_expansion",
+      "files": {
+        "key": [
+          "Gog:1207658647",
+          "WinReg:GOG.com/Games/1207658647"
+        ]
+      }
+    },
+    "Draconus": {
+      "name": "Draconus: Cult of the Wyrm",
+      "url": "https://en.wikipedia.org/wiki/Draconus:_Cult_of_the_Wyrm",
+      "date": "2000-01-01",
+      "dev": "Treyarch"
+    },
+    "MS:CM": {
+      "name": "Max Steel: Covert Missions",
+      "url": "https://en.wikipedia.org/wiki/Max_Steel:_Covert_Missions",
+      "date": "2000-01-01",
+      "dev": "Treyarch"
+    },
+    "THPS2x": {
+      "name": "Tony Hawk's Pro Skater 2x",
+      "url": "https://en.wikipedia.org/wiki/Tony_Hawk%27s_Pro_Skater_2x",
+      "date": "2001-01-01",
+      "dev": "Treyarch"
+    },
+    "NHL2K2": {
+      "name": "NHL 2K2",
+      "url": "https://en.wikipedia.org/wiki/NHL_2K2",
+      "date": "2002-01-01",
+      "dev": "Treyarch"
+    },
+    "SM": {
+      "name": "Spider-Man",
+      "url": "https://en.wikipedia.org/wiki/Spider-Man_(2002_video_game)",
+      "date": "2002-01-01",
+      "dev": "Treyarch"
+    },
+    "NHL2K3": {
+      "name": "NHL 2K3",
+      "url": "https://en.wikipedia.org/wiki/NHL_2K3",
+      "date": "2002-01-01",
+      "dev": "Treyarch"
+    },
+    "MR:ER": {
+      "name": "Minority Report: Everybody Runs",
+      "url": "https://en.wikipedia.org/wiki/Minority_Report:_Everybody_Runs",
+      "date": "2002-01-01",
+      "dev": "Treyarch"
+    },
+    "SM2": {
+      "name": "Spider-Man 2",
+      "url": "https://en.wikipedia.org/wiki/Spider-Man_2_(2004_video_game)",
+      "date": "2004-01-01",
+      "dev": "Treyarch"
+    },
+    "COD2:BRO": {
+      "name": "Call of Duty 2: Big Red One",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Duty_2:_Big_Red_One",
+      "date": "2005-01-01",
+      "dev": "Treyarch"
+    },
+    "SM:WoS": {
+      "name": "Spider-Man: Web of Shadows",
+      "url": "https://en.wikipedia.org/wiki/Spider-Man:_Web_of_Shadows",
+      "date": "2008-01-01",
+      "dev": "Treyarch"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+﻿{
+  "CyClones": {
+    "name": "CyClones",
+    "files": []
+  },
+  "Heretic": {
+    "name": "Heretic",
+    "files": []
+  },
+  "Hexen": {
+    "name": "Hexen: Beyond Heretic",
+    "files": []
+  },
+  "Necrodome": {
+    "name": "Necrodome",
+    "files": []
+  },
+  "Hexen2": {
+    "name": "Hexen II",
+    "files": []
+  },
+  "TNP": {
+    "name": "Take No Prisoners",
+    "files": []
+  },
+  "MageSlayer": {
+    "name": "MageSlayer",
+    "files": []
+  },
+  "Heretic2": {
+    "name": "Heretic II",
+    "files": []
+  },
+  "SoF": {
+    "name": "Soldier of Fortune",
+    "files": []
+  },
+  "ST:VEF": {
+    "name": "Star Trek: Voyager – Elite Force",
+    "files": []
+  },
+  "SoF2": {
+    "name": "Soldier of Fortune II: Double Helix",
+    "files": []
+  },
+  "XML": {
+    "name": "X-Men Legends",
+    "files": []
+  },
+  "XML2": {
+    "name": "X-Men Legends II: Rise of Apocalypse",
+    "files": []
+  },
+  "Q4": {
+    "name": "Quake 4",
+    "files": []
+  },
+  "MUA": {
+    "name": "Marvel: Ultimate Alliance",
+    "files": []
+  },
+  "XMOW": {
+    "name": "X-Men Origins: Wolverine",
+    "files": []
+  },
+  "Wolf": {
+    "name": "Wolfenstein",
+    "files": []
+  },
+  "Singularity": {
+    "name": "Singularity",
+    "files": []
+  },
+  "COD:Online": {
+    "name": "Call of Duty Online",
+    "files": []
+  },
+  "COD:MWR": {
+    "name": "Call of Duty: Modern Warfare Remastered",
+    "files": []
+  },
+  "COD:WZ": {
+    "name": "Call of Duty: Warzone",
+    "files": []
+  },
+  "COD:WZ2": {
+    "name": "Call of Duty: Warzone 2.0",
+    "files": []
+  },
+  "COD:MWIII": {
+    "name": "Call of Duty: Modern Warfare III",
+    "files": []
+  },
+  "COD:BO6": {
+    "name": "Call of Duty: Black Ops 6",
+    "files": []
+  },
+  "COD:BO7": {
+    "name": "Call of Duty: Black Ops 7",
+    "files": []
+  }
+}

@@ -1,0 +1,194 @@
+﻿{
+  "id": "NaughtyDog",
+  "name": "Naughty Dog",
+  "studio": "Naughty Dog",
+  "description": "Naughty Dog games. Crash Bandicoot uses GOOL, Jak and Daxter uses GOAL, and Uncharted and The Last of Us use the Naughty Dog Engine. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "1984", "event": "Founded as JAM Software by Andy Gavin and Jason Rubin in McLean, Virginia"},
+    {"date": "1989", "event": "Renamed Naughty Dog"},
+    {"date": "2001-01-22", "event": "Sony Computer Entertainment acquires Naughty Dog on 2001-01-22. The sale is not accepted, so the id stays NaughtyDog."}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Naughty_Dog",
+  "samples": [
+    "NaughtyDogFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.NaughtyDog.NaughtyDogArchive, GameX.NaughtyDog"
+    },
+    "MathJam": {
+      "name": "Math Jam",
+      "date": "1986-01-01",
+      "dev": "JAM Software"
+    },
+    "SkiCrazed": {
+      "name": "Ski Crazed",
+      "url": "https://en.wikipedia.org/wiki/Ski_Crazed",
+      "date": "1987-10-01",
+      "dev": "JAM Software"
+    },
+    "DreamZone": {
+      "name": "Dream Zone",
+      "url": "https://en.wikipedia.org/wiki/Dream_Zone",
+      "date": "1988-01-01",
+      "dev": "JAM Software"
+    },
+    "WotW": {
+      "name": "Way of the Warrior",
+      "url": "https://en.wikipedia.org/wiki/Way_of_the_Warrior_(video_game)",
+      "date": "1994-08-30",
+      "dev": "Naughty Dog"
+    },
+    "Crash": {
+      "name": "Crash Bandicoot",
+      "url": "https://en.wikipedia.org/wiki/Crash_Bandicoot_(video_game)",
+      "date": "1996-09-09",
+      "dev": "Naughty Dog"
+    },
+    "CB:CSB": {
+      "name": "Crash Bandicoot 2: Cortex Strikes Back",
+      "url": "https://en.wikipedia.org/wiki/Crash_Bandicoot_2:_Cortex_Strikes_Back",
+      "date": "1997-11-05",
+      "dev": "Naughty Dog"
+    },
+    "CB:W": {
+      "name": "Crash Bandicoot: Warped",
+      "url": "https://en.wikipedia.org/wiki/Crash_Bandicoot:_Warped",
+      "date": "1998-11-04",
+      "dev": "Naughty Dog"
+    },
+    "CTR": {
+      "name": "Crash Team Racing",
+      "url": "https://en.wikipedia.org/wiki/Crash_Team_Racing",
+      "date": "1999-09-30",
+      "dev": "Naughty Dog"
+    },
+    "JD:PL": {
+      "name": "Jak and Daxter: The Precursor Legacy",
+      "url": "https://en.wikipedia.org/wiki/Jak_and_Daxter:_The_Precursor_Legacy",
+      "date": "2001-12-03",
+      "dev": "Naughty Dog"
+    },
+    "Jak2": {
+      "name": "Jak II",
+      "url": "https://en.wikipedia.org/wiki/Jak_II",
+      "date": "2003-10-14",
+      "dev": "Naughty Dog"
+    },
+    "Jak3": {
+      "name": "Jak 3",
+      "url": "https://en.wikipedia.org/wiki/Jak_3",
+      "date": "2004-11-09",
+      "dev": "Naughty Dog"
+    },
+    "JakX": {
+      "name": "Jak X: Combat Racing",
+      "url": "https://en.wikipedia.org/wiki/Jak_X:_Combat_Racing",
+      "date": "2005-10-18",
+      "dev": "Naughty Dog"
+    },
+    "UC:DF": {
+      "name": "Uncharted: Drake's Fortune",
+      "url": "https://en.wikipedia.org/wiki/Uncharted:_Drake's_Fortune",
+      "date": "2007-11-19",
+      "dev": "Naughty Dog"
+    },
+    "UC2": {
+      "name": "Uncharted 2: Among Thieves",
+      "url": "https://en.wikipedia.org/wiki/Uncharted_2:_Among_Thieves",
+      "date": "2009-10-13",
+      "dev": "Naughty Dog"
+    },
+    "UC3": {
+      "name": "Uncharted 3: Drake's Deception",
+      "url": "https://en.wikipedia.org/wiki/Uncharted_3:_Drake's_Deception",
+      "date": "2011-11-01",
+      "dev": "Naughty Dog"
+    },
+    "TLOU": {
+      "name": "The Last of Us",
+      "url": "https://en.wikipedia.org/wiki/The_Last_of_Us_(video_game)",
+      "date": "2013-06-14",
+      "dev": "Naughty Dog"
+    },
+    "TLOU:LB": {
+      "name": "The Last of Us: Left Behind",
+      "url": "https://en.wikipedia.org/wiki/The_Last_of_Us:_Left_Behind",
+      "date": "2014-02-14",
+      "dev": "Naughty Dog"
+    },
+    "TLOU:R": {
+      "name": "The Last of Us Remastered",
+      "url": "https://en.wikipedia.org/wiki/The_Last_of_Us_Remastered",
+      "date": "2014-07-29",
+      "dev": "Naughty Dog"
+    },
+    "UC4": {
+      "name": "Uncharted 4: A Thief's End",
+      "url": "https://en.wikipedia.org/wiki/Uncharted_4:_A_Thief's_End",
+      "date": "2016-05-10",
+      "dev": "Naughty Dog"
+    },
+    "UC:LL": {
+      "name": "Uncharted: The Lost Legacy",
+      "url": "https://en.wikipedia.org/wiki/Uncharted:_The_Lost_Legacy",
+      "date": "2017-08-22",
+      "dev": "Naughty Dog"
+    },
+    "TLOU2": {
+      "name": "The Last of Us Part II",
+      "url": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_II",
+      "date": "2020-06-19",
+      "dev": "Naughty Dog"
+    },
+    "UC:LTC": {
+      "name": "Uncharted: Legacy of Thieves Collection",
+      "url": "https://en.wikipedia.org/wiki/Uncharted:_Legacy_of_Thieves_Collection",
+      "date": "2022-01-28",
+      "dev": "Naughty Dog",
+      "dnl": [
+        "https://store.steampowered.com/app/1659420/",
+        "https://www.gog.com/en/game/uncharted_legacy_of_thieves_collection"
+      ],
+      "files": {
+        "key": [
+          "Steam:1659420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1659420",
+          "Gog:1451150270",
+          "WinReg:GOG.com/Games/1451150270"
+        ]
+      }
+    },
+    "TLOU1": {
+      "name": "The Last of Us Part I",
+      "url": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_I",
+      "date": "2022-09-02",
+      "dev": "Naughty Dog",
+      "dnl": "https://store.steampowered.com/app/1888930/",
+      "files": {
+        "key": [
+          "Steam:1888930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1888930"
+        ]
+      }
+    },
+    "TLOU2:R": {
+      "name": "The Last of Us Part II Remastered",
+      "url": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_II_Remastered",
+      "date": "2024-01-19",
+      "dev": "Naughty Dog",
+      "dnl": "https://store.steampowered.com/app/2531310/",
+      "files": {
+        "key": [
+          "Steam:2531310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2531310"
+        ]
+      }
+    },
+    "IG": {
+      "name": "Intergalactic: The Heretic Prophet",
+      "url": "https://en.wikipedia.org/wiki/Intergalactic:_The_Heretic_Prophet",
+      "dev": "Naughty Dog"
+    }
+  }
+}

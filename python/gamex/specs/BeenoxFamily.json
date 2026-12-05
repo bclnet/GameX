@@ -1,0 +1,360 @@
+﻿{
+  "id": "Beenox",
+  "name": "Beenox",
+  "studio": "Beenox",
+  "description": "Beenox games. Spider-Man uses the Goliath Engine. Crash Team Racing Nitro-Fueled uses Vicarious Visions Alchemy. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "2000-05", "event": "Founded by Dominique Brown"},
+    {"date": "2005-05-25", "event": "Activision acquires Beenox. There is no Activision family, so the id stays Beenox"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Beenox",
+  "samples": [
+    "BeenoxFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Beenox.BeenoxArchive, GameX.Beenox"
+    },
+    "PoG": {
+      "name": "Pillars of Garendall",
+      "url": "https://en.wikipedia.org/wiki/Pillars_of_Garendall",
+      "date": "2001-01-01",
+      "dev": "Beenox"
+    },
+    "THPS3": {
+      "name": "Tony Hawk's Pro Skater 3",
+      "url": "https://en.wikipedia.org/wiki/Tony_Hawk's_Pro_Skater_3",
+      "date": "2003-01-01",
+      "dev": "Beenox"
+    },
+    "THPS4": {
+      "name": "Tony Hawk's Pro Skater 4",
+      "url": "https://en.wikipedia.org/wiki/Tony_Hawk's_Pro_Skater_4",
+      "date": "2003-01-01",
+      "dev": "Beenox"
+    },
+    "KSPS": {
+      "name": "Kelly Slater's Pro Surfer",
+      "url": "https://en.wikipedia.org/wiki/Kelly_Slater's_Pro_Surfer",
+      "date": "2003-01-01",
+      "dev": "Beenox"
+    },
+    "WU:SM": {
+      "name": "Wakeboarding Unleashed Featuring Shaun Murray",
+      "url": "https://en.wikipedia.org/wiki/Wakeboarding_Unleashed_Featuring_Shaun_Murray",
+      "date": "2003-01-01",
+      "dev": "Beenox"
+    },
+    "TR:AoD": {
+      "name": "Tomb Raider: The Angel of Darkness",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_The_Angel_of_Darkness",
+      "date": "2003-01-01",
+      "dev": "Beenox",
+      "dnl": "https://www.gog.com/en/game/tomb_raider_the_angel_of_darkness",
+      "files": {
+        "key": [
+          "Gog:1207659089",
+          "WinReg:GOG.com/Games/1207659089"
+        ]
+      }
+    },
+    "HW2": {
+      "name": "Homeworld 2",
+      "url": "https://en.wikipedia.org/wiki/Homeworld_2",
+      "date": "2004-01-01",
+      "dev": "Beenox"
+    },
+    "RT3": {
+      "name": "Railroad Tycoon 3",
+      "url": "https://en.wikipedia.org/wiki/Railroad_Tycoon_3",
+      "date": "2004-01-01",
+      "dev": "Beenox",
+      "dnl": [
+        "https://store.steampowered.com/app/7610/",
+        "https://www.gog.com/en/game/railroad_tycoon_3"
+      ],
+      "files": {
+        "key": [
+          "Steam:7610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7610",
+          "Gog:1445251062",
+          "WinReg:GOG.com/Games/1445251062"
+        ]
+      }
+    },
+    "THUG2": {
+      "name": "Tony Hawk's Underground 2",
+      "url": "https://en.wikipedia.org/wiki/Tony_Hawk's_Underground_2",
+      "date": "2004-01-01",
+      "dev": "Beenox"
+    },
+    "P:TLE": {
+      "name": "Pitfall: The Lost Expedition",
+      "url": "https://en.wikipedia.org/wiki/Pitfall:_The_Lost_Expedition",
+      "date": "2004-01-01",
+      "dev": "Beenox"
+    },
+    "Inc": {
+      "name": "The Incredibles",
+      "url": "https://en.wikipedia.org/wiki/The_Incredibles_(video_game)",
+      "date": "2004-01-01",
+      "dev": "Beenox"
+    },
+    "S2:TA": {
+      "name": "Shrek 2: Team Action",
+      "url": "https://en.wikipedia.org/wiki/Shrek_2:_Team_Action",
+      "date": "2004-01-01",
+      "dev": "Beenox"
+    },
+    "MTX": {
+      "name": "MTX Mototrax",
+      "url": "https://en.wikipedia.org/wiki/MTX_Mototrax",
+      "date": "2004-01-01",
+      "dev": "Beenox"
+    },
+    "THUG": {
+      "name": "Tony Hawk's Underground",
+      "url": "https://en.wikipedia.org/wiki/Tony_Hawk's_Underground",
+      "date": "2005-01-01",
+      "dev": "Beenox"
+    },
+    "Mad": {
+      "name": "Madagascar",
+      "url": "https://en.wikipedia.org/wiki/Madagascar_(video_game)",
+      "date": "2005-01-01",
+      "dev": "Beenox"
+    },
+    "F4": {
+      "name": "Fantastic Four",
+      "url": "https://en.wikipedia.org/wiki/Fantastic_Four_(2005_video_game)",
+      "date": "2005-01-01",
+      "dev": "Beenox"
+    },
+    "XML2": {
+      "name": "X-Men Legends II: Rise of Apocalypse",
+      "url": "https://en.wikipedia.org/wiki/X-Men_Legends_II:_Rise_of_Apocalypse",
+      "date": "2005-01-01",
+      "dev": "Beenox"
+    },
+    "USM": {
+      "name": "Ultimate Spider-Man",
+      "url": "https://en.wikipedia.org/wiki/Ultimate_Spider-Man_(video_game)",
+      "date": "2005-01-01",
+      "dev": "Beenox"
+    },
+    "MystV": {
+      "name": "Myst V: End of Ages",
+      "url": "https://en.wikipedia.org/wiki/Myst_V:_End_of_Ages",
+      "date": "2005-01-01",
+      "dev": "Beenox"
+    },
+    "ED:R": {
+      "name": "Evil Dead: Regeneration",
+      "url": "https://en.wikipedia.org/wiki/Evil_Dead:_Regeneration",
+      "date": "2005-01-01",
+      "dev": "Beenox"
+    },
+    "Inc:RotU": {
+      "name": "The Incredibles: Rise of the Underminer",
+      "url": "https://en.wikipedia.org/wiki/The_Incredibles:_Rise_of_the_Underminer",
+      "date": "2005-01-01",
+      "dev": "Beenox"
+    },
+    "Gun": {
+      "name": "Gun",
+      "url": "https://en.wikipedia.org/wiki/Gun_(video_game)",
+      "date": "2005-01-01",
+      "dev": "Beenox",
+      "dnl": [
+        "https://store.steampowered.com/app/2610/",
+        "https://www.gog.com/en/game/gun"
+      ],
+      "files": {
+        "key": [
+          "Steam:2610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2610",
+          "Gog:1460036036",
+          "WinReg:GOG.com/Games/1460036036"
+        ]
+      }
+    },
+    "MX:ATV": {
+      "name": "MX vs. ATV Unleashed",
+      "url": "https://en.wikipedia.org/wiki/MX_vs._ATV_Unleashed",
+      "date": "2005-01-01",
+      "dev": "Beenox",
+      "dnl": [
+        "https://store.steampowered.com/app/359220/",
+        "https://www.gog.com/en/game/mx_vs_atv_unleashed"
+      ],
+      "files": {
+        "key": [
+          "Steam:359220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 359220",
+          "Gog:1441801923",
+          "WinReg:GOG.com/Games/1441801923"
+        ]
+      }
+    },
+    "OtH": {
+      "name": "Over the Hedge",
+      "url": "https://en.wikipedia.org/wiki/Over_the_Hedge_(video_game)",
+      "date": "2006-01-01",
+      "dev": "Beenox"
+    },
+    "XM:OG": {
+      "name": "X-Men: The Official Game",
+      "url": "https://en.wikipedia.org/wiki/X-Men:_The_Official_Game",
+      "date": "2006-01-01",
+      "dev": "Beenox"
+    },
+    "Cars": {
+      "name": "Cars",
+      "url": "https://en.wikipedia.org/wiki/Cars_(video_game)",
+      "date": "2006-01-01",
+      "dev": "Beenox"
+    },
+    "MUA": {
+      "name": "Marvel: Ultimate Alliance",
+      "url": "https://en.wikipedia.org/wiki/Marvel:_Ultimate_Alliance",
+      "date": "2006-01-01",
+      "dev": "Beenox",
+      "dnl": "https://store.steampowered.com/app/433300/",
+      "files": {
+        "key": [
+          "Steam:433300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 433300"
+        ]
+      }
+    },
+    "Bee": {
+      "name": "Bee Movie Game",
+      "url": "https://en.wikipedia.org/wiki/Bee_Movie_Game",
+      "date": "2007-01-01",
+      "dev": "Beenox"
+    },
+    "SM3": {
+      "name": "Spider-Man 3",
+      "url": "https://en.wikipedia.org/wiki/Spider-Man_3_(video_game)",
+      "date": "2007-01-01",
+      "dev": "Beenox"
+    },
+    "SM:FoF": {
+      "name": "Spider-Man: Friend or Foe",
+      "url": "https://en.wikipedia.org/wiki/Spider-Man:_Friend_or_Foe",
+      "date": "2007-01-01",
+      "dev": "Beenox"
+    },
+    "KFP": {
+      "name": "Kung Fu Panda",
+      "url": "https://en.wikipedia.org/wiki/Kung_Fu_Panda_(video_game)",
+      "date": "2008-01-01",
+      "dev": "Beenox"
+    },
+    "MvA": {
+      "name": "Monsters vs. Aliens",
+      "url": "https://en.wikipedia.org/wiki/Monsters_vs._Aliens_(video_game)",
+      "date": "2009-01-01",
+      "dev": "Beenox"
+    },
+    "GH:SH": {
+      "name": "Guitar Hero Smash Hits",
+      "url": "https://en.wikipedia.org/wiki/Guitar_Hero_Smash_Hits",
+      "date": "2009-01-01",
+      "dev": "Beenox"
+    },
+    "TF:RotF": {
+      "name": "Transformers: Revenge of the Fallen",
+      "url": "https://en.wikipedia.org/wiki/Transformers:_Revenge_of_the_Fallen_(video_game)",
+      "date": "2009-01-01",
+      "dev": "Beenox"
+    },
+    "SM:SD": {
+      "name": "Spider-Man: Shattered Dimensions",
+      "url": "https://en.wikipedia.org/wiki/Spider-Man:_Shattered_Dimensions",
+      "date": "2010-01-01",
+      "dev": "Beenox",
+      "dnl": "https://store.steampowered.com/app/231990/",
+      "files": {
+        "key": [
+          "Steam:231990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 231990"
+        ]
+      }
+    },
+    "SM:EoT": {
+      "name": "Spider-Man: Edge of Time",
+      "url": "https://en.wikipedia.org/wiki/Spider-Man:_Edge_of_Time",
+      "date": "2011-01-01",
+      "dev": "Beenox"
+    },
+    "ASM": {
+      "name": "The Amazing Spider-Man",
+      "url": "https://en.wikipedia.org/wiki/The_Amazing_Spider-Man_(2012_video_game)",
+      "date": "2012-01-01",
+      "dev": "Beenox",
+      "dnl": "https://store.steampowered.com/app/212580/",
+      "files": {
+        "key": [
+          "Steam:212580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 212580"
+        ]
+      }
+    },
+    "Sky:SF": {
+      "name": "Skylanders: Swap Force",
+      "url": "https://en.wikipedia.org/wiki/Skylanders:_Swap_Force",
+      "date": "2013-01-01",
+      "dev": "Beenox"
+    },
+    "ASM2": {
+      "name": "The Amazing Spider-Man 2",
+      "url": "https://en.wikipedia.org/wiki/The_Amazing_Spider-Man_2_(2014_video_game)",
+      "date": "2014-01-01",
+      "dev": "Beenox",
+      "dnl": "https://store.steampowered.com/app/267550/",
+      "files": {
+        "key": [
+          "Steam:267550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 267550"
+        ]
+      }
+    },
+    "Sky:TT": {
+      "name": "Skylanders: Trap Team",
+      "url": "https://en.wikipedia.org/wiki/Skylanders:_Trap_Team",
+      "date": "2014-01-01",
+      "dev": "Beenox"
+    },
+    "Sky:SC": {
+      "name": "Skylanders: SuperChargers",
+      "url": "https://en.wikipedia.org/wiki/Skylanders:_SuperChargers",
+      "date": "2015-01-01",
+      "dev": "Beenox"
+    },
+    "Sky:SCR": {
+      "name": "Skylanders: SuperChargers Racing",
+      "url": "https://en.wikipedia.org/wiki/Skylanders:_SuperChargers_Racing",
+      "date": "2015-01-01",
+      "dev": "Beenox"
+    },
+    "CTR:NF": {
+      "name": "Crash Team Racing Nitro-Fueled",
+      "url": "https://en.wikipedia.org/wiki/Crash_Team_Racing_Nitro-Fueled",
+      "date": "2019-01-01",
+      "dev": "Beenox"
+    },
+    "CoD:MW2CR": {
+      "name": "Call of Duty: Modern Warfare 2 Campaign Remastered",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_2_Campaign_Remastered",
+      "date": "2020-01-01",
+      "dev": "Beenox"
+    },
+    "CoD:WZM": {
+      "name": "Call of Duty: Warzone Mobile",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Warzone_Mobile",
+      "date": "2024-01-01",
+      "dev": "Beenox"
+    }
+  }
+}

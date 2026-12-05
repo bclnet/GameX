@@ -1,0 +1,5230 @@
+﻿{
+  "HockeyTV": {
+    "name": "Hockey TV",
+    "files": []
+  },
+  "PongTron": {
+    "name": "Pong Tron",
+    "files": []
+  },
+  "BalloonGun": {
+    "name": "Balloon Gun",
+    "files": []
+  },
+  "GoalKick": {
+    "name": "Goal Kick",
+    "files": []
+  },
+  "MiniHockey": {
+    "name": "Mini Hockey",
+    "files": []
+  },
+  "TableHockey": {
+    "name": "Table Hockey",
+    "files": []
+  },
+  "BulletMark": {
+    "name": "Bullet Mark",
+    "files": []
+  },
+  "LastInning": {
+    "name": "Last Inning",
+    "files": []
+  },
+  "Fonz": {
+    "name": "Fonz",
+    "files": []
+  },
+  "HeavyweightChamp": {
+    "name": "Heavyweight Champ",
+    "files": []
+  },
+  "RockNBark": {
+    "name": "Rock n' Bark",
+    "files": []
+  },
+  "SparklingCorner": {
+    "name": "Sparkling Corner",
+    "files": []
+  },
+  "Squadron": {
+    "name": "Squadron",
+    "files": []
+  },
+  "Tracer": {
+    "name": "Tracer",
+    "files": []
+  },
+  "Bomber": {
+    "name": "Bomber",
+    "files": []
+  },
+  "CrashCourse": {
+    "name": "Crash Course",
+    "files": []
+  },
+  "ManTT": {
+    "name": "Man T.T.",
+    "files": []
+  },
+  "Superbowl": {
+    "name": "Superbowl",
+    "files": []
+  },
+  "TCTT": {
+    "name": "Twin Course T.T.",
+    "files": []
+  },
+  "WorldCup": {
+    "name": "World Cup",
+    "files": []
+  },
+  "Castling": {
+    "name": "Castling",
+    "files": []
+  },
+  "GalaxyWar": {
+    "name": "Galaxy War",
+    "files": []
+  },
+  "ProRacer": {
+    "name": "Pro Racer",
+    "files": []
+  },
+  "SecretBase": {
+    "name": "Secret Base",
+    "files": []
+  },
+  "SpaceFighter": {
+    "name": "Space Fighter",
+    "files": []
+  },
+  "TopRunner": {
+    "name": "Top Runner",
+    "files": []
+  },
+  "WildWood": {
+    "name": "Wild Wood",
+    "files": []
+  },
+  "X3WayBlock": {
+    "name": "3 Way Block",
+    "files": []
+  },
+  "DoubleBlockT3": {
+    "name": "Double Block T3",
+    "files": []
+  },
+  "MonacoGP": {
+    "name": "Monaco GP",
+    "files": []
+  },
+  "CarHunt": {
+    "name": "Car Hunt",
+    "files": []
+  },
+  "SpaceAttack": {
+    "name": "Space Attack",
+    "files": []
+  },
+  "SpecialDual": {
+    "name": "Special Dual",
+    "files": []
+  },
+  "DeepScan": {
+    "name": "Deep Scan",
+    "files": []
+  },
+  "Samurai": {
+    "name": "Samurai",
+    "files": []
+  },
+  "TranquilizerGun": {
+    "name": "Tranquilizer Gun",
+    "files": []
+  },
+  "SpaceTrek": {
+    "name": "Space Trek",
+    "files": []
+  },
+  "NSub": {
+    "name": "N-Sub",
+    "files": []
+  },
+  "SpaceTactics": {
+    "name": "Space Tactics",
+    "files": []
+  },
+  "Borderline": {
+    "name": "Borderline",
+    "files": []
+  },
+  "KOPunch": {
+    "name": "KO Punch",
+    "files": []
+  },
+  "SpaceOdyssey": {
+    "name": "Space Odyssey",
+    "files": []
+  },
+  "Turbo": {
+    "name": "Turbo",
+    "files": []
+  },
+  "X005": {
+    "name": "005",
+    "files": []
+  },
+  "TacScan": {
+    "name": "Tac/Scan",
+    "files": []
+  },
+  "Zaxxon": {
+    "name": "Zaxxon",
+    "files": []
+  },
+  "AB40T": {
+    "name": "Ali Baba and 40 Thieves",
+    "files": []
+  },
+  "MonsterBash": {
+    "name": "Monster Bash",
+    "files": []
+  },
+  "SuperLocomotive": {
+    "name": "Super Locomotive",
+    "files": []
+  },
+  "SubRoc3D": {
+    "name": "SubRoc-3D",
+    "files": []
+  },
+  "Zektor": {
+    "name": "Zektor",
+    "files": []
+  },
+  "ChampionTennis": {
+    "name": "Champion Tennis",
+    "files": []
+  },
+  "CongoBongo": {
+    "name": "Congo Bongo",
+    "files": []
+  },
+  "Exerion": {
+    "name": "Exerion",
+    "files": []
+  },
+  "Orguss": {
+    "name": "Orguss",
+    "files": []
+  },
+  "Pacar": {
+    "name": "Pacar",
+    "files": []
+  },
+  "ChampionGolf": {
+    "name": "Champion Golf",
+    "files": []
+  },
+  "PopFlamer": {
+    "name": "Pop Flamer",
+    "files": []
+  },
+  "SegaFlipper": {
+    "name": "Sega Flipper",
+    "files": []
+  },
+  "SindbadMystery": {
+    "name": "Sindbad Mystery",
+    "files": []
+  },
+  "SubScan": {
+    "name": "Sub Scan",
+    "files": []
+  },
+  "SpaceSlalom": {
+    "name": "Space Slalom",
+    "files": []
+  },
+  "StarJacker": {
+    "name": "Star Jacker",
+    "files": []
+  },
+  "SegaGalaga": {
+    "name": "Sega Galaga",
+    "files": []
+  },
+  "SpyHunter": {
+    "name": "Spy Hunter",
+    "files": []
+  },
+  "Thunderground": {
+    "name": "Thunderground",
+    "files": []
+  },
+  "Pachinko": {
+    "name": "Pachinko",
+    "files": []
+  },
+  "SHNT": {
+    "name": "Serizawa Hachidan no Tsumeshogi",
+    "files": []
+  },
+  "Yamato": {
+    "name": "Yamato",
+    "files": []
+  },
+  "ZippyRace": {
+    "name": "Zippy Race",
+    "files": []
+  },
+  "UpNDown": {
+    "name": "Up'n Down",
+    "files": []
+  },
+  "Commando": {
+    "name": "Commando",
+    "files": []
+  },
+  "BuckRogers:PlanetZoom": {
+    "name": "Buck Rogers: Planet of Zoom",
+    "files": []
+  },
+  "HopperRobo": {
+    "name": "Hopper Robo",
+    "files": []
+  },
+  "Regulus": {
+    "name": "Regulus",
+    "files": []
+  },
+  "ChampionBoxing": {
+    "name": "Champion Boxing",
+    "files": []
+  },
+  "ChampionSoccer": {
+    "name": "Champion Soccer",
+    "files": []
+  },
+  "Flicky": {
+    "name": "Flicky",
+    "files": []
+  },
+  "HomeMahjong": {
+    "name": "Home Mahjong",
+    "files": []
+  },
+  "SafariRace": {
+    "name": "Safari Race",
+    "files": []
+  },
+  "GirlSGarden": {
+    "name": "Girl's Garden",
+    "files": []
+  },
+  "Golgo13": {
+    "name": "Golgo 13",
+    "files": []
+  },
+  "PachinkoII": {
+    "name": "Pachinko II",
+    "files": []
+  },
+  "FutureSpy": {
+    "name": "Future Spy",
+    "files": []
+  },
+  "MisterViking": {
+    "name": "Mister Viking",
+    "files": []
+  },
+  "Spatter": {
+    "name": "Spatter",
+    "files": []
+  },
+  "WaterMatch": {
+    "name": "Water Match",
+    "files": []
+  },
+  "BombJack": {
+    "name": "Bomb Jack",
+    "files": []
+  },
+  "CSo": {
+    "name": "C_So!",
+    "files": []
+  },
+  "CMGJ": {
+    "name": "Comical Machine Gun Joe",
+    "files": []
+  },
+  "ChackNPop": {
+    "name": "Chack'n Pop",
+    "files": []
+  },
+  "ChampionIceHockey": {
+    "name": "Champion Ice Hockey",
+    "files": []
+  },
+  "ChampionshipLodeRunner": {
+    "name": "Championship Lode Runner",
+    "files": []
+  },
+  "Choplifter": {
+    "name": "Choplifter",
+    "files": []
+  },
+  "DDPL": {
+    "name": "Doki Doki Penguin Land",
+    "files": []
+  },
+  "DragonWang": {
+    "name": "Dragon Wang",
+    "files": []
+  },
+  "Drol": {
+    "name": "Drol",
+    "files": []
+  },
+  "ElevatorAction": {
+    "name": "Elevator Action",
+    "files": []
+  },
+  "GPWorld": {
+    "name": "GP World",
+    "files": []
+  },
+  "GreatSoccer": {
+    "name": "Great Soccer",
+    "files": []
+  },
+  "HERO": {
+    "name": "H.E.R.O.",
+    "files": []
+  },
+  "Hang": {
+    "name": "Hang-On",
+    "files": []
+  },
+  "HangII": {
+    "name": "Hang-On II",
+    "files": []
+  },
+  "HyperSports": {
+    "name": "Hyper Sports",
+    "files": []
+  },
+  "PitfallII:LostCaverns": {
+    "name": "Pitfall II: The Lost Caverns",
+    "files": []
+  },
+  "PitPot": {
+    "name": "Pit Pot",
+    "files": []
+  },
+  "Satellite7": {
+    "name": "Satellite 7",
+    "files": []
+  },
+  "ShinnyuushainTooruKun": {
+    "name": "Shinnyuushain Tooru-Kun",
+    "files": []
+  },
+  "SpaceInvaders": {
+    "name": "Space Invaders",
+    "files": []
+  },
+  "StarForce": {
+    "name": "Star Force",
+    "files": []
+  },
+  "Soukoban": {
+    "name": "Soukoban",
+    "files": []
+  },
+  "TeddyBoy": {
+    "name": "Teddy Boy",
+    "files": []
+  },
+  "TransBot": {
+    "name": "TransBot",
+    "files": []
+  },
+  "Othello": {
+    "name": "Othello",
+    "files": []
+  },
+  "Zoom909": {
+    "name": "Zoom 909",
+    "files": []
+  },
+  "NinjaPrincess": {
+    "name": "Ninja Princess",
+    "files": []
+  },
+  "SpaceHarrier": {
+    "name": "Space Harrier",
+    "files": []
+  },
+  "TeddyBoyBlues": {
+    "name": "Teddy Boy Blues",
+    "files": []
+  },
+  "HeavyMetal": {
+    "name": "Heavy Metal",
+    "files": []
+  },
+  "MajorLeague": {
+    "name": "Major League",
+    "files": []
+  },
+  "ShootingMaster": {
+    "name": "Shooting Master",
+    "files": []
+  },
+  "HangJr": {
+    "name": "Hang-On Jr.",
+    "files": []
+  },
+  "AstroWarrior": {
+    "name": "Astro Warrior",
+    "files": []
+  },
+  "ActionFighter": {
+    "name": "Action Fighter",
+    "files": []
+  },
+  "AKMW": {
+    "name": "Alex Kidd in Miracle World",
+    "files": []
+  },
+  "BlackBelt": {
+    "name": "Black Belt",
+    "files": []
+  },
+  "ChampionKendou": {
+    "name": "Champion Kendou",
+    "files": []
+  },
+  "F16FF": {
+    "name": "F-16 Fighting Falcon",
+    "files": []
+  },
+  "FantasyZone": {
+    "name": "Fantasy Zone",
+    "files": []
+  },
+  "GhostHouse": {
+    "name": "Ghost House",
+    "files": []
+  },
+  "GreatIceHockey": {
+    "name": "Great Ice Hockey",
+    "files": []
+  },
+  "HighSchoolKimengumi": {
+    "name": "High School! Kimengumi",
+    "files": []
+  },
+  "MSTS": {
+    "name": "Marksman Shooting & Trap Shooting",
+    "files": []
+  },
+  "MyHero": {
+    "name": "My Hero",
+    "files": []
+  },
+  "ProWrestling": {
+    "name": "Pro Wrestling",
+    "files": []
+  },
+  "SafariHunt": {
+    "name": "Safari Hunt",
+    "files": []
+  },
+  "SecretCommand": {
+    "name": "Secret Command",
+    "files": []
+  },
+  "SpySpy": {
+    "name": "Spy vs. Spy",
+    "files": []
+  },
+  "SukebanDekaII": {
+    "name": "Sukeban Deka II",
+    "files": []
+  },
+  "SuperTank": {
+    "name": "Super Tank",
+    "files": []
+  },
+  "Castle": {
+    "name": "The Castle",
+    "files": []
+  },
+  "TerebiOekaki": {
+    "name": "Terebi Oekaki",
+    "files": []
+  },
+  "WonderBoy": {
+    "name": "Wonder Boy",
+    "files": []
+  },
+  "WorldGrandPrix": {
+    "name": "World Grand Prix",
+    "files": []
+  },
+  "EnduroRacer": {
+    "name": "Enduro Racer",
+    "files": []
+  },
+  "OutRun": {
+    "name": "Out Run",
+    "files": []
+  },
+  "AlexKidd:LostStars": {
+    "name": "Alex Kidd: The Lost Stars",
+    "files": []
+  },
+  "BodySlam": {
+    "name": "Body Slam",
+    "files": []
+  },
+  "Warball": {
+    "name": "Warball",
+    "files": []
+  },
+  "TransformerAstroFlash": {
+    "name": "Transformer (Astro Flash)",
+    "files": []
+  },
+  "SlapShooter": {
+    "name": "Slap Shooter",
+    "files": []
+  },
+  "AfterBurner": {
+    "name": "After Burner",
+    "files": []
+  },
+  "AKBMXT": {
+    "name": "Alex Kidd BMX Trial",
+    "files": []
+  },
+  "AlienSyndrome": {
+    "name": "Alien Syndrome",
+    "files": []
+  },
+  "AztecAdventure:GoldenRoadParadise": {
+    "name": "Aztec Adventure: The Golden Road to Paradise",
+    "files": []
+  },
+  "FantasyZoneII:TearsOpaOpa": {
+    "name": "Fantasy Zone II: The Tears of Opa-Opa",
+    "files": []
+  },
+  "FantasyZone:Maze": {
+    "name": "Fantasy Zone: The Maze",
+    "files": []
+  },
+  "GangsterTown": {
+    "name": "Gangster Town",
+    "files": []
+  },
+  "GreatBasketball": {
+    "name": "Great Basketball",
+    "files": []
+  },
+  "GreatFootball": {
+    "name": "Great Football",
+    "files": []
+  },
+  "GreatGolf": {
+    "name": "Great Golf",
+    "files": []
+  },
+  "GreatVolleyball": {
+    "name": "Great Volleyball",
+    "files": []
+  },
+  "KungFuKid": {
+    "name": "Kung Fu Kid",
+    "files": []
+  },
+  "MD3D": {
+    "name": "Missile Defense 3-D",
+    "files": []
+  },
+  "Monopoly": {
+    "name": "Monopoly",
+    "files": []
+  },
+  "LorettaNoShouzou:SherlockHolmes": {
+    "name": "Loretta no Shouzou: Sherlock Holmes",
+    "files": []
+  },
+  "PenguinLand": {
+    "name": "Penguin Land",
+    "files": []
+  },
+  "PhantasyStar": {
+    "name": "Phantasy Star",
+    "files": []
+  },
+  "Quartet": {
+    "name": "Quartet",
+    "files": []
+  },
+  "Rocky": {
+    "name": "Rocky",
+    "files": []
+  },
+  "SDI:SDI": {
+    "name": "SDI: Strategic Defense Initiative",
+    "files": []
+  },
+  "ShootingGallery": {
+    "name": "Shooting Gallery",
+    "files": []
+  },
+  "BlackOnyx": {
+    "name": "The Black Onyx",
+    "files": []
+  },
+  "ProYakyuu:PennantRace": {
+    "name": "The Pro Yakyuu: Pennant Race",
+    "files": []
+  },
+  "WoodyPop": {
+    "name": "Woody Pop",
+    "files": []
+  },
+  "WorldSoccer": {
+    "name": "World Soccer",
+    "files": []
+  },
+  "Zaxxon3D": {
+    "name": "Zaxxon 3D",
+    "files": []
+  },
+  "Zillion": {
+    "name": "Zillion",
+    "files": []
+  },
+  "ZillionII:TriFormation": {
+    "name": "Zillion II: The Tri Formation",
+    "files": []
+  },
+  "Shinobi": {
+    "name": "Shinobi",
+    "files": []
+  },
+  "SuperHang": {
+    "name": "Super Hang-On",
+    "files": []
+  },
+  "ThunderBlade": {
+    "name": "Thunder Blade",
+    "files": []
+  },
+  "Bullet": {
+    "name": "Bullet",
+    "files": []
+  },
+  "DunkShot": {
+    "name": "Dunk Shot",
+    "files": []
+  },
+  "SDI": {
+    "name": "SDI",
+    "files": []
+  },
+  "SonicBoom": {
+    "name": "Sonic Boom",
+    "files": []
+  },
+  "SuperLeague": {
+    "name": "Super League",
+    "files": []
+  },
+  "TimeScanner": {
+    "name": "Time Scanner",
+    "files": []
+  },
+  "AfterBurnerII": {
+    "name": "After Burner II",
+    "files": []
+  },
+  "AlteredBeast": {
+    "name": "Altered Beast",
+    "files": []
+  },
+  "AmericanBaseball": {
+    "name": "American Baseball",
+    "files": []
+  },
+  "BladeEagle": {
+    "name": "Blade Eagle",
+    "files": []
+  },
+  "CaptainSilver": {
+    "name": "Captain Silver",
+    "files": []
+  },
+  "CyborgHunter": {
+    "name": "Cyborg Hunter",
+    "files": []
+  },
+  "GalacticProtector": {
+    "name": "Galactic Protector",
+    "files": []
+  },
+  "HoshiWoSagashite": {
+    "name": "Hoshi wo Sagashite...",
+    "files": []
+  },
+  "Kenseiden": {
+    "name": "Kenseiden",
+    "files": []
+  },
+  "LordSword": {
+    "name": "Lord of the Sword",
+    "files": []
+  },
+  "MazeHunter3D": {
+    "name": "Maze Hunter 3D",
+    "files": []
+  },
+  "MegumiRescue": {
+    "name": "Megumi Rescue",
+    "files": []
+  },
+  "MiracleWarriors:SealDarkLord": {
+    "name": "Miracle Warriors: Seal of the Dark Lord",
+    "files": []
+  },
+  "NekkyuuKoushien": {
+    "name": "Nekkyuu Koushien",
+    "files": []
+  },
+  "RamboIII": {
+    "name": "Rambo III",
+    "files": []
+  },
+  "RescueMission": {
+    "name": "Rescue Mission",
+    "files": []
+  },
+  "Shanghai": {
+    "name": "Shanghai",
+    "files": []
+  },
+  "SpaceHarrier3D": {
+    "name": "Space Harrier 3D",
+    "files": []
+  },
+  "SpaceHarrierII": {
+    "name": "Space Harrier II",
+    "files": []
+  },
+  "SpellCaster": {
+    "name": "SpellCaster",
+    "files": []
+  },
+  "SuperRacing": {
+    "name": "Super Racing",
+    "files": []
+  },
+  "SuperThunderBlade": {
+    "name": "Super Thunder Blade",
+    "files": []
+  },
+  "TensaiBakabon": {
+    "name": "Tensai Bakabon",
+    "files": []
+  },
+  "OKHG": {
+    "name": "Osomatsu-kun Hachamecha Gekijou",
+    "files": []
+  },
+  "Ys:VanishedOmens": {
+    "name": "Ys: The Vanished Omens",
+    "files": []
+  },
+  "GalaxyForce": {
+    "name": "Galaxy Force",
+    "files": []
+  },
+  "ScrambleSpirits": {
+    "name": "Scramble Spirits",
+    "files": []
+  },
+  "DynamiteDX": {
+    "name": "Dynamite Düx",
+    "files": []
+  },
+  "GainGround": {
+    "name": "Gain Ground",
+    "files": []
+  },
+  "HotRod": {
+    "name": "Hot Rod",
+    "files": []
+  },
+  "PassingShot": {
+    "name": "Passing Shot",
+    "files": []
+  },
+  "PowerDrift": {
+    "name": "Power Drift",
+    "files": []
+  },
+  "FantasyZoneII": {
+    "name": "Fantasy Zone II",
+    "files": []
+  },
+  "AlexKidd:HighTechWorld": {
+    "name": "Alex Kidd: High-Tech World",
+    "files": []
+  },
+  "AKEC": {
+    "name": "Alex Kidd in the Enchanted Castle",
+    "files": []
+  },
+  "Alf": {
+    "name": "Alf",
+    "files": []
+  },
+  "AmericanProFootball": {
+    "name": "American Pro Football",
+    "files": []
+  },
+  "APTG": {
+    "name": "Arnold Palmer Tournament Golf",
+    "files": []
+  },
+  "BasketballNightmare": {
+    "name": "Basketball Nightmare",
+    "files": []
+  },
+  "BattleOutRun": {
+    "name": "Battle OutRun",
+    "files": []
+  },
+  "BomberRaid": {
+    "name": "Bomber Raid",
+    "files": []
+  },
+  "CaliforniaGames": {
+    "name": "California Games",
+    "files": []
+  },
+  "CasinoGames": {
+    "name": "Casino Games",
+    "files": []
+  },
+  "DeadAngle": {
+    "name": "Dead Angle",
+    "files": []
+  },
+  "ForgottenWorlds": {
+    "name": "Forgotten Worlds",
+    "files": []
+  },
+  "GhoulsNGhosts": {
+    "name": "Ghouls 'n Ghosts",
+    "files": []
+  },
+  "GoldenAxe": {
+    "name": "Golden Axe",
+    "files": []
+  },
+  "OutRun3D": {
+    "name": "OutRun 3D",
+    "files": []
+  },
+  "PoseidonWars3D": {
+    "name": "Poseidon Wars 3D",
+    "files": []
+  },
+  "LastBattle": {
+    "name": "Last Battle",
+    "files": []
+  },
+  "MysticDefender": {
+    "name": "Mystic Defender",
+    "files": []
+  },
+  "PhantasyStarII": {
+    "name": "Phantasy Star II",
+    "files": []
+  },
+  "Rampage": {
+    "name": "Rampage",
+    "files": []
+  },
+  "SuperDaisenryaku": {
+    "name": "Super Daisenryaku",
+    "files": []
+  },
+  "TommyLasurdaBaseball": {
+    "name": "Tommy Lasurda Baseball",
+    "files": []
+  },
+  "RevengeShinobi": {
+    "name": "The Revenge of Shinobi",
+    "files": []
+  },
+  "Vigilante": {
+    "name": "Vigilante",
+    "files": []
+  },
+  "WorldCupSoccer": {
+    "name": "World Cup Soccer",
+    "files": []
+  },
+  "CrackDown": {
+    "name": "Crack Down",
+    "files": []
+  },
+  "SuperMonacoGP": {
+    "name": "Super Monaco GP",
+    "files": []
+  },
+  "ShadowDancer": {
+    "name": "Shadow Dancer",
+    "files": []
+  },
+  "WrestleWar": {
+    "name": "Wrestle War",
+    "files": []
+  },
+  "TurboOutRun": {
+    "name": "Turbo OutRun",
+    "files": []
+  },
+  "AceAttacker": {
+    "name": "Ace Attacker",
+    "files": []
+  },
+  "CyberPoliceESWAT": {
+    "name": "Cyber Police ESWAT",
+    "files": []
+  },
+  "ExciteLeague": {
+    "name": "Excite League",
+    "files": []
+  },
+  "FlashPoint": {
+    "name": "Flash Point",
+    "files": []
+  },
+  "LastSurvivor": {
+    "name": "Last Survivor",
+    "files": []
+  },
+  "LineFire": {
+    "name": "Line of Fire",
+    "files": []
+  },
+  "MVP": {
+    "name": "M.V.P.",
+    "files": []
+  },
+  "SuperMasters": {
+    "name": "Super Masters",
+    "files": []
+  },
+  "SwordVermilion": {
+    "name": "Sword of Vermilion",
+    "files": []
+  },
+  "AKSW": {
+    "name": "Alex Kidd in Shinobi World",
+    "files": []
+  },
+  "CISMM": {
+    "name": "Castle of Illusion Starring Mickey Mouse",
+    "files": []
+  },
+  "Columns": {
+    "name": "Columns",
+    "files": []
+  },
+  "CyberBall": {
+    "name": "CyberBall",
+    "files": []
+  },
+  "Darwin4081": {
+    "name": "Darwin 4081",
+    "files": []
+  },
+  "DragonCrystal": {
+    "name": "Dragon Crystal",
+    "files": []
+  },
+  "DJBoy": {
+    "name": "DJ Boy",
+    "files": []
+  },
+  "ESWAT:CityUnderSiege": {
+    "name": "ESWAT: City Under Siege",
+    "files": []
+  },
+  "JBDKB": {
+    "name": "James \"Buster\" Douglas Knockout Boxing",
+    "files": []
+  },
+  "JoeMontanaFootball": {
+    "name": "Joe Montana Football",
+    "files": []
+  },
+  "MJSM": {
+    "name": "Michael Jackson's Moonwalker",
+    "files": []
+  },
+  "PhantasyStarIII:GenerationsDoom": {
+    "name": "Phantasy Star III: Generations of Doom",
+    "files": []
+  },
+  "ShadowDancer:SecretShinobi": {
+    "name": "Shadow Dancer: The Secret of Shinobi",
+    "files": []
+  },
+  "Strider": {
+    "name": "Strider",
+    "files": []
+  },
+  "SubmarineAttack": {
+    "name": "Submarine Attack",
+    "files": []
+  },
+  "SummerGames": {
+    "name": "Summer Games",
+    "files": []
+  },
+  "SuperRealBasketball": {
+    "name": "Super Real Basketball",
+    "files": []
+  },
+  "Sorcerian": {
+    "name": "Sorcerian",
+    "files": []
+  },
+  "TaisenMahjongHaoPai": {
+    "name": "Taisen Mahjong HaoPai",
+    "files": []
+  },
+  "CyberShinobi": {
+    "name": "The Cyber Shinobi",
+    "files": []
+  },
+  "TwinHawk": {
+    "name": "Twin Hawk",
+    "files": []
+  },
+  "WonderBoyIII:MonsterLair": {
+    "name": "Wonder Boy III: Monster Lair",
+    "files": []
+  },
+  "Zoom": {
+    "name": "Zoom!",
+    "files": []
+  },
+  "WorldGames": {
+    "name": "World Games",
+    "files": []
+  },
+  "AlienStorm": {
+    "name": "Alien Storm",
+    "files": []
+  },
+  "BonanzaBros": {
+    "name": "Bonanza Bros.",
+    "files": []
+  },
+  "GLOC:AirBattle": {
+    "name": "G-LOC: Air Battle",
+    "files": []
+  },
+  "LaserGhost": {
+    "name": "Laser Ghost",
+    "files": []
+  },
+  "GPRider": {
+    "name": "GP Rider",
+    "files": []
+  },
+  "RacingHero": {
+    "name": "Racing Hero",
+    "files": []
+  },
+  "RoughRacer": {
+    "name": "Rough Racer",
+    "files": []
+  },
+  "Bloxeed": {
+    "name": "Bloxeed",
+    "files": []
+  },
+  "Borench": {
+    "name": "Borench",
+    "files": []
+  },
+  "X16t": {
+    "name": "16t",
+    "files": []
+  },
+  "AceAces": {
+    "name": "Ace of Aces",
+    "files": []
+  },
+  "AdvancedDaisenryaku:DeutschDengekiSakuse": {
+    "name": "Advanced Daisenryaku: Deutsch Dengeki Sakusen",
+    "files": []
+  },
+  "AstRix": {
+    "name": "Astérix",
+    "files": []
+  },
+  "Aworg:HeroSky": {
+    "name": "Aworg: Hero In The Sky",
+    "files": []
+  },
+  "BahamutSenki": {
+    "name": "Bahamut Senki",
+    "files": []
+  },
+  "ClutchHitter": {
+    "name": "Clutch Hitter",
+    "files": []
+  },
+  "CrystalWarriors": {
+    "name": "Crystal Warriors",
+    "files": []
+  },
+  "DickTracy": {
+    "name": "Dick Tracy",
+    "files": []
+  },
+  "DynamiteDuke": {
+    "name": "Dynamite Duke",
+    "files": []
+  },
+  "EternalLegend": {
+    "name": "Eternal Legend",
+    "files": []
+  },
+  "FactoryPanic": {
+    "name": "Factory Panic",
+    "files": []
+  },
+  "FatalLabyrinth": {
+    "name": "Fatal Labyrinth",
+    "files": []
+  },
+  "GalaxyForceII": {
+    "name": "Galaxy Force II",
+    "files": []
+  },
+  "HyperMarbles": {
+    "name": "Hyper Marbles",
+    "files": []
+  },
+  "GoldenAxeII": {
+    "name": "Golden Axe II",
+    "files": []
+  },
+  "GoldenAxeWarrior": {
+    "name": "Golden Axe Warrior",
+    "files": []
+  },
+  "IKNDDPLMD": {
+    "name": "Ikasuze! Koi no Doki Doki Penguin Land MD",
+    "files": []
+  },
+  "JewelMaster": {
+    "name": "Jewel Master",
+    "files": []
+  },
+  "KineticConnection": {
+    "name": "Kinetic Connection",
+    "files": []
+  },
+  "KissShot": {
+    "name": "Kiss Shot",
+    "files": []
+  },
+  "KCNGT": {
+    "name": "Kuni Chan no Game Tengoku",
+    "files": []
+  },
+  "MegaMind": {
+    "name": "Mega Mind",
+    "files": []
+  },
+  "Mercs": {
+    "name": "Mercs",
+    "files": []
+  },
+  "NinjaBuraiDensetsu": {
+    "name": "Ninja Burai Densetsu",
+    "files": []
+  },
+  "NinjaGaiden": {
+    "name": "Ninja Gaiden",
+    "files": []
+  },
+  "NSPYVAN": {
+    "name": "Nikkan Sports Pro Yakyuu VAN",
+    "files": []
+  },
+  "PaddleFighter": {
+    "name": "Paddle Fighter",
+    "files": []
+  },
+  "PsychicWorld": {
+    "name": "Psychic World",
+    "files": []
+  },
+  "PhantasyStarGaiden": {
+    "name": "Phantasy Star Gaiden",
+    "files": []
+  },
+  "PSIITA": {
+    "name": "Phantasy Star II Text Adventures",
+    "files": []
+  },
+  "PutterGolf": {
+    "name": "Putter Golf",
+    "files": []
+  },
+  "PyramidMagic": {
+    "name": "Pyramid Magic",
+    "files": []
+  },
+  "PyramidMagicII": {
+    "name": "Pyramid Magic II",
+    "files": []
+  },
+  "PyramidMagicSpecial": {
+    "name": "Pyramid Magic Special",
+    "files": []
+  },
+  "Quackshot": {
+    "name": "Quackshot",
+    "files": []
+  },
+  "RentHero": {
+    "name": "Rent-A-Hero",
+    "files": []
+  },
+  "RiddleWired": {
+    "name": "Riddle Wired",
+    "files": []
+  },
+  "RobotBattler": {
+    "name": "Robot Battler",
+    "files": []
+  },
+  "Chessmaster": {
+    "name": "The Chessmaster",
+    "files": []
+  },
+  "SonicEraser": {
+    "name": "Sonic Eraser",
+    "files": []
+  },
+  "SonicHedgehog": {
+    "name": "Sonic the Hedgehog",
+    "files": []
+  },
+  "StreetsRage": {
+    "name": "Streets of Rage",
+    "files": []
+  },
+  "GGShinobi": {
+    "name": "The GG Shinobi",
+    "files": []
+  },
+  "ProYakyuu91": {
+    "name": "The Pro Yakyuu '91",
+    "files": []
+  },
+  "DynamicCountryClub": {
+    "name": "Dynamic Country Club",
+    "files": []
+  },
+  "RadMobile": {
+    "name": "Rad Mobile",
+    "files": []
+  },
+  "DDCrew": {
+    "name": "D. D. Crew",
+    "files": []
+  },
+  "F1ExhaustNote": {
+    "name": "F1 Exhaust Note",
+    "files": []
+  },
+  "RailChase": {
+    "name": "Rail Chase",
+    "files": []
+  },
+  "StrikeFighter": {
+    "name": "Strike Fighter",
+    "files": []
+  },
+  "DesertBreaker": {
+    "name": "Desert Breaker",
+    "files": []
+  },
+  "SpiderMan:VideoGame": {
+    "name": "Spider-Man: The Video Game",
+    "files": []
+  },
+  "QRKNT": {
+    "name": "Quiz Rōka ni Tattenasai",
+    "files": []
+  },
+  "QSWW": {
+    "name": "Quiz Syukudai wo Wasuremashita",
+    "files": []
+  },
+  "TwinSquash": {
+    "name": "Twin Squash",
+    "files": []
+  },
+  "WWSPC": {
+    "name": "Waku Waku Sonic Patrol Car",
+    "files": []
+  },
+  "AerialAssault": {
+    "name": "Aerial Assault",
+    "files": []
+  },
+  "ArslanSenki": {
+    "name": "Arslan Senki",
+    "files": []
+  },
+  "ASSSMGPII": {
+    "name": "Ayrton Senna's Super Monaco GP II",
+    "files": []
+  },
+  "BioHazardBattle": {
+    "name": "Bio-Hazard Battle",
+    "files": []
+  },
+  "Burai:HNYD": {
+    "name": "Burai: Hachigyoku no Yuushi Densetsu",
+    "files": []
+  },
+  "ChikiChikiBoys": {
+    "name": "Chiki Chiki Boys",
+    "files": []
+  },
+  "DefendersOasis": {
+    "name": "Defenders of Oasis",
+    "files": []
+  },
+  "GamblerJikoChuushinha": {
+    "name": "Gambler Jiko Chuushinha",
+    "files": []
+  },
+  "HNTDD": {
+    "name": "Honoo no Toukyuuji Dodge Danpei",
+    "files": []
+  },
+  "HyokkoriHyoutanjima:HyoutanjimaNoDaikouk": {
+    "name": "Hyokkori Hyoutanjima: Hyoutanjima no Daikoukai",
+    "files": []
+  },
+  "HPY92": {
+    "name": "Hyper Pro Yakyuu '92",
+    "files": []
+  },
+  "JoeMontanaII:SportsTalkFootball": {
+    "name": "Joe Montana II: Sports Talk Football",
+    "files": []
+  },
+  "KidChameleon": {
+    "name": "Kid Chameleon",
+    "files": []
+  },
+  "KCNGTP2": {
+    "name": "Kuni Chan no Game Tengoku Part 2",
+    "files": []
+  },
+  "KingColossus": {
+    "name": "King Colossus",
+    "files": []
+  },
+  "PYSLCD": {
+    "name": "Pro Yakyuu Super League CD",
+    "files": []
+  },
+  "PhantasyStarAdventure": {
+    "name": "Phantasy Star Adventure",
+    "files": []
+  },
+  "QuizScrambleSpecial": {
+    "name": "Quiz Scramble Special",
+    "files": []
+  },
+  "ShiningForce": {
+    "name": "Shining Force",
+    "files": []
+  },
+  "ShinobiII:SilentFury": {
+    "name": "Shinobi II: The Silent Fury",
+    "files": []
+  },
+  "SonicHedgehog2": {
+    "name": "Sonic the Hedgehog 2",
+    "files": []
+  },
+  "TaleSpin": {
+    "name": "TaleSpin",
+    "files": []
+  },
+  "Majors:ProBaseball": {
+    "name": "The Majors: Pro Baseball",
+    "files": []
+  },
+  "WISMMDD": {
+    "name": "World of Illusion Starring Mickey Mouse and Donald Duck",
+    "files": []
+  },
+  "PuzzleAction:TantR": {
+    "name": "Puzzle & Action: Tant-R",
+    "files": []
+  },
+  "OutRunners": {
+    "name": "OutRunners",
+    "files": []
+  },
+  "VirtuaRacing": {
+    "name": "Virtua Racing",
+    "files": []
+  },
+  "AirRescue": {
+    "name": "Air Rescue",
+    "files": []
+  },
+  "ArabianFight": {
+    "name": "Arabian Fight",
+    "files": []
+  },
+  "DarkEdge": {
+    "name": "Dark Edge",
+    "files": []
+  },
+  "GoldenAxe:RevengeDeathAdder": {
+    "name": "Golden Axe: The Revenge of Death Adder",
+    "files": []
+  },
+  "Holosseum": {
+    "name": "Holosseum",
+    "files": []
+  },
+  "SoreikeKokology": {
+    "name": "Soreike Kokology",
+    "files": []
+  },
+  "StadiumCross": {
+    "name": "Stadium Cross",
+    "files": []
+  },
+  "TSNM": {
+    "name": "Tokoro San no MahMahjan",
+    "files": []
+  },
+  "WallyWoSagase": {
+    "name": "Wally wo Sagase!",
+    "files": []
+  },
+  "ColumnsII": {
+    "name": "Columns II",
+    "files": []
+  },
+  "PuyoPuyo": {
+    "name": "Puyo Puyo",
+    "files": []
+  },
+  "Ribbit": {
+    "name": "Ribbit!",
+    "files": []
+  },
+  "WakuWakuMarine": {
+    "name": "Waku Waku Marine",
+    "files": []
+  },
+  "AsterixSecretMission": {
+    "name": "Asterix and the Secret Mission",
+    "files": []
+  },
+  "ColumnsIII": {
+    "name": "Columns III",
+    "files": []
+  },
+  "DarkWizard": {
+    "name": "Dark Wizard",
+    "files": []
+  },
+  "DNNSNY": {
+    "name": "Doraemon Nora no Suke no Yabou",
+    "files": []
+  },
+  "ESNSLCD": {
+    "name": "Egawa Suguru no Super League CD",
+    "files": []
+  },
+  "EternalChampions": {
+    "name": "Eternal Champions",
+    "files": []
+  },
+  "GoldenAxeIII": {
+    "name": "Golden Axe III",
+    "files": []
+  },
+  "HomeAlone2:LostNewYork": {
+    "name": "Home Alone 2: Lost in New York",
+    "files": []
+  },
+  "JLPS": {
+    "name": "J. League Pro Striker",
+    "files": []
+  },
+  "JLPSK": {
+    "name": "J.League Pro Striker Kanzenban",
+    "files": []
+  },
+  "LISMM": {
+    "name": "Land of Illusion Starring Mickey Mouse",
+    "files": []
+  },
+  "MetalFangs": {
+    "name": "Metal Fangs",
+    "files": []
+  },
+  "JanouTouryuumon": {
+    "name": "Janou Touryuumon",
+    "files": []
+  },
+  "JurassicPark": {
+    "name": "Jurassic Park",
+    "files": []
+  },
+  "Panic": {
+    "name": "Panic!",
+    "files": []
+  },
+  "PQMQ": {
+    "name": "Party Quiz Mega Q",
+    "files": []
+  },
+  "PhantasyStarIV:EndMillennium": {
+    "name": "Phantasy Star IV: The End of the Millennium",
+    "files": []
+  },
+  "PYGGL": {
+    "name": "Pro Yakyuu GG League",
+    "files": []
+  },
+  "SCAC": {
+    "name": "Sega Classics Arcade Collection",
+    "files": []
+  },
+  "SWTG": {
+    "name": "Sega World Tournament Golf",
+    "files": []
+  },
+  "SD33E": {
+    "name": "Seima Densetsu 3×3 Eyes",
+    "files": []
+  },
+  "ShiningForce:SwordHajya": {
+    "name": "Shining Force: The Sword of Hajya",
+    "files": []
+  },
+  "ShiningForceII": {
+    "name": "Shining Force II",
+    "files": []
+  },
+  "ShinobiIII:ReturnNinjaMaster": {
+    "name": "Shinobi III: Return of the Ninja Master",
+    "files": []
+  },
+  "SonicSpinball": {
+    "name": "Sonic Spinball",
+    "files": []
+  },
+  "SonicHedgehogCD": {
+    "name": "Sonic the Hedgehog CD",
+    "files": []
+  },
+  "TMH2": {
+    "name": "Taisen Mahjong HaoPai 2",
+    "files": []
+  },
+  "TazMania": {
+    "name": "Taz-Mania",
+    "files": []
+  },
+  "Flash": {
+    "name": "The Flash",
+    "files": []
+  },
+  "WorldSeriesBaseball": {
+    "name": "World Series Baseball",
+    "files": []
+  },
+  "VirtuaFighter": {
+    "name": "Virtua Fighter",
+    "files": []
+  },
+  "TitleFight": {
+    "name": "Title Fight",
+    "files": []
+  },
+  "Alien3:Gun": {
+    "name": "Alien 3: The Gun",
+    "files": []
+  },
+  "BurningRival": {
+    "name": "Burning Rival",
+    "files": []
+  },
+  "SegaSonicCosmoFighter": {
+    "name": "SegaSonic Cosmo Fighter",
+    "files": []
+  },
+  "SegaSonicHedgehog": {
+    "name": "SegaSonic the Hedgehog",
+    "files": []
+  },
+  "QuizMekurumekuStory": {
+    "name": "Quiz Mekurumeku Story",
+    "files": []
+  },
+  "SegaSonicPopcornShop": {
+    "name": "SegaSonic Popcorn Shop",
+    "files": []
+  },
+  "Bonkers": {
+    "name": "Bonkers",
+    "files": []
+  },
+  "ClockworkKnight": {
+    "name": "Clockwork Knight",
+    "files": []
+  },
+  "DragonSlayer:EiyuuDensetsu": {
+    "name": "Dragon Slayer: Eiyuu Densetsu",
+    "files": []
+  },
+  "DunkKids": {
+    "name": "Dunk Kids",
+    "files": []
+  },
+  "FOWC:BeyondLimit": {
+    "name": "Formula One World Championship: Beyond the Limit",
+    "files": []
+  },
+  "GNK1": {
+    "name": "Game no Kanzume Vol.1",
+    "files": []
+  },
+  "GNK2": {
+    "name": "Game no Kanzume Vol.2",
+    "files": []
+  },
+  "JLPS2": {
+    "name": "J.League Pro Striker 2",
+    "files": []
+  },
+  "KenyuuDensetsuYaiba": {
+    "name": "Kenyuu Densetsu Yaiba",
+    "files": []
+  },
+  "LordMonarch:TokotonSentouDensetsu": {
+    "name": "Lord Monarch: Tokoton Sentou Densetsu",
+    "files": []
+  },
+  "MKRGG": {
+    "name": "Magic Knight Rayearth (Game Gear)",
+    "files": []
+  },
+  "MKR2:MakingMagicKnight": {
+    "name": "Magic Knight Rayearth 2: Making of Magic Knight",
+    "files": []
+  },
+  "MMPR": {
+    "name": "Mighty Morphin Power Rangers",
+    "files": []
+  },
+  "NBAASDR": {
+    "name": "NBA Action Starring David Robinson",
+    "files": []
+  },
+  "PYGGL94": {
+    "name": "Pro Yakyuu GG League '94",
+    "files": []
+  },
+  "PopfulMail": {
+    "name": "Popful Mail",
+    "files": []
+  },
+  "ShiningForceCD": {
+    "name": "Shining Force CD",
+    "files": []
+  },
+  "StreetsRage3": {
+    "name": "Streets of Rage 3",
+    "files": []
+  },
+  "SonicKnuckles": {
+    "name": "Sonic & Knuckles",
+    "files": []
+  },
+  "SonicDrift": {
+    "name": "Sonic Drift",
+    "files": []
+  },
+  "SonicHedgehog3": {
+    "name": "Sonic the Hedgehog 3",
+    "files": []
+  },
+  "HybridFront": {
+    "name": "The Hybrid Front",
+    "files": []
+  },
+  "TorareteTamaruka": {
+    "name": "Torarete Tamaruka!?",
+    "files": []
+  },
+  "VirtuaRacingDeluxe": {
+    "name": "Virtua Racing Deluxe",
+    "files": []
+  },
+  "WorldHeroes": {
+    "name": "World Heroes",
+    "files": []
+  },
+  "XMen": {
+    "name": "X-Men",
+    "files": []
+  },
+  "XMen:GamesMasterSLegacy": {
+    "name": "X-Men: GamesMaster's Legacy",
+    "files": []
+  },
+  "DaytonaUSA": {
+    "name": "Daytona USA",
+    "files": []
+  },
+  "PuzzleAction:IchidantR": {
+    "name": "Puzzle & Action: Ichidant-R",
+    "files": []
+  },
+  "SegaRallyChampionship": {
+    "name": "Sega Rally Championship",
+    "files": []
+  },
+  "VirtuaCop": {
+    "name": "Virtua Cop",
+    "files": []
+  },
+  "VirtuaFighter2": {
+    "name": "Virtua Fighter 2",
+    "files": []
+  },
+  "VirtuaStriker": {
+    "name": "Virtua Striker",
+    "files": []
+  },
+  "HardDunk": {
+    "name": "Hard Dunk",
+    "files": []
+  },
+  "SoreikeKokology2": {
+    "name": "Soreike Kokology 2",
+    "files": []
+  },
+  "SuperVisualSoccer": {
+    "name": "Super Visual Soccer",
+    "files": []
+  },
+  "TSNM2": {
+    "name": "Tokoro San no MahMahjan 2",
+    "files": []
+  },
+  "QuizGhostHunter": {
+    "name": "Quiz Ghost Hunter",
+    "files": []
+  },
+  "PotoPoto": {
+    "name": "PotoPoto",
+    "files": []
+  },
+  "StackColumns": {
+    "name": "Stack Columns",
+    "files": []
+  },
+  "ZunzunkyouNoYabou": {
+    "name": "Zunzunkyou no Yabou",
+    "files": []
+  },
+  "DesertTank": {
+    "name": "Desert Tank",
+    "files": []
+  },
+  "WingWar": {
+    "name": "Wing War",
+    "files": []
+  },
+  "SportsFishing": {
+    "name": "Sports Fishing",
+    "files": []
+  },
+  "WWTF": {
+    "name": "Waku Waku Tama & Friends",
+    "files": []
+  },
+  "Astal": {
+    "name": "Astal",
+    "files": []
+  },
+  "ASPT:MessageFuture": {
+    "name": "Ayrton Senna Personal Talk: Message for the future",
+    "files": []
+  },
+  "BakuBakuAnimal": {
+    "name": "Baku Baku Animal",
+    "files": []
+  },
+  "BlueSeed:KushinadaHirokuden": {
+    "name": "Blue Seed: Kushinada Hirokuden",
+    "files": []
+  },
+  "ChicagoSyndicate": {
+    "name": "Chicago Syndicate",
+    "files": []
+  },
+  "CKKMN": {
+    "name": "Chōkyūkai Miracle Nine",
+    "files": []
+  },
+  "ClockworkKnight2": {
+    "name": "Clockwork Knight 2",
+    "files": []
+  },
+  "ComixZone": {
+    "name": "Comix Zone",
+    "files": []
+  },
+  "DragonSlayer:EiyuuDensetsuII": {
+    "name": "Dragon Slayer: Eiyuu Densetsu II",
+    "files": []
+  },
+  "EternalChampions:ChallengeDarkSide": {
+    "name": "Eternal Champions: Challenge from the Dark Side",
+    "files": []
+  },
+  "F1Challenge": {
+    "name": "F1 Challenge",
+    "files": []
+  },
+  "Fahrenheit": {
+    "name": "Fahrenheit",
+    "files": []
+  },
+  "GamblePanic": {
+    "name": "Gamble Panic",
+    "files": []
+  },
+  "Garfield:CaughtAct": {
+    "name": "Garfield: Caught in the Act",
+    "files": []
+  },
+  "GreatestNine": {
+    "name": "Greatest Nine",
+    "files": []
+  },
+  "GKND": {
+    "name": "Godzilla Kaijuu no Daishingeki",
+    "files": []
+  },
+  "GoldenAxe:Duel": {
+    "name": "Golden Axe: The Duel",
+    "files": []
+  },
+  "KishinDoujiZenki": {
+    "name": "Kishin Douji Zenki",
+    "files": []
+  },
+  "KnucklesChaotix": {
+    "name": "Knuckles' Chaotix",
+    "files": []
+  },
+  "MagicKnightRayearth": {
+    "name": "Magic Knight Rayearth",
+    "files": []
+  },
+  "MetalHead": {
+    "name": "Metal Head",
+    "files": []
+  },
+  "NHLASH95": {
+    "name": "NHL All-Star Hockey '95",
+    "files": []
+  },
+  "Ninku": {
+    "name": "Ninku",
+    "files": []
+  },
+  "Ninku2:TENM": {
+    "name": "Ninku 2: Tenkuryu-e no Michi",
+    "files": []
+  },
+  "NinkuGaiden:HiroyukiDaikatsugeki": {
+    "name": "Ninku Gaiden: Hiroyuki Daikatsugeki",
+    "files": []
+  },
+  "PanzerDragoon": {
+    "name": "Panzer Dragoon",
+    "files": []
+  },
+  "PepengaPengo": {
+    "name": "Pepenga Pengo",
+    "files": []
+  },
+  "PCDOS": {
+    "name": "Photo CD Operating System",
+    "files": []
+  },
+  "PSFS": {
+    "name": "Pro Striker Final Stage",
+    "files": []
+  },
+  "Ristar": {
+    "name": "Ristar",
+    "files": []
+  },
+  "RoyalStone": {
+    "name": "Royal Stone",
+    "files": []
+  },
+  "ShadowSquadron": {
+    "name": "Shadow Squadron",
+    "files": []
+  },
+  "SIVG": {
+    "name": "Sega International Victory Goal",
+    "files": []
+  },
+  "ShiningForceGaiden:FinalConflict": {
+    "name": "Shining Force Gaiden: Final Conflict",
+    "files": []
+  },
+  "ShiningWisdom": {
+    "name": "Shining Wisdom",
+    "files": []
+  },
+  "ShinobiLegions": {
+    "name": "Shinobi Legions",
+    "files": []
+  },
+  "SportsTalkBaseball": {
+    "name": "Sports Talk Baseball",
+    "files": []
+  },
+  "SonicDrift2": {
+    "name": "Sonic Drift 2",
+    "files": []
+  },
+  "SuperColumns": {
+    "name": "Super Columns",
+    "files": []
+  },
+  "SylvanTale": {
+    "name": "Sylvan Tale",
+    "files": []
+  },
+  "TPYTL": {
+    "name": "Tatakae! Pro Yakyuu Twin League",
+    "files": []
+  },
+  "Ooze": {
+    "name": "The Ooze",
+    "files": []
+  },
+  "VFCGPS1SB": {
+    "name": "Virtua Fighter CG Portrait Series Vol. 1 Sarah Bryant",
+    "files": []
+  },
+  "VFCGPS2JB": {
+    "name": "Virtua Fighter CG Portrait Series Vol. 2 Jacky Bryant",
+    "files": []
+  },
+  "VFCGPS3AY": {
+    "name": "Virtua Fighter CG Portrait Series Vol. 3 Akira Yuki",
+    "files": []
+  },
+  "VFCGPS4PC": {
+    "name": "Virtua Fighter CG Portrait Series Vol. 4 Pai Chan",
+    "files": []
+  },
+  "VFCGPS5WH": {
+    "name": "Virtua Fighter CG Portrait Series Vol. 5 Wolf Hawkfield",
+    "files": []
+  },
+  "VFCGPS6LC": {
+    "name": "Virtua Fighter CG Portrait Series Vol. 6 Lau Chan",
+    "files": []
+  },
+  "VirtuaFighterRemix": {
+    "name": "Virtua Fighter Remix",
+    "files": []
+  },
+  "WildWoody": {
+    "name": "Wild Woody",
+    "files": []
+  },
+  "FightingVipers": {
+    "name": "Fighting Vipers",
+    "files": []
+  },
+  "VirtuaCop2": {
+    "name": "Virtua Cop 2",
+    "files": []
+  },
+  "ManxTTSuperBike": {
+    "name": "Manx TT SuperBike",
+    "files": []
+  },
+  "CoolRiders": {
+    "name": "Cool Riders",
+    "files": []
+  },
+  "Toryuumon": {
+    "name": "Toryuumon",
+    "files": []
+  },
+  "Indy500": {
+    "name": "Indy 500",
+    "files": []
+  },
+  "RailChase2": {
+    "name": "Rail Chase 2",
+    "files": []
+  },
+  "SkyTarget": {
+    "name": "Sky Target",
+    "files": []
+  },
+  "CritterCrusher": {
+    "name": "Critter Crusher",
+    "files": []
+  },
+  "EjihonTanteiJimusho": {
+    "name": "Ejihon Tantei Jimusho",
+    "files": []
+  },
+  "FunkyHeadBoxers": {
+    "name": "Funky Head Boxers",
+    "files": []
+  },
+  "PuzzleAction:TreasureHunt": {
+    "name": "Puzzle & Action: Treasure Hunt",
+    "files": []
+  },
+  "SuperMajorLeague": {
+    "name": "Super Major League",
+    "files": []
+  },
+  "CNID": {
+    "name": "Christmas NiGHTS into Dreams",
+    "files": []
+  },
+  "DaytonaUSA:CCE": {
+    "name": "Daytona USA: Championship Circuit Edition",
+    "files": []
+  },
+  "Decathlete": {
+    "name": "Decathlete",
+    "files": []
+  },
+  "DieHardArcade": {
+    "name": "Die Hard Arcade",
+    "files": []
+  },
+  "DragonForce": {
+    "name": "Dragon Force",
+    "files": []
+  },
+  "Doraemon:WakuwakuPocketParadise": {
+    "name": "Doraemon: Wakuwaku Pocket Paradise",
+    "files": []
+  },
+  "FightersMegamix": {
+    "name": "Fighters Megamix",
+    "files": []
+  },
+  "GNKO": {
+    "name": "Game no Kanzume Otokuyou",
+    "files": []
+  },
+  "GGPortrait:PaiChan": {
+    "name": "GG Portrait: Pai Chan",
+    "files": []
+  },
+  "GGPortrait:YuukiAkira": {
+    "name": "GG Portrait: Yuuki Akira",
+    "files": []
+  },
+  "GreatestNine96": {
+    "name": "Greatest Nine 96",
+    "files": []
+  },
+  "JLPSCOT": {
+    "name": "J.League Pro Soccer Club o Tsukurou!",
+    "files": []
+  },
+  "NeonGenesisEvangelion:1stImpression": {
+    "name": "Neon Genesis Evangelion: 1st Impression",
+    "files": []
+  },
+  "NightsIntoDreams": {
+    "name": "Nights into Dreams...",
+    "files": []
+  },
+  "PanzerDragoonMini": {
+    "name": "Panzer Dragoon Mini",
+    "files": []
+  },
+  "PanzerDragoonZwei": {
+    "name": "Panzer Dragoon Zwei",
+    "files": []
+  },
+  "PetClub:InuDaisuki": {
+    "name": "Pet Club: Inu Daisuki!",
+    "files": []
+  },
+  "PetClub:NekoDaisuki": {
+    "name": "Pet Club: Neko Daisuki!",
+    "files": []
+  },
+  "PYTNT": {
+    "name": "Pro Yakyuu Team no Tsukurou!",
+    "files": []
+  },
+  "SakuraTaisen": {
+    "name": "Sakura Taisen",
+    "files": []
+  },
+  "SRCP": {
+    "name": "Sega Rally Championship Plus",
+    "files": []
+  },
+  "VFCGPS7SD": {
+    "name": "Virtua Fighter CG Portrait Series Vol. 7 Shun Di",
+    "files": []
+  },
+  "VFCGPS8LR": {
+    "name": "Virtua Fighter CG Portrait Series Vol. 8 Lion Rafale",
+    "files": []
+  },
+  "VFCGPS9KM": {
+    "name": "Virtua Fighter CG Portrait Series Vol. 9 Kage Maru",
+    "files": []
+  },
+  "VFCGPS10JM": {
+    "name": "Virtua Fighter CG Portrait Series Vol. 10 Jeffry McWild",
+    "files": []
+  },
+  "VFCGPSFD": {
+    "name": "Virtua Fighter CG Portrait Series The Final Dural",
+    "files": []
+  },
+  "VirtuaFighterKids": {
+    "name": "Virtua Fighter Kids",
+    "files": []
+  },
+  "VictoryGoal96": {
+    "name": "Victory Goal '96",
+    "files": []
+  },
+  "WSB96": {
+    "name": "World Series Baseball '96",
+    "files": []
+  },
+  "WSBII": {
+    "name": "World Series Baseball II",
+    "files": []
+  },
+  "XMen:MojoWorld": {
+    "name": "X-Men: Mojo World",
+    "files": []
+  },
+  "LastBronx": {
+    "name": "Last Bronx",
+    "files": []
+  },
+  "STCC": {
+    "name": "Sega Touring Car Championship",
+    "files": []
+  },
+  "HouseDead": {
+    "name": "The House of the Dead",
+    "files": []
+  },
+  "SonicFighters": {
+    "name": "Sonic the Fighters",
+    "files": []
+  },
+  "QuizMagicalBrain": {
+    "name": "Quiz Magical Brain",
+    "files": []
+  },
+  "WWUR": {
+    "name": "Waku Waku Ultraman Racing",
+    "files": []
+  },
+  "DynamiteBaseball": {
+    "name": "Dynamite Baseball",
+    "files": []
+  },
+  "Virtual:CyberTroopers": {
+    "name": "Virtual On: Cyber Troopers",
+    "files": []
+  },
+  "GunbladeNY": {
+    "name": "Gunblade NY",
+    "files": []
+  },
+  "ScudRace": {
+    "name": "Scud Race",
+    "files": []
+  },
+  "SSSG": {
+    "name": "Sega Ski Super G",
+    "files": []
+  },
+  "VirtuaFighter3": {
+    "name": "Virtua Fighter 3",
+    "files": []
+  },
+  "WaveRunner": {
+    "name": "WaveRunner",
+    "files": []
+  },
+  "VF2CGPS": {
+    "name": "Virtua Fighter 2 CG Portrait Series",
+    "files": []
+  },
+  "Sonic3DBlast": {
+    "name": "Sonic 3D Blast",
+    "files": []
+  },
+  "DaytonaUSAEvolution": {
+    "name": "Daytona USA Evolution",
+    "files": []
+  },
+  "DDM1NA": {
+    "name": "Digital Dance Mix Vol. 1 Namie Amuro",
+    "files": []
+  },
+  "GreatestNine97": {
+    "name": "Greatest Nine 97",
+    "files": []
+  },
+  "HanagumiTaisenColumns": {
+    "name": "Hanagumi Taisen Columns",
+    "files": []
+  },
+  "JLPSCOT2": {
+    "name": "J.League Pro Soccer Club o Tsukurou! 2",
+    "files": []
+  },
+  "NeonGenesisEvangelion:2ndImpression": {
+    "name": "Neon Genesis Evangelion: 2nd Impression",
+    "files": []
+  },
+  "NeonGenesisEvangelion:DigitalCardLibrary": {
+    "name": "Neon Genesis Evangelion: Digital Card Library",
+    "files": []
+  },
+  "PYGN97MM": {
+    "name": "Pro Yakyuu Greatest Nine 97 Make Miracle",
+    "files": []
+  },
+  "STHT": {
+    "name": "Sakura Taisen Hanagumi Tsuushin",
+    "files": []
+  },
+  "STJRS": {
+    "name": "Sakura Taisen Jouki Radio Show",
+    "files": []
+  },
+  "SegaWorldwideSoccer": {
+    "name": "Sega Worldwide Soccer",
+    "files": []
+  },
+  "SWS97": {
+    "name": "Sega Worldwide Soccer 97",
+    "files": []
+  },
+  "SLdnerschild": {
+    "name": "Söldnerschild",
+    "files": []
+  },
+  "SonicKnucklesCollection": {
+    "name": "Sonic & Knuckles Collection",
+    "files": []
+  },
+  "SonicJam": {
+    "name": "Sonic Jam",
+    "files": []
+  },
+  "VirtuaFighterPC": {
+    "name": "Virtua Fighter PC",
+    "files": []
+  },
+  "WSB98": {
+    "name": "World Series Baseball '98",
+    "files": []
+  },
+  "WinterHeat": {
+    "name": "Winter Heat",
+    "files": []
+  },
+  "DynamiteBaseball97": {
+    "name": "Dynamite Baseball 97",
+    "files": []
+  },
+  "MotorRaid": {
+    "name": "Motor Raid",
+    "files": []
+  },
+  "HDLR": {
+    "name": "Harley-Davidson & L.A. Riders",
+    "files": []
+  },
+  "LeMans24": {
+    "name": "Le Mans 24",
+    "files": []
+  },
+  "SegaWaterSki": {
+    "name": "Sega Water Ski",
+    "files": []
+  },
+  "TopSkater": {
+    "name": "Top Skater",
+    "files": []
+  },
+  "VirtuaStriker2": {
+    "name": "Virtua Striker 2",
+    "files": []
+  },
+  "AJPWFV": {
+    "name": "All Japan Pro Wrestling Featuring Virtua",
+    "files": []
+  },
+  "MCDG": {
+    "name": "Maru-chan de Goo!",
+    "files": []
+  },
+  "WakuWakuShinkansen": {
+    "name": "Waku Waku Shinkansen",
+    "files": []
+  },
+  "ScudRacePlus": {
+    "name": "Scud Race Plus",
+    "files": []
+  },
+  "SonicR": {
+    "name": "Sonic R",
+    "files": []
+  },
+  "AdvancedDaisenryaku98": {
+    "name": "Advanced Daisenryaku 98",
+    "files": []
+  },
+  "BurningRangers": {
+    "name": "Burning Rangers",
+    "files": []
+  },
+  "DragonForceII": {
+    "name": "Dragon Force II",
+    "files": []
+  },
+  "GreatestNine98": {
+    "name": "Greatest Nine 98",
+    "files": []
+  },
+  "PanzerDragoonSaga": {
+    "name": "Panzer Dragoon Saga",
+    "files": []
+  },
+  "PasoPicoDoraemon:NNMDDT": {
+    "name": "Paso Pico Doraemon: Nobita no Machinaka Doki Doki Tanken!",
+    "files": []
+  },
+  "PPSPAOHK": {
+    "name": "Paso Pico Sanrio Puroland Asobinagara Oboeyou! Hiragana Katakana",
+    "files": []
+  },
+  "PYGN98SA": {
+    "name": "Pro Yakyuu Greatest Nine 98 Summer Action",
+    "files": []
+  },
+  "PYTOT": {
+    "name": "Pro Yakyuu Team o Tsukurou!",
+    "files": []
+  },
+  "NDTNKNNSSRPG": {
+    "name": "Nippon Daihyou Team no Kantoku ni Narou! Sekaihatsu, Soccer RPG",
+    "files": []
+  },
+  "SegaMemorialSelection": {
+    "name": "Sega Memorial Selection",
+    "files": []
+  },
+  "SakuraTaisen2": {
+    "name": "Sakura Taisen 2",
+    "files": []
+  },
+  "STTG": {
+    "name": "Sakura Taisen Teigeki Graph",
+    "files": []
+  },
+  "SWS98": {
+    "name": "Sega Worldwide Soccer 98",
+    "files": []
+  },
+  "ShoujoKakumeiUtena:IKSM": {
+    "name": "Shoujo Kakumei Utena: Itsuka Kakumei Sareru Monogatari",
+    "files": []
+  },
+  "SonicAdventure": {
+    "name": "Sonic Adventure",
+    "files": []
+  },
+  "VirtuaFighter3tb": {
+    "name": "Virtua Fighter 3tb",
+    "files": []
+  },
+  "WC98F:RoadWin": {
+    "name": "World Cup '98 France: Road to Win",
+    "files": []
+  },
+  "CyberTroopersVirtual:OratorioTangram": {
+    "name": "Cyber Troopers Virtual-On: Oratorio Tangram",
+    "files": []
+  },
+  "SegaBassFishing": {
+    "name": "Sega Bass Fishing",
+    "files": []
+  },
+  "SegaRally2": {
+    "name": "Sega Rally 2",
+    "files": []
+  },
+  "HouseDead2": {
+    "name": "The House of the Dead 2",
+    "files": []
+  },
+  "DaytonaUSA2:BattleEdge": {
+    "name": "Daytona USA 2: Battle on the Edge",
+    "files": []
+  },
+  "DirtDevils": {
+    "name": "Dirt Devils",
+    "files": []
+  },
+  "DynamiteCop": {
+    "name": "Dynamite Cop",
+    "files": []
+  },
+  "FightingVipers2": {
+    "name": "Fighting Vipers 2",
+    "files": []
+  },
+  "LMachineguns": {
+    "name": "L.A. Machineguns",
+    "files": []
+  },
+  "SpikeOut": {
+    "name": "SpikeOut",
+    "files": []
+  },
+  "SkiChamp": {
+    "name": "Ski Champ",
+    "files": []
+  },
+  "OceanHunter": {
+    "name": "The Ocean Hunter",
+    "files": []
+  },
+  "TTRS": {
+    "name": "Taisen Tanto-R Sasissu!",
+    "files": []
+  },
+  "WakuWakuShoubousya": {
+    "name": "Waku Waku Shoubousya",
+    "files": []
+  },
+  "DynamiteBaseballNAOMI": {
+    "name": "Dynamite Baseball NAOMI",
+    "files": []
+  },
+  "DaytonaUSA2": {
+    "name": "Daytona USA 2",
+    "files": []
+  },
+  "DaytonaUSA2:PowerEdition": {
+    "name": "Daytona USA 2: Power Edition",
+    "files": []
+  },
+  "AGGO": {
+    "name": "Atsumare! Guru Guru Onsen",
+    "files": []
+  },
+  "ChuChuRocket": {
+    "name": "Chu Chu Rocket",
+    "files": []
+  },
+  "KSSG": {
+    "name": "Kiteretsu Shounen's Gangagan",
+    "files": []
+  },
+  "MFTMP1L": {
+    "name": "Miffy The First Time To Meet Pasokonsofuto (1) Life",
+    "files": []
+  },
+  "SegaSmashPack": {
+    "name": "Sega Smash Pack",
+    "files": []
+  },
+  "Shenmue": {
+    "name": "Shenmue",
+    "files": []
+  },
+  "SpaceChannel5": {
+    "name": "Space Channel 5",
+    "files": []
+  },
+  "SHPA": {
+    "name": "Sonic the Hedgehog Pocket Adventure",
+    "files": []
+  },
+  "X18Wheeler:AmericanProTrucker": {
+    "name": "18 Wheeler: American Pro Trucker",
+    "files": []
+  },
+  "CrazyTaxi": {
+    "name": "Crazy Taxi",
+    "files": []
+  },
+  "FerrariF355Challenge": {
+    "name": "Ferrari F355 Challenge",
+    "files": []
+  },
+  "SambaDeAmigo": {
+    "name": "Samba de Amigo",
+    "files": []
+  },
+  "SegaMarineFishing": {
+    "name": "Sega Marine Fishing",
+    "files": []
+  },
+  "SegaTetris": {
+    "name": "Sega Tetris",
+    "files": []
+  },
+  "TypingDead": {
+    "name": "The Typing of the Dead",
+    "files": []
+  },
+  "VirtuaTennis": {
+    "name": "Virtua Tennis",
+    "files": []
+  },
+  "F355Challenge": {
+    "name": "F355 Challenge",
+    "files": []
+  },
+  "EmergencyCallAmbulance": {
+    "name": "Emergency Call Ambulance",
+    "files": []
+  },
+  "MagicalTruckAdventure": {
+    "name": "Magical Truck Adventure",
+    "files": []
+  },
+  "MoguRapper": {
+    "name": "Mogu Rapper",
+    "files": []
+  },
+  "AirlinePilots": {
+    "name": "Airline Pilots",
+    "files": []
+  },
+  "BraveFireFighters": {
+    "name": "Brave FireFighters",
+    "files": []
+  },
+  "DerbyOwnersClub": {
+    "name": "Derby Owners Club",
+    "files": []
+  },
+  "GiantGram2:AJPWNB": {
+    "name": "Giant Gram 2 : All Japan Pro Wrestling In Nippon Budokan",
+    "files": []
+  },
+  "JamboSafari": {
+    "name": "Jambo! Safari",
+    "files": []
+  },
+  "KCMTV": {
+    "name": "Kasei Channel Mars TV",
+    "files": []
+  },
+  "RingOut4x4": {
+    "name": "Ring Out 4x4",
+    "files": []
+  },
+  "Outtrigger": {
+    "name": "Outtrigger",
+    "files": []
+  },
+  "SML99": {
+    "name": "Super Major League '99",
+    "files": []
+  },
+  "TouchDeUno": {
+    "name": "Touch De Uno!",
+    "files": []
+  },
+  "ToyFighter": {
+    "name": "Toy Fighter",
+    "files": []
+  },
+  "VS2V2000": {
+    "name": "Virtua Striker 2 ver.2000",
+    "files": []
+  },
+  "ZombieRevenge": {
+    "name": "Zombie Revenge",
+    "files": []
+  },
+  "VirtuaNBA": {
+    "name": "Virtua NBA",
+    "files": []
+  },
+  "B2000VF": {
+    "name": "Bikkuriman 2000 Viva! Festival!",
+    "files": []
+  },
+  "B2000VPF": {
+    "name": "Bikkuriman 2000 Viva! Pocket Festival!",
+    "files": []
+  },
+  "CardcaptorSakura:TNVD": {
+    "name": "Cardcaptor Sakura: Tomoyo no Video Daisakusen",
+    "files": []
+  },
+  "DaytonaUSA2001": {
+    "name": "Daytona USA 2001",
+    "files": []
+  },
+  "DerbyTsuku:DUOT": {
+    "name": "Derby Tsuku: Derby Uma o Tsukurou!",
+    "files": []
+  },
+  "GiantGram2000:AJPW3": {
+    "name": "Giant Gram 2000: All Japan Pro Wrestling 3",
+    "files": []
+  },
+  "JetSetRadio": {
+    "name": "Jet Set Radio",
+    "files": []
+  },
+  "MPYTOT": {
+    "name": "Motto Pro Yakyuu Team o Tsukurou!",
+    "files": []
+  },
+  "PhantasyStarOnline": {
+    "name": "Phantasy Star Online",
+    "files": []
+  },
+  "PYTDAN": {
+    "name": "Pro Yakyuu Team de Asobou Net!",
+    "files": []
+  },
+  "QAMS:TatakauTsubasaTomon": {
+    "name": "Quiz Aa! Megami-sama: Tatakau Tsubasa to Tomon",
+    "files": []
+  },
+  "RHN1": {
+    "name": "Rent A Hero No.1",
+    "files": []
+  },
+  "Roommania203": {
+    "name": "Roommania #203",
+    "files": []
+  },
+  "SegaGT": {
+    "name": "Sega GT",
+    "files": []
+  },
+  "SkiesArcadia": {
+    "name": "Skies of Arcadia",
+    "files": []
+  },
+  "SoccerTsukuTokudaigou:JLPSCOT": {
+    "name": "Soccer Tsuku Tokudaigou: J.League Pro Soccer Club o Tsukurou!",
+    "files": []
+  },
+  "VirtuaAthlete2K": {
+    "name": "Virtua Athlete 2K",
+    "files": []
+  },
+  "ConfidentialMission": {
+    "name": "Confidential Mission",
+    "files": []
+  },
+  "SportsJam": {
+    "name": "Sports Jam",
+    "files": []
+  },
+  "CrackinDJ": {
+    "name": "Crackin' DJ",
+    "files": []
+  },
+  "CyberTroopersVirtual:OTMSBSV566": {
+    "name": "Cyber Troopers Virtual-On: Oratorio Tangram M.S.B.S. Ver. 5.66",
+    "files": []
+  },
+  "GiantGram2000:AJPW3BMG": {
+    "name": "Giant Gram 2000 : All Japan Pro Wrestling 3 Brave Men Of Glory",
+    "files": []
+  },
+  "QAMS:TatakauTsubasaTomoni": {
+    "name": "Quiz Aa! Megami-sama: Tatakau Tsubasa to Tomoni",
+    "files": []
+  },
+  "PlanetHarriers": {
+    "name": "Planet Harriers",
+    "files": []
+  },
+  "ShakattoTambourin": {
+    "name": "Shakatto Tambourin",
+    "files": []
+  },
+  "SegaStrikeFighter": {
+    "name": "Sega Strike Fighter",
+    "files": []
+  },
+  "SlashOut": {
+    "name": "SlashOut",
+    "files": []
+  },
+  "X90Minutes:SegaChampionshipFootball": {
+    "name": "90 Minutes: Sega Championship Football",
+    "files": []
+  },
+  "AlienFrontOnline": {
+    "name": "Alien Front Online",
+    "files": []
+  },
+  "BokuDoraemon": {
+    "name": "Boku Doraemon",
+    "files": []
+  },
+  "CandyStripe": {
+    "name": "Candy Stripe",
+    "files": []
+  },
+  "ColumnsCrown": {
+    "name": "Columns Crown",
+    "files": []
+  },
+  "CosmicSmash": {
+    "name": "Cosmic Smash",
+    "files": []
+  },
+  "CrazyTaxi2": {
+    "name": "Crazy Taxi 2",
+    "files": []
+  },
+  "DerbyTsuku2": {
+    "name": "Derby Tsuku 2",
+    "files": []
+  },
+  "GGO2": {
+    "name": "Guru Guru Onsen 2",
+    "files": []
+  },
+  "HundredSwords": {
+    "name": "Hundred Swords",
+    "files": []
+  },
+  "PasoPicoDoraemon:TMDD": {
+    "name": "Paso Pico Doraemon: Time Machine de Daibouken!",
+    "files": []
+  },
+  "PPGGPPLTKZ": {
+    "name": "Paso Pico Go! Go! Paso Pico Land Tanoshii Kodomo Zukan",
+    "files": []
+  },
+  "PPMSDA": {
+    "name": "Paso Pico McDonald's de Asobo!",
+    "files": []
+  },
+  "PYTOTA": {
+    "name": "Pro Yakyuu Team o Tsukurou! & Asobou!",
+    "files": []
+  },
+  "PuyoPop": {
+    "name": "Puyo Pop",
+    "files": []
+  },
+  "Rez": {
+    "name": "Rez",
+    "files": []
+  },
+  "SakuraTaisen3": {
+    "name": "Sakura Taisen 3",
+    "files": []
+  },
+  "SBF2": {
+    "name": "Sega Bass Fishing 2",
+    "files": []
+  },
+  "Segagaga": {
+    "name": "Segagaga",
+    "files": []
+  },
+  "ShenmueII": {
+    "name": "Shenmue II",
+    "files": []
+  },
+  "STT2:JLPSCOT": {
+    "name": "Soccer Tsuku Tokudaigou 2: J.League Pro Soccer Club o Tsukurou!",
+    "files": []
+  },
+  "SonicAdvance": {
+    "name": "Sonic Advance",
+    "files": []
+  },
+  "SonicAdventure2": {
+    "name": "Sonic Adventure 2",
+    "files": []
+  },
+  "SonicAdventure2:Battle": {
+    "name": "Sonic Adventure 2: Battle",
+    "files": []
+  },
+  "SuperMonkeyBall": {
+    "name": "Super Monkey Ball",
+    "files": []
+  },
+  "OuttriggerVideoGame": {
+    "name": "Outtrigger (video game)",
+    "files": []
+  },
+  "VampireNight": {
+    "name": "Vampire Night",
+    "files": []
+  },
+  "VirtuaTennis2": {
+    "name": "Virtua Tennis 2",
+    "files": []
+  },
+  "WSB2": {
+    "name": "World Series Baseball 2K1",
+    "files": []
+  },
+  "YSGW1": {
+    "name": "Yu Suzuki Game Works Vol. 1",
+    "files": []
+  },
+  "BeachSpikers": {
+    "name": "Beach Spikers",
+    "files": []
+  },
+  "VirtuaFighter4": {
+    "name": "Virtua Fighter 4",
+    "files": []
+  },
+  "VirtuaStriker3": {
+    "name": "Virtua Striker 3",
+    "files": []
+  },
+  "CTVF": {
+    "name": "Cyber Troopers Virtual-On Force",
+    "files": []
+  },
+  "AlienFront": {
+    "name": "Alien Front",
+    "files": []
+  },
+  "AirTrix": {
+    "name": "Air Trix",
+    "files": []
+  },
+  "ClubKart": {
+    "name": "Club Kart",
+    "files": []
+  },
+  "VirtuaGolf": {
+    "name": "Virtua Golf",
+    "files": []
+  },
+  "InuNoOsanpo": {
+    "name": "Inu no Osanpo",
+    "files": []
+  },
+  "LaKeyboard": {
+    "name": "La Keyboard",
+    "files": []
+  },
+  "LupinIII:Shooting": {
+    "name": "Lupin III: The Shooting",
+    "files": []
+  },
+  "MonkeyBall": {
+    "name": "Monkey Ball",
+    "files": []
+  },
+  "SpikersBattle": {
+    "name": "Spikers Battle",
+    "files": []
+  },
+  "WildRiders": {
+    "name": "Wild Riders",
+    "files": []
+  },
+  "WSB2001": {
+    "name": "World Series Baseball (2001)",
+    "files": []
+  },
+  "FC2ICE": {
+    "name": "F355 Challenge 2 International Course Edition",
+    "files": []
+  },
+  "AeroElite:CombatAcademy": {
+    "name": "Aero Elite: Combat Academy",
+    "files": []
+  },
+  "AlteredBeast:GuardianRealms": {
+    "name": "Altered Beast: Guardian of the Realms",
+    "files": []
+  },
+  "BaseballAdvance": {
+    "name": "Baseball Advance",
+    "files": []
+  },
+  "CrazyTaxi3:HighRoller": {
+    "name": "Crazy Taxi 3: High Roller",
+    "files": []
+  },
+  "Gunvalkyrie": {
+    "name": "Gunvalkyrie",
+    "files": []
+  },
+  "GGO3": {
+    "name": "Guru Guru Onsen 3",
+    "files": []
+  },
+  "GuruGuruOnsen": {
+    "name": "Guru Guru Onsen",
+    "files": []
+  },
+  "HomeRunKing": {
+    "name": "Home Run King",
+    "files": []
+  },
+  "JSRF": {
+    "name": "Jet Set Radio Future",
+    "files": []
+  },
+  "MSTD": {
+    "name": "MiniMoni. Shakka to Tambourine! Dapyon!",
+    "files": []
+  },
+  "PanzerDragoonOrta": {
+    "name": "Panzer Dragoon Orta",
+    "files": []
+  },
+  "PSOEIII": {
+    "name": "Phantasy Star Online Episode I & II",
+    "files": []
+  },
+  "SakuraTaisen4": {
+    "name": "Sakura Taisen 4",
+    "files": []
+  },
+  "SBFD": {
+    "name": "Sega Bass Fishing Duel",
+    "files": []
+  },
+  "SegaGT2002": {
+    "name": "Sega GT 2002",
+    "files": []
+  },
+  "Shinobi2002": {
+    "name": "Shinobi (2002)",
+    "files": []
+  },
+  "SC5P2": {
+    "name": "Space Channel 5 Part 2",
+    "files": []
+  },
+  "SkiesArcadia:Legends": {
+    "name": "Skies of Arcadia: Legends",
+    "files": []
+  },
+  "SoccerTsuku2002:JLPSCOT": {
+    "name": "Soccer Tsuku 2002: J.League Pro Soccer Club o Tsukurou!",
+    "files": []
+  },
+  "SMB2": {
+    "name": "Super Monkey Ball 2",
+    "files": []
+  },
+  "SMBJ": {
+    "name": "Super Monkey Ball Jr.",
+    "files": []
+  },
+  "SonicAdvance2": {
+    "name": "Sonic Advance 2",
+    "files": []
+  },
+  "SonicMegaCollection": {
+    "name": "Sonic Mega Collection",
+    "files": []
+  },
+  "Switch": {
+    "name": "Switch",
+    "files": []
+  },
+  "HouseDeadIII": {
+    "name": "The House of the Dead III",
+    "files": []
+  },
+  "PinballDead": {
+    "name": "The Pinball of the Dead",
+    "files": []
+  },
+  "TypingSpaceHarrier": {
+    "name": "Typing Space Harrier",
+    "files": []
+  },
+  "OnlineGames:DGGO": {
+    "name": "Online Games: Dai Guru Guru Onsen",
+    "files": []
+  },
+  "KingRoute66": {
+    "name": "The King of Route 66",
+    "files": []
+  },
+  "VF4E": {
+    "name": "Virtua Fighter 4 Evolution",
+    "files": []
+  },
+  "IDAS": {
+    "name": "Initial D Arcade Stage",
+    "files": []
+  },
+  "LupinIII:Typing": {
+    "name": "Lupin III: The Typing",
+    "files": []
+  },
+  "SegaDrivingSimulator": {
+    "name": "Sega Driving Simulator",
+    "files": []
+  },
+  "SNTMMJ": {
+    "name": "Sega Network Taisen Mahjong MJ",
+    "files": []
+  },
+  "SoulSurfer": {
+    "name": "Soul Surfer",
+    "files": []
+  },
+  "ShootoutPool": {
+    "name": "Shootout Pool",
+    "files": []
+  },
+  "MazeKings": {
+    "name": "The Maze of the Kings",
+    "files": []
+  },
+  "WCCFS20012002": {
+    "name": "World Club Champion Football Serie A 2001-2002",
+    "files": []
+  },
+  "VirtuaStriker2002": {
+    "name": "Virtua Striker 2002",
+    "files": []
+  },
+  "FFC2002": {
+    "name": "Ferrari F355 Challenge (2002)",
+    "files": []
+  },
+  "VirtuaCop:EliteEdition": {
+    "name": "Virtua Cop: Elite Edition",
+    "files": []
+  },
+  "AstroBoy:OmegaFactor": {
+    "name": "Astro Boy: Omega Factor",
+    "files": []
+  },
+  "BHGE": {
+    "name": "Billy Hatcher and the Giant Egg",
+    "files": []
+  },
+  "CTVM": {
+    "name": "Cyber Troopers Virtual-On Marz",
+    "files": []
+  },
+  "DerbyTsuku3:DUOT": {
+    "name": "Derby Tsuku 3: Derby Uma o Tsukurou!",
+    "files": []
+  },
+  "FZeroGX": {
+    "name": "F-Zero GX",
+    "files": []
+  },
+  "GekitouProYakyuu": {
+    "name": "Gekitou Pro Yakyuu",
+    "files": []
+  },
+  "IDSS": {
+    "name": "Initial D Special Stage",
+    "files": []
+  },
+  "NewRoommania:PororiSeishun": {
+    "name": "New Roommania: Porori Seishun",
+    "files": []
+  },
+  "Nightshade": {
+    "name": "Nightshade",
+    "files": []
+  },
+  "JLPSCOT3": {
+    "name": "J.League Pro Soccer Club o Tsukurou! 3",
+    "files": []
+  },
+  "PSOEIII:CRDR": {
+    "name": "Phantasy Star Online Episode III: C.A.R.D. Revolution",
+    "files": []
+  },
+  "PYTOT2": {
+    "name": "Pro Yakyuu Team o Tsukurou! 2",
+    "files": []
+  },
+  "PYTOT2003": {
+    "name": "Pro Yakyuu Team o Tsukurou! 2003",
+    "files": []
+  },
+  "SakuraTaisen:AtsukiChishioNi": {
+    "name": "Sakura Taisen: Atsuki Chishio Ni",
+    "files": []
+  },
+  "SegaGTOnline": {
+    "name": "Sega GT Online",
+    "files": []
+  },
+  "SonicAdventureDX:DirectorSCut": {
+    "name": "Sonic Adventure DX: Director's Cut",
+    "files": []
+  },
+  "SonicHeroes": {
+    "name": "Sonic Heroes",
+    "files": []
+  },
+  "SonicPinballParty": {
+    "name": "Sonic Pinball Party",
+    "files": []
+  },
+  "SDFM": {
+    "name": "The Super Dimension Fortress Macross",
+    "files": []
+  },
+  "VirtuaFighter:10thAnniversary": {
+    "name": "Virtua Fighter: 10th Anniversary",
+    "files": []
+  },
+  "PuyoPopFever": {
+    "name": "Puyo Pop Fever",
+    "files": []
+  },
+  "Mushiking:KingBeetles": {
+    "name": "Mushiking: The King of Beetles",
+    "files": []
+  },
+  "SNTMM": {
+    "name": "Sega Network Taisen Mahjong MJ2",
+    "files": []
+  },
+  "VirtuaCop3": {
+    "name": "Virtua Cop 3",
+    "files": []
+  },
+  "FZeroAX": {
+    "name": "F-Zero AX",
+    "files": []
+  },
+  "AvalonNoKagi:WizardMaster": {
+    "name": "Avalon no Kagi: The Wizard Master",
+    "files": []
+  },
+  "ChoujikuuYousaiMacross": {
+    "name": "Choujikuu Yousai Macross",
+    "files": []
+  },
+  "AdiosAmebas": {
+    "name": "Adios Amebas",
+    "files": []
+  },
+  "BlobBusters": {
+    "name": "Blob Busters",
+    "files": []
+  },
+  "BreakEggs": {
+    "name": "Break the Eggs",
+    "files": []
+  },
+  "DepthCharge": {
+    "name": "Depth Charge",
+    "files": []
+  },
+  "GalaxyPatrol": {
+    "name": "Galaxy Patrol",
+    "files": []
+  },
+  "KrazyKings": {
+    "name": "Krazy Kings",
+    "files": []
+  },
+  "Pengo": {
+    "name": "Pengo",
+    "files": []
+  },
+  "PenguinLuv": {
+    "name": "Penguin Luv",
+    "files": []
+  },
+  "SegaFastLane": {
+    "name": "Sega Fast Lane",
+    "files": []
+  },
+  "SHRK2": {
+    "name": "Sega Home Run King 2",
+    "files": []
+  },
+  "SegaMobileBaseBall": {
+    "name": "Sega Mobile BaseBall",
+    "files": []
+  },
+  "SSMB": {
+    "name": "Sega Super Monkey Ball",
+    "files": []
+  },
+  "SegaSnowboarding": {
+    "name": "Sega Snowboarding",
+    "files": []
+  },
+  "SegaSoccerSlam": {
+    "name": "Sega Soccer Slam",
+    "files": []
+  },
+  "SSMG": {
+    "name": "Sega Sports Mobile Golf",
+    "files": []
+  },
+  "Shiftris": {
+    "name": "Shiftris",
+    "files": []
+  },
+  "SlidinSmiley": {
+    "name": "Slidin' Smiley",
+    "files": []
+  },
+  "SpaceGunner": {
+    "name": "Space Gunner",
+    "files": []
+  },
+  "SpaceSpyders": {
+    "name": "Space Spyders",
+    "files": []
+  },
+  "TrickyThird": {
+    "name": "Tricky Third",
+    "files": []
+  },
+  "Vectorman": {
+    "name": "Vectorman",
+    "files": []
+  },
+  "SonicBattle": {
+    "name": "Sonic Battle",
+    "files": []
+  },
+  "AstroBoy": {
+    "name": "Astro Boy",
+    "files": []
+  },
+  "BloodWillTell:TOSD": {
+    "name": "Blood Will Tell: Tezuka Osamu's Dororo",
+    "files": []
+  },
+  "DerbyTsuku4:DUOT": {
+    "name": "Derby Tsuku 4: Derby Uma o Tsukurou!",
+    "files": []
+  },
+  "DOCO": {
+    "name": "Derby Owners Club Online",
+    "files": []
+  },
+  "FeelMagic:XYXX": {
+    "name": "Feel the Magic: XY/XX",
+    "files": []
+  },
+  "FFSW": {
+    "name": "Finny the Fish & the Seven Waters",
+    "files": []
+  },
+  "JLPSCOT04": {
+    "name": "J.League Pro Soccer Club o Tsukurou! '04",
+    "files": []
+  },
+  "LilliputOukoku:LillimoniIsshoPuni": {
+    "name": "Lilliput Oukoku: Lillimoni to Issho Puni!",
+    "files": []
+  },
+  "PSOEIV:BlueBurst": {
+    "name": "Phantasy Star Online Episode IV: Blue Burst",
+    "files": []
+  },
+  "SakuraTaisenMonogatari:MysteriousParis": {
+    "name": "Sakura Taisen Monogatari: Mysterious Paris",
+    "files": []
+  },
+  "STVE0:KNSM": {
+    "name": "Sakura Taisen V Episode 0: Kouya no Samurai Musume",
+    "files": []
+  },
+  "SA2500S16:VirtuaFighter2": {
+    "name": "Sega Ages 2500 Series Vol. 16: Virtua Fighter 2",
+    "files": []
+  },
+  "SegaSuperstars": {
+    "name": "Sega Superstars",
+    "files": []
+  },
+  "ShiningForce:ResurrectionDarkDragon": {
+    "name": "Shining Force: Resurrection of the Dark Dragon",
+    "files": []
+  },
+  "SonicAdvance3": {
+    "name": "Sonic Advance 3",
+    "files": []
+  },
+  "SMCP": {
+    "name": "Sonic Mega Collection Plus",
+    "files": []
+  },
+  "TypingDead:ZombiePanic": {
+    "name": "The Typing of the Dead: Zombie Panic",
+    "files": []
+  },
+  "VirtuaQuest": {
+    "name": "Virtua Quest",
+    "files": []
+  },
+  "GhostSquad": {
+    "name": "Ghost Squad",
+    "files": []
+  },
+  "OshareMajo:LoveBerry": {
+    "name": "Oshare Majo: Love and Berry",
+    "files": []
+  },
+  "OllieKing": {
+    "name": "Ollie King",
+    "files": []
+  },
+  "QuestD": {
+    "name": "Quest of D",
+    "files": []
+  },
+  "SegaGolfClub": {
+    "name": "Sega Golf Club",
+    "files": []
+  },
+  "VirtuaStriker4": {
+    "name": "Virtua Striker 4",
+    "files": []
+  },
+  "SA250016:VirtuaFighter2": {
+    "name": "Sega Ages 2500 Vol. 16: Virtua Fighter 2",
+    "files": []
+  },
+  "OutRun2SP": {
+    "name": "OutRun 2 SP",
+    "files": []
+  },
+  "VF4FT": {
+    "name": "Virtua Fighter 4 Final Tuned",
+    "files": []
+  },
+  "JLPSCOTM": {
+    "name": "J.League Pro Soccer Club o Tsukurou! Mobile",
+    "files": []
+  },
+  "SonicN": {
+    "name": "Sonic N",
+    "files": []
+  },
+  "SuperRealTennis": {
+    "name": "Super Real Tennis",
+    "files": []
+  },
+  "AlteredBeast2005": {
+    "name": "Altered Beast (2005)",
+    "files": []
+  },
+  "DUOT5": {
+    "name": "Derby Uma o Tsukurou! 5",
+    "files": []
+  },
+  "KonchuuOujaMushiking:GCENM": {
+    "name": "Konchuu Ouja Mushiking: Greatest Champion e no Michi",
+    "files": []
+  },
+  "KonchuuOujaMushiking:GCENMDS": {
+    "name": "Konchuu Ouja Mushiking: Greatest Champion e no Michi DS",
+    "files": []
+  },
+  "PYTOT3": {
+    "name": "Pro Yakyuu Team o Tsukurou! 3",
+    "files": []
+  },
+  "PPF2": {
+    "name": "Puyo Puyo Fever 2",
+    "files": []
+  },
+  "SakuraWars:SLML": {
+    "name": "Sakura Wars: So Long, My Love",
+    "files": []
+  },
+  "SA2500S19:FightingVipers": {
+    "name": "Sega Ages 2500 Series Vol. 19: Fighting Vipers",
+    "files": []
+  },
+  "SegaCasino": {
+    "name": "Sega Casino",
+    "files": []
+  },
+  "ShadowHedgehog": {
+    "name": "Shadow the Hedgehog",
+    "files": []
+  },
+  "Spikeout:BattleStreet": {
+    "name": "Spikeout: Battle Street",
+    "files": []
+  },
+  "SonicGemsCollection": {
+    "name": "Sonic Gems Collection",
+    "files": []
+  },
+  "SonicRush": {
+    "name": "Sonic Rush",
+    "files": []
+  },
+  "SuperMonkeyBall:TouchRoll": {
+    "name": "Super Monkey Ball: Touch & Roll",
+    "files": []
+  },
+  "SMBD": {
+    "name": "Super Monkey Ball Deluxe",
+    "files": []
+  },
+  "HDIII2005": {
+    "name": "The House of the Dead III (2005)",
+    "files": []
+  },
+  "RubRabbits": {
+    "name": "The Rub Rabbits!",
+    "files": []
+  },
+  "Yakuza": {
+    "name": "Yakuza",
+    "files": []
+  },
+  "DinosaurKing": {
+    "name": "Dinosaur King",
+    "files": []
+  },
+  "HouseDead4": {
+    "name": "The House of the Dead 4",
+    "files": []
+  },
+  "ExtremeHunting": {
+    "name": "Extreme Hunting",
+    "files": []
+  },
+  "KMPNBH": {
+    "name": "Kochoja Mushiking Popo no Boken-hen",
+    "files": []
+  },
+  "MSG0079CB": {
+    "name": "Mobile Suit Gundam 0079 Card Builder",
+    "files": []
+  },
+  "SangokushiTaisen": {
+    "name": "Sangokushi Taisen",
+    "files": []
+  },
+  "QDV20:GofuNoKeisyousya": {
+    "name": "Quest of D Ver. 2.0: Gofu no Keisyousya",
+    "files": []
+  },
+  "SA250019:FightingVipers": {
+    "name": "Sega Ages 2500 Vol. 19: Fighting Vipers",
+    "files": []
+  },
+  "SNTMM2005": {
+    "name": "Sega Network Taisen Mahjong MJ3",
+    "files": []
+  },
+  "JLPSCOTM2": {
+    "name": "J.League Pro Soccer Club o Tsukurou! Mobile 2",
+    "files": []
+  },
+  "JLPSCOTM3": {
+    "name": "J.League Pro Soccer Club o Tsukurou! Mobile 3",
+    "files": []
+  },
+  "PocketKingdom": {
+    "name": "Pocket Kingdom",
+    "files": []
+  },
+  "ShiningForceChronicle": {
+    "name": "Shining Force Chronicle",
+    "files": []
+  },
+  "SFCII": {
+    "name": "Shining Force Chronicle II",
+    "files": []
+  },
+  "Doraemon:NSD2006DS": {
+    "name": "Doraemon: Nobita's Dinosaur 2006 DS",
+    "files": []
+  },
+  "InitialD:StreetStage": {
+    "name": "Initial D: Street Stage",
+    "files": []
+  },
+  "Jukugon": {
+    "name": "Jukugon",
+    "files": []
+  },
+  "MindQuiz:YourBrainCoach": {
+    "name": "Mind Quiz: Your Brain Coach",
+    "files": []
+  },
+  "MMKN:SegaGolfClub": {
+    "name": "Miyasato Miyoshi Kyoudai Naizou: Sega Golf Club",
+    "files": []
+  },
+  "PhantasyStarUniverse": {
+    "name": "Phantasy Star Universe",
+    "files": []
+  },
+  "PCOTKHP": {
+    "name": "Planetarium Creator Ohira Takayuki Kanshuu Homestar Portable",
+    "files": []
+  },
+  "PSCOTEC": {
+    "name": "Pro Soccer Club o Tsukurou! Europe Championship",
+    "files": []
+  },
+  "PP1A": {
+    "name": "Puyo Puyo! 15th Anniversary",
+    "files": []
+  },
+  "ST12": {
+    "name": "Sakura Taisen 1&2",
+    "files": []
+  },
+  "SA2500S26:DynamiteDeka": {
+    "name": "Sega Ages 2500 Series Vol. 26: Dynamite Deka",
+    "files": []
+  },
+  "SegaRally2006": {
+    "name": "Sega Rally 2006",
+    "files": []
+  },
+  "SonicRiders": {
+    "name": "Sonic Riders",
+    "files": []
+  },
+  "SonicRivals": {
+    "name": "Sonic Rivals",
+    "files": []
+  },
+  "SonicHedgehog2006": {
+    "name": "Sonic the Hedgehog 2006",
+    "files": []
+  },
+  "SonicHedgehog:Genesis": {
+    "name": "Sonic the Hedgehog: Genesis",
+    "files": []
+  },
+  "SMBBB": {
+    "name": "Super Monkey Ball Banana Blitz",
+    "files": []
+  },
+  "OshareMajo:LoveBerryDS": {
+    "name": "Oshare Majo: Love and Berry DS",
+    "files": []
+  },
+  "VirtuaProFootball": {
+    "name": "Virtua Pro Football",
+    "files": []
+  },
+  "Yakuza2": {
+    "name": "Yakuza 2",
+    "files": []
+  },
+  "VirtuaFighter5": {
+    "name": "Virtua Fighter 5",
+    "files": []
+  },
+  "VirtuaTennis3": {
+    "name": "Virtua Tennis 3",
+    "files": []
+  },
+  "AfterBurnerClimax": {
+    "name": "After Burner Climax",
+    "files": []
+  },
+  "ExtremeHunting2": {
+    "name": "Extreme Hunting 2",
+    "files": []
+  },
+  "TouchDeZunou": {
+    "name": "Touch De Zunou",
+    "files": []
+  },
+  "LSGJ:LostIslandSpice": {
+    "name": "Let's Go Jungle!: Lost on the Island of Spice",
+    "files": []
+  },
+  "O2SPSDX": {
+    "name": "OutRun 2 SP SDX",
+    "files": []
+  },
+  "QDV30:OukokuNoSyugosya": {
+    "name": "Quest of D Ver 3.0: Oukoku no Syugosya",
+    "files": []
+  },
+  "SGCV2006": {
+    "name": "Sega Golf Club Ver. 2006",
+    "files": []
+  },
+  "MSKN:SegaGolfclub": {
+    "name": "Miyazato San Kyoudai Naizou: Sega Golfclub",
+    "files": []
+  },
+  "SFCIII": {
+    "name": "Shining Force Chronicle III",
+    "files": []
+  },
+  "ShiningRoad:Dragon": {
+    "name": "Shining Road: To The Dragon",
+    "files": []
+  },
+  "BrainAssist": {
+    "name": "Brain Assist",
+    "files": []
+  },
+  "Doraemon:NNSMDDS": {
+    "name": "Doraemon: Nobita no Shin Makai Daibouken DS",
+    "files": []
+  },
+  "JLPSCOT5": {
+    "name": "J.League Pro Soccer Club o Tsukurou! 5",
+    "files": []
+  },
+  "KasekiPlay": {
+    "name": "Kaseki Play",
+    "files": []
+  },
+  "KouchuuOuja:MKSC": {
+    "name": "Kouchuu Ouja: Mushi King Super Collection",
+    "files": []
+  },
+  "MSOG": {
+    "name": "Mario & Sonic at the Olympic Games",
+    "files": []
+  },
+  "NiGHTS:JourneyDreams": {
+    "name": "NiGHTS: Journey of Dreams",
+    "files": []
+  },
+  "PhantasyStarUniverse:AmbitionIlluminus": {
+    "name": "Phantasy Star Universe: Ambition of the Illuminus",
+    "files": []
+  },
+  "STNDSDYSBMJ": {
+    "name": "Saitou Takashi no DS de Yomu Sansyoku Ballpen Meisaku Jyuku",
+    "files": []
+  },
+  "SangokushiTaisenDS": {
+    "name": "Sangokushi Taisen DS",
+    "files": []
+  },
+  "SegaRallyRevo": {
+    "name": "Sega Rally Revo",
+    "files": []
+  },
+  "SonicSecretRings": {
+    "name": "Sonic and the Secret Rings",
+    "files": []
+  },
+  "SonicRushAdventure": {
+    "name": "Sonic Rush Adventure",
+    "files": []
+  },
+  "SonicRivals2": {
+    "name": "Sonic Rivals 2",
+    "files": []
+  },
+  "OnseiKanjouSokuteiki:KokoroScan": {
+    "name": "Onsei Kanjou Sokuteiki: Kokoro Scan",
+    "files": []
+  },
+  "DynamiteDekaEX": {
+    "name": "Dynamite Deka EX",
+    "files": []
+  },
+  "KingBeetle:BattleTerminal": {
+    "name": "King of Beetle: Battle Terminal",
+    "files": []
+  },
+  "IssyoNiWanwan": {
+    "name": "Issyo ni Wanwan",
+    "files": []
+  },
+  "ManicPanicGhost": {
+    "name": "Manic Panic Ghost",
+    "files": []
+  },
+  "RhythmTengoku": {
+    "name": "Rhythm Tengoku",
+    "files": []
+  },
+  "X2SPICY": {
+    "name": "2 SPICY",
+    "files": []
+  },
+  "GhostSquadEvolution": {
+    "name": "Ghost Squad Evolution",
+    "files": []
+  },
+  "NTQAXA": {
+    "name": "Network Taisen Quiz Answer X Answer",
+    "files": []
+  },
+  "IDAS4": {
+    "name": "Initial D Arcade Stage 4",
+    "files": []
+  },
+  "SangokushiTaisen3": {
+    "name": "Sangokushi Taisen 3",
+    "files": []
+  },
+  "QuestD:BattleKingdom": {
+    "name": "Quest of D: The Battle Kingdom",
+    "files": []
+  },
+  "SNCC": {
+    "name": "Sega Network Casino Club",
+    "files": []
+  },
+  "SFEXAM": {
+    "name": "Shining Force EXA Mobile",
+    "files": []
+  },
+  "BlazerDrive": {
+    "name": "Blazer Drive",
+    "files": []
+  },
+  "DramaticDungeon:SakuraTaisen": {
+    "name": "Dramatic Dungeon: Sakura Taisen",
+    "files": []
+  },
+  "InitialD:ExtremeStage": {
+    "name": "Initial D: Extreme Stage",
+    "files": []
+  },
+  "KaiteOboeruDoragana": {
+    "name": "Kaite Oboeru Doragana",
+    "files": []
+  },
+  "PhantasyStarPortable": {
+    "name": "Phantasy Star Portable",
+    "files": []
+  },
+  "PhantasyStarZero": {
+    "name": "Phantasy Star Zero",
+    "files": []
+  },
+  "PSCOTO": {
+    "name": "Pro Soccer Club o Tsukurou! Online",
+    "files": []
+  },
+  "RGGK": {
+    "name": "Ryu ga Gotoku Kenzan!",
+    "files": []
+  },
+  "SangokushiTaisenTen": {
+    "name": "Sangokushi Taisen Ten",
+    "files": []
+  },
+  "SegaSplashGolf": {
+    "name": "Sega Splash! Golf",
+    "files": []
+  },
+  "SBSKCK:ProjectBeauty": {
+    "name": "Shiseido Beauty Solution Kaihatsu Center Kanshuu: Project Beauty",
+    "files": []
+  },
+  "SoccerTsukuDS:TouchDirect": {
+    "name": "Soccer Tsuku DS: Touch and Direct",
+    "files": []
+  },
+  "SonicRiders:ZeroGravity": {
+    "name": "Sonic Riders: Zero Gravity",
+    "files": []
+  },
+  "SonicUnleashed": {
+    "name": "Sonic Unleashed",
+    "files": []
+  },
+  "HD23R": {
+    "name": "The House of the Dead 2 & 3 Return",
+    "files": []
+  },
+  "TypingDead2": {
+    "name": "The Typing of the Dead 2",
+    "files": []
+  },
+  "ThunderForceVI": {
+    "name": "Thunder Force VI",
+    "files": []
+  },
+  "TDZDS": {
+    "name": "Touch de Zuno! DS",
+    "files": []
+  },
+  "OKMNRLDS:KOKK": {
+    "name": "Oshiri Kajiri Mushi no Rhythm Lesson DS: Kawai Ongaku Kyoushitsu Kanshuu",
+    "files": []
+  },
+  "UCPJTDS": {
+    "name": "U-Can Pen Ji Training DS",
+    "files": []
+  },
+  "ValkyriaChronicles": {
+    "name": "Valkyria Chronicles",
+    "files": []
+  },
+  "YumeNekoDS": {
+    "name": "Yume Neko DS",
+    "files": []
+  },
+  "ZSERSJ:EnglishDead": {
+    "name": "Zombie Shiki - Eigo Ryoku Sosei Jutsu: English of the Dead",
+    "files": []
+  },
+  "BeetleDASH": {
+    "name": "Beetle DASH!",
+    "files": []
+  },
+  "DisneyMagicalDance": {
+    "name": "Disney Magical Dance",
+    "files": []
+  },
+  "INTD": {
+    "name": "Issyo ni Turbo Drive",
+    "files": []
+  },
+  "MarineMarine": {
+    "name": "Marine & Marine",
+    "files": []
+  },
+  "SegaClayChallenge": {
+    "name": "Sega Clay Challenge",
+    "files": []
+  },
+  "DOC2008:FeelRush": {
+    "name": "Derby Owners Club 2008: Feel the Rush",
+    "files": []
+  },
+  "HarleyDavidson:KingRoad": {
+    "name": "Harley-Davidson: King of the Road",
+    "files": []
+  },
+  "Hummer": {
+    "name": "Hummer",
+    "files": []
+  },
+  "PrimevalHunt": {
+    "name": "Primeval Hunt",
+    "files": []
+  },
+  "RAMBO": {
+    "name": "RAMBO",
+    "files": []
+  },
+  "RTuned:UltimateStreetRacing": {
+    "name": "R-Tuned: Ultimate Street Racing",
+    "files": []
+  },
+  "SNTMM2008": {
+    "name": "Sega Network Taisen Mahjong MJ4",
+    "files": []
+  },
+  "SegaRaceTV": {
+    "name": "Sega Race TV",
+    "files": []
+  },
+  "SegaRally3": {
+    "name": "Sega Rally 3",
+    "files": []
+  },
+  "LovingDeads:HouseDeadEX": {
+    "name": "The Loving Deads: The House of the Dead EX",
+    "files": []
+  },
+  "WCCFIC20062007": {
+    "name": "World Club Champion Football Intercontinental Clubs 2006-2007",
+    "files": []
+  },
+  "SNCCV2": {
+    "name": "Sega Network Casino Club Ver. 2",
+    "files": []
+  },
+  "VF5R": {
+    "name": "Virtua Fighter 5 R",
+    "files": []
+  },
+  "RGGK2008": {
+    "name": "Ryū ga Gotoku Kenzan!",
+    "files": []
+  },
+  "ColumnsDeluxe": {
+    "name": "Columns Deluxe",
+    "files": []
+  },
+  "ShiningWindX": {
+    "name": "Shining Wind X",
+    "files": []
+  },
+  "CDAHNDS": {
+    "name": "Card de Asobu! Hajimete no DS",
+    "files": []
+  },
+  "CCPRNDK": {
+    "name": "Chindōchū!! Pōru no Daibōken",
+    "files": []
+  },
+  "HatsuneMiku:ProjectDIVA": {
+    "name": "Hatsune Miku: Project DIVA",
+    "files": []
+  },
+  "JLPSCOT6:PrideJ": {
+    "name": "J.League Pro Soccer Club o Tsukurou! 6: Pride of J",
+    "files": []
+  },
+  "MSWOG": {
+    "name": "Mario & Sonic at the Winter Olympic games",
+    "files": []
+  },
+  "PSP2": {
+    "name": "Phantasy Star Portable 2",
+    "files": []
+  },
+  "PuyoPuyo7": {
+    "name": "Puyo Puyo 7",
+    "files": []
+  },
+  "SonicBlackKnight": {
+    "name": "Sonic and the Black Knight",
+    "files": []
+  },
+  "Yakuza3": {
+    "name": "Yakuza 3",
+    "files": []
+  },
+  "BorderBreak": {
+    "name": "Border Break",
+    "files": []
+  },
+  "BrickPeople": {
+    "name": "Brick People",
+    "files": []
+  },
+  "FPPC": {
+    "name": "Future Police Patrol Chase",
+    "files": []
+  },
+  "TetrisGiant": {
+    "name": "Tetris Giant",
+    "files": []
+  },
+  "SBFC": {
+    "name": "Sega Bass Fishing Challenge",
+    "files": []
+  },
+  "CiaoMangaStation": {
+    "name": "Ciao Manga Station",
+    "files": []
+  },
+  "RekishiTaisenGettenka": {
+    "name": "Rekishi Taisen Gettenka",
+    "files": []
+  },
+  "ShiningForceCross": {
+    "name": "Shining Force Cross",
+    "files": []
+  },
+  "LPBCY": {
+    "name": "Lil Puritsu Bipuruhime Chen Yu!",
+    "files": []
+  },
+  "SegaRacingClassic": {
+    "name": "Sega Racing Classic",
+    "files": []
+  },
+  "SNCCV3": {
+    "name": "Sega Network Casino Club Ver. 3",
+    "files": []
+  },
+  "PPFT": {
+    "name": "Puyo Puyo Fever Touch",
+    "files": []
+  },
+  "GNYLAM": {
+    "name": "Gunblade NY & LA Machineguns",
+    "files": []
+  },
+  "HatsuneMiku:ProjectDIVA2nd": {
+    "name": "Hatsune Miku: Project DIVA 2nd",
+    "files": []
+  },
+  "HatsuneMiku:PDIVADT": {
+    "name": "Hatsune Miku: Project DIVA Dreamy Theater",
+    "files": []
+  },
+  "IronMan2": {
+    "name": "Iron Man 2",
+    "files": []
+  },
+  "KHKL": {
+    "name": "K-On! Hōkago Live!!",
+    "files": []
+  },
+  "Kurohyou:RGGS": {
+    "name": "Kurohyou: Ryu ga Gotoku Shinshou",
+    "files": []
+  },
+  "LilpriDS:HCAP": {
+    "name": "Lilpri DS: Hime-Chen! Apple Pink",
+    "files": []
+  },
+  "RekishiTaisenGettenka:TenkaichiBattleRoy": {
+    "name": "Rekishi Taisen Gettenka: Tenkaichi Battle Royale",
+    "files": []
+  },
+  "SakatsukuDS:WorldChallenge2010": {
+    "name": "Sakatsuku DS: World Challenge 2010",
+    "files": []
+  },
+  "ShiningHeart": {
+    "name": "Shining Heart",
+    "files": []
+  },
+  "SonicColors": {
+    "name": "Sonic Colors",
+    "files": []
+  },
+  "SonicFreeRiders": {
+    "name": "Sonic Free Riders",
+    "files": []
+  },
+  "SonicHedgehog4:EpisodeI": {
+    "name": "Sonic the Hedgehog 4: Episode I",
+    "files": []
+  },
+  "SuperMonkeyBall:StepRoll": {
+    "name": "Super Monkey Ball: Step & Roll",
+    "files": []
+  },
+  "ValkyriaChroniclesII": {
+    "name": "Valkyria Chronicles II",
+    "files": []
+  },
+  "Yakuza4": {
+    "name": "Yakuza 4",
+    "files": []
+  },
+  "VirtuaFighter5:FinalShowdown": {
+    "name": "Virtua Fighter 5: Final Showdown",
+    "files": []
+  },
+  "Bakugan:Batters": {
+    "name": "Bakugan: The Batters",
+    "files": []
+  },
+  "HatsuneMiku:ProjectDIVAArcade": {
+    "name": "Hatsune Miku: Project DIVA Arcade",
+    "files": []
+  },
+  "RaceDriver:GRID": {
+    "name": "Race Driver: GRID",
+    "files": []
+  },
+  "LSGB": {
+    "name": "Let's Go Bus",
+    "files": []
+  },
+  "SengokuTaisen:1560ONF": {
+    "name": "Sengoku Taisen: 1560 Owari no Fuuunji",
+    "files": []
+  },
+  "TransformersAnimated:Shooting": {
+    "name": "Transformers The Animated: Shooting",
+    "files": []
+  },
+  "BorderBreakAirburst": {
+    "name": "Border Break Airburst",
+    "files": []
+  },
+  "SFCR": {
+    "name": "Shining Force Cross Raid",
+    "files": []
+  },
+  "Kurohy:RGGS": {
+    "name": "Kurohyō: Ryū ga Gotoku Shinshō",
+    "files": []
+  },
+  "KingdomConquest": {
+    "name": "Kingdom Conquest",
+    "files": []
+  },
+  "SonicHedgehog4:Episode1": {
+    "name": "Sonic the Hedgehog 4: Episode 1",
+    "files": []
+  },
+  "DreamcastCollection": {
+    "name": "Dreamcast Collection",
+    "files": []
+  },
+  "HatsuneMiku:PDIVADT2": {
+    "name": "Hatsune Miku: Project DIVA Dreamy Theater 2nd",
+    "files": []
+  },
+  "HatsuneMiku:ProjectDIVAExtend": {
+    "name": "Hatsune Miku: Project DIVA Extend",
+    "files": []
+  },
+  "JLPSCOT7:EuroPlus": {
+    "name": "J.League Pro Soccer Club o Tsukurou! 7: Euro Plus",
+    "files": []
+  },
+  "MSL2012OG": {
+    "name": "Mario & Sonic at the London 2012 Olympic Games",
+    "files": []
+  },
+  "MLBManagerOnline": {
+    "name": "MLB Manager Online",
+    "files": []
+  },
+  "PSP2I": {
+    "name": "Phantasy Star Portable 2 Infinity",
+    "files": []
+  },
+  "PP2A": {
+    "name": "Puyo Puyo!! 20th Anniversary",
+    "files": []
+  },
+  "RiseNightmares": {
+    "name": "Rise of Nightmares",
+    "files": []
+  },
+  "SonicGenerations": {
+    "name": "Sonic Generations",
+    "files": []
+  },
+  "SMB3": {
+    "name": "Super Monkey Ball 3D",
+    "files": []
+  },
+  "ValkyriaChroniclesIII": {
+    "name": "Valkyria Chronicles III",
+    "files": []
+  },
+  "VirtuaTennis4": {
+    "name": "Virtua Tennis 4",
+    "files": []
+  },
+  "Yakuza:DeadSouls": {
+    "name": "Yakuza: Dead Souls",
+    "files": []
+  },
+  "IDAS6": {
+    "name": "Initial D Arcade Stage 6AA",
+    "files": []
+  },
+  "LSGI3": {
+    "name": "Let's Go Island 3D",
+    "files": []
+  },
+  "SNTMM2011": {
+    "name": "Sega Network Taisen Mahjong MJ5",
+    "files": []
+  },
+  "SegaGoldenGun": {
+    "name": "Sega Golden Gun",
+    "files": []
+  },
+  "SuperMonkeyBall:TicketBlitz": {
+    "name": "Super Monkey Ball: Ticket Blitz",
+    "files": []
+  },
+  "OGHOST": {
+    "name": "Operation G.H.O.S.T",
+    "files": []
+  },
+  "WCCFIC20102011": {
+    "name": "World Club Champion Football Intercontinental Clubs 2010-2011",
+    "files": []
+  },
+  "SamuraiBloodshow": {
+    "name": "Samurai Bloodshow",
+    "files": []
+  },
+  "BinaryDomain": {
+    "name": "Binary Domain",
+    "files": []
+  },
+  "HMFSPM": {
+    "name": "Hatsune Miku and Future Stars Project Mirai",
+    "files": []
+  },
+  "HatsuneMiku:PDDTE": {
+    "name": "Hatsune Miku: Project Diva - Dreamy Theater Extend",
+    "files": []
+  },
+  "HatsuneMiku:ProjectDIVAF": {
+    "name": "Hatsune Miku: Project DIVA f",
+    "files": []
+  },
+  "KHKLHDV": {
+    "name": "K-On! Hōkago Live!! HD Ver.",
+    "files": []
+  },
+  "Kurohyou2:RGGAH": {
+    "name": "Kurohyou 2: Ryu ga Gotoku Ashura Hen",
+    "files": []
+  },
+  "PSO2": {
+    "name": "Phantasy Star Online 2",
+    "files": []
+  },
+  "RGG12HDC": {
+    "name": "Ryu Ga Gotoku 1&2 HD Collection",
+    "files": []
+  },
+  "RTEST": {
+    "name": "Rhythm Thief & the Emperor's Treasure",
+    "files": []
+  },
+  "ShiningBlade": {
+    "name": "Shining Blade",
+    "files": []
+  },
+  "SamuraiDragons": {
+    "name": "Samurai & Dragons",
+    "files": []
+  },
+  "SonicHedgehog4:EpisodeII": {
+    "name": "Sonic the Hedgehog 4: Episode II",
+    "files": []
+  },
+  "SuperMonkeyBall:BananaSplitz": {
+    "name": "Super Monkey Ball: Banana Splitz",
+    "files": []
+  },
+  "Yakuza5": {
+    "name": "Yakuza 5",
+    "files": []
+  },
+  "DreamRaiders": {
+    "name": "Dream Raiders",
+    "files": []
+  },
+  "Maimai": {
+    "name": "Maimai",
+    "files": []
+  },
+  "RECCHECKGOLF": {
+    "name": "REC CHECK GOLF",
+    "files": []
+  },
+  "SCGMLB2012": {
+    "name": "Sega Card-Gen MLB 2012",
+    "files": []
+  },
+  "BorderBreakUnion": {
+    "name": "Border Break Union",
+    "files": []
+  },
+  "SFCE": {
+    "name": "Shining Force Cross Elysion",
+    "files": []
+  },
+  "Kurohy2:RGGAH": {
+    "name": "Kurohyō 2: Ryū ga Gotoku Ashura hen",
+    "files": []
+  },
+  "RGG12HD": {
+    "name": "Ryū ga Gotoku 1&2 HD",
+    "files": []
+  },
+  "AlexandriaBloodshow": {
+    "name": "Alexandria Bloodshow",
+    "files": []
+  },
+  "DragonCoins": {
+    "name": "Dragon Coins",
+    "files": []
+  },
+  "HMLSP": {
+    "name": "Hatsune Miku Live Stage Producer",
+    "files": []
+  },
+  "KingdomConquestII": {
+    "name": "Kingdom Conquest II",
+    "files": []
+  },
+  "MHMC": {
+    "name": "Mekutte! Hitsuji Mu Chang",
+    "files": []
+  },
+  "MikuFlick": {
+    "name": "Miku Flick",
+    "files": []
+  },
+  "SonicJump": {
+    "name": "Sonic Jump",
+    "files": []
+  },
+  "SonicHedgehog4:Episode2": {
+    "name": "Sonic the Hedgehog 4: Episode 2",
+    "files": []
+  },
+  "FlickDead": {
+    "name": "The Flick of the Dead",
+    "files": []
+  },
+  "VirtuaTennisChallenge": {
+    "name": "Virtua Tennis Challenge",
+    "files": []
+  },
+  "CISMM2013": {
+    "name": "Castle of Illusion Starring Mickey Mouse (2013)",
+    "files": []
+  },
+  "CyberTroopersVirtual:OperationMoongate": {
+    "name": "Cyber Troopers Virtual-On: Operation Moongate",
+    "files": []
+  },
+  "JLPSCOT8EP": {
+    "name": "J.League Pro Soccer Club o Tsukurou! 8 Euro Plus",
+    "files": []
+  },
+  "HatsuneMiku:ProjectMirai2": {
+    "name": "Hatsune Miku: Project Mirai 2",
+    "files": []
+  },
+  "MSS2014OWG": {
+    "name": "Mario & Sonic at the Sochi 2014 Olympic Winter Games",
+    "files": []
+  },
+  "SegaNetMahjongMJ": {
+    "name": "SegaNet Mahjong MJ",
+    "files": []
+  },
+  "ShiningArk": {
+    "name": "Shining Ark",
+    "files": []
+  },
+  "SoccerTsuku:PSCOT": {
+    "name": "Soccer Tsuku: Pro Soccer Club o Tsukurou!",
+    "files": []
+  },
+  "SonicLostWorld": {
+    "name": "Sonic Lost World",
+    "files": []
+  },
+  "CodeJoker": {
+    "name": "Code of Joker",
+    "files": []
+  },
+  "PPQA": {
+    "name": "Puyo Puyo!! Quest Arcade",
+    "files": []
+  },
+  "Zukannotamago": {
+    "name": "Zukannotamago",
+    "files": []
+  },
+  "HatsuneMiku:PDIVAAFT": {
+    "name": "Hatsune Miku: Project DIVA Arcade Future Tone",
+    "files": []
+  },
+  "SNTMM2013": {
+    "name": "Sega Network Taisen Mahjong MJ5R",
+    "files": []
+  },
+  "ChainChronicle": {
+    "name": "Chain Chronicle",
+    "files": []
+  },
+  "ChampionFootball": {
+    "name": "Champion Football",
+    "files": []
+  },
+  "DemonTribe": {
+    "name": "Demon Tribe",
+    "files": []
+  },
+  "GoDance": {
+    "name": "Go Dance",
+    "files": []
+  },
+  "GundamConquest": {
+    "name": "Gundam Conquest",
+    "files": []
+  },
+  "MikuFlick2": {
+    "name": "Miku Flick 2",
+    "files": []
+  },
+  "PYTMT": {
+    "name": "Pro Yakyuu Team mo Tsukurou!",
+    "files": []
+  },
+  "PuyoPuyoQuest": {
+    "name": "Puyo Puyo!! Quest",
+    "files": []
+  },
+  "SankatsuShoot": {
+    "name": "Sankatsu Shoot",
+    "files": []
+  },
+  "SNTMTMJM": {
+    "name": "Sega Network Taisen Mahjong Taisen MJ Mobile",
+    "files": []
+  },
+  "SonicDash": {
+    "name": "Sonic Dash",
+    "files": []
+  },
+  "ChainChronicleV": {
+    "name": "Chain Chronicle V",
+    "files": []
+  },
+  "RGGI": {
+    "name": "Ryū ga Gotoku Ishin!",
+    "files": []
+  },
+  "RGGI:FreePlayApplication": {
+    "name": "Ryu Ga Gotoku Ishin!: Free to Play Application",
+    "files": []
+  },
+  "HatsuneMiku:PDIVAF2": {
+    "name": "Hatsune Miku: Project DIVA F 2nd",
+    "files": []
+  },
+  "HeroBank": {
+    "name": "Hero Bank",
+    "files": []
+  },
+  "HeroBank2": {
+    "name": "Hero Bank 2",
+    "files": []
+  },
+  "IDPSO": {
+    "name": "Initial D Perfect Shift Online",
+    "files": []
+  },
+  "PhantasyStarNova": {
+    "name": "Phantasy Star Nova",
+    "files": []
+  },
+  "PuyoPuyoTetris": {
+    "name": "Puyo Puyo Tetris",
+    "files": []
+  },
+  "ShiningResonance": {
+    "name": "Shining Resonance",
+    "files": []
+  },
+  "UtaKumi575": {
+    "name": "Uta Kumi 575",
+    "files": []
+  },
+  "HatsuneMiku:PDIVAFT": {
+    "name": "Hatsune Miku: Project DIVA Future Tone",
+    "files": []
+  },
+  "EDELSand": {
+    "name": "E-DEL Sand",
+    "files": []
+  },
+  "HeroBankArcade": {
+    "name": "Hero Bank Arcade",
+    "files": []
+  },
+  "NailPuri": {
+    "name": "Nail Puri",
+    "files": []
+  },
+  "PlantsZombies:LastStand": {
+    "name": "Plants vs. Zombies: The Last Stand",
+    "files": []
+  },
+  "Transformers:HumanAlliance": {
+    "name": "Transformers: Human Alliance",
+    "files": []
+  },
+  "UranaiTorotte": {
+    "name": "Uranai Torotte",
+    "files": []
+  },
+  "Unochalle": {
+    "name": "Unochalle",
+    "files": []
+  },
+  "BorderBreakScramble": {
+    "name": "Border Break Scramble",
+    "files": []
+  },
+  "SFCEZ": {
+    "name": "Shining Force Cross Exlesia Zenith",
+    "files": []
+  },
+  "SNTMMJM": {
+    "name": "Sega Network Taisen Mahjong MJ Mobile",
+    "files": []
+  },
+  "AngeVierge": {
+    "name": "Ange Vierge",
+    "files": []
+  },
+  "CrazyTaxi:CityRush": {
+    "name": "Crazy Taxi: City Rush",
+    "files": []
+  },
+  "FuuinYuusha": {
+    "name": "Fuuin Yuusha",
+    "files": []
+  },
+  "GirlsHolic": {
+    "name": "Girls Holic",
+    "files": []
+  },
+  "PSO2E": {
+    "name": "Phantasy Star Online 2 es",
+    "files": []
+  },
+  "RTPC": {
+    "name": "Rhythm Thief & the Paris Caper",
+    "files": []
+  },
+  "SonicJumpFever": {
+    "name": "Sonic Jump Fever",
+    "files": []
+  },
+  "SMBB": {
+    "name": "Super Monkey Ball Bounce",
+    "files": []
+  },
+  "X7DIIIC:VFD": {
+    "name": "7th Dragon III Code: VFD",
+    "files": []
+  },
+  "HatsuneMiku:ProjectMiraiDX": {
+    "name": "Hatsune Miku: Project Mirai DX",
+    "files": []
+  },
+  "MiracleGirlFestival": {
+    "name": "Miracle Girl Festival",
+    "files": []
+  },
+  "RGG0:FreePlayApplication": {
+    "name": "Ryu Ga Gotoku 0: Free to Play Application",
+    "files": []
+  },
+  "WorldEndEclipse": {
+    "name": "The World of the End Eclipse",
+    "files": []
+  },
+  "Yakuza0": {
+    "name": "Yakuza 0",
+    "files": []
+  },
+  "Chunithm": {
+    "name": "Chunithm",
+    "files": []
+  },
+  "SKOM": {
+    "name": "Shin Kouchuu Ouja Mushiking",
+    "files": []
+  },
+  "SonicDashExtreme": {
+    "name": "Sonic Dash Extreme",
+    "files": []
+  },
+  "WonderlandWars": {
+    "name": "Wonderland Wars",
+    "files": []
+  },
+  "SonicRunners": {
+    "name": "Sonic Runners",
+    "files": []
+  },
+  "ChaosDragon:KontonSenso": {
+    "name": "Chaos Dragon: Konton Senso",
+    "files": []
+  },
+  "CrankyFoodFriends": {
+    "name": "Cranky Food Friends",
+    "files": []
+  },
+  "FortisiaSegaxLINE": {
+    "name": "Fortisia SegaxLINE",
+    "files": []
+  },
+  "MonsterGear": {
+    "name": "Monster Gear",
+    "files": []
+  },
+  "Squads": {
+    "name": "Squads",
+    "files": []
+  },
+  "SonicDash2:SonicBoom": {
+    "name": "Sonic Dash 2: Sonic Boom",
+    "files": []
+  },
+  "SRTXO": {
+    "name": "Super Robot Taisen X-Omega",
+    "files": []
+  },
+  "WorldEndEclipse2015": {
+    "name": "The World End Eclipse",
+    "files": []
+  },
+  "WarPirates": {
+    "name": "War Pirates",
+    "files": []
+  },
+  "YumeiroCast": {
+    "name": "Yumeiro Cast",
+    "files": []
+  },
+  "HatsuneMiku:ProjectDIVAX": {
+    "name": "Hatsune Miku: Project DIVA X",
+    "files": []
+  },
+  "HatsuneMikuVR:FutureLive": {
+    "name": "Hatsune Miku VR: Future Live",
+    "files": []
+  },
+  "MSR2016OG": {
+    "name": "Mario & Sonic at the Rio 2016 Olympic Games",
+    "files": []
+  },
+  "PuyoPuyoChronicle": {
+    "name": "Puyo Puyo Chronicle",
+    "files": []
+  },
+  "ValkyriaChronicles:Remastered": {
+    "name": "Valkyria Chronicles: Remastered",
+    "files": []
+  },
+  "YakuzaKiwami": {
+    "name": "Yakuza Kiwami",
+    "files": []
+  },
+  "Yakuza6:SongLife": {
+    "name": "Yakuza 6: The Song of Life",
+    "files": []
+  },
+  "KancolleArcade": {
+    "name": "Kancolle Arcade",
+    "files": []
+  },
+  "MSR2016OGAE": {
+    "name": "Mario & Sonic at the Rio 2016 Olympic Games ARCADE EDITION",
+    "files": []
+  },
+  "RKBG": {
+    "name": "Rakugaki Kado Batoru Gekitsuiou",
+    "files": []
+  },
+  "SangokushiTaisen4": {
+    "name": "Sangokushi Taisen 4",
+    "files": []
+  },
+  "BorderBreakX": {
+    "name": "Border Break X",
+    "files": []
+  },
+  "SoulReverseZero": {
+    "name": "Soul Reverse Zero",
+    "files": []
+  },
+  "LiberasionAzure": {
+    "name": "Liberasion of azure",
+    "files": []
+  },
+  "WorldChain": {
+    "name": "World Chain",
+    "files": []
+  },
+  "WonderlandLIBRARYAPP": {
+    "name": "Wonderland LIBRARY APP",
+    "files": []
+  },
+  "BlockAid": {
+    "name": "BlockAid",
+    "files": []
+  },
+  "HatsuneMiku:PDIVAFTDX": {
+    "name": "Hatsune Miku: Project DIVA Future Tone DX",
+    "files": []
+  },
+  "SonicForces": {
+    "name": "Sonic Forces",
+    "files": []
+  },
+  "ValkyriaRevolution": {
+    "name": "Valkyria Revolution",
+    "files": []
+  },
+  "YakuzaKiwami2": {
+    "name": "Yakuza Kiwami 2",
+    "files": []
+  },
+  "DaytonaChampionshipUSA": {
+    "name": "Daytona Championship USA",
+    "files": []
+  },
+  "IDASZERO": {
+    "name": "Initial D Arcade Stage ZERO",
+    "files": []
+  },
+  "SNTMMJA": {
+    "name": "Sega Network Taisen Mahjong MJ Arcade",
+    "files": []
+  },
+  "BBXZ": {
+    "name": "Border Break X Zero",
+    "files": []
+  },
+  "CodeJokerPocket": {
+    "name": "Code of Joker Pocket",
+    "files": []
+  },
+  "Pashamon": {
+    "name": "Pashamon",
+    "files": []
+  },
+  "PopQ:DanceQuintet": {
+    "name": "Pop in Q: Dance for Quintet!",
+    "files": []
+  },
+  "Sanpoke:SangokushiTaisenPocket": {
+    "name": "Sanpoke: Sangokushi Taisen Pocket",
+    "files": []
+  },
+  "StarHorsePocket": {
+    "name": "StarHorse Pocket",
+    "files": []
+  },
+  "SonicForces:SpeedBattle": {
+    "name": "Sonic Forces: Speed Battle",
+    "files": []
+  },
+  "FistNorthStar:LostParadise": {
+    "name": "Fist of the North Star: Lost Paradise",
+    "files": []
+  },
+  "Judgment": {
+    "name": "Judgment",
+    "files": []
+  },
+  "PuyoPuyoChampions": {
+    "name": "Puyo Puyo Champions",
+    "files": []
+  },
+  "RGGO": {
+    "name": "Ryu Ga Gotoku Online",
+    "files": []
+  },
+  "ShiningResonanceRefrain": {
+    "name": "Shining Resonance Refrain",
+    "files": []
+  },
+  "TMNV": {
+    "name": "Toaru Majutsu no Virtual-On",
+    "files": []
+  },
+  "ValkyriaChronicles4": {
+    "name": "Valkyria Chronicles 4",
+    "files": []
+  },
+  "VRFigureShining:KirikaTowaAlma": {
+    "name": "VR Figure from Shining: Kirika Towa Alma",
+    "files": []
+  },
+  "Yakuza3Remastered": {
+    "name": "Yakuza 3 Remastered",
+    "files": []
+  },
+  "FGOA": {
+    "name": "Fate/Grand Order Arcade",
+    "files": []
+  },
+  "HouseDead:ScarletDawn": {
+    "name": "House of the Dead: Scarlet Dawn",
+    "files": []
+  },
+  "ONGEKI": {
+    "name": "ONGEKI",
+    "files": []
+  },
+  "SOULREVERSE": {
+    "name": "SOUL REVERSE",
+    "files": []
+  },
+  "SEGAWDC": {
+    "name": "SEGA World Drivers Championship",
+    "files": []
+  },
+  "Transformers:ShadowsRising": {
+    "name": "Transformers: Shadows Rising",
+    "files": []
+  },
+  "RGGO2018": {
+    "name": "Ryū ga Gotoku Online",
+    "files": []
+  },
+  "IPSS": {
+    "name": "Idola Phantasy Star Saga",
+    "files": []
+  },
+  "KKRPGK": {
+    "name": "Kyoto Kotoba RPG Kotodaman",
+    "files": []
+  },
+  "SPCM": {
+    "name": "Sega Pocket Club Manager",
+    "files": []
+  },
+  "CTVM19952001": {
+    "name": "Cyber Troopers Virtual-On Masterpiece 1995~2001",
+    "files": []
+  },
+  "MSOG:Tokyo2020": {
+    "name": "Mario & Sonic at the Olympic Games: Tokyo 2020",
+    "files": []
+  },
+  "SakuraWars": {
+    "name": "Sakura Wars",
+    "files": []
+  },
+  "SMBBBHD": {
+    "name": "Super Monkey Ball Banana Blitz HD",
+    "files": []
+  },
+  "OGT2020:OfficialVideoGame": {
+    "name": "Olympic Games Tokyo 2020: The Official Video Game",
+    "files": []
+  },
+  "Yakuza4Remastered": {
+    "name": "Yakuza 4 Remastered",
+    "files": []
+  },
+  "Yakuza5Remastered": {
+    "name": "Yakuza 5 Remastered",
+    "files": []
+  },
+  "ATVSlam": {
+    "name": "ATV Slam",
+    "files": []
+  },
+  "ChronoRegalia": {
+    "name": "Chrono Regalia",
+    "files": []
+  },
+  "KemonoFriends3": {
+    "name": "Kemono Friends 3",
+    "files": []
+  },
+  "MaimaiDX": {
+    "name": "Maimai DX",
+    "files": []
+  },
+  "WCCFFOOTISTA2019": {
+    "name": "WCCF FOOTISTA 2019",
+    "files": []
+  },
+  "PPEA": {
+    "name": "Puyo Puyo eSports Arcade",
+    "files": []
+  },
+  "ChuChuRocketUniverse": {
+    "name": "ChuChu Rocket! Universe",
+    "files": []
+  },
+  "FistNorthStar:LegendsReVIVE": {
+    "name": "Fist of the North Star: Legends ReVIVE",
+    "files": []
+  },
+  "Revolve8": {
+    "name": "Revolve8",
+    "files": []
+  },
+  "LeagueWonderland": {
+    "name": "League of Wonderland",
+    "files": []
+  },
+  "SonicRacing": {
+    "name": "Sonic Racing",
+    "files": []
+  },
+  "GoldenAxed": {
+    "name": "Golden Axed",
+    "files": []
+  },
+  "HatsuneMiku:ProjectDivaMegaMix": {
+    "name": "Hatsune Miku: Project Diva MegaMix",
+    "files": []
+  },
+  "PPT2": {
+    "name": "Puyo Puyo Tetris 2",
+    "files": []
+  },
+  "Yakuza:LikeDragon": {
+    "name": "Yakuza: Like A Dragon",
+    "files": []
+  },
+  "MSOGT2020": {
+    "name": "Mario & Sonic at Olympic Games Tokyo 2020",
+    "files": []
+  },
+  "SonicOlympicGames": {
+    "name": "Sonic at the Olympic Games",
+    "files": []
+  },
+  "LostJudgment": {
+    "name": "Lost Judgment",
+    "files": []
+  },
+  "PSO2:NewGenesis": {
+    "name": "Phantasy Star Online 2: New Genesis",
+    "files": []
+  },
+  "SuperMonkeyBall:BananaMania": {
+    "name": "Super Monkey Ball: Banana Mania",
+    "files": []
+  },
+  "VirtuaFighter5:UltimateShowdown": {
+    "name": "Virtua Fighter 5: Ultimate Showdown",
+    "files": []
+  },
+  "InitialDArcade": {
+    "name": "Initial D The Arcade",
+    "files": []
+  },
+  "MissionImpossible:Arcade": {
+    "name": "Mission Impossible: Arcade",
+    "files": []
+  },
+  "ChunithmNew": {
+    "name": "Chunithm New",
+    "files": []
+  },
+  "VFES": {
+    "name": "Virtua Fighter e-sports",
+    "files": []
+  },
+  "JudgmentRemastered": {
+    "name": "Judgment Remastered",
+    "files": []
+  },
+  "Re:ZSLAW": {
+    "name": "Re:Zero - Starting Life in Another World",
+    "files": []
+  },
+  "SonicFrontiers": {
+    "name": "Sonic Frontiers",
+    "files": []
+  },
+  "SonicOrigins": {
+    "name": "Sonic Origins",
+    "files": []
+  },
+  "DroneRacingGenesis": {
+    "name": "Drone Racing Genesis",
+    "files": []
+  },
+  "EiketsuTaisen": {
+    "name": "Eiketsu Taisen",
+    "files": []
+  },
+  "SinChronicle": {
+    "name": "Sin Chronicle",
+    "files": []
+  },
+  "LikeDragon:Ishin": {
+    "name": "Like a Dragon: Ishin!",
+    "files": []
+  },
+  "LikeDragonGaiden:MWEHN": {
+    "name": "Like a Dragon Gaiden: The Man Who Erased His Name",
+    "files": []
+  },
+  "SambaDeAmigo:PartyCentral": {
+    "name": "Samba de Amigo: Party Central",
+    "files": []
+  },
+  "SambaDeAmigo:VirtualParty": {
+    "name": "Samba de Amigo: Virtual Party",
+    "files": []
+  },
+  "SonicOriginsPlus": {
+    "name": "Sonic Origins Plus",
+    "files": []
+  },
+  "SonicSuperstars": {
+    "name": "Sonic Superstars",
+    "files": []
+  },
+  "MurderSonicHedgehog": {
+    "name": "The Murder of Sonic the Hedgehog",
+    "files": []
+  },
+  "Jumanji": {
+    "name": "Jumanji",
+    "files": []
+  },
+  "VRAgent": {
+    "name": "VR Agent",
+    "files": []
+  },
+  "ZRDG": {
+    "name": "Zombies Ready Deady Go!",
+    "files": []
+  },
+  "VF3O": {
+    "name": "Virtua Fighter 3tb Online",
+    "files": []
+  },
+  "X404GAMERE:SET": {
+    "name": "404 GAME RE:SET",
+    "files": []
+  },
+  "SambaDeAmigo:PartyGo": {
+    "name": "Samba de Amigo: Party-To-Go",
+    "files": []
+  },
+  "SonicDreamTeam": {
+    "name": "Sonic Dream Team",
+    "files": []
+  },
+  "LikeDragon:InfiniteWealth": {
+    "name": "Like a Dragon: Infinite Wealth",
+    "files": []
+  },
+  "SXSG": {
+    "name": "Sonic X Shadow Generations",
+    "files": []
+  },
+  "SuperMonkeyBall:BananaRumble": {
+    "name": "Super Monkey Ball: Banana Rumble",
+    "files": []
+  },
+  "ApexRebels": {
+    "name": "Apex Rebels",
+    "files": []
+  },
+  "PPPP": {
+    "name": "Puyo Puyo Puzzle Pop",
+    "files": []
+  },
+  "ShadowGenerations": {
+    "name": "Shadow Generations",
+    "files": []
+  },
+  "LikeDragon:PirateYakuzaHawaii": {
+    "name": "Like A Dragon: Pirate Yakuza in Hawaii",
+    "files": []
+  },
+  "PPT22025": {
+    "name": "Puyo Puyo Tetris 2S",
+    "files": []
+  },
+  "SonicRacingCrossworlds": {
+    "name": "Sonic Racing Crossworlds",
+    "files": []
+  },
+  "VF5REVO": {
+    "name": "Virtua Fighter 5 R.E.V.O.",
+    "files": []
+  },
+  "Yakuza0:DirectorSCut": {
+    "name": "Yakuza 0: Director's Cut",
+    "files": []
+  },
+  "PPCI": {
+    "name": "Paw Patrol Chase to Issho",
+    "files": []
+  },
+  "VF5REVOWS": {
+    "name": "Virtua Fighter 5 R.E.V.O. World Stage",
+    "files": []
+  },
+  "SEGAFCC": {
+    "name": "SEGA Football Club Champions",
+    "files": []
+  },
+  "YK3DT": {
+    "name": "Yakuza Kiwami 3 & Dark Ties",
+    "files": []
+  }
+}

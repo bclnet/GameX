@@ -1,0 +1,382 @@
+﻿{
+  "id": "Techland",
+  "name": "Techland",
+  "studio": "Techland",
+  "description": "Techland games. Chrome Engine and C-Engine are the studio engines. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "1991", "event": "Founded by Paweł Marchewka"},
+    {"date": "2024-01-10", "event": "Tencent completes the controlling acquisition announced in July 2023. Tencent acquires Techland on 2024-01-10. The sale is not accepted, so the id stays Techland."}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Techland",
+  "samples": [
+    "TechlandFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Techland.TechlandArchive, GameX.Techland"
+    },
+    "Exterminacja": {
+      "name": "Exterminacja",
+      "date": "1999-01-01",
+      "dev": "Techland"
+    },
+    "CC": {
+      "name": "Crime Cities",
+      "url": "https://en.wikipedia.org/wiki/Crime_Cities",
+      "date": "2000-01-01",
+      "dev": "Techland",
+      "dnl": [
+        "https://store.steampowered.com/app/1112570/",
+        "https://www.gog.com/en/game/crime_cities"
+      ],
+      "files": {
+        "key": [
+          "Steam:1112570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1112570",
+          "Gog:1485600994",
+          "WinReg:GOG.com/Games/1485600994"
+        ]
+      }
+    },
+    "M:H": {
+      "name": "Mission: Humanity",
+      "date": "2000-01-01",
+      "dev": "Techland"
+    },
+    "Chess2001": {
+      "name": "Chess 2001",
+      "date": "2001-01-01",
+      "dev": "Techland"
+    },
+    "Speedway": {
+      "name": "Speedway Championships",
+      "url": "https://www.mobygames.com/game/170882/speedway-championships/",
+      "date": "2001-01-01",
+      "dev": "Techland"
+    },
+    "S:TUC": {
+      "name": "Survival: The Ultimate Challenge",
+      "date": "2001-01-01",
+      "dev": "Techland"
+    },
+    "Bridge3000": {
+      "name": "Bridge 3000",
+      "date": "2001-01-01",
+      "dev": "Techland"
+    },
+    "PetRacer": {
+      "name": "Pet Racer",
+      "url": "https://www.mobygames.com/game/48492/pet-racer/",
+      "date": "2001-01-01",
+      "dev": "Techland"
+    },
+    "PetSoccer": {
+      "name": "Pet Soccer",
+      "date": "2002-01-01",
+      "dev": "Techland"
+    },
+    "IndianaJack": {
+      "name": "Indiana Jack",
+      "date": "2002-01-01",
+      "dev": "Techland"
+    },
+    "FIM": {
+      "name": "FIM Speedway Grand Prix",
+      "url": "https://www.mobygames.com/game/185950/fim-speedway-grand-prix/",
+      "date": "2002-01-01",
+      "dev": "Techland"
+    },
+    "Chess2003": {
+      "name": "Chess 2003",
+      "date": "2003-01-01",
+      "dev": "Techland"
+    },
+    "HoF:K": {
+      "name": "Hen on Fire: Kurminator",
+      "date": "2003-01-01",
+      "dev": "Techland"
+    },
+    "Chrome": {
+      "name": "Chrome",
+      "url": "https://en.wikipedia.org/wiki/Chrome_(video_game)",
+      "date": "2003-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/46420/",
+      "files": {
+        "key": [
+          "Steam:46420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 46420"
+        ]
+      }
+    },
+    "XR": {
+      "name": "Xpand Rally",
+      "url": "https://en.wikipedia.org/wiki/Xpand_Rally",
+      "date": "2004-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/3010/",
+      "files": {
+        "key": [
+          "Steam:3010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3010"
+        ]
+      }
+    },
+    "Chrome:SF": {
+      "name": "Chrome: SpecForce",
+      "url": "https://www.mobygames.com/game/25783/chrome-specforce/",
+      "date": "2005-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/46430/",
+      "files": {
+        "key": [
+          "Steam:46430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 46430"
+        ]
+      }
+    },
+    "XR:X": {
+      "name": "Xpand Rally Xtreme",
+      "url": "https://en.wikipedia.org/wiki/Xpand_Rally_Xtreme",
+      "date": "2006-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/3050/",
+      "files": {
+        "key": [
+          "Steam:3050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3050"
+        ]
+      }
+    },
+    "GTI": {
+      "name": "GTI Racing",
+      "url": "https://www.mobygames.com/game/23738/gti-racing/",
+      "date": "2006-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/3000/",
+      "files": {
+        "key": [
+          "Steam:3000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3000"
+        ]
+      }
+    },
+    "CSM": {
+      "name": "Crazy Soccer Mundial",
+      "date": "2006-01-01",
+      "dev": "Techland"
+    },
+    "FIM2": {
+      "name": "FIM Speedway Grand Prix 2",
+      "url": "https://www.mobygames.com/game/248971/fim-speedway-grand-prix-2/",
+      "date": "2006-01-01",
+      "dev": "Techland"
+    },
+    "CoJ": {
+      "name": "Call of Juarez",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Juarez_(video_game)",
+      "date": "2006-01-01",
+      "dev": "Techland",
+      "dnl": [
+        "https://store.steampowered.com/app/3020/",
+        "https://www.gog.com/en/game/call_of_juarez"
+      ],
+      "files": {
+        "key": [
+          "Steam:3020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3020",
+          "Gog:1909524379",
+          "WinReg:GOG.com/Games/1909524379"
+        ]
+      }
+    },
+    "FIM3": {
+      "name": "FIM Speedway Grand Prix 3",
+      "date": "2008-01-01",
+      "dev": "Techland"
+    },
+    "Nikita": {
+      "name": "Nikita: The Mystery of the Hidden Treasure",
+      "date": "2008-01-01",
+      "dev": "Techland"
+    },
+    "Nikita:WC": {
+      "name": "Nikita: Wild Cars",
+      "date": "2008-01-01",
+      "dev": "Techland"
+    },
+    "SL": {
+      "name": "Speedway League",
+      "url": "https://www.mobygames.com/game/50979/speedway-liga/",
+      "date": "2009-01-01",
+      "dev": "Techland"
+    },
+    "CoJ:BiB": {
+      "name": "Call of Juarez: Bound in Blood",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Juarez:_Bound_in_Blood",
+      "date": "2009-01-01",
+      "dev": "Techland",
+      "dnl": [
+        "https://store.steampowered.com/app/21980/",
+        "https://www.gog.com/en/game/call_of_juarez_bound_in_blood"
+      ],
+      "files": {
+        "key": [
+          "Steam:21980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 21980",
+          "Gog:1770556474",
+          "WinReg:GOG.com/Games/1770556474"
+        ]
+      }
+    },
+    "Naild": {
+      "name": "Nail'd",
+      "url": "https://en.wikipedia.org/wiki/Nail%27d",
+      "date": "2010-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/40380/",
+      "files": {
+        "key": [
+          "Steam:40380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 40380"
+        ]
+      }
+    },
+    "FIM4": {
+      "name": "FIM Speedway Grand Prix 4",
+      "url": "https://www.mobygames.com/game/136305/fim-speedway-grand-prix-4/",
+      "date": "2011-01-01",
+      "dev": "Techland"
+    },
+    "CoJ:TC": {
+      "name": "Call of Juarez: The Cartel",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Juarez:_The_Cartel",
+      "date": "2011-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/33420/",
+      "files": {
+        "key": [
+          "Steam:33420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 33420"
+        ]
+      }
+    },
+    "DI": {
+      "name": "Dead Island",
+      "url": "https://en.wikipedia.org/wiki/Dead_Island",
+      "date": "2011-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/91310/",
+      "files": {
+        "key": [
+          "Steam:91310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 91310"
+        ]
+      }
+    },
+    "DeadStop": {
+      "name": "Dead Stop",
+      "date": "2011-01-01",
+      "dev": "Techland"
+    },
+    "MR": {
+      "name": "Mad Riders",
+      "url": "https://en.wikipedia.org/wiki/Mad_Riders",
+      "date": "2012-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/208860/",
+      "files": {
+        "key": [
+          "Steam:208860",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 208860"
+        ]
+      }
+    },
+    "DI:R": {
+      "name": "Dead Island: Riptide",
+      "url": "https://en.wikipedia.org/wiki/Dead_Island:_Riptide",
+      "date": "2013-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/216250/",
+      "files": {
+        "key": [
+          "Steam:216250",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 216250"
+        ]
+      }
+    },
+    "CoJ:G": {
+      "name": "Call of Juarez: Gunslinger",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Juarez:_Gunslinger",
+      "date": "2013-01-01",
+      "dev": "Techland",
+      "dnl": [
+        "https://store.steampowered.com/app/204450/",
+        "https://www.gog.com/en/game/call_of_juarez_gunslinger"
+      ],
+      "files": {
+        "key": [
+          "Steam:204450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 204450",
+          "Gog:2015389384",
+          "WinReg:GOG.com/Games/2015389384"
+        ]
+      }
+    },
+    "H:TE": {
+      "name": "Hellraid: The Escape",
+      "url": "https://en.wikipedia.org/wiki/Hellraid",
+      "date": "2014-01-01",
+      "dev": "Techland"
+    },
+    "DL": {
+      "name": "Dying Light",
+      "url": "https://en.wikipedia.org/wiki/Dying_Light",
+      "date": "2015-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/239140/",
+      "files": {
+        "key": [
+          "Steam:239140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 239140"
+        ]
+      }
+    },
+    "FIM15": {
+      "name": "FIM Speedway Grand Prix 15",
+      "date": "2015-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/348820/",
+      "files": {
+        "key": [
+          "Steam:348820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 348820"
+        ]
+      }
+    },
+    "DI:DC": {
+      "name": "Dead Island: Definitive Collection",
+      "date": "2016-01-01",
+      "dev": "Techland"
+    },
+    "DL2": {
+      "name": "Dying Light 2",
+      "url": "https://en.wikipedia.org/wiki/Dying_Light_2",
+      "date": "2022-01-01",
+      "dev": "Techland"
+    },
+    "DL:TB": {
+      "name": "Dying Light: The Beast",
+      "url": "https://en.wikipedia.org/wiki/Dying_Light:_The_Beast",
+      "date": "2025-01-01",
+      "dev": "Techland",
+      "dnl": "https://store.steampowered.com/app/3008130/",
+      "files": {
+        "key": [
+          "Steam:3008130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3008130"
+        ]
+      }
+    }
+  }
+}

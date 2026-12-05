@@ -1,0 +1,99 @@
+﻿{
+  "id": "Nintendo+NextLevel",
+  "url": "https://en.wikipedia.org/wiki/Next_Level_Games",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Nintendo.NintendoArchive, GameX.Nintendo"
+    },
+    "NHLHP": {
+      "name": "NHL Hitz Pro",
+      "url": "https://en.wikipedia.org/wiki/NHL_Hitz_Pro",
+      "date": "2003-09-25",
+      "form": "Console"
+    },
+    "SMS": {
+      "name": "Super Mario Strikers",
+      "url": "https://en.wikipedia.org/wiki/Super_Mario_Strikers",
+      "date": "2005-11-18",
+      "form": "Console"
+    },
+    "MSC": {
+      "name": "Mario Strikers Charged",
+      "url": "https://en.wikipedia.org/wiki/Mario_Strikers_Charged",
+      "date": "2007-05-25",
+      "form": "Console"
+    },
+    "TtR": {
+      "name": "Ticket to Ride",
+      "url": "https://en.wikipedia.org/wiki/Ticket_to_Ride_(video_game)",
+      "date": "2008-06-25",
+      "form": "Console"
+    },
+    "JS": {
+      "name": "Jungle Speed",
+      "url": "https://en.wikipedia.org/wiki/Jungle_Speed",
+      "date": "2009-01-12",
+      "form": "Console"
+    },
+    "PO": {
+      "name": "Punch-Out!!",
+      "url": "https://en.wikipedia.org/wiki/Punch-Out!!_(Wii)",
+      "date": "2009-05-18",
+      "form": "Console"
+    },
+    "DL:PO": {
+      "name": "Doc Louis's Punch-Out!!",
+      "url": "https://en.wikipedia.org/wiki/Doc_Louis%27s_Punch-Out!!",
+      "date": "2009-10-27",
+      "form": "Console"
+    },
+    "TF:CA": {
+      "name": "Transformers: Cybertron Adventures",
+      "url": "https://en.wikipedia.org/wiki/Transformers:_Cybertron_Adventures",
+      "date": "2010-06-22",
+      "form": "Console"
+    },
+    "GR": {
+      "name": "Tom Clancy's Ghost Recon",
+      "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Ghost_Recon_(2010_video_game)",
+      "date": "2010-11-16",
+      "form": "Console"
+    },
+    "CA:SS": {
+      "name": "Captain America: Super Soldier",
+      "url": "https://en.wikipedia.org/wiki/Captain_America:_Super_Soldier",
+      "date": "2011-07-15",
+      "form": "Console"
+    },
+    "LM:DM": {
+      "name": "Luigi's Mansion: Dark Moon",
+      "url": "https://en.wikipedia.org/wiki/Luigi%27s_Mansion:_Dark_Moon",
+      "date": "2013-03-20",
+      "form": "Console"
+    },
+    "MP:BB": {
+      "name": "Metroid Prime: Blast Ball",
+      "url": "https://en.wikipedia.org/wiki/Metroid_Prime:_Blast_Ball",
+      "date": "2016-07-21",
+      "form": "Console"
+    },
+    "MP:FF": {
+      "name": "Metroid Prime: Federation Force",
+      "url": "https://en.wikipedia.org/wiki/Metroid_Prime:_Federation_Force",
+      "date": "2016-08-19",
+      "form": "Console"
+    },
+    "LM3": {
+      "name": "Luigi's Mansion 3",
+      "url": "https://en.wikipedia.org/wiki/Luigi%27s_Mansion_3",
+      "date": "2019-10-31",
+      "form": "Console"
+    },
+    "MS:BL": {
+      "name": "Mario Strikers: Battle League",
+      "url": "https://en.wikipedia.org/wiki/Mario_Strikers:_Battle_League",
+      "date": "2022-06-10",
+      "form": "Console"
+    }
+  }
+}

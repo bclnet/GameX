@@ -1,0 +1,115 @@
+﻿{
+  "id": "WB+NetherRealm",
+  "url": "https://en.wikipedia.org/wiki/NetherRealm_Studios",
+  "games": {
+    "*": {
+      "archiveType": "GameX.WB.WBArchive, GameX.WB"
+    },
+    "MK:DC": {
+      "name": "Mortal Kombat vs. DC Universe",
+      "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_vs._DC_Universe",
+      "date": "2008-11-16",
+      "form": "Console"
+    },
+    "MK9": {
+      "name": "Mortal Kombat",
+      "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_(2011_video_game)",
+      "date": "2011-04-19",
+      "form": "Console"
+    },
+    "MK:AK": {
+      "name": "Mortal Kombat Arcade Kollection",
+      "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_Arcade_Kollection",
+      "date": "2011-08-30",
+      "form": "Console"
+    },
+    "B:ACL": {
+      "name": "Batman: Arkham City Lockdown",
+      "url": "https://en.wikipedia.org/wiki/Batman:_Arkham_City_Lockdown",
+      "date": "2011-12-07",
+      "form": "Mobile"
+    },
+    "I:GAU": {
+      "name": "Injustice: Gods Among Us",
+      "url": "https://en.wikipedia.org/wiki/Injustice:_Gods_Among_Us",
+      "date": "2013-04-16",
+      "form": "Console"
+    },
+    "B:AO:M": {
+      "name": "Batman: Arkham Origins",
+      "url": "https://en.wikipedia.org/wiki/Batman:_Arkham_Origins_(mobile)",
+      "date": "2013-10-16",
+      "form": "Mobile"
+    },
+    "WWE:I": {
+      "name": "WWE Immortals",
+      "url": "https://en.wikipedia.org/wiki/WWE_Immortals",
+      "date": "2015-01-15",
+      "form": "Mobile"
+    },
+    "MK:M": {
+      "name": "Mortal Kombat Mobile",
+      "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_Mobile",
+      "date": "2015-04-07",
+      "form": "Mobile"
+    },
+    "MKX": {
+      "name": "Mortal Kombat X",
+      "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_X",
+      "date": "2015-04-14",
+      "form": "Console",
+      "dnl": "https://store.steampowered.com/app/307780/",
+      "files": {
+        "key": [
+          "Steam:307780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 307780"
+        ]
+      }
+    },
+    "I2": {
+      "name": "Injustice 2",
+      "url": "https://en.wikipedia.org/wiki/Injustice_2",
+      "date": "2017-05-16",
+      "form": "Console",
+      "dnl": "https://store.steampowered.com/app/627270/",
+      "files": {
+        "key": [
+          "Steam:627270",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 627270"
+        ]
+      }
+    },
+    "MK11": {
+      "name": "Mortal Kombat 11",
+      "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_11",
+      "date": "2019-04-23",
+      "form": "Console",
+      "dnl": "https://store.steampowered.com/app/976310/",
+      "files": {
+        "key": [
+          "Steam:976310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 976310"
+        ]
+      }
+    },
+    "MK1": {
+      "name": "Mortal Kombat 1",
+      "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_1",
+      "date": "2023-09-19",
+      "form": "Console",
+      "dnl": "https://store.steampowered.com/app/1971870/",
+      "files": {
+        "key": [
+          "Steam:1971870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1971870"
+        ]
+      }
+    },
+    "MK:O": {
+      "name": "Mortal Kombat: Onslaught",
+      "url": "https://en.wikipedia.org/wiki/Mortal_Kombat:_Onslaught",
+      "date": "2023-10-17",
+      "form": "Mobile"
+    }
+  }
+}

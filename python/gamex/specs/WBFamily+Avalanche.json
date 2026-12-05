@@ -1,0 +1,255 @@
+﻿{
+  "id": "WB+Avalanche",
+  "url": "https://en.wikipedia.org/wiki/Avalanche_Software",
+  "games": {
+    "*": {
+      "archiveType": "GameX.WB.WBArchive, GameX.WB"
+    },
+    "MK:T": {
+      "name": "Mortal Kombat Trilogy",
+      "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_Trilogy",
+      "date": "1996-10-11",
+      "form": "Console",
+      "dnl": "https://www.gog.com/en/game/mortal_kombat_trilogy",
+      "files": {
+        "key": [
+          "Gog:1403485498",
+          "WinReg:GOG.com/Games/1403485498"
+        ]
+      }
+    },
+    "OIC": {
+      "name": "NHL Open Ice: 2 on 2 Challenge",
+      "url": "https://en.wikipedia.org/wiki/NHL_Open_Ice",
+      "date": "1996-12-13",
+      "form": "Console"
+    },
+    "MK:MSZ": {
+      "name": "Mortal Kombat Mythologies: Sub-Zero",
+      "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_Mythologies:_Sub-Zero",
+      "date": "1997-12-11",
+      "form": "Console"
+    },
+    "ORC": {
+      "name": "Off Road Challenge",
+      "url": "https://en.wikipedia.org/wiki/Off_Road_Challenge",
+      "date": "1998-06-30",
+      "form": "Console"
+    },
+    "R2:UT": {
+      "name": "Rampage 2: Universal Tour",
+      "url": "https://en.wikipedia.org/wiki/Rampage_2:_Universal_Tour",
+      "date": "1999-03-31",
+      "form": "Console"
+    },
+    "Blitz:2000": {
+      "name": "NFL Blitz 2000",
+      "url": "https://en.wikipedia.org/wiki/NFL_Blitz_2000",
+      "date": "1999-09-09",
+      "form": "Console"
+    },
+    "NBA:S": {
+      "name": "NBA Showtime: NBA on NBC",
+      "url": "https://en.wikipedia.org/wiki/NBA_Showtime:_NBA_on_NBC",
+      "date": "1999-11-16",
+      "form": "Console"
+    },
+    "R:TT": {
+      "name": "Rampage Through Time",
+      "url": "https://en.wikipedia.org/wiki/Rampage_Through_Time",
+      "date": "2000-06-20",
+      "form": "Console"
+    },
+    "Blitz:2001": {
+      "name": "NFL Blitz 2001",
+      "url": "https://en.wikipedia.org/wiki/NFL_Blitz_2001",
+      "date": "2000-09-12",
+      "form": "Console"
+    },
+    "RIP": {
+      "name": "Rugrats in Paris: The Movie",
+      "url": "https://en.wikipedia.org/wiki/Rugrats_in_Paris:_The_Movie_(video_game)",
+      "date": "2000-11-08",
+      "form": "Console"
+    },
+    "PoP:AN": {
+      "name": "Prince of Persia: Arabian Nights",
+      "url": "https://en.wikipedia.org/wiki/Prince_of_Persia:_Arabian_Nights",
+      "date": "2000-12-06",
+      "form": "Console"
+    },
+    "NCAA:2K2": {
+      "name": "NCAA College Football 2K2: Road to the Rose Bowl",
+      "url": "https://en.wikipedia.org/wiki/NCAA_College_Football_2K2:_Road_to_the_Rose_Bowl",
+      "date": "2001-08-28",
+      "form": "Console"
+    },
+    "NCAA:2K3": {
+      "name": "NCAA College Football 2K3",
+      "url": "https://en.wikipedia.org/wiki/NCAA_College_Football_2K3",
+      "date": "2002-08-06",
+      "form": "Console"
+    },
+    "RR": {
+      "name": "Rugrats: Royal Ransom",
+      "url": "https://en.wikipedia.org/wiki/Rugrats:_Royal_Ransom",
+      "date": "2002-11-26",
+      "form": "Console"
+    },
+    "Tak": {
+      "name": "Tak and the Power of Juju",
+      "url": "https://en.wikipedia.org/wiki/Tak_and_the_Power_of_Juju",
+      "date": "2003-10-15",
+      "form": "Console"
+    },
+    "Tak:2": {
+      "name": "Tak 2: The Staff of Dreams",
+      "url": "https://en.wikipedia.org/wiki/Tak_2:_The_Staff_of_Dreams",
+      "date": "2004-10-11",
+      "form": "Console"
+    },
+    "DBZ:S": {
+      "name": "Dragon Ball Z: Sagas",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z:_Sagas",
+      "date": "2005-03-22",
+      "form": "Console"
+    },
+    "Tak:GC": {
+      "name": "Tak: The Great Juju Challenge",
+      "url": "https://en.wikipedia.org/wiki/Tak:_The_Great_Juju_Challenge",
+      "date": "2005-09-19",
+      "form": "Console"
+    },
+    "CL": {
+      "name": "Chicken Little",
+      "url": "https://en.wikipedia.org/wiki/Chicken_Little_(video_game)",
+      "date": "2005-10-18",
+      "form": "Console",
+      "dnl": "https://store.steampowered.com/app/339040/",
+      "files": {
+        "key": [
+          "Steam:339040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 339040"
+        ]
+      }
+    },
+    "TTL": {
+      "name": "25 to Life",
+      "url": "https://en.wikipedia.org/wiki/25_to_Life",
+      "date": "2006-01-18",
+      "form": "Console"
+    },
+    "CL:AIA": {
+      "name": "Disney's Chicken Little: Ace in Action",
+      "url": "https://en.wikipedia.org/wiki/Disney%27s_Chicken_Little:_Ace_in_Action",
+      "date": "2006-11-21",
+      "form": "Console"
+    },
+    "MtR": {
+      "name": "Meet the Robinsons",
+      "url": "https://en.wikipedia.org/wiki/Meet_the_Robinsons_(video_game)",
+      "date": "2007-01-01",
+      "form": "Console"
+    },
+    "HM:SWT": {
+      "name": "Hannah Montana: Spotlight World Tour",
+      "url": "https://en.wikipedia.org/wiki/Hannah_Montana:_Spotlight_World_Tour",
+      "date": "2007-11-06",
+      "form": "Console"
+    },
+    "Bolt": {
+      "name": "Bolt",
+      "url": "https://en.wikipedia.org/wiki/Bolt_(video_game)",
+      "date": "2008-11-18",
+      "form": "Console",
+      "dnl": "https://store.steampowered.com/app/340990/",
+      "files": {
+        "key": [
+          "Steam:340990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 340990"
+        ]
+      }
+    },
+    "TS3": {
+      "name": "Toy Story 3",
+      "url": "https://en.wikipedia.org/wiki/Toy_Story_3_(video_game)",
+      "date": "2010-06-15",
+      "form": "Console",
+      "dnl": "https://store.steampowered.com/app/300820/",
+      "files": {
+        "key": [
+          "Steam:300820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 300820"
+        ]
+      }
+    },
+    "Cars:2": {
+      "name": "Cars 2",
+      "url": "https://en.wikipedia.org/wiki/Cars_2:_The_Video_Game",
+      "date": "2011-06-21",
+      "form": "Console",
+      "dnl": "https://store.steampowered.com/app/301760/",
+      "files": {
+        "key": [
+          "Steam:301760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 301760"
+        ]
+      }
+    },
+    "DI": {
+      "name": "Disney Infinity",
+      "url": "https://en.wikipedia.org/wiki/Disney_Infinity_(video_game)",
+      "date": "2013-08-18",
+      "form": "Console"
+    },
+    "DI:2": {
+      "name": "Disney Infinity 2.0",
+      "url": "https://en.wikipedia.org/wiki/Disney_Infinity_2.0",
+      "date": "2014-09-18",
+      "form": "Console"
+    },
+    "DI:3": {
+      "name": "Disney Infinity 3.0",
+      "url": "https://en.wikipedia.org/wiki/Disney_Infinity_3.0",
+      "date": "2015-08-28",
+      "form": "Console"
+    },
+    "MM": {
+      "name": "Mad Max",
+      "url": "https://en.wikipedia.org/wiki/Mad_Max_(2015_video_game)",
+      "date": "2015-09-01",
+      "form": "Console",
+      "dnl": [
+        "https://store.steampowered.com/app/234140/",
+        "https://www.gog.com/en/game/mad_max"
+      ],
+      "files": {
+        "key": [
+          "Steam:234140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 234140",
+          "Gog:1296467424",
+          "WinReg:GOG.com/Games/1296467424"
+        ]
+      }
+    },
+    "Cars:3": {
+      "name": "Cars 3: Driven to Win",
+      "url": "https://en.wikipedia.org/wiki/Cars_3:_Driven_to_Win",
+      "date": "2017-06-13",
+      "form": "Console"
+    },
+    "HL": {
+      "name": "Hogwarts Legacy",
+      "url": "https://en.wikipedia.org/wiki/Hogwarts_Legacy",
+      "date": "2023-02-10",
+      "form": "Console",
+      "dnl": "https://store.steampowered.com/app/990080/",
+      "files": {
+        "key": [
+          "Steam:990080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 990080"
+        ]
+      }
+    }
+  }
+}

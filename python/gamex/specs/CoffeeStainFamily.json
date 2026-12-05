@@ -1,0 +1,117 @@
+﻿{
+  "id": "CoffeeStain",
+  "name": "Coffee Stain",
+  "studio": "Coffee Stain",
+  "description": "Coffee Stain games. Sanctum, Sanctum 2, and Goat Simulator use Unreal Engine 3. Goat Simulator 3 and Goat Simulator Remastered use Unreal Engine 4. Satisfactory uses Unreal Engine 5. Super Sanctum TD uses Marmalade. No archive extension is set until a reader exists.",
+  "history": [
+    {"date": "2010-01-01", "event": "Founded in Skövde by Anton Westbergh, Johannes Aspeby, Mikael Mård, Oscar Jilsén, Gustaf Tivander, Daniel Lundwall, Markus Rännare, Joakim Sjöö, and Stefan Hanna"},
+    {"date": "2018-11-14", "event": "THQ Nordic acquires Coffee Stain Holding for SEK 317 million. THQ Nordic is later renamed Embracer Group. Embracer is a holding group, so the id stays CoffeeStain"},
+    {"date": "2025-12-11", "event": "Coffee Stain Group spins off from Embracer and lists on Nasdaq First North. The id stays CoffeeStain"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Coffee_Stain_Studios",
+  "samples": [
+    "CoffeeStainFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.CoffeeStain.CoffeeStainArchive, GameX.CoffeeStain"
+    },
+    "ILS": {
+      "name": "I Love Strawberries",
+      "url": "https://www.mobygames.com/game/93819/i-3-strawberries/",
+      "date": "2010-01-01",
+      "dev": "Coffee Stain"
+    },
+    "Sanctum": {
+      "name": "Sanctum",
+      "url": "https://en.wikipedia.org/wiki/Sanctum_(2011_video_game)",
+      "date": "2011-04-15",
+      "dev": "Coffee Stain",
+      "dnl": "https://store.steampowered.com/app/91600/",
+      "files": {
+        "key": [
+          "Steam:91600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 91600"
+        ]
+      }
+    },
+    "SST": {
+      "name": "Super Sanctum TD",
+      "url": "https://www.mobygames.com/game/82068/super-sanctum-td/",
+      "date": "2013-05-09",
+      "dev": "Coffee Stain",
+      "dnl": "https://store.steampowered.com/app/235250/",
+      "files": {
+        "key": [
+          "Steam:235250",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 235250"
+        ]
+      }
+    },
+    "Sanctum2": {
+      "name": "Sanctum 2",
+      "url": "https://en.wikipedia.org/wiki/Sanctum_2",
+      "date": "2013-05-15",
+      "dev": "Coffee Stain",
+      "dnl": "https://store.steampowered.com/app/210770/",
+      "files": {
+        "key": [
+          "Steam:210770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 210770"
+        ]
+      }
+    },
+    "GS": {
+      "name": "Goat Simulator",
+      "url": "https://en.wikipedia.org/wiki/Goat_Simulator",
+      "date": "2014-04-01",
+      "dev": "Coffee Stain",
+      "dnl": "https://store.steampowered.com/app/265930/",
+      "files": {
+        "key": [
+          "Steam:265930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 265930"
+        ]
+      }
+    },
+    "GS3": {
+      "name": "Goat Simulator 3",
+      "url": "https://en.wikipedia.org/wiki/Goat_Simulator_3",
+      "date": "2022-11-17",
+      "dev": "Coffee Stain",
+      "dnl": "https://store.steampowered.com/app/850190/",
+      "files": {
+        "key": [
+          "Steam:850190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 850190"
+        ]
+      }
+    },
+    "Satisfactory": {
+      "name": "Satisfactory",
+      "url": "https://en.wikipedia.org/wiki/Satisfactory",
+      "date": "2024-09-10",
+      "dev": "Coffee Stain",
+      "dnl": "https://store.steampowered.com/app/526870/",
+      "files": {
+        "key": [
+          "Steam:526870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 526870"
+        ]
+      }
+    },
+    "GS:R": {
+      "name": "Goat Simulator Remastered",
+      "url": "https://www.mobygames.com/game/239535/goat-simulator-remastered/",
+      "date": "2024-11-07",
+      "dev": "Coffee Stain",
+      "dnl": "https://store.steampowered.com/app/1762930/",
+      "files": {
+        "key": [
+          "Steam:1762930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1762930"
+        ]
+      }
+    }
+  }
+}

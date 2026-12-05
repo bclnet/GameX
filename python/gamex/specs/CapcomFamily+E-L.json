@@ -1,5 +1,8 @@
 ﻿{
   "id": "Capcom+E-L",
+  "name": "Capcom (E-L)",
+  "studio": "Capcom",
+  "description": "Capcom games whose titles start with E through L.",
   "url": "https://en.wikipedia.org/wiki/List_of_Capcom_games:_E%E2%80%93L",
   "games": {
     "*": {

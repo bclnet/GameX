@@ -15,11 +15,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Formats\Nif.o.cs" />
+    <Compile Remove="Formats\Nif\Nif.o.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="Formats\Nif.o.cs" />
+    <None Include="Formats\Nif\Nif.o.cs" />
   </ItemGroup>
 
   <ItemGroup>

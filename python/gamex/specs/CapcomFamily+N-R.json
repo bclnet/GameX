@@ -1,5 +1,8 @@
 ﻿{
   "id": "Capcom+N-R",
+  "name": "Capcom (N-R)",
+  "studio": "Capcom",
+  "description": "Capcom games whose titles start with N through R.",
   "url": "https://en.wikipedia.org/wiki/List_of_Capcom_games:_N%E2%80%93R",
   "games": {
     "*": {

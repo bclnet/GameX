@@ -13,7 +13,7 @@ use gamex::binary::{newArchive, ArcBinary, Archive, AssetFactory, BinaryArchive,
 use gamex::family::{registerType, ArchiveFactory, FamilyGame};
 use gamex::meta::{extension, FileSource, Tag};
 use gamex_uncore::uncore::UncoreArchive;
-use crate::formats::binary::Binary_Vfx;
+use crate::formats::foura::binary::Binary_Vfx;
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.X4A.X4AArchive, GameX.X4A", |parent, state| Ok(X4AArchive::new(parent, state)? as Arc<dyn Archive>));

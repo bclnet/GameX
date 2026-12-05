@@ -1,0 +1,23 @@
+[package]
+name = "gamex-activision"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+
+# Not listed in rust/Cargo.toml members. This opts the crate out of the parent
+# workspace so gamex-iw and gamex-blizzard can path-depend on it.
+[workspace]
+
+[lints.rust]
+nonstandard_style = "allow"
+unused = "allow"
+
+[dependencies]
+gamex = { path = "../../core/gamex" }
+gamex-filesystems = { path = "../../core/filesystems" }
+gamex-uncore = { path = "../../families/uncore" }
+openx-poly = { path = "../../../OpenX/rust/core/poly" }
+openx-vfx = { path = "../../../OpenX/rust/vfx/vfx" }
+flate2 = "1"
+sha1 = "0.10"

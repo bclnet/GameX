@@ -775,8 +775,8 @@ BODY
         self.init()
 
 xml = ET.parse('nif.xml')
-NifCodeWriter(CS).write(xml, '../../../../../dotnet/Families/GameX.Gamebryo/Formats/Nif.cs')
-NifCodeWriter(PY).write(xml, '../formats/nif.py')
+NifCodeWriter(CS).write(xml, '../../../../../dotnet/Families/GameX.Gamebryo/Formats/Nif/Nif.cs')
+NifCodeWriter(PY).write(xml, '../formats/nif/nif.py')
 
 
 # NiSkinPartition is a problem - ver lost

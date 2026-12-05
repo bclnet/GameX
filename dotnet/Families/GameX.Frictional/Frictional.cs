@@ -1,5 +1,5 @@
 ﻿using GameX.Formats.IUnknown;
-using GameX.Frictional.Formats;
+using GameX.Frictional.Formats.Hpl;
 using GameX.Transforms;
 using GameX.Uncore;
 using GameX.Uncore.Formats;

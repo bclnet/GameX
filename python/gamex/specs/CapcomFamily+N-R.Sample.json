@@ -1,0 +1,430 @@
+﻿{
+  "NamcoxCapcom": {
+    "name": "Namco x Capcom",
+    "files": []
+  },
+  "NazoWakuYakata": {
+    "name": "Nazo Waku Yakata",
+    "files": []
+  },
+  "Nemo": {
+    "name": "Nemo",
+    "files": []
+  },
+  "Tennis:N": {
+    "name": "Netto de Tennis",
+    "files": []
+  },
+  "SMBW:CW": {
+    "name": "New Super Mario Bros. Wii Coin World",
+    "files": []
+  },
+  "NightWarrior:DR": {
+    "name": "Night Warriors: Darkstalkers' Revenge",
+    "files": []
+  },
+  "Okami": {
+    "name": "Ōkami",
+    "files": []
+  },
+  "Okami:HD": {
+    "name": "Ōkami HD",
+    "files": []
+  },
+  "Okamiden": {
+    "name": "Ōkamiden",
+    "files": []
+  },
+  "OnePieceMansion": {
+    "name": "One Piece Mansion",
+    "files": []
+  },
+  "O2:SD": {
+    "name": "Onimusha 2: Samurai's Destiny",
+    "files": []
+  },
+  "O3:DS": {
+    "name": "Onimusha 3: Demon Siege",
+    "files": []
+  },
+  "O:BW": {
+    "name": "Onimusha Blade Warriors",
+    "files": []
+  },
+  "O:DoD": {
+    "name": "Onimusha: Dawn of Dreams",
+    "files": []
+  },
+  "O:S": {
+    "name": "Onimusha Soul",
+    "files": []
+  },
+  "O:T": {
+    "name": "Onimusha Tactics",
+    "files": []
+  },
+  "O:W": {
+    "name": "Onimusha: Warlords",
+    "files": []
+  },
+  "OshieteFighter": {
+    "name": "Oshiete Fighter",
+    "files": []
+  },
+  "PN03": {
+    "name": "P.N.03",
+    "files": []
+  },
+  "PanicShot:R": {
+    "name": "Panic Shot! Rockman",
+    "files": []
+  },
+  "PWAA": {
+    "name": "Phoenix Wright: Ace Attorney",
+    "files": []
+  },
+  "PWAA:DD": {
+    "name": "Phoenix Wright: Ace Attorney - Dual Destinies",
+    "files": []
+  },
+  "PWAA:JfA": {
+    "name": "Phoenix Wright: Ace Attorney - Justice for All",
+    "files": []
+  },
+  "PWAA:SoJ": {
+    "name": "Phoenix Wright: Ace Attorney - Spirit of Justice",
+    "files": []
+  },
+  "PWAA:TaT": {
+    "name": "Phoenix Wright: Ace Attorney - Trials and Tribulations",
+    "files": []
+  },
+  "Pinball:M": {
+    "name": "Pinball Magic",
+    "files": []
+  },
+  "PirateShipHigemaru": {
+    "name": "Pirate Ship Higemaru",
+    "files": []
+  },
+  "PlanetWork": {
+    "name": "Planet Work",
+    "files": []
+  },
+  "PlasmaSword:NoB": {
+    "name": "Plasma Sword: Nightmare of Bilstein",
+    "files": []
+  },
+  "PocketFighter": {
+    "name": "Pocket Fighter",
+    "files": []
+  },
+  "PocketRockets": {
+    "name": "Pocket Rockets",
+    "files": []
+  },
+  "PowerQuest": {
+    "name": "Power Quest",
+    "files": []
+  },
+  "PowerStone": {
+    "name": "Power Stone",
+    "files": []
+  },
+  "PowerStone2": {
+    "name": "Power Stone 2",
+    "files": []
+  },
+  "PowerStone:C": {
+    "name": "Power Stone Collection",
+    "files": []
+  },
+  "Pragmata": {
+    "name": "Pragmata",
+    "files": []
+  },
+  "Fishing:PCS": {
+    "name": "Pro Cast Sports Fishing",
+    "files": []
+  },
+  "PWAA:VPL": {
+    "name": "Professor Layton vs. Phoenix Wright: Ace Attorney",
+    "files": []
+  },
+  "ProYakyuu:SJ": {
+    "name": "Pro Yakyuu? Satsujin Jiken!",
+    "files": []
+  },
+  "Progear": {
+    "name": "Progear",
+    "files": []
+  },
+  "ProjectJustice": {
+    "name": "Project Justice",
+    "files": []
+  },
+  "ProjectXZone": {
+    "name": "Project X Zone",
+    "files": []
+  },
+  "ProjectXZone2": {
+    "name": "Project X Zone 2",
+    "files": []
+  },
+  "PuzzLoop": {
+    "name": "Puzz Loop",
+    "files": []
+  },
+  "PuzzLoop2": {
+    "name": "Puzz Loop 2",
+    "files": []
+  },
+  "PuzzleFighter": {
+    "name": "Puzzle Fighter",
+    "files": []
+  },
+  "Quiz:D": {
+    "name": "Quiz & Dragons: Capcom Quiz Game",
+    "files": []
+  },
+  "Quiz:ND": {
+    "name": "Quiz Nanairo Dreams",
+    "files": []
+  },
+  "Quiz:NDNK": {
+    "name": "Quiz Nanairo Dreams: Nijiiro-cho no Kiseki",
+    "files": []
+  },
+  "Quiz:SGS": {
+    "name": "Quiz San Goku Shi",
+    "files": []
+  },
+  "Quiz:TY2": {
+    "name": "Quiz Tonosama no Yabou 2",
+    "files": []
+  },
+  "RDR": {
+    "name": "Red Dead Revolver",
+    "files": []
+  },
+  "RedEarth": {
+    "name": "Red Earth",
+    "files": []
+  },
+  "RememberMe": {
+    "name": "Remember Me",
+    "files": []
+  },
+  "RE": {
+    "name": "Resident Evil",
+    "files": []
+  },
+  "RE2": {
+    "name": "Resident Evil 2",
+    "files": []
+  },
+  "RE2+": {
+    "name": "Resident Evil 2 (remake)",
+    "files": []
+  },
+  "RE2:SDV": {
+    "name": "Resident Evil 2: Dual Shock Version",
+    "files": []
+  },
+  "RE3:N": {
+    "name": "Resident Evil 3: Nemesis",
+    "files": []
+  },
+  "RE3": {
+    "name": "Resident Evil 3",
+    "files": []
+  },
+  "RE4": {
+    "name": "Resident Evil 4",
+    "files": []
+  },
+  "RE4+": {
+    "name": "Resident Evil 4 (remake)",
+    "files": []
+  },
+  "RE4:HD": {
+    "name": "Resident Evil 4 HD",
+    "files": []
+  },
+  "RE4:UHD": {
+    "name": "Resident Evil 4: Ultimate HD Edition",
+    "files": []
+  },
+  "RE4:W": {
+    "name": "Resident Evil 4: Wii Edition",
+    "files": []
+  },
+  "RE5": {
+    "name": "Resident Evil 5",
+    "files": []
+  },
+  "RE6": {
+    "name": "Resident Evil 6",
+    "files": []
+  },
+  "RE7": {
+    "name": "Resident Evil 7: Biohazard",
+    "files": []
+  },
+  "REA:RE": {
+    "name": "Resident Evil Archives: Resident Evil",
+    "files": []
+  },
+  "REA:REZ": {
+    "name": "Resident Evil Archives: Resident Evil Zero",
+    "files": []
+  },
+  "REC:V": {
+    "name": "Resident Evil - Code: Veronica",
+    "files": []
+  },
+  "REC:VX": {
+    "name": "Resident Evil - Code: Veronica X",
+    "files": []
+  },
+  "REC:VXHD": {
+    "name": "Resident Evil - Code: Veronica X HD",
+    "files": []
+  },
+  "RE:DA": {
+    "name": "Resident Evil: Dead Aim",
+    "files": []
+  },
+  "RE:DS": {
+    "name": "Resident Evil: Deadly Silence",
+    "files": []
+  },
+  "RE:D": {
+    "name": "Resident Evil: Degeneration",
+    "files": []
+  },
+  "RE:DC": {
+    "name": "Resident Evil: Director's Cut",
+    "files": []
+  },
+  "RE:DCDSV": {
+    "name": "Resident Evil: Director's Cut Dual Shock Version",
+    "files": []
+  },
+  "RE:G": {
+    "name": "Resident Evil Gaiden",
+    "files": []
+  },
+  "RE:ORC": {
+    "name": "Resident Evil: Operation Raccoon City",
+    "files": []
+  },
+  "RE:O": {
+    "name": "Resident Evil Outbreak",
+    "files": []
+  },
+  "RE:OF2": {
+    "name": "Resident Evil Outbreak File #2",
+    "files": []
+  },
+  "RE:P": {
+    "name": "Resident Evil Portable",
+    "files": []
+  },
+  "RE:R": {
+    "name": "Resident Evil: Revelations",
+    "files": []
+  },
+  "RE:R2": {
+    "name": "Resident Evil: Revelations 2",
+    "files": []
+  },
+  "RE:RU": {
+    "name": "Resident Evil: Revelations Unveiled Edition",
+    "files": []
+  },
+  "RES": {
+    "name": "Resident Evil Survivor",
+    "files": []
+  },
+  "RES2C:V": {
+    "name": "Resident Evil Survivor 2 Code: Veronica",
+    "files": []
+  },
+  "RE:TDC": {
+    "name": "Resident Evil: The Darkside Chronicles",
+    "files": []
+  },
+  "RE:TM3D": {
+    "name": "Resident Evil: The Mercenaries 3D",
+    "files": []
+  },
+  "RE:TUC": {
+    "name": "Resident Evil: The Umbrella Chronicles",
+    "files": []
+  },
+  "RE:V": {
+    "name": "Resident Evil Village",
+    "files": []
+  },
+  "REZ": {
+    "name": "Resident Evil Zero",
+    "files": []
+  },
+  "RivalSchools:UBF": {
+    "name": "Rival Schools: United By Fate",
+    "files": []
+  },
+  "Rocketmen: Axis of Evil": {
+    "name": "Rocketmen: Axis of Evil",
+    "files": []
+  },
+  "Rockman:FMKC": {
+    "name": "Rockman & Forte Mirai kara no Chosensha",
+    "files": []
+  },
+  "Rockman:BF": {
+    "name": "Rockman Battle & Fighters",
+    "files": []
+  },
+  "RockmanCW:R": {
+    "name": "Rockman Complete Works: Rockman",
+    "files": []
+  },
+  "RockmanCW:R2": {
+    "name": "Rockman Complete Works: Rockman 2 Dr. Wily no Nazo!!",
+    "files": []
+  },
+  "RockmanCW:R3": {
+    "name": "Rockman Complete Works: Rockman 3 Dr. Wily no Saigo!?",
+    "files": []
+  },
+  "RockmanCW:R4": {
+    "name": "Rockman Complete Works: Rockman 4 Aratanaru Yabou!!",
+    "files": []
+  },
+  "RockmanCW:R5": {
+    "name": "Rockman Complete Works: Rockman 5 Blues no Wana!",
+    "files": []
+  },
+  "RockmanCW:R6": {
+    "name": "Rockman Complete Works: Rockman 6 Shijou Saidai no Tatakai!!",
+    "files": []
+  },
+  "RockmanEX:N1B": {
+    "name": "Rockman EXE N1 Battle",
+    "files": []
+  },
+  "RockmanEX:OSS": {
+    "name": "Rockman EXE Operate Shooting Star",
+    "files": []
+  },
+  "RockmanEX:WS": {
+    "name": "Rockman EXE WS",
+    "files": []
+  },
+  "RockmanIQ:C": {
+    "name": "Rockman IQ Challenge",
+    "files": []
+  }
+}

@@ -1,6 +1,6 @@
-//! `gamex-monolith` — 1:1 port of .NET project `GameX.Monolith`.
+//! `gamex-monolith` re-exports the archive stub that moved into `gamex-wb`.
 //!
-//! Module layout mirrors the C# folder/file layout exactly so the two trees
-//! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
+//! `gamex-wb` does not depend on this crate, so the re-export is not a cycle.
+//! `Binary_Lith` has no Rust file to move.
 
-pub mod monolith;
+pub use gamex_wb::monolith;

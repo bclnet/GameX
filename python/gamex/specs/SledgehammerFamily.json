@@ -10,7 +10,7 @@
   ],
   "url": "https://en.wikipedia.org/wiki/Sledgehammer_Games",
   "samples": [
-    "SledgehammerFamily.Sample.json"
+    "ActivisionFamily+Sledgehammer.Sample.json"
   ],
   "games": {
     "*": {

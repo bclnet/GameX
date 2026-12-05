@@ -13,7 +13,7 @@ use gamex::binary::{newArchive, ArcBinary, Archive, AssetFactory, BinaryArchive,
 use gamex::family::{registerType, ArchiveFactory, FamilyGame};
 use gamex::meta::{extension, FileSource, Tag};
 use gamex_uncore::uncore::UncoreArchive;
-use crate::formats::binary::Binary_DICE;
+use crate::formats::frostbite::binary::Binary_DICE;
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.DICE.DICEArchive, GameX.DICE", |parent, state| Ok(DICEArchive::new(parent, state)? as Arc<dyn Archive>));

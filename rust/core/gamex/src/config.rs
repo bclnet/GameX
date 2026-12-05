@@ -1,5 +1,5 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: 35ac5958229cefbc
+// PORT-SHA: c0a7907aedd59111
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
@@ -61,7 +61,7 @@ pub static Options: &[(&str, GlobalOption)] = &[
     ("Arkane", GlobalOption {
         engine: Some("GL"),
         findKey: None,
-        family: Some("Arkane"),
+        family: Some("ZeniMax"),
         game: Some("AF"),
         edition: None,
         forcePath: Some("sample:4"),
@@ -79,7 +79,7 @@ pub static Options: &[(&str, GlobalOption)] = &[
     ("Bethesda", GlobalOption {
         engine: Some("GL"),
         findKey: None,
-        family: Some("Bethesda"),
+        family: Some("ZeniMax"),
         game: Some("Morrowind"),
         edition: None,
         forcePath: Some("sample:3"),
@@ -106,7 +106,7 @@ pub static Options: &[(&str, GlobalOption)] = &[
     ("Blizzard", GlobalOption {
         engine: Some("GL"),
         findKey: None,
-        family: Some("Blizzard"),
+        family: Some("Activision"),
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
@@ -286,7 +286,7 @@ pub static Options: &[(&str, GlobalOption)] = &[
     ("ID", GlobalOption {
         engine: Some("GL"),
         findKey: None,
-        family: Some("ID"),
+        family: Some("ZeniMax"),
         game: Some("Q"),
         edition: None,
         forcePath: Some("sample:1"),
@@ -304,7 +304,7 @@ pub static Options: &[(&str, GlobalOption)] = &[
     ("IW", GlobalOption {
         engine: Some("GL"),
         findKey: None,
-        family: Some("IW"),
+        family: Some("Activision"),
         game: Some("BO4"),
         edition: None,
         forcePath: Some("sample:*"),
@@ -331,7 +331,7 @@ pub static Options: &[(&str, GlobalOption)] = &[
     ("Monolith", GlobalOption {
         engine: Some("GL"),
         findKey: None,
-        family: Some("Monolith"),
+        family: Some("WB"),
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
@@ -1289,7 +1289,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
 ];
 
 /// C# `FamilyManager.FamilyIds`.
-pub static FamilyIds: &[&str] = &["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "ID", "IO", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "X4A", "Xbox"];
+pub static FamilyIds: &[&str] = &["Activision", "Beamdog", "Bioware", "Black", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "IO", "Larian", "Lucas", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "X4A", "Xbox", "ZeniMax"];
 
 /// C# `FamilyManager.Option` — the selected option.
 pub fn option() -> GlobalOption {
@@ -1356,14 +1356,20 @@ mod tests {
     #[test]
     fn everyBranchNamesItsFamily() {
         for (k, v) in Options {
-            assert_eq!(v.family, Some(*k), "branch {k} disagrees with its symbol");
+            let family = match *k {
+                "Arkane" | "Bethesda" | "ID" => "ZeniMax",
+                "Blizzard" | "IW" => "Activision",
+                "Monolith" => "WB",
+                other => other,
+            };
+            assert_eq!(v.family, Some(family), "branch {k} disagrees with its family");
         }
     }
 
     #[test]
     fn otherFamiliesAreSelectableWithoutRecompiling() {
         let b = optionFor("Bethesda").expect("Bethesda branch");
-        assert_eq!(b.family, Some("Bethesda"));
+        assert_eq!(b.family, Some("ZeniMax"));
         assert!(optionFor("NotAFamily").is_none());
     }
 

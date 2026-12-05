@@ -1,0 +1,374 @@
+﻿{
+  "Zombi86": {
+    "name": "Zombi '86",
+    "files": []
+  },
+  "TrivialPursuit": {
+    "name": "Trivial Pursuit",
+    "files": []
+  },
+  "Asphalt": {
+    "name": "Asphalt",
+    "files": []
+  },
+  "DefenderoftheCrown": {
+    "name": "Defender of the Crown",
+    "files": []
+  },
+  "LeMaitredesAmes": {
+    "name": "Le Maître des Âmes",
+    "files": []
+  },
+  "LeNecromancien": {
+    "name": "Le Nécromancien",
+    "files": []
+  },
+  "MangeCailloux": {
+    "name": "Mange Cailloux",
+    "files": []
+  },
+  "STKrak": {
+    "name": "ST Krak",
+    "files": []
+  },
+  "NightHunter": {
+    "name": "Night Hunter",
+    "files": []
+  },
+  "BAT": {
+    "name": "B.A.T.",
+    "files": []
+  },
+  "FinalCommand": {
+    "name": "Final Command",
+    "files": []
+  },
+  "Fred": {
+    "name": "Fred",
+    "files": []
+  },
+  "Ilyad": {
+    "name": "Ilyad",
+    "files": []
+  },
+  "Intruder": {
+    "name": "Intruder",
+    "files": []
+  },
+  "IronLord": {
+    "name": "Iron Lord",
+    "files": []
+  },
+  "ProTennisTour": {
+    "name": "Pro Tennis Tour",
+    "files": []
+  },
+  "OthelloKiller": {
+    "name": "Othello Killer",
+    "files": []
+  },
+  "PuffysSaga": {
+    "name": "Puffy's Saga",
+    "files": []
+  },
+  "Skateball": {
+    "name": "Skateball",
+    "files": []
+  },
+  "TwinWorld:LoV": {
+    "name": "TwinWorld: Land of Vision",
+    "files": []
+  },
+  "BrainBlasters": {
+    "name": "Brain Blasters",
+    "files": []
+  },
+  "Hexsider": {
+    "name": "Hexsider",
+    "files": []
+  },
+  "JupitersMasterdrive": {
+    "name": "Jupiter's Masterdrive",
+    "files": []
+  },
+  "PicknPile": {
+    "name": "Pick 'n Pile",
+    "files": []
+  },
+  "PoolofRadiance": {
+    "name": "Pool of Radiance",
+    "files": []
+  },
+  "Ranx:TVG": {
+    "name": "Ranx: The Video Game",
+    "files": []
+  },
+  "TomandtheGhost": {
+    "name": "Tom and the Ghost",
+    "files": []
+  },
+  "Unreal": {
+    "name": "Unreal",
+    "files": []
+  },
+  "BattleIsle": {
+    "name": "Battle Isle",
+    "files": []
+  },
+  "Bomberman91": {
+    "name": "Bomberman '91",
+    "files": []
+  },
+  "CelticLegends": {
+    "name": "Celtic Legends",
+    "files": []
+  },
+  "ProTennisTour2": {
+    "name": "Pro Tennis Tour 2",
+    "files": []
+  },
+  "MaupitiIsland": {
+    "name": "Maupiti Island",
+    "files": []
+  },
+  "FirstSamurai": {
+    "name": "First Samurai",
+    "files": []
+  },
+  "JimmyConnorsProTennisTour": {
+    "name": "Jimmy Connors Pro Tennis Tour",
+    "files": []
+  },
+  "MegaLoMania": {
+    "name": "Mega-Lo-Mania",
+    "files": []
+  },
+  "Starush": {
+    "name": "Starush",
+    "files": []
+  },
+  "StarWars": {
+    "name": "Star Wars",
+    "files": []
+  },
+  "StarWars:TESB": {
+    "name": "Star Wars: The Empire Strikes Back",
+    "files": []
+  },
+  "TheKoshanConspiracy": {
+    "name": "The Koshan Conspiracy",
+    "files": []
+  },
+  "ThePerfectGeneral": {
+    "name": "The Perfect General",
+    "files": []
+  },
+  "Vroom": {
+    "name": "Vroom",
+    "files": []
+  },
+  "JimmyConnorsTennis": {
+    "name": "Jimmy Connors Tennis",
+    "files": []
+  },
+  "F1PolePosition": {
+    "name": "F1 Pole Position",
+    "files": []
+  },
+  "IJLC:TAG": {
+    "name": "Indiana Jones and the Last Crusade: The Action Game",
+    "files": []
+  },
+  "ChampionshipManager": {
+    "name": "Championship Manager",
+    "files": []
+  },
+  "StreetRacer": {
+    "name": "Street Racer",
+    "files": []
+  },
+  "F1PolePosition2": {
+    "name": "F1 Pole Position 2",
+    "files": []
+  },
+  "HyperVBall": {
+    "name": "Hyper V-Ball",
+    "files": []
+  },
+  "SoulBlazer": {
+    "name": "Soul Blazer",
+    "files": []
+  },
+  "RY95": {
+    "name": "Rayman (95)",
+    "files": []
+  },
+  "ActionEuroSoccer96": {
+    "name": "Action Euro Soccer 96",
+    "files": []
+  },
+  "ActionSoccer": {
+    "name": "Action Soccer",
+    "files": []
+  },
+  "KatLN": {
+    "name": "Kiyeko and the Lost Night",
+    "files": []
+  },
+  "PatIG": {
+    "name": "Payuta and the Ice God",
+    "files": []
+  },
+  "AiMwtR": {
+    "name": "Adventures in Music with the Recorder",
+    "files": []
+  },
+  "ALGwRY96": {
+    "name": "Amazing Learning Games with Rayman '96",
+    "files": []
+  },
+  "MaEwRY:V2": {
+    "name": "Maths and English with Rayman: Volume 2",
+    "files": []
+  },
+  "MaEwRY:V3": {
+    "name": "Maths and English with Rayman: Volume 3",
+    "files": []
+  },
+  "SecretsoftheLuxor": {
+    "name": "Secrets of the Luxor",
+    "files": []
+  },
+  "TAoVM": {
+    "name": "The Adventures of Valdo & Marie",
+    "files": []
+  },
+  "F1PolePosition64": {
+    "name": "F1 Pole Position 64",
+    "files": []
+  },
+  "SubCulture": {
+    "name": "Sub Culture",
+    "files": []
+  },
+  "Earth2140": {
+    "name": "Earth 2140",
+    "files": []
+  },
+  "F1RacingSimulation": {
+    "name": "F1 Racing Simulation",
+    "files": []
+  },
+  "POD": {
+    "name": "POD",
+    "files": []
+  },
+  "POD:BtH": {
+    "name": "POD: Back to Hell",
+    "files": []
+  },
+  "ProPinball:T": {
+    "name": "Pro Pinball: Timeshock!",
+    "files": []
+  },
+  "RYDesigner": {
+    "name": "Rayman Designer",
+    "files": []
+  },
+  "SDWCFootball": {
+    "name": "Sean Dundee's World Club Football",
+    "files": []
+  },
+  "SCARS": {
+    "name": "S.C.A.R.S.",
+    "files": []
+  },
+  "ShadowGunner:TRW": {
+    "name": "Shadow Gunner: The Robot Wars",
+    "files": []
+  },
+  "SpeedBusters:AH": {
+    "name": "Speed Busters: American Highways",
+    "files": []
+  },
+  "TheFifthElement": {
+    "name": "The Fifth Element",
+    "files": []
+  },
+  "WorldFootball98": {
+    "name": "World Football 98",
+    "files": []
+  },
+  "AllStarTennis99": {
+    "name": "All Star Tennis '99",
+    "files": []
+  },
+  "StarWars:EIR": {
+    "name": "Star Wars: Episode I - Racer",
+    "files": []
+  },
+  "MGPRS2": {
+    "name": "Monaco Grand Prix Racing Simulation 2",
+    "files": []
+  },
+  "TonicTrouble": {
+    "name": "Tonic Trouble",
+    "files": []
+  },
+  "WallStreetTycoon": {
+    "name": "Wall Street Tycoon",
+    "files": []
+  },
+  "RY2:TGE": {
+    "name": "Rayman 2: The Great Escape",
+    "files": []
+  },
+  "Rocket:RoW": {
+    "name": "Rocket: Robot on Wheels",
+    "files": []
+  },
+  "M1RC": {
+    "name": "Mobil 1 Rally Championship",
+    "files": []
+  },
+  "TheLongestJourney": {
+    "name": "The Longest Journey",
+    "files": []
+  },
+  "Evolution:TWoSD": {
+    "name": "Evolution: The World of Sacred Device",
+    "files": []
+  },
+  "AlexBuildsHisFarm": {
+    "name": "Alex Builds His Farm",
+    "files": []
+  },
+  "LaurasHappyAdventures": {
+    "name": "Laura's Happy Adventures",
+    "files": []
+  },
+  "Requiem:AA": {
+    "name": "Requiem: Avenging Angel",
+    "files": []
+  },
+  "Skullcaps": {
+    "name": "Skullcaps",
+    "files": []
+  },
+  "SevenKingdomsII:TFW": {
+    "name": "Seven Kingdoms II: The Fryhtan Wars",
+    "files": []
+  },
+  "ShadowCompany:LfD": {
+    "name": "Shadow Company: Left for Dead",
+    "files": []
+  },
+  "Speed Devils": {
+    "name": "Speed Devils",
+    "files": []
+  },
+  "SAXR": {
+    "name": "Suzuki Alstare Extreme Racing",
+    "files": []
+  }
+}

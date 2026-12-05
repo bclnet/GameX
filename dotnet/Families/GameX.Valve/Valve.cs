@@ -2,7 +2,10 @@
 using GameX.ID.Formats;
 using GameX.Transforms;
 using GameX.Uncore;
-using GameX.Valve.Formats;
+using GameX.Valve.Formats.GoldSrc;
+using GameX.Valve.Formats.Source;
+using GameX.Valve.Formats.Source2;
+using GameX.Valve.Formats.Vpk;
 using OpenX;
 using System;
 using System.Collections.Concurrent;

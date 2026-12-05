@@ -1,0 +1,324 @@
+﻿{
+  "id": "Sega+SportsInteractive",
+  "name": "Sports Interactive",
+  "studio": "Sports Interactive",
+  "description": "Sports Interactive games.",
+  "url": "https://en.wikipedia.org/wiki/Sports_Interactive",
+  "history": [
+    { "date": "1994-07", "event": "Founded by Paul Collyer and Oliver Collyer" },
+    { "date": "2006-04-04", "event": "Sega acquires Sports Interactive. The games stay Sega+SportsInteractive" }
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Sega.SegaArchive, GameX.Sega"
+    },
+    "ChampionshipManager": {
+      "name": "Championship Manager",
+      "url": "https://en.wikipedia.org/wiki/Championship_Manager_(video_game)",
+      "date": "1992-05-15"
+    },
+    "ChampionshipManager9394": {
+      "name": "Championship Manager 93/94",
+      "url": "https://en.wikipedia.org/wiki/Championship_Manager_93/94",
+      "date": "1993-09-17"
+    },
+    "ChampionshipManager2": {
+      "name": "Championship Manager 2",
+      "url": "https://en.wikipedia.org/wiki/Championship_Manager_2",
+      "date": "1995-09-22"
+    },
+    "ChampionshipManager9697": {
+      "name": "Championship Manager 96/97",
+      "url": "https://en.wikipedia.org/wiki/Championship_Manager_96/97",
+      "date": "1996-09-27"
+    },
+    "ChampionshipManagerSeason9798": {
+      "name": "Championship Manager: Season 97/98",
+      "url": "https://en.wikipedia.org/wiki/Championship_Manager:_Season_97/98",
+      "date": "1997-10-31"
+    },
+    "ChampionshipManager3": {
+      "name": "Championship Manager 3",
+      "url": "https://en.wikipedia.org/wiki/Championship_Manager_3",
+      "date": "1999-03-26"
+    },
+    "ChampionshipManagerSeason9900": {
+      "name": "Championship Manager: Season 99/00",
+      "url": "https://en.wikipedia.org/wiki/Championship_Manager:_Season_99/00",
+      "date": "1999-12-03"
+    },
+    "ChampionshipManagerSeason0001": {
+      "name": "Championship Manager: Season 00/01",
+      "url": "https://en.wikipedia.org/wiki/Championship_Manager:_Season_00/01",
+      "date": "2000-11-10"
+    },
+    "ChampionshipManagerSeason0102": {
+      "name": "Championship Manager: Season 01/02",
+      "url": "https://en.wikipedia.org/wiki/Championship_Manager:_Season_01/02",
+      "date": "2001-10-12"
+    },
+    "ChampionshipManagerQuiz": {
+      "name": "Championship Manager Quiz",
+      "url": "https://en.wikipedia.org/wiki/Championship_Manager_Quiz",
+      "date": "2001-11-30"
+    },
+    "ChampionshipManager4": {
+      "name": "Championship Manager 4",
+      "url": "https://en.wikipedia.org/wiki/Championship_Manager_4",
+      "date": "2003-03-28"
+    },
+    "ChampionshipManagerSeason0304": {
+      "name": "Championship Manager: Season 03/04",
+      "url": "https://en.wikipedia.org/wiki/Championship_Manager:_Season_03/04",
+      "date": "2003-11-21"
+    },
+    "NHLEastsideHockeyManager": {
+      "name": "NHL Eastside Hockey Manager",
+      "url": "https://en.wikipedia.org/wiki/NHL_Eastside_Hockey_Manager",
+      "date": "2004-07-02"
+    },
+    "FootballManager2005": {
+      "name": "Football Manager 2005",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2005",
+      "date": "2004-11-04"
+    },
+    "NHLEastsideHockeyManager2005": {
+      "name": "NHL Eastside Hockey Manager 2005",
+      "url": "https://en.wikipedia.org/wiki/NHL_Eastside_Hockey_Manager_2005",
+      "date": "2005-05-27"
+    },
+    "NHLEastsideHockeyManager2005NorthAmericanVersion": {
+      "name": "NHL Eastside Hockey Manager 2005 (North American version)",
+      "url": "https://en.wikipedia.org/wiki/NHL_Eastside_Hockey_Manager_2005_(North_American_version)",
+      "date": "2005-09-27"
+    },
+    "FootballManager2006": {
+      "name": "Football Manager 2006",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2006",
+      "date": "2005-10-21"
+    },
+    "NHLEastsideHockeyManager2007": {
+      "name": "NHL Eastside Hockey Manager 2007",
+      "url": "https://en.wikipedia.org/wiki/NHL_Eastside_Hockey_Manager_2007",
+      "date": "2006-09-22"
+    },
+    "FootballManager2007": {
+      "name": "Football Manager 2007",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2007",
+      "date": "2006-10-20"
+    },
+    "FootballManager2008": {
+      "name": "Football Manager 2008",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2008",
+      "date": "2007-10-01",
+      "files": {
+        "key": [
+          "Steam:10480",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 10480"
+        ]
+      }
+    },
+    "FootballManager2009": {
+      "name": "Football Manager 2009",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2009",
+      "date": "2008-11-14",
+      "files": {
+        "key": [
+          "Steam:10540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 10540"
+        ]
+      }
+    },
+    "FootballManagerLive": {
+      "name": "Football Manager Live",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_Live",
+      "date": "2009-01-23",
+      "files": {
+        "key": [
+          "Steam:10630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 10630"
+        ]
+      }
+    },
+    "FootballManager2010": {
+      "name": "Football Manager 2010",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2010",
+      "date": "2009-10-30"
+    },
+    "FootballManager2011": {
+      "name": "Football Manager 2011",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2011",
+      "date": "2010-11-05"
+    },
+    "FootballManager2012": {
+      "name": "Football Manager 2012",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2012",
+      "date": "2011-10-21",
+      "files": {
+        "key": [
+          "Steam:71270",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 71270"
+        ]
+      }
+    },
+    "FootballManager2013": {
+      "name": "Football Manager 2013",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2013",
+      "date": "2012-11-02",
+      "files": {
+        "key": [
+          "Steam:207890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 207890"
+        ]
+      }
+    },
+    "FootballManager2014": {
+      "name": "Football Manager 2014",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2014",
+      "date": "2013-10-31",
+      "files": {
+        "key": [
+          "Steam:231670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 231670"
+        ]
+      }
+    },
+    "FootballManager2015": {
+      "name": "Football Manager 2015",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2015",
+      "date": "2014-11-07",
+      "files": {
+        "key": [
+          "Steam:295270",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 295270"
+        ]
+      }
+    },
+    "NHLEastsideHockeyManager2015": {
+      "name": "NHL Eastside Hockey Manager 2015",
+      "url": "https://en.wikipedia.org/wiki/NHL_Eastside_Hockey_Manager_2015",
+      "date": "2015-03-26"
+    },
+    "FootballManager2016": {
+      "name": "Football Manager 2016",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2016",
+      "date": "2015-11-13",
+      "files": {
+        "key": [
+          "Steam:378120",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 378120"
+        ]
+      }
+    },
+    "FootballManager2017": {
+      "name": "Football Manager 2017",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2017",
+      "date": "2016-11-04",
+      "files": {
+        "key": [
+          "Steam:482730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 482730"
+        ]
+      }
+    },
+    "FootballManager2018": {
+      "name": "Football Manager 2018",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2018",
+      "date": "2017-11-10",
+      "files": {
+        "key": [
+          "Steam:624090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 624090"
+        ]
+      }
+    },
+    "FootballManager2019": {
+      "name": "Football Manager 2019",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2019",
+      "date": "2018-11-02",
+      "files": {
+        "key": [
+          "Steam:872790",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 872790"
+        ]
+      }
+    },
+    "FootballManager2020": {
+      "name": "Football Manager 2020",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2020",
+      "date": "2019-11-18",
+      "files": {
+        "key": [
+          "Steam:1100600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1100600"
+        ]
+      }
+    },
+    "FootballManager2021": {
+      "name": "Football Manager 2021",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2021",
+      "date": "2020-11-24",
+      "files": {
+        "key": [
+          "Steam:1263850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1263850"
+        ]
+      }
+    },
+    "FootballManager2022": {
+      "name": "Football Manager 2022",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2022",
+      "date": "2021-11-08",
+      "files": {
+        "key": [
+          "Steam:1569040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1569040"
+        ]
+      }
+    },
+    "FootballManager2023": {
+      "name": "Football Manager 2023",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2023",
+      "date": "2022-11-08",
+      "files": {
+        "key": [
+          "Steam:1904540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1904540"
+        ]
+      }
+    },
+    "FootballManager2024": {
+      "name": "Football Manager 2024",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_2024",
+      "date": "2023-11-06",
+      "files": {
+        "key": [
+          "Steam:2252570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2252570"
+        ]
+      }
+    },
+    "FootballManager26": {
+      "name": "Football Manager 26",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_26",
+      "date": "2025-11-04",
+      "files": {
+        "key": [
+          "Steam:3551340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3551340"
+        ]
+      }
+    },
+    "FootballManager27": {
+      "name": "Football Manager 27",
+      "url": "https://en.wikipedia.org/wiki/Football_Manager_27",
+      "date": "2026-11-10",
+      "files": {
+        "key": [
+          "Steam:4530370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4530370"
+        ]
+      }
+    }
+  }
+}

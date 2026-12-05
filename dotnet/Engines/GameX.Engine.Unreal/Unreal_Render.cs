@@ -3,7 +3,7 @@ using OpenX.Gfx;
 using OpenX.Gfx.Unreal;
 using GameX.Arkane.Formats.Danae;
 using GameX.ID.Formats;
-using GameX.Gamebryo.Formats;
+using GameX.Gamebryo.Formats.Nif;
 using System.Collections.Generic;
 #pragma warning disable CS9113, CS0169
 

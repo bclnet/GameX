@@ -1,3 +1,5 @@
+//! The sources stay here. A re-export of gamex-zenimax would cycle: gamex-zenimax
+//! depends on gamex-valve, and gamex-valve depends on gamex-id.
 //! `gamex-id` — 1:1 port of .NET project `GameX.ID`.
 //!
 //! Module layout mirrors the C# folder/file layout exactly so the two trees

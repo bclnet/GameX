@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.IO/IO.cs
-// PORT-SHA: c92bb9341df35c46
+// PORT-SHA: 1a51da40015729a0
 // PORT-STATUS: partial
 //
 // Ported: constructor, getArcBinary (empty extension is a directory, .pc_headerlib
@@ -13,7 +13,7 @@ use gamex::binary::{newArchive, ArcBinary, Archive, AssetFactory, BinaryArchive,
 use gamex::family::{registerType, ArchiveFactory, FamilyGame};
 use gamex::meta::{extension, FileSource, Tag};
 use gamex_uncore::uncore::UncoreArchive;
-use crate::formats::binary::Binary_IO;
+use crate::formats::glacier::binary::Binary_IO;
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.IO.IOArchive, GameX.IO", |parent, state| Ok(IOArchive::new(parent, state)? as Arc<dyn Archive>));

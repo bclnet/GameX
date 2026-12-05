@@ -1,5 +1,5 @@
 ﻿using GameX.Formats.IUnknown;
-using GameX.Gamebryo.Formats;
+using GameX.Gamebryo.Formats.Nif;
 using GameX.Transforms;
 using GameX.Uncore;
 using OpenX;

@@ -6,13 +6,14 @@
 // `CrytekArchive::new` / `getArcBinary` are not ported: ArcheAge and Dunia
 // still need `Binary_ArcheAge` and `Binary_Dunia`. Transforms are not wired.
 // Not registered. `.xml` and the model extensions fail when opened; the
-// readers are factory slots in `formats/binary.rs`.
+// readers are factory slots in `formats/cryengine/binary.rs`.
 
 use gamex::binary::AssetFactory;
 use gamex::family::FamilyGame;
 use gamex::meta::{extension, FileSource, Tag};
 use gamex_uncore::uncore::UncoreArchive;
-use crate::formats::binary::{Binary_CryFile, Binary_CryXml, Binary_Fcb, Binary_Map, Binary_Xbg, Binary_Xbt};
+use crate::formats::binary::{Binary_Fcb, Binary_Map, Binary_Xbg, Binary_Xbt};
+use crate::formats::cryengine::binary::{Binary_CryFile, Binary_CryXml};
 
 /// CrytekArchive
 pub struct CrytekArchive;

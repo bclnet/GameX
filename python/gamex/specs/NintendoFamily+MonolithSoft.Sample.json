@@ -1,0 +1,94 @@
+﻿{
+  "XS1": {
+    "name": "Xenosaga Episode I",
+    "files": []
+  },
+  "BK": {
+    "name": "Baten Kaitos: Eternal Wings and the Lost Ocean",
+    "files": []
+  },
+  "XS:F": {
+    "name": "Xenosaga Freaks",
+    "files": []
+  },
+  "XS2": {
+    "name": "Xenosaga Episode II",
+    "files": []
+  },
+  "XS:PP": {
+    "name": "Xenosaga: Pied Piper",
+    "files": []
+  },
+  "NxC": {
+    "name": "Namco × Capcom",
+    "files": []
+  },
+  "BK:O": {
+    "name": "Baten Kaitos Origins",
+    "files": []
+  },
+  "XS12": {
+    "name": "Xenosaga I & II",
+    "files": []
+  },
+  "XS3": {
+    "name": "Xenosaga Episode III",
+    "files": []
+  },
+  "SB": {
+    "name": "Soma Bringer",
+    "files": []
+  },
+  "SRW:EF": {
+    "name": "Super Robot Wars OG Saga: Endless Frontier",
+    "files": []
+  },
+  "D:DoC": {
+    "name": "Disaster: Day of Crisis",
+    "files": []
+  },
+  "DBZ:AotS": {
+    "name": "Dragon Ball Z: Attack of the Saiyans",
+    "files": []
+  },
+  "SRW:EFE": {
+    "name": "Super Robot Wars OG Saga: Endless Frontier Exceed",
+    "files": []
+  },
+  "XC": {
+    "name": "Xenoblade Chronicles",
+    "files": []
+  },
+  "PXZ": {
+    "name": "Project X Zone",
+    "files": []
+  },
+  "XCX": {
+    "name": "Xenoblade Chronicles X",
+    "files": []
+  },
+  "PXZ2": {
+    "name": "Project X Zone 2",
+    "files": []
+  },
+  "XC2": {
+    "name": "Xenoblade Chronicles 2",
+    "files": []
+  },
+  "XC2:T": {
+    "name": "Xenoblade Chronicles 2: Torna – The Golden Country",
+    "files": []
+  },
+  "XC:DE": {
+    "name": "Xenoblade Chronicles: Definitive Edition",
+    "files": []
+  },
+  "XC3": {
+    "name": "Xenoblade Chronicles 3",
+    "files": []
+  },
+  "XCX:DE": {
+    "name": "Xenoblade Chronicles X: Definitive Edition",
+    "files": []
+  }
+}

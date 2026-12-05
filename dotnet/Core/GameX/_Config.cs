@@ -68,11 +68,11 @@ public partial class FamilyManager {
         Engine = "VK",
         ForceOpen = true,
         ForcePath = "sample:1",
-        Family = "Arkane",
+        Family = "ZeniMax",
         Game = "AF", // Arx Fatalis
         //Game = "DOM", // Dark Messiah of Might and Magic [source]
-        //Game = "D", // Dishonored [unreal]
-        //Game = "D2", // Dishonored 2
+        //Game = "DH", // Dishonored [unreal]
+        //Game = "DH2", // Dishonored 2
         //Game = "P", // Prey [cryengine]
         //Game = "D:DOTO", // Dishonored: Death of the Outsider
         //Game = "W:YB", // Wolfenstein: Youngblood [idTech:6]
@@ -100,7 +100,7 @@ public partial class FamilyManager {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:2",
-        Family = "Bethesda",
+        Family = "ZeniMax",
         Game = "Morrowind", // The Elder Scrolls III: Morrowind
         //Game = "Oblivion", // The Elder Scrolls IV: Oblivion
         //Game = "Fallout3", // Fallout 3
@@ -154,7 +154,7 @@ public partial class FamilyManager {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:*",
-        Family = "Blizzard",
+        Family = "Activision",
         //Game = "SC", // StarCraft
         //Game = "D2R", // Diablo II: Resurrected
         //Missing: Game = "W3", // Warcraft III: Reign of Chaos
@@ -627,7 +627,7 @@ public partial class FamilyManager {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:1",
-        Family = "ID",
+        Family = "ZeniMax",
         Game = "Q", // Quake [2]
         //Game = "Q2", // Quake II [25]
         //Game = "Q3", // Quake III Arena [3]
@@ -665,7 +665,7 @@ public partial class FamilyManager {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:0",
-        Family = "IW",
+        Family = "Activision",
         //Game = "COD", // Call of Duty - IWD
         //Game = "COD2", // Call of Duty 2 - IWD
         //Game = "COD4", // Call of Duty 4: Modern Warfare - IWD, FF
@@ -785,7 +785,7 @@ public partial class FamilyManager {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:*",
-        Family = "Monolith",
+        Family = "WB",
         //Game = "FEAR", // F.E.A.R.
         //Game = "FEAR:EP", // F.E.A.R.: Extraction Point
         //Game = "FEAR:PM", // F.E.A.R.: Perseus Mandate
@@ -1229,5 +1229,5 @@ public partial class FamilyManager {
 #else
     public static GlobalOption Option = new() { };
 #endif
-    static readonly string[] FamilyIds = ["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "ID", "IO", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "X4A", "Xbox"];
+    static readonly string[] FamilyIds = ["Activision", "Beamdog", "Bioware", "Black", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "IO", "Larian", "Lucas", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "X4A", "Xbox", "ZeniMax"];
 }

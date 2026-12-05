@@ -1,6 +1,13 @@
 ﻿{
   "id": "WB+NetherRealm",
+  "name": "NetherRealm Studios",
+  "studio": "NetherRealm Studios",
+  "description": "NetherRealm Studios games.",
   "url": "https://en.wikipedia.org/wiki/NetherRealm_Studios",
+  "history": [
+    { "date": "2009-07-10" , "event": "Warner Bros. acquires the Midway Chicago studio. The games stay WB+NetherRealm" },
+    { "date": "2010-04-20" , "event": "Founded, reincorporated from WB Games Chicago" }
+  ],
   "games": {
     "*": {
       "archiveType": "GameX.WB.WBArchive, GameX.WB"

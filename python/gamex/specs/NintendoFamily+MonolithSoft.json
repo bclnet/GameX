@@ -1,6 +1,13 @@
 ﻿{
   "id": "Nintendo+MonolithSoft",
+  "name": "Monolith Soft",
+  "studio": "Monolith Soft",
+  "description": "Monolith Soft games.",
   "url": "https://en.wikipedia.org/wiki/Monolith_Soft",
+  "history": [
+    { "date": "1999-10-01", "event": "Founded under Namco by Hirohide Sugiura, Tetsuya Takahashi, and Yasuyuki Honne" },
+    { "date": "2007-04-27", "event": "Nintendo buys 80 percent from Namco Bandai and becomes the majority owner" }
+  ],
   "games": {
     "*": {
       "archiveType": "GameX.Nintendo.NintendoArchive, GameX.Nintendo"

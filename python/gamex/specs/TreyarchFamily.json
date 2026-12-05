@@ -11,7 +11,7 @@
   ],
   "url": "https://en.wikipedia.org/wiki/Treyarch",
   "samples": [
-    "TreyarchFamily.Sample.json"
+    "ActivisionFamily+Treyarch.Sample.json"
   ],
   "games": {
     "*": {

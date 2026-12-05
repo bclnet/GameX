@@ -11,7 +11,7 @@
   ],
   "url": "https://en.wikipedia.org/wiki/Raven_Software",
   "samples": [
-    "RavenFamily.Sample.json"
+    "ActivisionFamily+Raven.Sample.json"
   ],
   "games": {
     "*": {

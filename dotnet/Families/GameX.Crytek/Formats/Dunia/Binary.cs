@@ -1,16 +1,334 @@
-﻿using GameX.Uncore.Formats;
+﻿using Compression;
+using GameX.Uncore.Formats;
+using ICSharpCode.SharpZipLib.Zip.Compression;
 using ICSharpCode.SharpZipLib.Zip.Compression.Streams;
+using K4os.Compression.LZ4;
 using SharpCompress;
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
 using System.Numerics;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace GameX.Crytek.Formats.Dunia;
+
+#region Binary_Dunia
+
+/// <summary>
+/// Binary_Dunia
+/// </summary>
+public class Binary_Dunia : ArcBinary<Binary_Dunia> {
+    const uint MAGIC = 0x46415432; // 'FAT2'
+
+    enum Platform : byte {
+        Any = 0,
+        Windows, // data_win32 or data_win64 or data_final
+        Xenon, // no platform directory (Xbox 360)
+        PS3, // data_ps3
+        WiiU, // no platform directory (Wii U)
+        Durango, // data_durango (Xbox One)
+        Orbis, // data_orbis (PS4)
+        Scarlett, // data_scarlett (Xbox Series X)
+        Prospero, // data_prospero (PS5)
+        Yeti, // data_yeti (Stadia)
+    }
+
+    enum Compression : byte {
+        None_ = 0,
+        LZO1x,
+        Zlib,
+        XMemCompress, // Xbox 360
+        LZMA,
+        LZ4,
+        LZ4LW,
+        Oodle,
+    }
+
+    static readonly ReadOnlyCollection<Version> KnownVersions = new([
+        // 32
+        (5, Platform.Any, 0),       // Far Cry 2
+        (5, Platform.Windows, 3),   // Far Cry 2
+        (5, Platform.PS3, 4),       // Far Cry 2
+        (9, Platform.Any, 3),       // Far Cry 3
+        (9, Platform.Windows, 3),   // Far Cry 3
+        // 64
+        (9, Platform.Any, 0),       // Far Cry 3, Far Cry 3 Blood Dragon, Far Cry 4, Far Cry Primal
+        (9, Platform.Windows, 3),   // Far Cry 3, Far Cry 3 Blood Dragon, Far Cry 4
+        (9, Platform.Windows, 4),   // Far Cry Primal
+        (10, Platform.Windows, 0),  // Far Cry 5, Far Cry New Dawn
+        (11, Platform.Windows, 0),  // Far Cry 6
+    ]);
+
+    readonly struct Version(int fileVersion, Platform platform, byte compressionVersion) : IEquatable<Version> {
+        public readonly int FileVersion = fileVersion;
+        public readonly Platform Platform = platform;
+        public readonly byte CompressionVersion = compressionVersion;
+        public readonly void Deconstruct(out int fileVersion, out Platform platform, out byte compressionVersion) { fileVersion = FileVersion; platform = Platform; compressionVersion = CompressionVersion; }
+        public static implicit operator (int fileVersion, Platform platform, byte compressionVersion)(Version value) => (value.FileVersion, value.Platform, value.CompressionVersion);
+        public static implicit operator Version((int fileVersion, Platform platform, byte compressionVersion) value) => new(value.fileVersion, value.platform, value.compressionVersion);
+        public bool Equals(Version other) => FileVersion == other.FileVersion && Platform == other.Platform && CompressionVersion == other.CompressionVersion;
+        public override bool Equals(object obj) => obj is Version version && Equals(version) == true;
+        public override readonly int GetHashCode() => HashCode.Combine(FileVersion, Platform, CompressionVersion);
+        public static bool operator ==(Version left, Version right) => left.Equals(right);
+        public static bool operator !=(Version left, Version right) => !left.Equals(right);
+    }
+
+    static readonly byte[] TEAXors = [0x76, 0x41, 0x74, 0x1E, 0x4E, 0x16, 0x1E, 0x02, 0x6A, 0x5B, 0x72, 0x0B, 0x60, 0x4F, 0x72, 0x25];
+    static uint[] MakeXTEAKey(uint value) {
+        var key = new byte[16];
+        for (var i = 0; i < 16; i++) {
+            byte b = (byte)((value >> i) + 0x39), x = TEAXors[i];
+            key[i] = b != x ? (byte)(b ^ x) : (byte)0xFF;
+        }
+        return [BitConverter.ToUInt32(key, 0), BitConverter.ToUInt32(key, 4), BitConverter.ToUInt32(key, 8), BitConverter.ToUInt32(key, 12)];
+    }
+
+    static BinaryReader DecryptIndex(byte[] data) {
+        var size = data.Length & ~7;
+        var key = MakeXTEAKey((uint)size);
+        XTEA.Decrypt(data, 0, size, key);
+        return new BinaryReader(new MemoryStream(data, false));
+    }
+
+    public override Task Read(BinaryArchive source, BinaryReader r, object tag) {
+        if (!source.BinPath.EndsWith(".fat")) throw new FormatException("must be a .fat file");
+        var magic = r.ReadUInt32();
+        if (magic != MAGIC) throw new FormatException("BAD MAGIC");
+        var fileVersionAndEncryptionFlag = r.ReadUInt32();
+        var fileVersion = (int)(fileVersionAndEncryptionFlag & ~0x80000000u);
+        var indexIsEncrypted = (fileVersionAndEncryptionFlag & 0x80000000u) != 0;
+        if (indexIsEncrypted && fileVersion < 11) throw new FormatException("encryption flag set when unsupported");
+        if (fileVersion > 11) throw new FormatException("unsupported version");
+        var flags = fileVersion >= 3 ? r.ReadUInt32() : 0u;
+        var unknown0C = fileVersion >= 9 ? r.ReadUInt32() : 0u;
+        var unknown10 = fileVersion >= 9 ? r.ReadUInt32() : 0u;
+        var platform = (Platform)(byte)(flags >> 0);
+        var compressionVersion = (byte)(flags >> 8);
+        if ((flags & 0xFFFF0000u) != 0) throw new FormatException("unknown flags");
+        var version = new Version(fileVersion, platform, compressionVersion);
+        if (!KnownVersions.Contains(version)) throw new FormatException("unknown version/platform/CV combination");
+        if (unknown0C != 0 || unknown10 != 0) throw new NotImplementedException();
+
+        // get hashes
+        var filelist = Path.ChangeExtension(source.BinPath, ".filelist").Replace('\\', '/');
+        var hashes = source.Game.Id switch {
+            "FarCry2" => FarCry2.GetFileHashes(filelist),
+            "FarCry3" or "FarCry3:BD" or "FarCry4" => FarCry3.GetFileHashes(filelist),
+            "FarCry5" => FarCry5.GetFileHashes(filelist),
+            "FarCry6" => FarCry6.GetFileHashes(filelist),
+            "FarCryND" => FarCryNewDawn.GetFileHashes(filelist),
+            "FarCryP" => FarCryPrimal.GetFileHashes(filelist),
+            _ => throw new NotImplementedException($"{source.Game.Id}")
+        };
+
+        // read files
+        source.BinPath = Path.ChangeExtension(source.BinPath, ".dat");
+        var entryCount = r.ReadUInt32();
+        FileSource[] files; source.Files = files = new FileSource[entryCount]; ulong hash;
+        void post(FileSource f) {
+            if (f.FileSize == 0) f.FileSize = f.PackedSize;
+            if (f.Path.EndsWith(".spk", StringComparison.OrdinalIgnoreCase) || f.Path.EndsWith(".sbao", StringComparison.OrdinalIgnoreCase)) f.Arc = new Binary_Spk.SubArchive(source, f, f.Path);
+        }
+        switch (fileVersion) {
+            case 1: // NOTUSED
+                if (indexIsEncrypted) r = DecryptIndex(r.ReadBytes(entryCount * 24));
+                for (var i = 0; i < files.Length; i++) {
+                    uint a = r.ReadUInt32(), _ = r.ReadUInt32(), c = r.ReadUInt32(), d = r.ReadUInt32(), e = r.ReadUInt32(), _2 = r.ReadUInt32();
+                    post(files[i] = new() {
+                        Hash = hash = a,
+                        Path = hashes.TryGetValue(hash, out var z) ? z : hash.ToString(),
+                        FileSize = (int)((e >> 2) & 0x3FFFFFFFu),
+                        Compressed = (byte)((e >> 0) & 0x3u),
+                        Offset = (long)(((ulong)d << 2) | ((c >> 30) & 0x3u)),
+                        PackedSize = (int)((c >> 0) & 0x3FFFFFFFu),
+                    });
+                }
+                break;
+            case 6 or 8: // NOTUSED
+                if (indexIsEncrypted) r = DecryptIndex(r.ReadBytes(entryCount * 20));
+                for (var i = 0; i < files.Length; i++) {
+                    ulong a = r.ReadUInt64(); uint c = r.ReadUInt32(), d = r.ReadUInt32(), e = r.ReadUInt32();
+                    post(files[i] = new() {
+                        Hash = hash = a,
+                        Path = hashes.TryGetValue(hash, out var z) ? z : hash.ToString(),
+                        FileSize = (int)((c >> 2) & 0x3FFFFFFFu),
+                        Compressed = (byte)((c >> 0) & 0x3u),
+                        Offset = (long)((ulong)(d << 2) | ((e >> 30) & 0x3u)),
+                        PackedSize = (int)((e >> 0) & 0x3FFFFFFFul),
+                    });
+                }
+                break;
+            case 7: // NOTUSED
+                if (indexIsEncrypted) r = DecryptIndex(r.ReadBytes(entryCount * 24));
+                for (var i = 0; i < files.Length; i++) {
+                    uint a = r.ReadUInt32(), b = r.ReadUInt32(), c = r.ReadUInt32(), _ = r.ReadUInt32(), e = r.ReadUInt32(), f = r.ReadUInt32();
+                    post(files[i] = new() {
+                        Hash = hash = ((ulong)a << 32) | b,
+                        Path = hashes.TryGetValue(hash, out var z) ? z : hash.ToString(),
+                        FileSize = (int)((c >> 2) & 0x3FFFFFFFu),
+                        Compressed = (byte)((c >> 0) & 0x3u),
+                        Offset = (long)((ulong)(f << 2) | ((e >> 30) & 0x3u)),
+                        PackedSize = (int)((e >> 0) & 0x3FFFFFFFu),
+                    });
+                }
+                break;
+            case 5:
+                if (indexIsEncrypted) r = DecryptIndex(r.ReadBytes(entryCount * 16));
+                for (var i = 0; i < files.Length; i++) {
+                    uint a = r.ReadUInt32(), b = r.ReadUInt32(), c = r.ReadUInt32(), d = r.ReadUInt32();
+                    post(files[i] = new() {
+                        Hash = hash = a,
+                        Path = hashes.TryGetValue(hash, out var z) ? z : hash.ToString(),
+                        FileSize = (int)((b >> 2) & 0x3FFFFFFFu),
+                        Compressed = (byte)((b >> 0) & 0x3u),
+                        PackedSize = (int)((c >> 0) & 0x3FFFFFFFu),
+                        Offset = (long)(((c >> 30) & 0x3u) | (ulong)d << 2),
+                    });
+                }
+                break;
+            case 9:
+                if (indexIsEncrypted) r = DecryptIndex(r.ReadBytes(entryCount * 20));
+                for (var i = 0; i < files.Length; i++) {
+                    uint a = r.ReadUInt32(), b = r.ReadUInt32(), c = r.ReadUInt32(), d = r.ReadUInt32(), e = r.ReadUInt32();
+                    post(files[i] = new() {
+                        Hash = hash = ((ulong)a << 32) | b,
+                        Path = hashes.TryGetValue(hash, out var z) ? z : hash.ToString(),
+                        FileSize = (int)((c >> 2) & 0x3FFFFFFFu),
+                        Compressed = (byte)((c >> 0) & 0x3u),
+                        Offset = (long)((ulong)(d << 2) | ((e >> 30) & 0x3u)),
+                        PackedSize = (int)((e >> 0) & 0x3FFFFFFFul),
+                    });
+                }
+                break;
+            case 10:
+                if (indexIsEncrypted) r = DecryptIndex(r.ReadBytes(entryCount * 20));
+                for (var i = 0; i < files.Length; i++) {
+                    uint a = r.ReadUInt32(), b = r.ReadUInt32(), c = r.ReadUInt32(), d = r.ReadUInt32(), e = r.ReadUInt32();
+                    post(files[i] = new() {
+                        Hash = hash = ((ulong)a << 32) | b,
+                        Path = hashes.TryGetValue(hash, out var z) ? z : hash.ToString(),
+                        FileSize = (int)((c >> 2) & 0x3FFFFFFFu),
+                        Flags = ((c >> 0) & 0x1u) != 0 ? 1 : 0,
+                        Compressed = (byte)((c >> 1) & 0x1u),
+                        Offset = (long)(((ulong)d << 3) | (e >> 29)),
+                        PackedSize = (int)((e >> 0) & 0x1FFFFFFFu),
+                    });
+                }
+                break;
+            case 11:
+                if (indexIsEncrypted) r = DecryptIndex(r.ReadBytes(entryCount * 20));
+                for (var i = 0; i < files.Length; i++) {
+                    uint a = r.ReadUInt32(), b = r.ReadUInt32(), c = r.ReadUInt32(), d = r.ReadUInt32(), e = r.ReadUInt32();
+                    post(files[i] = new() {
+                        Hash = hash = ((ulong)a << 32) | b,
+                        Path = hashes.TryGetValue(hash, out var z) ? z : hash.ToString(),
+                        FileSize = (int)((c >> 2) & 0x3FFFFFFFu),
+                        Flags = ((c >> 0) & 0x1u) != 0 ? 1 : 0,
+                        Compressed = (byte)((c >> 1) & 0x1u),
+                        Offset = (long)(((ulong)d << 7) | ((e >> 25) & 0x70)),
+                        PackedSize = (int)((e >> 0) & 0x1FFFFFFFu),
+                    });
+                }
+                break;
+            default: throw new ArgumentOutOfRangeException("fileVersion", fileVersion, null);
+        }
+
+        // read localization
+        var localization = r.ReadL32FArray(_ => (r.ReadL32AString(32), r.ReadUInt64()));
+        return Task.CompletedTask;
+    }
+
+    public override Task<Stream> ReadData(BinaryArchive source, BinaryReader r, FileSource file, object option = default) {
+        r.Seek(file.Offset);
+        if (file.Flags != 0) {
+            var entrySize = (int)(file.Compressed != 0 ? file.PackedSize : file.FileSize);
+            var encryptedSize = Math.Min(0x100000, entrySize);
+            encryptedSize &= ~7;
+            if (encryptedSize > 0) {
+                var data = r.ReadBytes(entrySize);
+                var key = MakeXTEAKey((uint)encryptedSize);
+                XTEA.Decrypt(data, 0, encryptedSize, key);
+                r = new BinaryReader(new MemoryStream(data, false));
+            }
+        }
+        Action<BinaryReader, FileSource, Stream> decompress = (Compression)file.Compressed switch {
+            Compression.None_ => DecompressNone,
+            Compression.LZO1x => DecompressLZO1x,
+            Compression.Zlib => DecompressZlib,
+            Compression.LZ4 => DecompressLZ4,
+            _ => throw new NotSupportedException("unsupported compression scheme"),
+        };
+        var s = (Stream)new MemoryStream();
+        decompress(r, file, s);
+        s.Position = 0;
+        return Task.FromResult(s);
+    }
+
+    static void DecompressNone(BinaryReader r, FileSource f, Stream o) {
+        r.BaseStream.CopyTo(o, f.FileSize);
+    }
+
+    static void DecompressLZO1x(BinaryReader r, FileSource f, Stream o) {
+        var compressedBytes = new byte[f.PackedSize];
+        if (r.Read(compressedBytes, 0, compressedBytes.Length) != compressedBytes.Length) throw new EndOfStreamException("could not read all compressed bytes");
+        var uncompressedBytes = new byte[f.FileSize];
+        var result = new Lzo1xDecompressor(compressedBytes, uncompressedBytes).Decompress();
+        if (result != 0) throw new InvalidOperationException($"LZO decompression failure ({result})");
+        o.Write(uncompressedBytes, 0, uncompressedBytes.Length);
+    }
+
+    static void DecompressZlib(BinaryReader r, FileSource f, Stream o) {
+        if (f.PackedSize < 16) throw new EndOfStreamException("not enough data for zlib compressed data");
+        var sizes = new ushort[8];
+        for (var i = 0; i < 8; i++) sizes[i] = r.ReadUInt16();
+        var blockCount = sizes[0];
+        var maximumUncompressedBlockSize = 16 * (sizes[1] + 1);
+        var left = f.FileSize;
+        for (int i = 0, c = 2; i < blockCount; i++, c++) {
+            if (c == 8) { for (var j = 0; j < 8; j++) sizes[j] = r.ReadUInt16(); c = 0; }
+            var compressedBlockSize = sizes[c];
+            if (compressedBlockSize != 0) {
+                var uncompressedBlockSize = i + 1 < blockCount ? Math.Min(maximumUncompressedBlockSize, left) : left;
+                using (var t = new MemoryStream(r.ReadBytes(compressedBlockSize))) {
+                    var s = new InflaterInputStream(t, new Inflater(true));
+                    s.CopyTo(o, uncompressedBlockSize);
+                    left -= uncompressedBlockSize;
+                }
+                var padding = (16 - (compressedBlockSize % 16)) % 16;
+                if (padding > 0) r.Skip(padding);
+            }
+            else throw new NotImplementedException();
+        }
+        if (left > 0) throw new InvalidOperationException("did not decompress enough data");
+    }
+
+    static void DecompressLZ4(BinaryReader r, FileSource f, Stream o) {
+        // K4os.Compression.LZ4 does not currently support partial decoding.
+        // https://github.com/MiloszKrajewski/K4os.Compression.LZ4/issues/61
+#if K4OS_WAS_FIXED
+            var uncompressedSize = f.FileSize;
+            var compressedBytes = input.ReadBytes((int)f.PackedSize);
+            var uncompressedBytes = new byte[uncompressedSize];
+            var decoded = LZ4Codec.Decode(compressedBytes, uncompressedBytes);
+            if (decoded != uncompressedSize) throw new InvalidOperationException();
+            o.WriteBytes(uncompressedBytes);
+#else
+        var uncompressedSize = f.FileSize;
+        var compressedBytes = r.ReadBytes((int)f.PackedSize);
+        var uncompressedBytes = new byte[f.FileSize];
+        var decoded = LZ4Codec.Decode(compressedBytes, uncompressedBytes);
+        if (decoded != f.FileSize) throw new InvalidOperationException();
+        o.Write(uncompressedBytes, 0, (int)uncompressedSize);
+#endif
+    }
+}
+
+#endregion
 
 #region Binary_AIWorkspace
 

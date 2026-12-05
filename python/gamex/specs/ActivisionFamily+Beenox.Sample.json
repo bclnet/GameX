@@ -1,0 +1,182 @@
+﻿{
+  "PoG": {
+    "name": "Pillars of Garendall",
+    "files": []
+  },
+  "THPS3": {
+    "name": "Tony Hawk's Pro Skater 3",
+    "files": []
+  },
+  "THPS4": {
+    "name": "Tony Hawk's Pro Skater 4",
+    "files": []
+  },
+  "KSPS": {
+    "name": "Kelly Slater's Pro Surfer",
+    "files": []
+  },
+  "WU:SM": {
+    "name": "Wakeboarding Unleashed Featuring Shaun Murray",
+    "files": []
+  },
+  "TR:AoD": {
+    "name": "Tomb Raider: The Angel of Darkness",
+    "files": []
+  },
+  "HW2": {
+    "name": "Homeworld 2",
+    "files": []
+  },
+  "RT3": {
+    "name": "Railroad Tycoon 3",
+    "files": []
+  },
+  "THUG2": {
+    "name": "Tony Hawk's Underground 2",
+    "files": []
+  },
+  "P:TLE": {
+    "name": "Pitfall: The Lost Expedition",
+    "files": []
+  },
+  "Inc": {
+    "name": "The Incredibles",
+    "files": []
+  },
+  "S2:TA": {
+    "name": "Shrek 2: Team Action",
+    "files": []
+  },
+  "MTX": {
+    "name": "MTX Mototrax",
+    "files": []
+  },
+  "THUG": {
+    "name": "Tony Hawk's Underground",
+    "files": []
+  },
+  "Mad": {
+    "name": "Madagascar",
+    "files": []
+  },
+  "F4": {
+    "name": "Fantastic Four",
+    "files": []
+  },
+  "XML2:BX": {
+    "name": "X-Men Legends II: Rise of Apocalypse",
+    "files": []
+  },
+  "USM": {
+    "name": "Ultimate Spider-Man",
+    "files": []
+  },
+  "MystV": {
+    "name": "Myst V: End of Ages",
+    "files": []
+  },
+  "ED:R": {
+    "name": "Evil Dead: Regeneration",
+    "files": []
+  },
+  "Inc:RotU": {
+    "name": "The Incredibles: Rise of the Underminer",
+    "files": []
+  },
+  "Gun": {
+    "name": "Gun",
+    "files": []
+  },
+  "MX:ATV": {
+    "name": "MX vs. ATV Unleashed",
+    "files": []
+  },
+  "OtH": {
+    "name": "Over the Hedge",
+    "files": []
+  },
+  "XM:OG": {
+    "name": "X-Men: The Official Game",
+    "files": []
+  },
+  "Cars": {
+    "name": "Cars",
+    "files": []
+  },
+  "MUA:BX": {
+    "name": "Marvel: Ultimate Alliance",
+    "files": []
+  },
+  "Bee": {
+    "name": "Bee Movie Game",
+    "files": []
+  },
+  "SM3": {
+    "name": "Spider-Man 3",
+    "files": []
+  },
+  "SM:FoF": {
+    "name": "Spider-Man: Friend or Foe",
+    "files": []
+  },
+  "KFP": {
+    "name": "Kung Fu Panda",
+    "files": []
+  },
+  "MvA": {
+    "name": "Monsters vs. Aliens",
+    "files": []
+  },
+  "GH:SH": {
+    "name": "Guitar Hero Smash Hits",
+    "files": []
+  },
+  "TF:RotF": {
+    "name": "Transformers: Revenge of the Fallen",
+    "files": []
+  },
+  "SM:SD": {
+    "name": "Spider-Man: Shattered Dimensions",
+    "files": []
+  },
+  "SM:EoT": {
+    "name": "Spider-Man: Edge of Time",
+    "files": []
+  },
+  "ASM": {
+    "name": "The Amazing Spider-Man",
+    "files": []
+  },
+  "Sky:SF": {
+    "name": "Skylanders: Swap Force",
+    "files": []
+  },
+  "ASM2": {
+    "name": "The Amazing Spider-Man 2",
+    "files": []
+  },
+  "Sky:TT": {
+    "name": "Skylanders: Trap Team",
+    "files": []
+  },
+  "Sky:SC": {
+    "name": "Skylanders: SuperChargers",
+    "files": []
+  },
+  "Sky:SCR": {
+    "name": "Skylanders: SuperChargers Racing",
+    "files": []
+  },
+  "CTR:NF": {
+    "name": "Crash Team Racing Nitro-Fueled",
+    "files": []
+  },
+  "CoD:MW2CR": {
+    "name": "Call of Duty: Modern Warfare 2 Campaign Remastered",
+    "files": []
+  },
+  "CoD:WZM": {
+    "name": "Call of Duty: Warzone Mobile",
+    "files": []
+  }
+}

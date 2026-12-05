@@ -1,6 +1,12 @@
 ﻿{
   "id": "Nintendo+NST",
+  "name": "Nintendo Software Technology",
+  "studio": "Nintendo Software Technology",
+  "description": "Nintendo Software Technology games.",
   "url": "https://en.wikipedia.org/wiki/Nintendo_Software_Technology",
+  "history": [
+    { "date": "1998", "event": "Founded inside Nintendo by Minoru Arakawa, Claude Comair, and Scott Tsumura" }
+  ],
   "games": {
     "*": {
       "archiveType": "GameX.Nintendo.NintendoArchive, GameX.Nintendo"

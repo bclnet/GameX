@@ -1,0 +1,386 @@
+﻿{
+  "EXTroopers": {
+    "name": "E.X. Troopers",
+    "files": []
+  },
+  "EcoFighters": {
+    "name": "Eco Fighters",
+    "files": []
+  },
+  "EDG:V1": {
+    "name": "El Dorado Gate Volume 1",
+    "files": []
+  },
+  "EDG:V2": {
+    "name": "El Dorado Gate Volume 2",
+    "files": []
+  },
+  "EDG:V3": {
+    "name": "El Dorado Gate Volume 3",
+    "files": []
+  },
+  "EDG:V4": {
+    "name": "El Dorado Gate Volume 4",
+    "files": []
+  },
+  "EDG:V5": {
+    "name": "El Dorado Gate Volume 5",
+    "files": []
+  },
+  "EDG:V6": {
+    "name": "El Dorado Gate Volume 6",
+    "files": []
+  },
+  "EDG:V7": {
+    "name": "El Dorado Gate Volume 7",
+    "files": []
+  },
+  "EtherVapor:R": {
+    "name": "Ether Vapor Remaster",
+    "files": []
+  },
+  "Everblue": {
+    "name": "Everblue",
+    "files": []
+  },
+  "Everblue2": {
+    "name": "Everblue 2",
+    "files": []
+  },
+  "ExedExes": {
+    "name": "Exed Exes",
+    "files": []
+  },
+  "Exoprimal": {
+    "name": "Exoprimal",
+    "files": []
+  },
+  "EotB": {
+    "name": "Eye of the Beholder",
+    "files": []
+  },
+  "F1Dream": {
+    "name": "F-1 Dream",
+    "files": []
+  },
+  "FairyBloomFreesia": {
+    "name": "Fairy Bloom Freesia",
+    "files": []
+  },
+  "GnG:FM": {
+    "name": "Famicom Mini: Ghosts 'n Goblins",
+    "files": []
+  },
+  "Fate:TC": {
+    "name": "Fate/tiger colosseum",
+    "files": []
+  },
+  "Fate:UC": {
+    "name": "Fate/unlimited codes",
+    "files": []
+  },
+  "FeverChance": {
+    "name": "Fever Chance",
+    "files": []
+  },
+  "FightingStreet": {
+    "name": "Fighting Street",
+    "files": []
+  },
+  "FF": {
+    "name": "Final Fight",
+    "files": []
+  },
+  "FF2": {
+    "name": "Final Fight 2",
+    "files": []
+  },
+  "FF3": {
+    "name": "Final Fight 3",
+    "files": []
+  },
+  "FF:G": {
+    "name": "Final Fight Guy",
+    "files": []
+  },
+  "FF:O": {
+    "name": "Final Fight One",
+    "files": []
+  },
+  "FF:R": {
+    "name": "Final Fight Revenge",
+    "files": []
+  },
+  "FF:DI": {
+    "name": "Final Fight: Double Impact",
+    "files": []
+  },
+  "FF:S": {
+    "name": "Final Fight: Streetwise",
+    "files": []
+  },
+  "FinderLove": {
+    "name": "Finder Love",
+    "files": []
+  },
+  "FlipperFootball": {
+    "name": "Flipper Football",
+    "files": []
+  },
+  "Flock": {
+    "name": "Flock!",
+    "files": []
+  },
+  "ForgottenWorlds": {
+    "name": "Forgotten Worlds",
+    "files": []
+  },
+  "FoxHunt": {
+    "name": "Fox Hunt",
+    "files": []
+  },
+  "FushigiDeka": {
+    "name": "Fushigi Deka",
+    "files": []
+  },
+  "GIJ:TAF": {
+    "name": "G.I. Joe: The Atlantis Factor",
+    "files": []
+  },
+  "Gaia:SD": {
+    "name": "Gaia Master Kessen!: Seikiou Densetsu",
+    "files": []
+  },
+  "Gaia:KBG": {
+    "name": "Gaia Master: Kami no Board Game",
+    "files": []
+  },
+  "GaistCrusher": {
+    "name": "Gaist Crusher",
+    "files": []
+  },
+  "Gakkou:HGK": {
+    "name": "Gakkou no Kowai Uwasa: Hanako-san ga Kita!!",
+    "files": []
+  },
+  "GargoyleQuest": {
+    "name": "Gargoyle's Quest",
+    "files": []
+  },
+  "GargoyleQuest2": {
+    "name": "Gargoyle's Quest II",
+    "files": []
+  },
+  "GenmaOnimusha": {
+    "name": "Genma Onimusha",
+    "files": []
+  },
+  "GnG": {
+    "name": "Ghosts 'n Goblins",
+    "files": []
+  },
+  "GnG:GK": {
+    "name": "Ghosts 'n Goblins: Gold Knights",
+    "files": []
+  },
+  "GnG:GK2": {
+    "name": "Ghosts 'n Goblins: Gold Knights II",
+    "files": []
+  },
+  "GhoulsGhosts": {
+    "name": "Ghouls 'n Ghosts",
+    "files": []
+  },
+  "GhostTrick": {
+    "name": "Ghost Trick: Phantom Detective",
+    "files": []
+  },
+  "GigaWing": {
+    "name": "Giga Wing",
+    "files": []
+  },
+  "GigaWing2": {
+    "name": "Giga Wing 2",
+    "files": []
+  },
+  "GioGio:BA": {
+    "name": "GioGio's Bizarre Adventure",
+    "files": []
+  },
+  "GlassRose": {
+    "name": "Glass Rose",
+    "files": []
+  },
+  "GodHand": {
+    "name": "God Hand",
+    "files": []
+  },
+  "GoW": {
+    "name": "God of War",
+    "files": []
+  },
+  "GoW2": {
+    "name": "God of War II",
+    "files": []
+  },
+  "GoW:C": {
+    "name": "God of War Collection",
+    "files": []
+  },
+  "GoldMedalChallenge": {
+    "name": "Gold Medal Challenge",
+    "files": []
+  },
+  "GoofTroop": {
+    "name": "Goof Troop",
+    "files": []
+  },
+  "GotchaForce": {
+    "name": "Gotcha Force",
+    "files": []
+  },
+  "GregoryHorrorShow": {
+    "name": "Gregory Horror Show",
+    "files": []
+  },
+  "Group S Challenge": {
+    "name": "Group S Challenge",
+    "files": []
+  },
+  "GunSmoke": {
+    "name": "Gun.Smoke",
+    "files": []
+  },
+  "GyakutenKenji2": {
+    "name": "Gyakuten Kenji 2",
+    "files": []
+  },
+  "HarveyBirdman:AaL": {
+    "name": "Harvey Birdman: Attorney at Law",
+    "files": []
+  },
+  "HatTrick": {
+    "name": "Hat Trick",
+    "files": []
+  },
+  "Haunting Ground": {
+    "name": "Haunting Ground",
+    "files": []
+  },
+  "HeavyMetal:G": {
+    "name": "Heavy Metal: Geomatrix",
+    "files": []
+  },
+  "HigemaruMakaijima:NSD": {
+    "name": "Higemaru Makaijima - Nanatsu no Shima Daibōken",
+    "files": []
+  },
+  "HSF2:TA": {
+    "name": "Hyper Street Fighter II: The Anniversary Edition",
+    "files": []
+  },
+  "Mahjong:IYJ": {
+    "name": "Ide no Yosuke no Jissen Mahjong",
+    "files": []
+  },
+  "Mahjong2:IYJ": {
+    "name": "Ide no Yosuke no Jissen Mahjong II",
+    "files": []
+  },
+  "Mahjong:IYMSJ": {
+    "name": "Ide Yousuke Meijin no Shinmi Jissen Mahjong",
+    "files": []
+  },
+  "JoJo": {
+    "name": "JoJo's Venture",
+    "files": []
+  },
+  "JoJo:HD": {
+    "name": "JoJo's Bizarre Adventure HD",
+    "files": []
+  },
+  "JoJo:HftF": {
+    "name": "JoJo's Bizarre Adventure: Heritage for the Future",
+    "files": []
+  },
+  "KabuTraderShun": {
+    "name": "Kabu Trader Shun",
+    "files": []
+  },
+  "KenKen:TYB": {
+    "name": "KenKen: Train Your Brain",
+    "files": []
+  },
+  "Killer7": {
+    "name": "killer7",
+    "files": []
+  },
+  "Kingpin": {
+    "name": "Kingpin",
+    "files": []
+  },
+  "Knights of the Round": {
+    "name": "Knights of the Round",
+    "files": []
+  },
+  "Kunitsu:PotG": {
+    "name": "Kunitsu-Gami: Path of the Goddess",
+    "files": []
+  },
+  "Kyojin:H": {
+    "name": "Kyojin no Hoshi",
+    "files": []
+  },
+  "LastDuel:IPW": {
+    "name": "Last Duel: Inter Planet War 2012",
+    "files": []
+  },
+  "LastRanker": {
+    "name": "Last Ranker",
+    "files": []
+  },
+  "LaytonVGyakuten": {
+    "name": "Layton-kyoju VS Gyakuten Saiban",
+    "files": []
+  },
+  "LEDStorm": {
+    "name": "LED Storm",
+    "files": []
+  },
+  "LegendKay": {
+    "name": "Legend of Kay",
+    "files": []
+  },
+  "LegendaryWings": {
+    "name": "Legendary Wings",
+    "files": []
+  },
+  "LilPirates": {
+    "name": "Lil' Pirates",
+    "files": []
+  },
+  "LittleLeague": {
+    "name": "Little League",
+    "files": []
+  },
+  "LittleNemo:TDM": {
+    "name": "Little Nemo: The Dream Master",
+    "files": []
+  },
+  "LP:EC": {
+    "name": "Lost Planet: Extreme Condition",
+    "files": []
+  },
+  "LP:C": {
+    "name": "Lost Planet: Colonies",
+    "files": []
+  },
+  "LP2": {
+    "name": "Lost Planet 2",
+    "files": []
+  },
+  "LP3": {
+    "name": "Lost Planet 3",
+    "files": []
+  }
+}

@@ -1,6 +1,6 @@
 ﻿using GameX.Formats.IUnknown;
 using GameX.Transforms;
-using GameX.Unity.Formats;
+using GameX.Unity.Formats.Unity;
 using GameX.Uncore;
 using System;
 using System.IO;

@@ -1,0 +1,278 @@
+﻿{
+  "TNGCP:AS": {
+    "name": "Taisen Net Gimmick Capcom & Psikyo All Stars",
+    "files": []
+  },
+  "TaleSpin": {
+    "name": "TaleSpin",
+    "files": []
+  },
+  "Talisman": {
+    "name": "Talisman",
+    "files": []
+  },
+  "TVC:UAS": {
+    "name": "Tatsunoko vs. Capcom: Ultimate All-Stars",
+    "files": []
+  },
+  "TechRomancer": {
+    "name": "Tech Romancer",
+    "files": []
+  },
+  "TGAA:A": {
+    "name": "The Great Ace Attorney: Adventures",
+    "files": []
+  },
+  "TGAA2:R": {
+    "name": "The Great Ace Attorney 2: Resolve",
+    "files": []
+  },
+  "TheKingofDragons": {
+    "name": "The King of Dragons",
+    "files": []
+  },
+  "Zelda:LTP": {
+    "name": "The Legend of Zelda: A Link to the Past and Four Swords",
+    "files": []
+  },
+  "Zelda:OoA": {
+    "name": "The Legend of Zelda: Oracle of Ages",
+    "files": []
+  },
+  "Zelda:OoS": {
+    "name": "The Legend of Zelda: Oracle of Seasons",
+    "files": []
+  },
+  "Zelda:TMC": {
+    "name": "The Legend of Zelda: The Minish Cap",
+    "files": []
+  },
+  "TheLittleMermaid": {
+    "name": "The Little Mermaid",
+    "files": []
+  },
+  "TheMagicalNinja:JK": {
+    "name": "The Magical Ninja: Jiraiya Kenzan!",
+    "files": []
+  },
+  "TMOTB": {
+    "name": "The Misadventures of Tron Bonne",
+    "files": []
+  },
+  "TheMaw": {
+    "name": "The Maw",
+    "files": []
+  },
+  "TNBC:OR": {
+    "name": "The Nightmare Before Christmas: Oogie's Revenge",
+    "files": []
+  },
+  "ThePunisher": {
+    "name": "The Punisher",
+    "files": []
+  },
+  "TheSpeedRumbler": {
+    "name": "The Speed Rumbler",
+    "files": []
+  },
+  "ThreeWonders": {
+    "name": "Three Wonders",
+    "files": []
+  },
+  "TigerRoad": {
+    "name": "Tiger Road",
+    "files": []
+  },
+  "TokiTori": {
+    "name": "Toki Tori",
+    "files": []
+  },
+  "TombRaider:TLR": {
+    "name": "Tomb Raider: The Last Revelation",
+    "files": []
+  },
+  "ToyStory": {
+    "name": "Toy Story",
+    "files": []
+  },
+  "Snowboard:T": {
+    "name": "Trick'N Snowboarder",
+    "files": []
+  },
+  "Trojan": {
+    "name": "Trojan",
+    "files": []
+  },
+  "Trouballs": {
+    "name": "Trouballs",
+    "files": []
+  },
+  "Turok": {
+    "name": "Turok",
+    "files": []
+  },
+  "Turok:DH": {
+    "name": "Turok",
+    "files": []
+  },
+  "UNSquadron": {
+    "name": "U.N. Squadron",
+    "files": []
+  },
+  "UFC": {
+    "name": "Ultimate Fighting Championship",
+    "files": []
+  },
+  "UGhostsGoblins": {
+    "name": "Ultimate Ghosts 'n Goblins",
+    "files": []
+  },
+  "UMVC3": {
+    "name": "Ultimate Marvel vs. Capcom 3",
+    "files": []
+  },
+  "UmbrellaCorps": {
+    "name": "Umbrella Corps",
+    "files": []
+  },
+  "UnderTheSkin": {
+    "name": "Under the Skin",
+    "files": []
+  },
+  "Vampire:C": {
+    "name": "Vampire Chronicles for Matching Service",
+    "files": []
+  },
+  "Vampire:H2": {
+    "name": "Vampire Hunter 2",
+    "files": []
+  },
+  "Vampire:S": {
+    "name": "Vampire Savior",
+    "files": []
+  },
+  "Vampire:S2": {
+    "name": "Vampire Savior 2",
+    "files": []
+  },
+  "Vampire:DC": {
+    "name": "Vampire: Darkstalkers Collection",
+    "files": []
+  },
+  "Varth:OT": {
+    "name": "Varth: Operation Thunderstorm",
+    "files": []
+  },
+  "ViewtifulJoe": {
+    "name": "Viewtiful Joe",
+    "files": []
+  },
+  "ViewtifulJoe2": {
+    "name": "Viewtiful Joe 2",
+    "files": []
+  },
+  "ViewtifulJoe:DT": {
+    "name": "Viewtiful Joe: Double Trouble!",
+    "files": []
+  },
+  "ViewtifulJoe:RHR": {
+    "name": "Viewtiful Joe: Red Hot Rumble",
+    "files": []
+  },
+  "Vulgus": {
+    "name": "Vulgus",
+    "files": []
+  },
+  "Wantame:DDS": {
+    "name": "Wantame Music Channel: Doko Demo Style",
+    "files": []
+  },
+  "WOTF": {
+    "name": "War of the Grail",
+    "files": []
+  },
+  "Warauinu:SGL": {
+    "name": "Warauinu no Bouken GB: Silly Go Lucky!",
+    "files": []
+  },
+  "WOF": {
+    "name": "Warriors of Fate",
+    "files": []
+  },
+  "WOF2": {
+    "name": "Warriors of Fate II",
+    "files": []
+  },
+  "WOTS2": {
+    "name": "Way of the Samurai 2",
+    "files": []
+  },
+  "Golf:WL": {
+    "name": "We Love Golf!",
+    "files": []
+  },
+  "WFRR": {
+    "name": "Who Framed Roger Rabbit",
+    "files": []
+  },
+  "WWTBAM?": {
+    "name": "Who Wants to Be a Millionaire?",
+    "files": []
+  },
+  "Willow": {
+    "name": "Willow",
+    "files": []
+  },
+  "WilyRight:NRTP": {
+    "name": "Wily & Right no RockBoard: That's Paradise",
+    "files": []
+  },
+  "WithoutWarning": {
+    "name": "Without Warning",
+    "files": []
+  },
+  "WizardryV": {
+    "name": "Wizardry V",
+    "files": []
+  },
+  "WOTB:C3": {
+    "name": "Wolf of the Battlefield: Commando 3",
+    "files": []
+  },
+  "WorldGoneSour": {
+    "name": "World Gone Sour",
+    "files": []
+  },
+  "X-Men:VSF": {
+    "name": "X-Men vs. Street Fighter",
+    "files": []
+  },
+  "X-Men:VSFEX": {
+    "name": "X-Men vs. Street Fighter EX Edition",
+    "files": []
+  },
+  "XMen:CotA": {
+    "name": "X-Men: Children of the Atom",
+    "files": []
+  },
+  "XMen:MA": {
+    "name": "X-Men: Mutant Apocalypse",
+    "files": []
+  },
+  "X2:NR": {
+    "name": "X2: No Relief",
+    "files": []
+  },
+  "YoNoid": {
+    "name": "Yo! Noid",
+    "files": []
+  },
+  "ZackWiki:QfBT": {
+    "name": "Zack & Wiki: Quest for Barbaros' Treasure",
+    "files": []
+  },
+  "ZombieCafe": {
+    "name": "Zombie Cafe",
+    "files": []
+  }
+}

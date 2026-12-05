@@ -1,0 +1,230 @@
+﻿{
+  "Leander": {
+    "name": "Leander",
+    "files": []
+  },
+  "BSD": {
+    "name": "Bram Stoker's Dracula",
+    "files": []
+  },
+  "Puggsy": {
+    "name": "Puggsy",
+    "files": []
+  },
+  "MickeyMania": {
+    "name": "Mickey Mania: The Timeless Adventures of Mickey Mouse",
+    "files": []
+  },
+  "TS": {
+    "name": "Toy Story",
+    "files": []
+  },
+  "S3DB": {
+    "name": "Sonic 3D Blast",
+    "files": []
+  },
+  "SonicR": {
+    "name": "Sonic R",
+    "files": []
+  },
+  "Rascal": {
+    "name": "Rascal",
+    "files": []
+  },
+  "ABL": {
+    "name": "A Bug's Life",
+    "files": []
+  },
+  "TS2": {
+    "name": "Toy Story 2: Buzz Lightyear to the Rescue",
+    "files": []
+  },
+  "MR": {
+    "name": "Muppet RaceMania",
+    "files": []
+  },
+  "BLSC": {
+    "name": "Buzz Lightyear of Star Command",
+    "files": []
+  },
+  "TSR": {
+    "name": "Toy Story Racer",
+    "files": []
+  },
+  "WL": {
+    "name": "The Weakest Link",
+    "files": []
+  },
+  "Crash:WotC": {
+    "name": "Crash Bandicoot: The Wrath of Cortex",
+    "files": []
+  },
+  "Haven": {
+    "name": "Haven: Call of the King",
+    "files": []
+  },
+  "FN": {
+    "name": "Finding Nemo",
+    "files": []
+  },
+  "Crash:T": {
+    "name": "Crash Twinsanity",
+    "files": []
+  },
+  "F1GP": {
+    "name": "F1 Grand Prix",
+    "files": []
+  },
+  "Narnia:LWW": {
+    "name": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+    "files": []
+  },
+  "WRC": {
+    "name": "World Rally Championship",
+    "files": []
+  },
+  "SMBA": {
+    "name": "Super Monkey Ball Adventure",
+    "files": []
+  },
+  "BH": {
+    "name": "Bionicle Heroes",
+    "files": []
+  },
+  "TF": {
+    "name": "Transformers: The Game",
+    "files": []
+  },
+  "Narnia:PC": {
+    "name": "The Chronicles of Narnia: Prince Caspian",
+    "files": []
+  },
+  "LB": {
+    "name": "Lego Batman: The Videogame",
+    "files": []
+  },
+  "GWR": {
+    "name": "Guinness World Records: The Videogame",
+    "files": []
+  },
+  "LRB": {
+    "name": "Lego Rock Band",
+    "files": []
+  },
+  "LHP:Y1": {
+    "name": "Lego Harry Potter: Years 1–4",
+    "files": []
+  },
+  "LotR:AQ": {
+    "name": "The Lord of the Rings: Aragorn's Quest",
+    "files": []
+  },
+  "LPotC": {
+    "name": "Lego Pirates of the Caribbean: The Video Game",
+    "files": []
+  },
+  "LHP:Y5": {
+    "name": "Lego Harry Potter: Years 5–7",
+    "files": []
+  },
+  "LB2": {
+    "name": "Lego Batman 2: DC Super Heroes",
+    "files": []
+  },
+  "SH": {
+    "name": "Spy Hunter",
+    "files": []
+  },
+  "L:LotR": {
+    "name": "Lego The Lord of the Rings",
+    "files": []
+  },
+  "LCU": {
+    "name": "Lego City Undercover",
+    "files": []
+  },
+  "LCU:CB": {
+    "name": "Lego City Undercover: The Chase Begins",
+    "files": []
+  },
+  "LLC": {
+    "name": "Lego Legends of Chima: Laval's Journey",
+    "files": []
+  },
+  "LMSH": {
+    "name": "Lego Marvel Super Heroes",
+    "files": []
+  },
+  "LMV": {
+    "name": "The Lego Movie Videogame",
+    "files": []
+  },
+  "LHobbit": {
+    "name": "Lego The Hobbit",
+    "files": []
+  },
+  "LF:TM": {
+    "name": "Lego Fusion Town Master",
+    "files": []
+  },
+  "LB3": {
+    "name": "Lego Batman 3: Beyond Gotham",
+    "files": []
+  },
+  "LN:SoR": {
+    "name": "Lego Ninjago: Shadow of Ronin",
+    "files": []
+  },
+  "LJW": {
+    "name": "Lego Jurassic World",
+    "files": []
+  },
+  "LD": {
+    "name": "Lego Dimensions",
+    "files": []
+  },
+  "LMA": {
+    "name": "Lego Marvel's Avengers",
+    "files": []
+  },
+  "LSW:TFA": {
+    "name": "Lego Star Wars: The Force Awakens",
+    "files": []
+  },
+  "LW": {
+    "name": "Lego Worlds",
+    "files": []
+  },
+  "LNMV": {
+    "name": "The Lego Ninjago Movie Video Game",
+    "files": []
+  },
+  "LMSH2": {
+    "name": "Lego Marvel Super Heroes 2",
+    "files": []
+  },
+  "LTI": {
+    "name": "Lego The Incredibles",
+    "files": []
+  },
+  "LDC": {
+    "name": "Lego DC Super-Villains",
+    "files": []
+  },
+  "LM2": {
+    "name": "The Lego Movie 2 Videogame",
+    "files": []
+  },
+  "LSW:B": {
+    "name": "Lego Star Wars Battles",
+    "files": []
+  },
+  "LSW:TSS": {
+    "name": "Lego Star Wars: The Skywalker Saga",
+    "files": []
+  },
+  "LB:LotDK": {
+    "name": "Lego Batman: Legacy of the Dark Knight",
+    "files": []
+  }
+}

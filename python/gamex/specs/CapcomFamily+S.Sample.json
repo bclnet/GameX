@@ -1,0 +1,394 @@
+﻿{
+  "SamuraiSword": {
+    "name": "Samurai Sword",
+    "files": []
+  },
+  "SaturdayNightSlamMasters": {
+    "name": "Saturday Night Slam Masters",
+    "files": []
+  },
+  "SectionZ": {
+    "name": "Section Z",
+    "files": []
+  },
+  "Sengoku": {
+    "name": "Sengoku Basara",
+    "files": []
+  },
+  "Sengoku2": {
+    "name": "Sengoku Basara 2",
+    "files": []
+  },
+  "Sengoku:BH": {
+    "name": "Sengoku Basara Battle Heroes",
+    "files": []
+  },
+  "Sengoku:CH": {
+    "name": "Sengoku Basara Chronicle Heroes",
+    "files": []
+  },
+  "Sengoku:X": {
+    "name": "Sengoku Basara X",
+    "files": []
+  },
+  "Sengoku:SH": {
+    "name": "Sengoku Basara: Samurai Heroes",
+    "files": []
+  },
+  "Sengoku4": {
+    "name": "Sengoku Basara 4",
+    "files": []
+  },
+  "Sengoku:SYD": {
+    "name": "Sengoku Basara: Sanada Yukimura-Den",
+    "files": []
+  },
+  "Shadow of Rome": {
+    "name": "Shadow of Rome",
+    "files": []
+  },
+  "Shantae": {
+    "name": "Shantae",
+    "files": []
+  },
+  "ShichiseiToushin:G": {
+    "name": "Shichisei Toushin: Guyferd",
+    "files": []
+  },
+  "ShiritsuJusticeGakuen:NSN2": {
+    "name": "Shiritsu Justice Gakuen: Nekketsu Seisyun Nikki 2",
+    "files": []
+  },
+  "SideArms": {
+    "name": "Side Arms",
+    "files": []
+  },
+  "SideArms:HD": {
+    "name": "Side Arms Hyper Dyne",
+    "files": []
+  },
+  "SideArms:S": {
+    "name": "Side Arms Special",
+    "files": []
+  },
+  "Slipstream": {
+    "name": "Slipstream",
+    "files": []
+  },
+  "SmurfsVillage": {
+    "name": "Smurfs' Village",
+    "files": []
+  },
+  "SmurfsGrabber": {
+    "name": "Smurfs' Grabber",
+    "files": []
+  },
+  "SmurfLife": {
+    "name": "Smurf Life",
+    "files": []
+  },
+  "SnowBrothers": {
+    "name": "Snow Brothers",
+    "files": []
+  },
+  "SonSon": {
+    "name": "SonSon",
+    "files": []
+  },
+  "SonSon2": {
+    "name": "SonSon 2",
+    "files": []
+  },
+  "Spawn:ItDH": {
+    "name": "Spawn: In the Demon's Hand",
+    "files": []
+  },
+  "Spyborgs": {
+    "name": "Spyborgs",
+    "files": []
+  },
+  "StarGladiator": {
+    "name": "Star Gladiator",
+    "files": []
+  },
+  "StartlingAdventures:K3": {
+    "name": "Startling Adventures Kuso 3 נDaiboken",
+    "files": []
+  },
+  "SteelBattalion": {
+    "name": "Steel Battalion",
+    "files": []
+  },
+  "SteelBattalion:HA": {
+    "name": "Steel Battalion: Heavy Armor",
+    "files": []
+  },
+  "SteelBattalion:LoC": {
+    "name": "Steel Battalion: Line of Contact",
+    "files": []
+  },
+  "SteelFang": {
+    "name": "Steel Fang",
+    "files": []
+  },
+  "Stocker": {
+    "name": "Stocker",
+    "files": []
+  },
+  "SF": {
+    "name": "Street Fighter",
+    "files": []
+  },
+  "SF:30AC": {
+    "name": "Street Fighter 30th Anniversary Collection",
+    "files": []
+  },
+  "SF2010:TFF": {
+    "name": "Street Fighter 2010: The Final Fight",
+    "files": []
+  },
+  "SFA": {
+    "name": "Street Fighter Alpha",
+    "files": []
+  },
+  "SFA2": {
+    "name": "Street Fighter Alpha 2",
+    "files": []
+  },
+  "SFA3": {
+    "name": "Street Fighter Alpha 3",
+    "files": []
+  },
+  "SFA3:M": {
+    "name": "Street Fighter Alpha 3 Max",
+    "files": []
+  },
+  "SFA:A": {
+    "name": "Street Fighter Alpha Anthology",
+    "files": []
+  },
+  "SF:AC": {
+    "name": "Street Fighter Anniversary Collection",
+    "files": []
+  },
+  "SF:C": {
+    "name": "Street Fighter Collection",
+    "files": []
+  },
+  "SFX": {
+    "name": "Street Fighter EX",
+    "files": []
+  },
+  "SFX2": {
+    "name": "Street Fighter EX2",
+    "files": []
+  },
+  "SFX2+": {
+    "name": "Street Fighter EX 2 Plus",
+    "files": []
+  },
+  "SFX3": {
+    "name": "Street Fighter EX3",
+    "files": []
+  },
+  "SFX:A": {
+    "name": "Street Fighter EX Alpha",
+    "files": []
+  },
+  "SFX+": {
+    "name": "Street Fighter EX Plus",
+    "files": []
+  },
+  "SF2:TWW": {
+    "name": "Street Fighter II: The World Warrior",
+    "files": []
+  },
+  "SF2:C": {
+    "name": "Street Fighter II Champion Edition",
+    "files": []
+  },
+  "SF2:M": {
+    "name": "Street Fighter II Movie",
+    "files": []
+  },
+  "SF2:SC": {
+    "name": "Street Fighter II: Special Champion Edition",
+    "files": []
+  },
+  "SF2:HF": {
+    "name": "Street Fighter II: Hyper Fighting",
+    "files": []
+  },
+  "SF3:3S": {
+    "name": "Street Fighter III: 3rd Strike",
+    "files": []
+  },
+  "SF3:3SO": {
+    "name": "Street Fighter III: 3rd Strike Online Edition",
+    "files": []
+  },
+  "SF3:DI": {
+    "name": "Street Fighter III: Double Impact",
+    "files": []
+  },
+  "SF3:NG": {
+    "name": "Street Fighter III: New Generation",
+    "files": []
+  },
+  "SF3:2I": {
+    "name": "Street Fighter III: 2nd Impact",
+    "files": []
+  },
+  "SF4": {
+    "name": "Street Fighter IV",
+    "files": []
+  },
+  "SF4:V": {
+    "name": "Street Fighter IV: Volt",
+    "files": []
+  },
+  "SF5": {
+    "name": "Street Fighter V",
+    "files": []
+  },
+  "SF5:AV": {
+    "name": "Street Fighter V: Arcade Version",
+    "files": []
+  },
+  "SF6": {
+    "name": "Street Fighter 6",
+    "files": []
+  },
+  "SFX:MM": {
+    "name": "Street Fighter X Mega Man",
+    "files": []
+  },
+  "SFX:T": {
+    "name": "Street Fighter X Tekken",
+    "files": []
+  },
+  "SFZ": {
+    "name": "Street Fighter Zero",
+    "files": []
+  },
+  "SFZ2:A": {
+    "name": "Street Fighter Zero 2 Alpha",
+    "files": []
+  },
+  "SFZ2:D": {
+    "name": "Street Fighter Zero 2 Dash",
+    "files": []
+  },
+  "SFZ3": {
+    "name": "Street Fighter Zero 3",
+    "files": []
+  },
+  "SFZ3:U": {
+    "name": "Street Fighter Zero 3 Upper",
+    "files": []
+  },
+  "SF:TMa": {
+    "name": "Street Fighter: The Movie (arcade game)",
+    "files": []
+  },
+  "SF:TMc": {
+    "name": "Street Fighter: The Movie (console video game)",
+    "files": []
+  },
+  "Strider:A": {
+    "name": "Strider",
+    "files": []
+  },
+  "Strider": {
+    "name": "Strider (2014 video game)",
+    "files": []
+  },
+  "Strider:NES": {
+    "name": "Strider (1989 NES video game)",
+    "files": []
+  },
+  "Strider:HD": {
+    "name": "Strider HD",
+    "files": []
+  },
+  "Strider2": {
+    "name": "Strider 2",
+    "files": []
+  },
+  "StriderII": {
+    "name": "Strider II",
+    "files": []
+  },
+  "SuperAdventureRockman": {
+    "name": "Super Adventure Rockman",
+    "files": []
+  },
+  "SuperBusterBros": {
+    "name": "Super Buster Bros.",
+    "files": []
+  },
+  "SuperGhoulsGhosts": {
+    "name": "Super Ghouls 'n Ghosts",
+    "files": []
+  },
+  "SuperPang": {
+    "name": "Super Pang",
+    "files": []
+  },
+  "SPF2:T": {
+    "name": "Super Puzzle Fighter II Turbo",
+    "files": []
+  },
+  "SPF2:THD": {
+    "name": "Super Puzzle Fighter II Turbo HD Remix",
+    "files": []
+  },
+  "SPF2:X": {
+    "name": "Super Puzzle Fighter II X for Matching Service",
+    "files": []
+  },
+  "SSF2": {
+    "name": "Super Street Fighter II",
+    "files": []
+  },
+  "SSF2:T": {
+    "name": "Super Street Fighter II Turbo",
+    "files": []
+  },
+  "SSF2:THD": {
+    "name": "Super Street Fighter II Turbo HD Remix",
+    "files": []
+  },
+  "SSF2:XGM": {
+    "name": "Super Street Fighter II X Grand Master Challenge for Matching Service",
+    "files": []
+  },
+  "SSF2:TR": {
+    "name": "Super Street Fighter II: Turbo Revival",
+    "files": []
+  },
+  "SSF4": {
+    "name": "Super Street Fighter IV",
+    "files": []
+  },
+  "SSF4:3D": {
+    "name": "Super Street Fighter IV: 3D Edition",
+    "files": []
+  },
+  "SSF4:A": {
+    "name": "Super Street Fighter IV: Arcade Edition",
+    "files": []
+  },
+  "SuzuMonogatari": {
+    "name": "Suzu Monogatari",
+    "files": []
+  },
+  "SweetHome": {
+    "name": "Sweet Home",
+    "files": []
+  },
+  "Sydney2000": {
+    "name": "Sydney 2000",
+    "files": []
+  }
+}

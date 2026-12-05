@@ -12,7 +12,13 @@
     "https://en.wikipedia.org/wiki/List_of_Capcom_games"
   ],
   "samples": [
-    "CapcomFamily.Sample.json"
+    "CapcomFamily.Sample.json",
+    "CapcomFamily+0-D.Sample.json",
+    "CapcomFamily+E-L.Sample.json",
+    "CapcomFamily+M.Sample.json",
+    "CapcomFamily+N-R.Sample.json",
+    "CapcomFamily+S.Sample.json",
+    "CapcomFamily+T-Z.Sample.json"
   ],
   "specs": [
     "CapcomFamily+0-D.json",

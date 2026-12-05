@@ -1,3 +1,10 @@
 pub mod aurora;
 pub mod binary;
 pub mod wed;
+pub mod hero;
+pub mod omen;
+pub mod odyssey;
+pub mod eclipse;
+pub mod unreal;
+pub mod frostbite;
+pub mod infinity;

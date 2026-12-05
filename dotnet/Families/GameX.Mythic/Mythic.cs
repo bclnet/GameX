@@ -1,6 +1,6 @@
 ﻿using GameX.Bioware.Formats;
 using GameX.Formats.IUnknown;
-using GameX.Gamebryo.Formats;
+using GameX.Gamebryo.Formats.Nif;
 using GameX.Mythic.Formats;
 using GameX.Transforms;
 using GameX.Uncore;

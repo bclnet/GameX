@@ -1,5 +1,8 @@
 ﻿{
   "id": "Ubisoft+2010-2019",
+  "name": "Ubisoft (2010-2019)",
+  "studio": "Ubisoft",
+  "description": "Ubisoft games released from 2010 through 2019.",
   "url": "https://en.wikipedia.org/wiki/List_of_Ubisoft_games:_2010%E2%80%932019",
   "games": {
     "*": {

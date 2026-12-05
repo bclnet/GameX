@@ -1,5 +1,5 @@
 ﻿using GameX.Formats.IUnknown;
-using GameX.X4A.Formats;
+using GameX.X4A.Formats.FourA;
 using GameX.Transforms;
 using GameX.Uncore;
 using System;

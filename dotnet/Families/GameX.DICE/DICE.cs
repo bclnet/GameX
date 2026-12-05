@@ -1,5 +1,5 @@
 ﻿using GameX.Formats.IUnknown;
-using GameX.DICE.Formats;
+using GameX.DICE.Formats.Frostbite;
 using GameX.Transforms;
 using GameX.Uncore;
 using System;

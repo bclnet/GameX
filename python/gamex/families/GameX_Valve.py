@@ -3,7 +3,10 @@ import os
 from openx.core import _pathExtension
 from gamex import Archive, BinaryArchive
 from gamex.families.ID.formats.binary import Binary_Spr
-from gamex.families.Valve.formats.binary import Binary_Bsp30, Binary_Src, Binary_Mdl10, Binary_Mdl40, Binary_Vpk, Binary_Wad3, Binary_Wad3X
+from gamex.families.Valve.formats.goldsrc.binary import Binary_Bsp30, Binary_Mdl10, Binary_Wad3, Binary_Wad3X
+from gamex.families.Valve.formats.source.binary import Binary_Mdl40
+from gamex.families.Valve.formats.source2.binary import Binary_Src
+from gamex.families.Valve.formats.vpk.binary import Binary_Vpk
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # ValveArchive

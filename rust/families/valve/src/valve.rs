@@ -14,7 +14,9 @@ use gamex::family::FamilyGame;
 use gamex::meta::{extension, FileSource, Tag};
 use gamex_id::formats::binary::{Binary_BspX, Binary_Spr};
 use gamex_uncore::uncore::UncoreArchive;
-use crate::formats::binary::{Binary_Mdl10, Binary_Mdl40, Binary_Src, Binary_Wad3X};
+use crate::formats::goldsrc::binary::{Binary_Mdl10, Binary_Wad3X};
+use crate::formats::source::binary::Binary_Mdl40;
+use crate::formats::source2::binary::Binary_Src;
 
 /// ValveArchive
 pub struct ValveArchive;

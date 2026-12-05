@@ -6,3 +6,5 @@
 pub mod apps;
 pub mod cig;
 pub mod transforms;
+
+pub mod formats;

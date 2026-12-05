@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.RenderWare/RenderWare.cs
-// PORT-SHA: eda12ffa06f4e1ea
+// PORT-SHA: 017b2c6a30115f82
 // PORT-STATUS: partial
 //
 // Ported: constructor, getArcBinary (empty extension is a directory, .img is
@@ -14,7 +14,7 @@ use gamex::binary::{newArchive, ArcBinary, Archive, AssetFactory, BinaryArchive,
 use gamex::family::{registerType, ArchiveFactory, FamilyGame};
 use gamex::meta::{extension, FileSource, Tag};
 use gamex_uncore::uncore::UncoreArchive;
-use crate::formats::binary::Binary_RenderWare;
+use crate::formats::renderware::binary::Binary_RenderWare;
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.RenderWare.RenderWareArchive, GameX.RenderWare", |parent, state| Ok(RenderWareArchive::new(parent, state)? as Arc<dyn Archive>));

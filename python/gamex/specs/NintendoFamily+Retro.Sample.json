@@ -1,0 +1,34 @@
+﻿{
+  "MP": {
+    "name": "Metroid Prime",
+    "files": []
+  },
+  "MP2": {
+    "name": "Metroid Prime 2: Echoes",
+    "files": []
+  },
+  "MP3": {
+    "name": "Metroid Prime 3: Corruption",
+    "files": []
+  },
+  "MP:T": {
+    "name": "Metroid Prime: Trilogy",
+    "files": []
+  },
+  "DKCR": {
+    "name": "Donkey Kong Country Returns",
+    "files": []
+  },
+  "DKCTF": {
+    "name": "Donkey Kong Country: Tropical Freeze",
+    "files": []
+  },
+  "MP:R": {
+    "name": "Metroid Prime Remastered",
+    "files": []
+  },
+  "MP4": {
+    "name": "Metroid Prime 4: Beyond",
+    "files": []
+  }
+}

@@ -1,7 +1,7 @@
 from __future__ import annotations
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
-from gamex.families.X4A.formats.binary import Binary_Vfx
+from gamex.families.X4A.formats.foura.binary import Binary_Vfx
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # X4AArchive

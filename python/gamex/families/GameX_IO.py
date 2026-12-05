@@ -2,7 +2,7 @@ from __future__ import annotations
 import os
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
-from gamex.families.IO.formats.binary import Binary_IO
+from gamex.families.IO.formats.glacier.binary import Binary_IO
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # IOArchive

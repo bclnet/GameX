@@ -1,0 +1,502 @@
+﻿{
+  "MagicSword": {
+    "name": "Magic Sword",
+    "files": []
+  },
+  "Tetris:MC": {
+    "name": "Magical Tetris Challenge",
+    "files": []
+  },
+  "Mahjong:G": {
+    "name": "Mahjong Gakuen",
+    "files": []
+  },
+  "Makaimura:FW": {
+    "name": "Makaimura for WonderSwan",
+    "files": []
+  },
+  "MarsMatrix:HSS": {
+    "name": "Mars Matrix: Hyper Solid Shooting",
+    "files": []
+  },
+  "Marusa:O": {
+    "name": "Marusa no Onna",
+    "files": []
+  },
+  "MSH": {
+    "name": "Marvel Super Heroes",
+    "files": []
+  },
+  "MSHVSF": {
+    "name": "Marvel Super Heroes vs. Street Fighter",
+    "files": []
+  },
+  "MSHVSF:EX": {
+    "name": "Marvel Super Heroes vs. Street Fighter EX Edition",
+    "files": []
+  },
+  "MSH:IWotG": {
+    "name": "Marvel Super Heroes In War of the Gems",
+    "files": []
+  },
+  "MVC": {
+    "name": "Marvel vs. Capcom",
+    "files": []
+  },
+  "MVC2": {
+    "name": "Marvel vs. Capcom 2",
+    "files": []
+  },
+  "MVC2:NAoH": {
+    "name": "Marvel vs. Capcom 2: New Age of Heroes",
+    "files": []
+  },
+  "MVC3:AFoTW": {
+    "name": "Marvel vs. Capcom 3: Fate of Two Worlds",
+    "files": []
+  },
+  "MVC:CoSH": {
+    "name": "Marvel vs. Capcom: Clash of Super Heroes",
+    "files": []
+  },
+  "MVC:CoSH:EX": {
+    "name": "Marvel vs. Capcom Clash of Super Heroes EX Edition",
+    "files": []
+  },
+  "MVC:I": {
+    "name": "Marvel vs. Capcom: Infinite",
+    "files": []
+  },
+  "MVC:O": {
+    "name": "Marvel vs. Capcom Origins",
+    "files": []
+  },
+  "Maximo:AoZ": {
+    "name": "Maximo vs. Army of Zin",
+    "files": []
+  },
+  "Maximo:GtG": {
+    "name": "Maximo: Ghosts to Glory",
+    "files": []
+  },
+  "MaXplosion": {
+    "name": "MaXplosion",
+    "files": []
+  },
+  "MM": {
+    "name": "Mega Man",
+    "files": []
+  },
+  "MM:B": {
+    "name": "Mega Man & Bass",
+    "files": []
+  },
+  "MM2": {
+    "name": "Mega Man 2",
+    "files": []
+  },
+  "MM2:TPF": {
+    "name": "Mega Man 2: The Power Fighters",
+    "files": []
+  },
+  "MM3": {
+    "name": "Mega Man 3",
+    "files": []
+  },
+  "MM4": {
+    "name": "Mega Man 4",
+    "files": []
+  },
+  "MM5": {
+    "name": "Mega Man 5",
+    "files": []
+  },
+  "MM6": {
+    "name": "Mega Man 6",
+    "files": []
+  },
+  "MM:64": {
+    "name": "Mega Man 64",
+    "files": []
+  },
+  "MM7": {
+    "name": "Mega Man 7",
+    "files": []
+  },
+  "MM8": {
+    "name": "Mega Man 8",
+    "files": []
+  },
+  "MM9": {
+    "name": "Mega Man 9",
+    "files": []
+  },
+  "MM10": {
+    "name": "Mega Man 10",
+    "files": []
+  },
+  "MM11": {
+    "name": "Mega Man 11",
+    "files": []
+  },
+  "MM:AC": {
+    "name": "Mega Man Anniversary Collection",
+    "files": []
+  },
+  "MMB:C": {
+    "name": "Mega Man Battle & Chase",
+    "files": []
+  },
+  "MMB:CC": {
+    "name": "Mega Man Battle Chip Challenge",
+    "files": []
+  },
+  "MMB:N": {
+    "name": "Mega Man Battle Network",
+    "files": []
+  },
+  "MMB:N2": {
+    "name": "Mega Man Battle Network 2",
+    "files": []
+  },
+  "MMB:N3": {
+    "name": "Mega Man Battle Network 3",
+    "files": []
+  },
+  "MMB:N4": {
+    "name": "Mega Man Battle Network 4",
+    "files": []
+  },
+  "MMB:N5": {
+    "name": "Mega Man Battle Network 5",
+    "files": []
+  },
+  "MMB:N6": {
+    "name": "Mega Man Battle Network 6",
+    "files": []
+  },
+  "MM:DWR": {
+    "name": "Mega Man: Dr. Wily's Revenge",
+    "files": []
+  },
+  "MMII": {
+    "name": "Mega Man II",
+    "files": []
+  },
+  "MMIII": {
+    "name": "Mega Man III",
+    "files": []
+  },
+  "MMIV": {
+    "name": "Mega Man IV",
+    "files": []
+  },
+  "MML": {
+    "name": "Mega Man Legends",
+    "files": []
+  },
+  "MML2": {
+    "name": "Mega Man Legends 2",
+    "files": []
+  },
+  "MML3": {
+    "name": "Mega Man Legends 3",
+    "files": []
+  },
+  "MM:M": {
+    "name": "Mega Man Mania",
+    "files": []
+  },
+  "MM:NT": {
+    "name": "Mega Man Network Transmission",
+    "files": []
+  },
+  "MM:PU": {
+    "name": "Mega Man Powered Up",
+    "files": []
+  },
+  "MM:S": {
+    "name": "Mega Man Soccer",
+    "files": []
+  },
+  "MMSF": {
+    "name": "Mega Man Star Force",
+    "files": []
+  },
+  "MMSF2": {
+    "name": "Mega Man Star Force 2",
+    "files": []
+  },
+  "MMSF3": {
+    "name": "Mega Man Star Force 3",
+    "files": []
+  },
+  "MM:U": {
+    "name": "Mega Man Universe",
+    "files": []
+  },
+  "MMV": {
+    "name": "Mega Man V",
+    "files": []
+  },
+  "MMX": {
+    "name": "Mega Man X",
+    "files": []
+  },
+  "MMX:C": {
+    "name": "Mega Man X Collection",
+    "files": []
+  },
+  "MMX:CM": {
+    "name": "Mega Man X: Command Mission",
+    "files": []
+  },
+  "MMX:LC": {
+    "name": "Mega Man X Legacy Collection",
+    "files": []
+  },
+  "MMX:LC2": {
+    "name": "Mega Man X Legacy Collection 2",
+    "files": []
+  },
+  "MMX2": {
+    "name": "Mega Man X2",
+    "files": []
+  },
+  "MMX3": {
+    "name": "Mega Man X3",
+    "files": []
+  },
+  "MMX4": {
+    "name": "Mega Man X4",
+    "files": []
+  },
+  "MMX5": {
+    "name": "Mega Man X5",
+    "files": []
+  },
+  "MMX6": {
+    "name": "Mega Man X6",
+    "files": []
+  },
+  "MMX7": {
+    "name": "Mega Man X7",
+    "files": []
+  },
+  "MMX8": {
+    "name": "Mega Man X8",
+    "files": []
+  },
+  "MM:X": {
+    "name": "Mega Man Xtreme",
+    "files": []
+  },
+  "MM:X2": {
+    "name": "Mega Man Xtreme 2",
+    "files": []
+  },
+  "MMZ": {
+    "name": "Mega Man Zero",
+    "files": []
+  },
+  "MMZ2": {
+    "name": "Mega Man Zero 2",
+    "files": []
+  },
+  "MMZ3": {
+    "name": "Mega Man Zero 3",
+    "files": []
+  },
+  "MMZ4": {
+    "name": "Mega Man Zero 4",
+    "files": []
+  },
+  "MMZ:C": {
+    "name": "Mega Man Zero Collection",
+    "files": []
+  },
+  "MMZX": {
+    "name": "Mega Man ZX",
+    "files": []
+  },
+  "MMZX:A": {
+    "name": "Mega Man ZX Advent",
+    "files": []
+  },
+  "MM:MHX": {
+    "name": "Mega Man: Maverick Hunter X",
+    "files": []
+  },
+  "MM:TPB": {
+    "name": "Mega Man: The Power Battle",
+    "files": []
+  },
+  "MM:TWW": {
+    "name": "Mega Man: The Wily Wars",
+    "files": []
+  },
+  "MegaTwins": {
+    "name": "Mega Twins",
+    "files": []
+  },
+  "Mercs": {
+    "name": "Mercs",
+    "files": []
+  },
+  "Mercs:PP": {
+    "name": "MERCS",
+    "files": []
+  },
+  "MetalWalker": {
+    "name": "Metal Walker",
+    "files": []
+  },
+  "Mickey:M": {
+    "name": "Mickey Mousecapade",
+    "files": []
+  },
+  "Mickey:DC": {
+    "name": "Mickey's Dangerous Chase",
+    "files": []
+  },
+  "MightyFinalFight": {
+    "name": "Mighty Final Fight",
+    "files": []
+  },
+  "MTWI": {
+    "name": "Minute to Win It",
+    "files": []
+  },
+  "Mizushima:D": {
+    "name": "Mizushima Shinji no Daikoushien",
+    "files": []
+  },
+  "MSG:FVZA": {
+    "name": "Mobile Suit Gundam SEED: Federation vs ZAFT",
+    "files": []
+  },
+  "MSG:AVT": {
+    "name": "Mobile Suit Gundam: AEUG Vs Titans",
+    "files": []
+  },
+  "MSG:FVZE": {
+    "name": "Mobile Suit Gundam: Federation vs. Zeon",
+    "files": []
+  },
+  "MSG:FVZE:DX": {
+    "name": "Mobile Suit Gundam: Federation vs. Zeon DX",
+    "files": []
+  },
+  "MH": {
+    "name": "Monster Hunter",
+    "files": []
+  },
+  "MH2": {
+    "name": "Monster Hunter 2",
+    "files": []
+  },
+  "MH3": {
+    "name": "Monster Hunter 3 Ultimate",
+    "files": []
+  },
+  "MH4": {
+    "name": "Monster Hunter 4",
+    "files": []
+  },
+  "MH:F": {
+    "name": "Monster Hunter Freedom",
+    "files": []
+  },
+  "MH:F2": {
+    "name": "Monster Hunter Freedom 2",
+    "files": []
+  },
+  "MH:FU": {
+    "name": "Monster Hunter Freedom Unite",
+    "files": []
+  },
+  "MH:FG": {
+    "name": "Monster Hunter Frontier G",
+    "files": []
+  },
+  "MHF:FO": {
+    "name": "Monster Hunter Frontier Online",
+    "files": []
+  },
+  "MH:G": {
+    "name": "Monster Hunter G",
+    "files": []
+  },
+  "MH:GX": {
+    "name": "Monster Hunter Generations / Monster Hunter X",
+    "files": []
+  },
+  "MH:GU": {
+    "name": "Monster Hunter Generations Ultimate",
+    "files": []
+  },
+  "MH:P3": {
+    "name": "Monster Hunter Portable 3rd",
+    "files": []
+  },
+  "MH:P3HD": {
+    "name": "Monster Hunter Portable 3rd HD ver.",
+    "files": []
+  },
+  "MH:S": {
+    "name": "Monster Hunter Stories",
+    "files": []
+  },
+  "MH:T": {
+    "name": "Monster Hunter Tri",
+    "files": []
+  },
+  "MH:W": {
+    "name": "Monster Hunter: World",
+    "files": []
+  },
+  "MHXX": {
+    "name": "Monster Hunter XX",
+    "files": []
+  },
+  "MotoGP": {
+    "name": "MotoGP",
+    "files": []
+  },
+  "MotoGP07": {
+    "name": "MotoGP '07",
+    "files": []
+  },
+  "MotoGP08": {
+    "name": "MotoGP '08",
+    "files": []
+  },
+  "MotoGP09": {
+    "name": "MotoGP 09/10",
+    "files": []
+  },
+  "MotoGP10": {
+    "name": "MotoGP 10/11",
+    "files": []
+  },
+  "MrBill": {
+    "name": "Mr. Bill",
+    "files": []
+  },
+  "MB": {
+    "name": "Muscle Bomber",
+    "files": []
+  },
+  "MB2": {
+    "name": "Muscle Bomber 2",
+    "files": []
+  },
+  "MB:D": {
+    "name": "Muscle Bomber Duo",
+    "files": []
+  },
+  "MB:TBE": {
+    "name": "Muscle Bomber: The Body Explosion",
+    "files": []
+  }
+}

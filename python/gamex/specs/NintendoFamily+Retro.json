@@ -1,6 +1,13 @@
 ﻿{
   "id": "Nintendo+Retro",
+  "name": "Retro Studios",
+  "studio": "Retro Studios",
+  "description": "Retro Studios games.",
   "url": "https://en.wikipedia.org/wiki/Retro_Studios",
+  "history": [
+    { "date": "1998-09-21", "event": "Founded by Jeff Spangenberg" },
+    { "date": "2002-05-02", "event": "Nintendo buys Spangenberg's shares and makes it a first-party division" }
+  ],
   "games": {
     "*": {
       "archiveType": "GameX.Nintendo.NintendoArchive, GameX.Nintendo"

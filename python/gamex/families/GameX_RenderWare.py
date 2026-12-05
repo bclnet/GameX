@@ -1,7 +1,7 @@
 from __future__ import annotations
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
-from gamex.families.RenderWare.formats.binary import Binary_RenderWare
+from gamex.families.RenderWare.formats.renderware.binary import Binary_RenderWare
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # RenderWareArchive

@@ -1,7 +1,7 @@
 ﻿using GameX.Arkane.Formats.Danae;
 using GameX.Beamdog.Formats;
 using GameX.ID.Formats;
-using GameX.Gamebryo.Formats;
+using GameX.Gamebryo.Formats.Nif;
 using OpenX;
 using OpenX.Gfx;
 using OpenX.Gfx.Mirage;

@@ -17,6 +17,7 @@ using System.Numerics;
 using System.Security;
 using System.Text;
 using System.Threading.Tasks;
+using GameX.Valve.Formats.Source2;
 using static GameX.Valve.Formats.Vpk.D_Texture.VTexFormat;
 
 namespace GameX.Valve.Formats.Vpk;

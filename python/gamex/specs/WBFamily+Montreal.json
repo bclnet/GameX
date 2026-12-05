@@ -1,6 +1,12 @@
 ﻿{
   "id": "WB+Montreal",
+  "name": "WB Games Montréal",
+  "studio": "WB Games Montréal",
+  "description": "WB Games Montréal games.",
   "url": "https://en.wikipedia.org/wiki/WB_Games_Montr%C3%A9al",
+  "history": [
+    { "date": "2010" , "event": "Founded by Warner Bros. Interactive Entertainment. The games stay WB+Montreal" }
+  ],
   "games": {
     "*": {
       "archiveType": "GameX.WB.WBArchive, GameX.WB"

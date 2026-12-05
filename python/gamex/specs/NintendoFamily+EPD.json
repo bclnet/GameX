@@ -1,6 +1,12 @@
 ﻿{
   "id": "Nintendo+EPD",
+  "name": "Nintendo EPD",
+  "studio": "Nintendo EPD",
+  "description": "Nintendo Entertainment Planning & Development.",
   "url": "https://en.wikipedia.org/wiki/Nintendo_Entertainment_Planning_%26_Development",
+  "history": [
+    { "date": "2015-09-16", "event": "EAD and SPD merge into Entertainment Planning & Development" }
+  ],
   "games": {
     "*": {
       "archiveType": "GameX.Nintendo.NintendoArchive, GameX.Nintendo"

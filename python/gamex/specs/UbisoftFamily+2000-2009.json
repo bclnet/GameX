@@ -1,5 +1,8 @@
 ﻿{
   "id": "Ubisoft+2000-2009",
+  "name": "Ubisoft (2000-2009)",
+  "studio": "Ubisoft",
+  "description": "Ubisoft games released from 2000 through 2009.",
   "url": "https://en.wikipedia.org/wiki/List_of_Ubisoft_games:_2000%E2%80%932009",
   "games": {
     "*": {

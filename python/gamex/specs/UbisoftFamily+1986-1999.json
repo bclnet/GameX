@@ -1,5 +1,8 @@
 ﻿{
   "id": "Ubisoft+1986-1999",
+  "name": "Ubisoft (1986-1999)",
+  "studio": "Ubisoft",
+  "description": "Ubisoft games released from 1986 through 1999.",
   "url": "https://en.wikipedia.org/wiki/List_of_Ubisoft_games:_1986%E2%80%931999",
   "games": {
     "*": {

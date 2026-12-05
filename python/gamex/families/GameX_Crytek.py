@@ -3,8 +3,9 @@ import os
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive, FileOption
 from gamex.families.GameX_Uncore import UncoreArchive
-from gamex.families.Crytek.formats.binary import Binary_ArcheAge, Binary_Dunia, Binary_Cry3
-from gamex.families.Crytek.formats.dunia.binary import Binary_Fcb, Binary_Xbt, Binary_Xbg, Binary_Map
+from gamex.families.Crytek.formats.binary import Binary_ArcheAge
+from gamex.families.Crytek.formats.cryengine.binary import Binary_Cry3
+from gamex.families.Crytek.formats.dunia.binary import Binary_Dunia, Binary_Fcb, Binary_Xbt, Binary_Xbg, Binary_Map
 
 # CrytekArchive
 class CrytekArchive(BinaryArchive):

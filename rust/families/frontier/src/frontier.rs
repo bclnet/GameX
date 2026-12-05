@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.Frontier/Frontier.cs
-// PORT-SHA: 86efb387c6fa2f94
+// PORT-SHA: e6979027d68c9167
 // PORT-STATUS: partial
 //
 // Ported: constructor, getArcBinary (empty extension is a directory, .ovl is
@@ -13,7 +13,7 @@ use gamex::binary::{newArchive, ArcBinary, Archive, AssetFactory, BinaryArchive,
 use gamex::family::{registerType, ArchiveFactory, FamilyGame};
 use gamex::meta::{extension, FileSource, Tag};
 use gamex_uncore::uncore::UncoreArchive;
-use crate::formats::binary::Binary_Frontier;
+use crate::formats::cobra::binary::Binary_Frontier;
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.Frontier.FrontierArchive, GameX.Frontier", |parent, state| Ok(FrontierArchive::new(parent, state)? as Arc<dyn Archive>));

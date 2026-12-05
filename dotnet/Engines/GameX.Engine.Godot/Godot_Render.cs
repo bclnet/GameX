@@ -1,6 +1,6 @@
 ﻿using GameX.Arkane.Formats.Danae;
 using GameX.ID.Formats;
-using GameX.Gamebryo.Formats;
+using GameX.Gamebryo.Formats.Nif;
 using Godot;
 using OpenX;
 using OpenX.Gfx;

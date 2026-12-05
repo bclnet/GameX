@@ -1,4 +1,5 @@
 ﻿using OpenX;
+using GameX.Crytek.Formats.CryEngine;
 using System;
 using System.ComponentModel;
 using System.IO;

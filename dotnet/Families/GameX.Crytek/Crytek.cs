@@ -1,4 +1,5 @@
-﻿using GameX.Crytek.Formats;
+﻿using Binary_ArcheAge = GameX.Crytek.Formats.Binary_ArcheAge;
+using GameX.Crytek.Formats.CryEngine;
 using GameX.Crytek.Formats.Dunia;
 using GameX.Crytek.Transforms;
 using GameX.Formats.IUnknown;

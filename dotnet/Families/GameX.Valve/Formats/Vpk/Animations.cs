@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Numerics;
+using GameX.Valve.Formats.Source2;
 using SystemX;
 
 namespace GameX.Valve.Formats.Vpk;

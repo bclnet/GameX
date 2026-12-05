@@ -1,7 +1,7 @@
 from __future__ import annotations
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
-from gamex.families.DICE.formats.binary import Binary_DICE
+from gamex.families.DICE.formats.frostbite.binary import Binary_DICE
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # DICEArchive

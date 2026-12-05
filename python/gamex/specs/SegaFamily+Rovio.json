@@ -1,0 +1,374 @@
+﻿{
+  "id": "Sega+Rovio",
+  "name": "Rovio Entertainment",
+  "studio": "Rovio Entertainment",
+  "description": "Rovio Entertainment games.",
+  "url": "https://en.wikipedia.org/wiki/Rovio_Entertainment",
+  "history": [
+    { "date": "2003-01-08", "event": "Founded as Relude by Niklas Hed, Jarno Väkeväinen, and Kim Dikert" },
+    { "date": "2023-08-17", "event": "Sega acquires Rovio. The games stay Sega+Rovio" }
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Sega.SegaArchive, GameX.Sega"
+    },
+    "MoleWar": {
+      "name": "Mole War",
+      "date": "2004-01-01"
+    },
+    "PaidToKill": {
+      "name": "Paid to Kill",
+      "date": "2004-01-01"
+    },
+    "DarkestFear": {
+      "name": "Darkest Fear",
+      "date": "2005-01-01"
+    },
+    "FormulaGPRacing": {
+      "name": "Formula GP Racing",
+      "date": "2005-01-01"
+    },
+    "PlaymanWinterGames": {
+      "name": "Playman Winter Games",
+      "date": "2005-01-01"
+    },
+    "WarDiaryBurma": {
+      "name": "War Diary: Burma",
+      "date": "2005-01-01"
+    },
+    "WarDiaryCrusader": {
+      "name": "War Diary: Crusader",
+      "date": "2005-01-01"
+    },
+    "WarDiaryTorpedo": {
+      "name": "War Diary: Torpedo",
+      "date": "2005-01-01"
+    },
+    "CyberBlood": {
+      "name": "Cyber Blood",
+      "date": "2006-01-01"
+    },
+    "DarkestFear2GrimOak": {
+      "name": "Darkest Fear 2: Grim Oak",
+      "date": "2006-01-01"
+    },
+    "DarkestFear3Nightmare": {
+      "name": "Darkest Fear 3: Nightmare",
+      "date": "2006-01-01"
+    },
+    "DesertSniper": {
+      "name": "Desert Sniper",
+      "date": "2006-01-01"
+    },
+    "NeedForSpeedCarbon": {
+      "name": "Need for Speed: Carbon",
+      "url": "https://en.wikipedia.org/wiki/Need_for_Speed:_Carbon",
+      "date": "2006-01-01"
+    },
+    "USMarineCorpsScoutSniper": {
+      "name": "US Marine Corps Scout Sniper",
+      "date": "2006-01-01"
+    },
+    "WolfMoon": {
+      "name": "Wolf Moon",
+      "date": "2006-01-01"
+    },
+    "Burnout": {
+      "name": "Burnout",
+      "date": "2007-01-01"
+    },
+    "DragonAndJade": {
+      "name": "Dragon & Jade",
+      "date": "2007-01-01"
+    },
+    "MarineSniper": {
+      "name": "Marine Sniper",
+      "date": "2007-01-01"
+    },
+    "PatronAngel": {
+      "name": "Patron Angel",
+      "date": "2007-01-01"
+    },
+    "ShoppingMadness": {
+      "name": "Shopping Madness",
+      "date": "2007-01-01"
+    },
+    "StarMarine": {
+      "name": "Star Marine",
+      "date": "2007-01-01"
+    },
+    "SumeaSkiJump": {
+      "name": "Sumea Ski Jump",
+      "date": "2007-01-01"
+    },
+    "BounceBoingVoyage": {
+      "name": "Bounce Boing Voyage",
+      "url": "https://en.wikipedia.org/wiki/Bounce_(video_game_series)",
+      "date": "2008-01-01"
+    },
+    "BounceTales": {
+      "name": "Bounce Tales",
+      "date": "2008-01-01"
+    },
+    "BounceTouch": {
+      "name": "Bounce Touch",
+      "date": "2008-01-01"
+    },
+    "BurgerRush": {
+      "name": "Burger Rush",
+      "date": "2008-01-01"
+    },
+    "CollapseChaos": {
+      "name": "Collapse Chaos",
+      "date": "2008-01-01"
+    },
+    "GemDropDeluxe": {
+      "name": "Gem Drop Deluxe",
+      "date": "2008-01-01"
+    },
+    "PaperPlanes": {
+      "name": "Paper Planes",
+      "date": "2008-01-01"
+    },
+    "SWATEliteTroops": {
+      "name": "SWAT Elite Troops",
+      "url": "https://en.wikipedia.org/wiki/SWAT_Elite_Troops",
+      "date": "2008-01-01"
+    },
+    "Totomi": {
+      "name": "Totomi",
+      "date": "2008-01-01"
+    },
+    "XFactor2008": {
+      "name": "X Factor 2008",
+      "date": "2008-01-01"
+    },
+    "AngryBirds": {
+      "name": "Angry Birds",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_(video_game)",
+      "date": "2009-01-01"
+    },
+    "BounceEvolution": {
+      "name": "Bounce Evolution",
+      "date": "2009-01-01"
+    },
+    "AngryBirdsSeasons": {
+      "name": "Angry Birds Seasons",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Seasons",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:210540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 210540"
+        ]
+      }
+    },
+    "SpaceImpactMeteorShield": {
+      "name": "Space Impact: Meteor Shield",
+      "url": "https://en.wikipedia.org/wiki/Space_Impact",
+      "date": "2010-01-01"
+    },
+    "AngryBirdsRio": {
+      "name": "Angry Birds Rio",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Rio",
+      "date": "2011-01-01"
+    },
+    "AmazingAlex": {
+      "name": "Amazing Alex",
+      "url": "https://en.wikipedia.org/wiki/Amazing_Alex",
+      "date": "2012-01-01"
+    },
+    "AngryBirdsSpace": {
+      "name": "Angry Birds Space",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Space",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:210550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 210550"
+        ]
+      }
+    },
+    "AngryBirdsStarWars": {
+      "name": "Angry Birds Star Wars",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Star_Wars",
+      "date": "2012-01-01"
+    },
+    "BadPiggies": {
+      "name": "Bad Piggies",
+      "url": "https://en.wikipedia.org/wiki/Bad_Piggies",
+      "date": "2012-01-01"
+    },
+    "AngryBirdsFriends": {
+      "name": "Angry Birds Friends",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Friends",
+      "date": "2013-01-01"
+    },
+    "AngryBirdsGo": {
+      "name": "Angry Birds Go!",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Go!",
+      "date": "2013-01-01"
+    },
+    "AngryBirdsStarWarsII": {
+      "name": "Angry Birds Star Wars II",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Star_Wars_II",
+      "date": "2013-01-01"
+    },
+    "TheCroods": {
+      "name": "The Croods",
+      "url": "https://en.wikipedia.org/wiki/The_Croods_(video_game)",
+      "date": "2013-01-01"
+    },
+    "AngryBirdsEpic": {
+      "name": "Angry Birds Epic",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Epic",
+      "date": "2014-01-01"
+    },
+    "AngryBirdsStella": {
+      "name": "Angry Birds Stella",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Stella",
+      "date": "2014-01-01"
+    },
+    "AngryBirdsTransformers": {
+      "name": "Angry Birds Transformers",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Transformers",
+      "date": "2014-01-01"
+    },
+    "Retry": {
+      "name": "Retry",
+      "url": "https://en.wikipedia.org/wiki/Retry_(video_game)",
+      "date": "2014-01-01"
+    },
+    "SelfieSlam": {
+      "name": "Selfie Slam",
+      "date": "2014-01-01"
+    },
+    "AngryBirds2": {
+      "name": "Angry Birds 2",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_2",
+      "date": "2015-01-01"
+    },
+    "AngryBirdsFight": {
+      "name": "Angry Birds Fight!",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Fight!",
+      "date": "2015-01-01"
+    },
+    "AngryBirdsPOP": {
+      "name": "Angry Birds POP!",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_POP!",
+      "date": "2015-01-01"
+    },
+    "LoveRocksStarringShakira": {
+      "name": "Love Rocks Starring Shakira",
+      "url": "https://en.wikipedia.org/wiki/Love_Rocks_Starring_Shakira",
+      "date": "2015-01-01"
+    },
+    "Nibblers": {
+      "name": "Nibblers",
+      "url": "https://en.wikipedia.org/wiki/Nibblers_(video_game)",
+      "date": "2015-01-01"
+    },
+    "AngryBirdsAction": {
+      "name": "Angry Birds Action!",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Action!",
+      "date": "2016-01-01"
+    },
+    "AngryBirdsBlast": {
+      "name": "Angry Birds Blast!",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Blast!",
+      "date": "2016-01-01"
+    },
+    "AngryBirdsChampions": {
+      "name": "Angry Birds Champions",
+      "date": "2017-01-01"
+    },
+    "AngryBirdsEvolution": {
+      "name": "Angry Birds Evolution",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Evolution",
+      "date": "2017-01-01"
+    },
+    "AngryBirdsMatch": {
+      "name": "Angry Birds Match",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Match",
+      "date": "2017-01-01"
+    },
+    "AngryBirdsForMessenger": {
+      "name": "Angry Birds for Messenger",
+      "date": "2017-01-01"
+    },
+    "BattleBay": {
+      "name": "Battle Bay",
+      "url": "https://en.wikipedia.org/wiki/Battle_Bay",
+      "date": "2017-01-01"
+    },
+    "AngryBirdsDreamBlast": {
+      "name": "Angry Birds Dream Blast",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Dream_Blast",
+      "date": "2019-01-01"
+    },
+    "AngryBirdsExplore": {
+      "name": "Angry Birds Explore",
+      "date": "2019-01-01"
+    },
+    "AngryBirdsPOPBlast": {
+      "name": "Angry Birds POP Blast",
+      "date": "2019-01-01"
+    },
+    "AngryBirdsVRARIsleOfPigs": {
+      "name": "Angry Birds VR/AR: Isle of Pigs",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds:_Isle_of_Pigs",
+      "date": "2019-01-01"
+    },
+    "SugarBlast": {
+      "name": "Sugar Blast",
+      "date": "2019-01-01"
+    },
+    "TheAngryBirdsMovie2VRUnderPressure": {
+      "name": "The Angry Birds Movie 2 VR: Under Pressure",
+      "date": "2019-01-01"
+    },
+    "SmallTownMurders": {
+      "name": "Small Town Murders",
+      "date": "2020-01-01"
+    },
+    "AngryBirdsReloaded": {
+      "name": "Angry Birds Reloaded",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Reloaded",
+      "date": "2021-01-01"
+    },
+    "AngryBirdsBirdIsland": {
+      "name": "Angry Birds: Bird Island",
+      "date": "2021-01-01"
+    },
+    "AngryBirdsJourney": {
+      "name": "Angry Birds Journey",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Journey",
+      "date": "2022-01-01"
+    },
+    "RovioClassicsAngryBirds": {
+      "name": "Rovio Classics: Angry Birds",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_(video_game)",
+      "date": "2022-01-01"
+    },
+    "AngryBirdsKingdom": {
+      "name": "Angry Birds Kingdom",
+      "date": "2023-01-01"
+    },
+    "BadPiggies2": {
+      "name": "Bad Piggies 2",
+      "date": "2023-01-01"
+    },
+    "AngryBirdsBlockQuest": {
+      "name": "Angry Birds Block Quest",
+      "date": "2024-01-01"
+    },
+    "AngryBirdsBounce": {
+      "name": "Angry Birds Bounce",
+      "date": "2025-01-01"
+    },
+    "SonicBlitz": {
+      "name": "Sonic Blitz",
+      "date": "2025-01-01"
+    }
+  }
+}

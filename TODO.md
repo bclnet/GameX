@@ -6,6 +6,10 @@ Last updated 2026-12-05. Larian lists LSPK `.pak` versions 7 through 18. No reta
 
 WB is Warner Bros. Games. The Turbine games are `WB+Boston`. The other splits are Rocksteady, NetherRealm, TT, Avalanche, and Montreal. Nintendo adds Retro, MonolithSoft, NextLevel, NST, and 1UP beside EPD. These are specs splits, not new FamilyIds. FamilyIds stays 49. Cargo was not run.
 
+A named engine has a `Formats/{Engine}` folder in C#, Python, and Rust even when that folder has no reader yet. Lucas GrimE, Frictional HPL1/HPL2/HPL3, Bioware Infinity, Epic Unreal, Red Aurora, Mythic Magestorm, ID IdTech, Bethesda Creation, and Creative Assembly Pack are the empty ones. FastFile lives on Activision. LithTech lives on WB. SPUTM's reader is `Formats/Scumm`. Gamebryo's reader is `Formats/Nif`. `voideng` is `void`.
+
+Studio splits have `name`, `studio`, and `description`. A folded sample file is `{Parent}Family+{Studio}.Sample.json` and is listed on that parent. ZeniMax lists Arkane, then ID, then Bethesda. Arkane's sample keeps `DH` and `DH2`. ID's sample keeps `D` and `D2` for Doom. WB's sample rows are `WBFamily+Boston.Sample.json` (`AC`, `AC2`, `DDO`, `LotRO`, `IC`), then Monolith. `ArkaneFamily.json`, `BethesdaFamily.json`, `IDFamily.json`, `MonolithFamily.json`, `BlizzardFamily.json`, and `IWFamily.json` are removed. FamilyIds is 45: Activision and ZeniMax replace those six. Every `+` studio spec has a sample file. The 25 that were missing are one empty row per game: Capcom's six letter files, Nintendo's six studios, Ubisoft's four year files, WB Rocksteady, NetherRealm, TT, Avalanche, and Montreal, and Sega Atlus, Sports Interactive, Two Point, and Rovio. Cargo was not run.
+
 ## Where things stand
 
 - **Both Rust workspaces build clean**: `cargo check --workspace` in `OpenX/rust` and `rust/`, and `cargo check -p openx --features full`, give zero errors and warnings, with rustc under 1 GB. (`gamex-wb` needed over 20 GB until its big enums became `ConstEnum`s; see PORTING.md.)

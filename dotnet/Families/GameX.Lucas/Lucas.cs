@@ -1,5 +1,7 @@
 ﻿using GameX.Formats.IUnknown;
 using GameX.Lucas.Formats;
+using GameX.Lucas.Formats.Jedi;
+using GameX.Lucas.Formats.Scumm;
 using GameX.Transforms;
 using GameX.Uncore;
 using System;

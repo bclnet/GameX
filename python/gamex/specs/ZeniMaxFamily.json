@@ -1,0 +1,22 @@
+﻿{
+  "id": "ZeniMax",
+  "name": "ZeniMax Media",
+  "studio": "ZeniMax Media",
+  "description": "ZeniMax Media. Each studio is a ZeniMax+ split. ZeniMax+ID is id Software, ZeniMax+Arkane is Arkane Studios, and ZeniMax+Bethesda is Bethesda Game Studios.",
+  "history": [
+    { "date": "1999-05-26", "event": "Founded by Christopher Weaver and Robert A. Altman as the parent of Bethesda Softworks"},
+    { "date": "2020-09-21", "event": "Microsoft announces the acquisition"},
+    { "date": "2021-03-09", "event": "Microsoft completes the acquisition. Microsoft is too large, so the id stays ZeniMax"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/ZeniMax_Media",
+  "samples": [
+    "ZeniMaxFamily+Arkane.Sample.json",
+    "ZeniMaxFamily+ID.Sample.json",
+    "ZeniMaxFamily+Bethesda.Sample.json"
+  ],
+  "specs": [
+    "ZeniMaxFamily+ID.json",
+    "ZeniMaxFamily+Arkane.json",
+    "ZeniMaxFamily+Bethesda.json"
+  ]
+}

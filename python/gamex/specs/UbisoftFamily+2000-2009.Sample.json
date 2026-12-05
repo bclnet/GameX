@@ -1,0 +1,1982 @@
+﻿{
+  "Papyrus": {
+    "name": "Papyrus",
+    "files": []
+  },
+  "Theocracy": {
+    "name": "Theocracy",
+    "files": []
+  },
+  "InspectorGadget:OM": {
+    "name": "Inspector Gadget: Operation Madkactus",
+    "files": []
+  },
+  "BusinessTycoon": {
+    "name": "Business Tycoon",
+    "files": []
+  },
+  "DisneysDinosaur": {
+    "name": "Disney's Dinosaur",
+    "files": []
+  },
+  "Evolution2:FoP": {
+    "name": "Evolution 2: Far off Promise",
+    "files": []
+  },
+  "AllStarTennis2000": {
+    "name": "All Star Tennis 2000",
+    "files": []
+  },
+  "Toonsylvania": {
+    "name": "Toonsylvania",
+    "files": []
+  },
+  "SurfRiders": {
+    "name": "Surf Riders",
+    "files": []
+  },
+  "DeepFighter": {
+    "name": "Deep Fighter",
+    "files": []
+  },
+  "Infestation": {
+    "name": "Infestation",
+    "files": []
+  },
+  "OLearyManager2000": {
+    "name": "O'Leary Manager 2000",
+    "files": []
+  },
+  "F1RacingChampionship": {
+    "name": "F1 Racing Championship",
+    "files": []
+  },
+  "CarlLewisAthletics2000": {
+    "name": "Carl Lewis Athletics 2000",
+    "files": []
+  },
+  "InColdBlood": {
+    "name": "In Cold Blood",
+    "files": []
+  },
+  "VirtualSkipper": {
+    "name": "Virtual Skipper",
+    "files": []
+  },
+  "BatmanBeyond:RotJ": {
+    "name": "Batman Beyond: Return of the Joker",
+    "files": []
+  },
+  "DisneysDonaldDuck:GQ": {
+    "name": "Disney's Donald Duck: Goin' Quackers",
+    "files": []
+  },
+  "WaltDisneysTheJungleBook:RnG": {
+    "name": "Walt Disney's The Jungle Book: Rhythm n' Groove",
+    "files": []
+  },
+  "GoldandGlory:TRtED": {
+    "name": "Gold and Glory: The Road to El Dorado",
+    "files": []
+  },
+  "DisneysAladdin": {
+    "name": "Disney's Aladdin",
+    "files": []
+  },
+  "WDTJB:MWA": {
+    "name": "Walt Disney's The Jungle Book: Mowgli's Wild Adventure",
+    "files": []
+  },
+  "TCRS:RS": {
+    "name": "Tom Clancy's Rainbow Six: Rogue Spear",
+    "files": []
+  },
+  "GrandiaII": {
+    "name": "Grandia II",
+    "files": []
+  },
+  "PODSpeedZone": {
+    "name": "POD SpeedZone",
+    "files": []
+  },
+  "RY2Forever": {
+    "name": "Rayman 2 Forever",
+    "files": []
+  },
+  "TokyoXtremeRacer2": {
+    "name": "Tokyo Xtreme Racer 2",
+    "files": []
+  },
+  "DTENG": {
+    "name": "Disney's The Emperor's New Groove",
+    "files": []
+  },
+  "EternalRing": {
+    "name": "Eternal Ring",
+    "files": []
+  },
+  "LittleNicky": {
+    "name": "Little Nicky",
+    "files": []
+  },
+  "SCCR": {
+    "name": "Sno-Cross Championship Racing",
+    "files": []
+  },
+  "Arcatera:TDB": {
+    "name": "Arcatera: The Dark Brotherhood",
+    "files": []
+  },
+  "ALGwRY": {
+    "name": "Amazing Learning Games with Rayman",
+    "files": []
+  },
+  "AnneMcCaffreysFreedom:FR": {
+    "name": "Anne McCaffrey's Freedom: First Resistance",
+    "files": []
+  },
+  "Animorphs": {
+    "name": "Animorphs",
+    "files": []
+  },
+  "DavidOLearysTotalSoccer2000": {
+    "name": "David O'Leary's Total Soccer 2000",
+    "files": []
+  },
+  "Grandia": {
+    "name": "Grandia",
+    "files": []
+  },
+  "Papyrus:LSdlCP": {
+    "name": "Papyrus: Le Secret de la Cité Perdue",
+    "files": []
+  },
+  "PrincesseSissietTempete": {
+    "name": "Princesse Sissi et Tempête",
+    "files": []
+  },
+  "ProRally2001": {
+    "name": "Pro Rally 2001",
+    "files": []
+  },
+  "RYRevolution": {
+    "name": "Rayman Revolution",
+    "files": []
+  },
+  "SeaDogs": {
+    "name": "Sea Dogs",
+    "files": []
+  },
+  "Spirou:TRI": {
+    "name": "Spirou: The Robot Invasion",
+    "files": []
+  },
+  "TheMaskofZorro": {
+    "name": "The Mask of Zorro",
+    "files": []
+  },
+  "TomandJerryinFistsofFurry": {
+    "name": "Tom and Jerry in Fists of Furry",
+    "files": []
+  },
+  "StupidInvaders": {
+    "name": "Stupid Invaders",
+    "files": []
+  },
+  "ArmoredCore2": {
+    "name": "Armored Core 2",
+    "files": []
+  },
+  "TSIV": {
+    "name": "The Settlers IV",
+    "files": []
+  },
+  "FlipperLopaka": {
+    "name": "Flipper & Lopaka",
+    "files": []
+  },
+  "Batman:CiG": {
+    "name": "Batman: Chaos in Gotham",
+    "files": []
+  },
+  "MystIII:E": {
+    "name": "Myst III: Exile",
+    "files": []
+  },
+  "ConflictZone": {
+    "name": "Conflict Zone",
+    "files": []
+  },
+  "EurofighterTyphoon": {
+    "name": "Eurofighter Typhoon",
+    "files": []
+  },
+  "Hype:TTQ": {
+    "name": "Hype: The Time Quest",
+    "files": []
+  },
+  "RYAdvance": {
+    "name": "Rayman Advance",
+    "files": []
+  },
+  "EuropaUniversalis": {
+    "name": "Europa Universalis",
+    "files": []
+  },
+  "RoswellConspiracies:AML": {
+    "name": "Roswell Conspiracies: Aliens, Myths & Legends",
+    "files": []
+  },
+  "Moderngroove:MoSE": {
+    "name": "Moderngroove: Ministry of Sound Edition",
+    "files": []
+  },
+  "VIP": {
+    "name": "V.I.P.",
+    "files": []
+  },
+  "DragonRiders:CoP": {
+    "name": "Dragon Riders: Chronicles of Pern",
+    "files": []
+  },
+  "Conquest:FW": {
+    "name": "Conquest: Frontier Wars",
+    "files": []
+  },
+  "PlanetoftheApes": {
+    "name": "Planet of the Apes",
+    "files": []
+  },
+  "FinalFight": {
+    "name": "Final Fight",
+    "files": []
+  },
+  "PoolofRadiance:RoMD": {
+    "name": "Pool of Radiance: Ruins of Myth Drannor",
+    "files": []
+  },
+  "EvilTwin:CC": {
+    "name": "Evil Twin: Cyprien's Chronicles",
+    "files": []
+  },
+  "Batman:V": {
+    "name": "Batman: Vengeance",
+    "files": []
+  },
+  "Kohan:IS": {
+    "name": "Kohan: Immortal Sovereigns",
+    "files": []
+  },
+  "TCRS:RSBT": {
+    "name": "Tom Clancy's Rainbow Six: Rogue Spear - Black Thorn",
+    "files": []
+  },
+  "GadgetTycoon": {
+    "name": "Gadget Tycoon",
+    "files": []
+  },
+  "SunnyGarciaSurfing": {
+    "name": "Sunny Garcia Surfing",
+    "files": []
+  },
+  "RallyChampionship2002": {
+    "name": "Rally Championship 2002",
+    "files": []
+  },
+  "SHII": {
+    "name": "Silent Hunter II",
+    "files": []
+  },
+  "BattleRealms": {
+    "name": "Battle Realms",
+    "files": []
+  },
+  "TheFinalCut": {
+    "name": "The Final Cut",
+    "files": []
+  },
+  "SSFII:TR": {
+    "name": "Super Street Fighter II: Turbo Revival",
+    "files": []
+  },
+  "TCGR01": {
+    "name": "Tom Clancy's Ghost Recon '01",
+    "files": []
+  },
+  "DisneysTarzanUntamed": {
+    "name": "Disney's Tarzan Untamed",
+    "files": []
+  },
+  "IL2S": {
+    "name": "IL-2 Sturmovik",
+    "files": []
+  },
+  "WDSWatSD": {
+    "name": "Walt Disney's Snow White and the Seven Dwarfs",
+    "files": []
+  },
+  "SuperBustAMove": {
+    "name": "Super Bust-A-Move",
+    "files": []
+  },
+  "MegaManBattleNetwork": {
+    "name": "Mega Man Battle Network",
+    "files": []
+  },
+  "RYArena": {
+    "name": "Rayman Arena",
+    "files": []
+  },
+  "TheLegendofAlonDar": {
+    "name": "The Legend of Alon D'ar",
+    "files": []
+  },
+  "BreathofFire": {
+    "name": "Breath of Fire",
+    "files": []
+  },
+  "WormsWorldParty": {
+    "name": "Worms World Party",
+    "files": []
+  },
+  "TrevorChansCapitalismII": {
+    "name": "Trevor Chan's Capitalism II",
+    "files": []
+  },
+  "JadeCocoon2": {
+    "name": "Jade Cocoon 2",
+    "files": []
+  },
+  "DonaldDuckAdvance": {
+    "name": "Donald Duck Advance",
+    "files": []
+  },
+  "AFPM2001": {
+    "name": "Alex Ferguson's Player Manager 2001",
+    "files": []
+  },
+  "Batman:GCR": {
+    "name": "Batman: Gotham City Racer",
+    "files": []
+  },
+  "EscapefromMonkeyIsland": {
+    "name": "Escape from Monkey Island",
+    "files": []
+  },
+  "Gunfighter:TLoJJ": {
+    "name": "Gunfighter: The Legend of Jesse James",
+    "files": []
+  },
+  "InspectorGadget:GCM": {
+    "name": "Inspector Gadget: Gadget's Crazy Maze",
+    "files": []
+  },
+  "PearlHarbor:SaD": {
+    "name": "Pearl Harbor: Strike at Dawn",
+    "files": []
+  },
+  "Scrabble01": {
+    "name": "Scrabble '01",
+    "files": []
+  },
+  "Taxi2": {
+    "name": "Taxi 2",
+    "files": []
+  },
+  "TokyoXtremeRacer:Z": {
+    "name": "Tokyo Xtreme Racer: Zero",
+    "files": []
+  },
+  "SaltLake2002": {
+    "name": "Salt Lake 2002",
+    "files": []
+  },
+  "Echelon": {
+    "name": "Echelon",
+    "files": []
+  },
+  "DestroyerCommand": {
+    "name": "Destroyer Command",
+    "files": []
+  },
+  "MikeTysonBoxing": {
+    "name": "Mike Tyson Boxing",
+    "files": []
+  },
+  "EvolutionWorlds": {
+    "name": "Evolution Worlds",
+    "files": []
+  },
+  "RYRush": {
+    "name": "Rayman Rush",
+    "files": []
+  },
+  "Bratz": {
+    "name": "Bratz",
+    "files": []
+  },
+  "Warlords:BII": {
+    "name": "Warlords: Battlecry II",
+    "files": []
+  },
+  "ETTheExtraTerrestrial:IM": {
+    "name": "E.T. The Extra-Terrestrial: Interplanetary Mission",
+    "files": []
+  },
+  "DarkPlanet:BfN": {
+    "name": "Dark Planet: Battle for Natrolis",
+    "files": []
+  },
+  "JHBitBBH": {
+    "name": "Jim Henson's Bear in the Big Blue House",
+    "files": []
+  },
+  "XBladez:IS": {
+    "name": "X-Bladez: Inline Skater",
+    "files": []
+  },
+  "TCGR:DS": {
+    "name": "Tom Clancy's Ghost Recon: Desert Siege",
+    "files": []
+  },
+  "ET:PHA": {
+    "name": "E.T.: Phone Home Adventure",
+    "files": []
+  },
+  "ProRally2002": {
+    "name": "Pro Rally 2002",
+    "files": []
+  },
+  "EuropaUniversalisII": {
+    "name": "Europa Universalis II",
+    "files": []
+  },
+  "HootersRoadTrip": {
+    "name": "Hooters Road Trip",
+    "files": []
+  },
+  "SabrinatheTeenageWitch:PC": {
+    "name": "Sabrina, the Teenage Witch: Potion Commotion",
+    "files": []
+  },
+  "UFC:T": {
+    "name": "Ultimate Fighting Championship: Tapout",
+    "files": []
+  },
+  "MonsterJam:MD": {
+    "name": "Monster Jam: Maximum Destruction",
+    "files": []
+  },
+  "TheSumofAllFears": {
+    "name": "The Sum of All Fears",
+    "files": []
+  },
+  "UFC:T2": {
+    "name": "UFC: Throwdown",
+    "files": []
+  },
+  "TESIII:M": {
+    "name": "The Elder Scrolls III: Morrowind",
+    "files": []
+  },
+  "SGEWorldManager": {
+    "name": "Sven-Göran Eriksson's World Manager",
+    "files": []
+  },
+  "BreathofFireII": {
+    "name": "Breath of Fire II",
+    "files": []
+  },
+  "MuppetPinballMayhem": {
+    "name": "Muppet Pinball Mayhem",
+    "files": []
+  },
+  "TCRS:LW": {
+    "name": "Tom Clancy's Rainbow Six: Lone Wolf",
+    "files": []
+  },
+  "Dokapon:MH": {
+    "name": "Dokapon: Monster Hunter",
+    "files": []
+  },
+  "TigerWoodsPGATourGolf": {
+    "name": "Tiger Woods PGA Tour Golf",
+    "files": []
+  },
+  "WormsBlast": {
+    "name": "Worms Blast",
+    "files": []
+  },
+  "LargoWinch:EUT": {
+    "name": "Largo Winch: Empire Under Threat",
+    "files": []
+  },
+  "Chessmaster9000": {
+    "name": "Chessmaster 9000",
+    "files": []
+  },
+  "ColinMcRaeRally20": {
+    "name": "Colin McRae Rally 2.0",
+    "files": []
+  },
+  "SuperBustAMove2": {
+    "name": "Super Bust-A-Move 2",
+    "files": []
+  },
+  "TCGR:IT": {
+    "name": "Tom Clancy's Ghost Recon: Island Thunder",
+    "files": []
+  },
+  "Deathrow": {
+    "name": "Deathrow",
+    "files": []
+  },
+  "MMBattleNetwork2": {
+    "name": "Mega Man Battle Network 2",
+    "files": []
+  },
+  "Wizardry:TotFL": {
+    "name": "Wizardry: Tale of the Forsaken Land",
+    "files": []
+  },
+  "SpeedChallenge:JVRV": {
+    "name": "Speed Challenge: Jacques Villeneuve's Racing Vision",
+    "files": []
+  },
+  "DisneysPK:OotS": {
+    "name": "Disney's PK: Out of the Shadows",
+    "files": []
+  },
+  "RidingChampion:LoRH": {
+    "name": "Riding Champion: Legacy of Rosemond Hill",
+    "files": []
+  },
+  "Rocky": {
+    "name": "Rocky",
+    "files": []
+  },
+  "TombRaider:TP": {
+    "name": "Tomb Raider: The Prophecy",
+    "files": []
+  },
+  "Catz5": {
+    "name": "Catz 5",
+    "files": []
+  },
+  "Dogz5": {
+    "name": "Dogz 5",
+    "files": []
+  },
+  "DragonsLair3D:RttL": {
+    "name": "Dragon's Lair 3D: Return to the Lair",
+    "files": []
+  },
+  "TCSC": {
+    "name": "Tom Clancy's Splinter Cell",
+    "files": []
+  },
+  "TheMummy": {
+    "name": "The Mummy",
+    "files": []
+  },
+  "SFAlpha3": {
+    "name": "Street Fighter Alpha 3",
+    "files": []
+  },
+  "Globetrotter2": {
+    "name": "Globetrotter 2",
+    "files": []
+  },
+  "RS3:RST": {
+    "name": "RS3: Racing Simulation Three",
+    "files": []
+  },
+  "LunarLegend": {
+    "name": "Lunar Legend",
+    "files": []
+  },
+  "DisneysTreasurePlanet": {
+    "name": "Disney's Treasure Planet",
+    "files": []
+  },
+  "MotoRacerAdvance": {
+    "name": "Moto Racer Advance",
+    "files": []
+  },
+  "ETTheExtraTerrestrial:AFH": {
+    "name": "E.T. The Extra-Terrestrial: Away From Home",
+    "files": []
+  },
+  "JetIonGP": {
+    "name": "Jet Ion GP",
+    "files": []
+  },
+  "LargoWinch:CS": {
+    "name": "Largo Winch .// Commando SAR",
+    "files": []
+  },
+  "Moorhen3:CC": {
+    "name": "Moorhen 3: Chicken Chase",
+    "files": []
+  },
+  "SGEWorldChallenge": {
+    "name": "Sven-Göran Eriksson's World Challenge",
+    "files": []
+  },
+  "TrainsTrucksTycoon": {
+    "name": "Trains & Trucks Tycoon",
+    "files": []
+  },
+  "Taxi3": {
+    "name": "Taxi 3",
+    "files": []
+  },
+  "SwordoftheSamurai": {
+    "name": "Sword of the Samurai",
+    "files": []
+  },
+  "WildArms3": {
+    "name": "Wild Arms 3",
+    "files": []
+  },
+  "IL2S:FB": {
+    "name": "IL-2 Sturmovik: Forgotten Battles",
+    "files": []
+  },
+  "Murakumo:RMP": {
+    "name": "Murakumo: Renegade Mech Pursuit",
+    "files": []
+  },
+  "RY3:HH": {
+    "name": "Rayman 3: Hoodlum Havoc",
+    "files": []
+  },
+  "GunfighterII:RoJJ": {
+    "name": "Gunfighter II: Revenge of Jesse James",
+    "files": []
+  },
+  "TCRS3:RS": {
+    "name": "Tom Clancy's Rainbow Six 3: Raven Shield",
+    "files": []
+  },
+  "CSI:CSI": {
+    "name": "CSI: Crime Scene Investigation",
+    "files": []
+  },
+  "Shadowbane": {
+    "name": "Shadowbane",
+    "files": []
+  },
+  "Chessmaster": {
+    "name": "Chessmaster",
+    "files": []
+  },
+  "WillRock": {
+    "name": "Will Rock",
+    "files": []
+  },
+  "ApeEscape2": {
+    "name": "Ape Escape 2",
+    "files": []
+  },
+  "CharliesAngels": {
+    "name": "Charlie's Angels",
+    "files": []
+  },
+  "CTHD": {
+    "name": "Crouching Tiger, Hidden Dragon",
+    "files": []
+  },
+  "XIII": {
+    "name": "XIII",
+    "files": []
+  },
+  "Batman:RoST": {
+    "name": "Batman: Rise of Sin Tzu",
+    "files": []
+  },
+  "InMemoriam": {
+    "name": "In Memoriam",
+    "files": []
+  },
+  "WarlordsIV:HoE": {
+    "name": "Warlords IV: Heroes of Etheria",
+    "files": []
+  },
+  "PoP:TSoT": {
+    "name": "Prince of Persia: The Sands of Time",
+    "files": []
+  },
+  "BeyondGoodEvil": {
+    "name": "Beyond Good & Evil",
+    "files": []
+  },
+  "Uru:ABM": {
+    "name": "Uru: Ages Beyond Myst",
+    "files": []
+  },
+  "SaddleUp:TtR": {
+    "name": "Saddle Up: Time to Ride",
+    "files": []
+  },
+  "MuchaLucha:MotLC": {
+    "name": "Mucha Lucha! Mascaritas of the Lost Code",
+    "files": []
+  },
+  "LockOn:MAC": {
+    "name": "Lock On: Modern Air Combat",
+    "files": []
+  },
+  "Monster4x4:MoM": {
+    "name": "Monster 4x4: Masters of Metal",
+    "files": []
+  },
+  "Biathlon2004": {
+    "name": "Biathlon 2004",
+    "files": []
+  },
+  "DowntownRun": {
+    "name": "Downtown Run",
+    "files": []
+  },
+  "Scrabble:2003E": {
+    "name": "Scrabble: 2003 Edition",
+    "files": []
+  },
+  "TOCA:WTC": {
+    "name": "TOCA: World Touring Cars",
+    "files": []
+  },
+  "BaldursGate:DA": {
+    "name": "Baldur's Gate: Dark Alliance",
+    "files": []
+  },
+  "TCRS3:AS": {
+    "name": "Tom Clancy's Rainbow Six 3: Athena Sword",
+    "files": []
+  },
+  "TCGR:JS": {
+    "name": "Tom Clancy's Ghost Recon: Jungle Storm",
+    "files": []
+  },
+  "CSI:DM": {
+    "name": "CSI: Dark Motives",
+    "files": []
+  },
+  "FC": {
+    "name": "Far Cry",
+    "files": []
+  },
+  "TCSC:PT": {
+    "name": "Tom Clancy's Splinter Cell: Pandora Tomorrow",
+    "files": []
+  },
+  "HarvestMoon:AWL": {
+    "name": "Harvest Moon: A Wonderful Life",
+    "files": []
+  },
+  "TCGR2": {
+    "name": "Tom Clancy's Ghost Recon 2",
+    "files": []
+  },
+  "FatalFrameII:CB": {
+    "name": "Fatal Frame II: Crimson Butterfly",
+    "files": []
+  },
+  "ChampionsofNorrath": {
+    "name": "Champions of Norrath",
+    "files": []
+  },
+  "TCRS3:BA": {
+    "name": "Tom Clancy's Rainbow Six 3: Black Arrow",
+    "files": []
+  },
+  "ThePoliticalMachine": {
+    "name": "The Political Machine",
+    "files": []
+  },
+  "Chessmaster10thEdition": {
+    "name": "Chessmaster 10th Edition",
+    "files": []
+  },
+  "AdvanceGuardianHeroes": {
+    "name": "Advance Guardian Heroes",
+    "files": []
+  },
+  "StarWarsTrilogy:AotF": {
+    "name": "Star Wars Trilogy: Apprentice of the Force",
+    "files": []
+  },
+  "RockyLegends": {
+    "name": "Rocky Legends",
+    "files": []
+  },
+  "SherlockHolmes:TCotSE": {
+    "name": "Sherlock Holmes: The Case of the Silver Earring",
+    "files": []
+  },
+  "TheDukesofHazzard:RotGL": {
+    "name": "The Dukes of Hazzard: Return of the General Lee",
+    "files": []
+  },
+  "MystIV:R": {
+    "name": "Myst IV: Revelation",
+    "files": []
+  },
+  "ApeEscape:PP": {
+    "name": "Ape Escape: Pumped & Primed",
+    "files": []
+  },
+  "PacificFighters": {
+    "name": "Pacific Fighters",
+    "files": []
+  },
+  "CSI:M": {
+    "name": "CSI: Miami",
+    "files": []
+  },
+  "Asphalt:UG": {
+    "name": "Asphalt: Urban GT",
+    "files": []
+  },
+  "Alexander": {
+    "name": "Alexander",
+    "files": []
+  },
+  "PoP:WW": {
+    "name": "Prince of Persia: Warrior Within",
+    "files": []
+  },
+  "Biathlon2005": {
+    "name": "Biathlon 2005",
+    "files": []
+  },
+  "Sprung": {
+    "name": "Sprung",
+    "files": []
+  },
+  "Tork:PP": {
+    "name": "Tork: Prehistoric Punk",
+    "files": []
+  },
+  "DisneysWinniethePooh:RTA": {
+    "name": "Disney's Winnie the Pooh's Rumbly Tumbly Adventure",
+    "files": []
+  },
+  "HeritageofKings:TS": {
+    "name": "Heritage of Kings: The Settlers",
+    "files": []
+  },
+  "BiA:RtH3": {
+    "name": "Brothers in Arms: Road to Hill 30",
+    "files": []
+  },
+  "Playboy:TM": {
+    "name": "Playboy: The Mansion",
+    "files": []
+  },
+  "ColdFear": {
+    "name": "Cold Fear",
+    "files": []
+  },
+  "Champions:RtA": {
+    "name": "Champions: Return to Arms",
+    "files": []
+  },
+  "RY:HR": {
+    "name": "Rayman: Hoodlum's Revenge",
+    "files": []
+  },
+  "SHIII": {
+    "name": "Silent Hunter III",
+    "files": []
+  },
+  "RYDS": {
+    "name": "Rayman DS",
+    "files": []
+  },
+  "TheBardsTale": {
+    "name": "The Bard's Tale",
+    "files": []
+  },
+  "Lumines:PF": {
+    "name": "Lumines: Puzzle Fusion",
+    "files": []
+  },
+  "TCSC:CT": {
+    "name": "Tom Clancy's Splinter Cell: Chaos Theory",
+    "files": []
+  },
+  "StarWars:EIII": {
+    "name": "Star Wars: Episode III - Revenge of the Sith",
+    "files": []
+  },
+  "Bomberman": {
+    "name": "Bomberman",
+    "files": []
+  },
+  "BombermanHardball": {
+    "name": "Bomberman Hardball",
+    "files": []
+  },
+  "TCGR2:SS": {
+    "name": "Tom Clancy's Ghost Recon 2: Summit Strike",
+    "files": []
+  },
+  "Darkwatch": {
+    "name": "Darkwatch",
+    "files": []
+  },
+  "187:RoD": {
+    "name": "187: Ride or Die",
+    "files": []
+  },
+  "TCRS:L": {
+    "name": "Tom Clancy's Rainbow Six: Lockdown",
+    "files": []
+  },
+  "MystV:EoA": {
+    "name": "Myst V: End of Ages",
+    "files": []
+  },
+  "MarathonManager": {
+    "name": "Marathon Manager",
+    "files": []
+  },
+  "FCInstincts": {
+    "name": "Far Cry Instincts",
+    "files": []
+  },
+  "Lunar:DS": {
+    "name": "Lunar: Dragon Song",
+    "files": []
+  },
+  "HeroesofthePacific": {
+    "name": "Heroes of the Pacific",
+    "files": []
+  },
+  "BiA:EiB": {
+    "name": "Brothers in Arms: Earned in Blood",
+    "files": []
+  },
+  "FLOW:UDU": {
+    "name": "FLOW: Urban Dance Uprising",
+    "files": []
+  },
+  "AA:RoaS": {
+    "name": "America's Army: Rise of a Soldier",
+    "files": []
+  },
+  "AA:TS": {
+    "name": "America's Army: True Soldiers",
+    "files": []
+  },
+  "GripShift": {
+    "name": "GripShift",
+    "files": []
+  },
+  "KingKong:TOGotM": {
+    "name": "King Kong: The Official Game of the Movie",
+    "files": []
+  },
+  "Kong:T8thWotWorld": {
+    "name": "Kong: The 8th Wonder of the World",
+    "files": []
+  },
+  "Trollz:HA": {
+    "name": "Trollz: Hair Affair!",
+    "files": []
+  },
+  "Frantix": {
+    "name": "Frantix",
+    "files": []
+  },
+  "PoP:TTT": {
+    "name": "Prince of Persia: The Two Thrones",
+    "files": []
+  },
+  "BattlesofPoP": {
+    "name": "Battles of Prince of Persia",
+    "files": []
+  },
+  "Biathlon2006:GfG": {
+    "name": "Biathlon 2006: Go for Gold",
+    "files": []
+  },
+  "PippaFunnell:TSFI": {
+    "name": "Pippa Funnell: The Stud Farm Inheritance",
+    "files": []
+  },
+  "RugbyChallenge2006": {
+    "name": "Rugby Challenge 2006",
+    "files": []
+  },
+  "Drakengard2": {
+    "name": "Drakengard 2",
+    "files": []
+  },
+  "Exit": {
+    "name": "Exit",
+    "files": []
+  },
+  "Curling2006": {
+    "name": "Curling 2006",
+    "files": []
+  },
+  "TCGRAW": {
+    "name": "Tom Clancy's Ghost Recon Advanced Warfighter",
+    "files": []
+  },
+  "CSI:3DoM": {
+    "name": "CSI: 3 Dimensions of Murder",
+    "files": []
+  },
+  "TCRS:CH": {
+    "name": "Tom Clancy's Rainbow Six: Critical Hour",
+    "files": []
+  },
+  "CoC:DCotE": {
+    "name": "Call of Cthulhu: Dark Corners of the Earth",
+    "files": []
+  },
+  "BlazingAngels:SoWWII": {
+    "name": "Blazing Angels: Squadrons of WWII",
+    "files": []
+  },
+  "Monster4x4:WC": {
+    "name": "Monster 4x4: World Circuit",
+    "files": []
+  },
+  "StreetRiders": {
+    "name": "Street Riders",
+    "files": []
+  },
+  "FC:I": {
+    "name": "Far Cry: Instincts",
+    "files": []
+  },
+  "PippaFunnell:TtR": {
+    "name": "Pippa Funnell: Take the Reins",
+    "files": []
+  },
+  "TCSC:E": {
+    "name": "Tom Clancy's Splinter Cell: Essentials",
+    "files": []
+  },
+  "Catz": {
+    "name": "Catz",
+    "files": []
+  },
+  "Dogz": {
+    "name": "Dogz",
+    "files": []
+  },
+  "LostMagic": {
+    "name": "LostMagic",
+    "files": []
+  },
+  "Paradise": {
+    "name": "Paradise",
+    "files": []
+  },
+  "HoMnMV": {
+    "name": "Heroes of Might and Magic V",
+    "files": []
+  },
+  "CoJ": {
+    "name": "Call of Juarez",
+    "files": []
+  },
+  "AND1Streetball": {
+    "name": "AND 1 Streetball",
+    "files": []
+  },
+  "AstonishiaStory": {
+    "name": "Astonishia Story",
+    "files": []
+  },
+  "OverGFighters": {
+    "name": "Over G Fighters",
+    "files": []
+  },
+  "PiratesoftheCaribbean:TLoJS": {
+    "name": "Pirates of the Caribbean: The Legend of Jack Sparrow",
+    "files": []
+  },
+  "DMC3:DASE": {
+    "name": "Devil May Cry 3: Dante's Awakening - Special Edition",
+    "files": []
+  },
+  "EnchantedArms": {
+    "name": "Enchanted Arms",
+    "files": []
+  },
+  "FacesofWar": {
+    "name": "Faces of War",
+    "files": []
+  },
+  "OpenSeason": {
+    "name": "Open Season",
+    "files": []
+  },
+  "ImportTunerChallenge": {
+    "name": "Import Tuner Challenge",
+    "files": []
+  },
+  "TSII:10A": {
+    "name": "The Settlers II: 10th Anniversary",
+    "files": []
+  },
+  "TCSC:DA": {
+    "name": "Tom Clancy's Splinter Cell: Double Agent",
+    "files": []
+  },
+  "DMoMnM": {
+    "name": "Dark Messiah of Might and Magic",
+    "files": []
+  },
+  "MindQuiz": {
+    "name": "Mind Quiz",
+    "files": []
+  },
+  "Asphalt:UGT2": {
+    "name": "Asphalt: Urban GT 2",
+    "files": []
+  },
+  "GTProSeries": {
+    "name": "GT Pro Series",
+    "files": []
+  },
+  "RYRavingRabbids": {
+    "name": "Rayman Raving Rabbids",
+    "files": []
+  },
+  "RedSteel": {
+    "name": "Red Steel",
+    "files": []
+  },
+  "TCRS:V": {
+    "name": "Tom Clancy's Rainbow Six: Vegas",
+    "files": []
+  },
+  "Horsez": {
+    "name": "Horsez",
+    "files": []
+  },
+  "SafariPhotoAfrica:WE": {
+    "name": "Safari Photo Africa: Wild Earth",
+    "files": []
+  },
+  "BiA:DD": {
+    "name": "Brothers in Arms: D-Day",
+    "files": []
+  },
+  "StarWars:LA": {
+    "name": "Star Wars: Lethal Alliance",
+    "files": []
+  },
+  "FCVengeance": {
+    "name": "Far Cry Vengeance",
+    "files": []
+  },
+  "PippaFunnell:TGSC": {
+    "name": "Pippa Funnell: The Golden Stirrup Challenge",
+    "files": []
+  },
+  "Scrabble2007Edition": {
+    "name": "Scrabble 2007 Edition",
+    "files": []
+  },
+  "RockyBalboa": {
+    "name": "Rocky Balboa",
+    "files": []
+  },
+  "RE4": {
+    "name": "Resident Evil 4",
+    "files": []
+  },
+  "TCGRAW2": {
+    "name": "Tom Clancy's Ghost Recon Advanced Warfighter 2",
+    "files": []
+  },
+  "TMNT": {
+    "name": "TMNT",
+    "files": []
+  },
+  "Go:S": {
+    "name": "Go! Sudoku",
+    "files": []
+  },
+  "SH4:WotP": {
+    "name": "Silent Hunter 4: Wolves of the Pacific",
+    "files": []
+  },
+  "MindQuiz:YBC": {
+    "name": "Mind Quiz: Your Brain Coach",
+    "files": []
+  },
+  "BeyondDivinity": {
+    "name": "Beyond Divinity",
+    "files": []
+  },
+  "PoP:RS": {
+    "name": "Prince of Persia: Rival Swords",
+    "files": []
+  },
+  "TESIV:O": {
+    "name": "The Elder Scrolls IV: Oblivion",
+    "files": []
+  },
+  "Driver76": {
+    "name": "Driver 76",
+    "files": []
+  },
+  "PlatinumSudoku": {
+    "name": "Platinum Sudoku",
+    "files": []
+  },
+  "WarTech:SnR": {
+    "name": "WarTech: Senko no Ronde",
+    "files": []
+  },
+  "SurfsUp": {
+    "name": "Surf's Up",
+    "files": []
+  },
+  "PoPClassic": {
+    "name": "Prince of Persia Classic",
+    "files": []
+  },
+  "BiADS": {
+    "name": "Brothers in Arms DS",
+    "files": []
+  },
+  "Driver:PL": {
+    "name": "Driver: Parallel Lines",
+    "files": []
+  },
+  "TS": {
+    "name": "The Settlers",
+    "files": []
+  },
+  "TopTrumpsAdventures": {
+    "name": "Top Trumps Adventures!",
+    "files": []
+  },
+  "CosmicFamily": {
+    "name": "Cosmic Family",
+    "files": []
+  },
+  "JamSessions": {
+    "name": "Jam Sessions",
+    "files": []
+  },
+  "BlazingAngels2:SMoWWII": {
+    "name": "Blazing Angels 2: Secret Missions of WWII",
+    "files": []
+  },
+  "CSI:HE": {
+    "name": "CSI: Hard Evidence",
+    "files": []
+  },
+  "BrainSpa": {
+    "name": "Brain Spa",
+    "files": []
+  },
+  "TS:RoaE": {
+    "name": "The Settlers: Rise of an Empire",
+    "files": []
+  },
+  "RealFootball20083D": {
+    "name": "Real Football 2008 3D",
+    "files": []
+  },
+  "TopTrumps:DD": {
+    "name": "Top Trumps: Dogs & Dinosaurs",
+    "files": []
+  },
+  "TopTrumps:HP": {
+    "name": "Top Trumps: Horror & Predators",
+    "files": []
+  },
+  "HoMnMV:TotE": {
+    "name": "Heroes of Might and Magic V: Tribes of the East",
+    "files": []
+  },
+  "TotallySpies3:SA": {
+    "name": "Totally Spies! 3: Secret Agents",
+    "files": []
+  },
+  "Chessmaster:GE": {
+    "name": "Chessmaster: Grandmaster Edition",
+    "files": []
+  },
+  "Imagine:AD": {
+    "name": "Imagine: Animal Doctor",
+    "files": []
+  },
+  "Imagine:B": {
+    "name": "Imagine: Babyz",
+    "files": []
+  },
+  "Imagine:FD": {
+    "name": "Imagine: Fashion Designer",
+    "files": []
+  },
+  "Imagine:MC": {
+    "name": "Imagine: Master Chef",
+    "files": []
+  },
+  "Naruto:RoaN": {
+    "name": "Naruto: Rise of a Ninja",
+    "files": []
+  },
+  "PetzWildAnimals:D": {
+    "name": "Petz Wild Animals: Dolphinz",
+    "files": []
+  },
+  "TellyAddicts": {
+    "name": "Telly Addicts",
+    "files": []
+  },
+  "WhoWantstoBeaMillionaire:1E": {
+    "name": "Who Wants to Be a Millionaire: 1st Edition",
+    "files": []
+  },
+  "Imagine:ID": {
+    "name": "Imagine: Interior Designer",
+    "files": []
+  },
+  "Imagine:WD": {
+    "name": "Imagine: Wedding Designer",
+    "files": []
+  },
+  "MyFrenchCoach": {
+    "name": "My French Coach",
+    "files": []
+  },
+  "MySpanishCoach": {
+    "name": "My Spanish Coach",
+    "files": []
+  },
+  "MyWordCoach": {
+    "name": "My Word Coach",
+    "files": []
+  },
+  "Beowulf:TG": {
+    "name": "Beowulf: The Game",
+    "files": []
+  },
+  "Petz:C2": {
+    "name": "Petz: Catz 2",
+    "files": []
+  },
+  "Petz:D2": {
+    "name": "Petz: Dogz 2",
+    "files": []
+  },
+  "Petz:H2": {
+    "name": "Petz: Horsez 2",
+    "files": []
+  },
+  "RYRavingRabbids2": {
+    "name": "Rayman Raving Rabbids 2",
+    "files": []
+  },
+  "AC": {
+    "name": "Assassin's Creed",
+    "files": []
+  },
+  "Petz:Ha2": {
+    "name": "Petz: Hamsterz 2",
+    "files": []
+  },
+  "CraniumKabookii": {
+    "name": "Cranium Kabookii",
+    "files": []
+  },
+  "MiamiNights:SitC": {
+    "name": "Miami Nights: Singles in the City",
+    "files": []
+  },
+  "Nitrobike": {
+    "name": "Nitrobike",
+    "files": []
+  },
+  "NoMoreHeroes": {
+    "name": "No More Heroes",
+    "files": []
+  },
+  "ChessmasterLive": {
+    "name": "Chessmaster Live",
+    "files": []
+  },
+  "AC:AC": {
+    "name": "Assassin's Creed: Altaïr's Chronicles",
+    "files": []
+  },
+  "PuppyPalace": {
+    "name": "Puppy Palace",
+    "files": []
+  },
+  "DM:MnME": {
+    "name": "Dark Messiah: Might and Magic - Elements",
+    "files": []
+  },
+  "Chessmaster:TAoL": {
+    "name": "Chessmaster: The Art of Learning",
+    "files": []
+  },
+  "Lost:VD": {
+    "name": "Lost: Via Domus",
+    "files": []
+  },
+  "Petz:WAT": {
+    "name": "Petz: Wild Animals - Tigerz",
+    "files": []
+  },
+  "Anno1701:DoD": {
+    "name": "Anno 1701: Dawn of Discovery",
+    "files": []
+  },
+  "Imagine:FS": {
+    "name": "Imagine: Figure Skater",
+    "files": []
+  },
+  "Petz:B": {
+    "name": "Petz: Bunnyz",
+    "files": []
+  },
+  "TCRS:V2": {
+    "name": "Tom Clancy's Rainbow Six: Vegas 2",
+    "files": []
+  },
+  "TheDogIsland": {
+    "name": "The Dog Island",
+    "files": []
+  },
+  "Haze": {
+    "name": "Haze",
+    "files": []
+  },
+  "EmergencyHeroes": {
+    "name": "Emergency Heroes",
+    "files": []
+  },
+  "Protothea": {
+    "name": "Protöthea",
+    "files": []
+  },
+  "Stratego:NE": {
+    "name": "Stratego: Next Edition",
+    "files": []
+  },
+  "Imagine:RS": {
+    "name": "Imagine: Rock Star",
+    "files": []
+  },
+  "MyWeightLossCoach": {
+    "name": "My Weight Loss Coach",
+    "files": []
+  },
+  "GourmetChef": {
+    "name": "Gourmet Chef",
+    "files": []
+  },
+  "AnimalGenius": {
+    "name": "Animal Genius",
+    "files": []
+  },
+  "QuickYogaTraining": {
+    "name": "Quick Yoga Training",
+    "files": []
+  },
+  "Imagine:T": {
+    "name": "Imagine: Teacher",
+    "files": []
+  },
+  "MyChineseCoach": {
+    "name": "My Chinese Coach",
+    "files": []
+  },
+  "TS:RoC": {
+    "name": "The Settlers: Rise of Cultures",
+    "files": []
+  },
+  "HellsKitchen:TG": {
+    "name": "Hell's Kitchen: The Game",
+    "files": []
+  },
+  "ThePriceIsRight": {
+    "name": "The Price Is Right",
+    "files": []
+  },
+  "ArmoredCore:FA": {
+    "name": "Armored Core: For Answer",
+    "files": []
+  },
+  "BiA:HH": {
+    "name": "Brothers in Arms: Hell's Highway",
+    "files": []
+  },
+  "MySATCoach": {
+    "name": "My SAT Coach",
+    "files": []
+  },
+  "BiA:DT": {
+    "name": "Brothers in Arms: Double Time",
+    "files": []
+  },
+  "MySecretWorldbyImagine": {
+    "name": "My Secret World by Imagine",
+    "files": []
+  },
+  "Imagine:B2": {
+    "name": "Imagine: Babysitters",
+    "files": []
+  },
+  "Imagine:FDNY": {
+    "name": "Imagine: Fashion Designer - New York",
+    "files": []
+  },
+  "Imagine:CR": {
+    "name": "Imagine: Champion Rider",
+    "files": []
+  },
+  "BattleofGiants:D": {
+    "name": "Battle of Giants: Dinosaurs",
+    "files": []
+  },
+  "CesarMillansDogWhisperer": {
+    "name": "Cesar Millan's Dog Whisperer",
+    "files": []
+  },
+  "MyJapaneseCoach": {
+    "name": "My Japanese Coach",
+    "files": []
+  },
+  "CSI:NYTG": {
+    "name": "CSI: NY - The Game",
+    "files": []
+  },
+  "CircusGames": {
+    "name": "Circus Games",
+    "files": []
+  },
+  "Ener-G:DS": {
+    "name": "Ener-G: Dance Squad",
+    "files": []
+  },
+  "FC2": {
+    "name": "Far Cry 2",
+    "files": []
+  },
+  "GuitarRockTour": {
+    "name": "Guitar Rock Tour",
+    "files": []
+  },
+  "Petz:HC": {
+    "name": "Petz: Horse Club",
+    "files": []
+  },
+  "PetzRescue:OP": {
+    "name": "Petz Rescue: Ocean Patrol",
+    "files": []
+  },
+  "PetzRescue:WV": {
+    "name": "Petz Rescue: Wildlife Vet",
+    "files": []
+  },
+  "RYRavingRabbids:TVP": {
+    "name": "Rayman Raving Rabbids: TV Party",
+    "files": []
+  },
+  "FamilyFestPresentsMovieGames": {
+    "name": "Family Fest Presents Movie Games",
+    "files": []
+  },
+  "TCE": {
+    "name": "Tom Clancy's EndWar",
+    "files": []
+  },
+  "Imagine:PB": {
+    "name": "Imagine: Party Babyz",
+    "files": []
+  },
+  "SWSnowboarding": {
+    "name": "Shaun White Snowboarding",
+    "files": []
+  },
+  "SWSnowboarding:RT": {
+    "name": "Shaun White Snowboarding: Road Trip",
+    "files": []
+  },
+  "Imagine:BS": {
+    "name": "Imagine: Ballet Star",
+    "files": []
+  },
+  "Imagine:MS": {
+    "name": "Imagine: Movie Star",
+    "files": []
+  },
+  "Naruto:TBB": {
+    "name": "Naruto: The Broken Bond",
+    "files": []
+  },
+  "Petz:CM": {
+    "name": "Petz: Crazy Monkeyz",
+    "files": []
+  },
+  "Petz:MH": {
+    "name": "Petz: Monkeyz House",
+    "files": []
+  },
+  "Petz:CC": {
+    "name": "Petz: Catz Clan",
+    "files": []
+  },
+  "PetzRescue:EP": {
+    "name": "Petz Rescue: Endangered Paradise",
+    "files": []
+  },
+  "WWtBaM:2E": {
+    "name": "Who Wants to Be a Millionaire: 2nd Edition",
+    "files": []
+  },
+  "MyStopSmokingCoach:ACE": {
+    "name": "My Stop Smoking Coach: Allen Carr's EasyWay",
+    "files": []
+  },
+  "PetzSports": {
+    "name": "Petz Sports",
+    "files": []
+  },
+  "HappyCooking": {
+    "name": "Happy Cooking",
+    "files": []
+  },
+  "MyFunFactsCoach": {
+    "name": "My Fun Facts Coach",
+    "files": []
+  },
+  "PoP": {
+    "name": "Prince of Persia",
+    "files": []
+  },
+  "BabyLife": {
+    "name": "Baby Life",
+    "files": []
+  },
+  "MyFitnessCoach": {
+    "name": "My Fitness Coach",
+    "files": []
+  },
+  "Imagine:FP": {
+    "name": "Imagine: Fashion Party",
+    "files": []
+  },
+  "Imagine:PP": {
+    "name": "Imagine: Party Planner",
+    "files": []
+  },
+  "Imagine:C": {
+    "name": "Imagine: Cheerleader",
+    "files": []
+  },
+  "JojosFashionShow:DiaD": {
+    "name": "Jojo's Fashion Show: Design in a Dash!",
+    "files": []
+  },
+  "Imagine:J": {
+    "name": "Imagine: Journalist",
+    "files": []
+  },
+  "Petz:HR": {
+    "name": "Petz: Horseshoe Ranch",
+    "files": []
+  },
+  "Tenchu:SA": {
+    "name": "Tenchu: Shadow Assassins",
+    "files": []
+  },
+  "JakePower:F": {
+    "name": "Jake Power: Fireman",
+    "files": []
+  },
+  "JakePower:P": {
+    "name": "Jake Power: Policeman",
+    "files": []
+  },
+  "Imagine:IC": {
+    "name": "Imagine: Ice Champions",
+    "files": []
+  },
+  "SixFlagsFunPark": {
+    "name": "Six Flags Fun Park",
+    "files": []
+  },
+  "TCHAWX": {
+    "name": "Tom Clancy's H.A.W.X",
+    "files": []
+  },
+  "GreysAnatomy:TVG": {
+    "name": "Grey's Anatomy: The Video Game",
+    "files": []
+  },
+  "WiC:SA": {
+    "name": "World in Conflict: Soviet Assault",
+    "files": []
+  },
+  "VacationSports": {
+    "name": "Vacation Sports",
+    "files": []
+  },
+  "BrokenSword:SotTTDC": {
+    "name": "Broken Sword: Shadow of the Templars - The Director's Cut",
+    "files": []
+  },
+  "Wheelman": {
+    "name": "Wheelman",
+    "files": []
+  },
+  "Imagine:MR": {
+    "name": "Imagine: My Restaurant",
+    "files": []
+  },
+  "FSPC": {
+    "name": "Fashion Studio Paris Collection",
+    "files": []
+  },
+  "Imagine:FD2": {
+    "name": "Imagine: Family Doctor",
+    "files": []
+  },
+  "Imagine:MF": {
+    "name": "Imagine: Music Fest",
+    "files": []
+  },
+  "Imagine:MA": {
+    "name": "Imagine: Makeup Artist",
+    "files": []
+  },
+  "Imagine:BO": {
+    "name": "Imagine: Boutique Owner",
+    "files": []
+  },
+  "CellFactor:PW": {
+    "name": "CellFactor: Psychokinetic Wars",
+    "files": []
+  },
+  "PetzFashion:DaC": {
+    "name": "Petz Fashion: Dogz and Catz",
+    "files": []
+  },
+  "Anno1404": {
+    "name": "Anno 1404",
+    "files": []
+  },
+  "COJ:BiB": {
+    "name": "Call of Juarez: Bound in Blood",
+    "files": []
+  },
+  "TMNT:TiTRS": {
+    "name": "Teenage Mutant Ninja Turtles: Turtles in Time Re-Shelled",
+    "files": []
+  },
+  "Imagine:SC": {
+    "name": "Imagine: Soccer Captain",
+    "files": []
+  },
+  "Imagine:TCT": {
+    "name": "Imagine: Teacher - Class Trip",
+    "files": []
+  },
+  "Imagine:D": {
+    "name": "Imagine: Detective",
+    "files": []
+  },
+  "AcademyofChampions:S": {
+    "name": "Academy of Champions: Soccer",
+    "files": []
+  },
+  "CwaCoM": {
+    "name": "Cloudy with a Chance of Meatballs",
+    "files": []
+  },
+  "HeroesOverEurope": {
+    "name": "Heroes Over Europe",
+    "files": []
+  },
+  "NewU:FFPT": {
+    "name": "NewU: Fitness First Personal Trainer",
+    "files": []
+  },
+  "TMNT:SU": {
+    "name": "Teenage Mutant Ninja Turtles: Smash-Up",
+    "files": []
+  },
+  "ThePriceisRight:2010E": {
+    "name": "The Price is Right: 2010 Edition",
+    "files": []
+  },
+  "WheresWaldo:TFJ": {
+    "name": "Where's Waldo? The Fantastic Journey",
+    "files": []
+  },
+  "BattleofGiants:D2": {
+    "name": "Battle of Giants: Dragons",
+    "files": []
+  },
+  "FamilyFeud:2010E": {
+    "name": "Family Feud: 2010 Edition",
+    "files": []
+  },
+  "Imagine:SS": {
+    "name": "Imagine: Salon Stylist",
+    "files": []
+  },
+  "MetropolisCrimes": {
+    "name": "Metropolis Crimes",
+    "files": []
+  },
+  "Imagine:Z": {
+    "name": "Imagine: Zookeeper",
+    "files": []
+  },
+  "Imagine:S16": {
+    "name": "Imagine: Sweet 16",
+    "files": []
+  },
+  "Petz:PBP": {
+    "name": "Petz: Pony Beauty Pageant",
+    "files": []
+  },
+  "CoverGirl": {
+    "name": "Cover Girl",
+    "files": []
+  },
+  "Imagine:FDWT": {
+    "name": "Imagine: Fashion Designer - World Tour",
+    "files": []
+  },
+  "PetzDolphinzEncounter": {
+    "name": "Petz Dolphinz Encounter",
+    "files": []
+  },
+  "JamSessions2": {
+    "name": "Jam Sessions 2",
+    "files": []
+  },
+  "PanzerGeneral:AA": {
+    "name": "Panzer General: Allied Assault",
+    "files": []
+  },
+  "CSI:DI": {
+    "name": "CSI: Deadly Intent",
+    "files": []
+  },
+  "Imagine:A": {
+    "name": "Imagine: Artist",
+    "files": []
+  },
+  "Monster4x4StuntRacer": {
+    "name": "Monster 4x4 Stunt Racer",
+    "files": []
+  },
+  "Petz:DF": {
+    "name": "Petz: Dogz Family",
+    "files": []
+  },
+  "RabbidsGoHome:ACA": {
+    "name": "Rabbids Go Home: A Comedy Adventure",
+    "files": []
+  },
+  "BattleofGiants:DBE": {
+    "name": "Battle of Giants: Dragons - Bronze Edition",
+    "files": []
+  },
+  "COP:TR": {
+    "name": "C.O.P.: The Recruit",
+    "files": []
+  },
+  "Imagine:BF": {
+    "name": "Imagine: Babyz Fashion",
+    "files": []
+  },
+  "RabbidsGoHome": {
+    "name": "Rabbids Go Home",
+    "files": []
+  },
+  "SWSnowboarding:WS": {
+    "name": "Shaun White Snowboarding: World Stage",
+    "files": []
+  },
+  "KnockoutParty": {
+    "name": "Knockout Party",
+    "files": []
+  },
+  "Fairyland:MM": {
+    "name": "Fairyland: Melody Magic",
+    "files": []
+  },
+  "PetzNursery": {
+    "name": "Petz Nursery",
+    "files": []
+  },
+  "StyleLab:JD": {
+    "name": "Style Lab: Jewelry Design",
+    "files": []
+  },
+  "StyleLab:M": {
+    "name": "Style Lab: Makeover",
+    "files": []
+  },
+  "ACII": {
+    "name": "Assassin's Creed II",
+    "files": []
+  },
+  "ACII:D": {
+    "name": "Assassin's Creed II: Discovery",
+    "files": []
+  },
+  "JustDance": {
+    "name": "Just Dance",
+    "files": []
+  },
+  "Petz:DTS": {
+    "name": "Petz: Dogz Talent Show",
+    "files": []
+  },
+  "AC:B": {
+    "name": "Assassin's Creed: Bloodlines",
+    "files": []
+  },
+  "CookWars": {
+    "name": "Cook Wars",
+    "files": []
+  },
+  "Petz:HS": {
+    "name": "Petz: Hamsterz Superstarz",
+    "files": []
+  },
+  "YourShape": {
+    "name": "Your Shape",
+    "files": []
+  },
+  "TMNT:AA": {
+    "name": "Teenage Mutant Ninja Turtles: Arcade Attack",
+    "files": []
+  },
+  "JamesCameronsAvatar:TG": {
+    "name": "James Cameron's Avatar: The Game",
+    "files": []
+  },
+  "MnM:CoH": {
+    "name": "Might & Magic: Clash of Heroes",
+    "files": []
+  },
+  "RY": {
+    "name": "Rayman",
+    "files": []
+  }
+}

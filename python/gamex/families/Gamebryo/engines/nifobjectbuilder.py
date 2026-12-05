@@ -1,7 +1,7 @@
 import sys, os
 from numpy import ones, zeros
 from openx.gfx.gfx import GfxBlendMode, MaterialStd2Prop
-from gamex.families.Gamebryo.formats.nif import NiAVObject, NiTexturingProperty, NiMaterialProperty, NiAlphaProperty
+from gamex.families.Gamebryo.formats.nif.nif import NiAVObject, NiTexturingProperty, NiMaterialProperty, NiAlphaProperty
 
 class NifObjectBuilder:
     YardInMWUnits: int = 64

@@ -3,7 +3,7 @@ using GameX.Arkane.Formats.Danae;
 #endif
 using GameX.Beamdog.Formats;
 using GameX.Black.Formats;
-using GameX.Gamebryo.Formats;
+using GameX.Gamebryo.Formats.Nif;
 using GameX.ID.Formats;
 using OpenX;
 using OpenX.Gfx;

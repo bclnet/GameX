@@ -1,7 +1,7 @@
 from __future__ import annotations
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
-from gamex.families.Frictional.formats.binary import Binary_Anm, Binary_MapCache, Binary_Msh
+from gamex.families.Frictional.formats.hpl.binary import Binary_Anm, Binary_MapCache, Binary_Msh
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Uncore.formats.binary import Binary_Fsb, Binary_Txt
 

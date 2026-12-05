@@ -3,7 +3,7 @@ import os
 from openx.core import _pathExtension
 from gamex import Family, FamilyGame, ArcBinary, Archive, BinaryArchive, FileOption
 from gamex.families.Uncore.formats.binary import Binary_Dds
-from gamex.families.Gamebryo.formats.binary import Binary_Nif
+from gamex.families.Gamebryo.formats.nif.binary import Binary_Nif
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # GamebryoArchive

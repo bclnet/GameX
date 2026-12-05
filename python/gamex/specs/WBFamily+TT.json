@@ -1,6 +1,13 @@
 ﻿{
   "id": "WB+TT",
+  "name": "TT Games",
+  "studio": "TT Games",
+  "description": "TT Games.",
   "url": "https://en.wikipedia.org/wiki/TT_Games",
+  "history": [
+    { "date": "2005-04" , "event": "Founded through the merger of Traveller's Tales and Giant Interactive" },
+    { "date": "2007-11-08" , "event": "Warner Bros. Home Entertainment acquires TT Games. The games stay WB+TT" }
+  ],
   "games": {
     "*": {
       "archiveType": "GameX.WB.WBArchive, GameX.WB"

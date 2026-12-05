@@ -1,6 +1,13 @@
 ﻿{
   "id": "WB+Avalanche",
+  "name": "Avalanche Software",
+  "studio": "Avalanche Software",
+  "description": "Avalanche Software games.",
   "url": "https://en.wikipedia.org/wiki/Avalanche_Software",
+  "history": [
+    { "date": "1995-10" , "event": "Founded" },
+    { "date": "2017-01-24" , "event": "Warner Bros. Interactive Entertainment acquires and reopens the studio. The games stay WB+Avalanche" }
+  ],
   "games": {
     "*": {
       "archiveType": "GameX.WB.WBArchive, GameX.WB"

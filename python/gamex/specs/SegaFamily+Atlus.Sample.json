@@ -1,0 +1,666 @@
+﻿{
+  "GingaDenshoGalaxyOdyssey": {
+    "name": "Ginga Denshō: Galaxy Odyssey",
+    "files": []
+  },
+  "DigitalDevilStoryMegamiTensei": {
+    "name": "Digital Devil Story: Megami Tensei",
+    "files": []
+  },
+  "GotchaTheSport": {
+    "name": "Gotcha! The Sport!",
+    "files": []
+  },
+  "TheKarateKid": {
+    "name": "The Karate Kid",
+    "files": []
+  },
+  "KingOfKings": {
+    "name": "King of Kings",
+    "files": []
+  },
+  "NFL": {
+    "name": "NFL",
+    "files": []
+  },
+  "Xexyz": {
+    "name": "Xexyz",
+    "files": []
+  },
+  "TownAndCountrySurfDesignsWoodAndWaterRage": {
+    "name": "Town & Country Surf Designs: Wood & Water Rage",
+    "files": []
+  },
+  "ErikaToSatoruNoYumeBoken": {
+    "name": "Erika to Satoru no Yume Bōken",
+    "files": []
+  },
+  "BonkSAdventure": {
+    "name": "Bonk's Adventure",
+    "files": []
+  },
+  "FridayThe13th": {
+    "name": "Friday the 13th",
+    "files": []
+  },
+  "DungeonExplorer": {
+    "name": "Dungeon Explorer",
+    "files": []
+  },
+  "Kwirk": {
+    "name": "Kwirk",
+    "files": []
+  },
+  "BattleFleet": {
+    "name": "Battle Fleet",
+    "files": []
+  },
+  "JanteiMonogatari": {
+    "name": "Jantei Monogatari",
+    "files": []
+  },
+  "DigitalDevilStoryMegamiTenseiII": {
+    "name": "Digital Devil Story: Megami Tensei II",
+    "files": []
+  },
+  "CosmoTank": {
+    "name": "Cosmo Tank",
+    "files": []
+  },
+  "PuzzleBoys": {
+    "name": "Puzzle Boys",
+    "files": []
+  },
+  "LegendaryAxeII": {
+    "name": "Legendary Axe II",
+    "files": []
+  },
+  "PocketStadium": {
+    "name": "Pocket Stadium",
+    "files": []
+  },
+  "SpudSAdventure": {
+    "name": "Spud's Adventure",
+    "files": []
+  },
+  "JanteiMonogatari2": {
+    "name": "Jantei Monogatari",
+    "files": []
+  },
+  "QuizMarugotoTheWorld": {
+    "name": "Quiz Marugoto The World",
+    "files": []
+  },
+  "RockinKats": {
+    "name": "Rockin' Kats",
+    "files": []
+  },
+  "AmazingTater": {
+    "name": "Amazing Tater",
+    "files": []
+  },
+  "SomerAssault": {
+    "name": "Somer Assault",
+    "files": []
+  },
+  "WackyRaces": {
+    "name": "Wacky Races",
+    "files": []
+  },
+  "JanteiMonogatari2UchuuTanteiDeiban": {
+    "name": "Jantei Monogatari 2: Uchuu Tantei Deiban",
+    "files": []
+  },
+  "QuizMarugotoTheWorldII": {
+    "name": "Quiz Marugoto The World II",
+    "files": []
+  },
+  "BlaZeon": {
+    "name": "BlaZeon",
+    "files": []
+  },
+  "ArmoredPoliceMetalJack": {
+    "name": "Armored Police Metal Jack",
+    "files": []
+  },
+  "ShinMegamiTensei": {
+    "name": "Shin Megami Tensei",
+    "files": []
+  },
+  "Widget": {
+    "name": "Widget",
+    "files": []
+  },
+  "OhMyGod": {
+    "name": "Oh My God!",
+    "files": []
+  },
+  "PowerInstinct": {
+    "name": "Power Instinct",
+    "files": []
+  },
+  "SuperWidget": {
+    "name": "Super Widget",
+    "files": []
+  },
+  "MajinTensei": {
+    "name": "Majin Tensei",
+    "files": []
+  },
+  "ShinMegamiTenseiII": {
+    "name": "Shin Megami Tensei II",
+    "files": []
+  },
+  "ShinMegamiTenseiIf": {
+    "name": "Shin Megami Tensei if...",
+    "files": []
+  },
+  "PrintClub": {
+    "name": "Print Club",
+    "files": []
+  },
+  "MajinTenseiIISpiralNemesis": {
+    "name": "Majin Tensei II: Spiral Nemesis",
+    "files": []
+  },
+  "JackBros": {
+    "name": "Jack Bros.",
+    "files": []
+  },
+  "SeijuuMadenBeastsAndBlades": {
+    "name": "Seijuu Maden: Beasts & Blades",
+    "files": []
+  },
+  "TetsudoO96IkuzeOkubanChoja": {
+    "name": "Tetsudō O '96: Ikuze Okuban Chōja",
+    "files": []
+  },
+  "ShinMegamiTenseiDevilSummoner": {
+    "name": "Shin Megami Tensei: Devil Summoner",
+    "files": []
+  },
+  "RevelationsPersona": {
+    "name": "Revelations: Persona",
+    "files": []
+  },
+  "PurikuraDaisakusen": {
+    "name": "Purikura Daisakusen",
+    "files": []
+  },
+  "DigiCroDigitalNumberCrossword": {
+    "name": "DigiCro: Digital Number Crossword",
+    "files": []
+  },
+  "SengokuBlade": {
+    "name": "Sengoku Blade",
+    "files": []
+  },
+  "GitenMegamiTenseiTokyoMokushiroku": {
+    "name": "Giten Megami Tensei: Tokyo Mokushiroku",
+    "files": []
+  },
+  "MinakataHakudoTojo": {
+    "name": "Minakata Hakudō Tōjō",
+    "files": []
+  },
+  "NanpoHakudoTojo": {
+    "name": "Nanpō Hakudō Tōjō",
+    "files": []
+  },
+  "TetsudoO2": {
+    "name": "Tetsudō O 2",
+    "files": []
+  },
+  "PurikuraPocket": {
+    "name": "Purikura Pocket",
+    "files": []
+  },
+  "PurikuraPocket2": {
+    "name": "Purikura Pocket 2",
+    "files": []
+  },
+  "DevilSummonerSoulHackers": {
+    "name": "Devil Summoner: Soul Hackers",
+    "files": []
+  },
+  "PrincessCrown": {
+    "name": "Princess Crown",
+    "files": []
+  },
+  "KartiaTheWordOfFate": {
+    "name": "Kartia: The Word of Fate",
+    "files": []
+  },
+  "AdvanRacing": {
+    "name": "Advan Racing",
+    "files": []
+  },
+  "PurikuraPocket3": {
+    "name": "Purikura Pocket 3",
+    "files": []
+  },
+  "Persona2InnocentSin": {
+    "name": "Persona 2: Innocent Sin",
+    "files": []
+  },
+  "Pokeler": {
+    "name": "Pokeler",
+    "files": []
+  },
+  "MakenX": {
+    "name": "Maken X",
+    "files": []
+  },
+  "MekaPokeler": {
+    "name": "Meka Pokeler",
+    "files": []
+  },
+  "PokelerDXBlack": {
+    "name": "Pokeler DX Black",
+    "files": []
+  },
+  "PokelerDXPink": {
+    "name": "Pokeler DX Pink",
+    "files": []
+  },
+  "SnoPokeler": {
+    "name": "Sno Pokeler",
+    "files": []
+  },
+  "PrimalImage": {
+    "name": "Primal Image",
+    "files": []
+  },
+  "Persona2EternalPunishment": {
+    "name": "Persona 2: Eternal Punishment",
+    "files": []
+  },
+  "TanimuraHitoshiNoDonQuixoteGaIku": {
+    "name": "Tanimura Hitoshi no Don Quixote ga Iku",
+    "files": []
+  },
+  "HappyHappyBoarders": {
+    "name": "Happy! Happy!! Boarders",
+    "files": []
+  },
+  "HelloKittyNoOshaberiTown": {
+    "name": "Hello Kitty no Oshaberi Town",
+    "files": []
+  },
+  "MakenShaoDemonSword": {
+    "name": "Maken Shao: Demon Sword",
+    "files": []
+  },
+  "HelloKittyNoOshaberiABC": {
+    "name": "Hello Kitty no Oshaberi ABC",
+    "files": []
+  },
+  "KumaNoPoohSanMoriNoNakamato123": {
+    "name": "Kuma no Pooh-san: Mori no Nakamato 123",
+    "files": []
+  },
+  "MickeyToNakamatachiKazuasobiIroIro": {
+    "name": "Mickey to Nakamatachi: Kazuasobi Iro Iro",
+    "files": []
+  },
+  "MyDisneyKitchen": {
+    "name": "My Disney Kitchen",
+    "files": []
+  },
+  "ShinMegamiTenseiDevilChildren": {
+    "name": "Shin Megami Tensei: Devil Children",
+    "files": []
+  },
+  "KidsStationPlarailTetsudoMonoshiriHyakka": {
+    "name": "Kids Station: Plarail Tetsudō Monoshiri Hyakka",
+    "files": []
+  },
+  "KidsStationUgokuTomikaZukan": {
+    "name": "Kids Station: Ugoku Tomika Zukan",
+    "files": []
+  },
+  "ShinMegamiTenseiNocturne": {
+    "name": "Shin Megami Tensei: Nocturne",
+    "files": []
+  },
+  "Casino": {
+    "name": "Casino",
+    "files": []
+  },
+  "ShinMegamiTenseiDigitalDevilSaga": {
+    "name": "Shin Megami Tensei: Digital Devil Saga",
+    "files": []
+  },
+  "BattleBDaman": {
+    "name": "Battle B-Daman",
+    "files": []
+  },
+  "ShinMegamiTensei20XX": {
+    "name": "Shin Megami Tensei: 20XX",
+    "files": []
+  },
+  "NewJinseiGame": {
+    "name": "New Jinsei Game",
+    "files": []
+  },
+  "JackSKuesuToAkumaOTasukeTai": {
+    "name": "Jack's Kuesu to Akuma o Tasuke Tai",
+    "files": []
+  },
+  "ShinMegamiTenseiDigitalDevilSaga2": {
+    "name": "Shin Megami Tensei: Digital Devil Saga 2",
+    "files": []
+  },
+  "TraumaCenterUnderTheKnife": {
+    "name": "Trauma Center: Under the Knife",
+    "files": []
+  },
+  "BattleBDamanFireSpirits": {
+    "name": "Battle B-Daman: Fire Spirits!",
+    "files": []
+  },
+  "MiraclePanzoNanatsuNoHoshiNoUchuKaizoku": {
+    "name": "Miracle! Panzō: Nanatsu no Hoshi no Uchū Kaizoku",
+    "files": []
+  },
+  "DevilSummonerRaidouKuzunohaVsTheSoullessArmy": {
+    "name": "Devil Summoner: Raidou Kuzunoha vs. the Soulless Army",
+    "files": []
+  },
+  "Persona3": {
+    "name": "Persona 3",
+    "files": []
+  },
+  "StellaDeusTheSpiritOfDarkness": {
+    "name": "Stella Deus: The Spirit of Darkness",
+    "files": []
+  },
+  "TraumaCenterSecondOpinion": {
+    "name": "Trauma Center: Second Opinion",
+    "files": []
+  },
+  "MegamiIbunrokuPersonaIkuNoToHen": {
+    "name": "Megami Ibunroku Persona: Ikū no Tō-hen",
+    "files": []
+  },
+  "GrowlanserAlternative": {
+    "name": "Growlanser Alternative",
+    "files": []
+  },
+  "EtrianOdyssey": {
+    "name": "Etrian Odyssey",
+    "files": []
+  },
+  "ShinMegamiTenseiTokyoRequiem": {
+    "name": "Shin Megami Tensei: Tokyo Requiem",
+    "files": []
+  },
+  "Persona3FES": {
+    "name": "Persona 3 FES",
+    "files": []
+  },
+  "MegamiTenseiQIXPersona3": {
+    "name": "Megami Tensei QIX: Persona 3",
+    "files": []
+  },
+  "MegamiTenseiChainingSoulPersona3": {
+    "name": "Megami Tensei Chaining Soul: Persona 3",
+    "files": []
+  },
+  "ShinMegamiTenseiDevilColosseum20XX": {
+    "name": "Shin Megami Tensei: Devil Colosseum 20XX",
+    "files": []
+  },
+  "DevilSummonerSoulHackersIntruders": {
+    "name": "Devil Summoner: Soul Hackers Intruders",
+    "files": []
+  },
+  "MegamiTenseiGaidenLastBibleNewTestament": {
+    "name": "Megami Tensei Gaiden: Last Bible New Testament",
+    "files": []
+  },
+  "AegisTheFirstMission": {
+    "name": "Aegis: The First Mission",
+    "files": []
+  },
+  "TraumaCenterNewBlood": {
+    "name": "Trauma Center: New Blood",
+    "files": []
+  },
+  "Persona3em": {
+    "name": "Persona 3em",
+    "files": []
+  },
+  "PokoPokoTonkacchin": {
+    "name": "PokoPoko Tonkacchin",
+    "files": []
+  },
+  "EtrianOdysseyIIHeroesOfLagaard": {
+    "name": "Etrian Odyssey II: Heroes of Lagaard",
+    "files": []
+  },
+  "TraumaCenterUnderTheKnife2": {
+    "name": "Trauma Center: Under the Knife 2",
+    "files": []
+  },
+  "Persona4": {
+    "name": "Persona 4",
+    "files": []
+  },
+  "MegamiTenseiGaidenLastBibleNewTestamentII": {
+    "name": "Megami Tensei Gaiden: Last Bible New Testament II",
+    "files": []
+  },
+  "DevilSummoner2RaidouKuzunohaVsKingAbaddon": {
+    "name": "Devil Summoner 2: Raidou Kuzunoha vs. King Abaddon",
+    "files": []
+  },
+  "ShinMegamiTenseiIIINocturneManiaxChronicleEdition": {
+    "name": "Shin Megami Tensei III: Nocturne Maniax Chronicle Edition",
+    "files": []
+  },
+  "ShinMegamiTenseiDevilSurvivor": {
+    "name": "Shin Megami Tensei: Devil Survivor",
+    "files": []
+  },
+  "PersonaMobileOnline": {
+    "name": "Persona Mobile Online",
+    "files": []
+  },
+  "SparkleSnapshots": {
+    "name": "Sparkle Snapshots",
+    "files": []
+  },
+  "GokujoMechaMoteIinchoKurumoteGaruzuKontesuto": {
+    "name": "Gokujō!! Mecha Mote Iinchō Kurumote Gāruzu Kontesuto!",
+    "files": []
+  },
+  "ShinMegamiTenseiStrangeJourney": {
+    "name": "Shin Megami Tensei: Strange Journey",
+    "files": []
+  },
+  "Persona3Portable": {
+    "name": "Persona 3 Portable",
+    "files": []
+  },
+  "EtrianOdysseyIIITheDrownedCity": {
+    "name": "Etrian Odyssey III: The Drowned City",
+    "files": []
+  },
+  "TokyoMonoHaraShiKarasuNoMoriGakuenKitan": {
+    "name": "Tokyo Mono Hara Shi: Karasu no Mori Gakuen Kitan",
+    "files": []
+  },
+  "TraumaTeam": {
+    "name": "Trauma Team",
+    "files": []
+  },
+  "MegamiTenseiGaidenLastBibleNewTestamentIII": {
+    "name": "Megami Tensei Gaiden: Last Bible New Testament III",
+    "files": []
+  },
+  "InazumaElevenBakunetsuSoccerBattle": {
+    "name": "Inazuma Eleven Bakunetsu Soccer Battle",
+    "files": []
+  },
+  "RadiantHistoria": {
+    "name": "Radiant Historia",
+    "files": []
+  },
+  "ShinMegamiTenseiDevilHunterZero": {
+    "name": "Shin Megami Tensei: Devil Hunter Zero",
+    "files": []
+  },
+  "Catherine": {
+    "name": "Catherine",
+    "files": []
+  },
+  "NoraToTokiNoKoboKiriNoMoriNoMajo": {
+    "name": "Nora to Toki no Kōbō: Kiri no Mori no Majo",
+    "files": []
+  },
+  "ShinMegamiTenseiDevilSurvivor2": {
+    "name": "Shin Megami Tensei: Devil Survivor 2",
+    "files": []
+  },
+  "ShinMegamiTenseiDevilSurvivorOverclocked": {
+    "name": "Shin Megami Tensei: Devil Survivor Overclocked",
+    "files": []
+  },
+  "InazumaElevenGOBattleStadium": {
+    "name": "Inazuma Eleven GO Battle Stadium",
+    "files": []
+  },
+  "SparkleSnapshots3D": {
+    "name": "Sparkle Snapshots 3D",
+    "files": []
+  },
+  "Persona4Arena": {
+    "name": "Persona 4 Arena",
+    "files": []
+  },
+  "Persona4Golden": {
+    "name": "Persona 4 Golden",
+    "files": []
+  },
+  "EtrianOdysseyIV": {
+    "name": "Etrian Odyssey IV",
+    "files": []
+  },
+  "ShinMegamiTenseiIV": {
+    "name": "Shin Megami Tensei IV",
+    "files": []
+  },
+  "EtrianOdysseyUntoldTheMillenniumGirl": {
+    "name": "Etrian Odyssey Untold: The Millennium Girl",
+    "files": []
+  },
+  "Persona4ArenaUltimax": {
+    "name": "Persona 4 Arena Ultimax",
+    "files": []
+  },
+  "PersonaQShadowOfTheLabyrinth": {
+    "name": "Persona Q: Shadow of the Labyrinth",
+    "files": []
+  },
+  "EtrianOdyssey2UntoldTheFafnirKnight": {
+    "name": "Etrian Odyssey 2 Untold: The Fafnir Knight",
+    "files": []
+  },
+  "DevilSurvivor2RecordBreaker": {
+    "name": "Devil Survivor 2: Record Breaker",
+    "files": []
+  },
+  "Persona4DancingAllNight": {
+    "name": "Persona 4: Dancing All Night",
+    "files": []
+  },
+  "TokyoMirageSessionsFE": {
+    "name": "Tokyo Mirage Sessions ♯FE",
+    "files": []
+  },
+  "ShinMegamiTenseiIVApocalypse": {
+    "name": "Shin Megami Tensei IV: Apocalypse",
+    "files": []
+  },
+  "EtrianOdysseyV": {
+    "name": "Etrian Odyssey V",
+    "files": []
+  },
+  "Persona5": {
+    "name": "Persona 5",
+    "files": []
+  },
+  "RadiantHistoriaPerfectChronology": {
+    "name": "Radiant Historia: Perfect Chronology",
+    "files": []
+  },
+  "EtrianMysteryDungeon2": {
+    "name": "Etrian Mystery Dungeon 2",
+    "files": []
+  },
+  "ShinMegamiTenseiStrangeJourneyRedux": {
+    "name": "Shin Megami Tensei: Strange Journey Redux",
+    "files": []
+  },
+  "Persona3DancingInMoonlight": {
+    "name": "Persona 3: Dancing in Moonlight",
+    "files": []
+  },
+  "EtrianOdysseyNexus": {
+    "name": "Etrian Odyssey Nexus",
+    "files": []
+  },
+  "PersonaQ2NewCinemaLabyrinth": {
+    "name": "Persona Q2: New Cinema Labyrinth",
+    "files": []
+  },
+  "CatherineFullBody": {
+    "name": "Catherine: Full Body",
+    "files": []
+  },
+  "Persona5Royal": {
+    "name": "Persona 5 Royal",
+    "files": []
+  },
+  "TokyoMirageSessionsFEEncore": {
+    "name": "Tokyo Mirage Sessions ♯FE Encore",
+    "files": []
+  },
+  "Persona5Strikers": {
+    "name": "Persona 5 Strikers",
+    "files": []
+  },
+  "ShinMegamiTenseiV": {
+    "name": "Shin Megami Tensei V",
+    "files": []
+  },
+  "SoulHackers2": {
+    "name": "Soul Hackers 2",
+    "files": []
+  },
+  "Persona5Tactica": {
+    "name": "Persona 5 Tactica",
+    "files": []
+  },
+  "Persona3Reload": {
+    "name": "Persona 3 Reload",
+    "files": []
+  },
+  "ShinMegamiTenseiVVengeance": {
+    "name": "Shin Megami Tensei V: Vengeance",
+    "files": []
+  },
+  "MetaphorReFantazio": {
+    "name": "Metaphor: ReFantazio",
+    "files": []
+  },
+  "RaidouRemasteredTheMysteryOfTheSoullessArmy": {
+    "name": "Raidou Remastered: The Mystery of the Soulless Army",
+    "files": []
+  },
+  "Persona4Revival": {
+    "name": "Persona 4 Revival",
+    "files": []
+  }
+}

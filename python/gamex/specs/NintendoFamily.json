@@ -9,7 +9,13 @@
   ],
   "url": "https://en.wikipedia.org/wiki/Nintendo",
   "samples": [
-    "NintendoFamily.Sample.json"
+    "NintendoFamily.Sample.json",
+    "NintendoFamily+EPD.Sample.json",
+    "NintendoFamily+Retro.Sample.json",
+    "NintendoFamily+MonolithSoft.Sample.json",
+    "NintendoFamily+NextLevel.Sample.json",
+    "NintendoFamily+NST.Sample.json",
+    "NintendoFamily+1UP.Sample.json"
   ],
   "specs": [
     "NintendoFamily+EPD.json",

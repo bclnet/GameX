@@ -1,6 +1,13 @@
 ﻿{
   "id": "WB+Rocksteady",
+  "name": "Rocksteady Studios",
+  "studio": "Rocksteady Studios",
+  "description": "Rocksteady Studios games.",
   "url": "https://en.wikipedia.org/wiki/Rocksteady_Studios",
+  "history": [
+    { "date": "2004-12-13" , "event": "Founded" },
+    { "date": "2010-02" , "event": "Warner Bros. Interactive Entertainment acquires a majority stake. The games stay WB+Rocksteady" }
+  ],
   "games": {
     "*": {
       "archiveType": "GameX.WB.WBArchive, GameX.WB"

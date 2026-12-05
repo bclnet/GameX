@@ -1,8 +1,8 @@
-//! `gamex-iw` — 1:1 port of .NET project `GameX.IW`.
-//!
-//! Module layout mirrors the C# folder/file layout. `ZoneUnused` is parked
-//! and is not ported, including the asset-type enums and `FastFileUnused`.
-//! See PORT_MAP.tsv and PORTING.md.
+//! Re-export. The IW sources live in `gamex-activision`.
 
-pub mod formats;
-pub mod iw;
+pub use gamex_activision::iw;
+
+pub mod formats {
+    pub use gamex_activision::formats::binary;
+    pub use gamex_activision::formats::fastfile::fast_file;
+}

@@ -1,6 +1,13 @@
 ﻿{
   "id": "Nintendo+NextLevel",
+  "name": "Next Level Games",
+  "studio": "Next Level Games",
+  "description": "Next Level Games.",
   "url": "https://en.wikipedia.org/wiki/Next_Level_Games",
+  "history": [
+    { "date": "2002-08-22", "event": "Founded by Eric Randall, Douglas Tronsgard, Jason Carr, and David Catlin" },
+    { "date": "2021-03-31", "event": "Nintendo acquires the studio" }
+  ],
   "games": {
     "*": {
       "archiveType": "GameX.Nintendo.NintendoArchive, GameX.Nintendo"

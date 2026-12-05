@@ -2,7 +2,7 @@ from __future__ import annotations
 import os
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
-from gamex.families.Frontier.formats.binary import Binary_Frontier
+from gamex.families.Frontier.formats.cobra.binary import Binary_Frontier
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # FrontierArchive

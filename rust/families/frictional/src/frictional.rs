@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.Frictional/Frictional.cs
-// PORT-SHA: c23b88f61bb81394
+// PORT-SHA: da52f7ee683f213d
 // PORT-STATUS: partial
 //
 // Ported: constructor, getArcBinary (an empty extension is a directory; Binary_Hpl
@@ -17,7 +17,7 @@ use gamex::family::{registerType, ArchiveFactory, FamilyGame};
 use gamex::meta::{extension, FileSource, Tag};
 use gamex_uncore::formats::binary::{Binary_Fsb, Binary_Txt};
 use gamex_uncore::uncore::UncoreArchive;
-use crate::formats::binary::{Binary_Anm, Binary_MapCache, Binary_Msh};
+use crate::formats::hpl::binary::{Binary_Anm, Binary_MapCache, Binary_Msh};
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.Frictional.FrictionalArchive, GameX.Frictional", |parent, state| Ok(FrictionalArchive::new(parent, state)? as Arc<dyn Archive>));

@@ -1,0 +1,62 @@
+﻿{
+  "NHLHP": {
+    "name": "NHL Hitz Pro",
+    "files": []
+  },
+  "SMS": {
+    "name": "Super Mario Strikers",
+    "files": []
+  },
+  "MSC": {
+    "name": "Mario Strikers Charged",
+    "files": []
+  },
+  "TtR": {
+    "name": "Ticket to Ride",
+    "files": []
+  },
+  "JS": {
+    "name": "Jungle Speed",
+    "files": []
+  },
+  "PO": {
+    "name": "Punch-Out!!",
+    "files": []
+  },
+  "DL:PO": {
+    "name": "Doc Louis's Punch-Out!!",
+    "files": []
+  },
+  "TF:CA": {
+    "name": "Transformers: Cybertron Adventures",
+    "files": []
+  },
+  "GR": {
+    "name": "Tom Clancy's Ghost Recon",
+    "files": []
+  },
+  "CA:SS": {
+    "name": "Captain America: Super Soldier",
+    "files": []
+  },
+  "LM:DM": {
+    "name": "Luigi's Mansion: Dark Moon",
+    "files": []
+  },
+  "MP:BB": {
+    "name": "Metroid Prime: Blast Ball",
+    "files": []
+  },
+  "MP:FF": {
+    "name": "Metroid Prime: Federation Force",
+    "files": []
+  },
+  "LM3": {
+    "name": "Luigi's Mansion 3",
+    "files": []
+  },
+  "MS:BL": {
+    "name": "Mario Strikers: Battle League",
+    "files": []
+  }
+}

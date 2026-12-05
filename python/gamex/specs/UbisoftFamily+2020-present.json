@@ -1,5 +1,8 @@
 ﻿{
   "id": "Ubisoft+2020-present",
+  "name": "Ubisoft (2020-present)",
+  "studio": "Ubisoft",
+  "description": "Ubisoft games released from 2020 onward.",
   "url": "https://en.wikipedia.org/wiki/List_of_Ubisoft_games:_2020%E2%80%93present",
   "games": {
     "*": {

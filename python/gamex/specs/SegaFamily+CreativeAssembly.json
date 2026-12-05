@@ -1,0 +1,366 @@
+﻿{
+  "id": "Sega+CreativeAssembly",
+  "name": "Creative Assembly",
+  "studio": "Creative Assembly",
+  "description": "Creative Assembly games. Total War from Empire onward uses .pack.",
+  "url": "https://en.wikipedia.org/wiki/Creative_Assembly",
+  "history": [
+    { "date": "1987", "event": "Founded by Tim Ansell" },
+    { "date": "2005-03-09", "event": "Sega acquires Creative Assembly. The sale is accepted. The games stay Sega+CreativeAssembly" }
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Sega.CreativeAssemblyArchive, GameX.Sega"
+    },
+    "BloodMoney": {
+      "name": "Blood Money",
+      "url": "https://en.wikipedia.org/wiki/Blood_Money_(video_game)",
+      "date": "1989-01-01"
+    },
+    "Baal": {
+      "name": "Baal",
+      "url": "https://en.wikipedia.org/wiki/Baal_(video_game)",
+      "date": "1989-01-01"
+    },
+    "StuntCarRacer": {
+      "name": "Stunt Car Racer",
+      "url": "https://en.wikipedia.org/wiki/Stunt_Car_Racer",
+      "date": "1989-01-01"
+    },
+    "Infestation": {
+      "name": "Infestation",
+      "url": "https://en.wikipedia.org/wiki/Infestation_(video_game)",
+      "date": "1990-01-01"
+    },
+    "Stryx": {
+      "name": "Stryx",
+      "date": "1990-01-01"
+    },
+    "FIFAInternationalSoccer": {
+      "name": "FIFA International Soccer",
+      "url": "https://en.wikipedia.org/wiki/FIFA_International_Soccer",
+      "date": "1993-01-01"
+    },
+    "Microcosm": {
+      "name": "Microcosm",
+      "url": "https://en.wikipedia.org/wiki/Microcosm_(video_game)",
+      "date": "1994-01-01"
+    },
+    "RugbyWorldCup95": {
+      "name": "Rugby World Cup '95",
+      "url": "https://en.wikipedia.org/wiki/Rugby_World_Cup_%2795",
+      "date": "1994-01-01"
+    },
+    "InternationalRugbyLeague": {
+      "name": "International Rugby League",
+      "url": "https://en.wikipedia.org/wiki/International_Rugby_League_(video_game)",
+      "date": "1996-01-01"
+    },
+    "AFL98": {
+      "name": "AFL 98",
+      "url": "https://en.wikipedia.org/wiki/AFL_98",
+      "date": "1997-01-01"
+    },
+    "AFL99": {
+      "name": "AFL 99",
+      "url": "https://en.wikipedia.org/wiki/AFL_(video_game_series)#AFL_99",
+      "date": "1998-01-01"
+    },
+    "ICCCricketWorldCup99": {
+      "name": "ICC Cricket World Cup 99",
+      "url": "https://en.wikipedia.org/wiki/Cricket_(video_game_series)#ICC_Cricket_World_Cup_England_99",
+      "date": "1999-01-01"
+    },
+    "ShogunTotalWar": {
+      "name": "Shogun: Total War",
+      "url": "https://en.wikipedia.org/wiki/Shogun:_Total_War",
+      "date": "2000-01-01"
+    },
+    "Rugby": {
+      "name": "Rugby",
+      "url": "https://en.wikipedia.org/wiki/Rugby_(video_game)",
+      "date": "2000-01-01"
+    },
+    "ShogunTotalWarMongolInvasion": {
+      "name": "Shogun: Total War: The Mongol Invasion",
+      "url": "https://en.wikipedia.org/wiki/Shogun:_Total_War:_The_Mongol_Invasion",
+      "date": "2001-01-01"
+    },
+    "MedievalTotalWar": {
+      "name": "Medieval: Total War",
+      "url": "https://en.wikipedia.org/wiki/Medieval:_Total_War",
+      "date": "2002-01-01"
+    },
+    "MedievalTotalWarVikingInvasion": {
+      "name": "Medieval: Total War: Viking Invasion",
+      "url": "https://en.wikipedia.org/wiki/Medieval:_Total_War:_Viking_Invasion",
+      "date": "2003-01-01"
+    },
+    "RomeTotalWar": {
+      "name": "Rome: Total War",
+      "url": "https://en.wikipedia.org/wiki/Rome:_Total_War",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Steam:4760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4760"
+        ]
+      }
+    },
+    "RomeTotalWarBarbarianInvasion": {
+      "name": "Rome: Total War: Barbarian Invasion",
+      "url": "https://en.wikipedia.org/wiki/Rome:_Total_War:_Barbarian_Invasion",
+      "date": "2005-01-01"
+    },
+    "SpartanTotalWarrior": {
+      "name": "Spartan: Total Warrior",
+      "url": "https://en.wikipedia.org/wiki/Spartan:_Total_Warrior",
+      "date": "2005-01-01"
+    },
+    "RomeTotalWarAlexander": {
+      "name": "Rome: Total War: Alexander",
+      "url": "https://en.wikipedia.org/wiki/Rome:_Total_War:_Alexander",
+      "date": "2006-01-01",
+      "files": {
+        "key": [
+          "Steam:4770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4770"
+        ]
+      }
+    },
+    "MedievalIITotalWar": {
+      "name": "Medieval II: Total War",
+      "url": "https://en.wikipedia.org/wiki/Medieval_II:_Total_War",
+      "date": "2006-01-01"
+    },
+    "MedievalIITotalWarKingdoms": {
+      "name": "Medieval II: Total War: Kingdoms",
+      "url": "https://en.wikipedia.org/wiki/Medieval_II:_Total_War:_Kingdoms",
+      "date": "2007-01-01"
+    },
+    "VikingBattleForAsgard": {
+      "name": "Viking: Battle for Asgard",
+      "url": "https://en.wikipedia.org/wiki/Viking:_Battle_for_Asgard",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:211160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 211160"
+        ]
+      }
+    },
+    "EmpireTotalWar": {
+      "name": "Empire: Total War",
+      "url": "https://en.wikipedia.org/wiki/Empire:_Total_War",
+      "date": "2009-01-01",
+      "arcExt": ".pack"
+    },
+    "Stormrise": {
+      "name": "Stormrise",
+      "url": "https://en.wikipedia.org/wiki/Stormrise",
+      "date": "2009-01-01"
+    },
+    "NapoleonTotalWar": {
+      "name": "Napoleon: Total War",
+      "url": "https://en.wikipedia.org/wiki/Napoleon:_Total_War",
+      "date": "2010-01-01",
+      "arcExt": ".pack"
+    },
+    "SonicClassicCollection": {
+      "name": "Sonic Classic Collection",
+      "url": "https://en.wikipedia.org/wiki/Sonic_Classic_Collection",
+      "date": "2010-01-01"
+    },
+    "TotalWarShogun2": {
+      "name": "Total War: Shogun 2",
+      "url": "https://en.wikipedia.org/wiki/Total_War:_Shogun_2",
+      "date": "2011-01-01",
+      "arcExt": ".pack",
+      "files": {
+        "key": [
+          "Steam:34330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 34330"
+        ]
+      }
+    },
+    "TotalWarShogun2FallOfTheSamurai": {
+      "name": "Total War: Shogun 2: Fall of the Samurai",
+      "url": "https://en.wikipedia.org/wiki/Total_War:_Shogun_2:_Fall_of_the_Samurai",
+      "date": "2012-01-01",
+      "arcExt": ".pack"
+    },
+    "TotalWarBattlesShogun": {
+      "name": "Total War Battles: Shogun",
+      "url": "https://en.wikipedia.org/wiki/Total_War_Battles:_Shogun",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:217060",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 217060"
+        ]
+      }
+    },
+    "London2012": {
+      "name": "London 2012",
+      "url": "https://en.wikipedia.org/wiki/London_2012_(video_game)",
+      "date": "2012-01-01"
+    },
+    "TotalWarRomeII": {
+      "name": "Total War: Rome II",
+      "url": "https://en.wikipedia.org/wiki/Total_War:_Rome_II",
+      "date": "2013-01-01",
+      "arcExt": ".pack"
+    },
+    "AlienIsolation": {
+      "name": "Alien: Isolation",
+      "url": "https://en.wikipedia.org/wiki/Alien:_Isolation",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:214490",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 214490",
+          "Gog:1744178250",
+          "WinReg:GOG.com/Games/1744178250"
+        ]
+      }
+    },
+    "TotalWarAttila": {
+      "name": "Total War: Attila",
+      "url": "https://en.wikipedia.org/wiki/Total_War:_Attila",
+      "date": "2015-01-01",
+      "arcExt": ".pack",
+      "files": {
+        "key": [
+          "Steam:325610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 325610",
+          "Gog:1156056129",
+          "WinReg:GOG.com/Games/1156056129"
+        ]
+      }
+    },
+    "TotalWarArena": {
+      "name": "Total War: Arena",
+      "url": "https://en.wikipedia.org/wiki/Total_War:_Arena",
+      "date": "2015-01-01",
+      "arcExt": ".pack",
+      "files": {
+        "key": [
+          "Steam:227520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 227520"
+        ]
+      }
+    },
+    "TotalWarWarhammer": {
+      "name": "Total War: Warhammer",
+      "url": "https://en.wikipedia.org/wiki/Total_War:_Warhammer",
+      "date": "2016-01-01",
+      "arcExt": ".pack",
+      "files": {
+        "key": [
+          "Steam:364360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 364360"
+        ]
+      }
+    },
+    "HaloWars2": {
+      "name": "Halo Wars 2",
+      "url": "https://en.wikipedia.org/wiki/Halo_Wars_2",
+      "date": "2017-01-01"
+    },
+    "TotalWarWarhammerII": {
+      "name": "Total War: Warhammer II",
+      "url": "https://en.wikipedia.org/wiki/Total_War:_Warhammer_II",
+      "date": "2017-01-01",
+      "arcExt": ".pack",
+      "files": {
+        "key": [
+          "Steam:594570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 594570"
+        ]
+      }
+    },
+    "TotalWarSagaThronesOfBritannia": {
+      "name": "Total War Saga: Thrones of Britannia",
+      "url": "https://en.wikipedia.org/wiki/Total_War_Saga:_Thrones_of_Britannia",
+      "date": "2018-01-01",
+      "arcExt": ".pack"
+    },
+    "TotalWarThreeKingdoms": {
+      "name": "Total War: Three Kingdoms",
+      "url": "https://en.wikipedia.org/wiki/Total_War:_Three_Kingdoms",
+      "date": "2019-01-01",
+      "arcExt": ".pack",
+      "files": {
+        "key": [
+          "Steam:779340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 779340",
+          "Gog:1717887914",
+          "WinReg:GOG.com/Games/1717887914"
+        ]
+      }
+    },
+    "TotalWarSagaTroy": {
+      "name": "Total War Saga: Troy",
+      "url": "https://en.wikipedia.org/wiki/Total_War_Saga:_Troy",
+      "date": "2020-01-01",
+      "arcExt": ".pack"
+    },
+    "TotalWarWarhammerIII": {
+      "name": "Total War: Warhammer III",
+      "url": "https://en.wikipedia.org/wiki/Total_War:_Warhammer_III",
+      "date": "2022-01-01",
+      "arcExt": ".pack",
+      "files": {
+        "key": [
+          "Steam:1142710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1142710"
+        ]
+      }
+    },
+    "TotalWarPharaoh": {
+      "name": "Total War: Pharaoh",
+      "url": "https://en.wikipedia.org/wiki/Total_War:_Pharaoh",
+      "date": "2023-01-01",
+      "arcExt": ".pack",
+      "files": {
+        "key": [
+          "Steam:1937780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1937780"
+        ]
+      }
+    },
+    "AlienIsolation2": {
+      "name": "Alien: Isolation 2",
+      "url": "https://en.wikipedia.org/wiki/Alien:_Isolation_2",
+      "files": {
+        "key": [
+          "Steam:4665290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4665290"
+        ]
+      }
+    },
+    "TotalWarMedievalIII": {
+      "name": "Total War: Medieval III",
+      "url": "https://en.wikipedia.org/wiki/Total_War:_Medieval_III"
+    },
+    "TotalWarWarhammer40000": {
+      "name": "Total War: Warhammer 40,000",
+      "files": {
+        "key": [
+          "Steam:4199910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4199910"
+        ]
+      }
+    },
+    "Hyenas": {
+      "name": "Hyenas",
+      "url": "https://en.wikipedia.org/wiki/Hyenas_(video_game)",
+      "files": {
+        "key": [
+          "Steam:1989910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1989910"
+        ]
+      }
+    }
+  }
+}

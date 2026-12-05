@@ -7,4 +7,5 @@ pub mod builders;
 pub mod data;
 pub mod formats;
 pub mod games;
+pub mod monolith;
 pub mod wb;

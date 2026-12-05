@@ -1,0 +1,27 @@
+﻿{
+  "id": "Activision",
+  "name": "Activision",
+  "studio": "Activision",
+  "description": "Activision. Each studio is an Activision+ split.",
+  "history": [
+    { "date": "1979-10-01", "event": "Founded by David Crane, Alan Miller, Bob Whitehead, and Jim Levy" },
+    { "date": "2023-10-13", "event": "Microsoft completes the acquisition. Microsoft is too large to be the family, so the id stays Activision" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Activision",
+  "samples": [
+    "ActivisionFamily+Beenox.Sample.json",
+    "ActivisionFamily+Blizzard.Sample.json",
+    "ActivisionFamily+IW.Sample.json",
+    "ActivisionFamily+Raven.Sample.json",
+    "ActivisionFamily+Sledgehammer.Sample.json",
+    "ActivisionFamily+Treyarch.Sample.json"
+  ],
+  "specs": [
+    "ActivisionFamily+Beenox.json",
+    "ActivisionFamily+Blizzard.json",
+    "ActivisionFamily+IW.json",
+    "ActivisionFamily+Raven.json",
+    "ActivisionFamily+Sledgehammer.json",
+    "ActivisionFamily+Treyarch.json"
+  ]
+}

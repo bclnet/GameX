@@ -12,7 +12,11 @@
     "https://en.wikipedia.org/wiki/List_of_Ubisoft_games"
   ],
   "samples": [
-    "UbisoftFamily.Sample.json"
+    "UbisoftFamily.Sample.json",
+    "UbisoftFamily+1986-1999.Sample.json",
+    "UbisoftFamily+2000-2009.Sample.json",
+    "UbisoftFamily+2010-2019.Sample.json",
+    "UbisoftFamily+2020-present.Sample.json"
   ],
   "specs": [
     "UbisoftFamily+1986-1999.json",

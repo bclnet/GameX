@@ -9,7 +9,7 @@
   ],
   "url": "https://en.wikipedia.org/wiki/Creative_Assembly",
   "samples": [
-    "CreativeAssemblyFamily.Sample.json"
+    "SegaFamily+CreativeAssembly.Sample.json"
   ],
   "games": {
     "*": {

@@ -1,0 +1,867 @@
+﻿{
+  "id": "Sega+Atlus",
+  "name": "Atlus",
+  "studio": "Atlus",
+  "description": "Atlus games.",
+  "url": "https://en.wikipedia.org/wiki/Atlus",
+  "history": [
+    { "date": "1986-04-07", "event": "Founded as Atlus Co., Ltd." },
+    { "date": "2013-09-18", "event": "Sega acquires Index Corporation, including Atlus. The games stay Sega+Atlus" }
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Sega.SegaArchive, GameX.Sega"
+    },
+    "GingaDenshoGalaxyOdyssey": {
+      "name": "Ginga Denshō: Galaxy Odyssey",
+      "date": "1986-11-06"
+    },
+    "DigitalDevilStoryMegamiTensei": {
+      "name": "Digital Devil Story: Megami Tensei",
+      "url": "https://en.wikipedia.org/wiki/Digital_Devil_Story:_Megami_Tensei",
+      "date": "1987-01-01"
+    },
+    "GotchaTheSport": {
+      "name": "Gotcha! The Sport!",
+      "url": "https://en.wikipedia.org/wiki/Gotcha!_The_Sport!",
+      "date": "1987-01-01"
+    },
+    "TheKarateKid": {
+      "name": "The Karate Kid",
+      "url": "https://en.wikipedia.org/wiki/The_Karate_Kid_(video_game)",
+      "date": "1987-11-01"
+    },
+    "KingOfKings": {
+      "name": "King of Kings",
+      "url": "https://en.wikipedia.org/wiki/King_of_Kings_(1988_video_game)",
+      "date": "1988-01-01"
+    },
+    "NFL": {
+      "name": "NFL",
+      "url": "https://en.wikipedia.org/wiki/NFL_(video_game)",
+      "date": "1988-01-01"
+    },
+    "Xexyz": {
+      "name": "Xexyz",
+      "url": "https://en.wikipedia.org/wiki/Xexyz",
+      "date": "1988-01-01"
+    },
+    "TownAndCountrySurfDesignsWoodAndWaterRage": {
+      "name": "Town & Country Surf Designs: Wood & Water Rage",
+      "url": "https://en.wikipedia.org/wiki/Town_%26_Country_Surf_Designs:_Wood_%26_Water_Rage",
+      "date": "1988-02-01"
+    },
+    "ErikaToSatoruNoYumeBoken": {
+      "name": "Erika to Satoru no Yume Bōken",
+      "url": "https://en.wikipedia.org/wiki/Erika_to_Satoru_no_Yume_B%C5%8Dken",
+      "date": "1988-09-27"
+    },
+    "BonkSAdventure": {
+      "name": "Bonk's Adventure",
+      "url": "https://en.wikipedia.org/wiki/Bonk%27s_Adventure",
+      "date": "1989-01-01"
+    },
+    "FridayThe13th": {
+      "name": "Friday the 13th",
+      "url": "https://en.wikipedia.org/wiki/Friday_the_13th_(NES_video_game)",
+      "date": "1989-02-01"
+    },
+    "DungeonExplorer": {
+      "name": "Dungeon Explorer",
+      "url": "https://en.wikipedia.org/wiki/Dungeon_Explorer_(1989_video_game)",
+      "date": "1989-03-04"
+    },
+    "Kwirk": {
+      "name": "Kwirk",
+      "url": "https://en.wikipedia.org/wiki/Kwirk",
+      "date": "1989-11-24"
+    },
+    "BattleFleet": {
+      "name": "Battle Fleet",
+      "date": "1990-01-01"
+    },
+    "JanteiMonogatari": {
+      "name": "Jantei Monogatari",
+      "url": "https://en.wikipedia.org/wiki/Jantei_Story",
+      "date": "1990-01-01"
+    },
+    "DigitalDevilStoryMegamiTenseiII": {
+      "name": "Digital Devil Story: Megami Tensei II",
+      "url": "https://en.wikipedia.org/wiki/Digital_Devil_Story:_Megami_Tensei_II",
+      "date": "1990-04-06"
+    },
+    "CosmoTank": {
+      "name": "Cosmo Tank",
+      "url": "https://en.wikipedia.org/wiki/Cosmo_Tank",
+      "date": "1990-07-08"
+    },
+    "PuzzleBoys": {
+      "name": "Puzzle Boys",
+      "date": "1990-08-01"
+    },
+    "LegendaryAxeII": {
+      "name": "Legendary Axe II",
+      "url": "https://en.wikipedia.org/wiki/Legendary_Axe_II",
+      "date": "1990-09-07"
+    },
+    "PocketStadium": {
+      "name": "Pocket Stadium",
+      "date": "1990-12-01"
+    },
+    "SpudSAdventure": {
+      "name": "Spud's Adventure",
+      "url": "https://en.wikipedia.org/wiki/Spud%27s_Adventure",
+      "date": "1991-01-25"
+    },
+    "JanteiMonogatari2": {
+      "name": "Jantei Monogatari",
+      "date": "1991-03-29"
+    },
+    "QuizMarugotoTheWorld": {
+      "name": "Quiz Marugoto The World",
+      "date": "1991-04-01"
+    },
+    "RockinKats": {
+      "name": "Rockin' Kats",
+      "url": "https://en.wikipedia.org/wiki/Rockin%27_Kats",
+      "date": "1991-04-05"
+    },
+    "AmazingTater": {
+      "name": "Amazing Tater",
+      "url": "https://en.wikipedia.org/wiki/Amazing_Tater",
+      "date": "1991-08-02"
+    },
+    "SomerAssault": {
+      "name": "Somer Assault",
+      "url": "https://en.wikipedia.org/wiki/Somer_Assault",
+      "date": "1991-10-04"
+    },
+    "WackyRaces": {
+      "name": "Wacky Races",
+      "url": "https://en.wikipedia.org/wiki/Wacky_Races_(1991_video_game)",
+      "date": "1991-12-25"
+    },
+    "JanteiMonogatari2UchuuTanteiDeiban": {
+      "name": "Jantei Monogatari 2: Uchuu Tantei Deiban",
+      "date": "1992-02-28"
+    },
+    "QuizMarugotoTheWorldII": {
+      "name": "Quiz Marugoto The World II",
+      "date": "1992-03-27"
+    },
+    "BlaZeon": {
+      "name": "BlaZeon",
+      "url": "https://en.wikipedia.org/wiki/BlaZeon",
+      "date": "1992-07-24"
+    },
+    "ArmoredPoliceMetalJack": {
+      "name": "Armored Police Metal Jack",
+      "url": "https://en.wikipedia.org/wiki/Armored_Police_Metal_Jack",
+      "date": "1992-07-31"
+    },
+    "ShinMegamiTensei": {
+      "name": "Shin Megami Tensei",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei_(video_game)",
+      "date": "1992-10-30"
+    },
+    "Widget": {
+      "name": "Widget",
+      "url": "https://en.wikipedia.org/wiki/Widget_(video_game)",
+      "date": "1992-11-01"
+    },
+    "OhMyGod": {
+      "name": "Oh My God!",
+      "date": "1993-01-01"
+    },
+    "PowerInstinct": {
+      "name": "Power Instinct",
+      "url": "https://en.wikipedia.org/wiki/Power_Instinct",
+      "date": "1993-01-01"
+    },
+    "SuperWidget": {
+      "name": "Super Widget",
+      "url": "https://en.wikipedia.org/wiki/Super_Widget",
+      "date": "1993-09-01"
+    },
+    "MajinTensei": {
+      "name": "Majin Tensei",
+      "url": "https://en.wikipedia.org/wiki/Majin_Tensei",
+      "date": "1994-01-28"
+    },
+    "ShinMegamiTenseiII": {
+      "name": "Shin Megami Tensei II",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei_II",
+      "date": "1994-03-18"
+    },
+    "ShinMegamiTenseiIf": {
+      "name": "Shin Megami Tensei if...",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei_if...",
+      "date": "1994-10-28"
+    },
+    "PrintClub": {
+      "name": "Print Club",
+      "url": "https://en.wikipedia.org/wiki/Print_Club",
+      "date": "1995-02-01"
+    },
+    "MajinTenseiIISpiralNemesis": {
+      "name": "Majin Tensei II: Spiral Nemesis",
+      "url": "https://en.wikipedia.org/wiki/Majin_Tensei_II:_Spiral_Nemesis",
+      "date": "1995-02-19"
+    },
+    "JackBros": {
+      "name": "Jack Bros.",
+      "url": "https://en.wikipedia.org/wiki/Jack_Bros.",
+      "date": "1995-09-29"
+    },
+    "SeijuuMadenBeastsAndBlades": {
+      "name": "Seijuu Maden: Beasts & Blades",
+      "date": "1995-12-15"
+    },
+    "TetsudoO96IkuzeOkubanChoja": {
+      "name": "Tetsudō O '96: Ikuze Okuban Chōja",
+      "date": "1995-12-15"
+    },
+    "ShinMegamiTenseiDevilSummoner": {
+      "name": "Shin Megami Tensei: Devil Summoner",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei:_Devil_Summoner",
+      "date": "1995-12-25"
+    },
+    "RevelationsPersona": {
+      "name": "Revelations: Persona",
+      "url": "https://en.wikipedia.org/wiki/Revelations:_Persona",
+      "date": "1996-09-20"
+    },
+    "PurikuraDaisakusen": {
+      "name": "Purikura Daisakusen",
+      "url": "https://en.wikipedia.org/wiki/Purikura_Daisakusen",
+      "date": "1996-10-01"
+    },
+    "DigiCroDigitalNumberCrossword": {
+      "name": "DigiCro: Digital Number Crossword",
+      "date": "1996-11-01"
+    },
+    "SengokuBlade": {
+      "name": "Sengoku Blade",
+      "url": "https://en.wikipedia.org/wiki/Sengoku_Blade",
+      "date": "1996-11-22"
+    },
+    "GitenMegamiTenseiTokyoMokushiroku": {
+      "name": "Giten Megami Tensei: Tokyo Mokushiroku",
+      "date": "1997-04-04"
+    },
+    "MinakataHakudoTojo": {
+      "name": "Minakata Hakudō Tōjō",
+      "date": "1997-08-07"
+    },
+    "NanpoHakudoTojo": {
+      "name": "Nanpō Hakudō Tōjō",
+      "date": "1997-08-07"
+    },
+    "TetsudoO2": {
+      "name": "Tetsudō O 2",
+      "date": "1997-09-25"
+    },
+    "PurikuraPocket": {
+      "name": "Purikura Pocket",
+      "date": "1997-10-17"
+    },
+    "PurikuraPocket2": {
+      "name": "Purikura Pocket 2",
+      "date": "1997-11-11"
+    },
+    "DevilSummonerSoulHackers": {
+      "name": "Devil Summoner: Soul Hackers",
+      "url": "https://en.wikipedia.org/wiki/Devil_Summoner:_Soul_Hackers",
+      "date": "1997-11-13"
+    },
+    "PrincessCrown": {
+      "name": "Princess Crown",
+      "url": "https://en.wikipedia.org/wiki/Princess_Crown",
+      "date": "1997-12-11"
+    },
+    "KartiaTheWordOfFate": {
+      "name": "Kartia: The Word of Fate",
+      "url": "https://en.wikipedia.org/wiki/Kartia:_The_Word_of_Fate",
+      "date": "1998-03-26"
+    },
+    "AdvanRacing": {
+      "name": "Advan Racing",
+      "url": "https://en.wikipedia.org/wiki/Advan_Racing",
+      "date": "1998-11-19"
+    },
+    "PurikuraPocket3": {
+      "name": "Purikura Pocket 3",
+      "date": "1998-12-18"
+    },
+    "Persona2InnocentSin": {
+      "name": "Persona 2: Innocent Sin",
+      "url": "https://en.wikipedia.org/wiki/Persona_2:_Innocent_Sin",
+      "date": "1999-06-24"
+    },
+    "Pokeler": {
+      "name": "Pokeler",
+      "date": "1999-10-28"
+    },
+    "MakenX": {
+      "name": "Maken X",
+      "url": "https://en.wikipedia.org/wiki/Maken_X",
+      "date": "1999-10-31"
+    },
+    "MekaPokeler": {
+      "name": "Meka Pokeler",
+      "date": "2000-04-20"
+    },
+    "PokelerDXBlack": {
+      "name": "Pokeler DX Black",
+      "date": "2000-04-20"
+    },
+    "PokelerDXPink": {
+      "name": "Pokeler DX Pink",
+      "date": "2000-04-20"
+    },
+    "SnoPokeler": {
+      "name": "Sno Pokeler",
+      "date": "2000-04-20"
+    },
+    "PrimalImage": {
+      "name": "Primal Image",
+      "date": "2000-04-27"
+    },
+    "Persona2EternalPunishment": {
+      "name": "Persona 2: Eternal Punishment",
+      "url": "https://en.wikipedia.org/wiki/Persona_2:_Eternal_Punishment",
+      "date": "2000-06-29"
+    },
+    "TanimuraHitoshiNoDonQuixoteGaIku": {
+      "name": "Tanimura Hitoshi no Don Quixote ga Iku",
+      "date": "2000-08-11"
+    },
+    "HappyHappyBoarders": {
+      "name": "Happy! Happy!! Boarders",
+      "date": "2000-12-14"
+    },
+    "HelloKittyNoOshaberiTown": {
+      "name": "Hello Kitty no Oshaberi Town",
+      "date": "2000-12-14"
+    },
+    "MakenShaoDemonSword": {
+      "name": "Maken Shao: Demon Sword",
+      "url": "https://en.wikipedia.org/wiki/Maken_Shao:_Demon_Sword",
+      "date": "2001-06-07"
+    },
+    "HelloKittyNoOshaberiABC": {
+      "name": "Hello Kitty no Oshaberi ABC",
+      "date": "2001-10-11"
+    },
+    "KumaNoPoohSanMoriNoNakamato123": {
+      "name": "Kuma no Pooh-san: Mori no Nakamato 123",
+      "date": "2001-11-15"
+    },
+    "MickeyToNakamatachiKazuasobiIroIro": {
+      "name": "Mickey to Nakamatachi: Kazuasobi Iro Iro",
+      "date": "2001-11-15"
+    },
+    "MyDisneyKitchen": {
+      "name": "My Disney Kitchen",
+      "url": "https://en.wikipedia.org/wiki/My_Disney_Kitchen",
+      "date": "2002-02-07"
+    },
+    "ShinMegamiTenseiDevilChildren": {
+      "name": "Shin Megami Tensei: Devil Children",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei:_Devil_Children",
+      "date": "2002-03-28"
+    },
+    "KidsStationPlarailTetsudoMonoshiriHyakka": {
+      "name": "Kids Station: Plarail Tetsudō Monoshiri Hyakka",
+      "date": "2002-11-14"
+    },
+    "KidsStationUgokuTomikaZukan": {
+      "name": "Kids Station: Ugoku Tomika Zukan",
+      "date": "2002-11-15"
+    },
+    "ShinMegamiTenseiNocturne": {
+      "name": "Shin Megami Tensei: Nocturne",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei:_Nocturne",
+      "date": "2003-02-20"
+    },
+    "Casino": {
+      "name": "Casino",
+      "date": "2004-02-26"
+    },
+    "ShinMegamiTenseiDigitalDevilSaga": {
+      "name": "Shin Megami Tensei: Digital Devil Saga",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei:_Digital_Devil_Saga",
+      "date": "2004-07-15"
+    },
+    "BattleBDaman": {
+      "name": "Battle B-Daman",
+      "url": "https://en.wikipedia.org/wiki/Battle_B-Daman",
+      "date": "2004-08-05"
+    },
+    "ShinMegamiTensei20XX": {
+      "name": "Shin Megami Tensei: 20XX",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei:_20XX",
+      "date": "2004-08-26"
+    },
+    "NewJinseiGame": {
+      "name": "New Jinsei Game",
+      "date": "2004-12-02"
+    },
+    "JackSKuesuToAkumaOTasukeTai": {
+      "name": "Jack's Kuesu to Akuma o Tasuke Tai",
+      "date": "2004-12-16"
+    },
+    "ShinMegamiTenseiDigitalDevilSaga2": {
+      "name": "Shin Megami Tensei: Digital Devil Saga 2",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei:_Digital_Devil_Saga_2",
+      "date": "2005-01-27"
+    },
+    "TraumaCenterUnderTheKnife": {
+      "name": "Trauma Center: Under the Knife",
+      "url": "https://en.wikipedia.org/wiki/Trauma_Center:_Under_the_Knife",
+      "date": "2005-06-16"
+    },
+    "BattleBDamanFireSpirits": {
+      "name": "Battle B-Daman: Fire Spirits!",
+      "url": "https://en.wikipedia.org/wiki/Battle_B-Daman:_Fire_Spirits!",
+      "date": "2005-08-05"
+    },
+    "MiraclePanzoNanatsuNoHoshiNoUchuKaizoku": {
+      "name": "Miracle! Panzō: Nanatsu no Hoshi no Uchū Kaizoku",
+      "date": "2005-11-03"
+    },
+    "DevilSummonerRaidouKuzunohaVsTheSoullessArmy": {
+      "name": "Devil Summoner: Raidou Kuzunoha vs. the Soulless Army",
+      "url": "https://en.wikipedia.org/wiki/Devil_Summoner:_Raidou_Kuzunoha_vs._the_Soulless_Army",
+      "date": "2006-03-02"
+    },
+    "Persona3": {
+      "name": "Persona 3",
+      "url": "https://en.wikipedia.org/wiki/Persona_3",
+      "date": "2006-07-13"
+    },
+    "StellaDeusTheSpiritOfDarkness": {
+      "name": "Stella Deus: The Spirit of Darkness",
+      "url": "https://en.wikipedia.org/wiki/Stella_Deus:_The_Gate_of_Eternity",
+      "date": "2006-09-19"
+    },
+    "TraumaCenterSecondOpinion": {
+      "name": "Trauma Center: Second Opinion",
+      "url": "https://en.wikipedia.org/wiki/Trauma_Center:_Second_Opinion",
+      "date": "2006-11-19"
+    },
+    "MegamiIbunrokuPersonaIkuNoToHen": {
+      "name": "Megami Ibunroku Persona: Ikū no Tō-hen",
+      "url": "https://en.wikipedia.org/wiki/Megami_Ibunroku_Persona:_Ik%C5%AB_no_T%C5%8D-hen",
+      "date": "2006-12-01"
+    },
+    "GrowlanserAlternative": {
+      "name": "Growlanser Alternative",
+      "date": "2007-01-17"
+    },
+    "EtrianOdyssey": {
+      "name": "Etrian Odyssey",
+      "url": "https://en.wikipedia.org/wiki/Etrian_Odyssey_(video_game)",
+      "date": "2007-01-18"
+    },
+    "ShinMegamiTenseiTokyoRequiem": {
+      "name": "Shin Megami Tensei: Tokyo Requiem",
+      "date": "2007-04-02"
+    },
+    "Persona3FES": {
+      "name": "Persona 3 FES",
+      "url": "https://en.wikipedia.org/wiki/Persona_3_FES",
+      "date": "2007-04-19"
+    },
+    "MegamiTenseiQIXPersona3": {
+      "name": "Megami Tensei QIX: Persona 3",
+      "date": "2007-04-27"
+    },
+    "MegamiTenseiChainingSoulPersona3": {
+      "name": "Megami Tensei Chaining Soul: Persona 3",
+      "date": "2007-05-14"
+    },
+    "ShinMegamiTenseiDevilColosseum20XX": {
+      "name": "Shin Megami Tensei: Devil Colosseum 20XX",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei:_Devil_Colosseum_20XX",
+      "date": "2007-05-28"
+    },
+    "DevilSummonerSoulHackersIntruders": {
+      "name": "Devil Summoner: Soul Hackers Intruders",
+      "date": "2007-08-30"
+    },
+    "MegamiTenseiGaidenLastBibleNewTestament": {
+      "name": "Megami Tensei Gaiden: Last Bible New Testament",
+      "date": "2007-09-10"
+    },
+    "AegisTheFirstMission": {
+      "name": "Aegis: The First Mission",
+      "url": "https://en.wikipedia.org/wiki/Aegis:_The_First_Mission",
+      "date": "2007-10-29"
+    },
+    "TraumaCenterNewBlood": {
+      "name": "Trauma Center: New Blood",
+      "url": "https://en.wikipedia.org/wiki/Trauma_Center:_New_Blood",
+      "date": "2007-11-20"
+    },
+    "Persona3em": {
+      "name": "Persona 3em",
+      "date": "2007-11-26"
+    },
+    "PokoPokoTonkacchin": {
+      "name": "PokoPoko Tonkacchin",
+      "date": "2008-01-01"
+    },
+    "EtrianOdysseyIIHeroesOfLagaard": {
+      "name": "Etrian Odyssey II: Heroes of Lagaard",
+      "url": "https://en.wikipedia.org/wiki/Etrian_Odyssey_II:_Heroes_of_Lagaard",
+      "date": "2008-02-21"
+    },
+    "TraumaCenterUnderTheKnife2": {
+      "name": "Trauma Center: Under the Knife 2",
+      "url": "https://en.wikipedia.org/wiki/Trauma_Center:_Under_the_Knife_2",
+      "date": "2008-07-02"
+    },
+    "Persona4": {
+      "name": "Persona 4",
+      "url": "https://en.wikipedia.org/wiki/Persona_4",
+      "date": "2008-07-10"
+    },
+    "MegamiTenseiGaidenLastBibleNewTestamentII": {
+      "name": "Megami Tensei Gaiden: Last Bible New Testament II",
+      "date": "2008-08-18"
+    },
+    "DevilSummoner2RaidouKuzunohaVsKingAbaddon": {
+      "name": "Devil Summoner 2: Raidou Kuzunoha vs. King Abaddon",
+      "url": "https://en.wikipedia.org/wiki/Devil_Summoner_2:_Raidou_Kuzunoha_vs._King_Abaddon",
+      "date": "2008-10-23"
+    },
+    "ShinMegamiTenseiIIINocturneManiaxChronicleEdition": {
+      "name": "Shin Megami Tensei III: Nocturne Maniax Chronicle Edition",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei_III:_Nocturne",
+      "date": "2008-10-23"
+    },
+    "ShinMegamiTenseiDevilSurvivor": {
+      "name": "Shin Megami Tensei: Devil Survivor",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei:_Devil_Survivor",
+      "date": "2009-01-15"
+    },
+    "PersonaMobileOnline": {
+      "name": "Persona Mobile Online",
+      "date": "2009-03-16"
+    },
+    "SparkleSnapshots": {
+      "name": "Sparkle Snapshots",
+      "url": "https://en.wikipedia.org/wiki/Sparkle_Snapshots",
+      "date": "2009-04-22"
+    },
+    "GokujoMechaMoteIinchoKurumoteGaruzuKontesuto": {
+      "name": "Gokujō!! Mecha Mote Iinchō Kurumote Gāruzu Kontesuto!",
+      "date": "2009-07-15"
+    },
+    "ShinMegamiTenseiStrangeJourney": {
+      "name": "Shin Megami Tensei: Strange Journey",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei:_Strange_Journey",
+      "date": "2009-10-08"
+    },
+    "Persona3Portable": {
+      "name": "Persona 3 Portable",
+      "url": "https://en.wikipedia.org/wiki/Persona_3_Portable",
+      "date": "2009-11-01",
+      "files": {
+        "key": [
+          "Steam:1809700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1809700"
+        ]
+      }
+    },
+    "EtrianOdysseyIIITheDrownedCity": {
+      "name": "Etrian Odyssey III: The Drowned City",
+      "url": "https://en.wikipedia.org/wiki/Etrian_Odyssey_III:_The_Drowned_City",
+      "date": "2010-04-01"
+    },
+    "TokyoMonoHaraShiKarasuNoMoriGakuenKitan": {
+      "name": "Tokyo Mono Hara Shi: Karasu no Mori Gakuen Kitan",
+      "url": "https://en.wikipedia.org/wiki/Tokyo_Mono_Hara_Shi:_Karasu_no_Mori_Gakuen_Kitan",
+      "date": "2010-04-22"
+    },
+    "TraumaTeam": {
+      "name": "Trauma Team",
+      "url": "https://en.wikipedia.org/wiki/Trauma_Team",
+      "date": "2010-05-18"
+    },
+    "MegamiTenseiGaidenLastBibleNewTestamentIII": {
+      "name": "Megami Tensei Gaiden: Last Bible New Testament III",
+      "date": "2010-09-17"
+    },
+    "InazumaElevenBakunetsuSoccerBattle": {
+      "name": "Inazuma Eleven Bakunetsu Soccer Battle",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven",
+      "date": "2010-09-30"
+    },
+    "RadiantHistoria": {
+      "name": "Radiant Historia",
+      "url": "https://en.wikipedia.org/wiki/Radiant_Historia",
+      "date": "2010-11-03"
+    },
+    "ShinMegamiTenseiDevilHunterZero": {
+      "name": "Shin Megami Tensei: Devil Hunter Zero",
+      "date": "2011-01-21"
+    },
+    "Catherine": {
+      "name": "Catherine",
+      "url": "https://en.wikipedia.org/wiki/Catherine_(video_game)",
+      "date": "2011-02-17"
+    },
+    "NoraToTokiNoKoboKiriNoMoriNoMajo": {
+      "name": "Nora to Toki no Kōbō: Kiri no Mori no Majo",
+      "date": "2011-07-21"
+    },
+    "ShinMegamiTenseiDevilSurvivor2": {
+      "name": "Shin Megami Tensei: Devil Survivor 2",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei:_Devil_Survivor_2",
+      "date": "2011-07-28"
+    },
+    "ShinMegamiTenseiDevilSurvivorOverclocked": {
+      "name": "Shin Megami Tensei: Devil Survivor Overclocked",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei:_Devil_Survivor_Overclocked",
+      "date": "2011-08-23"
+    },
+    "InazumaElevenGOBattleStadium": {
+      "name": "Inazuma Eleven GO Battle Stadium",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven_GO",
+      "date": "2011-12-21"
+    },
+    "SparkleSnapshots3D": {
+      "name": "Sparkle Snapshots 3D",
+      "url": "https://en.wikipedia.org/wiki/Sparkle_Snapshots_3D",
+      "date": "2011-12-27"
+    },
+    "Persona4Arena": {
+      "name": "Persona 4 Arena",
+      "url": "https://en.wikipedia.org/wiki/Persona_4_Arena",
+      "date": "2012-03-01"
+    },
+    "Persona4Golden": {
+      "name": "Persona 4 Golden",
+      "url": "https://en.wikipedia.org/wiki/Persona_4_Golden",
+      "date": "2012-06-14",
+      "files": {
+        "key": [
+          "Steam:1113000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1113000"
+        ]
+      }
+    },
+    "EtrianOdysseyIV": {
+      "name": "Etrian Odyssey IV",
+      "url": "https://en.wikipedia.org/wiki/Etrian_Odyssey_IV",
+      "date": "2012-07-05"
+    },
+    "ShinMegamiTenseiIV": {
+      "name": "Shin Megami Tensei IV",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei_IV",
+      "date": "2013-05-23"
+    },
+    "EtrianOdysseyUntoldTheMillenniumGirl": {
+      "name": "Etrian Odyssey Untold: The Millennium Girl",
+      "url": "https://en.wikipedia.org/wiki/Etrian_Odyssey_Untold:_The_Millennium_Girl",
+      "date": "2013-06-27"
+    },
+    "Persona4ArenaUltimax": {
+      "name": "Persona 4 Arena Ultimax",
+      "url": "https://en.wikipedia.org/wiki/Persona_4_Arena_Ultimax",
+      "date": "2013-11-28",
+      "files": {
+        "key": [
+          "Steam:1602010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1602010"
+        ]
+      }
+    },
+    "PersonaQShadowOfTheLabyrinth": {
+      "name": "Persona Q: Shadow of the Labyrinth",
+      "url": "https://en.wikipedia.org/wiki/Persona_Q:_Shadow_of_the_Labyrinth",
+      "date": "2014-06-05"
+    },
+    "EtrianOdyssey2UntoldTheFafnirKnight": {
+      "name": "Etrian Odyssey 2 Untold: The Fafnir Knight",
+      "url": "https://en.wikipedia.org/wiki/Etrian_Odyssey_2_Untold:_The_Fafnir_Knight",
+      "date": "2014-11-27"
+    },
+    "DevilSurvivor2RecordBreaker": {
+      "name": "Devil Survivor 2: Record Breaker",
+      "url": "https://en.wikipedia.org/wiki/Devil_Survivor_2:_Record_Breaker",
+      "date": "2015-01-29"
+    },
+    "Persona4DancingAllNight": {
+      "name": "Persona 4: Dancing All Night",
+      "url": "https://en.wikipedia.org/wiki/Persona_4:_Dancing_All_Night",
+      "date": "2015-06-25"
+    },
+    "TokyoMirageSessionsFE": {
+      "name": "Tokyo Mirage Sessions ♯FE",
+      "url": "https://en.wikipedia.org/wiki/Tokyo_Mirage_Sessions_%E2%99%AFFE",
+      "date": "2015-12-26"
+    },
+    "ShinMegamiTenseiIVApocalypse": {
+      "name": "Shin Megami Tensei IV: Apocalypse",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei_IV:_Apocalypse",
+      "date": "2016-02-10"
+    },
+    "EtrianOdysseyV": {
+      "name": "Etrian Odyssey V",
+      "url": "https://en.wikipedia.org/wiki/Etrian_Odyssey_V",
+      "date": "2016-08-04"
+    },
+    "Persona5": {
+      "name": "Persona 5",
+      "url": "https://en.wikipedia.org/wiki/Persona_5",
+      "date": "2016-09-15"
+    },
+    "RadiantHistoriaPerfectChronology": {
+      "name": "Radiant Historia: Perfect Chronology",
+      "url": "https://en.wikipedia.org/wiki/Radiant_Historia:_Perfect_Chronology",
+      "date": "2017-06-29"
+    },
+    "EtrianMysteryDungeon2": {
+      "name": "Etrian Mystery Dungeon 2",
+      "url": "https://en.wikipedia.org/wiki/Etrian_Mystery_Dungeon_2",
+      "date": "2017-08-31"
+    },
+    "ShinMegamiTenseiStrangeJourneyRedux": {
+      "name": "Shin Megami Tensei: Strange Journey Redux",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei:_Strange_Journey_Redux",
+      "date": "2017-10-26"
+    },
+    "Persona3DancingInMoonlight": {
+      "name": "Persona 3: Dancing in Moonlight",
+      "url": "https://en.wikipedia.org/wiki/Persona_3:_Dancing_in_Moonlight",
+      "date": "2018-05-24"
+    },
+    "EtrianOdysseyNexus": {
+      "name": "Etrian Odyssey Nexus",
+      "url": "https://en.wikipedia.org/wiki/Etrian_Odyssey_Nexus",
+      "date": "2018-08-02"
+    },
+    "PersonaQ2NewCinemaLabyrinth": {
+      "name": "Persona Q2: New Cinema Labyrinth",
+      "url": "https://en.wikipedia.org/wiki/Persona_Q2:_New_Cinema_Labyrinth",
+      "date": "2018-11-29"
+    },
+    "CatherineFullBody": {
+      "name": "Catherine: Full Body",
+      "url": "https://en.wikipedia.org/wiki/Catherine:_Full_Body",
+      "date": "2019-02-14"
+    },
+    "Persona5Royal": {
+      "name": "Persona 5 Royal",
+      "url": "https://en.wikipedia.org/wiki/Persona_5_Royal",
+      "date": "2019-10-31",
+      "files": {
+        "key": [
+          "Steam:1687950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1687950"
+        ]
+      }
+    },
+    "TokyoMirageSessionsFEEncore": {
+      "name": "Tokyo Mirage Sessions ♯FE Encore",
+      "url": "https://en.wikipedia.org/wiki/Tokyo_Mirage_Sessions_%E2%99%AFFE_Encore",
+      "date": "2020-01-17"
+    },
+    "Persona5Strikers": {
+      "name": "Persona 5 Strikers",
+      "url": "https://en.wikipedia.org/wiki/Persona_5_Strikers",
+      "date": "2020-02-20",
+      "files": {
+        "key": [
+          "Steam:1382330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1382330"
+        ]
+      }
+    },
+    "ShinMegamiTenseiV": {
+      "name": "Shin Megami Tensei V",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei_V",
+      "date": "2021-11-11"
+    },
+    "SoulHackers2": {
+      "name": "Soul Hackers 2",
+      "url": "https://en.wikipedia.org/wiki/Soul_Hackers_2",
+      "date": "2022-08-25",
+      "files": {
+        "key": [
+          "Steam:1777620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1777620"
+        ]
+      }
+    },
+    "Persona5Tactica": {
+      "name": "Persona 5 Tactica",
+      "url": "https://en.wikipedia.org/wiki/Persona_5_Tactica",
+      "date": "2023-11-17",
+      "files": {
+        "key": [
+          "Steam:2254740",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2254740"
+        ]
+      }
+    },
+    "Persona3Reload": {
+      "name": "Persona 3 Reload",
+      "url": "https://en.wikipedia.org/wiki/Persona_3_Reload",
+      "date": "2024-02-02",
+      "files": {
+        "key": [
+          "Steam:2161700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2161700"
+        ]
+      }
+    },
+    "ShinMegamiTenseiVVengeance": {
+      "name": "Shin Megami Tensei V: Vengeance",
+      "url": "https://en.wikipedia.org/wiki/Shin_Megami_Tensei_V:_Vengeance",
+      "date": "2024-06-14",
+      "files": {
+        "key": [
+          "Steam:1875830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1875830"
+        ]
+      }
+    },
+    "MetaphorReFantazio": {
+      "name": "Metaphor: ReFantazio",
+      "url": "https://en.wikipedia.org/wiki/Metaphor:_ReFantazio",
+      "date": "2024-10-11",
+      "files": {
+        "key": [
+          "Steam:2679460",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2679460"
+        ]
+      }
+    },
+    "RaidouRemasteredTheMysteryOfTheSoullessArmy": {
+      "name": "Raidou Remastered: The Mystery of the Soulless Army",
+      "url": "https://en.wikipedia.org/wiki/Raidou_Remastered:_The_Mystery_of_the_Soulless_Army",
+      "date": "2025-06-19",
+      "files": {
+        "key": [
+          "Steam:2288350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2288350"
+        ]
+      }
+    },
+    "Persona4Revival": {
+      "name": "Persona 4 Revival",
+      "url": "https://en.wikipedia.org/wiki/Persona_4_Revival",
+      "date": "2027-02-18",
+      "files": {
+        "key": [
+          "Steam:2963950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2963950"
+        ]
+      }
+    }
+  }
+}

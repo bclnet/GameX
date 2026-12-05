@@ -1,0 +1,598 @@
+﻿{
+  "1941:CA": {
+    "name": "1941: Counter Attack",
+    "files": []
+  },
+  "1942": {
+    "name": "1942",
+    "files": []
+  },
+  "1942:FS": {
+    "name": "1942: First Strike",
+    "files": []
+  },
+  "1942:JS": {
+    "name": "1942: Joint Strike",
+    "files": []
+  },
+  "1943:TBoM": {
+    "name": "1943: The Battle of Midway",
+    "files": []
+  },
+  "1944:TLM": {
+    "name": "1944: The Loop Master",
+    "files": []
+  },
+  "19XX:TWAD": {
+    "name": "19XX: The War Against Destiny",
+    "files": []
+  },
+  "AAI:ME": {
+    "name": "Ace Attorney Investigations: Miles Edgeworth",
+    "files": []
+  },
+  "AQ:CW": {
+    "name": "Adventure Quiz: Capcom World",
+    "files": []
+  },
+  "AQ:CW2": {
+    "name": "Adventure Quiz: Capcom World 2",
+    "files": []
+  },
+  "AQ2:H": {
+    "name": "Adventure Quiz 2: Hatena? no Daibouken",
+    "files": []
+  },
+  "AITMK": {
+    "name": "Adventures in the Magic Kingdom",
+    "files": []
+  },
+  "AoB": {
+    "name": "Age of Booty",
+    "files": []
+  },
+  "Airborne": {
+    "name": "Airborne",
+    "files": []
+  },
+  "AVP": {
+    "name": "Alien vs. Predator",
+    "files": []
+  },
+  "AJ:AA": {
+    "name": "Apollo Justice: Ace Attorney",
+    "files": []
+  },
+  "AYSTa5G": {
+    "name": "Are You Smarter Than a 5th Grader? 2009 Edition",
+    "files": []
+  },
+  "ArmoredWarriors": {
+    "name": "Armored Warriors",
+    "files": []
+  },
+  "AANM:IT": {
+    "name": "Arthur & Astrot NazoMakaimura: Incredible Toons",
+    "files": []
+  },
+  "ANJ2:TASR": {
+    "name": "Ashita no Joe 2: The Anime Super Remix",
+    "files": []
+  },
+  "AsuraWrath": {
+    "name": "Asura's Wrath",
+    "files": []
+  },
+  "Ataxx": {
+    "name": "Ataxx",
+    "files": []
+  },
+  "AM": {
+    "name": "Auto Modellista",
+    "files": []
+  },
+  "Avengers": {
+    "name": "Avengers",
+    "files": []
+  },
+  "BattleCircuit": {
+    "name": "Battle Circuit",
+    "files": []
+  },
+  "BD:FoV": {
+    "name": "Beat Down: Fists of Vengeance",
+    "files": []
+  },
+  "BigBangBar": {
+    "name": "Big Bang Bar",
+    "files": []
+  },
+  "RE7:BH": {
+    "name": "Resident Evil 7: Biohazard",
+    "files": []
+  },
+  "RE:CV": {
+    "name": "Resident Evil - Code: Veronica",
+    "files": []
+  },
+  "BC:1980": {
+    "name": "Bionic Commando (1980)",
+    "files": []
+  },
+  "BC": {
+    "name": "Bionic Commando",
+    "files": []
+  },
+  "BC:R": {
+    "name": "Bionic Commando Rearmed",
+    "files": []
+  },
+  "BC:R2": {
+    "name": "Bionic Commando Rearmed 2",
+    "files": []
+  },
+  "BlackTiger": {
+    "name": "Black Tiger",
+    "files": []
+  },
+  "BlockBlock": {
+    "name": "Block Block",
+    "files": []
+  },
+  "BlackCommand": {
+    "name": "Black Command",
+    "files": []
+  },
+  "Bombastic": {
+    "name": "Bombastic",
+    "files": []
+  },
+  "BombLink": {
+    "name": "BombLink",
+    "files": []
+  },
+  "Bonkers": {
+    "name": "Bonkers",
+    "files": []
+  },
+  "Bounty Hunter Sara": {
+    "name": "Bounty Hunter Sara: Holy Mountain no Teiou",
+    "files": []
+  },
+  "BreakShot": {
+    "name": "BreakShot",
+    "files": []
+  },
+  "BoF": {
+    "name": "Breath of Fire",
+    "files": []
+  },
+  "BoF2": {
+    "name": "Breath of Fire II",
+    "files": []
+  },
+  "BoF3": {
+    "name": "Breath of Fire III",
+    "files": []
+  },
+  "BoF4": {
+    "name": "Breath of Fire IV",
+    "files": []
+  },
+  "BoF6": {
+    "name": "Breath of Fire 6",
+    "files": []
+  },
+  "BoF:DQ": {
+    "name": "Breath of Fire: Dragon Quarter",
+    "files": []
+  },
+  "BusterBros": {
+    "name": "Buster Bros.",
+    "files": []
+  },
+  "BusterBros:C": {
+    "name": "Buster Bros. Collection",
+    "files": []
+  },
+  "Cabal": {
+    "name": "Cabal",
+    "files": []
+  },
+  "Cadillacs+Dinosaurs": {
+    "name": "Cadillacs and Dinosaurs",
+    "files": []
+  },
+  "CannonSpike": {
+    "name": "Cannon Spike",
+    "files": []
+  },
+  "CAS2": {
+    "name": "Capcom Arcade 2nd Stadium",
+    "files": []
+  },
+  "CAC": {
+    "name": "Capcom Arcade Cabinet",
+    "files": []
+  },
+  "CAH2": {
+    "name": "Capcom Arcade Hits Volume 2",
+    "files": []
+  },
+  "Baseball:SGO": {
+    "name": "Capcom Baseball - Suketto Gaijin Oo-Abare",
+    "files": []
+  },
+  "BEUB": {
+    "name": "Capcom Beat 'Em Up Bundle",
+    "files": []
+  },
+  "Bowling": {
+    "name": "Capcom Bowling",
+    "files": []
+  },
+  "Classics": {
+    "name": "Capcom Classics Collection",
+    "files": []
+  },
+  "Classics:RL": {
+    "name": "Capcom Classics Collection Reloaded",
+    "files": []
+  },
+  "Classics:RM": {
+    "name": "Capcom Classics Collection Remixed",
+    "files": []
+  },
+  "Classics:V2": {
+    "name": "Capcom Classics Collection Vol. 2",
+    "files": []
+  },
+  "Classics:MM": {
+    "name": "Capcom Classics Mini-Mix",
+    "files": []
+  },
+  "FightingEvolution": {
+    "name": "Capcom Fighting Evolution",
+    "files": []
+  },
+  "Gen1": {
+    "name": "Capcom Generation 1",
+    "files": []
+  },
+  "Gen2": {
+    "name": "Capcom Generation 2",
+    "files": []
+  },
+  "Gen3": {
+    "name": "Capcom Generation 3",
+    "files": []
+  },
+  "Gen4": {
+    "name": "Capcom Generation 4",
+    "files": []
+  },
+  "Gen5": {
+    "name": "Capcom Generation 5",
+    "files": []
+  },
+  "Golf": {
+    "name": "Capcom Golf",
+    "files": []
+  },
+  "Quiz:T": {
+    "name": "Capcom no Quiz: Tonosama no Yabou",
+    "files": []
+  },
+  "Puzzle:World": {
+    "name": "Capcom Puzzle World",
+    "files": []
+  },
+  "Quiz:H": {
+    "name": "Capcom Quiz: Hatena? no Daibouken",
+    "files": []
+  },
+  "SportsClub": {
+    "name": "Capcom Sports Club",
+    "files": []
+  },
+  "TaisenFanDisk": {
+    "name": "Capcom Taisen Fan Disc",
+    "files": []
+  },
+  "VS2": {
+    "name": "Capcom vs. SNK 2: Mark of the Millennium",
+    "files": []
+  },
+  "VS": {
+    "name": "Capcom vs. SNK: Millennium Fight 2000",
+    "files": []
+  },
+  "Football:MVP": {
+    "name": "Capcom's MVP Football",
+    "files": []
+  },
+  "Soccer:Shootout": {
+    "name": "Capcom's Soccer Shootout",
+    "files": []
+  },
+  "CaptainCommando": {
+    "name": "Captain Commando",
+    "files": []
+  },
+  "CarrierAirWing": {
+    "name": "Carrier Air Wing",
+    "files": []
+  },
+  "CashCab": {
+    "name": "Cash Cab",
+    "files": []
+  },
+  "Catan": {
+    "name": "Catan",
+    "files": []
+  },
+  "ChaosLegion": {
+    "name": "Chaos Legion",
+    "files": []
+  },
+  "CTHCC": {
+    "name": "Cherry Tree High Comedy Club",
+    "files": []
+  },
+  "CnD:RR": {
+    "name": "Chip 'n Dale Rescue Rangers",
+    "files": []
+  },
+  "CnD:RR2": {
+    "name": "Chip 'n Dale Rescue Rangers 2",
+    "files": []
+  },
+  "Choko": {
+    "name": "Choko",
+    "files": []
+  },
+  "CT3": {
+    "name": "Clock Tower 3",
+    "files": []
+  },
+  "CN:V": {
+    "name": "Code Name: Viper",
+    "files": []
+  },
+  "Commando": {
+    "name": "Commando",
+    "files": []
+  },
+  "CrimsonTears": {
+    "name": "Crimson Tears",
+    "files": []
+  },
+  "CriticalBullet": {
+    "name": "Critical Bullet: 7th Target",
+    "files": []
+  },
+  "Cyberbots": {
+    "name": "Cyberbots: Full Metal Madness",
+    "files": []
+  },
+  "DS:TNW": {
+    "name": "Darkstalkers: The Night Warriors",
+    "files": []
+  },
+  "DS3": {
+    "name": "Darkstalkers 3",
+    "files": []
+  },
+  "DS:TCT": {
+    "name": "Darkstalkers Chronicle: The Chaos Tower",
+    "files": []
+  },
+  "DS:R": {
+    "name": "Darkstalkers Resurrection",
+    "files": []
+  },
+  "DV": {
+    "name": "Dark Void",
+    "files": []
+  },
+  "DV:Z": {
+    "name": "Dark Void Zero",
+    "files": []
+  },
+  "Darkwatch": {
+    "name": "Darkwatch",
+    "files": []
+  },
+  "DarkwingDuck": {
+    "name": "Darkwing Duck",
+    "files": []
+  },
+  "DeadPhoenix": {
+    "name": "Dead Phoenix (Canceled)",
+    "files": []
+  },
+  "DR": {
+    "name": "Dead Rising",
+    "files": []
+  },
+  "DR2": {
+    "name": "Dead Rising 2",
+    "files": []
+  },
+  "DR2:OtR": {
+    "name": "Dead Rising 2: Off the Record",
+    "files": []
+  },
+  "DR3": {
+    "name": "Dead Rising 3",
+    "files": []
+  },
+  "DR4": {
+    "name": "Dead Rising 4",
+    "files": []
+  },
+  "DR4:FBP": {
+    "name": "Dead Rising 4: Frank's Big Package",
+    "files": []
+  },
+  "DR:CTYD": {
+    "name": "Dead Rising: Chop Till You Drop",
+    "files": []
+  },
+  "DeepDown": {
+    "name": "Deep Down",
+    "files": []
+  },
+  "DemonsCrest": {
+    "name": "Demon's Crest",
+    "files": []
+  },
+  "Desperado": {
+    "name": "Desperado",
+    "files": []
+  },
+  "DOAE": {
+    "name": "Destiny of an Emperor",
+    "files": []
+  },
+  "DOAE2": {
+    "name": "Destiny of an Emperor II",
+    "files": []
+  },
+  "DmC": {
+    "name": "Devil May Cry",
+    "files": []
+  },
+  "DmC2": {
+    "name": "Devil May Cry 2",
+    "files": []
+  },
+  "DmC3:DA": {
+    "name": "Devil May Cry 3: Dante's Awakening",
+    "files": []
+  },
+  "DmC3:S": {
+    "name": "Devil May Cry 3: Special Edition",
+    "files": []
+  },
+  "DmC4": {
+    "name": "Devil May Cry 4",
+    "files": []
+  },
+  "DmC4:R": {
+    "name": "Devil May Cry 4: Refrain",
+    "files": []
+  },
+  "DmC4:S": {
+    "name": "Devil May Cry 4: Special Edition",
+    "files": []
+  },
+  "DmC5": {
+    "name": "Devil May Cry 5",
+    "files": []
+  },
+  "DmC5:S": {
+    "name": "Devil May Cry 5: Special Edition",
+    "files": []
+  },
+  "DmC:HD": {
+    "name": "Devil May Cry: HD Collection",
+    "files": []
+  },
+  "Dimahoo": {
+    "name": "Dimahoo",
+    "files": []
+  },
+  "DC": {
+    "name": "Dino Crisis",
+    "files": []
+  },
+  "DC2": {
+    "name": "Dino Crisis 2",
+    "files": []
+  },
+  "DC3": {
+    "name": "Dino Crisis 3",
+    "files": []
+  },
+  "DC:S": {
+    "name": "Dino Stalker",
+    "files": []
+  },
+  "Disney:A": {
+    "name": "Disney's Aladdin",
+    "files": []
+  },
+  "Disney:HaS": {
+    "name": "Disney's Hide and Sneak",
+    "files": []
+  },
+  "Disney:MM": {
+    "name": "Disney's Magical Mirror Starring Mickey Mouse",
+    "files": []
+  },
+  "Disney:MQ": {
+    "name": "Disney's Magical Quest Starring Mickey Mouse",
+    "files": []
+  },
+  "Disney:MQ2": {
+    "name": "Disney's Magical Quest 2 Starring Mickey and Minnie",
+    "files": []
+  },
+  "Disney:MQ3": {
+    "name": "Disney's Magical Quest 3 Starring Mickey & Donald",
+    "files": []
+  },
+  "DmC:X": {
+    "name": "DmC: Devil May Cry",
+    "files": []
+  },
+  "Dokaben": {
+    "name": "Dokaben",
+    "files": []
+  },
+  "Dokaben2": {
+    "name": "Dokaben II",
+    "files": []
+  },
+  "DD": {
+    "name": "Dragon's Dogma",
+    "files": []
+  },
+  "DD2": {
+    "name": "Dragon's Dogma II",
+    "files": []
+  },
+  "DT": {
+    "name": "DuckTales",
+    "files": []
+  },
+  "DT2": {
+    "name": "DuckTales 2",
+    "files": []
+  },
+  "DT:R": {
+    "name": "DuckTales: Remastered",
+    "files": []
+  },
+  "DND:C": {
+    "name": "Dungeons & Dragons Collection",
+    "files": []
+  },
+  "DnD:CoM": {
+    "name": "Dungeons & Dragons: Chronicles of Mystara",
+    "files": []
+  },
+  "DnD:ToD": {
+    "name": "Dungeons & Dragons: Tower of Doom",
+    "files": []
+  },
+  "Dustforce": {
+    "name": "Dustforce",
+    "files": []
+  },
+  "Dynasty Wars": {
+    "name": "Dynasty Wars",
+    "files": []
+  }
+}

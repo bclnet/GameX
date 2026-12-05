@@ -63,7 +63,9 @@
         "key": [
           "Steam:57300",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 57300",
-          "Local:Amnesia: The Dark Descent"
+          "Local:Amnesia: The Dark Descent",
+          "Gog:1207659259",
+          "WinReg:GOG.com/Games/1207659259"
         ],
         "path": "main"
       }
@@ -82,7 +84,9 @@
         "key": [
           "Steam:239200",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 239200",
-          "Local:Amnesia: A Machine for Pigs"
+          "Local:Amnesia: A Machine for Pigs",
+          "Gog:1207659443",
+          "WinReg:GOG.com/Games/1207659443"
         ],
         "path": "main"
       }
@@ -96,7 +100,9 @@
         "key": [
           "Steam:282140",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 282140",
-          "Local:SOMA"
+          "Local:SOMA",
+          "Gog:1439487606",
+          "WinReg:GOG.com/Games/1439487606"
         ],
         "path": "main"
       }
@@ -110,7 +116,9 @@
         "key": [
           "Steam:999220",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 999220",
-          "Local:Amnesia: Rebirth"
+          "Local:Amnesia: Rebirth",
+          "Gog:1714817458",
+          "WinReg:GOG.com/Games/1714817458"
         ],
         "path": "main"
       }

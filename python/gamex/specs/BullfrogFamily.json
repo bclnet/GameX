@@ -33,7 +33,9 @@
         "key": [
           "Steam:2203860",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2203860",
-          "Local:Populous"
+          "Local:Populous",
+          "Gog:1207658963",
+          "WinReg:GOG.com/Games/1207658963"
         ],
         "path": "DATA"
       }
@@ -183,7 +185,9 @@
         "key": [
           "Gog:1207659026",
           "WinReg:GOG.com/Games/1207659026",
-          "Local:Theme Hospital"
+          "Local:Theme Hospital",
+          "Steam:2229820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2229820"
         ]
       }
     },
@@ -218,7 +222,9 @@
         "key": [
           "Steam:2616430",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2616430",
-          "Local:Populous 3"
+          "Local:Populous 3",
+          "Gog:1207659027",
+          "WinReg:GOG.com/Games/1207659027"
         ]
       }
     },
@@ -240,7 +246,9 @@
         "key": [
           "Steam:2616460",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2616460",
-          "Local:Dungeon Keeper 2"
+          "Local:Dungeon Keeper 2",
+          "Gog:1207658959",
+          "WinReg:GOG.com/Games/1207658959"
         ]
       }
     },

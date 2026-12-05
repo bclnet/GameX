@@ -82,7 +82,9 @@
         "key": [
           "Gog:1296690054",
           "WinReg:GOG.com/Games/1296690054",
-          "Local:Deus Ex Mankind Divided"
+          "Local:Deus Ex Mankind Divided",
+          "Steam:337000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 337000"
         ],
         "path": ""
       }

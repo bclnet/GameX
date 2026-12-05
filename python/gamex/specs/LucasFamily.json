@@ -264,7 +264,9 @@
         "key": [
           "Steam:529890",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 529890",
-          "Local:Maniac Mansion"
+          "Local:Maniac Mansion",
+          "Gog:1832758895",
+          "WinReg:GOG.com/Games/1832758895"
         ],
         "path": "ScummVM"
       }
@@ -458,7 +460,9 @@
         "key": [
           "Steam:559070",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 559070",
-          "Local:Zak Mckracken"
+          "Local:Zak Mckracken",
+          "Gog:1425040088",
+          "WinReg:GOG.com/Games/1425040088"
         ],
         "path": "ScummVM"
       }
@@ -484,7 +488,13 @@
       "name": "Pipe Dream",
       "url": "https://en.wikipedia.org/wiki/Pipe_Mania",
       "date": "June 1, 1989",
-      "tag": "TODO"
+      "tag": "TODO",
+      "files": {
+        "key": [
+          "Steam:4815170",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4815170"
+        ]
+      }
     },
     "IJatLC": {
       "name": "Indiana Jones and the Last Crusade: The Graphic Adventure",
@@ -776,7 +786,9 @@
         "key": [
           "Steam:32340",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 32340",
-          "Local:LOOM"
+          "Local:LOOM",
+          "Gog:1425293328",
+          "WinReg:GOG.com/Games/1425293328"
         ]
       }
     },
@@ -1163,7 +1175,9 @@
         "key": [
           "Steam:6010",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6010",
-          "Local:Indiana Jones and the Fate of Atlantis"
+          "Local:Indiana Jones and the Fate of Atlantis",
+          "Gog:1207666293",
+          "WinReg:GOG.com/Games/1207666293"
         ]
       }
     },
@@ -1442,7 +1456,9 @@
         "key": [
           "Steam:355170",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 355170",
-          "Local:Sam and Max Hit the Road"
+          "Local:Sam and Max Hit the Road",
+          "Gog:1207666303",
+          "WinReg:GOG.com/Games/1207666303"
         ]
       }
     },
@@ -1649,7 +1665,9 @@
         "key": [
           "Steam:6040",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6040",
-          "Local:The Dig"
+          "Local:The Dig",
+          "Gog:1425299904",
+          "WinReg:GOG.com/Games/1425299904"
         ]
       }
     },
@@ -1729,7 +1747,9 @@
         "key": [
           "Steam:560170",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 560170",
-          "Local:Star Wars Shadows of the Empire"
+          "Local:Star Wars Shadows of the Empire",
+          "Gog:1449669419",
+          "WinReg:GOG.com/Games/1449669419"
         ]
       }
     },
@@ -1792,7 +1812,9 @@
         "key": [
           "Steam:361690",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 361690",
-          "Local:STAR WARS X-Wing vs TIE Fighter"
+          "Local:STAR WARS X-Wing vs TIE Fighter",
+          "Gog:1421404508",
+          "WinReg:GOG.com/Games/1421404508"
         ]
       }
     },
@@ -1869,7 +1891,9 @@
         "key": [
           "Steam:730820",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 730820",
-          "Local:The Curse of Monkey Island/ScummVM"
+          "Local:The Curse of Monkey Island/ScummVM",
+          "Gog:1528148981",
+          "WinReg:GOG.com/Games/1528148981"
         ]
       }
     },
@@ -1992,7 +2016,9 @@
         "key": [
           "Steam:361670",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 361670",
-          "Local:Star Wars X-Wing Alliance"
+          "Local:Star Wars X-Wing Alliance",
+          "Gog:1421404763",
+          "WinReg:GOG.com/Games/1421404763"
         ]
       }
     },
@@ -2022,7 +2048,11 @@
       ],
       "date": "May 18, 1999",
       "files": {
-        "key": "Steam:808910",
+        "key": [
+          "Steam:808910",
+          "Gog:1288119483",
+          "WinReg:GOG.com/Games/1288119483"
+        ],
         "reg": "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 808910",
         "dir": "Local:Star Wars Episode I Racer"
       }
@@ -2090,7 +2120,9 @@
         "key": [
           "Steam:904540",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 904540",
-          "Local:Indiana Jones and the Infernal Machine"
+          "Local:Indiana Jones and the Infernal Machine",
+          "Gog:1106707958",
+          "WinReg:GOG.com/Games/1106707958"
         ]
       }
     },
@@ -2118,7 +2150,15 @@
       "name": "Star Wars Episode I: Jedi Power Battles",
       "url": "https://en.wikipedia.org/wiki/Star_Wars_Episode_I:_Jedi_Power_Battles",
       "date": "April 4, 2000",
-      "tag": "Console"
+      "tag": "Console",
+      "files": {
+        "key": [
+          "Steam:2443630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2443630",
+          "Gog:2099316746",
+          "WinReg:GOG.com/Games/2099316746"
+        ]
+      }
     },
     "SW:RA": {
       "name": "Star Wars: Racer Arcade",
@@ -2145,7 +2185,9 @@
         "key": [
           "Steam:730830",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 730830",
-          "Local:Escape from Monkey Island"
+          "Local:Escape from Monkey Island",
+          "Gog:1885026907",
+          "WinReg:GOG.com/Games/1885026907"
         ]
       }
     },
@@ -2182,7 +2224,9 @@
         "key": [
           "Steam:32350",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 32350",
-          "Local:Star Wars Starfighter"
+          "Local:Star Wars Starfighter",
+          "Gog:1421404999",
+          "WinReg:GOG.com/Games/1421404999"
         ],
         "path": "Game"
       }
@@ -2250,7 +2294,9 @@
         "key": [
           "Steam:6030",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6030",
-          "Local:Jedi Outcast"
+          "Local:Jedi Outcast",
+          "Gog:1428935917",
+          "WinReg:GOG.com/Games/1428935917"
         ],
         "path": "GameData"
       }
@@ -2277,7 +2323,15 @@
       "name": "Star Wars: Bounty Hunter",
       "url": "https://en.wikipedia.org/wiki/Star_Wars:_Bounty_Hunter",
       "date": "November 19, 2002",
-      "tag": "Console"
+      "tag": "Console",
+      "files": {
+        "key": [
+          "Steam:2419090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2419090",
+          "Gog:1158717618",
+          "WinReg:GOG.com/Games/1158717618"
+        ]
+      }
     },
     "IJatET": {
       "name": "Indiana Jones and the Emperor's Tomb",
@@ -2290,7 +2344,9 @@
         "key": [
           "Steam:560430",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 560430",
-          "Local:Indiana Jones and the Emperors Tomb"
+          "Local:Indiana Jones and the Emperors Tomb",
+          "Gog:1425034773",
+          "WinReg:GOG.com/Games/1425034773"
         ],
         "path": "GameData"
       }
@@ -2372,7 +2428,9 @@
         "key": [
           "Steam:6020",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6020",
-          "Local:Jedi Academy"
+          "Local:Jedi Academy",
+          "Gog:1428935726",
+          "WinReg:GOG.com/Games/1428935726"
         ]
       }
     },
@@ -2453,7 +2511,9 @@
         "key": [
           "Steam:208580",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 208580",
-          "Local:Knights of the Old Republic II"
+          "Local:Knights of the Old Republic II",
+          "Gog:1421404581",
+          "WinReg:GOG.com/Games/1421404581"
         ]
       }
     },
@@ -2474,7 +2534,9 @@
         "key": [
           "Steam:6000",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6000",
-          "Local:Star Wars Republic Commando"
+          "Local:Star Wars Republic Commando",
+          "Gog:1421405135",
+          "WinReg:GOG.com/Games/1421405135"
         ]
       }
     },
@@ -2576,7 +2638,9 @@
         "key": [
           "Steam:6080",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6080",
-          "Local:Thrillville Off the Rails"
+          "Local:Thrillville Off the Rails",
+          "Gog:1505509034",
+          "WinReg:GOG.com/Games/1505509034"
         ]
       }
     },
@@ -2591,7 +2655,9 @@
         "key": [
           "Steam:32440",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 32440",
-          "Local:Lego Star Wars Saga"
+          "Local:Lego Star Wars Saga",
+          "Gog:1731318270",
+          "WinReg:GOG.com/Games/1731318270"
         ]
       }
     },
@@ -2606,7 +2672,9 @@
         "key": [
           "Steam:32330",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 32330",
-          "Local:LEGO Indiana Jones The Original Adventures"
+          "Local:LEGO Indiana Jones The Original Adventures",
+          "Gog:1194227151",
+          "WinReg:GOG.com/Games/1194227151"
         ]
       }
     },
@@ -2744,7 +2812,9 @@
         "key": [
           "Steam:32450",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 324500",
-          "Local:."
+          "Local:.",
+          "Gog:1432943043",
+          "WinReg:GOG.com/Games/1432943043"
         ]
       }
     },
@@ -2760,7 +2830,9 @@
         "key": [
           "Steam:32460",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 32460",
-          "Local:."
+          "Local:.",
+          "Gog:1425039730",
+          "WinReg:GOG.com/Games/1425039730"
         ]
       }
     },
@@ -2781,7 +2853,9 @@
         "key": [
           "Steam:32500",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 32500",
-          "Local:."
+          "Local:.",
+          "Gog:1174280500",
+          "WinReg:GOG.com/Games/1174280500"
         ]
       }
     },
@@ -2796,7 +2870,9 @@
         "key": [
           "Steam:32510",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 32510",
-          "Local:."
+          "Local:.",
+          "Gog:2119193622",
+          "WinReg:GOG.com/Games/2119193622"
         ]
       }
     },

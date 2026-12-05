@@ -42,22 +42,52 @@
     "Pirates": {
       "name": "Sid Meier's Pirates!",
       "url": "https://en.wikipedia.org/wiki/Sid_Meier%27s_Pirates!_(2004_video_game)",
-      "date": "November 23, 2004"
+      "date": "November 23, 2004",
+      "files": {
+        "key": [
+          "Steam:3920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3920",
+          "Gog:1445250653",
+          "WinReg:GOG.com/Games/1445250653"
+        ]
+      }
     },
     "Civ4": {
       "name": "Civilization IV",
       "url": "https://en.wikipedia.org/wiki/Civilization_IV",
-      "date": "October 25, 2005"
+      "date": "October 25, 2005",
+      "files": {
+        "key": [
+          "Steam:3900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3900"
+        ]
+      }
     },
     "CivCity:R": {
       "name": "CivCity: Rome",
       "url": "https://en.wikipedia.org/wiki/CivCity:_Rome",
-      "date": "July 25, 2006"
+      "date": "July 25, 2006",
+      "files": {
+        "key": [
+          "Steam:3980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3980",
+          "Gog:1367477034",
+          "WinReg:GOG.com/Games/1367477034"
+        ]
+      }
     },
     "Railroads": {
       "name": "Sid Meier's Railroads!",
       "url": "https://en.wikipedia.org/wiki/Sid_Meier%27s_Railroads!",
-      "date": "October 17, 2006"
+      "date": "October 17, 2006",
+      "files": {
+        "key": [
+          "Steam:7600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7600",
+          "Gog:1445250539",
+          "WinReg:GOG.com/Games/1445250539"
+        ]
+      }
     },
     "CivR": {
       "name": "Civilization Revolution",
@@ -67,12 +97,24 @@
     "Civ4:C": {
       "name": "Civilization IV: Colonization",
       "url": "https://en.wikipedia.org/wiki/Civilization_IV:_Colonization",
-      "date": "September 21, 2008"
+      "date": "September 21, 2008",
+      "files": {
+        "key": [
+          "Steam:16810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 16810"
+        ]
+      }
     },
     "Civ5": {
       "name": "Civilization V",
       "url": "https://en.wikipedia.org/wiki/Civilization_V",
-      "date": "September 21, 2010"
+      "date": "September 21, 2010",
+      "files": {
+        "key": [
+          "Steam:8930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 8930"
+        ]
+      }
     },
     "CivW": {
       "name": "Civilization World",
@@ -82,7 +124,13 @@
     "XCOM": {
       "name": "XCOM: Enemy Unknown",
       "url": "https://en.wikipedia.org/wiki/XCOM:_Enemy_Unknown",
-      "date": "October 9, 2012"
+      "date": "October 9, 2012",
+      "files": {
+        "key": [
+          "Steam:200510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 200510"
+        ]
+      }
     },
     "HauntedHollow": {
       "name": "Haunted Hollow",
@@ -92,12 +140,24 @@
     "AcePatrol": {
       "name": "Sid Meier's Ace Patrol",
       "url": "https://en.wikipedia.org/wiki/Sid_Meier%27s_Ace_Patrol",
-      "date": "May 9, 2013"
+      "date": "May 9, 2013",
+      "files": {
+        "key": [
+          "Steam:244070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 244070"
+        ]
+      }
     },
     "AcePatrol2": {
       "name": "Sid Meier's Ace Patrol: Pacific Skies",
       "url": "https://en.wikipedia.org/wiki/Sid_Meier%27s_Ace_Patrol:_Pacific_Skies",
-      "date": "November 7, 2013"
+      "date": "November 7, 2013",
+      "files": {
+        "key": [
+          "Steam:244090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 244090"
+        ]
+      }
     },
     "CivR2": {
       "name": "Civilization Revolution 2",
@@ -107,37 +167,83 @@
     "CivBE": {
       "name": "Civilization: Beyond Earth",
       "url": "https://en.wikipedia.org/wiki/Civilization:_Beyond_Earth",
-      "date": "October 24, 2014"
+      "date": "October 24, 2014",
+      "files": {
+        "key": [
+          "Steam:65980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 65980"
+        ]
+      }
     },
     "Starships": {
       "name": "Sid Meier's Starships",
       "url": "https://en.wikipedia.org/wiki/Sid_Meier%27s_Starships",
-      "date": "March 12, 2015"
+      "date": "March 12, 2015",
+      "files": {
+        "key": [
+          "Steam:282210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 282210"
+        ]
+      }
     },
     "XCOM2": {
       "name": "XCOM 2",
       "url": "https://en.wikipedia.org/wiki/XCOM_2",
-      "date": "February 5, 2016"
+      "date": "February 5, 2016",
+      "files": {
+        "key": [
+          "Steam:268500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 268500",
+          "Gog:1482002159",
+          "WinReg:GOG.com/Games/1482002159"
+        ]
+      }
     },
     "Civ6": {
       "name": "Civilization VI",
       "url": "https://en.wikipedia.org/wiki/Civilization_VI",
-      "date": "October 21, 2016"
+      "date": "October 21, 2016",
+      "files": {
+        "key": [
+          "Steam:289070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 289070"
+        ]
+      }
     },
     "XCOM:CS": {
       "name": "XCOM: Chimera Squad",
       "url": "https://en.wikipedia.org/wiki/XCOM:_Chimera_Squad",
-      "date": "April 24, 2020"
+      "date": "April 24, 2020",
+      "files": {
+        "key": [
+          "Steam:882100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 882100",
+          "Gog:1914671919",
+          "WinReg:GOG.com/Games/1914671919"
+        ]
+      }
     },
     "MidnightSuns": {
       "name": "Marvel's Midnight Suns",
       "url": "https://en.wikipedia.org/wiki/Marvel%27s_Midnight_Suns",
-      "date": "December 2, 2022"
+      "date": "December 2, 2022",
+      "files": {
+        "key": [
+          "Steam:368260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 368260"
+        ]
+      }
     },
     "Civ7": {
       "name": "Sid Meier's Civilization VII",
       "url": "https://en.wikipedia.org/wiki/Civilization_VII",
-      "date": "February 11, 2025"
+      "date": "February 11, 2025",
+      "files": {
+        "key": [
+          "Steam:1295660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1295660"
+        ]
+      }
     }
   }
 }

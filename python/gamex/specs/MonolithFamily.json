@@ -70,7 +70,9 @@
         "key": [
           "Steam:21100",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 21100",
-          "Local:F.E.A.R. 3"
+          "Local:F.E.A.R. 3",
+          "Gog:1217589235",
+          "WinReg:GOG.com/Games/1217589235"
         ]
       }
     }

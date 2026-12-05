@@ -43,7 +43,9 @@
         "key": [
           "Steam:679110",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 679110",
-          "Local:WerewolfTheApocalypseEarthblood"
+          "Local:WerewolfTheApocalypseEarthblood",
+          "Gog:1349516820",
+          "WinReg:GOG.com/Games/1349516820"
         ],
         "path": "WW/Content/Paks"
       }

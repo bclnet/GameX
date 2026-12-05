@@ -33,7 +33,9 @@
         "key": [
           "Steam:273570",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 273570",
-          "Local:Descent"
+          "Local:Descent",
+          "Gog:1207663083",
+          "WinReg:GOG.com/Games/1207663083"
         ],
         "path": "descent"
       }
@@ -69,7 +71,9 @@
         "key": [
           "Steam:273600",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 273600",
-          "Local:Descent: FreeSpace - The Great War"
+          "Local:Descent: FreeSpace - The Great War",
+          "Gog:4",
+          "WinReg:GOG.com/Games/4"
         ]
       }
     },
@@ -83,7 +87,9 @@
         "key": [
           "Steam:273620",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 273620",
-          "Local:Freespace 2"
+          "Local:Freespace 2",
+          "Gog:5",
+          "WinReg:GOG.com/Games/5"
         ]
       }
     },
@@ -97,7 +103,9 @@
         "key": [
           "Steam:275570",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 275570",
-          "Local:Summoner"
+          "Local:Summoner",
+          "Gog:1207660823",
+          "WinReg:GOG.com/Games/1207660823"
         ]
       }
     },
@@ -111,7 +119,9 @@
         "key": [
           "Steam:20530",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 20530",
-          "Local:Red Faction"
+          "Local:Red Faction",
+          "Gog:1207660623",
+          "WinReg:GOG.com/Games/1207660623"
         ]
       }
     },
@@ -167,7 +177,9 @@
         "key": [
           "Unknown:XX",
           "WinReg:XX",
-          "Local:Saints Row"
+          "Local:Saints Row",
+          "Steam:742420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 742420"
         ]
       }
     },
@@ -181,7 +193,9 @@
         "key": [
           "Steam:9480",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 9480",
-          "Local:Saints Row 2"
+          "Local:Saints Row 2",
+          "Gog:1430740458",
+          "WinReg:GOG.com/Games/1430740458"
         ]
       }
     },
@@ -209,7 +223,9 @@
         "key": [
           "Steam:55110",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 55110",
-          "Local:red faction armageddon"
+          "Local:red faction armageddon",
+          "Gog:1577877141",
+          "WinReg:GOG.com/Games/1577877141"
         ]
       }
     },
@@ -252,7 +268,9 @@
         "key": [
           "Steam:273590",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 273590",
-          "Local:Descent 3"
+          "Local:Descent 3",
+          "Gog:1207658657",
+          "WinReg:GOG.com/Games/1207658657"
         ]
       }
     },
@@ -266,7 +284,9 @@
         "key": [
           "Steam:301910",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 301910",
-          "Local:Saints Row Gat out of Hell"
+          "Local:Saints Row Gat out of Hell",
+          "Gog:1978178686",
+          "WinReg:GOG.com/Games/1978178686"
         ]
       }
     },
@@ -294,7 +314,9 @@
         "key": [
           "Steam:667720",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 667720",
-          "Local:Red Faction Guerrilla Re-MARS-tered"
+          "Local:Red Faction Guerrilla Re-MARS-tered",
+          "Gog:2029222893",
+          "WinReg:GOG.com/Games/2029222893"
         ]
       }
     },

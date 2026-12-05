@@ -76,7 +76,13 @@
       "name": "Arma 2",
       "engine": "Real Virtuality:3",
       "url": "https://en.wikipedia.org/wiki/Arma_2",
-      "date": "May 29, 2009"
+      "date": "May 29, 2009",
+      "files": {
+        "key": [
+          "Steam:33900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 33900"
+        ]
+      }
     },
     "PM": {
       "n/a": true,
@@ -87,13 +93,25 @@
     "A2:OA": {
       "name": "Arma 2: Operation Arrowhead",
       "url": "https://en.wikipedia.org/wiki/Arma_2:_Operation_Arrowhead",
-      "date": "June 29, 2010"
+      "date": "June 29, 2010",
+      "files": {
+        "key": [
+          "Steam:33930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 33930"
+        ]
+      }
     },
     "Alternativa": {
       "n/a": true,
       "name": "Alternativa",
       "url": "https://en.wikipedia.org/wiki/Alternativa_(video_game)",
-      "date": "2010-01-01"
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:33990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 33990"
+        ]
+      }
     },
     "TOH": {
       "name": "Take On Helicopters",
@@ -107,6 +125,12 @@
           "date": "March 5, 2012",
           "path": "xxx"
         }
+      },
+      "files": {
+        "key": [
+          "Steam:65730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 65730"
+        ]
       }
     },
     "MM2": {
@@ -118,13 +142,25 @@
       "name": "Carrier Command: Gaea Mission",
       "engine": "Enforce",
       "url": "https://en.wikipedia.org/wiki/Carrier_Command:_Gaea_Mission",
-      "date": "September 28, 2012"
+      "date": "September 28, 2012",
+      "files": {
+        "key": [
+          "Steam:65740",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 65740"
+        ]
+      }
     },
     "AT": {
       "name": "Arma Tactics",
       "engine": "Unity",
       "url": "https://en.wikipedia.org/wiki/Arma_Tactics",
-      "date": "May 1, 2013"
+      "date": "May 1, 2013",
+      "files": {
+        "key": [
+          "Steam:224860",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 224860"
+        ]
+      }
     },
     "A3": {
       "name": "Arma 3",
@@ -162,6 +198,12 @@
           "date": "March 26, 2024",
           "path": "XXX"
         }
+      },
+      "files": {
+        "key": [
+          "Steam:107410",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 107410"
+        ]
       }
     },
     "AMO": {
@@ -179,6 +221,12 @@
           "date": "November 15, 2017",
           "path": "xxx"
         }
+      },
+      "files": {
+        "key": [
+          "Steam:244030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 244030"
+        ]
       }
     },
     "DZ:M": {
@@ -197,18 +245,36 @@
     "DZ": {
       "name": "DayZ",
       "url": "https://en.wikipedia.org/wiki/DayZ_(video_game)",
-      "date": "December 13, 2018"
+      "date": "December 13, 2018",
+      "files": {
+        "key": [
+          "Steam:221100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 221100"
+        ]
+      }
     },
     "V": {
       "name": "Vigor",
       "url": "https://en.wikipedia.org/wiki/Vigor_(video_game)",
-      "date": "August 19, 2019"
+      "date": "August 19, 2019",
+      "files": {
+        "key": [
+          "Steam:2818260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2818260"
+        ]
+      }
     },
     "YL": {
       "name": "Ylands",
       "engine": "Unity",
       "url": "https://en.wikipedia.org/wiki/Ylands",
-      "date": "December 5, 2019"
+      "date": "December 5, 2019",
+      "files": {
+        "key": [
+          "Steam:298610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 298610"
+        ]
+      }
     },
     "DZ:M2": {
       "n/a": true,
@@ -219,7 +285,13 @@
     "AR": {
       "name": "Arma Reforger",
       "url": "https://en.wikipedia.org/wiki/Arma_(series)#Arma_Reforger",
-      "date": "November 1, 2023"
+      "date": "November 1, 2023",
+      "files": {
+        "key": [
+          "Steam:1874880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1874880"
+        ]
+      }
     },
     "SYR": {
       "name": "Someday You'll Return",
@@ -230,7 +302,13 @@
     "SL": {
       "name": "Silica",
       "url": "https://en.wikipedia.org/wiki/Silica_(video_game)",
-      "date": "May 3, 2023"
+      "date": "May 3, 2023",
+      "files": {
+        "key": [
+          "Steam:1494420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1494420"
+        ]
+      }
     },
     "A4": {
       "n/a": true,
@@ -240,7 +318,13 @@
     },
     "BH": {
       "n/a": true,
-      "name": "Brute Horse"
+      "name": "Brute Horse",
+      "files": {
+        "key": [
+          "Steam:3034820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3034820"
+        ]
+      }
     },
     "SV": {
       "n/a": true,

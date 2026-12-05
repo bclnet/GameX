@@ -12,7 +12,13 @@
     "Theocracy": {
       "name": "Theocracy",
       "url": "https://en.wikipedia.org/wiki/Theocracy_(video_game)",
-      "date": "2000-03-01"
+      "date": "2000-03-01",
+      "files": {
+        "key": [
+          "Gog:1355762673",
+          "WinReg:GOG.com/Games/1355762673"
+        ]
+      }
     },
     "InspectorGadget:OM": {
       "name": "Inspector Gadget: Operation Madkactus",
@@ -21,7 +27,13 @@
     },
     "BusinessTycoon": {
       "name": "Business Tycoon",
-      "date": "2000-03-25"
+      "date": "2000-03-25",
+      "files": {
+        "key": [
+          "Steam:5256610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 5256610"
+        ]
+      }
     },
     "DisneysDinosaur": {
       "name": "Disney's Dinosaur",
@@ -198,7 +210,15 @@
     "SeaDogs": {
       "name": "Sea Dogs",
       "url": "https://en.wikipedia.org/wiki/Sea_Dogs_(video_game)",
-      "date": "2000-01-01"
+      "date": "2000-01-01",
+      "files": {
+        "key": [
+          "Steam:764670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 764670",
+          "Gog:1426251705",
+          "WinReg:GOG.com/Games/1426251705"
+        ]
+      }
     },
     "Spirou:TRI": {
       "name": "Spirou: The Robot Invasion",
@@ -242,7 +262,15 @@
     "MystIII:E": {
       "name": "Myst III: Exile",
       "url": "https://en.wikipedia.org/wiki/Myst_III:_Exile",
-      "date": "2001-05-07"
+      "date": "2001-05-07",
+      "files": {
+        "key": [
+          "Steam:925930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 925930",
+          "Gog:1766899243",
+          "WinReg:GOG.com/Games/1766899243"
+        ]
+      }
     },
     "ConflictZone": {
       "name": "Conflict Zone",
@@ -252,7 +280,13 @@
     "EurofighterTyphoon": {
       "name": "Eurofighter Typhoon",
       "url": "https://en.wikipedia.org/wiki/Eurofighter_Typhoon_(video_game)",
-      "date": "2001-05-01"
+      "date": "2001-05-01",
+      "files": {
+        "key": [
+          "Steam:283350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 283350"
+        ]
+      }
     },
     "Hype:TTQ": {
       "name": "Hype: The Time Quest",
@@ -266,7 +300,13 @@
     "EuropaUniversalis": {
       "name": "Europa Universalis",
       "url": "https://en.wikipedia.org/wiki/Europa_Universalis",
-      "date": "2001-06-01"
+      "date": "2001-06-01",
+      "files": {
+        "key": [
+          "Gog:1423228477",
+          "WinReg:GOG.com/Games/1423228477"
+        ]
+      }
     },
     "RoswellConspiracies:AML": {
       "name": "Roswell Conspiracies: Aliens, Myths & Legends",
@@ -288,7 +328,15 @@
     "Conquest:FW": {
       "name": "Conquest: Frontier Wars",
       "url": "https://en.wikipedia.org/wiki/Conquest:_Frontier_Wars",
-      "date": "2001-08-18"
+      "date": "2001-08-18",
+      "files": {
+        "key": [
+          "Steam:578670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 578670",
+          "Gog:1207659159",
+          "WinReg:GOG.com/Games/1207659159"
+        ]
+      }
     },
     "PlanetoftheApes": {
       "name": "Planet of the Apes",
@@ -303,7 +351,15 @@
     "PoolofRadiance:RoMD": {
       "name": "Pool of Radiance: Ruins of Myth Drannor",
       "url": "https://en.wikipedia.org/wiki/Pool_of_Radiance:_Ruins_of_Myth_Drannor",
-      "date": "2001-09-27"
+      "date": "2001-09-27",
+      "files": {
+        "key": [
+          "Steam:4834760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4834760",
+          "Gog:1405279681",
+          "WinReg:GOG.com/Games/1405279681"
+        ]
+      }
     },
     "EvilTwin:CC": {
       "name": "Evil Twin: Cyprien's Chronicles",
@@ -318,7 +374,13 @@
     "Kohan:IS": {
       "name": "Kohan: Immortal Sovereigns",
       "url": "https://en.wikipedia.org/wiki/Kohan:_Immortal_Sovereigns",
-      "date": "2001-10-16"
+      "date": "2001-10-16",
+      "files": {
+        "key": [
+          "Steam:97110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 97110"
+        ]
+      }
     },
     "TCRS:RSBT": {
       "name": "Tom Clancy's Rainbow Six: Rogue Spear - Black Thorn",
@@ -430,7 +492,15 @@
     "EscapefromMonkeyIsland": {
       "name": "Escape from Monkey Island",
       "url": "https://en.wikipedia.org/wiki/Escape_from_Monkey_Island",
-      "date": "2001-01-01"
+      "date": "2001-01-01",
+      "files": {
+        "key": [
+          "Steam:730830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 730830",
+          "Gog:1885026907",
+          "WinReg:GOG.com/Games/1885026907"
+        ]
+      }
     },
     "Gunfighter:TLoJJ": {
       "name": "Gunfighter: The Legend of Jesse James",
@@ -467,7 +537,13 @@
     "Echelon": {
       "name": "Echelon",
       "url": "https://en.wikipedia.org/wiki/Echelon_(2001_video_game)",
-      "date": "2002-02-07"
+      "date": "2002-02-07",
+      "files": {
+        "key": [
+          "Gog:1660643617",
+          "WinReg:GOG.com/Games/1660643617"
+        ]
+      }
     },
     "DestroyerCommand": {
       "name": "Destroyer Command",
@@ -518,7 +594,13 @@
     "TCGR:DS": {
       "name": "Tom Clancy's Ghost Recon: Desert Siege",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Ghost_Recon:_Desert_Siege",
-      "date": "2002-03-26"
+      "date": "2002-03-26",
+      "files": {
+        "key": [
+          "Steam:13620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13620"
+        ]
+      }
     },
     "ET:PHA": {
       "name": "E.T.: Phone Home Adventure",
@@ -532,7 +614,13 @@
     "EuropaUniversalisII": {
       "name": "Europa Universalis II",
       "url": "https://en.wikipedia.org/wiki/Europa_Universalis_II",
-      "date": "2002-04-05"
+      "date": "2002-04-05",
+      "files": {
+        "key": [
+          "Gog:1428922775",
+          "WinReg:GOG.com/Games/1428922775"
+        ]
+      }
     },
     "HootersRoadTrip": {
       "name": "Hooters Road Trip",
@@ -596,7 +684,13 @@
     "WormsBlast": {
       "name": "Worms Blast",
       "url": "https://en.wikipedia.org/wiki/Worms_Blast",
-      "date": "2002-09-04"
+      "date": "2002-09-04",
+      "files": {
+        "key": [
+          "Steam:70650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 70650"
+        ]
+      }
     },
     "LargoWinch:EUT": {
       "name": "Largo Winch: Empire Under Threat",
@@ -619,7 +713,13 @@
     "TCGR:IT": {
       "name": "Tom Clancy's Ghost Recon: Island Thunder",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Ghost_Recon:_Island_Thunder",
-      "date": "2002-09-25"
+      "date": "2002-09-25",
+      "files": {
+        "key": [
+          "Steam:13630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13630"
+        ]
+      }
     },
     "Deathrow": {
       "name": "Deathrow",
@@ -676,7 +776,15 @@
     "TCSC": {
       "name": "Tom Clancy's Splinter Cell",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Splinter_Cell_(video_game)",
-      "date": "2002-11-18"
+      "date": "2002-11-18",
+      "files": {
+        "key": [
+          "Steam:13560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13560",
+          "Gog:1207659034",
+          "WinReg:GOG.com/Games/1207659034"
+        ]
+      }
     },
     "TheMummy": {
       "name": "The Mummy",
@@ -742,7 +850,15 @@
     "SwordoftheSamurai": {
       "name": "Sword of the Samurai",
       "url": "https://en.wikipedia.org/wiki/Sword_of_the_Samurai_(video_game)",
-      "date": "2003-02-13"
+      "date": "2003-02-13",
+      "files": {
+        "key": [
+          "Steam:327950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 327950",
+          "Gog:1207661733",
+          "WinReg:GOG.com/Games/1207661733"
+        ]
+      }
     },
     "WildArms3": {
       "name": "Wild Arms 3",
@@ -762,7 +878,13 @@
     "RY3:HH": {
       "name": "Rayman 3: Hoodlum Havoc",
       "url": "https://en.wikipedia.org/wiki/Rayman_3:_Hoodlum_Havoc",
-      "date": "2003-03-04"
+      "date": "2003-03-04",
+      "files": {
+        "key": [
+          "Gog:1207658947",
+          "WinReg:GOG.com/Games/1207658947"
+        ]
+      }
     },
     "GunfighterII:RoJJ": {
       "name": "Gunfighter II: Revenge of Jesse James",
@@ -811,7 +933,13 @@
     "XIII": {
       "name": "XIII",
       "url": "https://en.wikipedia.org/wiki/XIII_(video_game)",
-      "date": "2003-10-09"
+      "date": "2003-10-09",
+      "files": {
+        "key": [
+          "Gog:1207658920",
+          "WinReg:GOG.com/Games/1207658920"
+        ]
+      }
     },
     "Batman:RoST": {
       "name": "Batman: Rise of Sin Tzu",
@@ -821,22 +949,50 @@
     "InMemoriam": {
       "name": "In Memoriam",
       "url": "https://en.wikipedia.org/wiki/In_Memoriam_(video_game)",
-      "date": "2003-10-16"
+      "date": "2003-10-16",
+      "files": {
+        "key": [
+          "Steam:2662330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2662330"
+        ]
+      }
     },
     "WarlordsIV:HoE": {
       "name": "Warlords IV: Heroes of Etheria",
       "url": "https://en.wikipedia.org/wiki/Warlords_IV:_Heroes_of_Etheria",
-      "date": "2003-10-21"
+      "date": "2003-10-21",
+      "files": {
+        "key": [
+          "Steam:4834780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4834780",
+          "Gog:1462962180",
+          "WinReg:GOG.com/Games/1462962180"
+        ]
+      }
     },
     "PoP:TSoT": {
       "name": "Prince of Persia: The Sands of Time",
       "url": "https://en.wikipedia.org/wiki/Prince_of_Persia:_The_Sands_of_Time",
-      "date": "2003-10-28"
+      "date": "2003-10-28",
+      "files": {
+        "key": [
+          "Steam:13600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13600",
+          "Gog:1207658747",
+          "WinReg:GOG.com/Games/1207658747"
+        ]
+      }
     },
     "BeyondGoodEvil": {
       "name": "Beyond Good & Evil",
       "url": "https://en.wikipedia.org/wiki/Beyond_Good_%26_Evil_(video_game)",
-      "date": "2003-11-11"
+      "date": "2003-11-11",
+      "files": {
+        "key": [
+          "Gog:1207658746",
+          "WinReg:GOG.com/Games/1207658746"
+        ]
+      }
     },
     "Uru:ABM": {
       "name": "Uru: Ages Beyond Myst",
@@ -881,7 +1037,15 @@
     "BaldursGate:DA": {
       "name": "Baldur's Gate: Dark Alliance",
       "url": "https://en.wikipedia.org/wiki/Baldur%27s_Gate:_Dark_Alliance",
-      "date": "2004-02-05"
+      "date": "2004-02-05",
+      "files": {
+        "key": [
+          "Steam:1695830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1695830",
+          "Gog:1760702251",
+          "WinReg:GOG.com/Games/1760702251"
+        ]
+      }
     },
     "TCRS3:AS": {
       "name": "Tom Clancy's Rainbow Six 3: Athena Sword",
@@ -901,12 +1065,26 @@
     "FC": {
       "name": "Far Cry",
       "url": "https://en.wikipedia.org/wiki/Far_Cry_(video_game)",
-      "date": "2004-03-23"
+      "date": "2004-03-23",
+      "files": {
+        "key": [
+          "Steam:13520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13520",
+          "Gog:1207658750",
+          "WinReg:GOG.com/Games/1207658750"
+        ]
+      }
     },
     "TCSC:PT": {
       "name": "Tom Clancy's Splinter Cell: Pandora Tomorrow",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Splinter_Cell:_Pandora_Tomorrow",
-      "date": "2004-03-23"
+      "date": "2004-03-23",
+      "files": {
+        "key": [
+          "Steam:3929740",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3929740"
+        ]
+      }
     },
     "HarvestMoon:AWL": {
       "name": "Harvest Moon: A Wonderful Life",
@@ -971,7 +1149,15 @@
     "MystIV:R": {
       "name": "Myst IV: Revelation",
       "url": "https://en.wikipedia.org/wiki/Myst_IV:_Revelation",
-      "date": "2004-09-29"
+      "date": "2004-09-29",
+      "files": {
+        "key": [
+          "Steam:925940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 925940",
+          "Gog:1956555724",
+          "WinReg:GOG.com/Games/1956555724"
+        ]
+      }
     },
     "ApeEscape:PP": {
       "name": "Ape Escape: Pumped & Primed",
@@ -1000,7 +1186,15 @@
     "PoP:WW": {
       "name": "Prince of Persia: Warrior Within",
       "url": "https://en.wikipedia.org/wiki/Prince_of_Persia:_Warrior_Within",
-      "date": "2004-11-30"
+      "date": "2004-11-30",
+      "files": {
+        "key": [
+          "Steam:13500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13500",
+          "Gog:1207659082",
+          "WinReg:GOG.com/Games/1207659082"
+        ]
+      }
     },
     "Biathlon2005": {
       "name": "Biathlon 2005",
@@ -1024,12 +1218,26 @@
     "HeritageofKings:TS": {
       "name": "Heritage of Kings: The Settlers",
       "url": "https://en.wikipedia.org/wiki/The_Settlers:_Heritage_of_Kings",
-      "date": "2005-03-24"
+      "date": "2005-03-24",
+      "files": {
+        "key": [
+          "Gog:1207658793",
+          "WinReg:GOG.com/Games/1207658793"
+        ]
+      }
     },
     "BiA:RtH3": {
       "name": "Brothers in Arms: Road to Hill 30",
       "url": "https://en.wikipedia.org/wiki/Brothers_in_Arms:_Road_to_Hill_30",
-      "date": "2005-03-01"
+      "date": "2005-03-01",
+      "files": {
+        "key": [
+          "Steam:15190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15190",
+          "Gog:1993805983",
+          "WinReg:GOG.com/Games/1993805983"
+        ]
+      }
     },
     "Playboy:TM": {
       "name": "Playboy: The Mansion",
@@ -1039,7 +1247,13 @@
     "ColdFear": {
       "name": "Cold Fear",
       "url": "https://en.wikipedia.org/wiki/Cold_Fear",
-      "date": "2005-03-15"
+      "date": "2005-03-15",
+      "files": {
+        "key": [
+          "Gog:1297439746",
+          "WinReg:GOG.com/Games/1297439746"
+        ]
+      }
     },
     "Champions:RtA": {
       "name": "Champions: Return to Arms",
@@ -1054,7 +1268,13 @@
     "SHIII": {
       "name": "Silent Hunter III",
       "url": "https://en.wikipedia.org/wiki/Silent_Hunter_III",
-      "date": "2005-03-17"
+      "date": "2005-03-17",
+      "files": {
+        "key": [
+          "Steam:15210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15210"
+        ]
+      }
     },
     "RYDS": {
       "name": "Rayman DS",
@@ -1073,7 +1293,13 @@
     "TCSC:CT": {
       "name": "Tom Clancy's Splinter Cell: Chaos Theory",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Splinter_Cell:_Chaos_Theory",
-      "date": "2005-03-28"
+      "date": "2005-03-28",
+      "files": {
+        "key": [
+          "Steam:13570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13570"
+        ]
+      }
     },
     "StarWars:EIII": {
       "name": "Star Wars: Episode III - Revenge of the Sith",
@@ -1098,7 +1324,13 @@
     "Darkwatch": {
       "name": "Darkwatch",
       "url": "https://en.wikipedia.org/wiki/Darkwatch",
-      "date": "2005-08-16"
+      "date": "2005-08-16",
+      "files": {
+        "key": [
+          "Steam:2746680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2746680"
+        ]
+      }
     },
     "187:RoD": {
       "name": "187: Ride or Die",
@@ -1108,12 +1340,24 @@
     "TCRS:L": {
       "name": "Tom Clancy's Rainbow Six: Lockdown",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Rainbow_Six:_Lockdown",
-      "date": "2005-09-06"
+      "date": "2005-09-06",
+      "files": {
+        "key": [
+          "Steam:15000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15000"
+        ]
+      }
     },
     "MystV:EoA": {
       "name": "Myst V: End of Ages",
       "url": "https://en.wikipedia.org/wiki/Myst_V:_End_of_Ages",
-      "date": "2005-09-19"
+      "date": "2005-09-19",
+      "files": {
+        "key": [
+          "Steam:208110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 208110"
+        ]
+      }
     },
     "MarathonManager": {
       "name": "Marathon Manager",
@@ -1137,7 +1381,15 @@
     "BiA:EiB": {
       "name": "Brothers in Arms: Earned in Blood",
       "url": "https://en.wikipedia.org/wiki/Brothers_in_Arms:_Earned_in_Blood",
-      "date": "2005-10-07"
+      "date": "2005-10-07",
+      "files": {
+        "key": [
+          "Steam:19800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 19800",
+          "Gog:1239584357",
+          "WinReg:GOG.com/Games/1239584357"
+        ]
+      }
     },
     "FLOW:UDU": {
       "name": "FLOW: Urban Dance Uprising",
@@ -1179,7 +1431,15 @@
     "PoP:TTT": {
       "name": "Prince of Persia: The Two Thrones",
       "url": "https://en.wikipedia.org/wiki/Prince_of_Persia:_The_Two_Thrones",
-      "date": "2005-12-01"
+      "date": "2005-12-01",
+      "files": {
+        "key": [
+          "Steam:13530",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13530",
+          "Gog:1207659091",
+          "WinReg:GOG.com/Games/1207659091"
+        ]
+      }
     },
     "BattlesofPoP": {
       "name": "Battles of Prince of Persia",
@@ -1231,7 +1491,13 @@
     "CoC:DCotE": {
       "name": "Call of Cthulhu: Dark Corners of the Earth",
       "url": "https://en.wikipedia.org/wiki/Call_of_Cthulhu:_Dark_Corners_of_the_Earth",
-      "date": "2006-03-17"
+      "date": "2006-03-17",
+      "files": {
+        "key": [
+          "Steam:22340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 22340"
+        ]
+      }
     },
     "BlazingAngels:SoWWII": {
       "name": "Blazing Angels: Squadrons of WWII",
@@ -1284,12 +1550,26 @@
     "HoMnMV": {
       "name": "Heroes of Might and Magic V",
       "url": "https://en.wikipedia.org/wiki/Heroes_of_Might_and_Magic_V",
-      "date": "2006-05-23"
+      "date": "2006-05-23",
+      "files": {
+        "key": [
+          "Steam:15170",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15170"
+        ]
+      }
     },
     "CoJ": {
       "name": "Call of Juarez",
       "url": "https://en.wikipedia.org/wiki/Call_of_Juarez_(video_game)",
-      "date": "2006-06-05"
+      "date": "2006-06-05",
+      "files": {
+        "key": [
+          "Steam:3020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3020",
+          "Gog:1909524379",
+          "WinReg:GOG.com/Games/1909524379"
+        ]
+      }
     },
     "AND1Streetball": {
       "name": "AND 1 Streetball",
@@ -1299,7 +1579,13 @@
     "AstonishiaStory": {
       "name": "Astonishia Story",
       "url": "https://en.wikipedia.org/wiki/Astonishia_Story",
-      "date": "2006-06-27"
+      "date": "2006-06-27",
+      "files": {
+        "key": [
+          "Steam:5097820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 5097820"
+        ]
+      }
     },
     "OverGFighters": {
       "name": "Over G Fighters",
@@ -1323,7 +1609,15 @@
     "FacesofWar": {
       "name": "Faces of War",
       "url": "https://en.wikipedia.org/wiki/Faces_of_War",
-      "date": "2006-09-12"
+      "date": "2006-09-12",
+      "files": {
+        "key": [
+          "Steam:289300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 289300",
+          "Gog:1428586504",
+          "WinReg:GOG.com/Games/1428586504"
+        ]
+      }
     },
     "OpenSeason": {
       "name": "Open Season",
@@ -1343,12 +1637,24 @@
     "TCSC:DA": {
       "name": "Tom Clancy's Splinter Cell: Double Agent",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Splinter_Cell:_Double_Agent",
-      "date": "2006-10-17"
+      "date": "2006-10-17",
+      "files": {
+        "key": [
+          "Steam:13580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13580"
+        ]
+      }
     },
     "DMoMnM": {
       "name": "Dark Messiah of Might and Magic",
       "url": "https://en.wikipedia.org/wiki/Dark_Messiah_of_Might_and_Magic",
-      "date": "2006-10-25"
+      "date": "2006-10-25",
+      "files": {
+        "key": [
+          "Steam:2100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2100"
+        ]
+      }
     },
     "MindQuiz": {
       "name": "Mind Quiz",
@@ -1368,7 +1674,15 @@
     "RYRavingRabbids": {
       "name": "Rayman Raving Rabbids",
       "url": "https://en.wikipedia.org/wiki/Rayman_Raving_Rabbids",
-      "date": "2006-11-19"
+      "date": "2006-11-19",
+      "files": {
+        "key": [
+          "Steam:15080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15080",
+          "Gog:1453737805",
+          "WinReg:GOG.com/Games/1453737805"
+        ]
+      }
     },
     "RedSteel": {
       "name": "Red Steel",
@@ -1378,7 +1692,13 @@
     "TCRS:V": {
       "name": "Tom Clancy's Rainbow Six: Vegas",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Rainbow_Six_Vegas",
-      "date": "2006-11-21"
+      "date": "2006-11-21",
+      "files": {
+        "key": [
+          "Steam:13540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13540"
+        ]
+      }
     },
     "Horsez": {
       "name": "Horsez",
@@ -1421,7 +1741,13 @@
     "RE4": {
       "name": "Resident Evil 4",
       "url": "https://en.wikipedia.org/wiki/Resident_Evil_4",
-      "date": "2007-02-23"
+      "date": "2007-02-23",
+      "files": {
+        "key": [
+          "Steam:2050650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2050650"
+        ]
+      }
     },
     "TCGRAW2": {
       "name": "Tom Clancy's Ghost Recon Advanced Warfighter 2",
@@ -1450,7 +1776,15 @@
     "BeyondDivinity": {
       "name": "Beyond Divinity",
       "url": "https://en.wikipedia.org/wiki/Beyond_Divinity",
-      "date": "2007-04-02"
+      "date": "2007-04-02",
+      "files": {
+        "key": [
+          "Steam:219760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 219760",
+          "Gog:1207658806",
+          "WinReg:GOG.com/Games/1207658806"
+        ]
+      }
     },
     "PoP:RS": {
       "name": "Prince of Persia: Rival Swords",
@@ -1493,7 +1827,15 @@
     "Driver:PL": {
       "name": "Driver: Parallel Lines",
       "url": "https://en.wikipedia.org/wiki/Driver:_Parallel_Lines",
-      "date": "2007-07-28"
+      "date": "2007-07-28",
+      "files": {
+        "key": [
+          "Steam:21780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 21780",
+          "Gog:1207658825",
+          "WinReg:GOG.com/Games/1207658825"
+        ]
+      }
     },
     "TS": {
       "name": "The Settlers",
@@ -1547,7 +1889,13 @@
     "HoMnMV:TotE": {
       "name": "Heroes of Might and Magic V: Tribes of the East",
       "url": "https://en.wikipedia.org/wiki/The_Settlers:_Rise_of_an_Empire",
-      "date": "2007-10-17"
+      "date": "2007-10-17",
+      "files": {
+        "key": [
+          "Steam:15370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15370"
+        ]
+      }
     },
     "TotallySpies3:SA": {
       "name": "Totally Spies! 3: Secret Agents",
@@ -1633,7 +1981,13 @@
     },
     "Petz:H2": {
       "name": "Petz: Horsez 2",
-      "date": "2007-11-13"
+      "date": "2007-11-13",
+      "files": {
+        "key": [
+          "Steam:15160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15160"
+        ]
+      }
     },
     "RYRavingRabbids2": {
       "name": "Rayman Raving Rabbids 2",
@@ -1666,7 +2020,13 @@
     "NoMoreHeroes": {
       "name": "No More Heroes",
       "url": "https://en.wikipedia.org/wiki/No_More_Heroes_(video_game)",
-      "date": "2008-01-22"
+      "date": "2008-01-22",
+      "files": {
+        "key": [
+          "Gog:1952635766",
+          "WinReg:GOG.com/Games/1952635766"
+        ]
+      }
     },
     "ChessmasterLive": {
       "name": "Chessmaster Live",
@@ -1718,7 +2078,13 @@
     "TCRS:V2": {
       "name": "Tom Clancy's Rainbow Six: Vegas 2",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Rainbow_Six_Vegas_2",
-      "date": "2008-03-18"
+      "date": "2008-03-18",
+      "files": {
+        "key": [
+          "Steam:15120",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15120"
+        ]
+      }
     },
     "TheDogIsland": {
       "name": "The Dog Island",
@@ -1798,7 +2164,15 @@
     "BiA:HH": {
       "name": "Brothers in Arms: Hell's Highway",
       "url": "https://en.wikipedia.org/wiki/Brothers_in_Arms:_Hell%27s_Highway",
-      "date": "2008-09-23"
+      "date": "2008-09-23",
+      "files": {
+        "key": [
+          "Steam:15390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15390",
+          "Gog:1796017250",
+          "WinReg:GOG.com/Games/1796017250"
+        ]
+      }
     },
     "MySATCoach": {
       "name": "My SAT Coach",
@@ -1858,7 +2232,13 @@
     "FC2": {
       "name": "Far Cry 2",
       "url": "https://en.wikipedia.org/wiki/Far_Cry_2",
-      "date": "2008-10-21"
+      "date": "2008-10-21",
+      "files": {
+        "key": [
+          "Steam:19900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 19900"
+        ]
+      }
     },
     "GuitarRockTour": {
       "name": "Guitar Rock Tour",
@@ -1889,7 +2269,13 @@
     "TCE": {
       "name": "Tom Clancy's EndWar",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_EndWar",
-      "date": "2008-11-04"
+      "date": "2008-11-04",
+      "files": {
+        "key": [
+          "Steam:21800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 21800"
+        ]
+      }
     },
     "Imagine:PB": {
       "name": "Imagine: Party Babyz",
@@ -1959,7 +2345,15 @@
     "PoP": {
       "name": "Prince of Persia",
       "url": "https://en.wikipedia.org/wiki/Prince_of_Persia_(2008_video_game)",
-      "date": "2008-12-09"
+      "date": "2008-12-09",
+      "files": {
+        "key": [
+          "Steam:19980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 19980",
+          "Gog:1207659109",
+          "WinReg:GOG.com/Games/1207659109"
+        ]
+      }
     },
     "BabyLife": {
       "name": "Baby Life",
@@ -2095,7 +2489,15 @@
     "COJ:BiB": {
       "name": "Call of Juarez: Bound in Blood",
       "url": "https://en.wikipedia.org/wiki/Call_of_Juarez:_Bound_in_Blood",
-      "date": "2009-06-30"
+      "date": "2009-06-30",
+      "files": {
+        "key": [
+          "Steam:21980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 21980",
+          "Gog:1770556474",
+          "WinReg:GOG.com/Games/1770556474"
+        ]
+      }
     },
     "TMNT:TiTRS": {
       "name": "Teenage Mutant Ninja Turtles: Turtles in Time Re-Shelled",
@@ -2251,7 +2653,13 @@
     },
     "KnockoutParty": {
       "name": "Knockout Party",
-      "date": "2009-11-09"
+      "date": "2009-11-09",
+      "files": {
+        "key": [
+          "Steam:1162050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1162050"
+        ]
+      }
     },
     "Fairyland:MM": {
       "name": "Fairyland: Melody Magic",

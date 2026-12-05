@@ -18,7 +18,15 @@
     "U3": {
       "name": "Ultima III: Exodus",
       "url": "https://en.wikipedia.org/wiki/Ultima_III:_Exodus",
-      "date": "August 23, 1983"
+      "date": "August 23, 1983",
+      "files": {
+        "key": [
+          "Steam:3067500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3067500",
+          "Gog:1207662613",
+          "WinReg:GOG.com/Games/1207662613"
+        ]
+      }
     },
     "Moebius": {
       "name": "Moebius: The Orb of Celestial Harmony",
@@ -28,7 +36,15 @@
     "U4": {
       "name": "Ultima IV: Quest of the Avatar",
       "url": "https://en.wikipedia.org/wiki/Ultima_IV:_Quest_of_the_Avatar",
-      "date": "November 1, 1985"
+      "date": "November 1, 1985",
+      "files": {
+        "key": [
+          "Steam:3067510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3067510",
+          "Gog:1207658962",
+          "WinReg:GOG.com/Games/1207658962"
+        ]
+      }
     },
     "AutoDuel": {
       "name": "AutoDuel",
@@ -47,7 +63,15 @@
     "U1": {
       "name": "Ultima I: The First Age of Darkness",
       "url": "https://en.wikipedia.org/wiki/Ultima_I:_The_First_Age_of_Darkness",
-      "date": "June 1, 1981"
+      "date": "June 1, 1981",
+      "files": {
+        "key": [
+          "Steam:3067480",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3067480",
+          "Gog:1207662593",
+          "WinReg:GOG.com/Games/1207662593"
+        ]
+      }
     },
     "2400AD": {
       "name": "2400 A.D.",
@@ -62,7 +86,15 @@
     "U5": {
       "name": "Ultima V: Warriors of Destiny",
       "url": "https://en.wikipedia.org/wiki/Ultima_V:_Warriors_of_Destiny",
-      "date": "March 1, 1988"
+      "date": "March 1, 1988",
+      "files": {
+        "key": [
+          "Steam:3067520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3067520",
+          "Gog:1207662443",
+          "WinReg:GOG.com/Games/1207662443"
+        ]
+      }
     },
     "KoL": {
       "name": "Knights of Legend",
@@ -92,7 +124,15 @@
     "U6": {
       "name": "Ultima VI: The False Prophet",
       "url": "https://en.wikipedia.org/wiki/Ultima_VI:_The_False_Prophet",
-      "date": "April 1, 1990"
+      "date": "April 1, 1990",
+      "files": {
+        "key": [
+          "Steam:3067530",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3067530",
+          "Gog:1207662453",
+          "WinReg:GOG.com/Games/1207662453"
+        ]
+      }
     },
     "WC": {
       "name": "Wing Commander",
@@ -112,12 +152,24 @@
     "U:TSE": {
       "name": "Worlds of Ultima: The Savage Empire",
       "url": "https://en.wikipedia.org/wiki/Omega_(video_game)",
-      "date": "December 29, 1990"
+      "date": "December 29, 1990",
+      "files": {
+        "key": [
+          "Gog:1207659061",
+          "WinReg:GOG.com/Games/1207659061"
+        ]
+      }
     },
     "U:WoA2": {
       "name": "Ultima: Worlds of Adventure 2: Martian Dreams",
       "url": "https://en.wikipedia.org/wiki/Ultima:_Worlds_of_Adventure_2:_Martian_Dreams",
-      "date": "April 4, 1991"
+      "date": "April 4, 1991",
+      "files": {
+        "key": [
+          "Gog:1207659062",
+          "WinReg:GOG.com/Games/1207659062"
+        ]
+      }
     },
     "WC2:VotK": {
       "name": "Wing Commander II: Vengeance of the Kilrathi",
@@ -165,7 +217,15 @@
     "SC": {
       "name": "Strike Commander",
       "url": "https://en.wikipedia.org/wiki/Strike_Commander",
-      "date": "April 1, 1993"
+      "date": "April 1, 1993",
+      "files": {
+        "key": [
+          "Steam:3067110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3067110",
+          "Gog:1207659195",
+          "WinReg:GOG.com/Games/1207659195"
+        ]
+      }
     },
     "U7:SI": {
       "name": "Ultima VII Part Two: Serpent Isle",
@@ -185,7 +245,15 @@
     "WCA": {
       "name": "Wing Commander Academy",
       "url": "https://www.gog.com/en/game/wing_commander_academy",
-      "date": "August 27, 1993"
+      "date": "August 27, 1993",
+      "files": {
+        "key": [
+          "Steam:3067090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3067090",
+          "Gog:1207659473",
+          "WinReg:GOG.com/Games/1207659473"
+        ]
+      }
     },
     "WC:P": {
       "name": "Wing Commander: Privateer",
@@ -200,6 +268,14 @@
           "name": "Privateer: Righteous Fire",
           "date": "1994-01-01"
         }
+      },
+      "files": {
+        "key": [
+          "Steam:2008760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2008760",
+          "Gog:1207658938",
+          "WinReg:GOG.com/Games/1207658938"
+        ]
       }
     },
     "U:RoV2": {
@@ -252,12 +328,28 @@
     "SS": {
       "name": "System Shock",
       "url": "https://en.wikipedia.org/wiki/System_Shock",
-      "date": "September 23, 1994"
+      "date": "September 23, 1994",
+      "files": {
+        "key": [
+          "Steam:482400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 482400",
+          "Gog:1439637285",
+          "WinReg:GOG.com/Games/1439637285"
+        ]
+      }
     },
     "WC:A": {
       "name": "Wing Commander: Armada",
       "url": "https://en.wikipedia.org/wiki/Wing_Commander:_Armada",
-      "date": "September 1, 1994"
+      "date": "September 1, 1994",
+      "files": {
+        "key": [
+          "Steam:3067100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3067100",
+          "Gog:1207659603",
+          "WinReg:GOG.com/Games/1207659603"
+        ]
+      }
     },
     "WC3": {
       "name": "Wing Commander III: Heart of the Tiger",
@@ -267,12 +359,26 @@
     "BioForge": {
       "name": "BioForge",
       "url": "https://en.wikipedia.org/wiki/BioForge",
-      "date": "March 29, 1995"
+      "date": "March 29, 1995",
+      "files": {
+        "key": [
+          "Gog:1207659125",
+          "WinReg:GOG.com/Games/1207659125"
+        ]
+      }
     },
     "C:NR": {
       "name": "Crusader: No Remorse",
       "url": "https://en.wikipedia.org/wiki/Crusader:_No_Remorse",
-      "date": "August 31, 1995"
+      "date": "August 31, 1995",
+      "files": {
+        "key": [
+          "Steam:3066890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3066890",
+          "Gog:1207658933",
+          "WinReg:GOG.com/Games/1207658933"
+        ]
+      }
     },
     "CyberMage": {
       "name": "CyberMage: Darklight Awakening",
@@ -282,7 +388,13 @@
     "WoG": {
       "name": "Wings of Glory",
       "url": "https://en.wikipedia.org/wiki/Wings_of_Glory",
-      "date": "1995-01-01"
+      "date": "1995-01-01",
+      "files": {
+        "key": [
+          "Steam:965620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 965620"
+        ]
+      }
     },
     "Abuse": {
       "name": "Abuse",
@@ -292,7 +404,15 @@
     "C:NR2": {
       "name": "Crusader: No Regret",
       "url": "https://en.wikipedia.org/wiki/Crusader:_No_Regret",
-      "date": "September 12, 1996"
+      "date": "September 12, 1996",
+      "files": {
+        "key": [
+          "Steam:3066900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3066900",
+          "Gog:1207658982",
+          "WinReg:GOG.com/Games/1207658982"
+        ]
+      }
     },
     "J:L": {
       "name": "Jane's AH-64D Longbow",
@@ -448,7 +568,9 @@
           "Gog:1207659093",
           "WinReg:GOG.com/GOGULTIMA9",
           "WinReg:GOG.com/Games/1207659093",
-          "Local:Ultima 9"
+          "Local:Ultima 9",
+          "Steam:3067560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3067560"
         ]
       }
     }

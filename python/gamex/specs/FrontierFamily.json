@@ -89,7 +89,15 @@
     "TV:OtR": {
       "name": "Thrillville: Off the Rails",
       "url": "https://en.wikipedia.org/wiki/Thrillville:_Off_the_Rails",
-      "date": "2007-10-16"
+      "date": "2007-10-16",
+      "files": {
+        "key": [
+          "Steam:6080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6080",
+          "Gog:1505509034",
+          "WinReg:GOG.com/Games/1505509034"
+        ]
+      }
     },
     "LW": {
       "name": "LostWinds",
@@ -329,7 +337,13 @@
     "W4K:AoS:RoR": {
       "name": "Warhammer Age of Sigmar: Realms of Ruin",
       "url": "https://en.wikipedia.org/wiki/Warhammer_Age_of_Sigmar",
-      "date": "2023-01-01"
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:1844380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1844380"
+        ]
+      }
     }
   }
 }

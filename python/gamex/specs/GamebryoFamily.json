@@ -58,7 +58,9 @@
       "date": "November 15, 2001",
       "files": {
         "key": [
-          "Gog:x"
+          "Gog:x",
+          "Steam:15740",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15740"
         ]
       }
     },
@@ -98,7 +100,9 @@
       "date": "March 26, 2002",
       "files": {
         "key": [
-          "Steam:8880"
+          "Steam:8880",
+          "Gog:1445250806",
+          "WinReg:GOG.com/Games/1445250806"
         ]
       }
     },
@@ -109,7 +113,11 @@
       "date": "April 19, 2002",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:1417950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1417950",
+          "Gog:1207658701",
+          "WinReg:GOG.com/Games/1207658701"
         ]
       }
     },
@@ -120,7 +128,9 @@
       "date": "February 28, 2002",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Gog:1478736295",
+          "WinReg:GOG.com/Games/1478736295"
         ]
       }
     },
@@ -175,7 +185,11 @@
       "date": "November 22, 2004",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:3920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3920",
+          "Gog:1445250653",
+          "WinReg:GOG.com/Games/1445250653"
         ]
       }
     },
@@ -186,7 +200,9 @@
       "date": "October 25, 2005",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:3900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3900"
         ]
       }
     },
@@ -225,7 +241,11 @@
       "date": "October 17, 2006",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:7600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7600",
+          "Gog:1445250539",
+          "WinReg:GOG.com/Games/1445250539"
         ]
       }
     },
@@ -280,7 +300,9 @@
       "date": "March 4, 2008",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:12200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 12200"
         ]
       }
     },
@@ -302,7 +324,9 @@
       "date": "December 8, 2008",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:18500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 18500"
         ]
       }
     },
@@ -363,7 +387,9 @@
       "date": "November 13, 2008",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:427510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 427510"
         ]
       }
     },
@@ -374,7 +400,9 @@
       "date": "September 2, 2008",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:799960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 799960"
         ]
       }
     },
@@ -531,7 +559,9 @@
       "date": "October 28, 2010",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:2229260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2229260"
         ]
       }
     },
@@ -575,7 +605,9 @@
       "date": "March 1, 2011",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:39120",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 39120"
         ]
       }
     },
@@ -597,7 +629,9 @@
       "date": "April 13, 2011",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:99120",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 99120"
         ]
       }
     },
@@ -619,7 +653,9 @@
       "date": "October 15, 2012",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:620620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 620620"
         ]
       }
     },
@@ -680,7 +716,9 @@
       "date": "April 22, 2025",
       "files": {
         "key": [
-          "x:x"
+          "x:x",
+          "Steam:2623190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2623190"
         ]
       }
     }

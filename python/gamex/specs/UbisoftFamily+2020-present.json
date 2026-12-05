@@ -12,7 +12,13 @@
     "Trackmania": {
       "name": "Trackmania",
       "url": "https://en.wikipedia.org/wiki/TrackMania_(2020_video_game)",
-      "date": "2020-07-01"
+      "date": "2020-07-01",
+      "files": {
+        "key": [
+          "Steam:2225070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2225070"
+        ]
+      }
     },
     "HyperScape": {
       "name": "Hyper Scape",
@@ -29,17 +35,35 @@
     },
     "AGOS:AGoS": {
       "name": "AGOS: A Game of Space",
-      "date": "2020-10-28"
+      "date": "2020-10-28",
+      "files": {
+        "key": [
+          "Steam:1392700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1392700"
+        ]
+      }
     },
     "WatchDogs:L": {
       "name": "Watch Dogs: Legion",
       "url": "https://en.wikipedia.org/wiki/Watch_Dogs:_Legion",
-      "date": "2020-10-29"
+      "date": "2020-10-29",
+      "files": {
+        "key": [
+          "Steam:2239550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2239550"
+        ]
+      }
     },
     "ACValhalla": {
       "name": "Assassin's Creed Valhalla",
       "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Valhalla",
-      "date": "2020-11-10"
+      "date": "2020-11-10",
+      "files": {
+        "key": [
+          "Steam:2208920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2208920"
+        ]
+      }
     },
     "FamilyFeud": {
       "name": "Family Feud",
@@ -57,7 +81,13 @@
     "ImmortalsFenyxRising": {
       "name": "Immortals Fenyx Rising",
       "url": "https://en.wikipedia.org/wiki/Immortals_Fenyx_Rising",
-      "date": "2020-12-03"
+      "date": "2020-12-03",
+      "files": {
+        "key": [
+          "Steam:2221920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2221920"
+        ]
+      }
     },
     "SPVTW:TGCE": {
       "name": "Scott Pilgrim vs. The World: The Game - Complete Edition",
@@ -67,7 +97,13 @@
     "FC6": {
       "name": "Far Cry 6",
       "url": "https://en.wikipedia.org/wiki/Far_Cry_6",
-      "date": "2021-10-07"
+      "date": "2021-10-07",
+      "files": {
+        "key": [
+          "Steam:2369390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2369390"
+        ]
+      }
     },
     "DiscoveryTour:VA": {
       "name": "Discovery Tour: Viking Age",
@@ -76,7 +112,13 @@
     "RidersRepublic": {
       "name": "Riders Republic",
       "url": "https://en.wikipedia.org/wiki/Riders_Republic",
-      "date": "2021-10-28"
+      "date": "2021-10-28",
+      "files": {
+        "key": [
+          "Steam:2290180",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2290180"
+        ]
+      }
     },
     "JustDance2022": {
       "name": "Just Dance 2022",
@@ -85,7 +127,13 @@
     },
     "Monopoly:M": {
       "name": "Monopoly: Madness",
-      "date": "2021-12-09"
+      "date": "2021-12-09",
+      "files": {
+        "key": [
+          "Steam:2383760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2383760"
+        ]
+      }
     },
     "ClashofBeasts": {
       "name": "Clash of Beasts",
@@ -94,7 +142,13 @@
     "TCRSExtraction": {
       "name": "Tom Clancy's Rainbow Six Extraction",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Rainbow_Six_Extraction",
-      "date": "2022-01-20"
+      "date": "2022-01-20",
+      "files": {
+        "key": [
+          "Steam:2379390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2379390"
+        ]
+      }
     },
     "TrivialPursuitLive:2": {
       "name": "Trivial Pursuit Live! 2",
@@ -103,7 +157,13 @@
     "RollerChampions": {
       "name": "Roller Champions",
       "url": "https://en.wikipedia.org/wiki/Roller_Champions",
-      "date": "2022-05-25"
+      "date": "2022-05-25",
+      "files": {
+        "key": [
+          "Steam:2211280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2211280"
+        ]
+      }
     },
     "Rabbids:PoL": {
       "name": "Rabbids: Party of Legends",
@@ -116,7 +176,13 @@
     "Rocksmith:P": {
       "name": "Rocksmith+",
       "url": "https://en.wikipedia.org/wiki/Rocksmith%2B",
-      "date": "2022-09-06"
+      "date": "2022-09-06",
+      "files": {
+        "key": [
+          "Steam:2834910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2834910"
+        ]
+      }
     },
     "MarioRabbidsSparksofHope": {
       "name": "Mario + Rabbids Sparks of Hope",
@@ -131,16 +197,34 @@
     "OddBallers": {
       "name": "OddBallers",
       "url": "https://en.wikipedia.org/wiki/OddBallers",
-      "date": "2023-01-23"
+      "date": "2023-01-23",
+      "files": {
+        "key": [
+          "Steam:1064070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1064070"
+        ]
+      }
     },
     "ValiantHearts:CH": {
       "name": "Valiant Hearts: Coming Home",
-      "date": "2023-01-31"
+      "date": "2023-01-31",
+      "files": {
+        "key": [
+          "Steam:2741360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2741360"
+        ]
+      }
     },
     "TS:NA": {
       "name": "The Settlers: New Allies",
       "url": "https://en.wikipedia.org/wiki/The_Settlers:_New_Allies",
-      "date": "2023-02-17"
+      "date": "2023-02-17",
+      "files": {
+        "key": [
+          "Steam:2750080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2750080"
+        ]
+      }
     },
     "MightyQuestRoguePalace": {
       "name": "Mighty Quest Rogue Palace",
@@ -149,12 +233,24 @@
     "TheCrewMotorfest": {
       "name": "The Crew Motorfest",
       "url": "https://en.wikipedia.org/wiki/The_Crew_Motorfest",
-      "date": "2023-09-14"
+      "date": "2023-09-14",
+      "files": {
+        "key": [
+          "Steam:2698940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2698940"
+        ]
+      }
     },
     "ACMirage": {
       "name": "Assassin's Creed Mirage",
       "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Mirage",
-      "date": "2023-10-05"
+      "date": "2023-10-05",
+      "files": {
+        "key": [
+          "Steam:3035570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3035570"
+        ]
+      }
     },
     "JustDance2024Edition": {
       "name": "Just Dance 2024 Edition",
@@ -169,17 +265,35 @@
     "Avatar:FoP": {
       "name": "Avatar: Frontiers of Pandora",
       "url": "https://en.wikipedia.org/wiki/Avatar:_Frontiers_of_Pandora",
-      "date": "2023-12-07"
+      "date": "2023-12-07",
+      "files": {
+        "key": [
+          "Steam:2840770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2840770"
+        ]
+      }
     },
     "PoP:TLC": {
       "name": "Prince of Persia: The Lost Crown",
       "url": "https://en.wikipedia.org/wiki/Prince_of_Persia:_The_Lost_Crown",
-      "date": "2024-01-18"
+      "date": "2024-01-18",
+      "files": {
+        "key": [
+          "Steam:2751000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2751000"
+        ]
+      }
     },
     "SkullandBones": {
       "name": "Skull and Bones",
       "url": "https://en.wikipedia.org/wiki/Skull_and_Bones_(video_game)",
-      "date": "2024-02-16"
+      "date": "2024-02-16",
+      "files": {
+        "key": [
+          "Steam:2853730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2853730"
+        ]
+      }
     },
     "Invincible:GtG": {
       "name": "Invincible: Guarding the Globe",
@@ -198,7 +312,13 @@
     "StarWarsOutlaws": {
       "name": "Star Wars Outlaws",
       "url": "https://en.wikipedia.org/wiki/Star_Wars_Outlaws",
-      "date": "2024-01-01"
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2842040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2842040"
+        ]
+      }
     },
     "XDefiant": {
       "name": "XDefiant",

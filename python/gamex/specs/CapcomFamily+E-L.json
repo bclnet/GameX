@@ -65,7 +65,13 @@
       "name": "Ether Vapor Remaster",
       "dev": "Edelweiss",
       "date": "2012-09-27",
-      "form": "Windows"
+      "form": "Windows",
+      "files": {
+        "key": [
+          "Steam:214570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 214570"
+        ]
+      }
     },
     "Everblue": {
       "name": "Everblue",
@@ -95,7 +101,13 @@
         "https://en.wikipedia.org/wiki/Exoprimal"
       ],
       "date": "2023-07-23",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:1286320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1286320"
+        ]
+      }
     },
     "EotB": {
       "name": "Eye of the Beholder",
@@ -113,7 +125,13 @@
     "FairyBloomFreesia": {
       "name": "Fairy Bloom Freesia",
       "date": "2012-10-17",
-      "form": "Windows"
+      "form": "Windows",
+      "files": {
+        "key": [
+          "Steam:214590",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 214590"
+        ]
+      }
     },
     "GnG:FM": {
       "name": "Famicom Mini: Ghosts 'n Goblins",
@@ -324,7 +342,13 @@
         "https://en.wikipedia.org/wiki/Ghost_Trick:_Phantom_Detective"
       ],
       "date": "2023-06-30",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:1967430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1967430"
+        ]
+      }
     },
     "GigaWing": {
       "name": "Giga Wing",
@@ -368,7 +392,15 @@
       ],
       "dev": "Santa Monica Studio",
       "date": "2005-11-17",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:1593500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1593500",
+          "Gog:1074905459",
+          "WinReg:GOG.com/Games/1074905459"
+        ]
+      }
     },
     "GoW2": {
       "name": "God of War II",

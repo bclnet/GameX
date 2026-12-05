@@ -382,7 +382,13 @@
       "date": "2000-04-27",
       "form": "Console;Windows",
       "files": {
-        "key": "Abandon:breath-of-fire-iv-bgw"
+        "key": [
+          "Abandon:breath-of-fire-iv-bgw",
+          "Steam:4249150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4249150",
+          "Gog:1587885678",
+          "WinReg:GOG.com/Games/1587885678"
+        ]
       }
     },
     "BoF6": {
@@ -1081,7 +1087,9 @@
           "Steam:329050",
           "Xbox:BPZT3CQCCWKG",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 329050",
-          "Local:Special Edition"
+          "Local:Special Edition",
+          "Gog:1874889748",
+          "WinReg:GOG.com/Games/1874889748"
         ],
         "path": "nativeDX10"
       }
@@ -1135,7 +1143,9 @@
           "Steam:631510",
           "Xbox:BVNRFF9XJ6KM",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 631510",
-          "Local:Devil May Cry HD Collection"
+          "Local:Devil May Cry HD Collection",
+          "Gog:1351925727",
+          "WinReg:GOG.com/Games/1351925727"
         ],
         "path": "data"
       }
@@ -1151,13 +1161,29 @@
       "name": "Dino Crisis",
       "url": "https://en.wikipedia.org/wiki/Dino_Crisis_(video_game)",
       "date": "1999-07-01",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:4249130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4249130",
+          "Gog:1661434114",
+          "WinReg:GOG.com/Games/1661434114"
+        ]
+      }
     },
     "DC2": {
       "name": "Dino Crisis 2",
       "url": "https://en.wikipedia.org/wiki/Dino_Crisis_2",
       "date": "2000-09-13",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:4249140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4249140",
+          "Gog:1597741823",
+          "WinReg:GOG.com/Games/1597741823"
+        ]
+      }
     },
     "DC3": {
       "name": "Dino Crisis 3",

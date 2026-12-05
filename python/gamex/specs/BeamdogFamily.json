@@ -150,7 +150,9 @@
         "key": [
           "Steam:898920",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 898920",
-          "Local:AxisAllies"
+          "Local:AxisAllies",
+          "Gog:1406874362",
+          "WinReg:GOG.com/Games/1406874362"
         ]
       }
     },

@@ -83,7 +83,13 @@
       "engine": "idTech:0",
       "url": "https://en.wikipedia.org/wiki/Wolfenstein_3D",
       "date": "1992-05-05",
-      "tag": "DOS"
+      "tag": "DOS",
+      "files": {
+        "key": [
+          "Steam:2270",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2270"
+        ]
+      }
     },
     "TOTD": {
       "name": "Tiles of the Dragon",
@@ -361,15 +367,17 @@
       "name": "Doom (2016)",
       "engine": "idTech:6",
       "url": [
-        "https://store.steampowered.com/app/0",
+        "https://store.steampowered.com/app/379720",
         "https://en.wikipedia.org/wiki/Doom_(2016_video_game)"
       ],
       "date": "2016-05-13",
       "files": {
         "key": [
-          "Steam:0",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 0",
-          "Local:Doom"
+          "Steam:379720",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 379720",
+          "Local:Doom",
+          "Gog:1390579243",
+          "WinReg:GOG.com/Games/1390579243"
         ]
       }
     },
@@ -400,7 +408,7 @@
       "files": {
         "key": [
           "Steam:548570",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 0",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 548570",
           "Local:Rage 2"
         ]
       }
@@ -409,15 +417,17 @@
       "name": "Doom Eternal",
       "engine": "idTech:7",
       "url": [
-        "https://store.steampowered.com/app/0",
+        "https://store.steampowered.com/app/782330",
         "https://en.wikipedia.org/wiki/Doom_Eternal"
       ],
       "date": "2020-05-20",
       "files": {
         "key": [
-          "Steam:0",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 0",
-          "Local:Doom Eternal"
+          "Steam:782330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 782330",
+          "Local:Doom Eternal",
+          "Gog:1344230395",
+          "WinReg:GOG.com/Games/1344230395"
         ]
       }
     },

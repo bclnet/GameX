@@ -32,7 +32,9 @@
         "key": [
           "Gog:1207658669",
           "WinReg:GOG.com/Games/1207658669",
-          "Local:Shattered Steel"
+          "Local:Shattered Steel",
+          "Steam:624060",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 624060"
         ]
       }
     },

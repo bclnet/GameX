@@ -97,7 +97,13 @@
     },
     "Slipstream": {
       "name": "Slipstream",
-      "date": "1995-01-01"
+      "date": "1995-01-01",
+      "files": {
+        "key": [
+          "Gog:1099471765",
+          "WinReg:GOG.com/Games/1099471765"
+        ]
+      }
     },
     "SmurfsVillage": {
       "name": "Smurfs' Village",
@@ -206,7 +212,13 @@
     "SFA2": {
       "name": "Street Fighter Alpha 2",
       "url": "https://en.wikipedia.org/wiki/Street_Fighter_Alpha_2",
-      "date": "February 27, 1996"
+      "date": "February 27, 1996",
+      "files": {
+        "key": [
+          "Gog:1207659134",
+          "WinReg:GOG.com/Games/1207659134"
+        ]
+      }
     },
     "SFA3": {
       "name": "Street Fighter Alpha 3",
@@ -315,7 +327,13 @@
     "SF4": {
       "name": "Street Fighter IV",
       "url": "https://en.wikipedia.org/wiki/Street_Fighter_IV",
-      "date": "July 18, 2008"
+      "date": "July 18, 2008",
+      "files": {
+        "key": [
+          "Steam:21660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 21660"
+        ]
+      }
     },
     "SF4:V": {
       "name": "Street Fighter IV: Volt",
@@ -346,7 +364,13 @@
     "SF6": {
       "name": "Street Fighter 6",
       "url": "https://en.wikipedia.org/wiki/Street_Fighter_6",
-      "date": "June 2, 2023"
+      "date": "June 2, 2023",
+      "files": {
+        "key": [
+          "Steam:1364780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1364780"
+        ]
+      }
     },
     "SFX:MM": {
       "name": "Street Fighter X Mega Man",
@@ -516,7 +540,13 @@
     "SweetHome": {
       "name": "Sweet Home",
       "url": "https://en.wikipedia.org/wiki/Sweet_Home_(video_game)",
-      "date": "December 15, 1989"
+      "date": "December 15, 1989",
+      "files": {
+        "key": [
+          "Steam:3528450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3528450"
+        ]
+      }
     },
     "Sydney2000": {
       "name": "Sydney 2000",

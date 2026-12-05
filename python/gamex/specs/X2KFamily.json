@@ -25,7 +25,7 @@
       "date": "2002-08-29",
       "form": "Console;Windows",
       "files": {
-        "keys": [
+        "key": [
           "Steam:40990"
         ]
       }
@@ -66,7 +66,7 @@
       "date": "2005-04-19",
       "form": "Windows",
       "files": {
-        "keys": [
+        "key": [
           "Steam:40960"
         ]
       }
@@ -126,7 +126,7 @@
       "date": "2005-10-11",
       "form": "Console;Windows",
       "files": {
-        "keys": [
+        "key": [
           "Steam:204340"
         ]
       }
@@ -168,7 +168,7 @@
       "date": "2005-10-25",
       "form": "Windows",
       "files": {
-        "keys": [
+        "key": [
           "Abandon:XXX"
         ]
       }
@@ -184,7 +184,7 @@
       "date": "2005-10-25",
       "form": "Windows",
       "files": {
-        "keys": [
+        "key": [
           "Steam:3900"
         ]
       }
@@ -242,7 +242,7 @@
       "date": "2006-03-20",
       "form": "Console;Windows",
       "files": {
-        "keys": [
+        "key": [
           "Steam:22330"
         ]
       }
@@ -269,7 +269,7 @@
       "date": "2006-04-15",
       "form": "Console;Windows",
       "files": {
-        "keys": [
+        "key": [
           "Abandon:XXX"
         ]
       }
@@ -285,7 +285,7 @@
       "date": "2006-07-11",
       "form": "Console;Windows",
       "files": {
-        "keys": [
+        "key": [
           "Abandon:XXX"
         ]
       }
@@ -301,8 +301,10 @@
       "date": "2006-07-26",
       "form": "Windows",
       "files": {
-        "keys": [
-          "Steam:3980"
+        "key": [
+          "Steam:3980",
+          "Gog:1367477034",
+          "WinReg:GOG.com/Games/1367477034"
         ]
       }
     },
@@ -317,7 +319,7 @@
       "date": "2006-08-04",
       "form": "Windows",
       "files": {
-        "keys": [
+        "key": [
           "Steam:39200"
         ]
       }
@@ -354,8 +356,10 @@
       "date": "2006-10-17",
       "form": "Windows",
       "files": {
-        "keys": [
-          "Steam:7600"
+        "key": [
+          "Steam:7600",
+          "Gog:1445250539",
+          "WinReg:GOG.com/Games/1445250539"
         ]
       }
     },
@@ -367,7 +371,7 @@
       "date": "2006-10-23",
       "form": "Windows",
       "files": {
-        "keys": [
+        "key": [
           "Steam:40980"
         ]
       }
@@ -405,7 +409,7 @@
       "date": "2007-02-27",
       "form": "Console",
       "files": {
-        "keys": [
+        "key": [
           "Steam:7110"
         ]
       }
@@ -459,7 +463,7 @@
       "date": "2007-06-25",
       "form": "Console",
       "files": {
-        "keys": [
+        "key": [
           "Steam:7670"
         ]
       }
@@ -514,7 +518,7 @@
       "date": "2007-11-29",
       "form": "Console",
       "files": {
-        "keys": [
+        "key": [
           "Abandon:XXX"
         ]
       }
@@ -546,7 +550,13 @@
       "dls": "https://store.steampowered.com/app/1249740/Carnival_Games/",
       "dev": "Cat Daddy Games;2K China;Mass Media Games",
       "date": "2008-07-08",
-      "form": "Mobile;Console;Windows"
+      "form": "Mobile;Console;Windows",
+      "files": {
+        "key": [
+          "Steam:1249740",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1249740"
+        ]
+      }
     },
     "SM:CR": {
       "name": "Sid Meier's Civilization Revolution",
@@ -704,7 +714,13 @@
       ],
       "dev": "Silver Wish Games",
       "date": "2009-10-14",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:8970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 8970"
+        ]
+      }
     },
     "BL": {
       "name": "Borderlands",
@@ -767,7 +783,13 @@
       "dls": "https://store.steampowered.com/app/8850/BioShock_2/",
       "dev": "2K Marin;2K Australia;Digital Extremes;Arkane Studios;2K Boston",
       "date": "2010-02-09",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:8850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 8850"
+        ]
+      }
     },
     "TMoPBW": {
       "name": "The Misadventures of P.B. Winterbottom",
@@ -821,7 +843,13 @@
       "dls": "https://store.steampowered.com/app/8930/Sid_Meiers_Civilization_V/",
       "dev": "Firaxis Games;2K Shanghai",
       "date": "2010-09-21",
-      "form": "Windows"
+      "form": "Windows",
+      "files": {
+        "key": [
+          "Steam:8930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 8930"
+        ]
+      }
     },
     "NBA2K11": {
       "name": "NBA 2K11",
@@ -947,7 +975,13 @@
       ],
       "dev": "Digital Extremes;2K China",
       "date": "2012-02-07",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:67370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 67370"
+        ]
+      }
     },
     "CG:MSMD": {
       "name": "Carnival Games: Monkey See, Monkey Do",
@@ -1014,6 +1048,12 @@
           "name": "Borderlands 2: Ultra HD",
           "date": "2019-04-03"
         }
+      },
+      "files": {
+        "key": [
+          "Steam:49520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 49520"
+        ]
       }
     },
     "GridBlock": {
@@ -1050,7 +1090,13 @@
       ],
       "dev": "Firaxis Games;2K China;Blind Squirrel Games;Darkside Game Studios;Digital Extremes",
       "date": "2012-10-09",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:200510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 200510"
+        ]
+      }
     },
     "BLL": {
       "name": "Borderlands Legends",
@@ -1105,7 +1151,13 @@
       ],
       "dev": "Irrational Games;2K Australia",
       "date": "2013-03-26",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:8870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 8870"
+        ]
+      }
     },
     "HauntedHollow": {
       "name": "Haunted Hollow",
@@ -1151,7 +1203,15 @@
       ],
       "dev": "2K Marin;2K Australia;2K China",
       "date": "2013-08-20",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:65930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 65930",
+          "Gog:1166983063",
+          "WinReg:GOG.com/Games/1166983063"
+        ]
+      }
     },
     "2KDrive": {
       "name": "2K Drive",
@@ -1222,7 +1282,13 @@
       ],
       "dev": "2K Australia;Gearbox Software;Darkside Game Studios;2K China",
       "date": "2014-10-14",
-      "form": "Mobile;Console;Windows"
+      "form": "Mobile;Console;Windows",
+      "files": {
+        "key": [
+          "Steam:261640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 261640"
+        ]
+      }
     },
     "NHL2K": {
       "name": "NHL 2K",
@@ -1237,7 +1303,13 @@
       "dls": "https://store.steampowered.com/app/65980/Sid_Meiers_Civilization_Beyond_Earth/",
       "dev": "Firaxis Games",
       "date": "2014-10-24",
-      "form": "Windows"
+      "form": "Windows",
+      "files": {
+        "key": [
+          "Steam:65980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 65980"
+        ]
+      }
     },
     "WWE2K15": {
       "name": "WWE 2K15",
@@ -1328,7 +1400,15 @@
       ],
       "dev": "Firaxis Games;The Workshop;Blind Squirrel Games",
       "date": "2016-02-05",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:268500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 268500",
+          "Gog:1482002159",
+          "WinReg:GOG.com/Games/1482002159"
+        ]
+      }
     },
     "XCOM:EUP": {
       "name": "XCOM: Enemy Unknown Plus",
@@ -1398,7 +1478,13 @@
       ],
       "dev": "Blind Squirrel Games",
       "date": "2016-09-15",
-      "form": "Windows"
+      "form": "Windows",
+      "files": {
+        "key": [
+          "Steam:409710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 409710"
+        ]
+      }
     },
     "BS2:R": {
       "name": "BioShock 2 Remastered",
@@ -1410,7 +1496,13 @@
       ],
       "dev": "Blind Squirrel Games",
       "date": "2016-09-15",
-      "form": "Windows"
+      "form": "Windows",
+      "files": {
+        "key": [
+          "Steam:409720",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 409720"
+        ]
+      }
     },
     "NBA2K17": {
       "name": "NBA 2K17",
@@ -1455,7 +1547,13 @@
       ],
       "dev": "Firaxis Games;Aspyr",
       "date": "2016-10-21",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:289070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 289070"
+        ]
+      }
     },
     "CG:VR": {
       "name": "Carnival Games VR",
@@ -1466,7 +1564,13 @@
       ],
       "dev": "Cat Daddy Games;Wahoo Studios",
       "date": "2016-10-28",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:458920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 458920"
+        ]
+      }
     },
     "NBA2K:VR": {
       "name": "NBA 2KVR Experience",
@@ -1610,7 +1714,13 @@
       ],
       "dev": "Gearbox Software",
       "date": "2019-09-13",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:397540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 397540"
+        ]
+      }
     },
     "WWE2K20": {
       "name": "WWE 2K20",
@@ -1628,7 +1738,15 @@
       ],
       "dev": "Firaxis Games",
       "date": "2020-04-24",
-      "form": "Windows"
+      "form": "Windows",
+      "files": {
+        "key": [
+          "Steam:882100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 882100",
+          "Gog:1914671919",
+          "WinReg:GOG.com/Games/1914671919"
+        ]
+      }
     },
     "PGATour2K21": {
       "name": "PGA Tour 2K21",
@@ -1668,7 +1786,15 @@
       "dls": "https://store.steampowered.com/app/1030840/Mafia_Definitive_Edition/",
       "dev": "Hangar 13;Climax Studios;Snappers Systems",
       "date": "2020-09-25",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:1030840",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1030840",
+          "Gog:1993581340",
+          "WinReg:GOG.com/Games/1993581340"
+        ]
+      }
     },
     "M2:DE": {
       "name": "Mafia II: Definitive Edition",
@@ -1679,7 +1805,13 @@
       ],
       "dev": "Hangar 13;D3T",
       "date": "2020-05-19",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:1030830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1030830"
+        ]
+      }
     },
     "NBA:SC": {
       "name": "NBA SuperCard",
@@ -1705,7 +1837,15 @@
       ],
       "dev": "Red Kite Games",
       "date": "2021-10-01",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:360430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 360430",
+          "Gog:1578751750",
+          "WinReg:GOG.com/Games/1578751750"
+        ]
+      }
     },
     "WWE2K22": {
       "name": "WWE 2K22",
@@ -1723,7 +1863,13 @@
       ],
       "dev": "Gearbox Software",
       "date": "2022-03-25",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:1286680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1286680"
+        ]
+      }
     },
     "TheQuarry": {
       "name": "The Quarry",
@@ -1735,7 +1881,13 @@
       ],
       "dev": "Supermassive Games",
       "date": "2022-06-10",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:1577120",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1577120"
+        ]
+      }
     },
     "NBA2K23": {
       "name": "NBA 2K23",
@@ -1765,7 +1917,13 @@
       ],
       "dev": "Gearbox Software Quebec",
       "date": "2022-10-21",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:1454970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1454970"
+        ]
+      }
     },
     "Marvel:MS": {
       "name": "Marvel's Midnight Suns",
@@ -1776,7 +1934,13 @@
       ],
       "dev": "Firaxis Games",
       "date": "2022-12-02",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:368260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 368260"
+        ]
+      }
     },
     "WWE2K23": {
       "name": "WWE 2K23",
@@ -1820,7 +1984,13 @@
       ],
       "dev": "Visual Concepts",
       "date": "2024-05-08",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:2315690",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2315690"
+        ]
+      }
     },
     "TopSpin2K25": {
       "name": "TopSpin 2K25",
@@ -1832,7 +2002,13 @@
       ],
       "dev": "Hangar 13",
       "date": "2024-05-26",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:1785650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1785650"
+        ]
+      }
     },
     "NBA2K25": {
       "name": "NBA 2K25",
@@ -1855,7 +2031,13 @@
       ],
       "dev": "Hangar 13",
       "date": "2025-01-01",
-      "form": "Console;Windows"
+      "form": "Console;Windows",
+      "files": {
+        "key": [
+          "Steam:1941540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1941540"
+        ]
+      }
     },
     "UK:3U": {
       "name": "Untitled (31st Union)",

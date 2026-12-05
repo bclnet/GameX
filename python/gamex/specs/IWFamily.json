@@ -305,7 +305,9 @@
         "key": [
           "Blizzard:Call of Duty Black Ops Cold War",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Call of Duty Black Ops Cold War",
-          "Local:Call of Duty Black Ops Cold War"
+          "Local:Call of Duty Black Ops Cold War",
+          "Steam:1985810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1985810"
         ]
       }
     },
@@ -324,7 +326,9 @@
         "key": [
           "Blizzard:Call of Duty Vanguard",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Call of Duty Vanguard",
-          "Local:Call of Duty Vanguard"
+          "Local:Call of Duty Vanguard",
+          "Steam:1985820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1985820"
         ]
       }
     },

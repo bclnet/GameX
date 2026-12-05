@@ -69,7 +69,13 @@
     "O2:SD": {
       "name": "Onimusha 2: Samurai's Destiny",
       "url": "https://en.wikipedia.org/wiki/Onimusha_2:_Samurai%27s_Destiny",
-      "date": "March 7, 2002"
+      "date": "March 7, 2002",
+      "files": {
+        "key": [
+          "Steam:3046600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3046600"
+        ]
+      }
     },
     "O3:DS": {
       "name": "Onimusha 3: Demon Siege",
@@ -203,7 +209,13 @@
     "Pragmata": {
       "name": "Pragmata",
       "url": "https://en.wikipedia.org/wiki/Pragmata",
-      "tags": "Coming"
+      "tags": "Coming",
+      "files": {
+        "key": [
+          "Steam:3357650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3357650"
+        ]
+      }
     },
     "Fishing:PCS": {
       "name": "Pro Cast Sports Fishing",
@@ -323,7 +335,9 @@
         "key": [
           "Steam:304240",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 304240",
-          "Local:Resident Evil"
+          "Local:Resident Evil",
+          "Gog:1580232252",
+          "WinReg:GOG.com/Games/1580232252"
         ],
         "path": "main"
       }
@@ -341,7 +355,9 @@
         "key": [
           "Steam:883710",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 883710",
-          "Local:Resident Evil 2"
+          "Local:Resident Evil 2",
+          "Gog:1534123252",
+          "WinReg:GOG.com/Games/1534123252"
         ],
         "path": "main"
       }
@@ -375,7 +391,9 @@
         "key": [
           "Steam:952060",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 952060",
-          "Local:Resident Evil 3"
+          "Local:Resident Evil 3",
+          "Gog:1266089300",
+          "WinReg:GOG.com/Games/1266089300"
         ],
         "path": "main"
       }

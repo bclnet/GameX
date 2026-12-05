@@ -28,7 +28,9 @@
         "key": [
           "Gog:1207658680",
           "WinReg:GOG.com/Games/1207658680",
-          "Local:Arx Fatalis"
+          "Local:Arx Fatalis",
+          "Steam:1700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1700"
         ]
       }
     },
@@ -69,7 +71,9 @@
         "key": [
           "Gog:1701063787",
           "WinReg:GOG.com/Games/1701063787",
-          "Local:Dishonored"
+          "Local:Dishonored",
+          "Steam:205100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 205100"
         ],
         "path": "DishonoredGame/CookedPCConsole"
       }
@@ -87,7 +91,9 @@
         "key": [
           "Gog:1431426311",
           "WinReg:GOG.com/Games/1431426311",
-          "Local:Dishonored 2"
+          "Local:Dishonored 2",
+          "Steam:403640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 403640"
         ],
         "path": "base"
       }
@@ -103,7 +109,9 @@
         "key": [
           "Gog:1158493447",
           "WinReg:GOG.com/Games/1158493447",
-          "Local:Prey"
+          "Local:Prey",
+          "Steam:480490",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 480490"
         ],
         "path": "GameSDK"
       }
@@ -118,7 +126,9 @@
         "key": [
           "Gog:1707860700",
           "WinReg:GOG.com/Games/1707860700",
-          "Local:Dishonored Death of the Outsider"
+          "Local:Dishonored Death of the Outsider",
+          "Steam:614570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 614570"
         ],
         "path": "base"
       }

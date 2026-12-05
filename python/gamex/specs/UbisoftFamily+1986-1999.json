@@ -41,7 +41,13 @@
     },
     "NightHunter": {
       "name": "Night Hunter",
-      "date": "1988-01-01"
+      "date": "1988-01-01",
+      "files": {
+        "key": [
+          "Steam:1710500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1710500"
+        ]
+      }
     },
     "BAT": {
       "name": "B.A.T.",
@@ -112,7 +118,13 @@
     "PoolofRadiance": {
       "name": "Pool of Radiance",
       "url": "https://en.wikipedia.org/wiki/Pool_of_Radiance",
-      "date": "1990-01-01"
+      "date": "1990-01-01",
+      "files": {
+        "key": [
+          "Steam:1882370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1882370"
+        ]
+      }
     },
     "Ranx:TVG": {
       "name": "Ranx: The Video Game",
@@ -155,7 +167,13 @@
     "FirstSamurai": {
       "name": "First Samurai",
       "url": "https://en.wikipedia.org/wiki/First_Samurai",
-      "date": "1992-01-01"
+      "date": "1992-01-01",
+      "files": {
+        "key": [
+          "Steam:1672350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1672350"
+        ]
+      }
     },
     "JimmyConnorsProTennisTour": {
       "name": "Jimmy Connors Pro Tennis Tour",
@@ -218,7 +236,15 @@
     "StreetRacer": {
       "name": "Street Racer",
       "url": "https://en.wikipedia.org/wiki/Street_Racer_(1994_video_game)",
-      "date": "1994-11-01"
+      "date": "1994-11-01",
+      "files": {
+        "key": [
+          "Steam:1672340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1672340",
+          "Gog:1914471609",
+          "WinReg:GOG.com/Games/1914471609"
+        ]
+      }
     },
     "F1PolePosition2": {
       "name": "F1 Pole Position 2",
@@ -294,7 +320,13 @@
     "Earth2140": {
       "name": "Earth 2140",
       "url": "https://en.wikipedia.org/wiki/Earth_2140",
-      "date": "1997-01-01"
+      "date": "1997-01-01",
+      "files": {
+        "key": [
+          "Steam:253860",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 253860"
+        ]
+      }
     },
     "F1RacingSimulation": {
       "name": "F1 Racing Simulation",
@@ -313,7 +345,13 @@
     "ProPinball:T": {
       "name": "Pro Pinball: Timeshock!",
       "url": "https://en.wikipedia.org/wiki/Pro_Pinball:_Timeshock!",
-      "date": "1992-01-01"
+      "date": "1992-01-01",
+      "files": {
+        "key": [
+          "Gog:1207658737",
+          "WinReg:GOG.com/Games/1207658737"
+        ]
+      }
     },
     "RYDesigner": {
       "name": "Rayman Designer",
@@ -336,7 +374,13 @@
     "SpeedBusters:AH": {
       "name": "Speed Busters: American Highways",
       "url": "https://en.wikipedia.org/wiki/Speed_Devils",
-      "date": "1998-01-01"
+      "date": "1998-01-01",
+      "files": {
+        "key": [
+          "Gog:1207658976",
+          "WinReg:GOG.com/Games/1207658976"
+        ]
+      }
     },
     "TheFifthElement": {
       "name": "The Fifth Element",
@@ -356,7 +400,13 @@
     "StarWars:EIR": {
       "name": "Star Wars: Episode I - Racer",
       "url": "https://en.wikipedia.org/wiki/Star_Wars_Episode_I:_Racer",
-      "date": "1999-04-01"
+      "date": "1999-04-01",
+      "files": {
+        "key": [
+          "Gog:1288119483",
+          "WinReg:GOG.com/Games/1288119483"
+        ]
+      }
     },
     "MGPRS2": {
       "name": "Monaco Grand Prix Racing Simulation 2",
@@ -374,7 +424,13 @@
     "RY2:TGE": {
       "name": "Rayman 2: The Great Escape",
       "url": "https://en.wikipedia.org/wiki/Rayman_2:_The_Great_Escape",
-      "date": "1999-11-04"
+      "date": "1999-11-04",
+      "files": {
+        "key": [
+          "Gog:1207658940",
+          "WinReg:GOG.com/Games/1207658940"
+        ]
+      }
     },
     "Rocket:RoW": {
       "name": "Rocket: Robot on Wheels",
@@ -389,7 +445,15 @@
     "TheLongestJourney": {
       "name": "The Longest Journey",
       "url": "https://en.wikipedia.org/wiki/The_Longest_Journey",
-      "date": "1999-12-13"
+      "date": "1999-12-13",
+      "files": {
+        "key": [
+          "Steam:6310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6310",
+          "Gog:1207658794",
+          "WinReg:GOG.com/Games/1207658794"
+        ]
+      }
     },
     "Evolution:TWoSD": {
       "name": "Evolution: The World of Sacred Device",
@@ -408,7 +472,15 @@
     "Requiem:AA": {
       "name": "Requiem: Avenging Angel",
       "url": "https://en.wikipedia.org/wiki/Requiem:_Avenging_Angel",
-      "date": "1999-01-01"
+      "date": "1999-01-01",
+      "files": {
+        "key": [
+          "Steam:493310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 493310",
+          "Gog:1449581489",
+          "WinReg:GOG.com/Games/1449581489"
+        ]
+      }
     },
     "Skullcaps": {
       "name": "Skullcaps",

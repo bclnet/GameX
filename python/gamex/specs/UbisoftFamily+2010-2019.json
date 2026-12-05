@@ -12,7 +12,15 @@
     "NoMoreHeroes2:DS": {
       "name": "No More Heroes 2: Desperate Struggle",
       "url": "https://en.wikipedia.org/wiki/No_More_Heroes_2:_Desperate_Struggle",
-      "date": "January 26, 2010"
+      "date": "January 26, 2010",
+      "files": {
+        "key": [
+          "Steam:1420300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1420300",
+          "Gog:2123918043",
+          "WinReg:GOG.com/Games/2123918043"
+        ]
+      }
     },
     "BattleofGiants:MI": {
       "name": "Battle of Giants: Mutant Insects",
@@ -21,7 +29,13 @@
     "SH5:BotA": {
       "name": "Silent Hunter 5: Battle of the Atlantic",
       "url": "https://en.wikipedia.org/wiki/Silent_Hunter_5:_Battle_of_the_Atlantic",
-      "date": "March 4, 2010"
+      "date": "March 4, 2010",
+      "files": {
+        "key": [
+          "Steam:48110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 48110"
+        ]
+      }
     },
     "RacquetSports": {
       "name": "Racquet Sports",
@@ -54,7 +68,13 @@
     "TCSC:C": {
       "name": "Tom Clancy's Splinter Cell: Conviction",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Splinter_Cell:_Conviction",
-      "date": "April 13, 2010"
+      "date": "April 13, 2010",
+      "files": {
+        "key": [
+          "Steam:33220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 33220"
+        ]
+      }
     },
     "CastleCo": {
       "name": "Castle & Co",
@@ -67,12 +87,24 @@
     "PoP:TFS": {
       "name": "Prince of Persia: The Forgotten Sands",
       "url": "https://en.wikipedia.org/wiki/Prince_of_Persia:_The_Forgotten_Sands",
-      "date": "May 18, 2010"
+      "date": "May 18, 2010",
+      "files": {
+        "key": [
+          "Steam:33320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 33320"
+        ]
+      }
     },
     "VoodooDice": {
       "name": "Voodoo Dice",
       "url": "https://en.wikipedia.org/wiki/Voodoo_Dice",
-      "date": "May 26, 2010"
+      "date": "May 26, 2010",
+      "files": {
+        "key": [
+          "Steam:48150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 48150"
+        ]
+      }
     },
     "DanceonBroadway": {
       "name": "Dance on Broadway",
@@ -108,7 +140,13 @@
     "RUSE": {
       "name": "R.U.S.E.",
       "url": "https://en.wikipedia.org/wiki/R.U.S.E.",
-      "date": "September 9, 2010"
+      "date": "September 9, 2010",
+      "files": {
+        "key": [
+          "Steam:21970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 21970"
+        ]
+      }
     },
     "AATROM": {
       "name": "Arthur and the Revenge of Maltazard",
@@ -145,7 +183,13 @@
     "BloodyGoodTime": {
       "name": "Bloody Good Time",
       "url": "https://en.wikipedia.org/wiki/Bloody_Good_Time",
-      "date": "October 29, 2010"
+      "date": "October 29, 2010",
+      "files": {
+        "key": [
+          "Steam:2450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2450"
+        ]
+      }
     },
     "FightersUncaged": {
       "name": "Fighters Uncaged",
@@ -169,12 +213,26 @@
     "AC:B2": {
       "name": "Assassin's Creed: Brotherhood",
       "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed:_Brotherhood",
-      "date": "November 16, 2010"
+      "date": "November 16, 2010",
+      "files": {
+        "key": [
+          "Steam:48190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 48190"
+        ]
+      }
     },
     "TCGR": {
       "name": "Tom Clancy's Ghost Recon",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Ghost_Recon_(2010_video_game)",
-      "date": "November 16, 2010"
+      "date": "November 16, 2010",
+      "files": {
+        "key": [
+          "Steam:15300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15300",
+          "Gog:1207658751",
+          "WinReg:GOG.com/Games/1207658751"
+        ]
+      }
     },
     "TCGRPredator": {
       "name": "Tom Clancy's Ghost Recon Predator",
@@ -219,7 +277,13 @@
     "Zeit": {
       "name": "Zeit",
       "url": "https://en.wikipedia.org/wiki/Zeit%C2%B2",
-      "date": "January 12, 2011"
+      "date": "January 12, 2011",
+      "files": {
+        "key": [
+          "Steam:33390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 33390"
+        ]
+      }
     },
     "BeyondGoodEvilHD": {
       "name": "Beyond Good & Evil HD",
@@ -260,7 +324,13 @@
     "IL2S:CoD": {
       "name": "IL-2 Sturmovik: Cliffs of Dover",
       "url": "https://en.wikipedia.org/wiki/IL-2_Sturmovik:_Cliffs_of_Dover",
-      "date": "March 30, 2011"
+      "date": "March 30, 2011",
+      "files": {
+        "key": [
+          "Steam:63950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 63950"
+        ]
+      }
     },
     "Rabbids:TiT3D": {
       "name": "Rabbids: Travel in Time 3D",
@@ -311,7 +381,13 @@
     "FromDust": {
       "name": "From Dust",
       "url": "https://en.wikipedia.org/wiki/From_Dust",
-      "date": "July 27, 2011"
+      "date": "July 27, 2011",
+      "files": {
+        "key": [
+          "Steam:33460",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 33460"
+        ]
+      }
     },
     "TheSmurfsCo": {
       "name": "The Smurfs & Co",
@@ -346,7 +422,13 @@
     "MnMHeroesVI": {
       "name": "Might & Magic Heroes VI",
       "url": "https://en.wikipedia.org/wiki/Might_%26_Magic_Heroes_VI",
-      "date": "October 13, 2011"
+      "date": "October 13, 2011",
+      "files": {
+        "key": [
+          "Steam:48220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 48220"
+        ]
+      }
     },
     "FamilyFeud:2012Edition": {
       "name": "Family Feud: 2012 Edition",
@@ -423,17 +505,37 @@
     "AC:R": {
       "name": "Assassin's Creed: Revelations",
       "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed:_Revelations",
-      "date": "November 15, 2011"
+      "date": "November 15, 2011",
+      "files": {
+        "key": [
+          "Steam:201870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 201870"
+        ]
+      }
     },
     "RYOrigins": {
       "name": "Rayman Origins",
       "url": "https://en.wikipedia.org/wiki/Rayman_Origins",
-      "date": "November 15, 2011"
+      "date": "November 15, 2011",
+      "files": {
+        "key": [
+          "Steam:207490",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 207490",
+          "Gog:1207659234",
+          "WinReg:GOG.com/Games/1207659234"
+        ]
+      }
     },
     "Anno2070": {
       "name": "Anno 2070",
       "url": "https://en.wikipedia.org/wiki/Anno_2070",
-      "date": "November 17, 2011"
+      "date": "November 17, 2011",
+      "files": {
+        "key": [
+          "Steam:48240",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 48240"
+        ]
+      }
     },
     "JustDance3": {
       "name": "Just Dance 3",
@@ -474,7 +576,13 @@
     "IAmAlive": {
       "name": "I Am Alive",
       "url": "https://en.wikipedia.org/wiki/I_Am_Alive",
-      "date": "March 7, 2012"
+      "date": "March 7, 2012",
+      "files": {
+        "key": [
+          "Gog:1632475257",
+          "WinReg:GOG.com/Games/1632475257"
+        ]
+      }
     },
     "AC:R2": {
       "name": "Assassin's Creed: Recollection",
@@ -515,7 +623,13 @@
     "TCGR:FS": {
       "name": "Tom Clancy's Ghost Recon: Future Soldier",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Ghost_Recon:_Future_Soldier",
-      "date": "May 22, 2012"
+      "date": "May 22, 2012",
+      "files": {
+        "key": [
+          "Steam:212630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 212630"
+        ]
+      }
     },
     "MadRiders": {
       "name": "Mad Riders",
@@ -632,7 +746,13 @@
     "FC3": {
       "name": "Far Cry 3",
       "url": "https://en.wikipedia.org/wiki/Far_Cry_3",
-      "date": "December 4, 2012"
+      "date": "December 4, 2012",
+      "files": {
+        "key": [
+          "Steam:220240",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 220240"
+        ]
+      }
     },
     "TrackMania2:S": {
       "name": "TrackMania 2: Stadium",
@@ -640,22 +760,48 @@
     },
     "TrialsEvolution:GE": {
       "name": "Trials Evolution: Gold Edition",
-      "date": "March 21, 2013"
+      "date": "March 21, 2013",
+      "files": {
+        "key": [
+          "Steam:220160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 220160"
+        ]
+      }
     },
     "ShootManiaStorm": {
       "name": "ShootMania Storm",
       "url": "https://en.wikipedia.org/wiki/ShootMania_Storm",
-      "date": "April 10, 2013"
+      "date": "April 10, 2013",
+      "files": {
+        "key": [
+          "Steam:229870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 229870"
+        ]
+      }
     },
     "FC3:BD": {
       "name": "Far Cry 3: Blood Dragon",
       "url": "https://en.wikipedia.org/wiki/Far_Cry_3:_Blood_Dragon",
-      "date": "May 1, 2013"
+      "date": "May 1, 2013",
+      "files": {
+        "key": [
+          "Steam:233270",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 233270"
+        ]
+      }
     },
     "CoJ:G": {
       "name": "Call of Juarez: Gunslinger",
       "url": "https://en.wikipedia.org/wiki/Call_of_Juarez:_Gunslinger",
-      "date": "May 21, 2013"
+      "date": "May 21, 2013",
+      "files": {
+        "key": [
+          "Steam:204450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 204450",
+          "Gog:2015389384",
+          "WinReg:GOG.com/Games/2015389384"
+        ]
+      }
     },
     "SC:BSB": {
       "name": "Splinter Cell: Blacklist - Spider-Bot",
@@ -690,12 +836,24 @@
     "TCSC:B": {
       "name": "Tom Clancy's Splinter Cell: Blacklist",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Splinter_Cell:_Blacklist",
-      "date": "August 20, 2013"
+      "date": "August 20, 2013",
+      "files": {
+        "key": [
+          "Steam:235600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 235600"
+        ]
+      }
     },
     "RYegends": {
       "name": "Rayman Legends",
       "url": "https://en.wikipedia.org/wiki/Rayman_Legends",
-      "date": "September 3, 2013"
+      "date": "September 3, 2013",
+      "files": {
+        "key": [
+          "Steam:242550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 242550"
+        ]
+      }
     },
     "PanzerGeneralOnline": {
       "name": "Panzer General Online",
@@ -709,7 +867,13 @@
     "Flashback": {
       "name": "Flashback",
       "url": "https://en.wikipedia.org/wiki/Flashback_(2013_video_game)",
-      "date": "October 1, 2013"
+      "date": "October 1, 2013",
+      "files": {
+        "key": [
+          "Gog:1486529526",
+          "WinReg:GOG.com/Games/1486529526"
+        ]
+      }
     },
     "JustDance2014": {
       "name": "Just Dance 2014",
@@ -733,7 +897,13 @@
     "ACIV:BF": {
       "name": "Assassin's Creed IV: Black Flag",
       "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_IV:_Black_Flag",
-      "date": "October 29, 2013"
+      "date": "October 29, 2013",
+      "files": {
+        "key": [
+          "Steam:242050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 242050"
+        ]
+      }
     },
     "RYFiestaRun": {
       "name": "Rayman Fiesta Run",
@@ -751,12 +921,24 @@
     },
     "AC:LHD": {
       "name": "Assassin's Creed: Liberation HD",
-      "date": "January 15, 2014"
+      "date": "January 15, 2014",
+      "files": {
+        "key": [
+          "Steam:260210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 260210"
+        ]
+      }
     },
     "MnMX:L": {
       "name": "Might & Magic X: Legacy",
       "url": "https://en.wikipedia.org/wiki/Might_%26_Magic_X:_Legacy",
-      "date": "January 23, 2014"
+      "date": "January 23, 2014",
+      "files": {
+        "key": [
+          "Steam:238750",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 238750"
+        ]
+      }
     },
     "FCClassic": {
       "name": "Far Cry Classic",
@@ -765,7 +947,13 @@
     "SouthPark:TSoT": {
       "name": "South Park: The Stick of Truth",
       "url": "https://en.wikipedia.org/wiki/South_Park:_The_Stick_of_Truth",
-      "date": "March 4, 2014"
+      "date": "March 4, 2014",
+      "files": {
+        "key": [
+          "Steam:213670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 213670"
+        ]
+      }
     },
     "TCGRPhantoms": {
       "name": "Tom Clancy's Ghost Recon Phantoms",
@@ -785,7 +973,13 @@
     "ChildofLight": {
       "name": "Child of Light",
       "url": "https://en.wikipedia.org/wiki/Child_of_Light",
-      "date": "April 30, 2014"
+      "date": "April 30, 2014",
+      "files": {
+        "key": [
+          "Steam:256290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 256290"
+        ]
+      }
     },
     "CSI:HC": {
       "name": "CSI: Hidden Crimes",
@@ -794,7 +988,13 @@
     "WatchDogs": {
       "name": "Watch Dogs",
       "url": "https://en.wikipedia.org/wiki/Watch_Dogs_(video_game)",
-      "date": "May 27, 2014"
+      "date": "May 27, 2014",
+      "files": {
+        "key": [
+          "Steam:243470",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 243470"
+        ]
+      }
     },
     "ValiantHearts:TGW": {
       "name": "Valiant Hearts: The Great War",
@@ -834,17 +1034,35 @@
     "ACRogue": {
       "name": "Assassin's Creed Rogue",
       "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Rogue",
-      "date": "November 11, 2014"
+      "date": "November 11, 2014",
+      "files": {
+        "key": [
+          "Steam:311560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 311560"
+        ]
+      }
     },
     "ACUnity": {
       "name": "Assassin's Creed Unity",
       "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Unity",
-      "date": "November 11, 2014"
+      "date": "November 11, 2014",
+      "files": {
+        "key": [
+          "Steam:289650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 289650"
+        ]
+      }
     },
     "ShapeUp": {
       "name": "Shape Up",
       "url": "https://en.wikipedia.org/wiki/Shape_Up_(video_game)",
-      "date": "November 11, 2014"
+      "date": "November 11, 2014",
+      "files": {
+        "key": [
+          "Steam:5234450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 5234450"
+        ]
+      }
     },
     "TetrisUltimate": {
       "name": "Tetris Ultimate",
@@ -854,7 +1072,13 @@
     "FC4": {
       "name": "Far Cry 4",
       "url": "https://en.wikipedia.org/wiki/Far_Cry_4",
-      "date": "November 18, 2014"
+      "date": "November 18, 2014",
+      "files": {
+        "key": [
+          "Steam:298110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 298110"
+        ]
+      }
     },
     "FC4:AP": {
       "name": "Far Cry 4: Arcade Poker",
@@ -896,7 +1120,15 @@
     "GrowHome": {
       "name": "Grow Home",
       "url": "https://en.wikipedia.org/wiki/Grow_Home",
-      "date": "February 4, 2015"
+      "date": "February 4, 2015",
+      "files": {
+        "key": [
+          "Steam:323320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 323320",
+          "Gog:1533865045",
+          "WinReg:GOG.com/Games/1533865045"
+        ]
+      }
     },
     "TMQfEL": {
       "name": "The Mighty Quest for Epic Loot",
@@ -917,7 +1149,13 @@
     },
     "ACChronicles:C": {
       "name": "Assassin's Creed Chronicles: China",
-      "date": "April 21, 2015"
+      "date": "April 21, 2015",
+      "files": {
+        "key": [
+          "Steam:354380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 354380"
+        ]
+      }
     },
     "RabbidsAppisodes": {
       "name": "Rabbids Appisodes",
@@ -939,7 +1177,13 @@
     "MnMHeroesVII": {
       "name": "Might & Magic Heroes VII",
       "url": "https://en.wikipedia.org/wiki/Might_%26_Magic_Heroes_VII",
-      "date": "September 29, 2015"
+      "date": "September 29, 2015",
+      "files": {
+        "key": [
+          "Steam:321960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 321960"
+        ]
+      }
     },
     "Care Bears: Belly Match": {
       "name": "Care Bears: Belly Match",
@@ -967,7 +1211,13 @@
     "ACSyndicate": {
       "name": "Assassin's Creed Syndicate",
       "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Syndicate",
-      "date": "October 23, 2015"
+      "date": "October 23, 2015",
+      "files": {
+        "key": [
+          "Steam:368500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 368500"
+        ]
+      }
     },
     "Anno2205:AM": {
       "name": "Anno 2205: Asteroid Miner",
@@ -976,7 +1226,13 @@
     "Anno2205": {
       "name": "Anno 2205",
       "url": "https://en.wikipedia.org/wiki/Anno_2205",
-      "date": "November 3, 2015"
+      "date": "November 3, 2015",
+      "files": {
+        "key": [
+          "Steam:375910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 375910"
+        ]
+      }
     },
     "MnM:HO": {
       "name": "Might & Magic: Heroes Online",
@@ -986,7 +1242,13 @@
     "TCRSSiege": {
       "name": "Tom Clancy's Rainbow Six Siege",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Rainbow_Six_Siege",
-      "date": "December 1, 2015"
+      "date": "December 1, 2015",
+      "files": {
+        "key": [
+          "Steam:359550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 359550"
+        ]
+      }
     },
     "TCEOnline": {
       "name": "Tom Clancy's EndWar Online",
@@ -1002,7 +1264,13 @@
     },
     "ACChronicles:I": {
       "name": "Assassin's Creed Chronicles: India",
-      "date": "January 13, 2016"
+      "date": "January 13, 2016",
+      "files": {
+        "key": [
+          "Steam:359610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 359610"
+        ]
+      }
     },
     "Sandstorm: Pirate Wars": {
       "name": "Sandstorm: Pirate Wars",
@@ -1011,12 +1279,24 @@
     },
     "ACChronicles:R": {
       "name": "Assassin's Creed Chronicles: Russia",
-      "date": "February 9, 2016"
+      "date": "February 9, 2016",
+      "files": {
+        "key": [
+          "Steam:359600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 359600"
+        ]
+      }
     },
     "FarCryPrimal": {
       "name": "Far Cry Primal",
       "url": "https://en.wikipedia.org/wiki/Far_Cry_Primal",
-      "date": "February 23, 2016"
+      "date": "February 23, 2016",
+      "files": {
+        "key": [
+          "Steam:371660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 371660"
+        ]
+      }
     },
     "ACIdentity": {
       "name": "Assassin's Creed Identity",
@@ -1026,12 +1306,24 @@
     "TCTD": {
       "name": "Tom Clancy's The Division",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_The_Division",
-      "date": "March 8, 2016"
+      "date": "March 8, 2016",
+      "files": {
+        "key": [
+          "Steam:365590",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 365590"
+        ]
+      }
     },
     "TrackManiaTurbo": {
       "name": "TrackMania Turbo",
       "url": "https://en.wikipedia.org/wiki/TrackMania_Turbo",
-      "date": "March 22, 2016"
+      "date": "March 22, 2016",
+      "files": {
+        "key": [
+          "Steam:375900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 375900"
+        ]
+      }
     },
     "HungryShark:W": {
       "name": "Hungry Shark: World",
@@ -1044,7 +1336,13 @@
     "TofBD": {
       "name": "Trials of the Blood Dragon",
       "url": "https://en.wikipedia.org/wiki/Trials_of_the_Blood_Dragon",
-      "date": "June 13, 2016"
+      "date": "June 13, 2016",
+      "files": {
+        "key": [
+          "Steam:435480",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 435480"
+        ]
+      }
     },
     "NCIS:HC": {
       "name": "NCIS: Hidden Crimes",
@@ -1060,12 +1358,24 @@
     },
     "Uno": {
       "name": "Uno",
-      "date": "August 16, 2016"
+      "date": "August 16, 2016",
+      "files": {
+        "key": [
+          "Steam:470220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 470220"
+        ]
+      }
     },
     "ChampionsofAnteria": {
       "name": "Champions of Anteria",
       "url": "https://en.wikipedia.org/wiki/Champions_of_Anteria",
-      "date": "August 30, 2016"
+      "date": "August 30, 2016",
+      "files": {
+        "key": [
+          "Steam:374520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 374520"
+        ]
+      }
     },
     "JustSing": {
       "name": "Just Sing",
@@ -1087,7 +1397,13 @@
     "EagleFlight": {
       "name": "Eagle Flight",
       "url": "https://en.wikipedia.org/wiki/Eagle_Flight",
-      "date": "October 18, 2016"
+      "date": "October 18, 2016",
+      "files": {
+        "key": [
+          "Steam:408250",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 408250"
+        ]
+      }
     },
     "JustDance2017": {
       "name": "Just Dance 2017",
@@ -1101,17 +1417,35 @@
     "WatchDogs2": {
       "name": "Watch Dogs 2",
       "url": "https://en.wikipedia.org/wiki/Watch_Dogs_2",
-      "date": "November 15, 2016"
+      "date": "November 15, 2016",
+      "files": {
+        "key": [
+          "Steam:447040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 447040"
+        ]
+      }
     },
     "Steep": {
       "name": "Steep",
       "url": "https://en.wikipedia.org/wiki/Steep_(video_game)",
-      "date": "December 2, 2016"
+      "date": "December 2, 2016",
+      "files": {
+        "key": [
+          "Steam:460920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 460920"
+        ]
+      }
     },
     "WerewolvesWithin": {
       "name": "Werewolves Within",
       "url": "https://en.wikipedia.org/wiki/Werewolves_Within",
-      "date": "December 6, 2016"
+      "date": "December 6, 2016",
+      "files": {
+        "key": [
+          "Steam:488950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 488950"
+        ]
+      }
     },
     "CityofLove:P": {
       "name": "City of Love: Paris",
@@ -1120,12 +1454,24 @@
     "ForHonor": {
       "name": "For Honor",
       "url": "https://en.wikipedia.org/wiki/For_Honor",
-      "date": "February 14, 2017"
+      "date": "February 14, 2017",
+      "files": {
+        "key": [
+          "Steam:304390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 304390"
+        ]
+      }
     },
     "TCGRWildlands": {
       "name": "Tom Clancy's Ghost Recon Wildlands",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Ghost_Recon_Wildlands",
-      "date": "March 7, 2017"
+      "date": "March 7, 2017",
+      "files": {
+        "key": [
+          "Steam:460930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 460930"
+        ]
+      }
     },
     "TrackMania2:L": {
       "name": "TrackMania 2: Lagoon",
@@ -1148,12 +1494,24 @@
     "Atomega": {
       "name": "Atomega",
       "url": "https://en.wikipedia.org/wiki/Atomega",
-      "date": "September 19, 2017"
+      "date": "September 19, 2017",
+      "files": {
+        "key": [
+          "Steam:619880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 619880"
+        ]
+      }
     },
     "SouthPark:TFBW": {
       "name": "South Park: The Fractured But Whole",
       "url": "https://en.wikipedia.org/wiki/South_Park:_The_Fractured_but_Whole",
-      "date": "October 17, 2017"
+      "date": "October 17, 2017",
+      "files": {
+        "key": [
+          "Steam:488790",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 488790"
+        ]
+      }
     },
     "JustDance2018": {
       "name": "Just Dance 2018",
@@ -1166,7 +1524,13 @@
         "https://store.steampowered.com/app/582160",
         "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Origins"
       ],
-      "date": "October 27, 2017"
+      "date": "October 27, 2017",
+      "files": {
+        "key": [
+          "Steam:582160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 582160"
+        ]
+      }
     },
     "Monopoly": {
       "name": "Monopoly",
@@ -1204,7 +1568,13 @@
     "FC5": {
       "name": "Far Cry 5",
       "url": "https://en.wikipedia.org/wiki/Far_Cry_5",
-      "date": "March 27, 2018"
+      "date": "March 27, 2018",
+      "files": {
+        "key": [
+          "Steam:552520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 552520"
+        ]
+      }
     },
     "FC3:CE": {
       "name": "Far Cry 3: Classic Edition",
@@ -1213,7 +1583,13 @@
     "TheCrew2": {
       "name": "The Crew 2",
       "url": "https://en.wikipedia.org/wiki/The_Crew_2",
-      "date": "June 29, 2018"
+      "date": "June 29, 2018",
+      "files": {
+        "key": [
+          "Steam:646910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 646910"
+        ]
+      }
     },
     "TS:HE": {
       "name": "The Settlers: History Edition",
@@ -1226,12 +1602,24 @@
     "Transference": {
       "name": "Transference",
       "url": "https://en.wikipedia.org/wiki/Transference_(video_game)",
-      "date": "September 18, 2018"
+      "date": "September 18, 2018",
+      "files": {
+        "key": [
+          "Steam:647570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 647570"
+        ]
+      }
     },
     "ACOdyssey": {
       "name": "Assassin's Creed Odyssey",
       "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed_Odyssey",
-      "date": "October 5, 2018"
+      "date": "October 5, 2018",
+      "files": {
+        "key": [
+          "Steam:812140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 812140"
+        ]
+      }
     },
     "ChildofLight:UE": {
       "name": "Child of Light: Ultimate Edition",
@@ -1240,7 +1628,13 @@
     "Starlink: Battle for Atlas": {
       "name": "Starlink: Battle for Atlas",
       "url": "https://en.wikipedia.org/wiki/Starlink:_Battle_for_Atlas",
-      "date": "October 16, 2018"
+      "date": "October 16, 2018",
+      "files": {
+        "key": [
+          "Steam:950050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 950050"
+        ]
+      }
     },
     "JustDance2019": {
       "name": "Just Dance 2019",
@@ -1254,7 +1648,13 @@
     "Brawlhalla": {
       "name": "Brawlhalla",
       "url": "https://en.wikipedia.org/wiki/Brawlhalla",
-      "date": "November 6, 2018"
+      "date": "November 6, 2018",
+      "files": {
+        "key": [
+          "Steam:291550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 291550"
+        ]
+      }
     },
     "Valiant Hearts: The Great War": {
       "name": "Valiant Hearts: The Great War",
@@ -1268,22 +1668,46 @@
     "FCNewDawn": {
       "name": "Far Cry New Dawn",
       "url": "https://en.wikipedia.org/wiki/Far_Cry_New_Dawn",
-      "date": "February 15, 2019"
+      "date": "February 15, 2019",
+      "files": {
+        "key": [
+          "Steam:939960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 939960"
+        ]
+      }
     },
     "Anno1800": {
       "name": "Anno 1800",
       "url": "https://en.wikipedia.org/wiki/Anno_1800",
-      "date": "February 16, 2019"
+      "date": "February 16, 2019",
+      "files": {
+        "key": [
+          "Steam:916440",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 916440"
+        ]
+      }
     },
     "TrialsRising": {
       "name": "Trials Rising",
       "url": "https://en.wikipedia.org/wiki/Trials_Rising",
-      "date": "February 26, 2019"
+      "date": "February 26, 2019",
+      "files": {
+        "key": [
+          "Steam:641080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 641080"
+        ]
+      }
     },
     "TCTD2": {
       "name": "Tom Clancy's The Division 2",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_The_Division_2",
-      "date": "March 15, 2019"
+      "date": "March 15, 2019",
+      "files": {
+        "key": [
+          "Steam:2221490",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2221490"
+        ]
+      }
     },
     "SpaceJunkies": {
       "name": "Space Junkies",
@@ -1296,7 +1720,13 @@
     },
     "ACIII:R": {
       "name": "Assassin's Creed III Remastered",
-      "date": "March 29, 2019"
+      "date": "March 29, 2019",
+      "files": {
+        "key": [
+          "Steam:911400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 911400"
+        ]
+      }
     },
     "DiscoveryTour:ACAG": {
       "name": "Discovery Tour: Assassin's Creed - Ancient Greece",
@@ -1310,7 +1740,13 @@
     "TCGRBreakpoint": {
       "name": "Tom Clancy's Ghost Recon Breakpoint",
       "url": "https://en.wikipedia.org/wiki/Tom_Clancy%27s_Ghost_Recon_Breakpoint",
-      "date": "October 4, 2019"
+      "date": "October 4, 2019",
+      "files": {
+        "key": [
+          "Steam:2231380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2231380"
+        ]
+      }
     },
     "Rabbids:C": {
       "name": "Rabbids: Coding!",

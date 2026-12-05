@@ -25,7 +25,9 @@
         "key": [
           "Steam:13520",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13520",
-          "Local:FarCry"
+          "Local:FarCry",
+          "Gog:1207658750",
+          "WinReg:GOG.com/Games/1207658750"
         ]
       }
     },
@@ -307,7 +309,9 @@
         "key": [
           "Steam:1715130",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1715130",
-          "Local:Crysis Remastered"
+          "Local:Crysis Remastered",
+          "Gog:1103900211",
+          "WinReg:GOG.com/Games/1103900211"
         ],
         "path": [
           "Engine",
@@ -323,7 +327,9 @@
         "key": [
           "Steam:2096600",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2096600",
-          "Local:Crysis2Remastered"
+          "Local:Crysis2Remastered",
+          "Gog:1337893609",
+          "WinReg:GOG.com/Games/1337893609"
         ],
         "path": [
           "Engine",
@@ -340,7 +346,9 @@
         "key": [
           "Steam:2096610",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2096610",
-          "Local:Crysis3Remastered"
+          "Local:Crysis3Remastered",
+          "Gog:2020416039",
+          "WinReg:GOG.com/Games/2020416039"
         ],
         "path": [
           "Engine",

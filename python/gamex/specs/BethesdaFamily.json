@@ -172,7 +172,9 @@
           "WinReg:Bethesda Softworks/Skyrim SE",
           "WinReg:Bethesda Softworks/Skyrim Special Edition",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 489830",
-          "Local:Skyrim Special Edition"
+          "Local:Skyrim Special Edition",
+          "Gog:1711230643",
+          "WinReg:GOG.com/Games/1711230643"
         ],
         "path": "Data"
       }

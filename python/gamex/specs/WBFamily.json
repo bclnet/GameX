@@ -79,14 +79,26 @@
       "url": "https://en.wikipedia.org/wiki/Dungeons_%26_Dragons_Online",
       "date": "2006-02-28",
       "arcExt": ".x",
-      "tags": "Shutdown"
+      "tags": "Shutdown",
+      "files": {
+        "key": [
+          "Steam:206480",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 206480"
+        ]
+      }
     },
     "LotRO": {
       "name": "The Lord of the Rings Online",
       "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_Online",
       "date": "2007-04-24",
       "arcExt": ".x",
-      "tags": "Shutdown"
+      "tags": "Shutdown",
+      "files": {
+        "key": [
+          "Steam:212500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 212500"
+        ]
+      }
     },
     "IC": {
       "name": "Infinite Crisis",

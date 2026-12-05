@@ -109,6 +109,12 @@
           "Local:Cyberpunk 2077"
         ],
         "path": "archive/pc/content"
+      },
+      "files": {
+        "key": [
+          "Steam:1091500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1091500"
+        ]
       }
     },
     "Witcher4": {

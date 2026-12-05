@@ -271,6 +271,12 @@
         "pro": {
           "name": "Overwatch"
         }
+      },
+      "files": {
+        "key": [
+          "Steam:2357570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2357570"
+        ]
       }
     },
     "CB": {
@@ -286,7 +292,9 @@
         "key": [
           "Blizzard:wlby",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Crash Bandicoot 4",
-          "Local:Crash Bandicoot 4"
+          "Local:Crash Bandicoot 4",
+          "Steam:1378990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1378990"
         ]
       }
     },
@@ -349,7 +357,9 @@
         "key": [
           "Blizzard:diablo4",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Diablo IV",
-          "Local:Diablo IV"
+          "Local:Diablo IV",
+          "Steam:2344520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2344520"
         ]
       }
     },

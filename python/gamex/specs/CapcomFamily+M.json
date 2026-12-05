@@ -8,7 +8,13 @@
     "MagicSword": {
       "name": "Magic Sword",
       "url": "https://en.wikipedia.org/wiki/Magic_Sword_(video_game)",
-      "date": "July 23, 1990"
+      "date": "July 23, 1990",
+      "files": {
+        "key": [
+          "Steam:3208470",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3208470"
+        ]
+      }
     },
     "Tetris:MC": {
       "name": "Magical Tetris Challenge",
@@ -631,7 +637,13 @@
       "name": "Monster Hunter Stories",
       "url": "https://en.wikipedia.org/wiki/Monster_Hunter_Stories",
       "date": "October 8, 2016",
-      "engine": "MT:M"
+      "engine": "MT:M",
+      "files": {
+        "key": [
+          "Steam:2356560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2356560"
+        ]
+      }
     },
     "MH:T": {
       "name": "Monster Hunter Tri",

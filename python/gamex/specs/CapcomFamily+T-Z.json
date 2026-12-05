@@ -82,7 +82,13 @@
     "TheMaw": {
       "name": "The Maw",
       "url": "https://en.wikipedia.org/wiki/The_Maw_(video_game)",
-      "date": "December 31, 2009"
+      "date": "December 31, 2009",
+      "files": {
+        "key": [
+          "Steam:26000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 26000"
+        ]
+      }
     },
     "TNBC:OR": {
       "name": "The Nightmare Before Christmas: Oogie's Revenge",
@@ -112,7 +118,13 @@
     "TokiTori": {
       "name": "Toki Tori",
       "url": "https://en.wikipedia.org/wiki/Toki_Tori",
-      "date": "September 21, 2001"
+      "date": "September 21, 2001",
+      "files": {
+        "key": [
+          "Steam:38700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 38700"
+        ]
+      }
     },
     "TombRaider:TLR": {
       "name": "Tomb Raider: The Last Revelation",
@@ -294,7 +306,13 @@
     },
     "WWTBAM?": {
       "name": "Who Wants to Be a Millionaire?",
-      "date": "January 14, 2009"
+      "date": "January 14, 2009",
+      "files": {
+        "key": [
+          "Steam:1356240",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1356240"
+        ]
+      }
     },
     "Willow": {
       "name": "Willow",

@@ -55,7 +55,9 @@
         "key": [
           "Steam:1272010",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1272010",
-          "Local:xx"
+          "Local:xx",
+          "Gog:1167298471",
+          "WinReg:GOG.com/Games/1167298471"
         ],
         "path": "Destroyer The U-Boat Hunter_Data"
       }

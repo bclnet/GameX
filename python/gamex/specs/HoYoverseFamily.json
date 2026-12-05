@@ -1,0 +1,83 @@
+﻿{
+  "id": "HoYoverse",
+  "name": "HoYoverse",
+  "studio": "HoYoverse",
+  "description": "HoYoverse games, formerly miHoYo. FlyMe2theMoon uses Cocos2D and Box2D. Zombiegal Kawaii, Genshin Impact, Honkai: Star Rail, and Zenless Zone Zero use Unity. Honkai Impact 3rd adds miHoYo's own animation systems. Varsapura and Nodusfall use Unreal Engine 5. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "2012-02-13", "event": "miHoYo is founded by Cai Haoyu, Liu Wei, and Luo Yuhao" },
+    { "date": "2022-02-13", "event": "The global brand is renamed HoYoverse. Cognosphere trades as HoYoverse. The rebrand is not a sale, so the id stays HoYoverse" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/MiHoYo",
+  "samples": [
+    "HoYoverseFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.HoYoverse.HoYoverseArchive, GameX.HoYoverse"
+    },
+    "FM2M": {
+      "name": "FlyMe2theMoon",
+      "url": "https://en.wikipedia.org/wiki/FlyMe2theMoon",
+      "date": "2011-09-28"
+    },
+    "ZK": {
+      "name": "Zombiegal Kawaii",
+      "url": "https://en.wikipedia.org/wiki/Zombiegal_Kawaii",
+      "date": "2012-12-14"
+    },
+    "GGZ": {
+      "name": "Guns Girl Z",
+      "url": "https://en.wikipedia.org/wiki/Guns_Girl_Z",
+      "date": "2014-01-26"
+    },
+    "HI3": {
+      "name": "Honkai Impact 3rd",
+      "url": "https://en.wikipedia.org/wiki/Honkai_Impact_3rd",
+      "date": "2016-10-14"
+    },
+    "ToT": {
+      "name": "Tears of Themis",
+      "url": "https://en.wikipedia.org/wiki/Tears_of_Themis",
+      "date": "2020-07-30"
+    },
+    "GI": {
+      "name": "Genshin Impact",
+      "url": "https://en.wikipedia.org/wiki/Genshin_Impact",
+      "date": "2020-09-28"
+    },
+    "HSR": {
+      "name": "Honkai: Star Rail",
+      "url": "https://en.wikipedia.org/wiki/Honkai:_Star_Rail",
+      "date": "2023-04-26"
+    },
+    "ZZZ": {
+      "name": "Zenless Zone Zero",
+      "url": "https://en.wikipedia.org/wiki/Zenless_Zone_Zero",
+      "date": "2024-07-04",
+      "files": {
+        "key": [
+          "Steam:4162040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4162040"
+        ]
+      }
+    },
+    "Petit": {
+      "name": "Petit Planet",
+      "url": "https://en.wikipedia.org/wiki/Petit_Planet",
+      "date": "2026-12-04"
+    },
+    "HNA": {
+      "name": "Honkai: Nexus Anima",
+      "url": "https://en.wikipedia.org/wiki/Honkai:_Nexus_Anima",
+      "date": "2027-03-01"
+    },
+    "Nodus": {
+      "name": "Nodusfall",
+      "url": "https://en.wikipedia.org/wiki/Nodusfall"
+    },
+    "Var": {
+      "name": "Varsapura",
+      "url": "https://en.wikipedia.org/wiki/Varsapura"
+    }
+  }
+}

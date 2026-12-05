@@ -1,0 +1,98 @@
+﻿{
+  "EU:CotN": {
+    "name": "Europa Universalis: Crown of the North",
+    "files": []
+  },
+  "EuropaUniversalis": {
+    "name": "Europa Universalis",
+    "files": []
+  },
+  "EuropaUniversalisII": {
+    "name": "Europa Universalis II",
+    "files": []
+  },
+  "HoI": {
+    "name": "Hearts of Iron",
+    "files": []
+  },
+  "Victoria": {
+    "name": "Victoria: An Empire Under the Sun",
+    "files": []
+  },
+  "TwoThrones": {
+    "name": "Two Thrones",
+    "files": []
+  },
+  "CK": {
+    "name": "Crusader Kings",
+    "files": []
+  },
+  "HoI2": {
+    "name": "Hearts of Iron II",
+    "files": []
+  },
+  "Diplomacy": {
+    "name": "Diplomacy",
+    "files": []
+  },
+  "EU3": {
+    "name": "Europa Universalis III",
+    "files": []
+  },
+  "EU:Rome": {
+    "name": "Europa Universalis: Rome",
+    "files": []
+  },
+  "HoI3": {
+    "name": "Hearts of Iron III",
+    "files": []
+  },
+  "V2": {
+    "name": "Victoria II",
+    "files": []
+  },
+  "Sengoku": {
+    "name": "Sengoku",
+    "files": []
+  },
+  "CK2": {
+    "name": "Crusader Kings II",
+    "files": []
+  },
+  "MotE": {
+    "name": "March of the Eagles",
+    "files": []
+  },
+  "EU4": {
+    "name": "Europa Universalis IV",
+    "files": []
+  },
+  "Stellaris": {
+    "name": "Stellaris",
+    "files": []
+  },
+  "HoI4": {
+    "name": "Hearts of Iron IV",
+    "files": []
+  },
+  "IR": {
+    "name": "Imperator: Rome",
+    "files": []
+  },
+  "CK3": {
+    "name": "Crusader Kings III",
+    "files": []
+  },
+  "V3": {
+    "name": "Victoria 3",
+    "files": []
+  },
+  "EU5": {
+    "name": "Europa Universalis V",
+    "files": []
+  },
+  "Afterworld": {
+    "name": "Afterworld",
+    "files": []
+  }
+}

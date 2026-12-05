@@ -1,0 +1,38 @@
+﻿{
+  "M2033": {
+    "name": "Metro 2033",
+    "files": []
+  },
+  "M:LL": {
+    "name": "Metro: Last Light",
+    "files": []
+  },
+  "M2033:R": {
+    "name": "Metro 2033 Redux",
+    "files": []
+  },
+  "M:LL:R": {
+    "name": "Metro: Last Light Redux",
+    "files": []
+  },
+  "MR": {
+    "name": "Metro Redux",
+    "files": []
+  },
+  "A1": {
+    "name": "Arktika.1",
+    "files": []
+  },
+  "ME": {
+    "name": "Metro Exodus",
+    "files": []
+  },
+  "ME:EE": {
+    "name": "Metro Exodus Enhanced Edition",
+    "files": []
+  },
+  "M2039": {
+    "name": "Metro 2039",
+    "files": []
+  }
+}

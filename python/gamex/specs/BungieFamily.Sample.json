@@ -1,0 +1,74 @@
+﻿{
+  "Gnop": {
+    "name": "Gnop!",
+    "files": []
+  },
+  "ODS": {
+    "name": "Operation: Desert Storm",
+    "files": []
+  },
+  "Minotaur": {
+    "name": "Minotaur: The Labyrinths of Crete",
+    "files": []
+  },
+  "PID": {
+    "name": "Pathways into Darkness",
+    "files": []
+  },
+  "Marathon": {
+    "name": "Marathon",
+    "files": []
+  },
+  "Marathon2": {
+    "name": "Marathon 2: Durandal",
+    "files": []
+  },
+  "MarathonInfinity": {
+    "name": "Marathon Infinity",
+    "files": []
+  },
+  "Myth": {
+    "name": "Myth: The Fallen Lords",
+    "files": []
+  },
+  "Myth2": {
+    "name": "Myth II: Soulblighter",
+    "files": []
+  },
+  "ON": {
+    "name": "Oni",
+    "files": []
+  },
+  "HaloCE": {
+    "name": "Halo: Combat Evolved",
+    "files": []
+  },
+  "Halo2": {
+    "name": "Halo 2",
+    "files": []
+  },
+  "Halo3": {
+    "name": "Halo 3",
+    "files": []
+  },
+  "Halo3ODST": {
+    "name": "Halo 3: ODST",
+    "files": []
+  },
+  "HaloReach": {
+    "name": "Halo: Reach",
+    "files": []
+  },
+  "Destiny": {
+    "name": "Destiny",
+    "files": []
+  },
+  "Destiny2": {
+    "name": "Destiny 2",
+    "files": []
+  },
+  "Marathon:R": {
+    "name": "Marathon",
+    "files": []
+  }
+}

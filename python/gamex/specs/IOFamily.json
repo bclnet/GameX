@@ -1,0 +1,182 @@
+﻿{
+  "id": "IO",
+  "name": "IO Interactive",
+  "studio": "IO Interactive",
+  "description": "IO Interactive games. Glacier is the studio engine. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "1998-09-16", "event": "Founded in Copenhagen as a joint venture of the Reto-Moto team and Nordisk Film" },
+    { "date": "2004-03-31", "event": "Eidos Interactive acquires the studio. Square Enix buys Eidos in April 2009 and the publisher becomes Square Enix Europe" },
+    { "date": "2017-06-16", "event": "Management buyout. IO Interactive leaves Square Enix. A remaining minority stake is not control, so the id stays IO" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/IO_Interactive",
+  "samples": [
+    "IOFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.IO.IOArchive, GameX.IO"
+    },
+    "H:C47": {
+      "name": "Hitman: Codename 47",
+      "url": "https://en.wikipedia.org/wiki/Hitman:_Codename_47",
+      "date": "2000-01-01",
+      "files": {
+        "key": [
+          "Steam:6900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6900",
+          "Gog:1207658996",
+          "WinReg:GOG.com/Games/1207658996"
+        ]
+      }
+    },
+    "H2:SA": {
+      "name": "Hitman 2: Silent Assassin",
+      "url": "https://en.wikipedia.org/wiki/Hitman_2:_Silent_Assassin",
+      "date": "2002-01-01",
+      "files": {
+        "key": [
+          "Steam:6850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6850",
+          "Gog:1207659002",
+          "WinReg:GOG.com/Games/1207659002"
+        ]
+      }
+    },
+    "FreedomFighters": {
+      "name": "Freedom Fighters",
+      "url": "https://en.wikipedia.org/wiki/Freedom_Fighters_(video_game)",
+      "date": "2003-01-01",
+      "files": {
+        "key": [
+          "Steam:1347780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1347780",
+          "Gog:1756362098",
+          "WinReg:GOG.com/Games/1756362098"
+        ]
+      }
+    },
+    "H:Con": {
+      "name": "Hitman: Contracts",
+      "url": "https://en.wikipedia.org/wiki/Hitman:_Contracts",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Steam:247430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 247430"
+        ]
+      }
+    },
+    "H:BM": {
+      "name": "Hitman: Blood Money",
+      "url": "https://en.wikipedia.org/wiki/Hitman:_Blood_Money",
+      "date": "2006-01-01",
+      "files": {
+        "key": [
+          "Steam:6860",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6860",
+          "Gog:1942346586",
+          "WinReg:GOG.com/Games/1942346586"
+        ]
+      }
+    },
+    "KL": {
+      "name": "Kane & Lynch: Dead Men",
+      "url": "https://en.wikipedia.org/wiki/Kane_%26_Lynch:_Dead_Men",
+      "date": "2007-01-01",
+      "files": {
+        "key": [
+          "Steam:8080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 8080",
+          "Gog:1721096025",
+          "WinReg:GOG.com/Games/1721096025"
+        ]
+      }
+    },
+    "MN": {
+      "name": "Mini Ninjas",
+      "url": "https://en.wikipedia.org/wiki/Mini_Ninjas",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:35000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 35000"
+        ]
+      }
+    },
+    "KL2": {
+      "name": "Kane & Lynch 2: Dog Days",
+      "url": "https://en.wikipedia.org/wiki/Kane_%26_Lynch_2:_Dog_Days",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:28000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 28000"
+        ]
+      }
+    },
+    "H:Abs": {
+      "name": "Hitman: Absolution",
+      "url": "https://en.wikipedia.org/wiki/Hitman:_Absolution",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:203140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 203140",
+          "Gog:1757179626",
+          "WinReg:GOG.com/Games/1757179626"
+        ]
+      }
+    },
+    "H": {
+      "name": "Hitman",
+      "url": "https://en.wikipedia.org/wiki/Hitman_(2016_video_game)",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:236870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 236870"
+        ]
+      }
+    },
+    "H2": {
+      "name": "Hitman 2",
+      "url": "https://en.wikipedia.org/wiki/Hitman_2_(2018_video_game)",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:863550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 863550"
+        ]
+      }
+    },
+    "H3": {
+      "name": "Hitman 3",
+      "url": "https://en.wikipedia.org/wiki/Hitman_3",
+      "date": "2021-01-01"
+    },
+    "007:FL": {
+      "name": "007 First Light",
+      "url": "https://en.wikipedia.org/wiki/007_First_Light",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3768760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3768760"
+        ]
+      }
+    },
+    "H:CTR": {
+      "name": "Hitman Classic Trilogy Remastered",
+      "date": "2027-01-01",
+      "files": {
+        "key": [
+          "Steam:4716160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4716160"
+        ]
+      }
+    },
+    "PF": {
+      "name": "Project Fantasy"
+    }
+  }
+}

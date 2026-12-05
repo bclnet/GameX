@@ -221,6 +221,13 @@
         ]
       }
     },
+    "KC:D": {
+      "name": "Kingdom Come: Deliverance",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Come:_Deliverance",
+      "date": "Feb 13, 2018",
+      "dev": "Warhorse Studios",
+      "engine": "CryEngine"
+    },
     "FarCry5": {
       "name": "Far Cry 5",
       "dnl": "https://store.steampowered.com/app/552520/Far_Cry_5/",
@@ -378,6 +385,13 @@
           "Local:Far Cry 6"
         ]
       }
+    },
+    "KC:D2": {
+      "name": "Kingdom Come: Deliverance II",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Come:_Deliverance_II",
+      "date": "Feb 4, 2025",
+      "dev": "Warhorse Studios",
+      "engine": "CryEngine"
     }
   }
 }

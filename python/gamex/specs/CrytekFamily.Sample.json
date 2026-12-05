@@ -158,5 +158,13 @@
         "path": "common.fat:version.xml"
       }
     ]
+  },
+  "KC:D": {
+    "name": "Kingdom Come: Deliverance",
+    "files": []
+  },
+  "KC:D2": {
+    "name": "Kingdom Come: Deliverance II",
+    "files": []
   }
 }

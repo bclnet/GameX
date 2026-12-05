@@ -1,0 +1,123 @@
+﻿{
+  "id": "Bungie",
+  "name": "Bungie",
+  "studio": "Bungie",
+  "description": "Bungie games from the Wikipedia developed list. Marathon, Myth, Oni, Halo, and Destiny do not share one archive. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "1991-05", "event": "Founded by Alex Seropian in Chicago. Jason Jones joins as co-founder" },
+    { "date": "2000-06-19", "event": "Microsoft acquires Bungie. Microsoft is too large, so this id stays Bungie" },
+    { "date": "2007-10-01", "event": "Bungie announces it is leaving Microsoft and becoming independent Bungie LLC. Microsoft keeps the Halo franchise" },
+    { "date": "2022-07-15", "event": "Sony Interactive Entertainment completes the acquisition announced on 2022-01-31. The sale is not accepted. This id stays Bungie" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Bungie",
+  "samples": [
+    "BungieFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Bungie.BungieArchive, GameX.Bungie"
+    },
+    "Gnop": {
+      "name": "Gnop!",
+      "url": "https://en.wikipedia.org/wiki/List_of_Bungie_video_games",
+      "date": "1990-01-01"
+    },
+    "ODS": {
+      "name": "Operation: Desert Storm",
+      "url": "https://en.wikipedia.org/wiki/Operation:_Desert_Storm_(video_game)",
+      "date": "1991-06-01"
+    },
+    "Minotaur": {
+      "name": "Minotaur: The Labyrinths of Crete",
+      "url": "https://en.wikipedia.org/wiki/Minotaur:_The_Labyrinths_of_Crete",
+      "date": "1992-11-01"
+    },
+    "PID": {
+      "name": "Pathways into Darkness",
+      "url": "https://en.wikipedia.org/wiki/Pathways_into_Darkness",
+      "date": "1993-08-01"
+    },
+    "Marathon": {
+      "name": "Marathon",
+      "url": "https://en.wikipedia.org/wiki/Marathon_(1994_video_game)",
+      "date": "1994-12-21"
+    },
+    "Marathon2": {
+      "name": "Marathon 2: Durandal",
+      "url": "https://en.wikipedia.org/wiki/Marathon_2:_Durandal",
+      "date": "1995-11-24"
+    },
+    "MarathonInfinity": {
+      "name": "Marathon Infinity",
+      "url": "https://en.wikipedia.org/wiki/Marathon_Infinity",
+      "date": "1996-10-15"
+    },
+    "Myth": {
+      "name": "Myth: The Fallen Lords",
+      "url": "https://en.wikipedia.org/wiki/Myth:_The_Fallen_Lords",
+      "date": "1997-11-25"
+    },
+    "Myth2": {
+      "name": "Myth II: Soulblighter",
+      "url": "https://en.wikipedia.org/wiki/Myth_II:_Soulblighter",
+      "date": "1998-11-30"
+    },
+    "ON": {
+      "name": "Oni",
+      "url": "https://en.wikipedia.org/wiki/Oni_(video_game)",
+      "date": "2001-01-29"
+    },
+    "HaloCE": {
+      "name": "Halo: Combat Evolved",
+      "url": "https://en.wikipedia.org/wiki/Halo:_Combat_Evolved",
+      "date": "2001-11-15"
+    },
+    "Halo2": {
+      "name": "Halo 2",
+      "url": "https://en.wikipedia.org/wiki/Halo_2",
+      "date": "2004-11-09"
+    },
+    "Halo3": {
+      "name": "Halo 3",
+      "url": "https://en.wikipedia.org/wiki/Halo_3",
+      "date": "2007-09-25"
+    },
+    "Halo3ODST": {
+      "name": "Halo 3: ODST",
+      "url": "https://en.wikipedia.org/wiki/Halo_3:_ODST",
+      "date": "2009-09-22"
+    },
+    "HaloReach": {
+      "name": "Halo: Reach",
+      "url": "https://en.wikipedia.org/wiki/Halo:_Reach",
+      "date": "2010-09-14"
+    },
+    "Destiny": {
+      "name": "Destiny",
+      "url": "https://en.wikipedia.org/wiki/Destiny_(video_game)",
+      "date": "2014-09-09"
+    },
+    "Destiny2": {
+      "name": "Destiny 2",
+      "url": "https://en.wikipedia.org/wiki/Destiny_2",
+      "date": "2017-09-06",
+      "files": {
+        "key": [
+          "Steam:1085660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1085660"
+        ]
+      }
+    },
+    "Marathon:R": {
+      "name": "Marathon",
+      "url": "https://en.wikipedia.org/wiki/Marathon_(2026_video_game)",
+      "date": "2026-03-05",
+      "files": {
+        "key": [
+          "Steam:3065800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3065800"
+        ]
+      }
+    }
+  }
+}

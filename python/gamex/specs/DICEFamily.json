@@ -1,0 +1,317 @@
+﻿{
+  "id": "DICE",
+  "name": "DICE",
+  "studio": "EA Digital Illusions CE",
+  "description": "DICE (EA Digital Illusions CE) games. Battlefield, Mirror's Edge, and the DICE Star Wars Battlefront games use Frostbite. Earlier games use other formats in the same studio family. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "1992-05", "event": "Founded in Växjö as Digital Illusions by Olof Gustafsson, Markus Nyström, Fredrik Liljegren, and Andreas Axelsson" },
+    { "date": "2000", "event": "Acquires Refraction Games and the in-development Battlefield 1942" },
+    { "date": "2005-01-25", "event": "EA raises its stake to 59.8 percent" },
+    { "date": "2006-10-02", "event": "EA completes the acquisition. EA is too large, so the id stays DICE" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/DICE_(company)",
+  "samples": [
+    "DICEFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.DICE.DICEArchive, GameX.DICE"
+    },
+    "PDreams": {
+      "name": "Pinball Dreams",
+      "url": "https://en.wikipedia.org/wiki/Pinball_Dreams",
+      "date": "1992-01-01"
+    },
+    "PFant": {
+      "name": "Pinball Fantasies",
+      "url": "https://en.wikipedia.org/wiki/Pinball_Fantasies",
+      "date": "1992-01-01"
+    },
+    "Amiganoid": {
+      "name": "Amiganoid",
+      "url": "https://www.mobygames.com/game/27487/amiganoid/",
+      "date": "1993-01-01"
+    },
+    "Benefactor": {
+      "name": "Benefactor",
+      "url": "https://en.wikipedia.org/wiki/Benefactor_(video_game)",
+      "date": "1994-01-01"
+    },
+    "PIll": {
+      "name": "Pinball Illusions",
+      "url": "https://en.wikipedia.org/wiki/Pinball_Illusions",
+      "date": "1995-01-01"
+    },
+    "TPin": {
+      "name": "True Pinball",
+      "url": "https://en.wikipedia.org/wiki/True_Pinball",
+      "date": "1997-01-01"
+    },
+    "S40": {
+      "name": "S40 Racing",
+      "url": "https://en.wikipedia.org/wiki/S40_Racing",
+      "date": "1997-01-01"
+    },
+    "Motorhead": {
+      "name": "Motorhead",
+      "url": "https://en.wikipedia.org/wiki/Motorhead_(video_game)",
+      "date": "1998-01-01",
+      "files": {
+        "key": [
+          "Steam:393290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 393290"
+        ]
+      }
+    },
+    "STCC": {
+      "name": "Swedish Touring Car Championship",
+      "url": "https://de.wikipedia.org/wiki/Swedish_Touring_Car_Championship_(Computerspiel)",
+      "date": "1999-01-01"
+    },
+    "STCC2": {
+      "name": "Swedish Touring Car Championship 2",
+      "url": "https://de.wikipedia.org/wiki/Swedish_Touring_Car_Championship_2",
+      "date": "2000-01-01"
+    },
+    "RC:LRH": {
+      "name": "Riding Champion: Legacy of Rosemond Hill",
+      "url": "https://www.mobygames.com/game/44358/riding-champion-legacy-of-rosemond-hill/",
+      "date": "2000-01-01"
+    },
+    "MRM": {
+      "name": "Michelin Rally Masters: Race of Champions",
+      "url": "https://en.wikipedia.org/wiki/Michelin_Rally_Masters:_Race_of_Champions",
+      "date": "2000-01-01"
+    },
+    "NHeat": {
+      "name": "NASCAR Heat",
+      "url": "https://en.wikipedia.org/wiki/NASCAR_Heat",
+      "date": "2000-01-01"
+    },
+    "RalliSportChallenge": {
+      "name": "RalliSport Challenge",
+      "url": "https://en.wikipedia.org/wiki/RalliSport_Challenge",
+      "date": "2002-01-01"
+    },
+    "BF1942": {
+      "name": "Battlefield 1942",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_1942",
+      "date": "2002-01-01"
+    },
+    "V8": {
+      "name": "V8 Challenge",
+      "url": "https://en.wikipedia.org/wiki/V8_Challenge",
+      "date": "2002-01-01"
+    },
+    "BF1942:RtR": {
+      "name": "Battlefield 1942: The Road to Rome",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_1942:_The_Road_to_Rome",
+      "date": "2003-01-01"
+    },
+    "MidtownMadness3": {
+      "name": "Midtown Madness 3",
+      "url": "https://en.wikipedia.org/wiki/Midtown_Madness_3",
+      "date": "2003-01-01"
+    },
+    "BF1942:SW": {
+      "name": "Battlefield 1942: Secret Weapons of WWII",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_1942:_Secret_Weapons_of_WWII",
+      "date": "2003-01-01"
+    },
+    "RalliSportChallenge2": {
+      "name": "RalliSport Challenge 2",
+      "url": "https://en.wikipedia.org/wiki/RalliSport_Challenge_2",
+      "date": "2004-01-01"
+    },
+    "BF2": {
+      "name": "Battlefield 2",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_2",
+      "date": "2005-01-01",
+      "files": {
+        "key": [
+          "Steam:24860",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 24860"
+        ]
+      }
+    },
+    "BF2:MC": {
+      "name": "Battlefield 2: Modern Combat",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_2:_Modern_Combat",
+      "date": "2005-01-01"
+    },
+    "BF2142": {
+      "name": "Battlefield 2142",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_2142",
+      "date": "2006-01-01"
+    },
+    "BF:BC": {
+      "name": "Battlefield: Bad Company",
+      "url": "https://en.wikipedia.org/wiki/Battlefield:_Bad_Company",
+      "date": "2008-01-01"
+    },
+    "ME": {
+      "name": "Mirror's Edge",
+      "url": "https://en.wikipedia.org/wiki/Mirror%27s_Edge",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:17410",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 17410",
+          "Gog:1893001152",
+          "WinReg:GOG.com/Games/1893001152"
+        ]
+      }
+    },
+    "BF:H": {
+      "name": "Battlefield Heroes",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_Heroes",
+      "date": "2009-01-01"
+    },
+    "BF1943": {
+      "name": "Battlefield 1943",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_1943",
+      "date": "2009-01-01"
+    },
+    "BF:BC2": {
+      "name": "Battlefield: Bad Company 2",
+      "url": "https://en.wikipedia.org/wiki/Battlefield:_Bad_Company_2",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:24960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 24960"
+        ]
+      }
+    },
+    "BF:O": {
+      "name": "Battlefield Online",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_Online",
+      "date": "2010-01-01"
+    },
+    "MoH": {
+      "name": "Medal of Honor",
+      "url": "https://en.wikipedia.org/wiki/Medal_of_Honor_(2010_video_game)",
+      "date": "2010-01-01"
+    },
+    "BF:P4F": {
+      "name": "Battlefield Play4Free",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_Play4Free",
+      "date": "2011-01-01"
+    },
+    "BF3": {
+      "name": "Battlefield 3",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_3",
+      "date": "2011-01-01",
+      "files": {
+        "key": [
+          "Steam:1238820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1238820"
+        ]
+      }
+    },
+    "BF4": {
+      "name": "Battlefield 4",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_4",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:1238860",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1238860"
+        ]
+      }
+    },
+    "BattlefieldHardline": {
+      "name": "Battlefield Hardline",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_Hardline",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:1238880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1238880"
+        ]
+      }
+    },
+    "SWB": {
+      "name": "Star Wars Battlefront",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Battlefront_(2015_video_game)",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:1237980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1237980"
+        ]
+      }
+    },
+    "MEC": {
+      "name": "Mirror's Edge Catalyst",
+      "url": "https://en.wikipedia.org/wiki/Mirror%27s_Edge_Catalyst",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:1233570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1233570"
+        ]
+      }
+    },
+    "BF1": {
+      "name": "Battlefield 1",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_1",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:1238840",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1238840"
+        ]
+      }
+    },
+    "SWB2": {
+      "name": "Star Wars Battlefront II",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Battlefront_II_(2017_video_game)",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:1237950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1237950"
+        ]
+      }
+    },
+    "BFV": {
+      "name": "Battlefield V",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_V",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:1238810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1238810"
+        ]
+      }
+    },
+    "Ultracore": {
+      "name": "Ultracore",
+      "url": "https://en.wikipedia.org/wiki/Ultracore",
+      "date": "2019-01-01"
+    },
+    "BF2042": {
+      "name": "Battlefield 2042",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_2042",
+      "date": "2021-01-01",
+      "files": {
+        "key": [
+          "Steam:1517290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1517290"
+        ]
+      }
+    },
+    "Battlefield6": {
+      "name": "Battlefield 6",
+      "url": "https://en.wikipedia.org/wiki/Battlefield_6",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2807960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2807960"
+        ]
+      }
+    }
+  }
+}

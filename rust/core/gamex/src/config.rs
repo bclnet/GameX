@@ -1,16 +1,16 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: bfdc2b14d882bea4
+// PORT-SHA: 52514e0ee82c1232
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
 // opens with.
 //
-// The C# is a 40-branch `#if` / `#elif` chain over family names, with
+// The C# is a 49-branch `#if` / `#elif` chain over family names, with
 // `#define Crystal` at the top of the file choosing one. Every branch assigns the
 // same `static GlobalOption Option`.
 //
 // PORTED AS A RUNTIME TABLE, deliberately. Cargo features are additive and not
-// mutually exclusive, so 40 `#[cfg(feature = ...)]` blocks assigning one
+// mutually exclusive, so 49 `#[cfg(feature = ...)]` blocks assigning one
 // static would either fail to compile with two features on or silently pick
 // one. A lookup table with a default is the honest translation: the same data,
 // selectable without editing source.
@@ -130,6 +130,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:0"),
         forceOpen: true,
     }),
+    ("Bungie", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Bungie"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("Capcom", GlobalOption {
         engine: Some("GL"),
         findKey: None,
@@ -144,6 +153,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         findKey: None,
         family: Some("Cig"),
         game: Some("StarCitizen"),
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("CreativeAssembly", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("CreativeAssembly"),
+        game: None,
         edition: None,
         forcePath: Some("sample:*"),
         forceOpen: true,
@@ -184,6 +202,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
+    ("DICE", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("DICE"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("EA", GlobalOption {
         engine: Some("GL"),
         findKey: None,
@@ -207,6 +234,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         findKey: None,
         family: Some("Firaxis"),
         game: Some("UE1"),
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("FourA", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("FourA"),
+        game: None,
         edition: None,
         forcePath: Some("sample:*"),
         forceOpen: true,
@@ -247,6 +283,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
+    ("HoYoverse", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("HoYoverse"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("ID", GlobalOption {
         engine: Some("GL"),
         findKey: None,
@@ -254,6 +299,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         game: Some("Q"),
         edition: None,
         forcePath: Some("sample:1"),
+        forceOpen: true,
+    }),
+    ("IO", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("IO"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
         forceOpen: true,
     }),
     ("IW", GlobalOption {
@@ -319,11 +373,29 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:0"),
         forceOpen: true,
     }),
+    ("Paradox", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Paradox"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("Red", GlobalOption {
         engine: Some("GL"),
         findKey: None,
         family: Some("Red"),
         game: Some("Witcher"),
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("Remedy", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Remedy"),
+        game: None,
         edition: None,
         forcePath: Some("sample:*"),
         forceOpen: true,
@@ -389,6 +461,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         game: Some("D2"),
         edition: None,
         forcePath: Some("sample:0"),
+        forceOpen: true,
+    }),
+    ("Warhorse", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Warhorse"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
         forceOpen: true,
     }),
     ("WB", GlobalOption {
@@ -513,6 +594,8 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Bullfrog", "DK2", "Dungeon Keeper 2"),
     ("Bullfrog", "PS:SH", "Psycho Santa [Shadow Hand Games]"),
     ("Bullfrog", "GeneWars", "GeneWars"),
+    ("Bungie", "Destiny2", "Destiny 2"),
+    ("Bungie", "Marathon:R", "Marathon"),
     ("Capcom", "AAI:ME", "Ace Attorney Investigations: Miles Edgeworth"),
     ("Capcom", "AoB", "Age of Booty [console]"),
     ("Capcom", "AJ:AA", "Apollo Justice: Ace Attorney"),
@@ -566,6 +649,22 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Capcom", "USF4", "Ultra Street Fighter IV"),
     ("Capcom", "Mercs:PP", "MERCS"),
     ("Capcom", "Turok:DH", "Turok"),
+    ("CreativeAssembly", "RomeTotalWar", "Rome: Total War"),
+    ("CreativeAssembly", "RomeTotalWarAlexander", "Rome: Total War: Alexander"),
+    ("CreativeAssembly", "VikingBattleForAsgard", "Viking: Battle for Asgard"),
+    ("CreativeAssembly", "TotalWarShogun2", "Total War: Shogun 2"),
+    ("CreativeAssembly", "TotalWarBattlesShogun", "Total War Battles: Shogun"),
+    ("CreativeAssembly", "AlienIsolation", "Alien: Isolation"),
+    ("CreativeAssembly", "TotalWarAttila", "Total War: Attila"),
+    ("CreativeAssembly", "TotalWarArena", "Total War: Arena"),
+    ("CreativeAssembly", "TotalWarWarhammer", "Total War: Warhammer"),
+    ("CreativeAssembly", "TotalWarWarhammerII", "Total War: Warhammer II"),
+    ("CreativeAssembly", "TotalWarThreeKingdoms", "Total War: Three Kingdoms"),
+    ("CreativeAssembly", "TotalWarWarhammerIII", "Total War: Warhammer III"),
+    ("CreativeAssembly", "TotalWarPharaoh", "Total War: Pharaoh"),
+    ("CreativeAssembly", "AlienIsolation2", "Alien: Isolation 2"),
+    ("CreativeAssembly", "TotalWarWarhammer40000", "Total War: Warhammer 40,000"),
+    ("CreativeAssembly", "Hyenas", "Hyenas"),
     ("Cryptic", "STO", "Star Trek Online [open, read]"),
     ("Cryptic", "NVW", "Neverwinter [open, read]"),
     ("Crystal", "CnB", "Crash 'n Burn"),
@@ -628,6 +727,20 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Crytek", "FarCry6", "Far Cry 6"),
     ("Cyanide", "Council", "Council"),
     ("Cyanide", "Werewolf:TA", "Werewolf: The Apocalypse - Earthblood"),
+    ("DICE", "Motorhead", "Motorhead"),
+    ("DICE", "BF2", "Battlefield 2"),
+    ("DICE", "ME", "Mirror's Edge"),
+    ("DICE", "BF:BC2", "Battlefield: Bad Company 2"),
+    ("DICE", "BF3", "Battlefield 3"),
+    ("DICE", "BF4", "Battlefield 4"),
+    ("DICE", "BattlefieldHardline", "Battlefield Hardline"),
+    ("DICE", "SWB", "Star Wars Battlefront"),
+    ("DICE", "MEC", "Mirror's Edge Catalyst"),
+    ("DICE", "BF1", "Battlefield 1"),
+    ("DICE", "SWB2", "Star Wars Battlefront II"),
+    ("DICE", "BFV", "Battlefield V"),
+    ("DICE", "BF2042", "Battlefield 2042"),
+    ("DICE", "Battlefield6", "Battlefield 6"),
     ("EA", "MULE", "M.U.L.E."),
     ("EA", "TimothyLearySMindMirror", "Timothy Leary's Mind Mirror"),
     ("EA", "TKO", "TKO"),
@@ -736,6 +849,12 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Firaxis", "BioShock2", "BioShock 2"),
     ("Firaxis", "BioShock2R", "BioShock 2 Remastered"),
     ("Firaxis", "BioShock:Inf", "BioShock Infinite"),
+    ("FourA", "M2033", "Metro 2033"),
+    ("FourA", "M2033:R", "Metro 2033 Redux"),
+    ("FourA", "M:LL:R", "Metro: Last Light Redux"),
+    ("FourA", "ME", "Metro Exodus"),
+    ("FourA", "ME:EE", "Metro Exodus Enhanced Edition"),
+    ("FourA", "M2039", "Metro 2039"),
     ("Frictional", "P:O", "Penumbra: Overture"),
     ("Frictional", "P:BP", "Penumbra: Black Plague"),
     ("Frictional", "P:R", "Penumbra: Requiem"),
@@ -754,6 +873,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("FromSoftware", "ER", "Elden Ring"),
     ("FromSoftware", "AC6", "Armored Core VI: Fires of Rubicon"),
     ("FromSoftware", "ER:NR", "Elden Ring Nightreign"),
+    ("HoYoverse", "ZZZ", "Zenless Zone Zero"),
     ("ID", "Q2", "Quake II [25]"),
     ("ID", "Q3", "Quake III Arena [3]"),
     ("ID", "D3", "Doom 3 [4]"),
@@ -764,6 +884,19 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("ID", "R2", "Rage 2 [Apex]"),
     ("ID", "D:E", "Doom Eternal [7]"),
     ("ID", "Q:C", "Quake Champions [7]"),
+    ("IO", "H:C47", "Hitman: Codename 47"),
+    ("IO", "H2:SA", "Hitman 2: Silent Assassin"),
+    ("IO", "FreedomFighters", "Freedom Fighters"),
+    ("IO", "H:Con", "Hitman: Contracts"),
+    ("IO", "H:BM", "Hitman: Blood Money"),
+    ("IO", "KL", "Kane & Lynch: Dead Men"),
+    ("IO", "MN", "Mini Ninjas"),
+    ("IO", "KL2", "Kane & Lynch 2: Dog Days"),
+    ("IO", "H:Abs", "Hitman: Absolution"),
+    ("IO", "H", "Hitman"),
+    ("IO", "H2", "Hitman 2"),
+    ("IO", "007:FL", "007 First Light"),
+    ("IO", "H:CTR", "Hitman Classic Trilogy Remastered"),
     ("IW", "COD2", "Call of Duty 2 - IWD "),
     ("IW", "COD3", "Call of Duty 3 - XBOX only"),
     ("IW", "COD4", "Call of Duty 4: Modern Warfare - IWD, FF"),
@@ -890,10 +1023,33 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Origin", "U8", "Ultima 8"),
     ("Origin", "U9", "Ultima IX"),
     ("Origin", "Windwalker:R", "Windwalker [Rev Dev Studios]"),
+    ("Paradox", "EuropaUniversalis", "Europa Universalis"),
+    ("Paradox", "EuropaUniversalisII", "Europa Universalis II"),
+    ("Paradox", "HoI", "Hearts of Iron"),
+    ("Paradox", "EU3", "Europa Universalis III"),
+    ("Paradox", "HoI3", "Hearts of Iron III"),
+    ("Paradox", "V2", "Victoria II"),
+    ("Paradox", "Sengoku", "Sengoku"),
+    ("Paradox", "CK2", "Crusader Kings II"),
+    ("Paradox", "MotE", "March of the Eagles"),
+    ("Paradox", "EU4", "Europa Universalis IV"),
+    ("Paradox", "Stellaris", "Stellaris"),
+    ("Paradox", "HoI4", "Hearts of Iron IV"),
+    ("Paradox", "IR", "Imperator: Rome"),
+    ("Paradox", "CK3", "Crusader Kings III"),
+    ("Paradox", "V3", "Victoria 3"),
+    ("Paradox", "EU5", "Europa Universalis V"),
     ("Red", "Witcher2", "The Witcher 2"),
     ("Red", "Witcher3", "The Witcher 3: Wild Hunt"),
     ("Red", "CP77", "Cyberpunk 2077"),
     ("Red", "Witcher4", "The Witcher 4 Polaris (future)"),
+    ("Remedy", "MP", "Max Payne"),
+    ("Remedy", "MP2", "Max Payne 2: The Fall of Max Payne"),
+    ("Remedy", "AlanWake", "Alan Wake"),
+    ("Remedy", "DR:2011", "Death Rally"),
+    ("Remedy", "AlanWakeSAmericanNightmare", "Alan Wake's American Nightmare"),
+    ("Remedy", "FBC", "FBC: Firebreak"),
+    ("Remedy", "ControlResonant", "Control Resonant"),
     ("Rockstar", "GTA", "Grand Theft Auto"),
     ("Rockstar", "MTM64", "Monster Truck Madness 64"),
     ("Rockstar", "CP77", "Cyberpunk 2077"),
@@ -1005,6 +1161,8 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Volition", "AoM", "Agents of Mayhem"),
     ("Volition", "RF:GR", "Red Faction: Guerrilla Re-Mars-tered"),
     ("Volition", "SR", "Saints Row"),
+    ("Warhorse", "KC:D", "Kingdom Come: Deliverance"),
+    ("Warhorse", "KC:D2", "Kingdom Come: Deliverance II"),
     ("Xbox", "DungeonSiege", "Dungeon Siege"),
     ("Xbox", "ImpossibleCreatures", "Impossible Creatures"),
     ("Xbox", "Sudeki", "Sudeki"),
@@ -1131,7 +1289,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
 ];
 
 /// C# `FamilyManager.FamilyIds`.
-pub static FamilyIds: &[&str] = &["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "ID", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox"];
+pub static FamilyIds: &[&str] = &["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "FourA", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "ID", "IO", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "Xbox"];
 
 /// C# `FamilyManager.Option` — the selected option.
 pub fn option() -> GlobalOption {
@@ -1170,7 +1328,7 @@ mod tests {
 
     #[test]
     fn everyBranchWasExtracted() {
-        assert_eq!(Options.len(), 40);
+        assert_eq!(Options.len(), 49);
     }
 
     #[test]
@@ -1211,7 +1369,7 @@ mod tests {
 
     #[test]
     fn theAlternativesRegistrySurvivedExtraction() {
-        assert_eq!(Alternatives.len(), 702);
+        assert_eq!(Alternatives.len(), 779);
         // The ids that resolved the rename question elsewhere.
         let arkane: Vec<&str> = Alternatives.iter()
             .filter(|(f, _, _)| *f == "Arkane").map(|(_, g, _)| *g).collect();

@@ -16,7 +16,7 @@ done	183	6f4c4365263f54a7	Core/GameX/Meta.cs	core/gamex/src/meta.rs	gamex
 done	400	1e064917bedaf2cd	Core/GameX/Store.cs	core/gamex/src/store.rs	gamex
 todo	9	e6a95fbe28938834	Core/GameX/Transforms/UnknownTransform.cs	core/gamex/src/transforms/unknown_transform.rs	gamex
 done	173	8f7ab9954542a057	Core/GameX/Util.cs	core/gamex/src/util.rs	gamex
-done	1084	bfdc2b14d882bea4	Core/GameX/_Config.cs	core/gamex/src/config.rs	gamex
+done	1233	52514e0ee82c1232	Core/GameX/_Config.cs	core/gamex/src/config.rs	gamex
 todo	364	4f53d8c43cff889d	Core/GameX/_LIB/Collada/Collada.cs	core/gamex/src/vendor/collada/collada.rs	gamex
 todo	206	7af2a6ee064461b0	Core/GameX/_LIB/Collada/Collada_B_Rep.cs	core/gamex/src/vendor/collada/collada_b_rep.rs	gamex
 todo	686	5e81dc547ad94b50	Core/GameX/_LIB/Collada/Collada_Core.cs	core/gamex/src/vendor/collada/collada_core.rs	gamex
@@ -96,6 +96,7 @@ todo	13	9b8c1f0f9af732c7	Families/GameX.Bullfrog/Games/DK/Database.cs	families/b
 todo	13	c15a5e27e9caeb89	Families/GameX.Bullfrog/Games/DK2/Database.cs	families/bullfrog/src/games/dk2/database.rs	gamex-bullfrog
 todo	13	9b57f97f92dae7cf	Families/GameX.Bullfrog/Games/P2/Database.cs	families/bullfrog/src/games/p2/database.rs	gamex-bullfrog
 todo	13	eaf6a97b928df092	Families/GameX.Bullfrog/Games/S/Database.cs	families/bullfrog/src/games/s/database.rs	gamex-bullfrog
+todo	23	dedbc3e4380c3482	Families/GameX.Bungie/Bungie.cs	families/bungie/src/bungie.rs	gamex-bungie
 todo	41	7117567f195c43b1	Families/GameX.Capcom/Capcom.cs	families/capcom/src/capcom.rs	gamex-capcom
 todo	50	cc3f27036da47d0e	Families/GameX.Cig/Apps/DataForge/Database.cs	families/cig/src/apps/data_forge/database.rs	gamex-cig
 todo	12	f1d2c5646e34ad4b	Families/GameX.Cig/Apps/DataForgeApp.cs	families/cig/src/apps/data_forge_app.rs	gamex-cig
@@ -130,6 +131,7 @@ done	25	d1c17950620ba24c	Families/GameX.Cig.Explorer/Apps/Subsumption/Views/Star
 done	25	cf1e9a3d4745a90f	Families/GameX.Cig.Explorer/Apps/Subsumption/Views/TaskArchetypesPage.xaml.cs	families/cig-explorer/src/apps/subsumption/views/task_archetypes_page_xaml.rs	gamex-cig-explorer
 done	25	99d8e15c15f9daff	Families/GameX.Cig.Explorer/Apps/Subsumption/Views/VariableTypesPage.xaml.cs	families/cig-explorer/src/apps/subsumption/views/variable_types_page_xaml.rs	gamex-cig-explorer
 todo	42	0cbe6d347c3d6020	Families/GameX.Cig.Explorer/ResourceManagerProvider.cs	families/cig-explorer/src/resource_manager_provider.rs	gamex-cig-explorer
+todo	23	fd231caa4502e611	Families/GameX.CreativeAssembly/CreativeAssembly.cs	families/creativeassembly/src/creativeassembly.rs	gamex-creativeassembly
 todo	31	712494b4aa548ef6	Families/GameX.Cryptic/Cryptic.cs	families/cryptic/src/cryptic.rs	gamex-cryptic
 partial	33	e571de3e4d864f2e	Families/GameX.Crystal/Crystal.cs	families/crystal/src/crystal.rs	gamex-crystal
 done	97	475f5402fd8f6094	Families/GameX.Crystal/Formats/Binary.cs	families/crystal/src/formats/binary.rs	gamex-crystal
@@ -154,6 +156,7 @@ todo	0	bd79802e5ad0ed2b	Families/GameX.Crytek/Formats/Unused/WORLDTOBONE.cs	fami
 todo	68	13537abdf48b1279	Families/GameX.Crytek/Polyfills/MathNet.Numerics/NumericsExtensions.cs	families/crytek/src/polyfills/math_net_numerics/numerics_extensions.rs	gamex-crytek
 todo	8	505896b958fa98b5	Families/GameX.Crytek/Transforms/UnknownTransform.cs	families/crytek/src/transforms/unknown_transform.rs	gamex-crytek
 todo	24	0478b9e5f4f45d12	Families/GameX.Cyanide/Cyanide.cs	families/cyanide/src/cyanide.rs	gamex-cyanide
+todo	23	594e11a3756e94a9	Families/GameX.DICE/DICE.cs	families/dice/src/dice.rs	gamex-dice
 todo	23	57503dcba65a42bd	Families/GameX.EA/EA.cs	families/ea/src/ea.rs	gamex-ea
 todo	23	d6a6da390e1e0e09	Families/GameX.Epic/Epic.cs	families/epic/src/epic.rs	gamex-epic
 todo	31	d88dfb8a790847ac	Families/GameX.Epic/Formats/Binary.cs	families/epic/src/formats/binary.rs	gamex-epic
@@ -203,6 +206,7 @@ done	13	929bd4e7907f08a2	Core/GameX.FileSystems/Casc/WildcardRegex.cs	core/files
 todo	151	054f0fc7ae5561b3	Core/GameX.FileSystems/_/Casc/CascLib.cs	core/filesystems/src/m/casc/casc_lib.rs	gamex-filesystems
 todo	172	9620647059c76fe0	Core/GameX.FileSystems/_/Casc/CascStructs.cs	core/filesystems/src/m/casc/casc_structs.rs	gamex-filesystems
 todo	23	ecd9666c5e60c613	Families/GameX.Firaxis/Firaxis.cs	families/firaxis/src/firaxis.rs	gamex-firaxis
+todo	23	fff3bc37c4afff00	Families/GameX.FourA/FourA.cs	families/foura/src/foura.rs	gamex-foura
 todo	23	df16facbd56baf4a	Families/GameX.Frictional/Frictional.cs	families/frictional/src/frictional.rs	gamex-frictional
 todo	23	7e64ae5027ecc657	Families/GameX.FromSoftware/FromSoftware.cs	families/fromsoftware/src/from_software.rs	gamex-fromsoftware
 todo	23	08ce9f999822d25e	Families/GameX.Frontier/Frontier.cs	families/frontier/src/frontier.rs	gamex-frontier
@@ -213,9 +217,11 @@ todo	70	0586c71786bfa4f5	Families/GameX.Gamebryo/Platforms/NifObjectBuilder.cs	f
 done	1000	5b2385459988b196	Families/GameX.ID/Formats/Binary.cs	families/id/src/formats/binary.rs	gamex-id
 done	102	d08ebbbdaa08d173	Families/GameX.ID/Engines/BspObjectBuilder.cs	families/id/src/engines/bsp_object_builder.rs	gamex-id
 done	14	7966c2cb76ff85ae	Families/GameX.ID/Games/Q/Database.cs	families/id/src/games/q/database.rs	gamex-id
+todo	23	c035e8f68188ae83	Families/GameX.HoYoverse/HoYoverse.cs	families/hoyoverse/src/hoyoverse.rs	gamex-hoyoverse
 todo	46	c3dec055c01efbc2	Families/GameX.ID/ID.cs	families/id/src/id.rs	gamex-id
 todo	277	f36f11a8651477bb	Families/GameX.IW/ZoneUnused/FastFile.cs	families/iw/src/formats/fast_file.rs	gamex-iw
 todo	656	f59ba82df59b0e9c	Families/GameX.IW/Formats/Binary.cs	families/iw/src/formats/binary.rs	gamex-iw
+todo	23	3418489dd9803073	Families/GameX.IO/IO.cs	families/io/src/io.rs	gamex-io
 todo	25	757584843dc8ca46	Families/GameX.IW/IW.cs	families/iw/src/iw.rs	gamex-iw
 todo	23	4fa51dc953a69b0d	Families/GameX.Larian/Larian.cs	families/larian/src/larian.rs	gamex-larian
 todo	31	cc9c588e57cffe3f	Families/GameX.Lucas/Lucas.cs	families/lucas/src/lucas.rs	gamex-lucas
@@ -264,7 +270,9 @@ todo	17	58f3f159cd99f516	Engines/GameX.Engine.Raylib/Raylib_Render.cs	engines/en
 todo	17	d143d151fcde95fd	Engines/GameX.Engine.Bgfx/Bgfx_Render.cs	engines/engine-bgfx/src/bgfx_render.rs	gamex-engine-bgfx
 todo	17	fca32833bb346b2b	Engines/GameX.Engine.Wgpu/Wgpu_Render.cs	engines/engine-wgpu/src/wgpu_render.rs	gamex-engine-wgpu
 todo	17	1a0ad0d419de7fbb	Engines/GameX.Engine.Diligent/Diligent_Render.cs	engines/engine-diligent/src/diligent_render.rs	gamex-engine-diligent
+todo	23	2517fe9cd2565b6d	Families/GameX.Paradox/Paradox.cs	families/paradox/src/paradox.rs	gamex-paradox
 todo	25	7c93fb5fce0df415	Families/GameX.Red/Red.cs	families/red/src/red.rs	gamex-red
+todo	23	b14692c86480a6d1	Families/GameX.Remedy/Remedy.cs	families/remedy/src/remedy.rs	gamex-remedy
 todo	23	3daae99cda76a009	Families/GameX.RenderWare/RenderWare.cs	families/renderware/src/renderware.rs	gamex-renderware
 todo	38	700b3547e48a7b5b	Core/GameX.Resource/Algorithms/MurmurHash3.cs	core/resource/src/algorithms/murmur_hash3.rs	gamex-resource
 todo	31	f0c08cb2f2c8ea43	Core/GameX.Resource/Bioware/TOR.cs	core/resource/src/bioware/tor.rs	gamex-resource
@@ -386,6 +394,7 @@ todo	4	3c3926b522398e11	Families/GameX.WB/Games/AC/DatabaseCell.cs	families/wb/s
 todo	7	6335c9abe343cb08	Families/GameX.WB/Games/AC/DatabaseLanguage.cs	families/wb/src/games/ac/database_language.rs	gamex-wb
 todo	56	dae8df2974578a4e	Families/GameX.WB/Games/AC/DatabaseManager.cs	families/wb/src/games/ac/database_manager.rs	gamex-wb
 todo	32	cfa575a130295457	Families/GameX.WB/Games/AC/DatabasePortal.cs	families/wb/src/games/ac/database_portal.rs	gamex-wb
+todo	23	30247ff5f18c4cf4	Families/GameX.Warhorse/Warhorse.cs	families/warhorse/src/warhorse.rs	gamex-warhorse
 todo	188	d14f5af27f6f2329	Families/GameX.WB/WB.cs	families/wb/src/wb.rs	gamex-wb
 todo	28	11dd2a37d34f54db	Families/GameX.X2K/X2K.cs	families/x2k/src/x2_k.rs	gamex-x2k
 todo	98	d4e3da041ef13fe2	Families/GameX.Xbox/Formats/AxiomVerge2/OuterBeyond.cs	families/xbox/src/formats/axiom_verge2/outer_beyond.rs	gamex-xbox

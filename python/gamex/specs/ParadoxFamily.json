@@ -1,0 +1,243 @@
+﻿{
+  "id": "Paradox",
+  "name": "Paradox Development Studio",
+  "studio": "Paradox Development Studio",
+  "description": "Paradox Development Studio games. Europa Universalis III onward uses the Clausewitz engine. Earlier games use other formats in the same studio family. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "1995", "event": "Founded in Stockholm, from the Target Games heritage" },
+    { "date": "1999", "event": "Divided into Paradox Interactive, which keeps the PC grand-strategy studio, and Paradox Entertainment, which takes the board and role-playing games" },
+    { "date": "2012-01", "event": "Divided into the publisher Paradox Interactive and the studio Paradox Development Studio. Paradox Interactive stays the parent. That split is not a sale" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Paradox_Development_Studio",
+  "samples": [
+    "ParadoxFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Paradox.ParadoxArchive, GameX.Paradox"
+    },
+    "EU:CotN": {
+      "name": "Europa Universalis: Crown of the North",
+      "url": "https://en.wikipedia.org/wiki/Europa_Universalis:_Crown_of_the_North",
+      "date": "2000-01-01"
+    },
+    "EuropaUniversalis": {
+      "name": "Europa Universalis",
+      "url": "https://en.wikipedia.org/wiki/Europa_Universalis",
+      "date": "2000-01-01",
+      "files": {
+        "key": [
+          "Gog:1423228477",
+          "WinReg:GOG.com/Games/1423228477"
+        ]
+      }
+    },
+    "EuropaUniversalisII": {
+      "name": "Europa Universalis II",
+      "url": "https://en.wikipedia.org/wiki/Europa_Universalis_II",
+      "date": "2001-01-01",
+      "files": {
+        "key": [
+          "Gog:1428922775",
+          "WinReg:GOG.com/Games/1428922775"
+        ]
+      }
+    },
+    "HoI": {
+      "name": "Hearts of Iron",
+      "url": "https://en.wikipedia.org/wiki/Hearts_of_Iron",
+      "date": "2002-01-01",
+      "files": {
+        "key": [
+          "Gog:1423477291",
+          "WinReg:GOG.com/Games/1423477291"
+        ]
+      }
+    },
+    "Victoria": {
+      "name": "Victoria: An Empire Under the Sun",
+      "url": "https://en.wikipedia.org/wiki/Victoria:_An_Empire_Under_the_Sun",
+      "date": "2003-01-01"
+    },
+    "TwoThrones": {
+      "name": "Two Thrones",
+      "url": "https://en.wikipedia.org/wiki/Two_Thrones",
+      "date": "2004-01-01"
+    },
+    "CK": {
+      "name": "Crusader Kings",
+      "url": "https://en.wikipedia.org/wiki/Crusader_Kings_(video_game)",
+      "date": "2004-01-01"
+    },
+    "HoI2": {
+      "name": "Hearts of Iron II",
+      "url": "https://en.wikipedia.org/wiki/Hearts_of_Iron_II",
+      "date": "2005-01-01"
+    },
+    "Diplomacy": {
+      "name": "Diplomacy",
+      "url": "https://en.wikipedia.org/wiki/Diplomacy_(2005_video_game)",
+      "date": "2005-01-01"
+    },
+    "EU3": {
+      "name": "Europa Universalis III",
+      "url": "https://en.wikipedia.org/wiki/Europa_Universalis_III",
+      "date": "2007-01-01",
+      "files": {
+        "key": [
+          "Steam:25800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 25800"
+        ]
+      }
+    },
+    "EU:Rome": {
+      "name": "Europa Universalis: Rome",
+      "url": "https://en.wikipedia.org/wiki/Europa_Universalis:_Rome",
+      "date": "2008-01-01"
+    },
+    "HoI3": {
+      "name": "Hearts of Iron III",
+      "url": "https://en.wikipedia.org/wiki/Hearts_of_Iron_III",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:25890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 25890",
+          "Gog:1437401338",
+          "WinReg:GOG.com/Games/1437401338"
+        ]
+      }
+    },
+    "V2": {
+      "name": "Victoria II",
+      "url": "https://en.wikipedia.org/wiki/Victoria_II",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:42960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 42960"
+        ]
+      }
+    },
+    "Sengoku": {
+      "name": "Sengoku",
+      "url": "https://en.wikipedia.org/wiki/Sengoku_(2011_video_game)",
+      "date": "2011-01-01",
+      "files": {
+        "key": [
+          "Steam:73210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 73210"
+        ]
+      }
+    },
+    "CK2": {
+      "name": "Crusader Kings II",
+      "url": "https://en.wikipedia.org/wiki/Crusader_Kings_II",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:203770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 203770",
+          "Gog:1137712636",
+          "WinReg:GOG.com/Games/1137712636"
+        ]
+      }
+    },
+    "MotE": {
+      "name": "March of the Eagles",
+      "url": "https://en.wikipedia.org/wiki/March_of_the_Eagles",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:227760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 227760"
+        ]
+      }
+    },
+    "EU4": {
+      "name": "Europa Universalis IV",
+      "url": "https://en.wikipedia.org/wiki/Europa_Universalis_IV",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:236850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 236850",
+          "Gog:2057001589",
+          "WinReg:GOG.com/Games/2057001589"
+        ]
+      }
+    },
+    "Stellaris": {
+      "name": "Stellaris",
+      "url": "https://en.wikipedia.org/wiki/Stellaris_(video_game)",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:281990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 281990",
+          "Gog:1508702879",
+          "WinReg:GOG.com/Games/1508702879"
+        ]
+      }
+    },
+    "HoI4": {
+      "name": "Hearts of Iron IV",
+      "url": "https://en.wikipedia.org/wiki/Hearts_of_Iron_IV",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:394360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 394360"
+        ]
+      }
+    },
+    "IR": {
+      "name": "Imperator: Rome",
+      "url": "https://en.wikipedia.org/wiki/Imperator:_Rome",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:859580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 859580"
+        ]
+      }
+    },
+    "CK3": {
+      "name": "Crusader Kings III",
+      "url": "https://en.wikipedia.org/wiki/Crusader_Kings_III",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:1158310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1158310"
+        ]
+      }
+    },
+    "V3": {
+      "name": "Victoria 3",
+      "url": "https://en.wikipedia.org/wiki/Victoria_3",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:529340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 529340"
+        ]
+      }
+    },
+    "EU5": {
+      "name": "Europa Universalis V",
+      "url": "https://en.wikipedia.org/wiki/Europa_Universalis_V",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3450310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3450310"
+        ]
+      }
+    },
+    "Afterworld": {
+      "name": "Afterworld",
+      "url": "https://en.wikipedia.org/wiki/Afterworld_(video_game)"
+    }
+  }
+}

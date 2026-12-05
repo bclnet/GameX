@@ -42,6 +42,8 @@ Bullfrog, Origin, and BioWare stayed themselves because EA is too large. id, Ark
 
 `RenderWare` lists the seven Rockstar titles that Wikipedia's RenderWare category also lists. The category has 179 pages. The rest are not filed yet. The readers for `.dff`, `.txd`, `.col`, `.ifp`, `.img`, `.dir`, `.ide`, `.ipl`, `.scm`, and `.gxt` are still to do, in `GameX.RenderWare`. `GameX.Rockstar` stays the empty stub.
 
+`Paradox`, `DICE`, `IO`, `Remedy`, `CreativeAssembly`, `Bungie`, `HoYoverse`, `FourA`, and `Warhorse` are studio families. `FourA` is the code id for 4A Games, because a namespace cannot start with a digit. DICE stays DICE after EA bought it on 2006-10-02. Creative Assembly stays itself after Sega (2005-03-09), and Bungie stays itself after Sony (2022-07-15). Those two sales are not accepted. FourA and Warhorse stay themselves because Embracer is a holding group. Kingdom Come: Deliverance and Kingdom Come: Deliverance II are also in `Crytek`, with `dev` set, because they use CryEngine. Their store keys stay on the Warhorse rows.
+
 ## Where files come from
 
 `files.key` is how the finder locates an install. A key is a prefix, a colon, and a value. The text after `#` is the container type (`#zip`, `#iso`, `#cue.ps2`). The finder strips that suffix, then looks up the file name. The lists saved for later matching are in `docs/Stores/`.

@@ -1,0 +1,139 @@
+﻿{
+  "id": "Remedy",
+  "name": "Remedy Entertainment",
+  "studio": "Remedy Entertainment",
+  "description": "Remedy Entertainment games. Later games use the Northlight engine. Earlier games used other tech. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "1995-08-18", "event": "Founded by Samuli Syvähuoko, Markus Mäki, Sami Nopanen, John Kavaleff, and Sami Vanhatalo" },
+    { "date": "2021-05-25", "event": "Tencent acquires a minority stake of 3.8 percent. That stake is not a sale of control" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Remedy_Entertainment",
+  "samples": [
+    "RemedyFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Remedy.RemedyArchive, GameX.Remedy"
+    },
+    "DR": {
+      "name": "Death Rally",
+      "url": "https://en.wikipedia.org/wiki/Death_Rally",
+      "date": "1996-09-07"
+    },
+    "MP": {
+      "name": "Max Payne",
+      "url": "https://en.wikipedia.org/wiki/Max_Payne_(video_game)",
+      "date": "2001-07-23",
+      "files": {
+        "key": [
+          "Steam:12140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 12140"
+        ]
+      }
+    },
+    "MP2": {
+      "name": "Max Payne 2: The Fall of Max Payne",
+      "url": "https://en.wikipedia.org/wiki/Max_Payne_2:_The_Fall_of_Max_Payne",
+      "date": "2003-10-14",
+      "files": {
+        "key": [
+          "Steam:12150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 12150"
+        ]
+      }
+    },
+    "AlanWake": {
+      "name": "Alan Wake",
+      "url": "https://en.wikipedia.org/wiki/Alan_Wake",
+      "date": "2010-05-14",
+      "files": {
+        "key": [
+          "Steam:108710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 108710",
+          "Gog:1207659037",
+          "WinReg:GOG.com/Games/1207659037"
+        ]
+      }
+    },
+    "DR:2011": {
+      "name": "Death Rally",
+      "url": "https://en.wikipedia.org/wiki/Death_Rally_(2011_video_game)",
+      "date": "2011-03-31",
+      "files": {
+        "key": [
+          "Steam:108700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 108700"
+        ]
+      }
+    },
+    "AlanWakeSAmericanNightmare": {
+      "name": "Alan Wake's American Nightmare",
+      "url": "https://en.wikipedia.org/wiki/Alan_Wake%27s_American_Nightmare",
+      "date": "2012-02-22",
+      "files": {
+        "key": [
+          "Steam:202750",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 202750",
+          "Gog:1207659038",
+          "WinReg:GOG.com/Games/1207659038"
+        ]
+      }
+    },
+    "AoS": {
+      "name": "Agents of Storm",
+      "date": "2014-10-23"
+    },
+    "QuantumBreak": {
+      "name": "Quantum Break",
+      "url": "https://en.wikipedia.org/wiki/Quantum_Break",
+      "date": "2016-04-05"
+    },
+    "Control": {
+      "name": "Control",
+      "url": "https://en.wikipedia.org/wiki/Control_(video_game)",
+      "date": "2019-08-27"
+    },
+    "AW:R": {
+      "name": "Alan Wake Remastered",
+      "url": "https://en.wikipedia.org/wiki/Alan_Wake_Remastered",
+      "date": "2021-10-05"
+    },
+    "CFX": {
+      "name": "CrossfireX",
+      "url": "https://en.wikipedia.org/wiki/CrossfireX",
+      "date": "2022-02-10"
+    },
+    "AW2": {
+      "name": "Alan Wake 2",
+      "url": "https://en.wikipedia.org/wiki/Alan_Wake_2",
+      "date": "2023-10-27"
+    },
+    "FBC": {
+      "name": "FBC: Firebreak",
+      "url": "https://en.wikipedia.org/wiki/FBC:_Firebreak",
+      "date": "2025-06-17",
+      "files": {
+        "key": [
+          "Steam:2272540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2272540"
+        ]
+      }
+    },
+    "ControlResonant": {
+      "name": "Control Resonant",
+      "url": "https://en.wikipedia.org/wiki/Control_Resonant",
+      "date": "2026-09-24",
+      "files": {
+        "key": [
+          "Steam:3669870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3669870",
+          "Gog:1627372090",
+          "WinReg:GOG.com/Games/1627372090"
+        ]
+      }
+    },
+    "MPR": {
+      "name": "Max Payne and Max Payne 2 remakes"
+    }
+  }
+}

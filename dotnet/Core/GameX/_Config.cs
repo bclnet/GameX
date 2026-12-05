@@ -6,19 +6,25 @@
 //#define Blizzard
 //#define Bohemia
 //#define Bullfrog
+//#define Bungie
 //#define Capcom
 //#define Cig
+//#define CreativeAssembly
 //#define Cryptic
 #define Crystal
 //#define Crytek
 //#define Cyanide
+//#define DICE
 //#define EA
 //#define Epic
+//#define FourA
 //#define Frictional
 //#define FromSoftware
 //#define Frontier
 //#define Gamebryo
+//#define HoYoverse
 //#define ID
+//#define IO
 //#define IW
 //#define Larian
 //#define Lucas
@@ -26,7 +32,9 @@
 //#define Mythic
 //#define Nintendo
 //#define Origin
+//#define Paradox
 //#define Red
+//#define Remedy
 //#define RenderWare
 //#define Rockstar
 //#define Ubisoft
@@ -34,6 +42,7 @@
 //#define Unity
 //#define Valve
 //#define Volition
+//#define Warhorse
 //#define WB
 //#define X2K
 //#define Xbox
@@ -204,6 +213,15 @@ public partial class FamilyManager {
         //Game = "PS:SH", // Psycho Santa [Shadow Hand Games]
         //Game = "GeneWars", // GeneWars
     };
+#elif Bungie
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "Bungie",
+        //Game = "Destiny2", // Destiny 2
+        //Game = "Marathon:R", // Marathon
+    };
 #elif Capcom
     public static GlobalOption Option = new() {
         Engine = "GL",
@@ -279,6 +297,29 @@ public partial class FamilyManager {
         ForcePath = "sample:*",
         Family = "Cig",
         Game = "StarCitizen", // Star Citizen
+    };
+#elif CreativeAssembly
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "CreativeAssembly",
+        //Game = "RomeTotalWar", // Rome: Total War
+        //Game = "RomeTotalWarAlexander", // Rome: Total War: Alexander
+        //Game = "VikingBattleForAsgard", // Viking: Battle for Asgard
+        //Game = "TotalWarShogun2", // Total War: Shogun 2
+        //Game = "TotalWarBattlesShogun", // Total War Battles: Shogun
+        //Game = "AlienIsolation", // Alien: Isolation
+        //Game = "TotalWarAttila", // Total War: Attila
+        //Game = "TotalWarArena", // Total War: Arena
+        //Game = "TotalWarWarhammer", // Total War: Warhammer
+        //Game = "TotalWarWarhammerII", // Total War: Warhammer II
+        //Game = "TotalWarThreeKingdoms", // Total War: Three Kingdoms
+        //Game = "TotalWarWarhammerIII", // Total War: Warhammer III
+        //Game = "TotalWarPharaoh", // Total War: Pharaoh
+        //Game = "AlienIsolation2", // Alien: Isolation 2
+        //Game = "TotalWarWarhammer40000", // Total War: Warhammer 40,000
+        //Game = "Hyenas", // Hyenas
     };
 #elif Cryptic
     public static GlobalOption Option = new() {
@@ -372,6 +413,27 @@ public partial class FamilyManager {
         Family = "Cyanide",
         //Game = "Council", // Council
         //Game = "Werewolf:TA", // Werewolf: The Apocalypse - Earthblood
+    };
+#elif DICE
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "DICE",
+        //Game = "Motorhead", // Motorhead
+        //Game = "BF2", // Battlefield 2
+        //Game = "ME", // Mirror's Edge
+        //Game = "BF:BC2", // Battlefield: Bad Company 2
+        //Game = "BF3", // Battlefield 3
+        //Game = "BF4", // Battlefield 4
+        //Game = "BattlefieldHardline", // Battlefield Hardline
+        //Game = "SWB", // Star Wars Battlefront
+        //Game = "MEC", // Mirror's Edge Catalyst
+        //Game = "BF1", // Battlefield 1
+        //Game = "SWB2", // Star Wars Battlefront II
+        //Game = "BFV", // Battlefield V
+        //Game = "BF2042", // Battlefield 2042
+        //Game = "Battlefield6", // Battlefield 6
     };
 #elif EA
     public static GlobalOption Option = new() {
@@ -504,6 +566,19 @@ public partial class FamilyManager {
         //Game = "BioShock2R", // BioShock 2 Remastered
         //Game = "BioShock:Inf", // BioShock Infinite
     };
+#elif FourA
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "FourA",
+        //Game = "M2033", // Metro 2033
+        //Game = "M2033:R", // Metro 2033 Redux
+        //Game = "M:LL:R", // Metro: Last Light Redux
+        //Game = "ME", // Metro Exodus
+        //Game = "ME:EE", // Metro Exodus Enhanced Edition
+        //Game = "M2039", // Metro 2039
+    };
 #elif Frictional
     public static GlobalOption Option = new() {
         Engine = "GL",
@@ -552,6 +627,14 @@ public partial class FamilyManager {
         Family = "Gamebryo",
         Game = "XX"
     };
+#elif HoYoverse
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "HoYoverse",
+        //Game = "ZZZ", // Zenless Zone Zero
+    };
 #elif ID
     public static GlobalOption Option = new() {
         Engine = "GL",
@@ -569,6 +652,26 @@ public partial class FamilyManager {
         //Game = "R2", // Rage 2 [Apex]
         //Game = "D:E", // Doom Eternal [7]
         //Game = "Q:C", // Quake Champions [7]
+    };
+#elif IO
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "IO",
+        //Game = "H:C47", // Hitman: Codename 47
+        //Game = "H2:SA", // Hitman 2: Silent Assassin
+        //Game = "FreedomFighters", // Freedom Fighters
+        //Game = "H:Con", // Hitman: Contracts
+        //Game = "H:BM", // Hitman: Blood Money
+        //Game = "KL", // Kane & Lynch: Dead Men
+        //Game = "MN", // Mini Ninjas
+        //Game = "KL2", // Kane & Lynch 2: Dog Days
+        //Game = "H:Abs", // Hitman: Absolution
+        //Game = "H", // Hitman
+        //Game = "H2", // Hitman 2
+        //Game = "007:FL", // 007 First Light
+        //Game = "H:CTR", // Hitman Classic Trilogy Remastered
     };
 #elif IW
     public static GlobalOption Option = new() {
@@ -751,6 +854,29 @@ public partial class FamilyManager {
         //Game = "U9", // Ultima IX
         //Game = "Windwalker:R", // Windwalker [Rev Dev Studios]
     };
+#elif Paradox
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "Paradox",
+        //Game = "EuropaUniversalis", // Europa Universalis
+        //Game = "EuropaUniversalisII", // Europa Universalis II
+        //Game = "HoI", // Hearts of Iron
+        //Game = "EU3", // Europa Universalis III
+        //Game = "HoI3", // Hearts of Iron III
+        //Game = "V2", // Victoria II
+        //Game = "Sengoku", // Sengoku
+        //Game = "CK2", // Crusader Kings II
+        //Game = "MotE", // March of the Eagles
+        //Game = "EU4", // Europa Universalis IV
+        //Game = "Stellaris", // Stellaris
+        //Game = "HoI4", // Hearts of Iron IV
+        //Game = "IR", // Imperator: Rome
+        //Game = "CK3", // Crusader Kings III
+        //Game = "V3", // Victoria 3
+        //Game = "EU5", // Europa Universalis V
+    };
 #elif Red
     public static GlobalOption Option = new() {
         Engine = "GL",
@@ -762,6 +888,20 @@ public partial class FamilyManager {
         //Game = "Witcher3", // The Witcher 3: Wild Hunt
         //Game = "CP77", // Cyberpunk 2077
         //Game = "Witcher4", // The Witcher 4 Polaris (future)
+    };
+#elif Remedy
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "Remedy",
+        //Game = "MP", // Max Payne
+        //Game = "MP2", // Max Payne 2: The Fall of Max Payne
+        //Game = "AlanWake", // Alan Wake
+        //Game = "DR:2011", // Death Rally
+        //Game = "AlanWakeSAmericanNightmare", // Alan Wake's American Nightmare
+        //Game = "FBC", // FBC: Firebreak
+        //Game = "ControlResonant", // Control Resonant
     };
 #elif RenderWare
     public static GlobalOption Option = new() {
@@ -930,6 +1070,15 @@ public partial class FamilyManager {
         //Game = "RF:GR", // Red Faction: Guerrilla Re-Mars-tered
         //Game = "SR", // Saints Row
     };
+#elif Warhorse
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "Warhorse",
+        //Game = "KC:D", // Kingdom Come: Deliverance
+        //Game = "KC:D2", // Kingdom Come: Deliverance II
+    };
 #elif WB
     public static GlobalOption Option = new() {
         Engine = "GL",
@@ -1080,5 +1229,5 @@ public partial class FamilyManager {
 #else
     public static GlobalOption Option = new() { };
 #endif
-    static readonly string[] FamilyIds = ["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "ID", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox"];
+    static readonly string[] FamilyIds = ["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "FourA", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "ID", "IO", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "Xbox"];
 }

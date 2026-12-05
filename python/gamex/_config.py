@@ -9,20 +9,26 @@ __current__ = "Beamdog"
 # __current__ = "Blizzard"
 # __current__ = "Bohemia"
 # __current__ = "Bullfrog"
+# __current__ = "Bungie"
 # __current__ = "Capcom"
 # __current__ = "Cig"
+# __current__ = "CreativeAssembly"
 # __current__ = "Cryptic"
 # __current__ = "Crystal"
 # __current__ = "Crytek"
 # __current__ = "Cyanide"
+# __current__ = "DICE"
 # __current__ = "EA"
 # __current__ = "Epic"
 # __current__ = "Firaxis"
+# __current__ = "FourA"
 # __current__ = "Frictional"
 # __current__ = "FromSoftware"
 # __current__ = "Frontier"
 # __current__ = "Gamebryo"
+# __current__ = "HoYoverse"
 # __current__ = "ID"
+# __current__ = "IO"
 # __current__ = "IW"
 # __current__ = "Larian"
 # __current__ = "Lucas"
@@ -30,7 +36,9 @@ __current__ = "Beamdog"
 # __current__ = "Mythic"
 # __current__ = "Nintendo"
 # __current__ = "Origin"
+# __current__ = "Paradox"
 # __current__ = "Red"
+# __current__ = "Remedy"
 # __current__ = "RenderWare"
 # __current__ = "Rockstar"
 # __current__ = "Ubisoft"
@@ -38,6 +46,7 @@ __current__ = "Beamdog"
 # __current__ = "Uncore"
 # __current__ = "Valve"
 # __current__ = "Volition"
+# __current__ = "Warhorse"
 # __current__ = "WB"
 # __current__ = "X2K"
 # __current__ = "Xbox"
@@ -202,6 +211,15 @@ match __current__:
             # Game = "PS:SH", # Psycho Santa [Shadow Hand Games]
             # Game = "GeneWars", # GeneWars
         )
+    case 'Bungie':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "Bungie",
+            # Game = "Destiny2", # Destiny 2
+            # Game = "Marathon:R", # Marathon
+        )
     case 'Capcom':
         option = GlobalOption(
             Engine = "GL",
@@ -258,6 +276,29 @@ match __current__:
             ForcePath = "sample:*",
             Family = "Cig",
             Game = "StarCitizen", # Star Citizen
+        )
+    case 'CreativeAssembly':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "CreativeAssembly",
+            # Game = "RomeTotalWar", # Rome: Total War
+            # Game = "RomeTotalWarAlexander", # Rome: Total War: Alexander
+            # Game = "VikingBattleForAsgard", # Viking: Battle for Asgard
+            # Game = "TotalWarShogun2", # Total War: Shogun 2
+            # Game = "TotalWarBattlesShogun", # Total War Battles: Shogun
+            # Game = "AlienIsolation", # Alien: Isolation
+            # Game = "TotalWarAttila", # Total War: Attila
+            # Game = "TotalWarArena", # Total War: Arena
+            # Game = "TotalWarWarhammer", # Total War: Warhammer
+            # Game = "TotalWarWarhammerII", # Total War: Warhammer II
+            # Game = "TotalWarThreeKingdoms", # Total War: Three Kingdoms
+            # Game = "TotalWarWarhammerIII", # Total War: Warhammer III
+            # Game = "TotalWarPharaoh", # Total War: Pharaoh
+            # Game = "AlienIsolation2", # Alien: Isolation 2
+            # Game = "TotalWarWarhammer40000", # Total War: Warhammer 40,000
+            # Game = "Hyenas", # Hyenas
         )
     case 'Cryptic':
         option = GlobalOption(
@@ -351,6 +392,27 @@ match __current__:
             Family = "Cyanide",
             # Game = "Council", # Council
             # Game = "Werewolf:TA", # Werewolf: The Apocalypse - Earthblood
+        )
+    case 'DICE':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "DICE",
+            # Game = "Motorhead", # Motorhead
+            # Game = "BF2", # Battlefield 2
+            # Game = "ME", # Mirror's Edge
+            # Game = "BF:BC2", # Battlefield: Bad Company 2
+            # Game = "BF3", # Battlefield 3
+            # Game = "BF4", # Battlefield 4
+            # Game = "BattlefieldHardline", # Battlefield Hardline
+            # Game = "SWB", # Star Wars Battlefront
+            # Game = "MEC", # Mirror's Edge Catalyst
+            # Game = "BF1", # Battlefield 1
+            # Game = "SWB2", # Star Wars Battlefront II
+            # Game = "BFV", # Battlefield V
+            # Game = "BF2042", # Battlefield 2042
+            # Game = "Battlefield6", # Battlefield 6
         )
     case 'EA':
         option = GlobalOption(
@@ -483,6 +545,19 @@ match __current__:
             # Game = "BioShock2R", # BioShock 2 Remastered
             # Game = "BioShock:Inf", # BioShock Infinite
         )
+    case 'FourA':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "FourA",
+            # Game = "M2033", # Metro 2033
+            # Game = "M2033:R", # Metro 2033 Redux
+            # Game = "M:LL:R", # Metro: Last Light Redux
+            # Game = "ME", # Metro Exodus
+            # Game = "ME:EE", # Metro Exodus Enhanced Edition
+            # Game = "M2039", # Metro 2039
+        )
     case 'Frictional':
         option = GlobalOption(
             Engine = "GL",
@@ -531,6 +606,14 @@ match __current__:
             Family = "Gamebryo",
             Game = "XX"
         )
+    case 'HoYoverse':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "HoYoverse",
+            # Game = "ZZZ", # Zenless Zone Zero
+        )
     case 'ID':
         option = GlobalOption(
             Engine = "PD",
@@ -548,6 +631,26 @@ match __current__:
             # Game = "R2", # Rage 2
             # Game = "D:E", # Doom Eternal
             # Game = "Q:C", # Quake Champions
+        )
+    case 'IO':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "IO",
+            # Game = "H:C47", # Hitman: Codename 47
+            # Game = "H2:SA", # Hitman 2: Silent Assassin
+            # Game = "FreedomFighters", # Freedom Fighters
+            # Game = "H:Con", # Hitman: Contracts
+            # Game = "H:BM", # Hitman: Blood Money
+            # Game = "KL", # Kane & Lynch: Dead Men
+            # Game = "MN", # Mini Ninjas
+            # Game = "KL2", # Kane & Lynch 2: Dog Days
+            # Game = "H:Abs", # Hitman: Absolution
+            # Game = "H", # Hitman
+            # Game = "H2", # Hitman 2
+            # Game = "007:FL", # 007 First Light
+            # Game = "H:CTR", # Hitman Classic Trilogy Remastered
         )
     case 'IW':
         option = GlobalOption(
@@ -714,6 +817,29 @@ match __current__:
             # Game = "U9", # Ultima IX
             # Game = "Windwalker:R", # Windwalker [Rev Dev Studios]
         )
+    case 'Paradox':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "Paradox",
+            # Game = "EuropaUniversalis", # Europa Universalis
+            # Game = "EuropaUniversalisII", # Europa Universalis II
+            # Game = "HoI", # Hearts of Iron
+            # Game = "EU3", # Europa Universalis III
+            # Game = "HoI3", # Hearts of Iron III
+            # Game = "V2", # Victoria II
+            # Game = "Sengoku", # Sengoku
+            # Game = "CK2", # Crusader Kings II
+            # Game = "MotE", # March of the Eagles
+            # Game = "EU4", # Europa Universalis IV
+            # Game = "Stellaris", # Stellaris
+            # Game = "HoI4", # Hearts of Iron IV
+            # Game = "IR", # Imperator: Rome
+            # Game = "CK3", # Crusader Kings III
+            # Game = "V3", # Victoria 3
+            # Game = "EU5", # Europa Universalis V
+        )
     case 'Red':
         option = GlobalOption(
             Engine = "GL",
@@ -725,6 +851,20 @@ match __current__:
             # Game = "Witcher3", # The Witcher 3: Wild Hunt
             # Game = "CP77", # Cyberpunk 2077
             # Game = "Witcher4", # The Witcher 4 Polaris (future)
+        )
+    case 'Remedy':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "Remedy",
+            # Game = "MP", # Max Payne
+            # Game = "MP2", # Max Payne 2: The Fall of Max Payne
+            # Game = "AlanWake", # Alan Wake
+            # Game = "DR:2011", # Death Rally
+            # Game = "AlanWakeSAmericanNightmare", # Alan Wake's American Nightmare
+            # Game = "FBC", # FBC: Firebreak
+            # Game = "ControlResonant", # Control Resonant
         )
     case 'RenderWare':
         option = GlobalOption(
@@ -894,6 +1034,15 @@ match __current__:
             # Game = "RF:GR", # Red Faction: Guerrilla Re-Mars-tered
             # Game = "SR", # Saints Row
         )
+    case 'Warhorse':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "Warhorse",
+            # Game = "KC:D", # Kingdom Come: Deliverance
+            # Game = "KC:D2", # Kingdom Come: Deliverance II
+        )
     case 'WB':
         option = GlobalOption(
             Engine = "GL",
@@ -1044,4 +1193,4 @@ match __current__:
     case _:
         option = GlobalOption()
 
-familyIds = [ "Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Capcom", "Cig", "Cryptic", "Crystal", "Crytek", "Cyanide", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "ID", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Red", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "WB", "X2K", "Xbox" ]
+familyIds = [ "Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "FourA", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "ID", "IO", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "Xbox" ]

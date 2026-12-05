@@ -2,7 +2,7 @@
   "id": "X4A",
   "name": "4A Games",
   "studio": "4A Games",
-  "description": "4A Games. The spec id is X4A, the same form as X2K, because a C# namespace cannot start with a digit. These games use the 4A Engine, not a format family already in GameX, so they live here only. No archive extension is set until a reader exists.",
+  "description": "4A Games. The spec id is X4A, the same form as X2K, because a C# namespace cannot start with a digit. These games use the 4A Engine, not a format family already in GameX, so they live here only. Metro Exodus and Metro Exodus Enhanced Edition use a .vfx index. The other games have no archive extension until a reader exists.",
   "history": [
     { "date": "2006", "event": "Founded in Kyiv by Andrew Prokhorov, Oles Shyshkovtsov, and Alexander Maximchuk after they left GSC Game World" },
     { "date": "2020-08-13", "event": "Saber Interactive acquires 4A Games for about $36 million under Embracer Group. Deep Silver, already in Embracer through Koch Media, published Metro. Embracer is a holding group, so the id stays X4A" },
@@ -72,6 +72,9 @@
       "name": "Metro Exodus",
       "url": "https://en.wikipedia.org/wiki/Metro_Exodus",
       "date": "2019-02-15",
+      "arcExt": [
+        ".vfx"
+      ],
       "files": {
         "key": [
           "Steam:412020",
@@ -85,6 +88,9 @@
       "name": "Metro Exodus Enhanced Edition",
       "url": "https://en.wikipedia.org/wiki/Metro_Exodus",
       "date": "2021-05-06",
+      "arcExt": [
+        ".vfx"
+      ],
       "files": {
         "key": [
           "Steam:1449560",

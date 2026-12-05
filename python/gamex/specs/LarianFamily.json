@@ -2,7 +2,7 @@
   "id": "Larian",
   "name": "Larian Studios",
   "studio": "Larian Studios",
-  "description": "Larian Studios games. Original Sin onward uses the Divinity Engine. Earlier games use other formats in the same studio family. No archive extension is set until a reader exists.",
+  "description": "Larian Studios games. Original Sin onward uses the Divinity Engine. Earlier games use other formats in the same studio family. Original Sin, Original Sin II, and Baldur's Gate 3 use .pak.",
   "history": [
     { "date": "1996", "event": "Founded by Swen Vincke" },
     { "date": "", "event": "Tencent holds a minority stake. That stake is not a sale of control" }
@@ -78,12 +78,18 @@
     "DOS": {
       "name": "Divinity: Original Sin",
       "url": "https://en.wikipedia.org/wiki/Divinity:_Original_Sin",
-      "date": "2014-01-01"
+      "date": "2014-01-01",
+      "arcExt": [
+        ".pak"
+      ]
     },
     "DOS2": {
       "name": "Divinity: Original Sin II",
       "url": "https://en.wikipedia.org/wiki/Divinity:_Original_Sin_II",
       "date": "2017-01-01",
+      "arcExt": [
+        ".pak"
+      ],
       "files": {
         "key": [
           "Steam:435150",
@@ -95,6 +101,9 @@
       "name": "Baldur's Gate 3",
       "url": "https://en.wikipedia.org/wiki/Baldur%27s_Gate_3",
       "date": "2023-01-01",
+      "arcExt": [
+        ".pak"
+      ],
       "files": {
         "key": [
           "Steam:1086940",

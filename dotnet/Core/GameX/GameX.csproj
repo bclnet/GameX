@@ -61,8 +61,6 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\EpicFamily.Sample.json" Link="Specs\EpicFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FiraxisFamily.json" Link="Specs\FiraxisFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FiraxisFamily.Sample.json" Link="Specs\FiraxisFamily.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\FourAFamily.json" Link="Specs\FourAFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\FourAFamily.Sample.json" Link="Specs\FourAFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FrictionalFamily.json" Link="Specs\FrictionalFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FrictionalFamily.Sample.json" Link="Specs\FrictionalFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FromSoftwareFamily.json" Link="Specs\FromSoftwareFamily.json" />
@@ -122,6 +120,8 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily.Sample.json" Link="Specs\WBFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\X2KFamily.json" Link="Specs\X2KFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\X2KFamily.Sample.json" Link="Specs\X2KFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\X4AFamily.json" Link="Specs\X4AFamily.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\X4AFamily.Sample.json" Link="Specs\X4AFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\XboxFamily.json" Link="Specs\XboxFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\XboxFamily.Sample.json" Link="Specs\XboxFamily.Sample.json" />
   </ItemGroup>

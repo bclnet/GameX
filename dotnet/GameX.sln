@@ -267,7 +267,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.CreativeAssembly", "F
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.DICE", "Families\GameX.DICE\GameX.DICE.csproj", "{CC7F79EA-D3A6-466B-8AF5-2F5F0C748119}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.FourA", "Families\GameX.FourA\GameX.FourA.csproj", "{4D3AC107-0B7B-4DF8-BD18-7692585896FE}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.X4A", "Families\GameX.X4A\GameX.X4A.csproj", "{4D3AC107-0B7B-4DF8-BD18-7692585896FE}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.HoYoverse", "Families\GameX.HoYoverse\GameX.HoYoverse.csproj", "{85B8E5DE-9C25-4BA1-998D-870FF32F6C76}"
 EndProject

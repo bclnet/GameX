@@ -1,5 +1,5 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: 52514e0ee82c1232
+// PORT-SHA: 35ac5958229cefbc
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
@@ -234,15 +234,6 @@ pub static Options: &[(&str, GlobalOption)] = &[
         findKey: None,
         family: Some("Firaxis"),
         game: Some("UE1"),
-        edition: None,
-        forcePath: Some("sample:*"),
-        forceOpen: true,
-    }),
-    ("FourA", GlobalOption {
-        engine: Some("GL"),
-        findKey: None,
-        family: Some("FourA"),
-        game: None,
         edition: None,
         forcePath: Some("sample:*"),
         forceOpen: true,
@@ -488,6 +479,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         game: Some("XX"),
         edition: None,
         forcePath: Some("sample:0"),
+        forceOpen: true,
+    }),
+    ("X4A", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("X4A"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
         forceOpen: true,
     }),
     ("Xbox", GlobalOption {
@@ -849,12 +849,6 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Firaxis", "BioShock2", "BioShock 2"),
     ("Firaxis", "BioShock2R", "BioShock 2 Remastered"),
     ("Firaxis", "BioShock:Inf", "BioShock Infinite"),
-    ("FourA", "M2033", "Metro 2033"),
-    ("FourA", "M2033:R", "Metro 2033 Redux"),
-    ("FourA", "M:LL:R", "Metro: Last Light Redux"),
-    ("FourA", "ME", "Metro Exodus"),
-    ("FourA", "ME:EE", "Metro Exodus Enhanced Edition"),
-    ("FourA", "M2039", "Metro 2039"),
     ("Frictional", "P:O", "Penumbra: Overture"),
     ("Frictional", "P:BP", "Penumbra: Black Plague"),
     ("Frictional", "P:R", "Penumbra: Requiem"),
@@ -1163,6 +1157,12 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Volition", "SR", "Saints Row"),
     ("Warhorse", "KC:D", "Kingdom Come: Deliverance"),
     ("Warhorse", "KC:D2", "Kingdom Come: Deliverance II"),
+    ("X4A", "M2033", "Metro 2033"),
+    ("X4A", "M2033:R", "Metro 2033 Redux"),
+    ("X4A", "M:LL:R", "Metro: Last Light Redux"),
+    ("X4A", "ME", "Metro Exodus"),
+    ("X4A", "ME:EE", "Metro Exodus Enhanced Edition"),
+    ("X4A", "M2039", "Metro 2039"),
     ("Xbox", "DungeonSiege", "Dungeon Siege"),
     ("Xbox", "ImpossibleCreatures", "Impossible Creatures"),
     ("Xbox", "Sudeki", "Sudeki"),
@@ -1289,7 +1289,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
 ];
 
 /// C# `FamilyManager.FamilyIds`.
-pub static FamilyIds: &[&str] = &["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "FourA", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "ID", "IO", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "Xbox"];
+pub static FamilyIds: &[&str] = &["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "ID", "IO", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "X4A", "Xbox"];
 
 /// C# `FamilyManager.Option` — the selected option.
 pub fn option() -> GlobalOption {

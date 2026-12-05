@@ -4,6 +4,8 @@ A family is a format lineage. The games in it share one archive format, or a lat
 
 The studio that made the format is the usual family id. An engine family (`Epic` for Unreal, `Gamebryo`, `Unity`, `RenderWare`) is the same idea when the format belongs to the engine rather than to one studio. `Uncore` holds formats that have no family of their own.
 
+A studio name that starts with a digit is not a legal code id. Prefix `X`. 2K is `X2K`. 4A Games is `X4A`.
+
 ## What a sale does
 
 A sale moves the studio into the buyer's family, unless the buyer is a holding group or too large to be one family.
@@ -42,7 +44,7 @@ Bullfrog, Origin, and BioWare stayed themselves because EA is too large. id, Ark
 
 `RenderWare` lists the seven Rockstar titles that Wikipedia's RenderWare category also lists. The category has 179 pages. The rest are not filed yet. The readers for `.dff`, `.txd`, `.col`, `.ifp`, `.img`, `.dir`, `.ide`, `.ipl`, `.scm`, and `.gxt` are still to do, in `GameX.RenderWare`. `GameX.Rockstar` stays the empty stub.
 
-`Paradox`, `DICE`, `IO`, `Remedy`, `CreativeAssembly`, `Bungie`, `HoYoverse`, `FourA`, and `Warhorse` are studio families. `FourA` is the code id for 4A Games, because a namespace cannot start with a digit. DICE stays DICE after EA bought it on 2006-10-02. Creative Assembly stays itself after Sega (2005-03-09), and Bungie stays itself after Sony (2022-07-15). Those two sales are not accepted. FourA and Warhorse stay themselves because Embracer is a holding group. Kingdom Come: Deliverance and Kingdom Come: Deliverance II are also in `Crytek`, with `dev` set, because they use CryEngine. Their store keys stay on the Warhorse rows.
+`Paradox`, `DICE`, `IO`, `Remedy`, `CreativeAssembly`, `Bungie`, `HoYoverse`, `X4A`, and `Warhorse` are studio families. `X4A` is 4A Games, under the digit rule above. DICE stays DICE after EA bought it on 2006-10-02. Creative Assembly stays itself after Sega (2005-03-09), and Bungie stays itself after Sony (2022-07-15). Those two sales are not accepted. X4A and Warhorse stay themselves because Embracer is a holding group. Kingdom Come: Deliverance and Kingdom Come: Deliverance II are also in `Crytek`, with `dev` set, because they use CryEngine. Their store keys stay on the Warhorse rows.
 
 ## Where files come from
 

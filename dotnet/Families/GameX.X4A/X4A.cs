@@ -1,24 +1,24 @@
 ﻿using GameX.Formats.IUnknown;
-using GameX.FourA.Formats;
+using GameX.X4A.Formats;
 using GameX.Transforms;
 using GameX.Uncore;
 using System;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace GameX.FourA;
+namespace GameX.X4A;
 
 /// <summary>
-/// FourAArchive
+/// X4AArchive
 /// </summary>
 /// <seealso cref="GameX.Formats.BinaryArchive" />
-public class FourAArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
+public class X4AArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
     /// <summary>
-    /// Initializes a new instance of the <see cref="FourAArchive" /> class.
+    /// Initializes a new instance of the <see cref="X4AArchive" /> class.
     /// </summary>
     /// <param name="parent">The parent.</param>
     /// <param name="state">The state.</param>
-    public FourAArchive(Archive parent, BinaryState state) : base(parent, state, Binary_FourA.Current) {
+    public X4AArchive(Archive parent, BinaryState state) : base(parent, state, Binary_X4A.Current) {
         AssetFactoryFunc = AssetFactory;
     }
 

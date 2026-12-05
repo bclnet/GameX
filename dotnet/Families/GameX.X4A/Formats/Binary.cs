@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace GameX.FourA.Formats;
+namespace GameX.X4A.Formats;
 
 #region Binary_Abc
 
@@ -23,9 +23,9 @@ public class Binary_Abc : IHaveMetaInfo {
 
 #endregion
 
-#region Binary_FourA
+#region Binary_X4A
 
-public unsafe class Binary_FourA : ArcBinary<Binary_FourA> {
+public unsafe class Binary_X4A : ArcBinary<Binary_X4A> {
     public override Task Read(BinaryArchive source, BinaryReader r, object tag) {
         var files = source.Files = [];
 

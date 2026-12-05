@@ -4,8 +4,8 @@ from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
 from gamex.families.GameX_Uncore import UncoreArchive
 
-# FourAArchive
-class FourAArchive(BinaryArchive):
+# X4AArchive
+class X4AArchive(BinaryArchive):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory

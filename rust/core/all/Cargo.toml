@@ -29,7 +29,6 @@ gamex-dice = { path = "../../families/dice" }
 gamex-ea = { path = "../../families/ea" }
 gamex-epic = { path = "../../families/epic" }
 gamex-firaxis = { path = "../../families/firaxis" }
-gamex-foura = { path = "../../families/foura" }
 gamex-frictional = { path = "../../families/frictional" }
 gamex-fromsoftware = { path = "../../families/fromsoftware" }
 gamex-frontier = { path = "../../families/frontier" }
@@ -58,4 +57,5 @@ gamex-volition = { path = "../../families/volition" }
 gamex-warhorse = { path = "../../families/warhorse" }
 gamex-wb = { path = "../../families/wb" }
 gamex-x2k = { path = "../../families/x2k" }
+gamex-x4a = { path = "../../families/x4a" }
 gamex-xbox = { path = "../../families/xbox" }

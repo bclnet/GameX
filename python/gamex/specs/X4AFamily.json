@@ -1,20 +1,20 @@
 ﻿{
-  "id": "FourA",
+  "id": "X4A",
   "name": "4A Games",
   "studio": "4A Games",
-  "description": "4A Games. The spec id is FourA because a C# namespace cannot be GameX.4A. These games use the 4A Engine, not a format family already in GameX, so they live here only. No archive extension is set until a reader exists.",
+  "description": "4A Games. The spec id is X4A, the same form as X2K, because a C# namespace cannot start with a digit. These games use the 4A Engine, not a format family already in GameX, so they live here only. No archive extension is set until a reader exists.",
   "history": [
     { "date": "2006", "event": "Founded in Kyiv by Andrew Prokhorov, Oles Shyshkovtsov, and Alexander Maximchuk after they left GSC Game World" },
-    { "date": "2020-08-13", "event": "Saber Interactive acquires 4A Games for about $36 million under Embracer Group. Deep Silver, already in Embracer through Koch Media, published Metro. Embracer is a holding group, so the id stays FourA" },
+    { "date": "2020-08-13", "event": "Saber Interactive acquires 4A Games for about $36 million under Embracer Group. Deep Silver, already in Embracer through Koch Media, published Metro. Embracer is a holding group, so the id stays X4A" },
     { "date": "2024-03", "event": "Saber Interactive is sold to Beacon Interactive. 4A Games is not included. Embracer keeps the studio and the Metro series through Plaion" }
   ],
   "url": "https://en.wikipedia.org/wiki/4A_Games",
   "samples": [
-    "FourAFamily.Sample.json"
+    "X4AFamily.Sample.json"
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.FourA.FourAArchive, GameX.FourA"
+      "archiveType": "GameX.X4A.X4AArchive, GameX.X4A"
     },
     "M2033": {
       "name": "Metro 2033",

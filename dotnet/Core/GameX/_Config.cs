@@ -17,7 +17,6 @@
 //#define DICE
 //#define EA
 //#define Epic
-//#define FourA
 //#define Frictional
 //#define FromSoftware
 //#define Frontier
@@ -45,6 +44,7 @@
 //#define Warhorse
 //#define WB
 //#define X2K
+//#define X4A
 //#define Xbox
 
 namespace GameX;
@@ -566,19 +566,6 @@ public partial class FamilyManager {
         //Game = "BioShock2R", // BioShock 2 Remastered
         //Game = "BioShock:Inf", // BioShock Infinite
     };
-#elif FourA
-    public static GlobalOption Option = new() {
-        Engine = "GL",
-        ForceOpen = true,
-        ForcePath = "sample:*",
-        Family = "FourA",
-        //Game = "M2033", // Metro 2033
-        //Game = "M2033:R", // Metro 2033 Redux
-        //Game = "M:LL:R", // Metro: Last Light Redux
-        //Game = "ME", // Metro Exodus
-        //Game = "ME:EE", // Metro Exodus Enhanced Edition
-        //Game = "M2039", // Metro 2039
-    };
 #elif Frictional
     public static GlobalOption Option = new() {
         Engine = "GL",
@@ -1095,6 +1082,19 @@ public partial class FamilyManager {
         Family = "X2K",
         Game = "XX", // XX
     };
+#elif X4A
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "X4A",
+        //Game = "M2033", // Metro 2033
+        //Game = "M2033:R", // Metro 2033 Redux
+        //Game = "M:LL:R", // Metro: Last Light Redux
+        //Game = "ME", // Metro Exodus
+        //Game = "ME:EE", // Metro Exodus Enhanced Edition
+        //Game = "M2039", // Metro 2039
+    };
 #elif Xbox
     public static GlobalOption Option = new() {
         Engine = "GL",
@@ -1229,5 +1229,5 @@ public partial class FamilyManager {
 #else
     public static GlobalOption Option = new() { };
 #endif
-    static readonly string[] FamilyIds = ["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "FourA", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "ID", "IO", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "Xbox"];
+    static readonly string[] FamilyIds = ["Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "ID", "IO", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "X4A", "Xbox"];
 }

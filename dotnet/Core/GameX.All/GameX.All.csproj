@@ -35,7 +35,6 @@
     <ProjectReference Include="..\..\Families\GameX.EA\GameX.EA.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Epic\GameX.Epic.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Firaxis\GameX.Firaxis.csproj" />
-    <ProjectReference Include="..\..\Families\GameX.FourA\GameX.FourA.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Frictional\GameX.Frictional.csproj" />
     <ProjectReference Include="..\..\Families\GameX.FromSoftware\GameX.FromSoftware.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Frontier\GameX.Frontier.csproj" />
@@ -63,6 +62,7 @@
     <ProjectReference Include="..\..\Families\GameX.Warhorse\GameX.Warhorse.csproj" />
     <ProjectReference Include="..\..\Families\GameX.WB\GameX.WB.csproj" />
     <ProjectReference Include="..\..\Families\GameX.X2K\GameX.X2K.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.X4A\GameX.X4A.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Xbox\GameX.Xbox.csproj" />
     <ProjectReference Include="..\GameX.Resource\GameX.Resource.csproj" />
   </ItemGroup>

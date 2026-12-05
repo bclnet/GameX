@@ -21,7 +21,6 @@ __current__ = "Beamdog"
 # __current__ = "EA"
 # __current__ = "Epic"
 # __current__ = "Firaxis"
-# __current__ = "FourA"
 # __current__ = "Frictional"
 # __current__ = "FromSoftware"
 # __current__ = "Frontier"
@@ -49,6 +48,7 @@ __current__ = "Beamdog"
 # __current__ = "Warhorse"
 # __current__ = "WB"
 # __current__ = "X2K"
+# __current__ = "X4A"
 # __current__ = "Xbox"
 
 class GlobalOption:
@@ -544,19 +544,6 @@ match __current__:
             # Game = "BioShock2", # BioShock 2
             # Game = "BioShock2R", # BioShock 2 Remastered
             # Game = "BioShock:Inf", # BioShock Infinite
-        )
-    case 'FourA':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "FourA",
-            # Game = "M2033", # Metro 2033
-            # Game = "M2033:R", # Metro 2033 Redux
-            # Game = "M:LL:R", # Metro: Last Light Redux
-            # Game = "ME", # Metro Exodus
-            # Game = "ME:EE", # Metro Exodus Enhanced Edition
-            # Game = "M2039", # Metro 2039
         )
     case 'Frictional':
         option = GlobalOption(
@@ -1059,6 +1046,19 @@ match __current__:
             Family = "X2K",
             # Game = "XX", # XX
         )
+    case 'X4A':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "X4A",
+            # Game = "M2033", # Metro 2033
+            # Game = "M2033:R", # Metro 2033 Redux
+            # Game = "M:LL:R", # Metro: Last Light Redux
+            # Game = "ME", # Metro Exodus
+            # Game = "ME:EE", # Metro Exodus Enhanced Edition
+            # Game = "M2039", # Metro 2039
+        )
     case 'Xbox':
         option = GlobalOption(
             Engine = "GL",
@@ -1193,4 +1193,4 @@ match __current__:
     case _:
         option = GlobalOption()
 
-familyIds = [ "Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "FourA", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "ID", "IO", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "Xbox" ]
+familyIds = [ "Arkane", "Beamdog", "Bethesda", "Bioware", "Black", "Blizzard", "Bohemia", "Bullfrog", "Bungie", "Capcom", "Cig", "CreativeAssembly", "Cryptic", "Crystal", "Crytek", "Cyanide", "DICE", "EA", "Epic", "Firaxis", "Frictional", "FromSoftware", "Frontier", "Gamebryo", "HoYoverse", "ID", "IO", "IW", "Larian", "Lucas", "Monolith", "Mythic", "Nintendo", "Origin", "Paradox", "Red", "Remedy", "RenderWare", "Rockstar", "Ubisoft", "Uncore", "Unity", "Valve", "Volition", "Warhorse", "WB", "X2K", "X4A", "Xbox" ]

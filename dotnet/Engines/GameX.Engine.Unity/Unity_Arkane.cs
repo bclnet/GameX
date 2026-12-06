@@ -1,11 +1,11 @@
 ﻿#if ARKANE
-using GameX.Arkane.Formats.Danae;
+using GameX.ZeniMax.Formats.Danae;
 using OpenX;
 using OpenX.Gfx;
 using System.Threading.Tasks;
 using UnityEngine;
-using static GameX.Arkane.Engines.FtlObjectBuilder;
-using static GameX.Arkane.Engines.FtsObjectBuilder;
+using static GameX.ZeniMax.Engines.FtlObjectBuilder;
+using static GameX.ZeniMax.Engines.FtsObjectBuilder;
 using Object = UnityEngine.GameObject;
 
 namespace GameX.Engines.Unity;

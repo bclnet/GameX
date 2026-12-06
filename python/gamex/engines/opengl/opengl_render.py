@@ -1,13 +1,15 @@
 from __future__ import annotations
+import importlib
 import os
 from openx.core import ISource, IHaveSource
 from openx.engines.opengl.gfx import OpenGLX, TestTriRenderer, TextureRenderer, ObjectRenderer, EngineRenderer
 from gamex.engines.opengl.opengl_arkane import OpenGLFtlObjectBuilder
 from gamex.engines.opengl.opengl_arkane import OpenGLFtsObjectBuilder
 from gamex.engines.opengl.opengl_gamebryo import OpenGLNifObjectBuilder
-from gamex.families.ZeniMax.formats.danae.binary import Binary_Ftl, Binary_Fts
+_danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.binary")
+Binary_Ftl, Binary_Fts = _danae.Binary_Ftl, _danae.Binary_Fts
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
-from gamex.families.EA.Bioware.formats.wed.binary import Binary_Wed
+Binary_Wed = importlib.import_module("gamex.families.EA.formats.bioware+wed.binary").Binary_Wed
 from gamex.engines.opengl.opengl_bioware import OpenGLWedObjectBuilder
 
 OpenGLX.buildersByType['Binary_Ftl'] = OpenGLFtlObjectBuilder.buildObject

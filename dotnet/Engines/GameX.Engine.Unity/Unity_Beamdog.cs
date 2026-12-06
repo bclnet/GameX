@@ -1,10 +1,10 @@
-﻿using GameX.Beamdog.Engines;
-using GameX.Beamdog.Formats;
+﻿using GameX.Embracer.Engines;
+using GameX.Embracer.Formats;
 using OpenX;
 using OpenX.Gfx;
 using System.Threading.Tasks;
 using UnityEngine;
-using static GameX.Beamdog.Engines.ModObjectBuilder;
+using static GameX.Embracer.Engines.ModObjectBuilder;
 using Object = UnityEngine.GameObject;
 
 namespace GameX.Engines.Unity;

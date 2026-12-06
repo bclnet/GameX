@@ -10,7 +10,7 @@
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.Respawn.RespawnArchive, GameX.Respawn"
+      "archiveType": "GameX.EA.RespawnArchive, GameX.EA"
     },
     "TF": {
       "name": "Titanfall",

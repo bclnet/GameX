@@ -1,12 +1,12 @@
-﻿using GameX.Arkane.Formats.Danae;
-using GameX.Beamdog.Formats;
-using GameX.ID.Formats;
+﻿using GameX.ZeniMax.Formats.Danae;
+using GameX.Embracer.Formats;
+using GameX.ZeniMax.Formats.IdTech;
 using GameX.Gamebryo.Formats.Nif;
 using OpenX;
 using OpenX.Gfx;
 using OpenX.Gfx.Mirage;
 
-using GameX.Bioware.Formats.Wed;
+using GameX.EA.Formats.Wed;
 
 namespace GameX.Engines.Mirage;
 

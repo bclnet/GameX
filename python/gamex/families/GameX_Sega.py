@@ -1,8 +1,9 @@
 from __future__ import annotations
+import importlib
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
-from gamex.families.Sega.formats.pack.binary import Binary_CreativeAssembly
 from gamex.families.GameX_Uncore import UncoreArchive
+Binary_CreativeAssembly = importlib.import_module("gamex.families.Sega.formats.creativeassembly+pack.binary").Binary_CreativeAssembly
 
 # SegaArchive
 class SegaArchive(BinaryArchive):

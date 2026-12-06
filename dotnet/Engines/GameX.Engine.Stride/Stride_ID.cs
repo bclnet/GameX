@@ -1,6 +1,6 @@
-﻿using GameX.ID.Formats;
+﻿using GameX.ZeniMax.Formats.IdTech;
 using Stride.Engine;
-using static GameX.ID.Engines.BspObjectBuilder;
+using static GameX.ZeniMax.Engines.BspObjectBuilder;
 
 namespace GameX.Engines.Stride;
 

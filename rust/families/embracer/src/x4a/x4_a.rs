@@ -16,7 +16,7 @@ use gamex_uncore::uncore::UncoreArchive;
 use crate::x4a::formats::foura::binary::Binary_Vfx;
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.X4A.X4AArchive, GameX.Embracer", |parent, state| Ok(X4AArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.Embracer.X4AArchive, GameX.Embracer", |parent, state| Ok(X4AArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// X4AArchive

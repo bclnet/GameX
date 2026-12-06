@@ -1,17 +1,17 @@
 ﻿#if ARKANE
-using GameX.Arkane.Formats.Danae;
+using GameX.ZeniMax.Formats.Danae;
 #endif
-using GameX.Beamdog.Formats;
-using GameX.Black.Formats;
+using GameX.Embracer.Formats;
+using GameX.Interplay.Formats;
 using GameX.Gamebryo.Formats.Nif;
-using GameX.ID.Formats;
+using GameX.ZeniMax.Formats.IdTech;
 using OpenX;
 using OpenX.Gfx;
 using OpenX.Gfx.Unity;
 using System;
 #pragma warning disable CS9113
 
-using GameX.Bioware.Formats.Wed;
+using GameX.EA.Formats.Wed;
 
 namespace GameX.Engines.Unity;
 

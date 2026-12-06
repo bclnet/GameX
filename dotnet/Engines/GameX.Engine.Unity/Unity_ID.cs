@@ -1,10 +1,10 @@
-﻿using GameX.ID.Engines;
-using GameX.ID.Formats;
+﻿using GameX.ZeniMax.Engines;
+using GameX.ZeniMax.Formats.IdTech;
 using OpenX;
 using OpenX.Gfx;
 using System.Threading.Tasks;
 using UnityEngine;
-using static GameX.ID.Engines.BspObjectBuilder;
+using static GameX.ZeniMax.Engines.BspObjectBuilder;
 using Object = UnityEngine.GameObject;
 
 namespace GameX.Engines.Unity;

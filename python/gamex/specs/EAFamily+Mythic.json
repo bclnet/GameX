@@ -11,7 +11,7 @@
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.Mythic.MythicArchive, GameX.EA"
+      "archiveType": "GameX.EA.MythicArchive, GameX.EA"
     },
     "DG": {
       "name": "Dragon's Gate",

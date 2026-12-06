@@ -2,6 +2,7 @@
 //!
 //! X2K, Rockstar, and Firaxis live in this crate. The old crates re-export them.
 
-pub mod x2k;
+pub mod x2_k;
 pub mod rockstar;
 pub mod firaxis;
+pub mod formats;

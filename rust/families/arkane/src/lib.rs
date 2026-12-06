@@ -23,9 +23,6 @@ pub mod formats {
             pub use gamex_zenimax::formats::danae::eerie_types::*;
         }
     }
-    pub mod source {
-        pub use gamex_zenimax::formats::source::*;
-    }
     pub mod void {
         pub use gamex_zenimax::formats::void::*;
     }

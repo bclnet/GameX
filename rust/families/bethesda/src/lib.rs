@@ -1,5 +1,5 @@
 //! Re-exports gamex-zenimax. The Bethesda sources live in that crate.
-//! formats::records stays the old path. The file is formats/creation/records.rs.
+//! formats::records stays the old module path. The file is formats/bethesda+creation/records.rs.
 
 pub mod bethesda {
     pub use gamex_zenimax::bethesda::*;
@@ -19,9 +19,6 @@ pub mod clients {
 pub mod formats {
     pub mod records {
         pub use gamex_zenimax::formats::creation::records::*;
-    }
-    pub mod gamebryo {
-        pub use gamex_zenimax::formats::gamebryo::*;
     }
     pub mod creation2 {
         pub use gamex_zenimax::formats::creation2::*;

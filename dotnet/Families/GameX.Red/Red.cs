@@ -1,4 +1,4 @@
-﻿using GameX.Bioware.Formats;
+﻿using GameX.EA.Formats;
 using GameX.Formats.IUnknown;
 using GameX.Red.Formats;
 using GameX.Transforms;

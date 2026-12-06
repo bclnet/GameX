@@ -15,8 +15,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="Origin\Formats\UO\_\Binary_Font_DEL.cs" />
-    <Content Include="Origin\Formats\UO\_\Binary_Hue_DEL.cs" />
+    <Content Include="Formats\Origin+UO\_\Binary_Font_DEL.cs" />
+    <Content Include="Formats\Origin+UO\_\Binary_Hue_DEL.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -29,7 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <InternalsVisibleTo Include="GameX.Origin.Netcode" />
+    <InternalsVisibleTo Include="GameX.EA.Netcode" />
   </ItemGroup>
 
 </Project>

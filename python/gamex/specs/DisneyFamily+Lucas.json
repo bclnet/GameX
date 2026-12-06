@@ -25,7 +25,7 @@
   },
   "games": {
     "*": {
-      "archiveType": "GameX.Lucas.LucasArchive, GameX.Disney"
+      "archiveType": "GameX.Disney.LucasArchive, GameX.Disney"
     },
     "B": {
       "name": "Ballblazer",

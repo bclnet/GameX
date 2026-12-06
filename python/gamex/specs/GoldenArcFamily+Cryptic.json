@@ -14,7 +14,7 @@
   "url": "https://en.wikipedia.org/wiki/Cryptic_Studios",
   "games": {
     "*": {
-      "archiveType": "GameX.Cryptic.CrypticArchive, GameX.GoldenArc"
+      "archiveType": "GameX.GoldenArc.CrypticArchive, GameX.GoldenArc"
     },
     "COH": {
       "name": "City of Heroes",

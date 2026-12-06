@@ -1,5 +1,5 @@
-﻿using GameX.ID.Engines;
-using GameX.ID.Formats;
+﻿using GameX.ZeniMax.Engines;
+using GameX.ZeniMax.Formats.IdTech;
 using OpenX.Gfx;
 using System.Collections.Generic;
 

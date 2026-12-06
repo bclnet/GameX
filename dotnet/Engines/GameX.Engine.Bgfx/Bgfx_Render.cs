@@ -1,9 +1,9 @@
 ﻿using OpenX;
 using OpenX.Gfx;
 using OpenX.Gfx.Bgfx;
-using GameX.Arkane.Engines;
-using GameX.Arkane.Formats.Danae;
-using GameX.ID.Formats;
+using GameX.ZeniMax.Engines;
+using GameX.ZeniMax.Formats.Danae;
+using GameX.ZeniMax.Formats.IdTech;
 using GameX.Gamebryo.Engines;
 using GameX.Gamebryo.Formats;
 using GameX.Gamebryo.Formats.Nif;
@@ -11,7 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 
-using GameX.Bioware.Formats.Wed;
+using GameX.EA.Formats.Wed;
 
 namespace GameX.Engines.Bgfx;
 

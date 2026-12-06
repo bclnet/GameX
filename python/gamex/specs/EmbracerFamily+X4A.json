@@ -11,7 +11,7 @@
   "url": "https://en.wikipedia.org/wiki/4A_Games",
   "games": {
     "*": {
-      "archiveType": "GameX.X4A.X4AArchive, GameX.Embracer"
+      "archiveType": "GameX.Embracer.X4AArchive, GameX.Embracer"
     },
     "M2033": {
       "name": "Metro 2033",

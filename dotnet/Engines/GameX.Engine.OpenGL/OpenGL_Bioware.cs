@@ -1,5 +1,5 @@
-﻿using GameX.Bioware.Engines;
-using GameX.Bioware.Formats.Wed;
+﻿using GameX.EA.Engines;
+using GameX.EA.Formats.Wed;
 using OpenTK.Graphics.OpenGL;
 using OpenX;
 using OpenX.Gfx;
@@ -7,7 +7,7 @@ using OpenX.Gfx.OpenGL;
 using System;
 using System.Numerics;
 using System.Threading.Tasks;
-using static GameX.Bioware.Engines.WedObjectBuilder;
+using static GameX.EA.Engines.WedObjectBuilder;
 
 namespace GameX.Engines.OpenGL;
 

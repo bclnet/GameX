@@ -1,1 +1,1 @@
-pub use gamex_goldenarc::cryptic::cryptic;
+pub use gamex_goldenarc::cryptic;

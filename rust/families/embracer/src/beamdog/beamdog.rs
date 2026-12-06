@@ -34,7 +34,7 @@ use crate::beamdog::formats::binary::{Binary_Asar, Binary_Dat, Binary_Mod, Binar
 use crate::beamdog::formats::infinity::binary::{Binary_Bam, Binary_Mos, Binary_Pvrz};
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.Beamdog.BeamdogArchive, GameX.Embracer", |parent, state| Ok(BeamdogArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.Embracer.BeamdogArchive, GameX.Embracer", |parent, state| Ok(BeamdogArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// BeamdogArchive

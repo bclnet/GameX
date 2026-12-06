@@ -1,4 +1,4 @@
-﻿using GameX.Black.Formats;
+﻿using GameX.Interplay.Formats;
 using OpenX;
 using OpenX.Gfx;
 using System;

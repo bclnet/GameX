@@ -11,7 +11,7 @@
   "url": "https://en.wikipedia.org/wiki/Cyanide_(company)",
   "games": {
     "*": {
-      "archiveType": "GameX.Cyanide.CyanideArchive, GameX.Nacon"
+      "archiveType": "GameX.Nacon.CyanideArchive, GameX.Nacon"
     },
     "TC": {
       "name": "The Council",

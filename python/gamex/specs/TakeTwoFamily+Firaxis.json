@@ -13,7 +13,7 @@
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.Firaxis.FiraxisArchive, GameX.TakeTwo"
+      "archiveType": "GameX.TakeTwo.FiraxisArchive, GameX.TakeTwo"
     },
     "Gettysburg": {
       "name": "Sid Meier's Gettysburg!",

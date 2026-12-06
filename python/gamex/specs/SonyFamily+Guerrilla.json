@@ -13,7 +13,7 @@
   "url": "https://en.wikipedia.org/wiki/Guerrilla_Games",
   "games": {
     "*": {
-      "archiveType": "GameX.Guerrilla.GuerrillaArchive, GameX.Guerrilla"
+      "archiveType": "GameX.Sony.GuerrillaArchive, GameX.Sony"
     },
     "TTA:DCQ": {
       "name": "Tiny Toon Adventures: Dizzy's Candy Quest",

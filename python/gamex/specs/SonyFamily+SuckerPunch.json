@@ -10,7 +10,7 @@
   "url": "https://en.wikipedia.org/wiki/Sucker_Punch_Productions",
   "games": {
     "*": {
-      "archiveType": "GameX.SuckerPunch.SuckerPunchArchive, GameX.SuckerPunch"
+      "archiveType": "GameX.Sony.SuckerPunchArchive, GameX.Sony"
     },
     "Rocket": {
       "name": "Rocket: Robot on Wheels",

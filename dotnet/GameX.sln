@@ -44,9 +44,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OpenX.GfxTests", "..\OpenX\
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Core", "Core", "{D2430DDB-CF76-4570-8F9F-D8EAC21C9D95}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.Origin.Netcode", "Families\GameX.Origin.Netcode\GameX.Origin.Netcode.csproj", "{B7E4C1A2-6F3D-4A91-9C58-2E0D4F7A1B63}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.EA.Netcode", "Families\GameX.EA.Netcode\GameX.EA.Netcode.csproj", "{B7E4C1A2-6F3D-4A91-9C58-2E0D4F7A1B63}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.Origin.Mg", "Families\GameX.Origin.Mg\GameX.Origin.Mg.csproj", "{C3A91E57-8D24-4B6F-A1E0-5F8C2D9B7041}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.EA.Mg", "Families\GameX.EA.Mg\GameX.EA.Mg.csproj", "{C3A91E57-8D24-4B6F-A1E0-5F8C2D9B7041}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.Red", "Families\GameX.Red\GameX.Red.csproj", "{562D7A0E-76A3-49F6-8E64-2900CDEC2495}"
 EndProject
@@ -215,7 +215,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MirageTests", "..\Mirage\do
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.WB.Props", "Families\GameX.WB.Props\GameX.WB.Props.csproj", "{1A89055E-C9F7-4642-8D03-6D7FCC039EC4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameX.Origin.UO", "Families\GameX.Origin.UO\GameX.Origin.UO.csproj", "{2A5B7245-56D4-AA2D-0B72-48FC79C2FED6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameX.EA.UO", "Families\GameX.EA.UO\GameX.EA.UO.csproj", "{2A5B7245-56D4-AA2D-0B72-48FC79C2FED6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameX.Mcp", "Core\GameX.Mcp\GameX.Mcp.csproj", "{ED574F2F-7B5E-813A-AFD5-431E08D342EA}"
 EndProject

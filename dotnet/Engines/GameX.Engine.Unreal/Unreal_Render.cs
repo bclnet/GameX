@@ -1,13 +1,13 @@
 ﻿using OpenX;
 using OpenX.Gfx;
 using OpenX.Gfx.Unreal;
-using GameX.Arkane.Formats.Danae;
-using GameX.ID.Formats;
+using GameX.ZeniMax.Formats.Danae;
+using GameX.ZeniMax.Formats.IdTech;
 using GameX.Gamebryo.Formats.Nif;
 using System.Collections.Generic;
 #pragma warning disable CS9113, CS0169
 
-using GameX.Bioware.Formats.Wed;
+using GameX.EA.Formats.Wed;
 
 namespace GameX.Engines.Unreal;
 

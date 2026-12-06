@@ -1,7 +1,7 @@
-﻿using GameX.Arkane.Formats.Danae;
+﻿using GameX.ZeniMax.Formats.Danae;
 using Stride.Engine;
-using static GameX.Arkane.Engines.FtlObjectBuilder;
-using static GameX.Arkane.Engines.FtsObjectBuilder;
+using static GameX.ZeniMax.Engines.FtlObjectBuilder;
+using static GameX.ZeniMax.Engines.FtsObjectBuilder;
 
 namespace GameX.Engines.Stride;
 

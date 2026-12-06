@@ -1,5 +1,5 @@
-﻿using GameX.Bioware.Formats.Wed;
-using static GameX.Bioware.Engines.WedObjectBuilder;
+﻿using GameX.EA.Formats.Wed;
+using static GameX.EA.Engines.WedObjectBuilder;
 
 namespace GameX.Engines.Unreal;
 

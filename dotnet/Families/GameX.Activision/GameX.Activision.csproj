@@ -15,14 +15,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Formats\Casc\WDB2Reader.cs" />
-    <Compile Remove="Formats\Casc\WDB3Reader.cs" />
-    <Compile Remove="Formats\Casc\WDB5Reader.cs" />
-    <Compile Remove="Formats\Casc\WDB6Reader.cs" />
-    <Compile Remove="Formats\Casc\WDBCReader.cs" />
-    <Compile Remove="Formats\Casc\WDC2ReaderGeneric.cs" />
-    <Compile Remove="Formats\Casc\WDC3Reader.cs" />
-    <Compile Remove="Formats\Casc\WDC3ReaderGeneric.cs" />
+    <Compile Remove="Formats\Blizzard+Casc\WDB2Reader.cs" />
+    <Compile Remove="Formats\Blizzard+Casc\WDB3Reader.cs" />
+    <Compile Remove="Formats\Blizzard+Casc\WDB5Reader.cs" />
+    <Compile Remove="Formats\Blizzard+Casc\WDB6Reader.cs" />
+    <Compile Remove="Formats\Blizzard+Casc\WDBCReader.cs" />
+    <Compile Remove="Formats\Blizzard+Casc\WDC2ReaderGeneric.cs" />
+    <Compile Remove="Formats\Blizzard+Casc\WDC3Reader.cs" />
+    <Compile Remove="Formats\Blizzard+Casc\WDC3ReaderGeneric.cs" />
   </ItemGroup>
 
   <ItemGroup>

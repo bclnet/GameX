@@ -1,4 +1,4 @@
-using GameX.Bioware.Formats;
+using GameX.EA.Formats;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 

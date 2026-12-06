@@ -1,10 +1,10 @@
-﻿using GameX.Bioware.Formats.Wed;
+﻿using GameX.EA.Formats.Wed;
 using Mirage;
 using OpenX;
 using OpenX.Gfx;
 using OpenX.Gfx.Mirage;
 using System.Threading.Tasks;
-using static GameX.Bioware.Engines.WedObjectBuilder;
+using static GameX.EA.Engines.WedObjectBuilder;
 
 namespace GameX.Engines.Mirage;
 

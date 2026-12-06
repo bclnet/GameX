@@ -1,10 +1,7 @@
-pub mod aurora;
+#[path = "bioware+aurora/mod.rs"] pub mod aurora;
 pub mod binary;
-pub mod wed;
-pub mod hero;
-pub mod omen;
-pub mod odyssey;
-pub mod eclipse;
-pub mod unreal;
-pub mod frostbite;
-pub mod infinity;
+#[path = "bioware+wed/mod.rs"] pub mod wed;
+#[path = "bioware+hero/mod.rs"] pub mod hero;
+#[path = "bioware+omen/mod.rs"] pub mod omen;
+#[path = "bioware+odyssey/mod.rs"] pub mod odyssey;
+#[path = "bioware+eclipse/mod.rs"] pub mod eclipse;

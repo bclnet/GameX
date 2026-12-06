@@ -11,7 +11,7 @@
   "url": "https://en.wikipedia.org/wiki/Naughty_Dog",
   "games": {
     "*": {
-      "archiveType": "GameX.NaughtyDog.NaughtyDogArchive, GameX.NaughtyDog"
+      "archiveType": "GameX.Sony.NaughtyDogArchive, GameX.Sony"
     },
     "MathJam": {
       "name": "Math Jam",

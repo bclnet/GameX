@@ -15,11 +15,11 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Formats\IdTech\Binary.old.cs" />
+    <Compile Remove="Formats\ID+IdTech\Binary.old.cs" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="Formats\IdTech\Binary.old.cs" />
+    <None Include="Formats\ID+IdTech\Binary.old.cs" />
   </ItemGroup>
 
   <ItemGroup>

@@ -1,13 +1,15 @@
 from __future__ import annotations
+import importlib
 from openx.core import ISource, IHaveSource
 from openx.engines.panda3d.gfx import Panda3dX, TestTriRenderer, TextureRenderer, ObjectRenderer, EngineRenderer
 from gamex.engines.panda3d.panda3d_gamebryo import Panda3dNifObjectBuilder
 from gamex.engines.panda3d.panda3d_arkane import Panda3dFtlObjectBuilder
 from gamex.engines.panda3d.panda3d_arkane import Panda3dFtsObjectBuilder
-from gamex.families.ZeniMax.formats.danae.binary import Binary_Ftl, Binary_Fts
+_danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.binary")
+Binary_Ftl, Binary_Fts = _danae.Binary_Ftl, _danae.Binary_Fts
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
-from gamex.families.EA.Bioware.formats.wed.binary import Binary_Wed
-from gamex.families.ZeniMax.formats.idtech.binary import Binary_BspX
+Binary_Wed = importlib.import_module("gamex.families.EA.formats.bioware+wed.binary").Binary_Wed
+Binary_BspX = importlib.import_module("gamex.families.ZeniMax.formats.id+idtech.binary").Binary_BspX
 from gamex.engines.panda3d.panda3d_bioware import Panda3dWedObjectBuilder
 from gamex.engines.panda3d.panda3d_id import Panda3dBspObjectBuilder
 

@@ -2,7 +2,7 @@
 // PORT-SHA: 97d80253b9dba2a1
 // PORT-STATUS: partial
 //
-// PARTIAL: Binary_Aurora lives in formats/aurora/binary.rs. The other readers
+// PARTIAL: Binary_Aurora lives in formats/bioware+aurora/binary.rs. The other readers
 // live in formats/binary.rs. ITransformAsset is not wired
 // because UnknownTransform is a stub. assetFactory sends .dlg/.qdb/.qst to
 // Binary_Gff when that type is in crate::bioware::formats::binary, else Uncore.
@@ -19,7 +19,7 @@ use crate::bioware::formats::binary::{Binary_Gff, Binary_Key, Binary_Myp};
 use crate::bioware::formats::wed::binary::Binary_Wed;
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.Bioware.BiowareArchive, GameX.EA", |parent, state| Ok(BiowareArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.EA.BiowareArchive, GameX.EA", |parent, state| Ok(BiowareArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// BiowareArchive

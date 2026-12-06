@@ -6,7 +6,7 @@ using System.IO;
 using System.Linq;
 using ZstdNet;
 
-namespace GameX.Bioware;
+namespace GameX.EA;
 
 public static class TOR {
     class HashRecord {

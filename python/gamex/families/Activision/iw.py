@@ -4,7 +4,8 @@ from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Activision.formats import binary as iwbin
-from gamex.families.Activision.formats.fastfile.binary import Binary_IW
+import importlib
+Binary_IW = importlib.import_module("gamex.families.Activision.formats.iw+fastfile.binary").Binary_IW
 
 # IWArchive
 class IWArchive(BinaryArchive):

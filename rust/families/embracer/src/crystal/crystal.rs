@@ -17,7 +17,7 @@ use gamex_uncore::uncore::UncoreArchive;
 use crate::crystal::formats::binary::Binary_Car;
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.Crystal.CrystalArchive, GameX.Embracer", |parent, state| Ok(CrystalArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.Embracer.CrystalArchive, GameX.Embracer", |parent, state| Ok(CrystalArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// CrystalArchive

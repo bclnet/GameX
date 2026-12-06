@@ -1,12 +1,12 @@
 ﻿using OpenX;
 using OpenX.Gfx;
 using OpenX.Gfx.Sdl;
-using GameX.Arkane.Formats.Danae;
-using GameX.ID.Formats;
+using GameX.ZeniMax.Formats.Danae;
+using GameX.ZeniMax.Formats.IdTech;
 using GameX.Gamebryo.Formats.Nif;
 #pragma warning disable CS9113
 
-using GameX.Bioware.Formats.Wed;
+using GameX.EA.Formats.Wed;
 
 namespace GameX.Engines.Sdl;
 

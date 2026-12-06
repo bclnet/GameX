@@ -2,7 +2,7 @@
 // PORT-SHA: f59ba82df59b0e9c
 // PORT-STATUS: partial
 //
-// Asset factories. Binary_IW lives in fastfile.
+// Asset factories. Binary_IW lives in iw+fastfile.
 
 use std::io;
 use std::sync::Arc;

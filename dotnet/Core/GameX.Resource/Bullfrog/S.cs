@@ -4,7 +4,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 
-namespace GameX.Bullfrog;
+namespace GameX.EA;
 
 public static class S {
     static readonly IDictionary<string, ZipArchiveEntry> Files;

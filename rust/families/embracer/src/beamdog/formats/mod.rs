@@ -1,6 +1,3 @@
 pub mod binary;
-pub mod infinity;
-pub mod omen;
-pub mod aurora;
-pub mod electron;
-pub mod unreal;
+#[path = "beamdog+infinity/mod.rs"] pub mod infinity;
+#[path = "beamdog+electron/mod.rs"] pub mod electron;

@@ -11,7 +11,7 @@
   "url": "https://en.wikipedia.org/wiki/Insomniac_Games",
   "games": {
     "*": {
-      "archiveType": "GameX.Insomniac.InsomniacArchive, GameX.Insomniac"
+      "archiveType": "GameX.Sony.InsomniacArchive, GameX.Sony"
     },
     "Disruptor": {
       "name": "Disruptor",

@@ -11,7 +11,7 @@
   "url": "https://en.wikipedia.org/wiki/FromSoftware",
   "games": {
     "*": {
-      "archiveType": "GameX.FromSoftware.FromSoftwareArchive, GameX.Kadokawa",
+      "archiveType": "GameX.Kadokawa.FromSoftwareArchive, GameX.Kadokawa",
       "arcExt": [".dcx", ".bnd", ".bnd4", ".bhd", ".bhd5"]
     },
     "KF": {

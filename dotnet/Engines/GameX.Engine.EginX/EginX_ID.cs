@@ -1,5 +1,5 @@
-﻿using GameX.ID.Formats;
-using static GameX.ID.Engines.BspObjectBuilder;
+﻿using GameX.ZeniMax.Formats.IdTech;
+using static GameX.ZeniMax.Engines.BspObjectBuilder;
 
 namespace GameX.Engines.EginX;
 

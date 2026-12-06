@@ -1,11 +1,11 @@
-﻿using GameX.ID.Engines;
-using GameX.ID.Formats;
+﻿using GameX.ZeniMax.Engines;
+using GameX.ZeniMax.Formats.IdTech;
 using OpenX;
 using OpenX.Gfx;
 using OpenX.Gfx.OpenGL;
 using System;
 using System.Threading.Tasks;
-using static GameX.ID.Engines.BspObjectBuilder;
+using static GameX.ZeniMax.Engines.BspObjectBuilder;
 
 namespace GameX.Engines.OpenGL;
 

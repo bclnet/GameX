@@ -1,5 +1,5 @@
 # Twin of Families/GameX.Activision/Formats/Binary.cs for the asset factories.
-# Binary_IW lives in fastfile.
+# Binary_IW lives in iw+fastfile.
 from __future__ import annotations
 import os
 from openx.core import BinaryReader

@@ -38,7 +38,6 @@ use crate::formats::danae::binary::{Binary_Cin, Binary_Flt, Binary_Ftl, Binary_F
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.ZeniMax.ArkaneArchive, GameX.ZeniMax", |parent, state| Ok(ArkaneArchive::new(parent, state)? as Arc<dyn Archive>));
-    registerType::<ArchiveFactory>("GameX.Arkane.ArkaneArchive, GameX.Arkane", |parent, state| Ok(ArkaneArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// ArkaneArchive

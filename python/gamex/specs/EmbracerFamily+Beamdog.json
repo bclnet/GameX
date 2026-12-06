@@ -17,7 +17,7 @@
   },
   "games": {
     "*": {
-      "archiveType": "GameX.Beamdog.BeamdogArchive, GameX.Embracer"
+      "archiveType": "GameX.Embracer.BeamdogArchive, GameX.Embracer"
     },
     "MDK2:HD": {
       "name": "MDK2 HD",

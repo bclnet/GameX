@@ -1,4 +1,4 @@
-from gamex.families.EA.Bioware.engines.wedObjectBuilder import getTexturePaths, toGeometry, toMaterialProp
+from gamex.families.EA.engines.wedObjectBuilder import getTexturePaths, toGeometry, toMaterialProp
 from gamex.engines.eginx.eginxObjectHolder import EginXObjectHolder
 
 # The EginX runtime is not built yet, so the mesh stays on the holder.

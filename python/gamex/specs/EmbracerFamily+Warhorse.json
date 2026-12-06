@@ -10,7 +10,7 @@
   "url": "https://en.wikipedia.org/wiki/Warhorse_Studios",
   "games": {
     "*": {
-      "archiveType": "GameX.Warhorse.WarhorseArchive, GameX.Embracer"
+      "archiveType": "GameX.Embracer.WarhorseArchive, GameX.Embracer"
     },
     "KC:D": {
       "name": "Kingdom Come: Deliverance",

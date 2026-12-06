@@ -1,5 +1,5 @@
 ﻿using GameX.Formats.IUnknown;
-using GameX.ID.Formats;
+using GameX.ZeniMax.Formats.IdTech;
 using GameX.Transforms;
 using GameX.Uncore;
 using GameX.Valve.Formats.GoldSrc;

@@ -1,6 +1,8 @@
+import importlib
 from numpy import array
 from openx.gfx.gfx import MaterialStd2Prop
-from gamex.families.ZeniMax.formats.danae.eerieTypes import E_TEXTURE, POLY
+_eerie = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.eerieTypes")
+E_TEXTURE, POLY = (_eerie.E_TEXTURE, _eerie.POLY)
 
 # Shared mesh for an FTS map. Danae is Y-up, so positions stay as stored.
 # A quad is a triangle strip: (0, 1, 2) then (1, 3, 2).

@@ -9,7 +9,7 @@
   "url": "https://en.wikipedia.org/wiki/Santa_Monica_Studio",
   "games": {
     "*": {
-      "archiveType": "GameX.SantaMonica.SantaMonicaArchive, GameX.SantaMonica"
+      "archiveType": "GameX.Sony.SantaMonicaArchive, GameX.Sony"
     },
     "Kinetica": {
       "name": "Kinetica",

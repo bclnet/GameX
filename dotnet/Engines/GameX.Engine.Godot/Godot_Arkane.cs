@@ -1,11 +1,11 @@
-﻿using GameX.Arkane.Engines;
-using GameX.Arkane.Formats.Danae;
+﻿using GameX.ZeniMax.Engines;
+using GameX.ZeniMax.Formats.Danae;
 using Godot;
 using OpenX;
 using OpenX.Gfx;
 using System.Threading.Tasks;
-using static GameX.Arkane.Engines.FtlObjectBuilder;
-using static GameX.Arkane.Engines.FtsObjectBuilder;
+using static GameX.ZeniMax.Engines.FtlObjectBuilder;
+using static GameX.ZeniMax.Engines.FtsObjectBuilder;
 
 namespace GameX.Engines.Godot;
 

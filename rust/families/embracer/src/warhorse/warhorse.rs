@@ -21,7 +21,7 @@ use gamex_crytek::formats::binary::Binary_Cry3;
 use gamex_uncore::uncore::UncoreArchive;
 
 pub fn register() {
-    registerType::<ArchiveFactory>("GameX.Warhorse.WarhorseArchive, GameX.Embracer", |parent, state| Ok(WarhorseArchive::new(parent, state)? as Arc<dyn Archive>));
+    registerType::<ArchiveFactory>("GameX.Embracer.WarhorseArchive, GameX.Embracer", |parent, state| Ok(WarhorseArchive::new(parent, state)? as Arc<dyn Archive>));
 }
 
 /// WarhorseArchive

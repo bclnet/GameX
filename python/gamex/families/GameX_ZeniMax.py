@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import importlib
 import os
 from openx.core import _pathExtension
 from gamex import Family, FamilyGame, Archive, BinaryArchive
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Uncore.formats.binary import Binary_Zip
-from gamex.families.ZeniMax.formats.idtech.binary import Binary_BspX, Binary_Lmp, Binary_Mdl, Binary_Pak, Binary_Spr, Binary_Wad
+_idtech = importlib.import_module("gamex.families.ZeniMax.formats.id+idtech.binary")
+Binary_BspX, Binary_Lmp, Binary_Mdl, Binary_Pak, Binary_Spr, Binary_Wad = (_idtech.Binary_BspX, _idtech.Binary_Lmp, _idtech.Binary_Mdl, _idtech.Binary_Pak, _idtech.Binary_Spr, _idtech.Binary_Wad)
 from gamex.families.ZeniMax.games.Q.database import Database as Q_Database
 
 # QGame
@@ -51,7 +53,8 @@ class IDArchive(BinaryArchive):
 import os
 from openx.core import _pathExtension
 from gamex import Archive, BinaryArchive
-from gamex.families.ZeniMax.formats.danae.binary import Binary_Ftl, Binary_Fts, Binary_Tea, Binary_Cin, Binary_Flt, Binary_Teo
+_danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.binary")
+Binary_Ftl, Binary_Fts, Binary_Tea, Binary_Cin, Binary_Flt, Binary_Teo = (_danae.Binary_Ftl, _danae.Binary_Fts, _danae.Binary_Tea, _danae.Binary_Cin, _danae.Binary_Flt, _danae.Binary_Teo)
 from gamex.families.ZeniMax.formats.binary import Binary_Danae, Binary_Void
 from gamex.families.Valve.formats.binary import Binary_Vpk
 from gamex.families.Uncore.formats.binary import Binary_Txt
@@ -105,7 +108,8 @@ from openx.core import _pathExtension, log
 from openx.gfx import ITexture
 from gamex import Family, FamilyGame, Archive, BinaryArchive, FileOption
 from gamex.families.Uncore.formats.binary import Binary_Dds
-from gamex.families.ZeniMax.formats.creation.binary import Binary_Ba2, Binary_Bsa, Binary_Esm
+_creation = importlib.import_module("gamex.families.ZeniMax.formats.bethesda+creation.binary")
+Binary_Ba2, Binary_Bsa, Binary_Esm = (_creation.Binary_Ba2, _creation.Binary_Bsa, _creation.Binary_Esm)
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.ZeniMax.clients.Morrowind.client import MorrowindGameClient

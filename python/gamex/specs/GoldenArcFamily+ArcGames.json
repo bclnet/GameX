@@ -17,7 +17,7 @@
   "url": "https://en.wikipedia.org/wiki/Arc_Games",
   "games": {
     "*": {
-      "archiveType": "GameX.ArcGames.ArcGamesArchive, GameX.GoldenArc"
+      "archiveType": "GameX.GoldenArc.ArcGamesArchive, GameX.GoldenArc"
     },
     "PW:I": {
       "name": "Perfect World International",

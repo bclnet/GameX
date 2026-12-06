@@ -1,6 +1,8 @@
+import importlib
 from numpy import array
 from openx.gfx.gfx import MaterialStd2Prop
-from gamex.families.ZeniMax.formats.danae.eerieTypes import E_3DOBJ, E_TEXTURE, POLY
+_eerie = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.eerieTypes")
+E_3DOBJ, E_TEXTURE, POLY = (_eerie.E_3DOBJ, _eerie.E_TEXTURE, _eerie.POLY)
 
 # Shared mesh for an FTL. Danae is Y-up, so positions stay as stored.
 

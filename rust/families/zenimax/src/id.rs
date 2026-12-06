@@ -24,9 +24,7 @@ use crate::formats::idtech::binary::{Binary_BspX, Binary_Lmp, Binary_Mdl, Binary
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.ZeniMax.IDArchive, GameX.ZeniMax", |parent, state| Ok(IDArchive::new(parent, state)? as Arc<dyn Archive>));
-    registerType::<ArchiveFactory>("GameX.ID.IDArchive, GameX.ID", |parent, state| Ok(IDArchive::new(parent, state)? as Arc<dyn Archive>));
     registerGameLoaded("GameX.ZeniMax.QGame, GameX.ZeniMax", crate::games::q::database::loaded);
-    registerGameLoaded("GameX.ID.QGame, GameX.ID", crate::games::q::database::loaded);
 }
 
 /// IDArchive

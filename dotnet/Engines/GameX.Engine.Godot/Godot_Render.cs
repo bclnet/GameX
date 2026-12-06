@@ -1,5 +1,5 @@
-﻿using GameX.Arkane.Formats.Danae;
-using GameX.ID.Formats;
+﻿using GameX.ZeniMax.Formats.Danae;
+using GameX.ZeniMax.Formats.IdTech;
 using GameX.Gamebryo.Formats.Nif;
 using Godot;
 using OpenX;
@@ -8,7 +8,7 @@ using OpenX.Gfx.Godot;
 using System;
 #pragma warning disable CS9113
 
-using GameX.Bioware.Formats.Wed;
+using GameX.EA.Formats.Wed;
 
 namespace GameX.Engines.Godot;
 

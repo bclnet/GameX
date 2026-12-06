@@ -1,10 +1,12 @@
 from __future__ import annotations
+import importlib
 import os
 from openx.core import ISource, IHaveSource
 from openx.engines.eginx.gfx import EginX, TestTriRenderer
-from gamex.families.ZeniMax.formats.danae.binary import Binary_Ftl, Binary_Fts
+_danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.binary")
+Binary_Ftl, Binary_Fts = _danae.Binary_Ftl, _danae.Binary_Fts
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
-from gamex.families.EA.Bioware.formats.wed.binary import Binary_Wed
+Binary_Wed = importlib.import_module("gamex.families.EA.formats.bioware+wed.binary").Binary_Wed
 from gamex.engines.eginx.eginx_bioware import EginXWedObjectBuilder
 from gamex.engines.eginx.eginx_arkane import EginXFtlObjectBuilder
 from gamex.engines.eginx.eginx_arkane import EginXFtsObjectBuilder

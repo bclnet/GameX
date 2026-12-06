@@ -15,7 +15,7 @@
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.Maxis.MaxisArchive, GameX.Maxis"
+      "archiveType": "GameX.EA.MaxisArchive, GameX.EA"
     },
     "SkyChase": {
       "name": "SkyChase",

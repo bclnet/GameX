@@ -1,12 +1,14 @@
 from __future__ import annotations
+import importlib
 from openx.core import ISource, IHaveSource
 from openx.engines.raylib.gfx.raylib_render import TestTriRenderer, TextureRenderer
 from openx.engines.raylib.gfx.raylib import RaylibX
-from gamex.families.ZeniMax.formats.danae.binary import Binary_Ftl, Binary_Fts
+_danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.binary")
+Binary_Ftl, Binary_Fts = _danae.Binary_Ftl, _danae.Binary_Fts
 from gamex.families.ZeniMax.engines.ftlObjectBuilder import getTexturePaths as ftlPaths, groupPositions, toGeometry as ftlGeometry, toMaterialProp as ftlMaterial
 from gamex.families.ZeniMax.engines.ftsObjectBuilder import getTexturePaths as ftsPaths, scenePositions, toGeometry as ftsGeometry, toMaterialProp as ftsMaterial
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
-from gamex.families.EA.Bioware.formats.wed.binary import Binary_Wed
+Binary_Wed = importlib.import_module("gamex.families.EA.formats.bioware+wed.binary").Binary_Wed
 from gamex.families.Gamebryo.formats.nif import NiNode, NiTriShape, NiTriShapeData, RootCollisionNode
 from gamex.families.Gamebryo.engines.nifobjectbuilder import NifObjectBuilder
 
@@ -94,7 +96,7 @@ def buildNif(path, isStatic, materialManager):
 
 
 def buildWed(path, isStatic, materialManager):
-    from gamex.families.EA.Bioware.engines.wedObjectBuilder import getTexturePaths, toGeometry, toMaterialProp
+    from gamex.families.EA.engines.wedObjectBuilder import getTexturePaths, toGeometry, toMaterialProp
     mesh = toGeometry(path)
     paths = list(getTexturePaths(path))
     props = [toMaterialProp(sub.texture) for sub in mesh.submeshes]

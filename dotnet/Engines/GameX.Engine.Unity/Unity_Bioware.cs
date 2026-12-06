@@ -1,9 +1,9 @@
-﻿using GameX.Bioware.Formats.Wed;
+﻿using GameX.EA.Formats.Wed;
 using OpenX;
 using OpenX.Gfx;
 using System.Threading.Tasks;
 using UnityEngine;
-using static GameX.Bioware.Engines.WedObjectBuilder;
+using static GameX.EA.Engines.WedObjectBuilder;
 using Object = UnityEngine.GameObject;
 
 namespace GameX.Engines.Unity;

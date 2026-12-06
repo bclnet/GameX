@@ -11,7 +11,7 @@
   "url": "https://en.wikipedia.org/wiki/Black_Isle_Studios",
   "games": {
     "*": {
-      "archiveType": "GameX.Black.BlackArchive, GameX.Interplay"
+      "archiveType": "GameX.Interplay.BlackArchive, GameX.Interplay"
     },
     "Fallout": {
       "name": "Fallout",

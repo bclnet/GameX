@@ -1,9 +1,9 @@
-﻿using GameX.Bioware.Formats.Wed;
+﻿using GameX.EA.Formats.Wed;
 using Godot;
 using OpenX;
 using OpenX.Gfx;
 using System.Threading.Tasks;
-using static GameX.Bioware.Engines.WedObjectBuilder;
+using static GameX.EA.Engines.WedObjectBuilder;
 
 namespace GameX.Engines.Godot;
 

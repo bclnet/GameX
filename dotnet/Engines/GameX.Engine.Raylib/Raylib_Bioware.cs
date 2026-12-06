@@ -1,7 +1,7 @@
-﻿using GameX.Bioware.Formats.Wed;
+﻿using GameX.EA.Formats.Wed;
 using OpenX.Gfx;
 using System.Collections.Generic;
-using static GameX.Bioware.Engines.WedObjectBuilder;
+using static GameX.EA.Engines.WedObjectBuilder;
 
 namespace GameX.Engines.Raylib;
 

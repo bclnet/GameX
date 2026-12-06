@@ -1,3 +1,43 @@
 from __future__ import annotations
-from gamex.families.TakeTwo.X2K import X2KArchive
-from gamex.families.TakeTwo.Rockstar import RockstarArchive
+import os
+from openx.core import _pathExtension
+from gamex import ArcBinary, Archive, BinaryArchive, FamilyGame
+from gamex.families.GameX_Uncore import UncoreArchive
+
+# RockstarArchive
+class RockstarArchive(BinaryArchive):
+    def __init__(self, parent: Archive, state: BinaryState):
+        super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
+        self.assetFactoryFunc = self.assetFactory
+
+    #region Factories
+
+    @staticmethod
+    def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
+        pass
+
+    @staticmethod
+    def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
+        match _pathExtension(source.path).lower():
+            case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+# X2KArchive
+class X2KArchive(BinaryArchive):
+    def __init__(self, parent: Archive, state: BinaryState):
+        super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
+        self.assetFactoryFunc = self.assetFactory
+
+    #region Factories
+
+    @staticmethod
+    def getArcBinary(game: FamilyGame, extension: str) -> object:
+        pass
+
+    @staticmethod
+    def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
+        match _pathExtension(source.path).lower():
+            case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion

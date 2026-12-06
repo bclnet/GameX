@@ -1,6 +1,6 @@
-﻿using GameX.Bioware.Formats.Wed;
+﻿using GameX.EA.Formats.Wed;
 using Stride.Engine;
-using static GameX.Bioware.Engines.WedObjectBuilder;
+using static GameX.EA.Engines.WedObjectBuilder;
 
 namespace GameX.Engines.Stride;
 

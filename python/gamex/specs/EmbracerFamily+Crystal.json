@@ -16,7 +16,7 @@
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.Crystal.CrystalArchive, GameX.Embracer"
+      "archiveType": "GameX.Embracer.CrystalArchive, GameX.Embracer"
     },
     "CnB": {
       "name": "Crash 'n Burn",

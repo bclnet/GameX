@@ -18,7 +18,7 @@
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.Codemasters.CodemastersArchive, GameX.Codemasters"
+      "archiveType": "GameX.EA.CodemastersArchive, GameX.EA"
     },
     "BMX": {
       "name": "BMX Simulator",

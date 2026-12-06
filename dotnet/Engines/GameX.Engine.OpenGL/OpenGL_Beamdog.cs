@@ -1,11 +1,11 @@
-﻿using GameX.Beamdog.Engines;
-using GameX.Beamdog.Formats;
+﻿using GameX.Embracer.Engines;
+using GameX.Embracer.Formats;
 using OpenX;
 using OpenX.Gfx;
 using OpenX.Gfx.OpenGL;
 using System;
 using System.Threading.Tasks;
-using static GameX.Beamdog.Engines.ModObjectBuilder;
+using static GameX.Embracer.Engines.ModObjectBuilder;
 
 namespace GameX.Engines.OpenGL;
 

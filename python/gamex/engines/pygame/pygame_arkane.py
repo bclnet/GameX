@@ -1,8 +1,10 @@
+import importlib
 from openx.core import ISource
 from openx.gfx.gfx import MaterialManager
-from gamex.families.ZeniMax.formats.danae.binary import Binary_Ftl
+_danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.binary")
+Binary_Ftl = _danae.Binary_Ftl
 from gamex.families.ZeniMax.engines.ftlObjectBuilder import getTexturePaths as ftlGetTexturePaths, groupPositions, toGeometry as ftlToGeometry, toMaterialProp as ftlToMaterialProp
-from gamex.families.ZeniMax.formats.danae.binary import Binary_Fts
+Binary_Fts = _danae.Binary_Fts
 from gamex.families.ZeniMax.engines.ftsObjectBuilder import getTexturePaths as ftsGetTexturePaths, scenePositions, toGeometry as ftsToGeometry, toMaterialProp as ftsToMaterialProp
 
 # An FTL kept as the shared mesh. Danae is Y-up, so positions stay as stored.

@@ -2,9 +2,9 @@
 // PORT-SHA: unstamped
 // PORT-STATUS: partial
 //
-// Ported: Binary_Myp (versions 5 and 6, packed copy, zlib, zstd), Binary_Gff,
-// Binary_Key (Infinity 8-byte resref, tileset rows).
-// Binary_Aurora lives in formats/aurora/binary.rs.
+// Ported: Binary_Gff. Binary_Myp is formats/bioware+hero/binary.rs.
+// Binary_Key is formats/bioware+infinity/binary.rs.
+// Binary_Aurora lives in formats/bioware+aurora/binary.rs.
 // Not ported: TOR.HashLookup and WAR.HashLookup. gamex-resource leaves both as
 // stubs, so the lookup is an empty map and every row is named {hash:02X}.bin.
 // No hash dictionary is invented.
@@ -26,115 +26,8 @@ pub(crate) const BIFC_MAGIC: u32 = 0x43464942; // "BIFC"
 const BIFC_VERSION: u32 = 0x302E3156; // "V1.0"
 
 pub(crate) fn unknownHex(magic: u32) -> Error { Error::new(ErrorKind::InvalidData, format!("Unknown File Type {magic:08X}")) }
-fn unknownDec(magic: u32) -> Error { Error::new(ErrorKind::InvalidData, format!("Unknown File Type {magic}")) }
+pub(crate) fn unknownDec(magic: u32) -> Error { Error::new(ErrorKind::InvalidData, format!("Unknown File Type {magic}")) }
 pub(crate) fn bad(msg: &str) -> Error { Error::new(ErrorKind::InvalidData, msg) }
-
-// #region Binary_Myp
-
-pub struct Binary_Myp;
-
-impl Binary_Myp {
-    pub fn current() -> Arc<dyn ArcBinary> {
-        static CURRENT: LazyLock<Arc<dyn ArcBinary>> = LazyLock::new(|| Arc::new(Binary_Myp));
-        CURRENT.clone()
-    }
-}
-
-impl ArcBinary for Binary_Myp {
-    fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {
-        Box::pin(async move {
-            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
-            let mut files = Vec::new();
-            source.setFiles(Some(Vec::new()));
-            let hashLookup = mypHashes(&source.base.game.id);
-            let magic = readU32(r)?;
-            let version = readU32(r)?;
-            let bom = readU32(r)?;
-            let mut tableOffset = readU64(r)? as i64;
-            _ = readU32(r)?;
-            _ = readU32(r)?;
-            _ = readU32(r)?;
-            _ = readU32(r)?;
-            if magic != 0x0050594d { return Err(bad("Not a .tor file (Wrong file header)")); }
-            if version != 5 && version != 6 { return Err(bad(&format!("Only versions 5 and 6 are supported, file has {version}"))); }
-            if bom != 0xfd23ec43 { return Err(bad("Unexpected byte order")); }
-            if tableOffset == 0 { return Err(bad("File is empty")); }
-            source.version.store(version, Ordering::Relaxed);
-            while tableOffset != 0 {
-                seekToI(r, tableOffset)?;
-                let numFiles = readI32(r)?;
-                if numFiles == 0 { break; }
-                if numFiles < 0 { return Err(bad("numFiles")); }
-                tableOffset = readI64(r)?;
-                for i in 0..numFiles {
-                    let offset = readU64(r)?;
-                    let headerSize = readU32(r)?;
-                    let packedSize = readU32(r)?;
-                    let fileSize = readU32(r)?;
-                    let hash = readU64(r)?;
-                    _ = readU32(r)?;
-                    let compressed = readU16(r)?;
-                    if offset == 0 { continue; }
-                    let path = if let Some(z) = hashLookup.get(&hash) { z.replace('\\', "/") } else { format!("{hash:02X}.bin") };
-                    let path = if path.starts_with('/') { path[1..].to_string() } else { path };
-                    files.push(Arc::new(FileSource {
-                        id: i,
-                        path,
-                        fileSize: fileSize as i64,
-                        packedSize: packedSize as i64,
-                        offset: offset.wrapping_add(headerSize as u64) as i64,
-                        hash,
-                        compressed: compressed as i32,
-                        ..Default::default()
-                    }));
-                }
-            }
-            source.setFiles(Some(files));
-            Ok(())
-        })
-    }
-
-    fn readData<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, _option: &'a Tag) -> Task<'a, Option<Stream>> {
-        Box::pin(async move {
-            if file.fileSize == 0 { return Ok(Some(Box::new(Cursor::new(Vec::new())) as Stream)); }
-            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
-            seekToI(r, file.offset)?;
-            if file.packedSize < 0 || file.fileSize < 0 { return Err(Error::new(ErrorKind::InvalidInput, "ArgumentOutOfRangeException")); }
-            let bytes = if file.compressed == 0 {
-                readSome(r, file.packedSize as usize)?
-            }
-            else if source.version.load(Ordering::Relaxed) == 6 {
-                let packed = readSome(r, file.packedSize as usize)?;
-                mypZstd(&packed, file.fileSize)?
-            }
-            else { r.decompressZlib(file.packedSize as i32, file.fileSize as i32, false)? };
-            Ok(Some(Box::new(Cursor::new(bytes)) as Stream))
-        })
-    }
-}
-
-// TOR.HashLookup and WAR.HashLookup are not ported.
-fn mypHashes(gameId: &str) -> HashMap<u64, String> {
-    match gameId { "SWTOR" | "WAR" | _ => HashMap::new() }
-}
-
-fn mypZstd(packed: &[u8], fileSize: i64) -> io::Result<Vec<u8>> {
-    let mut decoder = ruzstd::StreamingDecoder::new(Cursor::new(packed))
-        .map_err(|e| bad(&format!("zstd {e:?}")))?;
-    let mut out = Vec::new();
-    let mut left = fileSize as usize;
-    let mut buf = [0u8; 8192];
-    let cap = buf.len();
-    while left > 0 {
-        let n = Read::read(&mut decoder, &mut buf[..left.min(cap)])?;
-        if n == 0 { break; }
-        out.extend_from_slice(&buf[..n]);
-        left -= n;
-    }
-    Ok(out)
-}
-
-// #endregion
 
 // #region Binary_Gff
 
@@ -343,216 +236,6 @@ fn utf8Trim(b: &[u8]) -> String {
 
 // #endregion
 
-// #region Binary_Key
-
-// Infinity chitin.key. 8-byte resref. Low 14 bits are the file index.
-// Bits 19-14 name a tileset row in the bif table. Bits 31-20 are the bif index.
-
-pub struct Binary_Key;
-
-impl Binary_Key {
-    pub fn current() -> Arc<dyn ArcBinary> {
-        static CURRENT: LazyLock<Arc<dyn ArcBinary>> = LazyLock::new(|| Arc::new(Binary_Key));
-        CURRENT.clone()
-    }
-}
-
-impl ArcBinary for Binary_Key {
-    fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {
-        Box::pin(async move {
-            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
-            let mut files = Vec::new();
-            let magic = readU32(r)?;
-            source.magic.store(magic, Ordering::Relaxed);
-            if magic == KEY_MAGIC { keyReadKey(source, r, &mut files)?; }
-            else if magic == BIFF_MAGIC { keyReadBiff(source, r, &mut files, None, None, None, None, true)?; }
-            else if magic == BIFC_MAGIC { readBifc(source, r, &mut files, None, None, None, None, true, false)?; }
-            else { return Err(unknownDec(magic)); }
-            source.setFiles(Some(files));
-            Ok(())
-        })
-    }
-
-    fn readData<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, _option: &'a Tag) -> Task<'a, Option<Stream>> {
-        Box::pin(async move {
-            if let Tag::Str(path) = &file.tag {
-                return Ok(Some(Box::new(Cursor::new(keyReadPath(source, path, file.offset, file.fileSize)?)) as Stream));
-            }
-            readStored(source, r, file, false)
-        })
-    }
-}
-
-fn keyReadKey(source: &BinaryArchive, r: &mut dyn VfsRead, files: &mut Vec<Arc<FileSource>>) -> io::Result<()> {
-    let version = readU32(r)?;
-    if version != KEY_VERSION { return Err(bad("BAD MAGIC")); }
-    source.version.store(version, Ordering::Relaxed);
-    let bifCount = readU32(r)?;
-    let resourceCount = readU32(r)?;
-    let bifOffset = readU32(r)?;
-    let resourceOffset = readU32(r)?;
-
-    let mut raw = Vec::new();
-    seekTo(r, bifOffset as u64)?;
-    for _ in 0..bifCount {
-        _ = readU32(r)?;
-        let nameOfs = readU32(r)?;
-        let nameLen = readU16(r)?;
-        _ = readU16(r)?;
-        raw.push((nameOfs, nameLen));
-    }
-    let mut bifs = Vec::with_capacity(raw.len());
-    for (nameOfs, nameLen) in raw { bifs.push(readName(r, nameOfs, nameLen)?); }
-
-    let mut byBif: HashMap<u32, HashMap<u32, (String, u16)>> = HashMap::new();
-    let mut byTile: HashMap<u32, HashMap<u32, (String, u16)>> = HashMap::new();
-    seekTo(r, resourceOffset as u64)?;
-    for _ in 0..resourceCount {
-        let resref = resRef(&readExact(r, 8)?);
-        let resType = readU16(r)?;
-        let locator = readU32(r)?;
-        let tile = (locator >> 14) & 0x3F;
-        let bif = (locator >> 20) & 0xFFF;
-        let index = if tile != 0 { tile } else { locator & 0x3FFF };
-        if tile != 0 {
-            let map = byTile.entry(bif).or_default();
-            if !map.contains_key(&index) { map.insert(index, (resref, resType)); }
-        }
-        else {
-            let map = byBif.entry(bif).or_default();
-            if !map.contains_key(&index) { map.insert(index, (resref, resType)); }
-        }
-    }
-
-    for (i, rel) in bifs.iter().enumerate() {
-        let Some((tag, mut br)) = keyLocateBif(source, rel) else { continue; };
-        let empty = HashMap::new();
-        let map = byBif.get(&(i as u32)).unwrap_or(&empty);
-        let tiles = byTile.get(&(i as u32)).unwrap_or(&empty);
-        keyOpenBif(source, files, &mut *br, &tag, rel, map, tiles)?;
-    }
-    Ok(())
-}
-
-// bifPath keeps the NWN parent-folder bif. A relative binPath then opens through the archive VFS.
-fn keyLocateBif<'a>(source: &'a BinaryArchive, rel: &str) -> Option<(String, Box<dyn VfsRead + 'a>)> {
-    let full = bifPath(&source.base.binPath, rel);
-    if std::path::Path::new(&full).is_file() {
-        let file = std::fs::File::open(&full).ok()?;
-        return Some((full, Box::new(file)));
-    }
-    let dir = directoryName(&source.base.binPath).replace('\\', "/");
-    let slash = rel.replace('\\', "/");
-    let joined = if dir.is_empty() { slash } else { format!("{dir}/{slash}") };
-    let opened = source.base.vfx.open(&joined)?;
-    Some((joined, opened))
-}
-
-fn keyOpenBif(source: &BinaryArchive, files: &mut Vec<Arc<FileSource>>, br: &mut dyn VfsRead, tag: &str, rel: &str, map: &HashMap<u32, (String, u16)>, tiles: &HashMap<u32, (String, u16)>) -> io::Result<()> {
-    let magic = readU32(br)?;
-    if magic == BIFF_MAGIC { keyReadBiff(source, br, files, Some(rel), Some(tag), Some(map), Some(tiles), false) }
-    else if magic == BIFC_MAGIC { readBifc(source, br, files, Some(rel), Some(tag), Some(map), Some(tiles), false, false) }
-    else { Err(unknownDec(magic)) }
-}
-
-fn keyReadBiff(source: &BinaryArchive, r: &mut dyn VfsRead, files: &mut Vec<Arc<FileSource>>, rel: Option<&str>, tagPath: Option<&str>, map: Option<&HashMap<u32, (String, u16)>>, tiles: Option<&HashMap<u32, (String, u16)>>, setVersion: bool) -> io::Result<()> {
-    let version = readU32(r)?;
-    if version != BIFF_VERSION { return Err(bad("BAD MAGIC")); }
-    if setVersion { source.version.store(version, Ordering::Relaxed); }
-    let fileCount = readU32(r)?;
-    let tilesetCount = readU32(r)?;
-    let fileTableOffset = readU32(r)?;
-    seekTo(r, fileTableOffset as u64)?;
-    for i in 0..fileCount {
-        let locator = readU32(r)?;
-        let offset = readU32(r)?;
-        let size = readU32(r)?;
-        let resType = readU16(r)?;
-        _ = readU16(r)?;
-        if let Some(map) = map {
-            let Some((resref, resType)) = map.get(&(locator & 0x3FFF)) else { continue; };
-            files.push(Arc::new(FileSource {
-                path: format!("{}/{resref}{}", rel.unwrap_or(""), keyExt(*resType)),
-                offset: offset as i64,
-                fileSize: size as i64,
-                tag: tagPath.map(|p| Tag::Str(p.to_string())).unwrap_or(Tag::None),
-                ..Default::default()
-            }));
-        }
-        else {
-            files.push(Arc::new(FileSource {
-                path: format!("{i:04}{}", keyExt(resType)),
-                offset: offset as i64,
-                fileSize: size as i64,
-                ..Default::default()
-            }));
-        }
-    }
-    // IESDP tileset rows sit after the file table. Bits 14-19 name the row. The payload is tileCount records of tileSize bytes.
-    for i in 0..tilesetCount {
-        let locator = readU32(r)?;
-        let offset = readU32(r)?;
-        let tileCount = readU32(r)?;
-        let tileSize = readU32(r)?;
-        let resType = readU16(r)?;
-        _ = readU16(r)?;
-        let size = tileCount as i64 * tileSize as i64;
-        if let Some(tiles) = tiles {
-            let Some((resref, resType)) = tiles.get(&((locator >> 14) & 0x3F)) else { continue; };
-            files.push(Arc::new(FileSource {
-                path: format!("{}/{resref}{}", rel.unwrap_or(""), keyExt(*resType)),
-                offset: offset as i64,
-                fileSize: size,
-                tag: tagPath.map(|p| Tag::Str(p.to_string())).unwrap_or(Tag::None),
-                ..Default::default()
-            }));
-        }
-        else {
-            files.push(Arc::new(FileSource {
-                path: format!("{i:04}{}", keyExt(resType)),
-                offset: offset as i64,
-                fileSize: size,
-                ..Default::default()
-            }));
-        }
-    }
-    Ok(())
-}
-
-fn keyReadPath(source: &BinaryArchive, path: &str, offset: i64, size: i64) -> io::Result<Vec<u8>> {
-    let mut br: Box<dyn VfsRead> = if std::path::Path::new(path).is_file() {
-        Box::new(std::fs::File::open(path)?)
-    }
-    else {
-        source.base.vfx.open(path).ok_or_else(|| Error::new(ErrorKind::NotFound, path.to_string()))?
-    };
-    let magic = readU32(&mut *br)?;
-    if magic == BIFC_MAGIC {
-        let inflated = inflateBifc(&mut *br)?;
-        return sliceAt(&inflated, offset, size);
-    }
-    if offset < 0 || size < 0 { return Err(Error::new(ErrorKind::InvalidInput, "ArgumentOutOfRangeException")); }
-    seekTo(&mut *br, offset as u64)?;
-    readSome(&mut *br, size as usize)
-}
-
-fn keyExt(resType: u16) -> &'static str {
-    match resType {
-        0x0001 => ".bmp", 0x0002 => ".mve", 0x0004 => ".wav", 0x0005 => ".wfx", 0x0006 => ".plt",
-        0x03e8 => ".bam", 0x03e9 => ".wed", 0x03ea => ".chu", 0x03eb => ".tis", 0x03ec => ".mos",
-        0x03ed => ".itm", 0x03ee => ".spl", 0x03ef => ".bcs", 0x03f0 => ".ids", 0x03f1 => ".cre",
-        0x03f2 => ".are", 0x03f3 => ".dlg", 0x03f4 => ".2da", 0x03f5 => ".gam", 0x03f6 => ".sto",
-        0x03f7 => ".wmp", 0x03f8 => ".eff", 0x03f9 => ".bs", 0x03fa => ".chr", 0x03fb => ".vvc",
-        0x03fc => ".vef", 0x03fd => ".pro", 0x03fe => ".bio", 0x03ff => ".wbm", 0x0400 => ".fnt",
-        0x0402 => ".gui", 0x0403 => ".sql", 0x0404 => ".pvrz", 0x0405 => ".glsl", 0x0406 => ".tot",
-        0x0407 => ".toh", 0x0408 => ".menu", 0x0409 => ".lua", 0x040a => ".ttf", 0x040b => ".png",
-        0x044c => ".bah", 0x0802 => ".ini", 0x0803 => ".src", 0x0804 => ".maze",
-        _ => "",
-    }
-}
-
-// #endregion
-
 pub(crate) fn readBifc(source: &BinaryArchive, r: &mut dyn VfsRead, files: &mut Vec<Arc<FileSource>>, rel: Option<&str>, tagPath: Option<&str>, map: Option<&HashMap<u32, (String, u16)>>, tiles: Option<&HashMap<u32, (String, u16)>>, setVersion: bool, aurora: bool) -> io::Result<()> {
     let inflated = inflateBifc(r)?;
     if setVersion {
@@ -563,7 +246,7 @@ pub(crate) fn readBifc(source: &BinaryArchive, r: &mut dyn VfsRead, files: &mut 
     let magic = readU32(&mut inner)?;
     if magic != BIFF_MAGIC { return Err(if aurora { unknownHex(magic) } else { unknownDec(magic) }); }
     if aurora { crate::bioware::formats::aurora::binary::auroraReadBiff(source, &mut inner, files, rel, tagPath, map, setVersion) }
-    else { keyReadBiff(source, &mut inner, files, rel, tagPath, map, tiles, setVersion) }
+    else { crate::bioware::formats::infinity::binary::keyReadBiff(source, &mut inner, files, rel, tagPath, map, tiles, setVersion) }
 }
 
 pub(crate) fn readStored(source: &BinaryArchive, r: Option<&mut dyn VfsRead>, file: &Arc<FileSource>, aurora: bool) -> io::Result<Option<Stream>> {
@@ -589,7 +272,7 @@ pub(crate) fn readStored(source: &BinaryArchive, r: Option<&mut dyn VfsRead>, fi
     Ok(Some(Box::new(Cursor::new(readSome(r, file.fileSize as usize)?)) as Stream))
 }
 
-fn inflateBifc(r: &mut dyn VfsRead) -> io::Result<Vec<u8>> {
+pub(crate) fn inflateBifc(r: &mut dyn VfsRead) -> io::Result<Vec<u8>> {
     let version = readU32(r)?;
     if version != BIFC_VERSION { return Err(bad("BAD MAGIC")); }
     let uncompressed = readU32(r)?;
@@ -622,7 +305,7 @@ fn readPath(path: &str, offset: i64, size: i64, aurora: bool) -> io::Result<Vec<
     readSome(&mut br, size as usize)
 }
 
-fn sliceAt(data: &[u8], offset: i64, size: i64) -> io::Result<Vec<u8>> {
+pub(crate) fn sliceAt(data: &[u8], offset: i64, size: i64) -> io::Result<Vec<u8>> {
     if offset < 0 || size < 0 { return Err(Error::new(ErrorKind::InvalidInput, "ArgumentOutOfRangeException")); }
     let o = offset as usize;
     let n = size as usize;
@@ -683,12 +366,12 @@ fn fullPath(binPath: &str, name: &str) -> String {
 
 pub(crate) fn readU32(r: &mut (impl Read + ?Sized)) -> io::Result<u32> { let mut b = [0u8; 4]; r.read_exact(&mut b)?; Ok(u32::from_le_bytes(b)) }
 pub(crate) fn readU16(r: &mut (impl Read + ?Sized)) -> io::Result<u16> { let mut b = [0u8; 2]; r.read_exact(&mut b)?; Ok(u16::from_le_bytes(b)) }
-fn readU64(r: &mut (impl Read + ?Sized)) -> io::Result<u64> { let mut b = [0u8; 8]; r.read_exact(&mut b)?; Ok(u64::from_le_bytes(b)) }
-fn readI32(r: &mut (impl Read + ?Sized)) -> io::Result<i32> { let mut b = [0u8; 4]; r.read_exact(&mut b)?; Ok(i32::from_le_bytes(b)) }
-fn readI64(r: &mut (impl Read + ?Sized)) -> io::Result<i64> { let mut b = [0u8; 8]; r.read_exact(&mut b)?; Ok(i64::from_le_bytes(b)) }
+pub(crate) fn readU64(r: &mut (impl Read + ?Sized)) -> io::Result<u64> { let mut b = [0u8; 8]; r.read_exact(&mut b)?; Ok(u64::from_le_bytes(b)) }
+pub(crate) fn readI32(r: &mut (impl Read + ?Sized)) -> io::Result<i32> { let mut b = [0u8; 4]; r.read_exact(&mut b)?; Ok(i32::from_le_bytes(b)) }
+pub(crate) fn readI64(r: &mut (impl Read + ?Sized)) -> io::Result<i64> { let mut b = [0u8; 8]; r.read_exact(&mut b)?; Ok(i64::from_le_bytes(b)) }
 fn readF64(r: &mut (impl Read + ?Sized)) -> io::Result<f64> { let mut b = [0u8; 8]; r.read_exact(&mut b)?; Ok(f64::from_le_bytes(b)) }
 pub(crate) fn readExact(r: &mut (impl Read + ?Sized), n: usize) -> io::Result<Vec<u8>> { let mut b = vec![0u8; n]; r.read_exact(&mut b)?; Ok(b) }
-fn readSome(r: &mut (impl Read + ?Sized), n: usize) -> io::Result<Vec<u8>> {
+pub(crate) fn readSome(r: &mut (impl Read + ?Sized), n: usize) -> io::Result<Vec<u8>> {
     let mut b = vec![0u8; n];
     let mut filled = 0;
     while filled < n {
@@ -700,7 +383,7 @@ fn readSome(r: &mut (impl Read + ?Sized), n: usize) -> io::Result<Vec<u8>> {
     Ok(b)
 }
 pub(crate) fn seekTo(r: &mut (impl Seek + ?Sized), offset: u64) -> io::Result<()> { r.seek(SeekFrom::Start(offset))?; Ok(()) }
-fn seekToI(r: &mut (impl Seek + ?Sized), offset: i64) -> io::Result<()> {
+pub(crate) fn seekToI(r: &mut (impl Seek + ?Sized), offset: i64) -> io::Result<()> {
     if offset < 0 { return Err(Error::new(ErrorKind::InvalidInput, "ArgumentOutOfRangeException")); }
     seekTo(r, offset as u64)
 }
@@ -709,6 +392,7 @@ fn skip(r: &mut (impl Seek + ?Sized), n: i64) -> io::Result<()> { r.seek(SeekFro
 #[cfg(test)]
 mod keyTests {
     use super::*;
+    use crate::bioware::formats::infinity::binary::Binary_Key;
     use gamex::binary::{getResult, newArchive, BinaryArchive, BinaryState};
     use gamex::family::{createFileSystem, FamilyGame, SystemPath};
     use std::io::Cursor;

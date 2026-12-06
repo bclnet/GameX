@@ -1,5 +1,5 @@
 using GameX.Uncore.Formats;
-using GameX.Origin.Games.U9;
+using GameX.EA.Games.U9;
 using OpenX.Gfx;
 using System;
 using System.Collections.Generic;
@@ -12,7 +12,7 @@ using System.Threading.Tasks;
 
 // https://wiki.ultimacodex.com/wiki/Ultima_IX_internal_formats#FLX_Format
 
-namespace GameX.Origin.Formats.U9;
+namespace GameX.EA.Formats.U9;
 
 #region Binary_Music
 

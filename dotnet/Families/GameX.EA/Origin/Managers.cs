@@ -7,7 +7,7 @@ using System.Numerics;
 using System.Threading.Tasks;
 using static OpenX.CellManager;
 
-namespace GameX.Origin;
+namespace GameX.EA;
 
 /// <summary>
 /// Ultima Online land rules. 64 absolute height samples, texture id used raw, path <c>tex{id}</c>.

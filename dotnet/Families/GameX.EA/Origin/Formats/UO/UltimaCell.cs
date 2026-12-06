@@ -1,6 +1,6 @@
 ﻿using GameX;
-using GameX.Origin;
-using GameX.Origin.Formats;
+using GameX.EA;
+using GameX.EA.Formats;
 using OpenX;
 using OpenX.Gfx;
 using System;
@@ -9,7 +9,7 @@ using System.IO;
 using System.Numerics;
 using static OpenX.CellManager;
 
-namespace GameX.Origin.Formats.UO;
+namespace GameX.EA.Formats.UO;
 
 /// <summary>
 /// Ultima map cells. A cell is an 8x8 block of 8x8 land chunks (64x64 tiles).

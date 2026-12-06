@@ -1,5 +1,6 @@
-﻿using GameX.Origin.Clients.UO;
-using GameX.Origin.Formats.UO;
+﻿using GameX.EA;
+using GameX.EA.Clients.UO;
+using GameX.EA.Formats.UO;
 using OpenX;
 using System.Threading.Tasks;
 
@@ -58,7 +59,7 @@ public class UltimaOnline {
     /// ClassicUO folders and the GameX home for each. Not a port of those trees.
     /// </summary>
     public static readonly string[] Map = [
-        "ClassicUO.Assets and ClassicUO.IO -> stay in GameX.Origin formats (already the resource parsers). Do not re-port them here.",
+        "ClassicUO.Assets and ClassicUO.IO -> stay in GameX.EA formats (already the resource parsers). Do not re-port them here.",
         "ClassicUO.Client Game/ scenes and UI -> GameX.Origin.UO. LoginScene builds LoginBackground and LoginGump. Login gump art is handed to the host. Text, music, and the socket are not in yet.",
         "ClassicUO.Renderer -> GameX.Engine.Mg, later.",
         "ClassicUO.Utility -> only if a later slice needs a specific helper; not copied now.",

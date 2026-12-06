@@ -3,7 +3,7 @@ using System.Buffers.Binary;
 using System.IO;
 using System.Linq;
 
-namespace GameX.Origin.Formats.UO;
+namespace GameX.EA.Formats.UO;
 
 #region ClientVersion
 

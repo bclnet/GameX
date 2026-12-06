@@ -11,7 +11,7 @@
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.Origin.OriginArchive, GameX.EA"
+      "archiveType": "GameX.EA.OriginArchive, GameX.EA"
     },
     "CoC": {
       "name": "Caverns of Callisto",
@@ -308,7 +308,7 @@
       "date": "1994-01-01"
     },
     "U8": {
-      "gameType": "GameX.Origin.U8Game, GameX.EA",
+      "gameType": "GameX.EA.U8Game, GameX.EA",
       "name": "Pagan: Ultima VIII",
       "url": "https://en.wikipedia.org/wiki/Ultima_VIII:_Pagan",
       "dnl": "https://www.gog.com/en/game/ultima_8_gold_edition",
@@ -445,8 +445,8 @@
       "date": "1997-01-01"
     },
     "UO": {
-      "gameType": "GameX.Origin.UOGame, GameX.EA",
-      "clientType": "GameX.Origin.Clients.UO.UOGameClient, GameX.EA",
+      "gameType": "GameX.EA.UOGame, GameX.EA",
+      "clientType": "GameX.EA.Clients.UO.UOGameClient, GameX.EA",
       "name": "Ultima Online",
       "url": "https://en.wikipedia.org/wiki/Ultima_Online",
       "dnl": "https://uo.com/client-download/",
@@ -558,7 +558,7 @@
       }
     },
     "U9": {
-      "gameType": "GameX.Origin.U9Game, GameX.EA",
+      "gameType": "GameX.EA.U9Game, GameX.EA",
       "name": "Ultima IX: Ascension",
       "url": "https://en.wikipedia.org/wiki/Ultima_IX:_Ascension",
       "dnl": "https://www.gog.com/en/game/ultima_9_ascension",

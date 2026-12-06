@@ -1,6 +1,6 @@
 ﻿using GameX.Uncore.Formats;
-using GameX.Origin.Formats.U9;
-using GameX.Origin.Formats.UO;
+using GameX.EA.Formats.U9;
+using GameX.EA.Formats.UO;
 using GameX.Xbox.Formats;
 using System;
 using System.Collections.Generic;
@@ -9,7 +9,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 
-namespace GameX.Origin.Formats;
+namespace GameX.EA.Formats;
 
 #region Binary_U8
 

@@ -21,7 +21,7 @@
 // the sequence in its 0x22 confirmation. If a confirmation arrives for an unknown
 // sequence, the client triggers a resync (0x22 "bad step" path).
 
-using GameX.Origin.Formats.UO;
+using GameX.EA.Formats.UO;
 using GameX.Origin.Netcode.UO;
 
 namespace GameX.Origin.UO;

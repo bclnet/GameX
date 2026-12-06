@@ -1,6 +1,6 @@
 using System;
 
-namespace GameX.Origin.Clients.UO.Data;
+namespace GameX.EA.Clients.UO.Data;
 
 /// <summary>
 /// ClientFlags

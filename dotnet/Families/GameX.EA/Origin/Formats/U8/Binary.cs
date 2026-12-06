@@ -3,7 +3,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 
-namespace GameX.Origin.Formats.U8;
+namespace GameX.EA.Formats.U8;
 
 #region Binary_Shp
 

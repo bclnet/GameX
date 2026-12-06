@@ -1,6 +1,6 @@
 using OpenX;
 
-namespace GameX.Origin.Formats.UO.Network;
+namespace GameX.EA.Formats.UO.Network;
 
 class PacketsTable {
     readonly short[] _packetsTable = {

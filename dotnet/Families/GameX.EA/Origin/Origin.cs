@@ -1,7 +1,7 @@
 ﻿using GameX.Formats.IUnknown;
-using GameX.Origin.Clients.UO.Data;
-using GameX.Origin.Formats;
-using GameX.Origin.Formats.UO;
+using GameX.EA.Clients.UO.Data;
+using GameX.EA.Formats;
+using GameX.EA.Formats.UO;
 using GameX.Transforms;
 using OpenX;
 using System;
@@ -9,7 +9,7 @@ using System.IO;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace GameX.Origin;
+namespace GameX.EA;
 
 /// <summary>
 /// U8Game

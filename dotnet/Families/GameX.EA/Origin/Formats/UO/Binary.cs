@@ -1,4 +1,4 @@
-﻿using GameX.Origin.Structs.UO;
+﻿using GameX.EA.Structs.UO;
 using OpenX.Gfx;
 using System;
 using System.Collections.Generic;
@@ -9,9 +9,9 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
-using static GameX.Origin.Formats.Binary_UO;
+using static GameX.EA.Formats.Binary_UO;
 
-namespace GameX.Origin.Formats.UO;
+namespace GameX.EA.Formats.UO;
 
 #region Binary_Anim - TODO
 

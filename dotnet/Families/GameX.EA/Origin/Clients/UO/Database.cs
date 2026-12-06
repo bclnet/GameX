@@ -1,6 +1,6 @@
 using System;
 
-namespace GameX.Origin.Clients.UO;
+namespace GameX.EA.Clients.UO;
 
 public static class Database {
     public static Archive Archive = FamilyManager.GetFamily("Origin").GetArchive(new Uri("game:/#UO"));

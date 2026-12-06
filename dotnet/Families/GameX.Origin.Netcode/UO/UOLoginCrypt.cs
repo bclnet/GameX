@@ -1,4 +1,4 @@
-﻿using GameX.Origin.Formats.UO;
+﻿using GameX.EA.Formats.UO;
 using System;
 
 namespace GameX.Origin.Netcode.UO;

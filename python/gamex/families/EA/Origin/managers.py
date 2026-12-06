@@ -4,7 +4,7 @@ from openx.core.poly.system import changeRange, getExtrema
 from openx.gfx.gfx import GfxTerrainLayer
 from openx.sys.drawing import Color
 
-# Ultima Online land rules. Twin of GameX.Origin.UltimaCells.
+# Ultima Online land rules. Twin of GameX.EA.UltimaCells.
 class UltimaCells:
     side: int = 64
     textureRows: int = 64

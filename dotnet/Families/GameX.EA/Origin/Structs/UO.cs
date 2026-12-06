@@ -5,10 +5,10 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Numerics;
 using System.Text;
-using static GameX.Origin.Formats.UO.Binary_StringTable;
+using static GameX.EA.Formats.UO.Binary_StringTable;
 using static GameX.Util;
 
-namespace GameX.Origin.Structs.UO;
+namespace GameX.EA.Structs.UO;
 
 #region Direction
 

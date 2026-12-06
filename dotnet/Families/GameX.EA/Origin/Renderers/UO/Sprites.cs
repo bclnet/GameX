@@ -2,7 +2,7 @@ using GameX.Xbox.Formats;
 using GameX.Xbox.Formats.Xna;
 using System.Threading.Tasks;
 
-namespace GameX.Origin.Renderers.UO;
+namespace GameX.EA.Renderers.UO;
 
 public static class Fonts<Texture2D> {
     public static SpriteFont Regular;

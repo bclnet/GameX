@@ -1,6 +1,6 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
-using GameX.Origin.Formats.UO;
+using GameX.EA.Formats.UO;
 using System.Collections.Generic;
 
 namespace GameX.Origin.UO;

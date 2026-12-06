@@ -1,5 +1,5 @@
 ﻿using GameX;
-using GameX.Origin.Clients.UO;
+using GameX.EA.Clients.UO;
 using GameX.Origin.Netcode.UO;
 using GameX.Origin.UO;
 using Microsoft.Xna.Framework.Audio;
@@ -13,7 +13,7 @@ namespace GameX.Origin.Mg.UO;
 
 /// <summary>
 /// Plays a login song from the UO install Music folder through Song and MediaPlayer, then a changed
-/// sound or music index. Lives here because GameX.Origin and GameX.Origin.UO are netstandard2.1 and
+/// sound or music index. Lives here because GameX.EA and GameX.Origin.UO are netstandard2.1 and
 /// do not reference MonoGame. Not an OpenX type.
 /// </summary>
 public static class UoMusic {

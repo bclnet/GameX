@@ -1,11 +1,11 @@
-using GameX.Origin.Structs.UO;
+using GameX.EA.Structs.UO;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Numerics;
 using System.Threading.Tasks;
 
-namespace GameX.Origin.Formats.UO;
+namespace GameX.EA.Formats.UO;
 
 #region ServerBinary_BodyTable
 

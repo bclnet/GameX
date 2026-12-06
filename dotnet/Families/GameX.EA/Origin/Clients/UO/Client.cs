@@ -1,6 +1,6 @@
 ﻿using GameX;
-using GameX.Origin.Formats;
-using GameX.Origin.Formats.UO;
+using GameX.EA.Formats;
+using GameX.EA.Formats.UO;
 using GameX.Xbox;
 using OpenX.Client;
 using OpenX.Gfx;
@@ -11,7 +11,7 @@ using System.IO;
 using System.Reflection;
 using System.Threading.Tasks;
 
-namespace GameX.Origin.Clients.UO;
+namespace GameX.EA.Clients.UO;
 
 public class Assets(UOGame game) {
     bool Uop = game.Uop;

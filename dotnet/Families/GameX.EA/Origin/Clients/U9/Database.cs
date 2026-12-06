@@ -1,7 +1,7 @@
 using GameX.Uncore.Formats;
 using System;
 
-namespace GameX.Origin.Games.U9;
+namespace GameX.EA.Games.U9;
 
 public static class Database {
     public static Archive Archive;

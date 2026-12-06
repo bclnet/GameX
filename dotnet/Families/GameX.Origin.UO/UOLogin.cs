@@ -1,5 +1,6 @@
-﻿using GameX.Origin.Clients.UO;
-using GameX.Origin.Formats.UO;
+﻿using GameX.EA;
+using GameX.EA.Clients.UO;
+using GameX.EA.Formats.UO;
 using GameX.Origin.Netcode.UO;
 using OpenX;
 using OpenX.Client;

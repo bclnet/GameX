@@ -10,7 +10,7 @@ namespace GameX.Origin.Mg.UO;
 
 /// <summary>
 /// Uploads UO gump pixels to Texture2D and draws them with SpriteBatch. Lives here because
-/// GameX.Origin and GameX.Origin.UO are netstandard2.1 and do not reference MonoGame. Not an OpenX type.
+/// GameX.EA and GameX.Origin.UO are netstandard2.1 and do not reference MonoGame. Not an OpenX type.
 /// </summary>
 public sealed class UoGumpArt : IGumpArt {
     readonly GraphicsDevice _device;

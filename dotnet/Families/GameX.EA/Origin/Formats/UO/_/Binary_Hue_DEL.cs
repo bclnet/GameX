@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace GameX.Origin.Formats.UO {
+namespace GameX.EA.Formats.UO {
     public unsafe class Binary_Hue_DEL : IHaveMetaInfo {
         public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) => Task.FromResult((object)new Binary_Hue_DEL(r));
 

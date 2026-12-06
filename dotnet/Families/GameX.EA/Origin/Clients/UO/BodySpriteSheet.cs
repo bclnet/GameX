@@ -1,6 +1,6 @@
 ﻿using OpenX.Gfx;
 
-namespace GameX.Origin.Clients.UO;
+namespace GameX.EA.Clients.UO;
 
 /// <summary>
 /// One direction of a body, packed as RGBA8 cells. Frames come from Assets.TryBodyFrame.

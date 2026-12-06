@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace GameX.Origin.Formats.U8;
+namespace GameX.EA.Formats.U8;
 
 public unsafe class Texture : IHaveMetaInfo, ITexture {
     public readonly int Unknown;

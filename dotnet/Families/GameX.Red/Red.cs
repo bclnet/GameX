@@ -1,6 +1,7 @@
 ﻿using GameX.EA.Formats;
 using GameX.Formats.IUnknown;
 using GameX.Red.Formats;
+using GameX.Red.Formats.RedEngine;
 using GameX.Transforms;
 using GameX.Uncore;
 using System;

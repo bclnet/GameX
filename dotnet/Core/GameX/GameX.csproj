@@ -88,7 +88,6 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\DisneyFamily.json" Link="Specs\DisneyFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Monolith.Sample.json" Link="Specs\WBFamily+Monolith.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily.json" Link="Specs\NintendoFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily.Sample.json" Link="Specs\NintendoFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily+EPD.json" Link="Specs\NintendoFamily+EPD.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily+EPD.Sample.json" Link="Specs\NintendoFamily+EPD.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\NintendoFamily+Retro.json" Link="Specs\NintendoFamily+Retro.json" />
@@ -110,7 +109,6 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\RenderWareFamily.json" Link="Specs\RenderWareFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\RenderWareFamily.Sample.json" Link="Specs\RenderWareFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily.json" Link="Specs\UbisoftFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily.Sample.json" Link="Specs\UbisoftFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+1986-1999.json" Link="Specs\UbisoftFamily+1986-1999.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+1986-1999.Sample.json" Link="Specs\UbisoftFamily+1986-1999.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+2000-2009.json" Link="Specs\UbisoftFamily+2000-2009.json" />

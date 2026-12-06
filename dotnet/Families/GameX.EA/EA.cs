@@ -18,7 +18,7 @@ public class EAArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
     /// </summary>
     /// <param name="parent">The parent.</param>
     /// <param name="state">The state.</param>
-    public EAArchive(Archive parent, BinaryState state) : base(parent, state, Binary_Hpl.Current) {
+    public EAArchive(Archive parent, BinaryState state) : base(parent, state, null) {
         AssetFactoryFunc = AssetFactory;
     }
 

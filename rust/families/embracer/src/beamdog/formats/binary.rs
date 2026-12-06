@@ -3,7 +3,7 @@
 // PORT-STATUS: done
 //
 // Binary_Dat, Binary_Tar, Binary_Da2, Binary_Asar, and Binary_Mod are regions of this file.
-// Infinity Binary_Key lives in gamex-bioware. Binary_Bam, Binary_Pvrz, and Binary_Mos are regions of formats/infinity/binary.rs.
+// Infinity Binary_Key lives in gamex-bioware formats/infinity/binary.rs. Binary_Bam, Binary_Pvrz, and Binary_Mos are regions of formats/infinity/binary.rs.
 // Binary_Dat throws unless the magic is a zip
 // local header. MDK2 HD is ustar (`Binary_Tar`). Binary_Abc and Binary_XXX stay the unused stubs.
 

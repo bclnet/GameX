@@ -15,7 +15,9 @@ use gamex::meta::{extension, FileSource, Tag};
 use gamex_uncore::formats::binary::Binary_Zip;
 use gamex_uncore::uncore::UncoreArchive;
 use crate::bioware::formats::aurora::binary::Binary_Aurora;
-use crate::bioware::formats::binary::{Binary_Gff, Binary_Key, Binary_Myp};
+use crate::bioware::formats::binary::Binary_Gff;
+use crate::bioware::formats::hero::binary::Binary_Myp;
+use crate::bioware::formats::infinity::binary::Binary_Key;
 use crate::bioware::formats::wed::binary::Binary_Wed;
 
 pub fn register() {

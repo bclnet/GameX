@@ -4,86 +4,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text;
 using System.Threading.Tasks;
 
-namespace GameX.ZeniMax.Formats;
-
-#region Binary_Danae
-
-public unsafe class Binary_Danae : ArcBinary<Binary_Danae> {
-    public override Task Read(BinaryArchive source, BinaryReader r, object tag) {
-        #region Encryption
-
-        var key = (byte[])source.Game.Key; int keyLength = key.Length, keyIndex = 0;
-        int readInt32(ref byte* b, byte* end) {
-            if (b + 4 > end) throw new FormatException("truncated FAT");
-            var p = b;
-            *(p + 0) = (byte)(*(p + 0) ^ key[keyIndex++]); if (keyIndex >= keyLength) keyIndex = 0;
-            *(p + 1) = (byte)(*(p + 1) ^ key[keyIndex++]); if (keyIndex >= keyLength) keyIndex = 0;
-            *(p + 2) = (byte)(*(p + 2) ^ key[keyIndex++]); if (keyIndex >= keyLength) keyIndex = 0;
-            *(p + 3) = (byte)(*(p + 3) ^ key[keyIndex++]); if (keyIndex >= keyLength) keyIndex = 0;
-            b += 4;
-            return *(int*)p;
-        }
-        string readString(ref byte* b, byte* end) {
-            var p = b;
-            while (true) {
-                if (p >= end) throw new FormatException("truncated FAT");
-                *p = (byte)(*p ^ key[keyIndex++]); if (keyIndex >= keyLength) keyIndex = 0;
-                if (*p == 0) break;
-                p++;
-            }
-            var length = (int)(p - b);
-            var r = Encoding.ASCII.GetString(new ReadOnlySpan<byte>(b, length));
-            b = p + 1;
-            return r;
-        }
-
-        #endregion
-
-        var files = source.Files = [];
-
-        // move to fat table
-        r.Seek(r.ReadUInt32());
-        var fatSize = (int)r.ReadUInt32();
-        var fatBytes = r.ReadBytes(fatSize);
-
-        // while there are bytes
-        fixed (byte* _ = fatBytes) {
-            byte* c = _, end = _ + fatBytes.Length;
-            while (c < end) {
-                var dirPath = readString(ref c, end).Replace('\\', '/');
-                var numFiles = readInt32(ref c, end);
-                for (var i = 0; i < numFiles; i++) {
-                    // get file
-                    var file = new FileSource {
-                        Path = dirPath + readString(ref c, end).Replace('\\', '/'),
-                        Offset = readInt32(ref c, end),
-                        Compressed = readInt32(ref c, end),
-                        FileSize = readInt32(ref c, end),
-                        PackedSize = readInt32(ref c, end),
-                    };
-                    // special case
-                    if (file.Path.EndsWith(".ftl", StringComparison.OrdinalIgnoreCase)) file.Compressed = 1;
-                    else if (file.Compressed == 0) file.FileSize = file.PackedSize;
-                    // add file
-                    files.Add(file);
-                }
-            }
-        }
-        return Task.CompletedTask;
-    }
-
-    public override Task<Stream> ReadData(BinaryArchive source, BinaryReader r, FileSource file, object option = default) {
-        r.Seek(file.Offset);
-        return Task.FromResult((Stream)new MemoryStream((file.Compressed & 1) != 0
-            ? r.DecompressBlast((int)file.PackedSize, (int)file.FileSize)
-            : r.ReadBytes((int)file.PackedSize)));
-    }
-}
-
-#endregion
+namespace GameX.ZeniMax.Formats.Void;
 
 #region Binary_Void
 

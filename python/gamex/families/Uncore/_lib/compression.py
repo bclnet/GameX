@@ -327,8 +327,9 @@ def _XXTeaDecrypt(data: bytes, size: int) -> None:
 #region ZipFileX
 # see: https://github.com/python/cpython/tree/main/Lib/zipfile
 
-import zipfile_deflate64
-from zipfile_deflate64 import ZIP_DEFLATED64
+import inflate64
+import zipfile as _zipfile
+ZIP_DEFLATED64 = 9
 from zipfile import crc32, ZipInfo, ZipFile, _EndRecData, sizeCentralDir, structCentralDir, stringCentralDir, stringEndArchive, stringEndArchive64, sizeEndCentDir64, sizeEndCentDir64Locator, BadZipFile, _ECD_SIGNATURE, _ECD_DISK_NUMBER, _ECD_COMMENT, _ECD_SIZE, _ECD_OFFSET, _ECD_LOCATION, _CD_SIGNATURE, _CD_FILENAME_LENGTH, _CD_FLAG_BITS, _MASK_UTF_FILENAME, _CD_EXTRA_FIELD_LENGTH, _CD_COMMENT_LENGTH, _CD_LOCAL_HEADER_OFFSET, MAX_EXTRACT_VERSION, ZIP_MAX_COMMENT
 from zipfile import compressor_names, _SharedFile, sizeFileHeader, structFileHeader, stringFileHeader, ZipExtFile, _get_decompressor, _FH_SIGNATURE, _FH_FILENAME_LENGTH, _FH_EXTRA_FIELD_LENGTH, _FH_GENERAL_PURPOSE_FLAG_BITS, _MASK_ENCRYPTED, _MASK_COMPRESSED_PATCH, _MASK_STRONG_ENCRYPTION, ZIP_DEFLATED, ZIP_STORED, ZIP_BZIP2, ZIP_LZMA
 
@@ -340,6 +341,7 @@ ZIP_DEFLATE_AND_STREAMCIPHER = 12 # Deflate + stream cipher encryption on a per 
 ZIP_STORE_AND_STREAMCIPHER_KEYTABLE = 13 # Store + Timur's encryption technique on a per file basis
 ZIP_DEFLATE_AND_STREAMCIPHER_KEYTABLE = 14 # Deflate + Timur's encryption technique on a per file basis
 compressor_names[ZSTD93] = '93'
+compressor_names[ZIP_DEFLATED64] = 'deflate64'
 
 if minor >= 14: from zipfile import _handle_prepended_data
 else:
@@ -450,7 +452,19 @@ def _decodeExtraX(self, filename_crc):
 
         extra = extra[ln+4:]
 
+class Deflate64Decompressor:
+    def __init__(self): self._inflater = inflate64.Inflater()
+    @property
+    def eof(self): return self._inflater.eof
+    def decompress(self, data): return self._inflater.inflate(data)
+
+def _get_decompressor64(compress_type):
+    if compress_type == ZIP_DEFLATED64: return Deflate64Decompressor()
+    return _get_decompressor(compress_type)
+_zipfile._get_decompressor = _get_decompressor64
+
 def _get_decompressorX(compress_type, stream):
+    if compress_type == ZIP_DEFLATED64: return Deflate64Decompressor()
     if compress_type == ZSTD93:
         if stream and stream.shape[0] > 0: return ZStdWrapDecompressor() if _IsZstdStream(stream[0:4]) else NoneDecompressor()
         return ZStdWrapDecompressor()

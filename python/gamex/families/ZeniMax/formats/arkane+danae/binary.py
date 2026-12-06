@@ -4,7 +4,7 @@ from io import BytesIO
 from numpy import linalg, ndarray, array, zeros
 from quaternion import quaternion
 from openx.core import log, IWriteToStream, BinaryReader, unsafe
-from gamex import FileSource, MetaInfo, MetaContent, IHaveMetaInfo, DesSer
+from gamex import FileSource, ArcBinaryT, MetaInfo, MetaContent, IHaveMetaInfo, DesSer
 _eerie = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.eerieTypes")
 POLY, TLVERTEX, E_VERTEX, E_TEXTURE, E_POLY, E_FACE, PROGRESSIVE_DATA, E_SPRINGS, CLOTHESVERTEX, CLOTHES_DATA, COLLISION_SPHERE, E_GROUPLIST, E_ACTIONLIST, E_SELECTIONS, E_3DOBJ, E_FRAME, E_GROUP, E_ANIM, E_SAVE_PORTALS, E_PORTALS, EP_DATA, E_ROOM_DATA, E_SAVE_ROOM_DATA, E_PORTAL_DATA = (_eerie.POLY, _eerie.TLVERTEX, _eerie.E_VERTEX, _eerie.E_TEXTURE, _eerie.E_POLY, _eerie.E_FACE, _eerie.PROGRESSIVE_DATA, _eerie.E_SPRINGS, _eerie.CLOTHESVERTEX, _eerie.CLOTHES_DATA, _eerie.COLLISION_SPHERE, _eerie.E_GROUPLIST, _eerie.E_ACTIONLIST, _eerie.E_SELECTIONS, _eerie.E_3DOBJ, _eerie.E_FRAME, _eerie.E_GROUP, _eerie.E_ANIM, _eerie.E_SAVE_PORTALS, _eerie.E_PORTALS, _eerie.EP_DATA, _eerie.E_ROOM_DATA, _eerie.E_SAVE_ROOM_DATA, _eerie.E_PORTAL_DATA)
 from gamex.families.Uncore.formats.compression import decompressBlast
@@ -1173,3 +1173,77 @@ class Binary_Teo(IHaveMetaInfo):
         ]
 
 #endregion
+
+# Binary_Danae
+class Binary_Danae(ArcBinaryT):
+    # read
+    def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
+        key = source.game.key; keyLength = len(key); keyIndex = 0; fatBytes = None
+
+        # read int32 - tag::Binary_Danae.readInt32[]
+        def readInt32() -> int:
+            nonlocal b, keyIndex, fatBytes
+            p = b
+            fatBytes[p + 0] = fatBytes[p + 0] ^ key[keyIndex]; keyIndex += 1
+            if keyIndex >= keyLength: keyIndex = 0
+            fatBytes[p + 1] = fatBytes[p + 1] ^ key[keyIndex]; keyIndex += 1
+            if keyIndex >= keyLength: keyIndex = 0
+            fatBytes[p + 2] = fatBytes[p + 2] ^ key[keyIndex]; keyIndex += 1
+            if keyIndex >= keyLength: keyIndex = 0
+            fatBytes[p + 3] = fatBytes[p + 3] ^ key[keyIndex]; keyIndex += 1
+            if keyIndex >= keyLength: keyIndex = 0
+            b += 4
+            return int.from_bytes(fatBytes[p:p+4], 'little', signed=True)
+        # end::Binary_Danae.readInt32[]
+
+        # read string - tag::Binary_Danae.readString[]
+        def readString() -> str:
+            nonlocal b, keyIndex, fatBytes
+            p = b
+            while True:
+                fatBytes[p] = fatBytes[p] ^ key[keyIndex]; keyIndex += 1
+                if keyIndex >= keyLength: keyIndex = 0
+                if fatBytes[p] == 0: break
+                p += 1
+            length = p - b
+            r = fatBytes[b:p].decode('ascii', 'replace')
+            b = p + 1
+            return r
+        # end::Binary_Danae.readString[]
+
+        # tag::Binary_Danae.read[]
+        source.files = files = []
+
+        # move to fat table
+        r.seek(r.readUInt32())
+        fatSize = r.readUInt32()
+        fatBytes = bytearray(r.readBytes(fatSize)); b = 0
+
+        # deconstruct the fat table - while there are bytes
+        while b < fatSize:
+            dirPath = readString().replace('\\', '/')
+            numFiles = readInt32()
+            for _ in range(numFiles):
+                # get file
+                file = FileSource(
+                    path = dirPath + readString().replace('\\', '/'),
+                    offset = readInt32(),
+                    compressed = readInt32(),
+                    fileSize = readInt32(),
+                    packedSize = readInt32())
+                # special case
+                if file.path[-4:].lower().endswith('.ftl'): file.compressed = 1
+                elif file.compressed == 0: file.fileSize = file.packedSize
+                # add file
+                files.append(file)
+        # end::Binary_Danae.read[]
+
+    # readData
+    def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None) -> BytesIO:
+        # tag::Binary_Danae.readData[]
+        r.seek(file.offset)
+        return BytesIO(
+            decompressBlast(r, file.packedSize, file.fileSize) if (file.compressed & 1) != 0 else \
+            r.readBytes(file.packedSize))
+        # end::Binary_Danae.readData[]
+

@@ -1,1 +1,2 @@
 // Void
+pub mod binary;

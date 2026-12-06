@@ -24,7 +24,7 @@ use gamex::binary::{newArchive, ArcBinary, Archive, AssetFactory, BinaryArchive,
 use gamex::family::{registerType, ArchiveFactory, FamilyGame};
 use gamex::meta::{extension, FileSource, Tag};
 use gamex_bioware::formats::aurora::binary::Binary_Aurora;
-use gamex_bioware::formats::binary::Binary_Key;
+use gamex_bioware::formats::infinity::binary::Binary_Key;
 use gamex_bioware::formats::wed::binary::Binary_Wed;
 use gamex_epic::epic::EpicArchive;
 use gamex_epic::formats::binary::Binary_Pck;

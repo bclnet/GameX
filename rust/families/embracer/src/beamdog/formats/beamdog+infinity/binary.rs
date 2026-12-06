@@ -939,7 +939,7 @@ mod bamTests {
 #[cfg(test)]
 mod pvrzMosTests {
     use super::*;
-    use gamex_bioware::formats::binary::Binary_Key;
+    use gamex_bioware::formats::infinity::binary::Binary_Key;
     use gamex::binary::{getResult, newArchive, BinaryArchive, BinaryState};
     use gamex::family::{createFileSystem, FamilyGame, SystemPath};
     use std::io::Read;

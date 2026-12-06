@@ -19,13 +19,14 @@
 
 use std::fmt;
 use std::io::{self, Cursor, Error, ErrorKind, Read, Seek, SeekFrom, Write};
-use std::sync::Arc;
+use std::sync::{Arc, LazyLock};
 
 use glam::{I16Vec3, IVec3, Quat, U16Vec3, Vec2, Vec3};
 
-use gamex::binary::{Archive, Stream, Task};
+use gamex::binary::{Archive, ArcBinary, BinaryArchive, Stream, Task};
 use gamex::meta::{FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager, Tag};
 use gamex_uncore::formats::compression::Compression;
+use openx_vfx::vfx::VfsRead;
 use openx_poly::io::i_stream::IWriteToStream;
 use openx_poly::prelude::*;
 use openx_poly::system::unsafe_x::FixedAStringScan;
@@ -1712,3 +1713,98 @@ mod tests {
         assert!(empty.Anim.VoidGroups.is_empty());
     }
 }
+
+// `Binary_Danae` moved here from `formats/binary.rs`.
+
+fn reader<'a>(r: Option<&'a mut dyn VfsRead>) -> io::Result<&'a mut dyn VfsRead> { r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "r")) }
+
+// #region Binary_Danae
+
+pub struct Binary_Danae;
+
+impl Binary_Danae {
+    pub fn current() -> Arc<dyn ArcBinary> {
+        static CURRENT: LazyLock<Arc<dyn ArcBinary>> = LazyLock::new(|| Arc::new(Binary_Danae));
+        CURRENT.clone()
+    }
+}
+
+impl ArcBinary for Binary_Danae {
+    fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, tag: &'a Tag) -> Task<'a, ()> {
+        Box::pin(async move {
+            let r = reader(r)?;
+
+            // #region Encryption
+
+            let key = source.base.game.key.asBytes().ok_or_else(|| Error::new(ErrorKind::InvalidData, "NullReferenceException: Key"))?;
+            let (keyLength, mut keyIndex) = (key.len(), 0usize);
+            fn readInt32(b: &mut usize, end: usize, fat: &mut [u8], key: &[u8], keyIndex: &mut usize) -> io::Result<i32> {
+                if *b + 4 > end { return Err(Error::new(ErrorKind::InvalidData, "truncated FAT")); }
+                let p = *b;
+                for i in 0..4 { fat[p + i] ^= key[*keyIndex]; *keyIndex += 1; if *keyIndex >= key.len() { *keyIndex = 0; } }
+                *b += 4;
+                Ok(i32::from_le_bytes(fat[p..p + 4].try_into().unwrap()))
+            }
+            fn readString(b: &mut usize, end: usize, fat: &mut [u8], key: &[u8], keyIndex: &mut usize) -> io::Result<String> {
+                let mut p = *b;
+                loop {
+                    if p >= end { return Err(Error::new(ErrorKind::InvalidData, "truncated FAT")); }
+                    fat[p] ^= key[*keyIndex]; *keyIndex += 1; if *keyIndex >= key.len() { *keyIndex = 0; }
+                    if fat[p] == 0 { break; }
+                    p += 1;
+                }
+                let r: String = fat[*b..p].iter().map(|&c| if c < 0x80 { c as char } else { '?' }).collect();
+                *b = p + 1;
+                Ok(r)
+            }
+
+            // #endregion
+
+            let mut files = Vec::new();
+
+            // move to fat table
+            let offset = r.readUInt32()?;
+            r.seek(SeekFrom::Start(offset as u64))?;
+            let fatSize = r.readUInt32()? as usize;
+            let mut fatBytes = r.readBytes(fatSize)?;
+
+            // while there are bytes
+            let (mut c, end) = (0usize, fatBytes.len());
+            while c < end {
+                let dirPath = readString(&mut c, end, &mut fatBytes, key, &mut keyIndex)?.replace('\\', "/");
+                let numFiles = readInt32(&mut c, end, &mut fatBytes, key, &mut keyIndex)?;
+                for _ in 0..numFiles {
+                    // get file
+                    let mut file = FileSource {
+                        path: dirPath.clone() + &readString(&mut c, end, &mut fatBytes, key, &mut keyIndex)?.replace('\\', "/"),
+                        offset: readInt32(&mut c, end, &mut fatBytes, key, &mut keyIndex)? as i64,
+                        compressed: readInt32(&mut c, end, &mut fatBytes, key, &mut keyIndex)?,
+                        fileSize: readInt32(&mut c, end, &mut fatBytes, key, &mut keyIndex)? as i64,
+                        packedSize: readInt32(&mut c, end, &mut fatBytes, key, &mut keyIndex)? as i64,
+                        ..Default::default()
+                    };
+                    // special case
+                    if file.path.to_lowercase().ends_with(".ftl") { file.compressed = 1; }
+                    else if file.compressed == 0 { file.fileSize = file.packedSize; }
+                    // add file
+                    files.push(Arc::new(file));
+                }
+            }
+            source.setFiles(Some(files));
+            Ok(())
+        })
+    }
+
+    fn readData<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, option: &'a Tag) -> Task<'a, Option<Stream>> {
+        Box::pin(async move {
+            let r = reader(r)?;
+            r.seek(SeekFrom::Start(file.offset as u64))?;
+            Ok(Some(Box::new(Cursor::new(if (file.compressed & 1) != 0
+                { r.decompressBlast(file.packedSize as i32, file.fileSize as i32)? }
+                else { r.readBytes(file.packedSize as usize)? })) as Stream))
+        })
+    }
+}
+
+// #endregion
+

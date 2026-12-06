@@ -30,28 +30,28 @@
 
   <ItemGroup>
     <Reference Include="UnityEngine">
-      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b6\Editor\Data\Managed\UnityEngine\UnityEngine.dll</HintPath>
+      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b11\Editor\Data\Managed\UnityEngine\UnityEngine.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b6\Editor\Data\Managed\UnityEngine\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b11\Editor\Data\Managed\UnityEngine\UnityEngine.CoreModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.ScriptingModule">
-      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b6\Editor\Data\Managed\UnityEngine\UnityEngine.ScriptingModule.dll</HintPath>
+      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b11\Editor\Data\Managed\UnityEngine\UnityEngine.ScriptingModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.PhysicsModule">
-      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b6\Editor\Data\Managed\UnityEngine\UnityEngine.PhysicsModule.dll</HintPath>
+      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b11\Editor\Data\Managed\UnityEngine\UnityEngine.PhysicsModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.UIElementsModule">
-      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b6\Editor\Data\Managed\UnityEngine\UnityEngine.UIElementsModule.dll</HintPath>
+      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b11\Editor\Data\Managed\UnityEngine\UnityEngine.UIElementsModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.ManagedKernelModule">
-      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b6\Editor\Data\Managed\UnityEngine\UnityEngine.ManagedKernelModule.dll</HintPath>
+      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b11\Editor\Data\Managed\UnityEngine\UnityEngine.ManagedKernelModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.GridModule">
-      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b6\Editor\Data\Managed\UnityEngine\UnityEngine.GridModule.dll</HintPath>
+      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b11\Editor\Data\Managed\UnityEngine\UnityEngine.GridModule.dll</HintPath>
     </Reference>
     <Reference Include="UnityEngine.TilemapModule">
-      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b6\Editor\Data\Managed\UnityEngine\UnityEngine.TilemapModule.dll</HintPath>
+      <HintPath>$(ProgramFiles)\Unity\Hub\Editor\6000.7.0b11\Editor\Data\Managed\UnityEngine\UnityEngine.TilemapModule.dll</HintPath>
     </Reference>
   </ItemGroup>
 

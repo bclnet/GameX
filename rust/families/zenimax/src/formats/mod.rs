@@ -1,5 +1,4 @@
-// Formats. Arkane's Binary_Danae and Binary_Void stay in binary.
-pub mod binary;
+// Formats. Arkane's Binary_Danae is in danae and Binary_Void is in void.
 #[path = "id+idtech/mod.rs"]
 pub mod idtech;
 #[path = "arkane+danae/mod.rs"]

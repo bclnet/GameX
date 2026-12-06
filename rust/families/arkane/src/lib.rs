@@ -13,7 +13,8 @@ pub mod engines {
 }
 pub mod formats {
     pub mod binary {
-        pub use gamex_zenimax::formats::binary::*;
+        pub use gamex_zenimax::formats::danae::binary::Binary_Danae;
+        pub use gamex_zenimax::formats::void::binary::Binary_Void;
     }
     pub mod danae {
         pub mod binary {

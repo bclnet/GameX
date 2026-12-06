@@ -55,7 +55,9 @@ from openx.core import _pathExtension
 from gamex import Archive, BinaryArchive
 _danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.binary")
 Binary_Ftl, Binary_Fts, Binary_Tea, Binary_Cin, Binary_Flt, Binary_Teo = (_danae.Binary_Ftl, _danae.Binary_Fts, _danae.Binary_Tea, _danae.Binary_Cin, _danae.Binary_Flt, _danae.Binary_Teo)
-from gamex.families.ZeniMax.formats.binary import Binary_Danae, Binary_Void
+Binary_Danae = _danae.Binary_Danae
+_void = importlib.import_module("gamex.families.ZeniMax.formats.arkane+void.binary")
+Binary_Void = _void.Binary_Void
 from gamex.families.Valve.formats.binary import Binary_Vpk
 from gamex.families.Uncore.formats.binary import Binary_Txt
 from gamex.families.GameX_Valve import ValveArchive

@@ -33,8 +33,8 @@ use gamex_uncore::formats::binary::Binary_Txt;
 use gamex_uncore::uncore::UncoreArchive;
 use gamex_valve::formats::binary::Binary_Vpk;
 use gamex_valve::valve::ValveArchive;
-use crate::formats::binary::{Binary_Danae, Binary_Void};
-use crate::formats::danae::binary::{Binary_Cin, Binary_Flt, Binary_Ftl, Binary_Fts, Binary_Tea, Binary_Teo};
+use crate::formats::danae::binary::{Binary_Cin, Binary_Danae, Binary_Flt, Binary_Ftl, Binary_Fts, Binary_Tea, Binary_Teo};
+use crate::formats::void::binary::Binary_Void;
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.ZeniMax.ArkaneArchive, GameX.ZeniMax", |parent, state| Ok(ArkaneArchive::new(parent, state)? as Arc<dyn Archive>));

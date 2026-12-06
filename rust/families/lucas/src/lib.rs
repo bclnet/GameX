@@ -1,7 +1,4 @@
-//! `gamex-lucas` — 1:1 port of .NET project `GameX.Lucas`.
-//!
-//! Module layout mirrors the C# folder/file layout exactly so the two trees
-//! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
+//! Re-export. The Lucas sources live in `gamex-disney`.
 
-pub mod formats;
-pub mod lucas;
+pub use gamex_disney::lucas::formats;
+pub use gamex_disney::lucas::lucas;

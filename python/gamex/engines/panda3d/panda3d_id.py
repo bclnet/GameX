@@ -1,6 +1,6 @@
 import math, re
 from panda3d.core import AmbientLight, DirectionalLight, Geom, GeomNode, GeomTriangles, GeomVertexData, GeomVertexFormat, GeomVertexWriter
-from gamex.families.ID.engines.bspObjectBuilder import toGeometry
+from gamex.families.ZeniMax.engines.bspObjectBuilder import toGeometry
 
 # An H1 BSP kept as a Panda mesh. The shared mesh is Y-up, and Panda is Z-up.
 

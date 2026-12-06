@@ -1,7 +1,4 @@
-//! `gamex-fromsoftware` — 1:1 port of .NET project `GameX.FromSoftware`.
-//!
-//! Module layout mirrors the C# folder/file layout exactly so the two trees
-//! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
+//! Re-export. The FromSoftware sources live in `gamex-kadokawa`.
 
-pub mod from_software;
-pub mod formats;
+pub use gamex_kadokawa::fromsoftware::from_software;
+pub use gamex_kadokawa::fromsoftware::formats;

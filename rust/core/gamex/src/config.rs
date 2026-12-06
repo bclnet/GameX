@@ -1,11 +1,11 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: 82f6f7e659cca4fb
+// PORT-SHA: 1a12a09779c86570
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
 // opens with.
 //
-// The C# is a 40-branch `#if` / `#elif` chain over family names, with
+// The C# is a 39-branch `#if` / `#elif` chain over family names, with
 // `#define Embracer` at the top of the file choosing one. Every branch assigns the
 // same `static GlobalOption Option`.
 //
@@ -15,7 +15,7 @@
 // one. A lookup table with a default is the honest translation: the same data,
 // selectable without editing source.
 //
-// The 36 entries below were extracted from the C# by script, not
+// The 35 entries below were extracted from the C# by script, not
 // transcribed. First attempt got that wrong in a way worth recording: each
 // branch carries several **commented-out** `Game = "..."` alternatives, and a
 // regex over the raw block reads the last one, so `Arkane` came out as `RF`
@@ -58,15 +58,6 @@ pub const DefaultFamily: &str = "Embracer";
 
 /// Every `#if` branch, keyed by the family name the C# used as its symbol.
 pub static Options: &[(&str, GlobalOption)] = &[
-    ("ArcGames", GlobalOption {
-        engine: Some("GL"),
-        findKey: None,
-        family: Some("ArcGames"),
-        game: None,
-        edition: None,
-        forcePath: Some("sample:*"),
-        forceOpen: true,
-    }),
     ("Arkane", GlobalOption {
         engine: Some("GL"),
         findKey: None,
@@ -119,15 +110,6 @@ pub static Options: &[(&str, GlobalOption)] = &[
         game: Some("StarCitizen"),
         edition: None,
         forcePath: Some("sample:*"),
-        forceOpen: true,
-    }),
-    ("Cryptic", GlobalOption {
-        engine: Some("GL"),
-        findKey: None,
-        family: Some("Cryptic"),
-        game: Some("CO"),
-        edition: None,
-        forcePath: Some("sample:1"),
         forceOpen: true,
     }),
     ("Crytek", GlobalOption {
@@ -200,6 +182,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("GoldenArc", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("GoldenArc"),
+        game: Some("CO"),
+        edition: None,
+        forcePath: Some("sample:1"),
         forceOpen: true,
     }),
     ("HoYoverse", GlobalOption {
@@ -426,30 +417,30 @@ pub static Options: &[(&str, GlobalOption)] = &[
 /// Not executable configuration — it is the only place in the repository that
 /// maps a game id to a human name, so it is worth keeping.
 pub static Alternatives: &[(&str, &str, &str)] = &[
-    ("ArcGames", "PW:I", "Perfect World International [Perfect World]"),
-    ("ArcGames", "EtherSaga", "Ether Saga Online [Perfect World]"),
-    ("ArcGames", "JD", "Jade Dynasty [Perfect World]"),
-    ("ArcGames", "BotI", "Battle of the Immortals [Perfect World]"),
-    ("ArcGames", "ChiBi", "Heroes of Three Kingdoms [Perfect World]"),
-    ("ArcGames", "FSW", "Forsaken World [Perfect World]"),
-    ("ArcGames", "RH", "Rusty Hearts [Stairway Games]"),
-    ("ArcGames", "WotI", "War of the Immortals [Perfect World]"),
-    ("ArcGames", "BL:R", "Blacklight: Retribution [Zombie Studios]"),
-    ("ArcGames", "EK", "Elemental Kingdoms [Perfect World]"),
-    ("ArcGames", "Fortuna", "Fortuna [Perfect World]"),
-    ("ArcGames", "SWO", "Swordsman Online [Perfect World]"),
-    ("ArcGames", "Gigantic", "Gigantic [Motiga]"),
-    ("ArcGames", "LL", "Livelock [Tuque Games]"),
-    ("ArcGames", "Hob", "Hob [Runic Games]"),
-    ("ArcGames", "HAND", "Have a Nice Death [Magic Design Studios]"),
-    ("ArcGames", "UFO", "UFO: Unidentified Falling Objects [Andrew Morrish]"),
-    ("ArcGames", "Gigantic:RE", "Gigantic: Rampage Edition [Abstraction Games]"),
-    ("ArcGames", "HLB", "Hyper Light Breaker [Heart Machine]"),
-    ("ArcGames", "CnC", "Chip 'N Clawz vs. The Brainioids [Snapshot Games]"),
-    ("ArcGames", "Frosthaven", "Frosthaven [Snapshot Games]"),
-    ("ArcGames", "OotSS", "Order of the Sinking Star [Thekla, Inc.]"),
-    ("ArcGames", "LoMA", "Legend of Martial Arts [Perfect World]"),
-    ("ArcGames", "AoH", "Arena of Heroes [Perfect World]"),
+    ("GoldenArc", "PW:I", "Perfect World International [Perfect World]"),
+    ("GoldenArc", "EtherSaga", "Ether Saga Online [Perfect World]"),
+    ("GoldenArc", "JD", "Jade Dynasty [Perfect World]"),
+    ("GoldenArc", "BotI", "Battle of the Immortals [Perfect World]"),
+    ("GoldenArc", "ChiBi", "Heroes of Three Kingdoms [Perfect World]"),
+    ("GoldenArc", "FSW", "Forsaken World [Perfect World]"),
+    ("GoldenArc", "RH", "Rusty Hearts [Stairway Games]"),
+    ("GoldenArc", "WotI", "War of the Immortals [Perfect World]"),
+    ("GoldenArc", "BL:R", "Blacklight: Retribution [Zombie Studios]"),
+    ("GoldenArc", "EK", "Elemental Kingdoms [Perfect World]"),
+    ("GoldenArc", "Fortuna", "Fortuna [Perfect World]"),
+    ("GoldenArc", "SWO", "Swordsman Online [Perfect World]"),
+    ("GoldenArc", "Gigantic", "Gigantic [Motiga]"),
+    ("GoldenArc", "LL", "Livelock [Tuque Games]"),
+    ("GoldenArc", "Hob", "Hob [Runic Games]"),
+    ("GoldenArc", "HAND", "Have a Nice Death [Magic Design Studios]"),
+    ("GoldenArc", "UFO", "UFO: Unidentified Falling Objects [Andrew Morrish]"),
+    ("GoldenArc", "Gigantic:RE", "Gigantic: Rampage Edition [Abstraction Games]"),
+    ("GoldenArc", "HLB", "Hyper Light Breaker [Heart Machine]"),
+    ("GoldenArc", "CnC", "Chip 'N Clawz vs. The Brainioids [Snapshot Games]"),
+    ("GoldenArc", "Frosthaven", "Frosthaven [Snapshot Games]"),
+    ("GoldenArc", "OotSS", "Order of the Sinking Star [Thekla, Inc.]"),
+    ("GoldenArc", "LoMA", "Legend of Martial Arts [Perfect World]"),
+    ("GoldenArc", "AoH", "Arena of Heroes [Perfect World]"),
     ("Arkane", "DOM", "Dark Messiah of Might and Magic [source]"),
     ("Arkane", "D", "Dishonored [unreal]"),
     ("Arkane", "D2", "Dishonored 2"),
@@ -608,8 +599,8 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Sega", "AlienIsolation2", "Alien: Isolation 2"),
     ("Sega", "TotalWarWarhammer40000", "Total War: Warhammer 40,000"),
     ("Sega", "Hyenas", "Hyenas"),
-    ("Cryptic", "STO", "Star Trek Online [open, read]"),
-    ("Cryptic", "NVW", "Neverwinter [open, read]"),
+    ("GoldenArc", "STO", "Star Trek Online [open, read]"),
+    ("GoldenArc", "NVW", "Neverwinter [open, read]"),
     ("Embracer", "CnB", "Crash 'n Burn"),
     ("Embracer", "TE", "Total Eclipse"),
     ("Embracer", "OWI", "Off-World Interceptor"),
@@ -1231,7 +1222,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
 ];
 
 /// C# `FamilyManager.FamilyIds`.
-pub static FamilyIds: &[&str] = &["Activision", "ArcGames", "Bohemia", "Capcom", "Cig", "Cryptic", "Crytek", "Disney", "EA", "Embracer", "Epic", "Frictional", "Frontier", "Gamebryo", "HoYoverse", "Interplay", "IO", "Kadokawa", "Larian", "Nacon", "Nintendo", "Paradox", "Red", "Remedy", "RenderWare", "Sega", "Sony", "TakeTwo", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WB", "Xbox", "ZeniMax"];
+pub static FamilyIds: &[&str] = &["Activision", "Bohemia", "Capcom", "Cig", "Crytek", "Disney", "EA", "Embracer", "Epic", "Frictional", "Frontier", "Gamebryo", "GoldenArc", "HoYoverse", "Interplay", "IO", "Kadokawa", "Larian", "Nacon", "Nintendo", "Paradox", "Red", "Remedy", "RenderWare", "Sega", "Sony", "TakeTwo", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WB", "Xbox", "ZeniMax"];
 
 /// C# `FamilyManager.Option` — the selected option.
 pub fn option() -> GlobalOption {
@@ -1270,7 +1261,7 @@ mod tests {
 
     #[test]
     fn everyBranchWasExtracted() {
-        assert_eq!(Options.len(), 40);
+        assert_eq!(Options.len(), 39);
     }
 
     #[test]

@@ -2,9 +2,9 @@ from __future__ import annotations
 import asyncio
 from openx.core import ISource, IHaveSource
 from openx.engines.mirage.gfx.mirage import MirageX
-from gamex.families.Arkane.formats.danae.binary import Binary_Ftl, Binary_Fts
-from gamex.families.ID.formats.binary import Binary_BspX
-from gamex.families.Bioware.formats.wed.binary import Binary_Wed
+from gamex.families.ZeniMax.formats.danae.binary import Binary_Ftl, Binary_Fts
+from gamex.families.ZeniMax.formats.idtech.binary import Binary_BspX
+from gamex.families.EA.Bioware.formats.wed.binary import Binary_Wed
 from gamex.engines.mirage.mirage_arkane import MirageFtlObjectBuilder, MirageFtsObjectBuilder
 from gamex.engines.mirage.mirage_id import MirageBspObjectBuilder
 from gamex.engines.mirage.mirage_bioware import MirageWedObjectBuilder

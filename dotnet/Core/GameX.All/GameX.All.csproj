@@ -19,7 +19,6 @@
     <ProjectReference Include="..\..\Families\GameX.Bohemia\GameX.Bohemia.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Capcom\GameX.Capcom.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Cig\GameX.Cig.csproj" />
-    <ProjectReference Include="..\..\Families\GameX.Cryptic\GameX.Cryptic.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Crytek\GameX.Crytek.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Disney\GameX.Disney.csproj" />
     <ProjectReference Include="..\..\Families\GameX.EA\GameX.EA.csproj" />
@@ -28,6 +27,7 @@
     <ProjectReference Include="..\..\Families\GameX.Frictional\GameX.Frictional.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Frontier\GameX.Frontier.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Gamebryo\GameX.Gamebryo.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.GoldenArc\GameX.GoldenArc.csproj" />
     <ProjectReference Include="..\..\Families\GameX.HoYoverse\GameX.HoYoverse.csproj" />
     <ProjectReference Include="..\..\Families\GameX.IO\GameX.IO.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Interplay\GameX.Interplay.csproj" />

@@ -1,6 +1,6 @@
-from gamex.families.Arkane.engines.ftlObjectBuilder import getTexturePaths as ftlGetTexturePaths, groupPositions, toGeometry as ftlToGeometry, toMaterialProp as ftlToMaterialProp
+from gamex.families.ZeniMax.engines.ftlObjectBuilder import getTexturePaths as ftlGetTexturePaths, groupPositions, toGeometry as ftlToGeometry, toMaterialProp as ftlToMaterialProp
 from gamex.engines.eginx.eginxObjectHolder import EginXObjectHolder
-from gamex.families.Arkane.engines.ftsObjectBuilder import getTexturePaths as ftsGetTexturePaths, scenePositions, toGeometry as ftsToGeometry, toMaterialProp as ftsToMaterialProp
+from gamex.families.ZeniMax.engines.ftsObjectBuilder import getTexturePaths as ftsGetTexturePaths, scenePositions, toGeometry as ftsToGeometry, toMaterialProp as ftsToMaterialProp
 
 # An FTL kept as the shared mesh. Danae is Y-up, so positions stay as stored.
 # materialManager may be null. Texture paths are not uploaded.

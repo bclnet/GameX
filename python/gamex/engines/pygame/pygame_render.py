@@ -2,9 +2,9 @@ from __future__ import annotations
 import os, asyncio
 from openx.core import ISource, IHaveSource
 from openx.engines.pygame.gfx import PygameX, TestTriRenderer, TextureRenderer, TestAnimRenderer
-from gamex.families.Arkane.formats.danae.binary import Binary_Ftl, Binary_Fts
+from gamex.families.ZeniMax.formats.danae.binary import Binary_Ftl, Binary_Fts
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
-from gamex.families.Bioware.formats.wed.binary import Binary_Wed
+from gamex.families.EA.Bioware.formats.wed.binary import Binary_Wed
 from gamex.engines.pygame.pygame_bioware import PygameWedObjectBuilder
 from gamex.engines.pygame.pygame_arkane import PygameFtlObjectBuilder
 from gamex.engines.pygame.pygame_arkane import PygameFtsObjectBuilder

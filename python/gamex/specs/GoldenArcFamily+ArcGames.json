@@ -1,0 +1,158 @@
+﻿{
+  "id": "GoldenArc+ArcGames",
+  "name": "Arc Games",
+  "studio": "Arc Games",
+  "description": "Arc Games published games. Formerly Perfect World Entertainment, then Gearbox Publishing San Francisco. Arc Games is a GoldenArc split. The sales are in history.",
+  "history": [
+    { "date": "2008", "event": "Founded as Perfect World Entertainment, the North American branch of Perfect World" },
+    { "date": "2011", "event": "Acquires Cryptic Studios from Atari, and acquires Runic Games" },
+    { "date": "2013", "event": "The Arc launcher launches. The 2024 name comes from it" },
+    { "date": "2021-12-21", "event": "Embracer agrees to acquire Perfect World Entertainment" },
+    { "date": "2022", "event": "Rebranded Gearbox Publishing San Francisco and merged into Gearbox Entertainment" },
+    { "date": "2024-03", "event": "Embracer sells Gearbox to Take-Two. This publisher stays with Embracer" },
+    { "date": "2024-04", "event": "Rebranded Arc Games" },
+    { "date": "2025-11-26", "event": "Embracer sells Arc Games and Cryptic Studios to Project Golden Arc for $30 million. Project Golden Arc is led by Arc Games management and financed by XD. The sale is accepted. The games stay GoldenArc+ArcGames" },
+    { "date": "2025-12", "event": "XD acquires the Torchlight IP from Arc Games for $37.18 million. Torchlight, Torchlight II, and Torchlight III are not in this list. Remnant publishing stayed with Embracer, at THQ Nordic. Fellowship stayed with Coffee Stain" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Arc_Games",
+  "games": {
+    "*": {
+      "archiveType": "GameX.ArcGames.ArcGamesArchive, GameX.GoldenArc"
+    },
+    "PW:I": {
+      "name": "Perfect World International",
+      "url": "https://en.wikipedia.org/wiki/Perfect_World_(video_game)",
+      "date": "2008-09",
+      "dev": "Perfect World"
+    },
+    "EtherSaga": {
+      "name": "Ether Saga Online",
+      "url": "https://en.wikipedia.org/wiki/Ether_Saga_Online",
+      "date": "2009-03",
+      "dev": "Perfect World"
+    },
+    "JD": {
+      "name": "Jade Dynasty",
+      "url": "https://en.wikipedia.org/wiki/Jade_Dynasty_(video_game)",
+      "date": "2009-06",
+      "dev": "Perfect World"
+    },
+    "BotI": {
+      "name": "Battle of the Immortals",
+      "url": "https://en.wikipedia.org/wiki/Battle_of_the_Immortals",
+      "date": "2010-05",
+      "dev": "Perfect World"
+    },
+    "ChiBi": {
+      "name": "Heroes of Three Kingdoms",
+      "url": "https://en.wikipedia.org/wiki/Chi_Bi_(video_game)",
+      "date": "2010-07",
+      "dev": "Perfect World"
+    },
+    "FSW": {
+      "name": "Forsaken World",
+      "url": "https://en.wikipedia.org/wiki/Forsaken_World",
+      "date": "2011-03",
+      "dev": "Perfect World"
+    },
+    "RH": {
+      "name": "Rusty Hearts",
+      "url": "https://en.wikipedia.org/wiki/Rusty_Hearts",
+      "date": "2011-09-20",
+      "dev": "Stairway Games"
+    },
+    "WotI": {
+      "name": "War of the Immortals",
+      "date": "2011-12",
+      "dev": "Perfect World"
+    },
+    "BL:R": {
+      "name": "Blacklight: Retribution",
+      "url": "https://en.wikipedia.org/wiki/Blacklight:_Retribution",
+      "date": "2012-04-03",
+      "dev": "Zombie Studios"
+    },
+    "EK": {
+      "name": "Elemental Kingdoms",
+      "date": "2013",
+      "dev": "Perfect World"
+    },
+    "Fortuna": {
+      "name": "Fortuna",
+      "date": "2013-07",
+      "dev": "Perfect World"
+    },
+    "SWO": {
+      "name": "Swordsman Online",
+      "url": "https://en.wikipedia.org/wiki/Swordsman_Online",
+      "date": "2014-07",
+      "dev": "Perfect World"
+    },
+    "Gigantic": {
+      "name": "Gigantic",
+      "url": "https://en.wikipedia.org/wiki/Gigantic_(video_game)",
+      "date": "2015",
+      "dev": "Motiga"
+    },
+    "LL": {
+      "name": "Livelock",
+      "url": "https://en.wikipedia.org/wiki/Livelock_(video_game)",
+      "date": "2016-08-30",
+      "dev": "Tuque Games"
+    },
+    "Hob": {
+      "name": "Hob",
+      "url": "https://en.wikipedia.org/wiki/Hob_(video_game)",
+      "date": "2017-09-26",
+      "dev": "Runic Games"
+    },
+    "HAND": {
+      "name": "Have a Nice Death",
+      "url": "https://en.wikipedia.org/wiki/Have_a_Nice_Death",
+      "date": "2023",
+      "dev": "Magic Design Studios"
+    },
+    "UFO": {
+      "name": "UFO: Unidentified Falling Objects",
+      "date": "2023",
+      "dev": "Andrew Morrish"
+    },
+    "Gigantic:RE": {
+      "name": "Gigantic: Rampage Edition",
+      "url": "https://en.wikipedia.org/wiki/Gigantic_(video_game)",
+      "date": "2024-04-09",
+      "dev": "Abstraction Games"
+    },
+    "HLB": {
+      "name": "Hyper Light Breaker",
+      "url": "https://en.wikipedia.org/wiki/Hyper_Light_Breaker",
+      "date": "2025",
+      "dev": "Heart Machine"
+    },
+    "CnC": {
+      "name": "Chip 'N Clawz vs. The Brainioids",
+      "date": "2025",
+      "dev": "Snapshot Games"
+    },
+    "Frosthaven": {
+      "name": "Frosthaven",
+      "url": "https://en.wikipedia.org/wiki/Frosthaven",
+      "date": "2025",
+      "dev": "Snapshot Games"
+    },
+    "OotSS": {
+      "name": "Order of the Sinking Star",
+      "url": "https://en.wikipedia.org/wiki/Order_of_the_Sinking_Star",
+      "date": "2026-10-08",
+      "dev": "Thekla, Inc."
+    },
+    "LoMA": {
+      "name": "Legend of Martial Arts",
+      "dev": "Perfect World"
+    },
+    "AoH": {
+      "name": "Arena of Heroes",
+      "dev": "Perfect World"
+    }
+  }
+}

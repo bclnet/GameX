@@ -1,4 +1,4 @@
-from gamex.families.Bioware.engines.wedObjectBuilder import getTexturePaths, toGeometry, toMaterialProp
+from gamex.families.EA.Bioware.engines.wedObjectBuilder import getTexturePaths, toGeometry, toMaterialProp
 
 
 class Panda3dObject:

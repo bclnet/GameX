@@ -1,4 +1,4 @@
-from gamex.families.ID.engines.bspObjectBuilder import getTexturePaths, toGeometry, toMaterialProp
+from gamex.families.ZeniMax.engines.bspObjectBuilder import getTexturePaths, toGeometry, toMaterialProp
 from openx.engines.mirage.gfx.mirage import levelNode
 
 class MirageBspObjectBuilder:

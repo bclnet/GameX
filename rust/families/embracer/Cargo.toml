@@ -1,0 +1,20 @@
+[package]
+name = "gamex-embracer"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+gamex = { path = "../../core/gamex" }
+gamex-bioware = { path = "../../families/bioware" }
+gamex-crytek = { path = "../../families/crytek" }
+gamex-epic = { path = "../../families/epic" }
+gamex-uncore = { path = "../../families/uncore" }
+openx-gfx = { path = "../../../OpenX/rust/gfx/gfx" }
+openx-vfx = { path = "../../../OpenX/rust/vfx/vfx" }
+glam = { workspace = true }
+serde_json = { version = "1", features = ["preserve_order"] }

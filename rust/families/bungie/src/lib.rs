@@ -1,6 +1,3 @@
-//! `gamex-bungie` — 1:1 port of .NET project `GameX.Bungie`.
-//!
-//! Module layout mirrors the C# folder/file layout exactly so the two trees
-//! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
+//! Re-export. The Bungie sources live in `gamex-sony`.
 
-pub mod bungie;
+pub use gamex_sony::bungie::bungie;

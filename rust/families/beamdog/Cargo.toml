@@ -9,11 +9,4 @@ license.workspace = true
 workspace = true
 
 [dependencies]
-gamex = { path = "../../core/gamex" }
-gamex-bioware = { path = "../../families/bioware" }
-gamex-epic = { path = "../../families/epic" }
-gamex-uncore = { path = "../../families/uncore" }
-openx-gfx = { path = "../../../OpenX/rust/gfx/gfx" }
-openx-vfx = { path = "../../../OpenX/rust/vfx/vfx" }
-glam = { workspace = true }
-serde_json = { version = "1", features = ["preserve_order"] }
+gamex-embracer = { path = "../embracer" }

@@ -4,10 +4,10 @@ from openx.engines.panda3d.gfx import Panda3dX, TestTriRenderer, TextureRenderer
 from gamex.engines.panda3d.panda3d_gamebryo import Panda3dNifObjectBuilder
 from gamex.engines.panda3d.panda3d_arkane import Panda3dFtlObjectBuilder
 from gamex.engines.panda3d.panda3d_arkane import Panda3dFtsObjectBuilder
-from gamex.families.Arkane.formats.danae.binary import Binary_Ftl, Binary_Fts
+from gamex.families.ZeniMax.formats.danae.binary import Binary_Ftl, Binary_Fts
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
-from gamex.families.Bioware.formats.wed.binary import Binary_Wed
-from gamex.families.ID.formats.binary import Binary_BspX
+from gamex.families.EA.Bioware.formats.wed.binary import Binary_Wed
+from gamex.families.ZeniMax.formats.idtech.binary import Binary_BspX
 from gamex.engines.panda3d.panda3d_bioware import Panda3dWedObjectBuilder
 from gamex.engines.panda3d.panda3d_id import Panda3dBspObjectBuilder
 

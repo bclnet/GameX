@@ -9,5 +9,4 @@ license.workspace = true
 workspace = true
 
 [dependencies]
-gamex = { path = "../../core/gamex" }
-gamex-uncore = { path = "../../families/uncore" }
+gamex-goldenarc = { path = "../goldenarc" }

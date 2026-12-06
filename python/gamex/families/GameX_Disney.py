@@ -1,1 +1,1 @@
-from gamex.families.GameX_Lucas import LucasArchive
+from gamex.families.Disney.Lucas import LucasArchive

@@ -1,11 +1,9 @@
-﻿//#define ArcGames
-//#define Arkane
+﻿//#define Arkane
 //#define Bethesda
 //#define Blizzard
 //#define Bohemia
 //#define Capcom
 //#define Cig
-//#define Cryptic
 //#define Crytek
 //#define Disney
 //#define EA
@@ -14,6 +12,7 @@
 //#define Frictional
 //#define Frontier
 //#define Gamebryo
+//#define GoldenArc
 //#define HoYoverse
 //#define ID
 //#define Interplay
@@ -55,38 +54,7 @@ public partial class FamilyManager {
         public bool ForceOpen;
     }
 
-#if ArcGames
-    public static GlobalOption Option = new() {
-        Engine = "GL",
-        ForceOpen = true,
-        ForcePath = "sample:*",
-        Family = "ArcGames",
-        //Game = "PW:I", // Perfect World International [Perfect World]
-        //Game = "EtherSaga", // Ether Saga Online [Perfect World]
-        //Game = "JD", // Jade Dynasty [Perfect World]
-        //Game = "BotI", // Battle of the Immortals [Perfect World]
-        //Game = "ChiBi", // Heroes of Three Kingdoms [Perfect World]
-        //Game = "FSW", // Forsaken World [Perfect World]
-        //Game = "RH", // Rusty Hearts [Stairway Games]
-        //Game = "WotI", // War of the Immortals [Perfect World]
-        //Game = "BL:R", // Blacklight: Retribution [Zombie Studios]
-        //Game = "EK", // Elemental Kingdoms [Perfect World]
-        //Game = "Fortuna", // Fortuna [Perfect World]
-        //Game = "SWO", // Swordsman Online [Perfect World]
-        //Game = "Gigantic", // Gigantic [Motiga]
-        //Game = "LL", // Livelock [Tuque Games]
-        //Game = "Hob", // Hob [Runic Games]
-        //Game = "HAND", // Have a Nice Death [Magic Design Studios]
-        //Game = "UFO", // UFO: Unidentified Falling Objects [Andrew Morrish]
-        //Game = "Gigantic:RE", // Gigantic: Rampage Edition [Abstraction Games]
-        //Game = "HLB", // Hyper Light Breaker [Heart Machine]
-        //Game = "CnC", // Chip 'N Clawz vs. The Brainioids [Snapshot Games]
-        //Game = "Frosthaven", // Frosthaven [Snapshot Games]
-        //Game = "OotSS", // Order of the Sinking Star [Thekla, Inc.]
-        //Game = "LoMA", // Legend of Martial Arts [Perfect World]
-        //Game = "AoH", // Arena of Heroes [Perfect World]
-    };
-#elif Arkane
+#if Arkane
     public static GlobalOption Option = new() {
         Engine = "VK",
         ForceOpen = true,
@@ -242,16 +210,6 @@ public partial class FamilyManager {
         ForcePath = "sample:*",
         Family = "Cig",
         Game = "StarCitizen", // Star Citizen
-    };
-#elif Cryptic
-    public static GlobalOption Option = new() {
-        Engine = "GL",
-        ForceOpen = true,
-        ForcePath = "sample:1",
-        Family = "Cryptic",
-        Game = "CO", // Champions Online [open, read]
-        //Game = "STO", // Star Trek Online [open, read]
-        //Game = "NVW", // Neverwinter [open, read]
     };
 #elif Crytek
     public static GlobalOption Option = new() {
@@ -650,6 +608,40 @@ public partial class FamilyManager {
         ForcePath = "sample:*",
         Family = "Gamebryo",
         Game = "XX"
+    };
+#elif GoldenArc
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:1",
+        Family = "GoldenArc",
+        //Game = "PW:I", // Perfect World International [Perfect World]
+        //Game = "EtherSaga", // Ether Saga Online [Perfect World]
+        //Game = "JD", // Jade Dynasty [Perfect World]
+        //Game = "BotI", // Battle of the Immortals [Perfect World]
+        //Game = "ChiBi", // Heroes of Three Kingdoms [Perfect World]
+        //Game = "FSW", // Forsaken World [Perfect World]
+        //Game = "RH", // Rusty Hearts [Stairway Games]
+        //Game = "WotI", // War of the Immortals [Perfect World]
+        //Game = "BL:R", // Blacklight: Retribution [Zombie Studios]
+        //Game = "EK", // Elemental Kingdoms [Perfect World]
+        //Game = "Fortuna", // Fortuna [Perfect World]
+        //Game = "SWO", // Swordsman Online [Perfect World]
+        //Game = "Gigantic", // Gigantic [Motiga]
+        //Game = "LL", // Livelock [Tuque Games]
+        //Game = "Hob", // Hob [Runic Games]
+        //Game = "HAND", // Have a Nice Death [Magic Design Studios]
+        //Game = "UFO", // UFO: Unidentified Falling Objects [Andrew Morrish]
+        //Game = "Gigantic:RE", // Gigantic: Rampage Edition [Abstraction Games]
+        //Game = "HLB", // Hyper Light Breaker [Heart Machine]
+        //Game = "CnC", // Chip 'N Clawz vs. The Brainioids [Snapshot Games]
+        //Game = "Frosthaven", // Frosthaven [Snapshot Games]
+        //Game = "OotSS", // Order of the Sinking Star [Thekla, Inc.]
+        //Game = "LoMA", // Legend of Martial Arts [Perfect World]
+        //Game = "AoH", // Arena of Heroes [Perfect World]
+        Game = "CO", // Champions Online [open, read]
+        //Game = "STO", // Star Trek Online [open, read]
+        //Game = "NVW", // Neverwinter [open, read]
     };
 #elif HoYoverse
     public static GlobalOption Option = new() {
@@ -1181,5 +1173,5 @@ public partial class FamilyManager {
 #else
     public static GlobalOption Option = new() { };
 #endif
-    static readonly string[] FamilyIds = ["Activision", "ArcGames", "Bohemia", "Capcom", "Cig", "Cryptic", "Crytek", "Disney", "EA", "Embracer", "Epic", "Frictional", "Frontier", "Gamebryo", "HoYoverse", "Interplay", "IO", "Kadokawa", "Larian", "Nacon", "Nintendo", "Paradox", "Red", "Remedy", "RenderWare", "Sega", "Sony", "TakeTwo", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WB", "Xbox", "ZeniMax"];
+    static readonly string[] FamilyIds = ["Activision", "Bohemia", "Capcom", "Cig", "Crytek", "Disney", "EA", "Embracer", "Epic", "Frictional", "Frontier", "Gamebryo", "GoldenArc", "HoYoverse", "Interplay", "IO", "Kadokawa", "Larian", "Nacon", "Nintendo", "Paradox", "Red", "Remedy", "RenderWare", "Sega", "Sony", "TakeTwo", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WB", "Xbox", "ZeniMax"];
 }

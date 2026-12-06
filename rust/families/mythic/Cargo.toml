@@ -9,7 +9,4 @@ license.workspace = true
 workspace = true
 
 [dependencies]
-gamex = { path = "../../core/gamex" }
-gamex-bioware = { path = "../../families/bioware" }
-gamex-gamebryo = { path = "../../families/gamebryo" }
-gamex-uncore = { path = "../../families/uncore" }
+gamex-ea = { path = "../ea" }

@@ -1,8 +1,3 @@
-//! `gamex-bullfrog` — 1:1 port of .NET project `GameX.Bullfrog`.
-//!
-//! Module layout mirrors the C# folder/file layout exactly so the two trees
-//! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
-
-pub mod bullfrog;
-pub mod formats;
-pub mod games;
+pub mod bullfrog { pub use gamex_ea::bullfrog::bullfrog::*; }
+pub use gamex_ea::bullfrog::formats;
+pub use gamex_ea::bullfrog::games;

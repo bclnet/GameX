@@ -3,11 +3,11 @@ import os
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
 from gamex.families.GameX_Uncore import UncoreArchive
-from gamex.families.GameX_Bioware import BiowareArchive
-from gamex.families.GameX_Bullfrog import BullfrogArchive, DKGame, DK2Game, P2Game, SGame
-from gamex.families.GameX_DICE import DICEArchive
-from gamex.families.GameX_Mythic import MythicArchive
-from gamex.families.GameX_Origin import OriginArchive, U8Game, U9Game, UOGame, UOGameClient
+from gamex.families.EA.Bioware import BiowareArchive
+from gamex.families.EA.Bullfrog import BullfrogArchive, DKGame, DK2Game, P2Game, SGame
+from gamex.families.EA.DICE import DICEArchive
+from gamex.families.EA.Mythic import MythicArchive
+from gamex.families.EA.Origin import OriginArchive, U8Game, U9Game, UOGame, UOGameClient
 
 # EAArchive
 class EAArchive(BinaryArchive):

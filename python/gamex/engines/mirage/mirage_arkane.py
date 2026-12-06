@@ -1,5 +1,5 @@
-from gamex.families.Arkane.engines.ftlObjectBuilder import getTexturePaths as ftlPaths, groupPositions, toGeometry as ftlGeometry, toMaterialProp as ftlMaterial
-from gamex.families.Arkane.engines.ftsObjectBuilder import getTexturePaths as ftsPaths, toGeometry as ftsGeometry, toMaterialProp as ftsMaterial
+from gamex.families.ZeniMax.engines.ftlObjectBuilder import getTexturePaths as ftlPaths, groupPositions, toGeometry as ftlGeometry, toMaterialProp as ftlMaterial
+from gamex.families.ZeniMax.engines.ftsObjectBuilder import getTexturePaths as ftsPaths, toGeometry as ftsGeometry, toMaterialProp as ftsMaterial
 from openx.engines.mirage.gfx.mirage import Node, levelNode
 
 async def _preload(source, manager, paths):

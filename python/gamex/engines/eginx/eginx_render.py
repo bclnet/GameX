@@ -2,9 +2,9 @@ from __future__ import annotations
 import os
 from openx.core import ISource, IHaveSource
 from openx.engines.eginx.gfx import EginX, TestTriRenderer
-from gamex.families.Arkane.formats.danae.binary import Binary_Ftl, Binary_Fts
+from gamex.families.ZeniMax.formats.danae.binary import Binary_Ftl, Binary_Fts
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
-from gamex.families.Bioware.formats.wed.binary import Binary_Wed
+from gamex.families.EA.Bioware.formats.wed.binary import Binary_Wed
 from gamex.engines.eginx.eginx_bioware import EginXWedObjectBuilder
 from gamex.engines.eginx.eginx_arkane import EginXFtlObjectBuilder
 from gamex.engines.eginx.eginx_arkane import EginXFtsObjectBuilder

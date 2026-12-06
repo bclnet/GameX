@@ -1,1 +1,1 @@
-from gamex.families.GameX_Black import BlackArchive
+from gamex.families.Interplay.Black import BlackArchive

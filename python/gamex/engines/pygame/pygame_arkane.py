@@ -1,9 +1,9 @@
 from openx.core import ISource
 from openx.gfx.gfx import MaterialManager
-from gamex.families.Arkane.formats.danae.binary import Binary_Ftl
-from gamex.families.Arkane.engines.ftlObjectBuilder import getTexturePaths as ftlGetTexturePaths, groupPositions, toGeometry as ftlToGeometry, toMaterialProp as ftlToMaterialProp
-from gamex.families.Arkane.formats.danae.binary import Binary_Fts
-from gamex.families.Arkane.engines.ftsObjectBuilder import getTexturePaths as ftsGetTexturePaths, scenePositions, toGeometry as ftsToGeometry, toMaterialProp as ftsToMaterialProp
+from gamex.families.ZeniMax.formats.danae.binary import Binary_Ftl
+from gamex.families.ZeniMax.engines.ftlObjectBuilder import getTexturePaths as ftlGetTexturePaths, groupPositions, toGeometry as ftlToGeometry, toMaterialProp as ftlToMaterialProp
+from gamex.families.ZeniMax.formats.danae.binary import Binary_Fts
+from gamex.families.ZeniMax.engines.ftsObjectBuilder import getTexturePaths as ftsGetTexturePaths, scenePositions, toGeometry as ftsToGeometry, toMaterialProp as ftsToMaterialProp
 
 # An FTL kept as the shared mesh. Danae is Y-up, so positions stay as stored.
 

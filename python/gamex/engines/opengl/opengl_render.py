@@ -5,9 +5,9 @@ from openx.engines.opengl.gfx import OpenGLX, TestTriRenderer, TextureRenderer, 
 from gamex.engines.opengl.opengl_arkane import OpenGLFtlObjectBuilder
 from gamex.engines.opengl.opengl_arkane import OpenGLFtsObjectBuilder
 from gamex.engines.opengl.opengl_gamebryo import OpenGLNifObjectBuilder
-from gamex.families.Arkane.formats.danae.binary import Binary_Ftl, Binary_Fts
+from gamex.families.ZeniMax.formats.danae.binary import Binary_Ftl, Binary_Fts
 from gamex.families.Gamebryo.formats.binary import Binary_Nif
-from gamex.families.Bioware.formats.wed.binary import Binary_Wed
+from gamex.families.EA.Bioware.formats.wed.binary import Binary_Wed
 from gamex.engines.opengl.opengl_bioware import OpenGLWedObjectBuilder
 
 OpenGLX.buildersByType['Binary_Ftl'] = OpenGLFtlObjectBuilder.buildObject

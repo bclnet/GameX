@@ -11,3 +11,10 @@ workspace = true
 [dependencies]
 gamex = { path = "../../core/gamex" }
 gamex-uncore = { path = "../../families/uncore" }
+gamex-gamebryo = { path = "../../families/gamebryo" }
+gamex-resource = { path = "../../core/resource" }
+gamex-xbox = { path = "../../families/xbox" }
+glam = { workspace = true }
+openx-gfx = { path = "../../../OpenX/rust/gfx/gfx" }
+openx-vfx = { path = "../../../OpenX/rust/vfx/vfx" }
+ruzstd = "=0.7.3"

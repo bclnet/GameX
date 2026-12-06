@@ -1,0 +1,17 @@
+﻿{
+  "id": "GoldenArc",
+  "name": "Project Golden Arc",
+  "studio": "Project Golden Arc",
+  "description": "Project Golden Arc studios. Each one is a GoldenArc+ split.",
+  "history": [
+    { "date": "2025-11-26", "event": "Embracer sells Arc Games and Cryptic Studios to Project Golden Arc for $30 million. Project Golden Arc is led by Arc Games management and financed by XD. The sale is accepted. The games stay GoldenArc+ArcGames and GoldenArc+Cryptic" }
+  ],
+  "samples": [
+    "GoldenArcFamily+ArcGames.Sample.json",
+    "GoldenArcFamily+Cryptic.Sample.json"
+  ],
+  "specs": [
+    "GoldenArcFamily+ArcGames.json",
+    "GoldenArcFamily+Cryptic.json"
+  ]
+}

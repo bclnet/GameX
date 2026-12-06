@@ -1,14 +1,12 @@
 __current__ = None
 __title__ = "gamex"
 __version__ = "0.0.1"
-# __current__ = "ArcGames"
 # __current__ = "Arkane"
 # __current__ = "Bethesda"
 # __current__ = "Blizzard"
 # __current__ = "Bohemia"
 # __current__ = "Capcom"
 # __current__ = "Cig"
-# __current__ = "Cryptic"
 # __current__ = "Crytek"
 # __current__ = "Disney"
 # __current__ = "EA"
@@ -17,6 +15,7 @@ __current__ = "Embracer"
 # __current__ = "Frictional"
 # __current__ = "Frontier"
 # __current__ = "Gamebryo"
+# __current__ = "GoldenArc"
 # __current__ = "HoYoverse"
 # __current__ = "ID"
 # __current__ = "Interplay"
@@ -53,37 +52,6 @@ class GlobalOption:
         self.ForceOpen = ForceOpen
 
 match __current__:
-    case 'ArcGames':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "ArcGames",
-            # Game = "PW:I", # Perfect World International [Perfect World]
-            # Game = "EtherSaga", # Ether Saga Online [Perfect World]
-            # Game = "JD", # Jade Dynasty [Perfect World]
-            # Game = "BotI", # Battle of the Immortals [Perfect World]
-            # Game = "ChiBi", # Heroes of Three Kingdoms [Perfect World]
-            # Game = "FSW", # Forsaken World [Perfect World]
-            # Game = "RH", # Rusty Hearts [Stairway Games]
-            # Game = "WotI", # War of the Immortals [Perfect World]
-            # Game = "BL:R", # Blacklight: Retribution [Zombie Studios]
-            # Game = "EK", # Elemental Kingdoms [Perfect World]
-            # Game = "Fortuna", # Fortuna [Perfect World]
-            # Game = "SWO", # Swordsman Online [Perfect World]
-            # Game = "Gigantic", # Gigantic [Motiga]
-            # Game = "LL", # Livelock [Tuque Games]
-            # Game = "Hob", # Hob [Runic Games]
-            # Game = "HAND", # Have a Nice Death [Magic Design Studios]
-            # Game = "UFO", # UFO: Unidentified Falling Objects [Andrew Morrish]
-            # Game = "Gigantic:RE", # Gigantic: Rampage Edition [Abstraction Games]
-            # Game = "HLB", # Hyper Light Breaker [Heart Machine]
-            # Game = "CnC", # Chip 'N Clawz vs. The Brainioids [Snapshot Games]
-            # Game = "Frosthaven", # Frosthaven [Snapshot Games]
-            # Game = "OotSS", # Order of the Sinking Star [Thekla, Inc.]
-            # Game = "LoMA", # Legend of Martial Arts [Perfect World]
-            # Game = "AoH", # Arena of Heroes [Perfect World]
-        )
     case 'Arkane':
         option = GlobalOption(
             Engine = "GL",
@@ -220,16 +188,6 @@ match __current__:
             ForcePath = "sample:*",
             Family = "Cig",
             Game = "StarCitizen", # Star Citizen
-        )
-    case 'Cryptic':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "Cryptic",
-            Game = "CO", # Champions Online [open, read]
-            # Game = "STO", # Star Trek Online [open, read]
-            # Game = "NVW", # Neverwinter [open, read]
         )
     case 'Crytek':
         option = GlobalOption(
@@ -627,6 +585,40 @@ match __current__:
             ForcePath = "sample:*",
             Family = "Gamebryo",
             Game = "XX"
+        )
+    case 'GoldenArc':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:1",
+            Family = "GoldenArc",
+            # Game = "PW:I", # Perfect World International [Perfect World]
+            # Game = "EtherSaga", # Ether Saga Online [Perfect World]
+            # Game = "JD", # Jade Dynasty [Perfect World]
+            # Game = "BotI", # Battle of the Immortals [Perfect World]
+            # Game = "ChiBi", # Heroes of Three Kingdoms [Perfect World]
+            # Game = "FSW", # Forsaken World [Perfect World]
+            # Game = "RH", # Rusty Hearts [Stairway Games]
+            # Game = "WotI", # War of the Immortals [Perfect World]
+            # Game = "BL:R", # Blacklight: Retribution [Zombie Studios]
+            # Game = "EK", # Elemental Kingdoms [Perfect World]
+            # Game = "Fortuna", # Fortuna [Perfect World]
+            # Game = "SWO", # Swordsman Online [Perfect World]
+            # Game = "Gigantic", # Gigantic [Motiga]
+            # Game = "LL", # Livelock [Tuque Games]
+            # Game = "Hob", # Hob [Runic Games]
+            # Game = "HAND", # Have a Nice Death [Magic Design Studios]
+            # Game = "UFO", # UFO: Unidentified Falling Objects [Andrew Morrish]
+            # Game = "Gigantic:RE", # Gigantic: Rampage Edition [Abstraction Games]
+            # Game = "HLB", # Hyper Light Breaker [Heart Machine]
+            # Game = "CnC", # Chip 'N Clawz vs. The Brainioids [Snapshot Games]
+            # Game = "Frosthaven", # Frosthaven [Snapshot Games]
+            # Game = "OotSS", # Order of the Sinking Star [Thekla, Inc.]
+            # Game = "LoMA", # Legend of Martial Arts [Perfect World]
+            # Game = "AoH", # Arena of Heroes [Perfect World]
+            Game = "CO", # Champions Online [open, read]
+            # Game = "STO", # Star Trek Online [open, read]
+            # Game = "NVW", # Neverwinter [open, read]
         )
     case 'HoYoverse':
         option = GlobalOption(
@@ -1144,4 +1136,4 @@ match __current__:
     case _:
         option = GlobalOption()
 
-familyIds = [ "Activision", "ArcGames", "Bohemia", "Capcom", "Cig", "Cryptic", "Crytek", "Disney", "EA", "Embracer", "Epic", "Frictional", "Frontier", "Gamebryo", "HoYoverse", "Interplay", "IO", "Kadokawa", "Larian", "Nacon", "Nintendo", "Paradox", "Red", "Remedy", "RenderWare", "Sega", "Sony", "TakeTwo", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WB", "Xbox", "ZeniMax" ]
+familyIds = [ "Activision", "Bohemia", "Capcom", "Cig", "Crytek", "Disney", "EA", "Embracer", "Epic", "Frictional", "Frontier", "Gamebryo", "GoldenArc", "HoYoverse", "Interplay", "IO", "Kadokawa", "Larian", "Nacon", "Nintendo", "Paradox", "Red", "Remedy", "RenderWare", "Sega", "Sony", "TakeTwo", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WB", "Xbox", "ZeniMax" ]

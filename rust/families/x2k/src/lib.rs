@@ -1,6 +1,5 @@
-//! `gamex-x2k` — 1:1 port of .NET project `GameX.X2K`.
-//!
-//! Module layout mirrors the C# folder/file layout exactly so the two trees
-//! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
+//! Re-export. The X2K sources live in `gamex-taketwo`.
 
-pub mod x2_k;
+pub mod x2_k {
+    pub use gamex_taketwo::x2k::x2_k::*;
+}

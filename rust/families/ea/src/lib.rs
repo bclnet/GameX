@@ -6,3 +6,9 @@
 pub mod ea;
 
 pub mod formats;
+
+pub mod bioware;
+pub mod bullfrog;
+pub mod dice;
+pub mod mythic;
+pub mod origin;

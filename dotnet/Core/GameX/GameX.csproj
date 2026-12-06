@@ -51,10 +51,11 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CigFamily.json" Link="Specs\CigFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CigFamily.Sample.json" Link="Specs\CigFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\SegaFamily+CreativeAssembly.Sample.json" Link="Specs\SegaFamily+CreativeAssembly.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\ArcGamesFamily.json" Link="Specs\ArcGamesFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\ArcGamesFamily.Sample.json" Link="Specs\ArcGamesFamily.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\CrypticFamily.json" Link="Specs\CrypticFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\CrypticFamily.Sample.json" Link="Specs\CrypticFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\GoldenArcFamily.json" Link="Specs\GoldenArcFamily.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\GoldenArcFamily+ArcGames.json" Link="Specs\GoldenArcFamily+ArcGames.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\GoldenArcFamily+ArcGames.Sample.json" Link="Specs\GoldenArcFamily+ArcGames.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\GoldenArcFamily+Cryptic.json" Link="Specs\GoldenArcFamily+Cryptic.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\GoldenArcFamily+Cryptic.Sample.json" Link="Specs\GoldenArcFamily+Cryptic.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CrytekFamily.json" Link="Specs\CrytekFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\CrytekFamily.Sample.json" Link="Specs\CrytekFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\NaconFamily+Cyanide.Sample.json" Link="Specs\NaconFamily+Cyanide.Sample.json" />

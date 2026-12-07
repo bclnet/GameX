@@ -219,6 +219,19 @@
     "name": "Capcom Arcade Hits Volume 2",
     "files": []
   },
+  "CAS": {
+    "name": "Capcom Arcade Stadium",
+    "files": [
+      {
+        "path": "_unknown/01b0b43beac40c00.pfb",
+        "type": "Unknown"
+      },
+      {
+        "path": "_unknown/fa6e19ba4922338a.pfb",
+        "type": "Unknown"
+      }
+    ]
+  },
   "Baseball:SGO": {
     "name": "Capcom Baseball - Suketto Gaijin Oo-Abare",
     "files": []
@@ -249,6 +262,10 @@
   },
   "Classics:MM": {
     "name": "Capcom Classics Mini-Mix",
+    "files": []
+  },
+  "Fighting:C": {
+    "name": "Capcom Fighting Collection",
     "files": []
   },
   "FightingEvolution": {

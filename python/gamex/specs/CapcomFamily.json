@@ -23,8 +23,7 @@
     "CapcomFamily+M.Sample.json",
     "CapcomFamily+N-R.Sample.json",
     "CapcomFamily+S.Sample.json",
-    "CapcomFamily+T-Z.Sample.json",
-    "CapcomFamily.Sample.json"
+    "CapcomFamily+T-Z.Sample.json"
   ],
   "specs": [
     "CapcomFamily+0-D.json",
@@ -47,19 +46,6 @@
   "games": {
     "*": {
       "archiveType": "GameX.Capcom.CapcomArchive, GameX.Capcom"
-    },
-    "RDR2": {
-      "name": "Red Dead Redemption 2",
-      "dnl": "https://store.steampowered.com/app/1174180",
-      "date": "Dec 5, 2019",
-      "files": {
-        "key": [
-          "Steam:1174180",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1174180",
-          "Local:Red Dead Redemption 2"
-        ],
-        "path": "main"
-      }
     }
   }
 }

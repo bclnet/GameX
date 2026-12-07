@@ -47,17 +47,17 @@ class Binary_P4k(ArcBinaryT):
                 packedSize = s.compress_size,
                 fileSize = s.file_size,
                 tag = s)
-        metadataPath = metadata.path.lower()
-        if metadataPath.endswith('.pak') or metadataPath.endswith('.socpak'): metadata.arc = SubArchiveP4k(source, arc, metadataPath, metadata.tag)
-        elif metadataPath.endswith('.dds') or metadataPath.endswith('.dds.a'): parentByPath[metadataPath] = metadata
-        elif len(metadataPath) > 8 and '.dds.' in metadataPath[-8:]:
-            parentPath = metadataPath[:(metadataPath.index('.dds') + 4)]
-            if metadataPath.endswith('a'): parentPath += '.a'
-            parts = partsByPath.get(parentPath)
-            if not parts: parts = {}; partsByPath[parentPath] = parts
-            parts[metadataPath] = metadata
-            continue
-        files.append(metadata)
+            metadataPath = metadata.path.lower()
+            if metadataPath.endswith('.pak') or metadataPath.endswith('.socpak'): metadata.arc = SubArchiveP4k(source, arc, metadataPath, metadata.tag)
+            elif metadataPath.endswith('.dds') or metadataPath.endswith('.dds.a'): parentByPath[metadataPath] = metadata
+            elif len(metadataPath) > 8 and '.dds.' in metadataPath[-8:]:
+                parentPath = metadataPath[:(metadataPath.index('.dds') + 4)]
+                if metadataPath.endswith('a'): parentPath += '.a'
+                parts = partsByPath.get(parentPath)
+                if not parts: parts = {}; partsByPath[parentPath] = parts
+                parts[metadataPath] = metadata
+                continue
+            files.append(metadata)
 
         # process links
         if len(partsByPath) > 0:

@@ -19,12 +19,20 @@
     "name": "Tech Romancer",
     "files": []
   },
+  "Disney:AC": {
+    "name": "The Disney Afternoon Collection",
+    "files": []
+  },
   "TGAA:A": {
     "name": "The Great Ace Attorney: Adventures",
     "files": []
   },
   "TGAA2:R": {
     "name": "The Great Ace Attorney 2: Resolve",
+    "files": []
+  },
+  "TGAA:C": {
+    "name": "The Great Ace Attorney Chronicles",
     "files": []
   },
   "TheKingofDragons": {
@@ -129,6 +137,10 @@
   },
   "UMVC3": {
     "name": "Ultimate Marvel vs. Capcom 3",
+    "files": []
+  },
+  "USF4": {
+    "name": "Ultra Street Fighter IV",
     "files": []
   },
   "UmbrellaCorps": {

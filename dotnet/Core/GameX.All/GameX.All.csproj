@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Families\GameX.Activision\GameX.Activision.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.ArcSystemWorks\GameX.ArcSystemWorks.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Asobo\GameX.Asobo.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Bohemia\GameX.Bohemia.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Capcom\GameX.Capcom.csproj" />
@@ -25,6 +26,7 @@
     <ProjectReference Include="..\..\Families\GameX.EA\GameX.EA.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Embracer\GameX.Embracer.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Epic\GameX.Epic.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Falcom\GameX.Falcom.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Frictional\GameX.Frictional.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Frontier\GameX.Frontier.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Gamebryo\GameX.Gamebryo.csproj" />
@@ -36,14 +38,19 @@
     <ProjectReference Include="..\..\Families\GameX.IntiCreates\GameX.IntiCreates.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Kadokawa\GameX.Kadokawa.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Larian\GameX.Larian.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Level5\GameX.Level5.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Marvelous\GameX.Marvelous.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Nacon\GameX.Nacon.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Nintendo\GameX.Nintendo.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.NipponIchi\GameX.NipponIchi.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Paradox\GameX.Paradox.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.PlatinumGames\GameX.PlatinumGames.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Red\GameX.Red.csproj" />
     <ProjectReference Include="..\..\Families\GameX.BandaiNamco\GameX.BandaiNamco.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Behaviour\GameX.Behaviour.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Bloober\GameX.Bloober.csproj" />
     <ProjectReference Include="..\..\Families\GameX.CoffeeStain\GameX.CoffeeStain.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.KoeiTecmo\GameX.KoeiTecmo.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Konami\GameX.Konami.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Krafton\GameX.Krafton.csproj" />
     <ProjectReference Include="..\..\Families\GameX.NCSoft\GameX.NCSoft.csproj" />
@@ -56,6 +63,7 @@
     <ProjectReference Include="..\..\Families\GameX.RenderWare\GameX.RenderWare.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Saber\GameX.Saber.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Sega\GameX.Sega.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.SNK\GameX.SNK.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Sony\GameX.Sony.csproj" />
     <ProjectReference Include="..\..\Families\GameX.TakeTwo\GameX.TakeTwo.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Team17\GameX.Team17.csproj" />

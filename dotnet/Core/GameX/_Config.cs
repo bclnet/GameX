@@ -762,6 +762,13 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "Indie",
+        // Indie+Drinkbox
+        // Indie+Facepunch
+        // Indie+HelloGames
+        // Indie+StudioMDHR
+        // Indie+Supergiant
+        // Indie+TeamCherry
+        // Indie+YachtClub
     };
 #elif Interplay
     public static GlobalOption Option = new() {

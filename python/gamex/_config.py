@@ -743,6 +743,13 @@ match __current__:
             ForceOpen = True,
             ForcePath = "sample:*",
             Family = "Indie",
+            # Indie+Drinkbox
+            # Indie+Facepunch
+            # Indie+HelloGames
+            # Indie+StudioMDHR
+            # Indie+Supergiant
+            # Indie+TeamCherry
+            # Indie+YachtClub
         )
     case 'Interplay':
         option = GlobalOption(

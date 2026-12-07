@@ -9,6 +9,7 @@ license.workspace = true
 workspace = true
 
 [dependencies]
+gamex-arcsystemworks = { path = "../../families/arcsystemworks" }
 gamex-arkane = { path = "../../families/arkane" }
 gamex-asobo = { path = "../../families/asobo" }
 gamex-bandainamco = { path = "../../families/bandainamco" }
@@ -33,6 +34,7 @@ gamex-cyanide = { path = "../../families/cyanide" }
 gamex-dice = { path = "../../families/dice" }
 gamex-ea = { path = "../../families/ea" }
 gamex-epic = { path = "../../families/epic" }
+gamex-falcom = { path = "../../families/falcom" }
 gamex-firaxis = { path = "../../families/firaxis" }
 gamex-frictional = { path = "../../families/frictional" }
 gamex-fromsoftware = { path = "../../families/fromsoftware" }
@@ -45,19 +47,24 @@ gamex-zenimax = { path = "../../families/zenimax" }
 gamex-zenimax-idtech = { path = "../../families/zenimax-idtech" }
 gamex-io = { path = "../../families/io" }
 gamex-iw = { path = "../../families/iw" }
+gamex-koeitecmo = { path = "../../families/koeitecmo" }
 gamex-konami = { path = "../../families/konami" }
 gamex-krafton = { path = "../../families/krafton" }
 gamex-larian = { path = "../../families/larian" }
+gamex-level5 = { path = "../../families/level5" }
 gamex-lucas = { path = "../../families/lucas" }
+gamex-marvelous = { path = "../../families/marvelous" }
 gamex-monolith = { path = "../../families/monolith" }
 gamex-mythic = { path = "../../families/mythic" }
 gamex-ncsoft = { path = "../../families/ncsoft" }
 gamex-netease = { path = "../../families/netease" }
 gamex-nexon = { path = "../../families/nexon" }
 gamex-nintendo = { path = "../../families/nintendo" }
+gamex-nipponichi = { path = "../../families/nipponichi" }
 gamex-origin = { path = "../../families/origin" }
 gamex-paradox = { path = "../../families/paradox" }
 gamex-pearlabyss = { path = "../../families/pearlabyss" }
+gamex-platinumgames = { path = "../../families/platinumgames" }
 gamex-red = { path = "../../families/red" }
 gamex-remedy = { path = "../../families/remedy" }
 gamex-renderware = { path = "../../families/renderware" }
@@ -65,6 +72,7 @@ gamex-resource = { path = "../../core/resource" }
 gamex-rockstar = { path = "../../families/rockstar" }
 gamex-saber = { path = "../../families/saber" }
 gamex-smilegate = { path = "../../families/smilegate" }
+gamex-snk = { path = "../../families/snk" }
 gamex-squareenix = { path = "../../families/squareenix" }
 gamex-team17 = { path = "../../families/team17" }
 gamex-tencent = { path = "../../families/tencent" }

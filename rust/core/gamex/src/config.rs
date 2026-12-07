@@ -1,11 +1,11 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: 7d87263b5f4f1a33
+// PORT-SHA: e3986d4af8b1d7b2
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
 // opens with.
 //
-// The C# is a 53-branch `#if` / `#elif` chain over family names, with
+// The C# is a 61-branch `#if` / `#elif` chain over family names, with
 // `#define Embracer` at the top of the file choosing one. Every branch assigns the
 // same `static GlobalOption Option`.
 //
@@ -15,7 +15,7 @@
 // one. A lookup table with a default is the honest translation: the same data,
 // selectable without editing source.
 //
-// The 53 entries below were extracted from the C# by script, not
+// The 61 entries below were extracted from the C# by script, not
 // transcribed. First attempt got that wrong in a way worth recording: each
 // branch carries several **commented-out** `Game = "..."` alternatives, and a
 // regex over the raw block reads the last one, so `Arkane` came out as `RF`
@@ -63,6 +63,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         findKey: None,
         family: Some("Activision"),
         game: Some("BO4"),
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("ArcSystemWorks", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("ArcSystemWorks"),
+        game: None,
         edition: None,
         forcePath: Some("sample:*"),
         forceOpen: true,
@@ -184,6 +193,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
+    ("Falcom", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Falcom"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("Frictional", GlobalOption {
         engine: Some("GL"),
         findKey: None,
@@ -274,6 +292,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
+    ("KoeiTecmo", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("KoeiTecmo"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("Konami", GlobalOption {
         engine: Some("GL"),
         findKey: None,
@@ -296,6 +323,24 @@ pub static Options: &[(&str, GlobalOption)] = &[
         engine: Some("GL"),
         findKey: None,
         family: Some("Larian"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("Level5", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Level5"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("Marvelous", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Marvelous"),
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
@@ -346,6 +391,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:0"),
         forceOpen: true,
     }),
+    ("NipponIchi", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("NipponIchi"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("Paradox", GlobalOption {
         engine: Some("GL"),
         findKey: None,
@@ -359,6 +413,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         engine: Some("GL"),
         findKey: None,
         family: Some("PearlAbyss"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("PlatinumGames", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("PlatinumGames"),
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
@@ -413,6 +476,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         engine: Some("GL"),
         findKey: None,
         family: Some("Smilegate"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("SNK", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("SNK"),
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
@@ -1440,7 +1512,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
 ];
 
 /// C# `FamilyManager.FamilyIds`.
-pub static FamilyIds: &[&str] = &["Activision", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Frictional", "Frontier", "Gamebryo", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "Konami", "Krafton", "Larian", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "Paradox", "PearlAbyss", "Red", "Remedy", "RenderWare", "Saber", "Sega", "Smilegate", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax"];
+pub static FamilyIds: &[&str] = &["Activision", "ArcSystemWorks", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebryo", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "PlatinumGames", "Red", "Remedy", "RenderWare", "Saber", "Sega", "Smilegate", "SNK", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax"];
 
 /// C# `FamilyManager.Option` — the selected option.
 pub fn option() -> GlobalOption {
@@ -1479,7 +1551,7 @@ mod tests {
 
     #[test]
     fn everyBranchWasExtracted() {
-        assert_eq!(Options.len(), 53);
+        assert_eq!(Options.len(), 61);
     }
 
     #[test]

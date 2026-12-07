@@ -1,7 +1,7 @@
 from openx.core import ISource
 from openx.gfx.gfx import MaterialManager
-from gamex.families.Gamebryo.formats.binary import Binary_Nif
-from gamex.families.Gamebryo.formats.nif import NiNode, NiTriShape, NiTriShapeData, RootCollisionNode
+from gamex.families.Gamebryo.formats.nif.binary import Binary_Nif
+from gamex.families.Gamebryo.formats.nif.nif import NiNode, NiTriShape, NiTriShapeData, RootCollisionNode
 from gamex.families.Gamebryo.engines.nifobjectbuilder import NifObjectBuilder
 
 # Thin OpenGL NIF. Walks Binary_Nif roots and copies NiTriShape vertex and triangle

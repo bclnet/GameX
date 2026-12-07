@@ -1,4 +1,4 @@
-from gamex.families.Gamebryo.formats.nif import NiNode, NiTriShape, NiTriShapeData
+from gamex.families.Gamebryo.formats.nif.nif import NiNode, NiTriShape, NiTriShapeData
 from gamex.families.Gamebryo.engines.nifobjectbuilder import NifObjectBuilder
 from gamex.engines.eginx.eginxObjectHolder import EginXObjectHolder
 

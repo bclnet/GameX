@@ -5,7 +5,7 @@ from openx.core import ISource, IHaveSource
 from openx.engines.eginx.gfx import EginX, TestTriRenderer
 _danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.binary")
 Binary_Ftl, Binary_Fts = _danae.Binary_Ftl, _danae.Binary_Fts
-from gamex.families.Gamebryo.formats.binary import Binary_Nif
+from gamex.families.Gamebryo.formats.nif.binary import Binary_Nif
 Binary_Wed = importlib.import_module("gamex.families.EA.formats.bioware+wed.binary").Binary_Wed
 from gamex.engines.eginx.eginx_bioware import EginXWedObjectBuilder
 from gamex.engines.eginx.eginx_arkane import EginXFtlObjectBuilder

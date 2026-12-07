@@ -5,7 +5,7 @@ from openx.core import ISource, IHaveSource
 from openx.engines.pyengine3d.gfx import PyEngine3dX, TestTriRenderer
 _danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.binary")
 Binary_Ftl, Binary_Fts = _danae.Binary_Ftl, _danae.Binary_Fts
-from gamex.families.Gamebryo.formats.binary import Binary_Nif
+from gamex.families.Gamebryo.formats.nif.binary import Binary_Nif
 Binary_Wed = importlib.import_module("gamex.families.EA.formats.bioware+wed.binary").Binary_Wed
 from gamex.engines.pyengine3d.pyengine3d_bioware import PyEngine3dWedObjectBuilder
 from gamex.engines.pyengine3d.pyengine3d_arkane import PyEngine3dFtlObjectBuilder

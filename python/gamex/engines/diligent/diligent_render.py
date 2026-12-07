@@ -8,9 +8,9 @@ _danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.bi
 Binary_Ftl, Binary_Fts = _danae.Binary_Ftl, _danae.Binary_Fts
 from gamex.families.ZeniMax.engines.ftlObjectBuilder import getTexturePaths as ftlPaths, groupPositions, toGeometry as ftlGeometry, toMaterialProp as ftlMaterial
 from gamex.families.ZeniMax.engines.ftsObjectBuilder import getTexturePaths as ftsPaths, scenePositions, toGeometry as ftsGeometry, toMaterialProp as ftsMaterial
-from gamex.families.Gamebryo.formats.binary import Binary_Nif
+from gamex.families.Gamebryo.formats.nif.binary import Binary_Nif
 Binary_Wed = importlib.import_module("gamex.families.EA.formats.bioware+wed.binary").Binary_Wed
-from gamex.families.Gamebryo.formats.nif import NiNode, NiTriShape, NiTriShapeData, RootCollisionNode
+from gamex.families.Gamebryo.formats.nif.nif import NiNode, NiTriShape, NiTriShapeData, RootCollisionNode
 from gamex.families.Gamebryo.engines.nifobjectbuilder import NifObjectBuilder
 
 class IOpenGfx: pass

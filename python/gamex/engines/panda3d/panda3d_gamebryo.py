@@ -2,8 +2,8 @@ import sys, os
 from numpy import ones, zeros
 from openx.core import ISource, log
 from openx.gfx.gfx import MaterialManager
-from gamex.families.Gamebryo.formats.binary import Binary_Nif
-from gamex.families.Gamebryo.formats.nif import Flags, NiObject, NiObjectNET, NiStringExtraData, NiTriShape, NiTriShapeData, NiAVObject, RootCollisionNode, NiBSAnimationNode, NiNode, NiTextureEffect, NiBSParticleNode, NiRotatingParticles, NiAutoNormalParticles, NiBillboardNode, AvoidNode
+from gamex.families.Gamebryo.formats.nif.binary import Binary_Nif
+from gamex.families.Gamebryo.formats.nif.nif import Flags, NiObject, NiObjectNET, NiStringExtraData, NiTriShape, NiTriShapeData, NiAVObject, RootCollisionNode, NiBSAnimationNode, NiNode, NiTextureEffect, NiBSParticleNode, NiRotatingParticles, NiAutoNormalParticles, NiBillboardNode, AvoidNode
 from gamex.families.Gamebryo.engines.nifobjectbuilder import NifObjectBuilder
 from panda3d.core import GeomNode, NodePath, GeomVertexFormat, GeomVertexData, GeomVertexWriter, GeomTriangles, Geom
 

@@ -1,0 +1,205 @@
+﻿{
+  "id": "PlatinumGames",
+  "name": "PlatinumGames",
+  "studio": "PlatinumGames",
+  "description": "PlatinumGames games. No archive extension is set, and no reader exists yet.",
+  "history": [
+    {"date": "2006-08-01", "event": "Seeds Inc. is founded by Shinji Mikami, Atsushi Inaba, and Hideki Kamiya"},
+    {"date": "2007-10-01", "event": "PlatinumGames is formed by the merger of Seeds Inc. and Odd Inc."}
+  ],
+  "url": "https://en.wikipedia.org/wiki/PlatinumGames",
+  "samples": [
+    "PlatinumGamesFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.PlatinumGames.PlatinumGamesArchive, GameX.PlatinumGames"
+    },
+    "Madworld": {
+      "name": "MadWorld",
+      "url": "https://en.wikipedia.org/wiki/MadWorld",
+      "date": "2009-01-01"
+    },
+    "Bayonetta": {
+      "name": "Bayonetta",
+      "url": "https://en.wikipedia.org/wiki/Bayonetta_(video_game)",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:460790",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 460790"
+        ]
+      }
+    },
+    "Vanquish": {
+      "name": "Vanquish",
+      "url": "https://en.wikipedia.org/wiki/Vanquish_(video_game)",
+      "date": "2010-01-01"
+    },
+    "AnarchyReigns": {
+      "name": "Anarchy Reigns",
+      "url": "https://en.wikipedia.org/wiki/Anarchy_Reigns",
+      "date": "2012-01-01"
+    },
+    "MetalGearRisingRevengeance": {
+      "name": "Metal Gear Rising: Revengeance",
+      "url": "https://en.wikipedia.org/wiki/Metal_Gear_Rising:_Revengeance",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:235460",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 235460",
+          "Gog:1777132927",
+          "WinReg:GOG.com/Games/1777132927"
+        ]
+      }
+    },
+    "TheWonderful101": {
+      "name": "The Wonderful 101",
+      "url": "https://en.wikipedia.org/wiki/The_Wonderful_101",
+      "date": "2013-01-01"
+    },
+    "Bayonetta2": {
+      "name": "Bayonetta 2",
+      "url": "https://en.wikipedia.org/wiki/Bayonetta_2",
+      "date": "2014-01-01"
+    },
+    "TheLegendOfKorra": {
+      "name": "The Legend of Korra",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Korra_(video_game)",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:281690",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 281690"
+        ]
+      }
+    },
+    "TransformersDevastation": {
+      "name": "Transformers: Devastation",
+      "url": "https://en.wikipedia.org/wiki/Transformers:_Devastation",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:338930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 338930"
+        ]
+      }
+    },
+    "N8BitBayonetta": {
+      "name": "8-Bit Bayonetta",
+      "url": "https://en.wikipedia.org/wiki/PlatinumGames",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:567090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 567090"
+        ]
+      }
+    },
+    "StarFoxZero": {
+      "name": "Star Fox Zero",
+      "url": "https://en.wikipedia.org/wiki/Star_Fox_Zero",
+      "date": "2016-01-01"
+    },
+    "StarFoxGuard": {
+      "name": "Star Fox Guard",
+      "url": "https://en.wikipedia.org/wiki/Star_Fox_Guard",
+      "date": "2016-01-01"
+    },
+    "TeenageMutantNinjaTurtlesMutantsInManhattan": {
+      "name": "Teenage Mutant Ninja Turtles: Mutants in Manhattan",
+      "url": "https://en.wikipedia.org/wiki/Teenage_Mutant_Ninja_Turtles:_Mutants_in_Manhattan",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:338400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 338400"
+        ]
+      }
+    },
+    "NierAutomata": {
+      "name": "Nier: Automata",
+      "url": "https://en.wikipedia.org/wiki/Nier:_Automata",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:524220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 524220"
+        ]
+      }
+    },
+    "AstralChain": {
+      "name": "Astral Chain",
+      "url": "https://en.wikipedia.org/wiki/Astral_Chain",
+      "date": "2019-01-01"
+    },
+    "TheWonderful101Remastered": {
+      "name": "The Wonderful 101: Remastered",
+      "url": "https://en.wikipedia.org/wiki/The_Wonderful_101:_Remastered",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:1190400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1190400"
+        ]
+      }
+    },
+    "WorldOfDemons": {
+      "name": "World of Demons",
+      "url": "https://en.wikipedia.org/wiki/World_of_Demons",
+      "date": "2021-01-01"
+    },
+    "SolCresta": {
+      "name": "Sol Cresta",
+      "url": "https://en.wikipedia.org/wiki/Sol_Cresta",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1575640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1575640"
+        ]
+      }
+    },
+    "BabylonsFall": {
+      "name": "Babylon's Fall",
+      "url": "https://en.wikipedia.org/wiki/Babylon's_Fall",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:889750",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 889750"
+        ]
+      }
+    },
+    "Bayonetta3": {
+      "name": "Bayonetta 3",
+      "url": "https://en.wikipedia.org/wiki/Bayonetta_3",
+      "date": "2022-01-01"
+    },
+    "BayonettaOriginsCerezaAndTheLostDemon": {
+      "name": "Bayonetta Origins: Cereza and the Lost Demon",
+      "url": "https://en.wikipedia.org/wiki/Bayonetta_Origins:_Cereza_and_the_Lost_Demon",
+      "date": "2023-01-01"
+    },
+    "NinjaGaiden4": {
+      "name": "Ninja Gaiden 4",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_4",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2627260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2627260"
+        ]
+      }
+    },
+    "TeenageMutantNinjaTurtlesTheLastRonin": {
+      "name": "Teenage Mutant Ninja Turtles: The Last Ronin",
+      "url": "https://en.wikipedia.org/wiki/Teenage_Mutant_Ninja_Turtles:_The_Last_Ronin"
+    },
+    "LostOrder": {
+      "name": "Lost Order",
+      "url": "https://en.wikipedia.org/wiki/PlatinumGames"
+    }
+  }
+}

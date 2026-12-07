@@ -1,0 +1,381 @@
+﻿{
+  "id": "TakeTwo+VisualConcepts",
+  "name": "Visual Concepts",
+  "studio": "Visual Concepts",
+  "description": "Visual Concepts games from the Wikipedia developed list. The sports games do not share one archive. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "1988-05", "event": "Founded in Novato by Scott Patterson, Greg Thomas, and Jeff Thomas" },
+    { "date": "1999-05-18", "event": "Sega completes the acquisition announced in September 1997" },
+    { "date": "2005-01-24", "event": "Take-Two Interactive acquires Visual Concepts from Sega. The sale is accepted. The games stay TakeTwo+VisualConcepts" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Visual_Concepts",
+  "games": {
+    "*": {
+      "archiveType": "GameX.TakeTwo.VisualConceptsArchive, GameX.TakeTwo"
+    },
+    "GG": {
+      "name": "Gnarly Golf",
+      "url": "https://en.wikipedia.org/wiki/Visual_Concepts",
+      "date": "1989-01-01"
+    },
+    "GWS": {
+      "name": "Great Western Shootout",
+      "url": "https://en.wikipedia.org/wiki/Visual_Concepts",
+      "date": "1989-01-01"
+    },
+    "SoS": {
+      "name": "Sword of Sodan",
+      "url": "https://en.wikipedia.org/wiki/Sword_of_Sodan",
+      "date": "1989-01-01"
+    },
+    "Dino2": {
+      "name": "Designasaurus II",
+      "url": "https://en.wikipedia.org/wiki/Designasaurus",
+      "date": "1990-01-01"
+    },
+    "PipeMania": {
+      "name": "Pipe Mania",
+      "url": "https://en.wikipedia.org/wiki/Pipe_Mania",
+      "date": "1990-01-01"
+    },
+    "TaskForce": {
+      "name": "Task Force",
+      "url": "https://en.wikipedia.org/wiki/Visual_Concepts",
+      "date": "1990-01-01",
+      "files": {
+        "key": [
+          "Steam:611300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 611300"
+        ]
+      }
+    },
+    "Trog": {
+      "name": "Trog",
+      "url": "https://en.wikipedia.org/wiki/Trog_(video_game)",
+      "date": "1991-01-01"
+    },
+    "MathCopter": {
+      "name": "MathCopter",
+      "url": "https://en.wikipedia.org/wiki/Visual_Concepts",
+      "date": "1991-01-01"
+    },
+    "McDonaldland": {
+      "name": "McDonaldland",
+      "url": "https://en.wikipedia.org/wiki/M.C._Kids",
+      "date": "1992-01-01"
+    },
+    "Spot": {
+      "name": "Spot: The Cool Adventure",
+      "url": "https://en.wikipedia.org/wiki/Spot:_The_Cool_Adventure",
+      "date": "1992-01-01"
+    },
+    "ST25": {
+      "name": "Star Trek: 25th Anniversary",
+      "url": "https://en.wikipedia.org/wiki/Star_Trek:_25th_Anniversary_(Game_Boy_video_game)",
+      "date": "1992-01-01",
+      "files": {
+        "key": [
+          "Steam:359650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 359650",
+          "Gog:1427108887",
+          "WinReg:GOG.com/Games/1427108887"
+        ]
+      }
+    },
+    "DesertStrike": {
+      "name": "Desert Strike: Return to the Gulf",
+      "url": "https://en.wikipedia.org/wiki/Desert_Strike",
+      "date": "1992-01-01"
+    },
+    "BWCF": {
+      "name": "Bill Walsh College Football",
+      "url": "https://en.wikipedia.org/wiki/Bill_Walsh_College_Football",
+      "date": "1993-01-01"
+    },
+    "ClayFighter": {
+      "name": "ClayFighter",
+      "url": "https://en.wikipedia.org/wiki/ClayFighter_(video_game)",
+      "date": "1993-01-01"
+    },
+    "HHA": {
+      "name": "Harley's Humongous Adventure",
+      "url": "https://en.wikipedia.org/wiki/Harley%27s_Humongous_Adventure",
+      "date": "1993-01-01"
+    },
+    "Madden94": {
+      "name": "Madden NFL '94",
+      "url": "https://en.wikipedia.org/wiki/Madden_NFL_%2794",
+      "date": "1993-01-01"
+    },
+    "Taz": {
+      "name": "Taz-Mania",
+      "url": "https://en.wikipedia.org/wiki/Taz-Mania_(video_game)",
+      "date": "1993-01-01"
+    },
+    "WereBack": {
+      "name": "We're Back! A Dinosaur's Story",
+      "url": "https://en.wikipedia.org/wiki/We%27re_Back!_A_Dinosaur%27s_Story_(video_game)",
+      "date": "1993-01-01"
+    },
+    "ClayTE": {
+      "name": "ClayFighter: Tournament Edition",
+      "url": "https://en.wikipedia.org/wiki/ClayFighter:_Tournament_Edition",
+      "date": "1994-01-01"
+    },
+    "Claymates": {
+      "name": "Claymates",
+      "url": "https://en.wikipedia.org/wiki/Claymates",
+      "date": "1994-01-01"
+    },
+    "Dominus": {
+      "name": "Dominus",
+      "url": "https://en.wikipedia.org/wiki/Dominus_(video_game)",
+      "date": "1994-01-01",
+      "files": {
+        "key": [
+          "Steam:1333480",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1333480"
+        ]
+      }
+    },
+    "Lester": {
+      "name": "Lester the Unlikely",
+      "url": "https://en.wikipedia.org/wiki/Lester_the_Unlikely",
+      "date": "1994-01-01"
+    },
+    "Madden95": {
+      "name": "Madden NFL '95",
+      "url": "https://en.wikipedia.org/wiki/Madden_NFL_%2795",
+      "date": "1994-01-01"
+    },
+    "MLBPA": {
+      "name": "MLBPA Baseball",
+      "url": "https://en.wikipedia.org/wiki/MLBPA_Baseball",
+      "date": "1994-01-01"
+    },
+    "NHL95": {
+      "name": "NHL 95",
+      "url": "https://en.wikipedia.org/wiki/NHL_95",
+      "date": "1994-01-01"
+    },
+    "Toughman": {
+      "name": "Toughman Contest",
+      "url": "https://en.wikipedia.org/wiki/Toughman_Contest_(video_game)",
+      "date": "1995-01-01"
+    },
+    "WeaponLord": {
+      "name": "WeaponLord",
+      "url": "https://en.wikipedia.org/wiki/WeaponLord",
+      "date": "1995-01-01"
+    },
+    "Viewpoint": {
+      "name": "Viewpoint",
+      "url": "https://en.wikipedia.org/wiki/Viewpoint_(video_game)",
+      "date": "1995-01-01"
+    },
+    "Madden96": {
+      "name": "Madden NFL '96",
+      "url": "https://en.wikipedia.org/wiki/Madden_NFL_%2796",
+      "date": "1995-01-01"
+    },
+    "NHL97": {
+      "name": "NHL 97",
+      "url": "https://en.wikipedia.org/wiki/NHL_97",
+      "date": "1996-01-01"
+    },
+    "NBAAction98": {
+      "name": "NBA Action 98",
+      "url": "https://en.wikipedia.org/wiki/NBA_Action_98",
+      "date": "1997-01-01"
+    },
+    "NBAFast98": {
+      "name": "NBA Fastbreak '98",
+      "url": "https://en.wikipedia.org/wiki/NBA_Fastbreak_%2798",
+      "date": "1997-01-01"
+    },
+    "One": {
+      "name": "One",
+      "url": "https://en.wikipedia.org/wiki/One_(video_game)",
+      "date": "1998-01-01",
+      "files": {
+        "key": [
+          "Gog:2109773234",
+          "WinReg:GOG.com/Games/2109773234"
+        ]
+      }
+    },
+    "NBA2K": {
+      "name": "NBA 2K",
+      "url": "https://en.wikipedia.org/wiki/NBA_2K_(video_game)",
+      "date": "1999-01-01"
+    },
+    "NFL2K": {
+      "name": "NFL 2K",
+      "url": "https://en.wikipedia.org/wiki/NFL_2K_(video_game)",
+      "date": "1999-01-01"
+    },
+    "NBA2K1": {
+      "name": "NBA 2K1",
+      "url": "https://en.wikipedia.org/wiki/NBA_2K1",
+      "date": "2000-01-01"
+    },
+    "NFL2K1": {
+      "name": "NFL 2K1",
+      "url": "https://en.wikipedia.org/wiki/NFL_2K1",
+      "date": "2000-01-01"
+    },
+    "Floigan": {
+      "name": "Floigan Bros.",
+      "url": "https://en.wikipedia.org/wiki/Floigan_Bros.",
+      "date": "2001-01-01"
+    },
+    "NBA2K2": {
+      "name": "NBA 2K2",
+      "url": "https://en.wikipedia.org/wiki/NBA_2K2",
+      "date": "2001-01-01"
+    },
+    "NCAAF2K2": {
+      "name": "NCAA College Football 2K2: Road to the Rose Bowl",
+      "url": "https://en.wikipedia.org/wiki/NCAA_College_Football_2K2:_Road_to_the_Rose_Bowl",
+      "date": "2001-01-01"
+    },
+    "NFL2K2": {
+      "name": "NFL 2K2",
+      "url": "https://en.wikipedia.org/wiki/NFL_2K2",
+      "date": "2001-01-01"
+    },
+    "NHL2K2": {
+      "name": "NHL 2K2",
+      "url": "https://en.wikipedia.org/wiki/NHL_2K2",
+      "date": "2001-01-01"
+    },
+    "Ooga": {
+      "name": "Ooga Booga",
+      "url": "https://en.wikipedia.org/wiki/Ooga_Booga",
+      "date": "2001-01-01"
+    },
+    "WSB2K2": {
+      "name": "World Series Baseball 2K2",
+      "url": "https://en.wikipedia.org/wiki/World_Series_Baseball_2K2",
+      "date": "2001-01-01"
+    },
+    "NBA2K3": {
+      "name": "NBA 2K3",
+      "url": "https://en.wikipedia.org/wiki/NBA_2K3",
+      "date": "2002-01-01"
+    },
+    "NCAAB2K3": {
+      "name": "NCAA College Basketball 2K3",
+      "url": "https://en.wikipedia.org/wiki/NCAA_College_Basketball_2K3",
+      "date": "2002-01-01"
+    },
+    "NCAAF2K3": {
+      "name": "NCAA College Football 2K3",
+      "url": "https://en.wikipedia.org/wiki/NCAA_College_Football_2K3",
+      "date": "2002-01-01"
+    },
+    "NFL2K3": {
+      "name": "NFL 2K3",
+      "url": "https://en.wikipedia.org/wiki/NFL_2K3",
+      "date": "2002-01-01"
+    },
+    "NHL2K3": {
+      "name": "NHL 2K3",
+      "url": "https://en.wikipedia.org/wiki/NHL_2K3",
+      "date": "2002-01-01"
+    },
+    "SSS": {
+      "name": "Sega Soccer Slam",
+      "url": "https://en.wikipedia.org/wiki/Sega_Soccer_Slam",
+      "date": "2002-01-01"
+    },
+    "TJE3": {
+      "name": "ToeJam & Earl III: Mission to Earth",
+      "url": "https://en.wikipedia.org/wiki/ToeJam_%26_Earl_III:_Mission_to_Earth",
+      "date": "2002-01-01"
+    },
+    "ESPNCH": {
+      "name": "ESPN College Hoops",
+      "url": "https://en.wikipedia.org/wiki/ESPN_College_Hoops",
+      "date": "2003-01-01"
+    },
+    "ESPNNBA": {
+      "name": "ESPN NBA Basketball",
+      "url": "https://en.wikipedia.org/wiki/ESPN_NBA_Basketball_(video_game)",
+      "date": "2003-01-01"
+    },
+    "ESPNNHL": {
+      "name": "ESPN NHL Hockey",
+      "url": "https://en.wikipedia.org/wiki/ESPN_NHL_Hockey",
+      "date": "2003-01-01"
+    },
+    "ESPNNFL": {
+      "name": "ESPN NFL Football",
+      "url": "https://en.wikipedia.org/wiki/ESPN_NFL_Football",
+      "date": "2003-01-01"
+    },
+    "WSB2K3": {
+      "name": "World Series Baseball 2K3",
+      "url": "https://en.wikipedia.org/wiki/World_Series_Baseball_2K3",
+      "date": "2003-01-01"
+    },
+    "ESPNCH2K5": {
+      "name": "ESPN College Hoops 2K5",
+      "url": "https://en.wikipedia.org/wiki/ESPN_College_Hoops_2K5",
+      "date": "2004-01-01"
+    },
+    "ESPNNBA2K5": {
+      "name": "ESPN NBA 2K5",
+      "url": "https://en.wikipedia.org/wiki/ESPN_NBA_2K5",
+      "date": "2004-01-01"
+    },
+    "ESPNNFL2K5": {
+      "name": "ESPN NFL 2K5",
+      "url": "https://en.wikipedia.org/wiki/ESPN_NFL_2K5",
+      "date": "2004-01-01"
+    },
+    "ESPNNHL2K5": {
+      "name": "ESPN NHL 2K5",
+      "url": "https://en.wikipedia.org/wiki/ESPN_NHL_2K5",
+      "date": "2004-01-01"
+    },
+    "ESPNMLB": {
+      "name": "ESPN Major League Baseball",
+      "url": "https://en.wikipedia.org/wiki/ESPN_Major_League_Baseball_(video_game)",
+      "date": "2004-01-01"
+    },
+    "WWE2K25": {
+      "name": "WWE 2K25",
+      "url": "https://en.wikipedia.org/wiki/WWE_2K25",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2878960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2878960"
+        ]
+      }
+    },
+    "NBA2K26": {
+      "name": "NBA 2K26",
+      "url": "https://en.wikipedia.org/wiki/NBA_2K26",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3472040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3472040"
+        ]
+      }
+    },
+    "WWE2K26": {
+      "name": "WWE 2K26",
+      "url": "https://en.wikipedia.org/wiki/WWE_2K26",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3717070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3717070"
+        ]
+      }
+    }
+  }
+}

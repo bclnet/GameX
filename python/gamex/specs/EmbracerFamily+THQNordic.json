@@ -1,0 +1,1274 @@
+﻿{
+  "id": "Embracer+THQNordic",
+  "name": "THQ Nordic",
+  "studio": "THQ Nordic",
+  "description": "THQ Nordic games from the Wikipedia published list. The company page has no developed table. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2011",
+      "event": "Founded as Nordic Games GmbH inside Nordic Games Holding, now Embracer"
+    },
+    {
+      "date": "2016-08",
+      "event": "Renamed THQ Nordic. The sale is accepted. The games stay Embracer+THQNordic"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/THQ_Nordic",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Embracer.THQNordicArchive, GameX.Embracer"
+    },
+    "AFoS": {
+      "name": "Arcania: Fall of Setarrif",
+      "url": "https://en.wikipedia.org/wiki/Arcania:_Fall_of_Setarrif",
+      "date": "2011-11-24",
+      "dev": "Spellbound Entertainment",
+      "files": {
+        "key": [
+          "Steam:65610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 65610",
+          "Gog:1282519889",
+          "WinReg:GOG.com/Games/1282519889"
+        ]
+      }
+    },
+    "PRE": {
+      "name": "Painkiller: Recurring Evil",
+      "url": "https://en.wikipedia.org/wiki/Painkiller:_Recurring_Evil",
+      "date": "2012-02-29",
+      "dev": "Studio Med-Art",
+      "files": {
+        "key": [
+          "Steam:206760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 206760"
+        ]
+      }
+    },
+    "BoUT": {
+      "name": "The Book of Unwritten Tales",
+      "url": "https://en.wikipedia.org/wiki/The_Book_of_Unwritten_Tales",
+      "date": "2012-03-29",
+      "dev": "King Art Games",
+      "files": {
+        "key": [
+          "Steam:215160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 215160",
+          "Gog:1207659081",
+          "WinReg:GOG.com/Games/1207659081"
+        ]
+      }
+    },
+    "S2FD": {
+      "name": "SpellForce 2: Faith in Destiny",
+      "url": "https://en.wikipedia.org/wiki/SpellForce_2:_Faith_in_Destiny",
+      "date": "2012-06-19",
+      "dev": "Trine Games",
+      "files": {
+        "key": [
+          "Steam:65530",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 65530",
+          "Gog:1914219141",
+          "WinReg:GOG.com/Games/1914219141"
+        ]
+      }
+    },
+    "MSVT": {
+      "name": "Mystery Series: A Vampire Tale",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2012-07-05",
+      "dev": "SC Quantic Lab"
+    },
+    "DLM": {
+      "name": "Dungeon Lords: MMXII",
+      "url": "https://en.wikipedia.org/wiki/Dungeon_Lords_(video_game)",
+      "date": "2012-09-25",
+      "dev": "Heuristic Park"
+    },
+    "PHD": {
+      "name": "Painkiller: Hell & Damnation",
+      "url": "https://en.wikipedia.org/wiki/Painkiller:_Hell_%26_Damnation",
+      "date": "2012-10-31",
+      "dev": "The Farm 51",
+      "files": {
+        "key": [
+          "Steam:214870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 214870"
+        ]
+      }
+    },
+    "BoUTTCC": {
+      "name": "The Book of Unwritten Tales: The Critter Chronicles",
+      "url": "https://en.wikipedia.org/wiki/The_Book_of_Unwritten_Tales:_The_Critter_Chronicles",
+      "date": "2012-12-05",
+      "dev": "King Art Games",
+      "files": {
+        "key": [
+          "Steam:221830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 221830",
+          "Gog:1207659148",
+          "WinReg:GOG.com/Games/1207659148"
+        ]
+      }
+    },
+    "RE1": {
+      "name": "The Raven: Episode 1",
+      "url": "https://en.wikipedia.org/wiki/The_Raven:_Legacy_of_a_Master_Thief",
+      "date": "2013-04-12",
+      "dev": "King Art Games"
+    },
+    "RE2": {
+      "name": "The Raven: Episode 2",
+      "url": "https://en.wikipedia.org/wiki/The_Raven:_Legacy_of_a_Master_Thief",
+      "date": "2013-04-12",
+      "dev": "King Art Games"
+    },
+    "RE3": {
+      "name": "The Raven: Episode 3",
+      "url": "https://en.wikipedia.org/wiki/The_Raven:_Legacy_of_a_Master_Thief",
+      "date": "2013-04-12",
+      "dev": "King Art Games"
+    },
+    "RLoMT": {
+      "name": "The Raven: Legacy of a Master Thief",
+      "url": "https://en.wikipedia.org/wiki/The_Raven:_Legacy_of_a_Master_Thief",
+      "date": "2013-07-23",
+      "dev": "King Art Games",
+      "files": {
+        "key": [
+          "Steam:233370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 233370"
+        ]
+      }
+    },
+    "BWK": {
+      "name": "Battle Worlds: Kronos",
+      "url": "https://en.wikipedia.org/wiki/Battle_Worlds:_Kronos",
+      "date": "2013-11-04",
+      "dev": "King Art Games",
+      "files": {
+        "key": [
+          "Steam:237470",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 237470",
+          "Gog:1207660124",
+          "WinReg:GOG.com/Games/1207660124"
+        ]
+      }
+    },
+    "DA": {
+      "name": "Deadfall Adventures",
+      "url": "https://en.wikipedia.org/wiki/Deadfall_Adventures",
+      "date": "2013-11-15",
+      "dev": "The Farm 51",
+      "files": {
+        "key": [
+          "Steam:231330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 231330"
+        ]
+      }
+    },
+    "S2DoTP": {
+      "name": "SpellForce 2: Demons of the Past",
+      "url": "https://en.wikipedia.org/wiki/SpellForce_2:_Demons_of_the_Past",
+      "date": "2014-01-16",
+      "dev": "Mind Over Matter Studios",
+      "files": {
+        "key": [
+          "Steam:245050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 245050",
+          "Gog:1207660473",
+          "WinReg:GOG.com/Games/1207660473"
+        ]
+      }
+    },
+    "MvAS": {
+      "name": "MX vs. ATV: Supercross",
+      "url": "https://en.wikipedia.org/wiki/MX_vs._ATV_Supercross",
+      "date": "2014-10-28",
+      "dev": "Rainbow Studios"
+    },
+    "BoUT2": {
+      "name": "The Book of Unwritten Tales 2",
+      "url": "https://en.wikipedia.org/wiki/The_Book_of_Unwritten_Tales_2",
+      "date": "2015-02-20",
+      "dev": "King Art Games",
+      "files": {
+        "key": [
+          "Steam:279940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 279940",
+          "Gog:1423758554",
+          "WinReg:GOG.com/Games/1423758554"
+        ]
+      }
+    },
+    "SCBL": {
+      "name": "Shadowrun Chronicles: Boston Lockdown",
+      "url": "https://en.wikipedia.org/wiki/Shadowrun_Chronicles:_Boston_Lockdown",
+      "date": "2015-04-28",
+      "dev": "Cliffhanger Productions",
+      "files": {
+        "key": [
+          "Steam:267750",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 267750"
+        ]
+      }
+    },
+    "LoKA": {
+      "name": "Legend of Kay: Anniversary",
+      "url": "https://en.wikipedia.org/wiki/Legend_of_Kay",
+      "date": "2015-07-28",
+      "dev": "Kaiko",
+      "files": {
+        "key": [
+          "Steam:313810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 313810",
+          "Gog:1437553673",
+          "WinReg:GOG.com/Games/1437553673"
+        ]
+      }
+    },
+    "MvASE": {
+      "name": "MX vs. ATV Supercross Encore",
+      "url": "https://en.wikipedia.org/wiki/MX_vs._ATV_Supercross_Encore",
+      "date": "2015-10-27",
+      "dev": "Rainbow Studios",
+      "files": {
+        "key": [
+          "Steam:282050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 282050"
+        ]
+      }
+    },
+    "D2DE": {
+      "name": "Darksiders II: Deathinitive Edition",
+      "url": "https://en.wikipedia.org/wiki/Darksiders_II",
+      "date": "2015-10-30",
+      "dev": "Gunfire Games",
+      "files": {
+        "key": [
+          "Steam:388410",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 388410",
+          "Gog:1446463013",
+          "WinReg:GOG.com/Games/1446463013"
+        ]
+      }
+    },
+    "TITP": {
+      "name": "This Is the Police",
+      "url": "https://en.wikipedia.org/wiki/This_Is_the_Police",
+      "date": "2016-08-02",
+      "dev": "Weappy",
+      "files": {
+        "key": [
+          "Steam:443810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 443810",
+          "Gog:1513553405",
+          "WinReg:GOG.com/Games/1513553405"
+        ]
+      }
+    },
+    "TQAE": {
+      "name": "Titan Quest: Anniversary Edition",
+      "url": "https://en.wikipedia.org/wiki/Titan_Quest",
+      "date": "2016-08-31",
+      "dev": "Black Forest Games",
+      "files": {
+        "key": [
+          "Steam:475150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 475150",
+          "Gog:1196955511",
+          "WinReg:GOG.com/Games/1196955511"
+        ]
+      }
+    },
+    "DWE": {
+      "name": "Darksiders: Warmastered Edition",
+      "url": "https://en.wikipedia.org/wiki/Darksiders_(video_game)",
+      "date": "2016-11-22",
+      "dev": "Kaiko",
+      "files": {
+        "key": [
+          "Steam:462780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 462780",
+          "Gog:1430901154",
+          "WinReg:GOG.com/Games/1430901154"
+        ]
+      }
+    },
+    "WS": {
+      "name": "We Sing",
+      "url": "https://en.wikipedia.org/wiki/We_Sing",
+      "date": "2016-12-01",
+      "dev": "Le Cortex"
+    },
+    "DB": {
+      "name": "De Blob",
+      "url": "https://en.wikipedia.org/wiki/De_Blob",
+      "date": "2017-04-27",
+      "dev": "BlitWorks",
+      "files": {
+        "key": [
+          "Steam:532320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 532320",
+          "Gog:1466287699",
+          "WinReg:GOG.com/Games/1466287699"
+        ]
+      }
+    },
+    "LQ": {
+      "name": "Lock's Quest",
+      "url": "https://en.wikipedia.org/wiki/Lock's_Quest",
+      "date": "2017-05-30",
+      "dev": "Digital Continue",
+      "files": {
+        "key": [
+          "Steam:490080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 490080",
+          "Gog:1799540958",
+          "WinReg:GOG.com/Games/1799540958"
+        ]
+      }
+    },
+    "NHSO": {
+      "name": "Neighbours from Hell: Season One",
+      "url": "https://en.wikipedia.org/wiki/Neighbours_from_Hell",
+      "date": "2017-05-30",
+      "dev": "Big Moon Entertainment"
+    },
+    "DB2": {
+      "name": "De Blob 2",
+      "url": "https://en.wikipedia.org/wiki/De_Blob_2",
+      "date": "2017-06-22",
+      "dev": "BlitWorks",
+      "files": {
+        "key": [
+          "Steam:563190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 563190",
+          "Gog:2070890632",
+          "WinReg:GOG.com/Games/2070890632"
+        ]
+      }
+    },
+    "SME": {
+      "name": "Sine Mora EX",
+      "url": "https://en.wikipedia.org/wiki/Sine_Mora_EX",
+      "date": "2017-08-08",
+      "dev": "Digital Reality",
+      "files": {
+        "key": [
+          "Steam:606730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 606730",
+          "Gog:2001892744",
+          "WinReg:GOG.com/Games/2001892744"
+        ]
+      }
+    },
+    "SvT": {
+      "name": "Snipers vs. Thieves",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2017-08-17",
+      "dev": "Foxglove Studios"
+    },
+    "PP": {
+      "name": "Puzzle Pests",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2017-08-28",
+      "dev": "Foxglove Studios"
+    },
+    "BEoCH": {
+      "name": "Baja: Edge of Control HD",
+      "url": "https://en.wikipedia.org/wiki/Baja:_Edge_of_Control",
+      "date": "2017-09-14",
+      "dev": "2XL Games",
+      "files": {
+        "key": [
+          "Steam:623090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 623090"
+        ]
+      }
+    },
+    "BCN": {
+      "name": "Battle Chasers: Nightwar",
+      "url": "https://en.wikipedia.org/wiki/Battle_Chasers:_Nightwar",
+      "date": "2017-10-03",
+      "dev": "Airship Syndicate",
+      "files": {
+        "key": [
+          "Steam:451020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 451020",
+          "Gog:1345854066",
+          "WinReg:GOG.com/Games/1345854066"
+        ]
+      }
+    },
+    "WSP": {
+      "name": "We Sing Pop!",
+      "url": "https://en.wikipedia.org/wiki/We_Sing_Pop!",
+      "date": "2017-10-24",
+      "dev": "Le Cortex"
+    },
+    "MH": {
+      "name": "The Muscle Hustle",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2017-11-01",
+      "dev": "Foxglove Studios"
+    },
+    "STCM": {
+      "name": "Sphinx and the Cursed Mummy",
+      "url": "https://en.wikipedia.org/wiki/Sphinx_and_the_Cursed_Mummy",
+      "date": "2017-11-10",
+      "dev": "Eurocom Developments",
+      "files": {
+        "key": [
+          "Steam:606710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 606710",
+          "Gog:1118073204",
+          "WinReg:GOG.com/Games/1118073204"
+        ]
+      }
+    },
+    "TQRK": {
+      "name": "Titan Quest: Ragnarök",
+      "url": "https://en.wikipedia.org/wiki/Titan_Quest",
+      "date": "2017-11-17",
+      "dev": "Pieces Interactive"
+    },
+    "BM": {
+      "name": "Black Mirror",
+      "url": "https://en.wikipedia.org/wiki/Black_Mirror_(2017_video_game)",
+      "date": "2017-11-28",
+      "dev": "King Art Games",
+      "files": {
+        "key": [
+          "Steam:581300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 581300",
+          "Gog:1569429547",
+          "WinReg:GOG.com/Games/1569429547"
+        ]
+      }
+    },
+    "S3": {
+      "name": "SpellForce 3",
+      "url": "https://en.wikipedia.org/wiki/SpellForce_3",
+      "date": "2017-12-07",
+      "dev": "Grimlore Games"
+    },
+    "RR": {
+      "name": "Rad Rodgers",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2018-02-21",
+      "dev": "Slipgate Studios / 3D Realms",
+      "files": {
+        "key": [
+          "Steam:805660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 805660"
+        ]
+      }
+    },
+    "RavenRemastered": {
+      "name": "The Raven Remastered",
+      "url": "https://en.wikipedia.org/wiki/The_Raven:_Legacy_of_a_Master_Thief",
+      "date": "2018-03-13",
+      "dev": "King Art Games",
+      "files": {
+        "key": [
+          "Steam:736810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 736810"
+        ]
+      }
+    },
+    "TQ": {
+      "name": "Titan Quest",
+      "url": "https://en.wikipedia.org/wiki/Titan_Quest",
+      "date": "2018-03-20",
+      "dev": "Black Forest Games",
+      "files": {
+        "key": [
+          "Steam:4540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4540"
+        ]
+      }
+    },
+    "MvAAO": {
+      "name": "MX vs. ATV All Out",
+      "url": "https://en.wikipedia.org/wiki/MX_vs._ATV_All_Out",
+      "date": "2018-03-27",
+      "dev": "Rainbow Studios",
+      "files": {
+        "key": [
+          "Steam:520940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 520940"
+        ]
+      }
+    },
+    "Wreckfest": {
+      "name": "Wreckfest",
+      "url": "https://en.wikipedia.org/wiki/Wreckfest",
+      "date": "2018-06-14",
+      "dev": "Bugbear Entertainment",
+      "files": {
+        "key": [
+          "Steam:228380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 228380",
+          "Gog:1249986612",
+          "WinReg:GOG.com/Games/1249986612"
+        ]
+      }
+    },
+    "TITP2": {
+      "name": "This Is the Police 2",
+      "url": "https://en.wikipedia.org/wiki/This_Is_the_Police_2",
+      "date": "2018-07-31",
+      "dev": "Weappy",
+      "files": {
+        "key": [
+          "Steam:785740",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 785740",
+          "Gog:1544762955",
+          "WinReg:GOG.com/Games/1544762955"
+        ]
+      }
+    },
+    "Darksiders3": {
+      "name": "Darksiders III",
+      "url": "https://en.wikipedia.org/wiki/Darksiders_III",
+      "date": "2018-11-27",
+      "dev": "Gunfire Games",
+      "files": {
+        "key": [
+          "Steam:606280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 606280",
+          "Gog:1246703238",
+          "WinReg:GOG.com/Games/1246703238"
+        ]
+      }
+    },
+    "JAR": {
+      "name": "Jagged Alliance: Rage!",
+      "url": "https://en.wikipedia.org/wiki/Jagged_Alliance:_Rage!",
+      "date": "2018-12-06",
+      "dev": "Cliffhanger Productions",
+      "files": {
+        "key": [
+          "Steam:463170",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 463170",
+          "Gog:1861477436",
+          "WinReg:GOG.com/Games/1861477436"
+        ]
+      }
+    },
+    "D3TC": {
+      "name": "Darksiders III: The Crucible",
+      "url": "https://en.wikipedia.org/wiki/Darksiders_III",
+      "date": "2019-02-26",
+      "dev": "Gunfire Games"
+    },
+    "FadeSilence": {
+      "name": "Fade to Silence",
+      "url": "https://en.wikipedia.org/wiki/Fade_to_Silence",
+      "date": "2019-04-30",
+      "dev": "Black Forest Games / Ringtail Studios Estonia",
+      "files": {
+        "key": [
+          "Steam:706020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 706020",
+          "Gog:1986871555",
+          "WinReg:GOG.com/Games/1986871555"
+        ]
+      }
+    },
+    "TQA": {
+      "name": "Titan Quest: Atlantis",
+      "url": "https://en.wikipedia.org/wiki/Titan_Quest",
+      "date": "2019-05-09",
+      "dev": "Pieces Interactive"
+    },
+    "S3SH": {
+      "name": "SpellForce 3: Soul Harvest",
+      "url": "https://en.wikipedia.org/wiki/SpellForce_3:_Soul_Harvest",
+      "date": "2019-05-28",
+      "dev": "Grimlore Games",
+      "files": {
+        "key": [
+          "Steam:817540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 817540",
+          "Gog:1434717372",
+          "WinReg:GOG.com/Games/1434717372"
+        ]
+      }
+    },
+    "MJST": {
+      "name": "Monster Jam: Steel Titans",
+      "url": "https://en.wikipedia.org/wiki/Monster_Jam:_Steel_Titans",
+      "date": "2019-06-25",
+      "dev": "Rainbow Studios",
+      "files": {
+        "key": [
+          "Steam:824280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 824280",
+          "Gog:1798624846",
+          "WinReg:GOG.com/Games/1798624846"
+        ]
+      }
+    },
+    "D3KoTV": {
+      "name": "Darksiders III: Keepers of the Void",
+      "url": "https://en.wikipedia.org/wiki/Darksiders_III",
+      "date": "2019-07-16",
+      "dev": "Gunfire Games"
+    },
+    "RC": {
+      "name": "Rebel Cops",
+      "url": "https://en.wikipedia.org/wiki/Rebel_Cops",
+      "date": "2019-09-17",
+      "dev": "Weappy",
+      "files": {
+        "key": [
+          "Steam:970960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 970960",
+          "Gog:1692960357",
+          "WinReg:GOG.com/Games/1692960357"
+        ]
+      }
+    },
+    "MKHIB": {
+      "name": "Monkey King: Hero Is Back",
+      "url": "https://en.wikipedia.org/wiki/Monkey_King:_Hero_Is_Back",
+      "date": "2019-10-17",
+      "dev": "HexaDrive / DEC / Virtuos",
+      "files": {
+        "key": [
+          "Steam:967240",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 967240"
+        ]
+      }
+    },
+    "MKHIB:UH": {
+      "name": "Monkey King: Hero Is Back - Uproar in Heaven",
+      "url": "https://en.wikipedia.org/wiki/Monkey_King:_Hero_Is_Back",
+      "date": "2019-11-21",
+      "dev": "HexaDrive"
+    },
+    "DG": {
+      "name": "Darksiders Genesis",
+      "url": "https://en.wikipedia.org/wiki/Darksiders_Genesis",
+      "date": "2019-12-05",
+      "dev": "Airship Syndicate",
+      "files": {
+        "key": [
+          "Steam:710920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 710920",
+          "Gog:1391134754",
+          "WinReg:GOG.com/Games/1391134754"
+        ]
+      }
+    },
+    "MKHIB:MP": {
+      "name": "Monkey King: Hero Is Back - Mind Palace",
+      "url": "https://en.wikipedia.org/wiki/Monkey_King:_Hero_Is_Back",
+      "date": "2019-12-19",
+      "dev": "HexaDrive"
+    },
+    "DCL:TG": {
+      "name": "DCL - The Game",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2020-02-18",
+      "dev": "Climax Studios",
+      "files": {
+        "key": [
+          "Steam:964570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 964570"
+        ]
+      }
+    },
+    "Desperados3": {
+      "name": "Desperados III",
+      "url": "https://en.wikipedia.org/wiki/Desperados_III",
+      "date": "2020-06-16",
+      "dev": "Mimimi Games",
+      "files": {
+        "key": [
+          "Steam:610370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 610370",
+          "Gog:1914500649",
+          "WinReg:GOG.com/Games/1914500649"
+        ]
+      }
+    },
+    "SSBBB:R": {
+      "name": "SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated",
+      "url": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants:_Battle_for_Bikini_Bottom_%E2%80%93_Rehydrated",
+      "date": "2020-06-23",
+      "dev": "Purple Lamp Studios",
+      "files": {
+        "key": [
+          "Steam:969990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 969990",
+          "Gog:1545755591",
+          "WinReg:GOG.com/Games/1545755591"
+        ]
+      }
+    },
+    "DAH": {
+      "name": "Destroy All Humans!",
+      "url": "https://en.wikipedia.org/wiki/Destroy_All_Humans!_(2020_video_game)",
+      "date": "2020-07-28",
+      "dev": "Black Forest Games",
+      "files": {
+        "key": [
+          "Steam:803330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 803330"
+        ]
+      }
+    },
+    "KoARR": {
+      "name": "Kingdoms of Amalur: Re-Reckoning",
+      "url": "https://en.wikipedia.org/wiki/Kingdoms_of_Amalur:_Reckoning",
+      "date": "2020-09-08",
+      "dev": "Kaiko",
+      "files": {
+        "key": [
+          "Steam:1041720",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1041720",
+          "Gog:1077045575",
+          "WinReg:GOG.com/Games/1077045575"
+        ]
+      }
+    },
+    "ADD": {
+      "name": "AquaNox: Deep Descent",
+      "url": "https://en.wikipedia.org/wiki/AquaNox:_Deep_Descent",
+      "date": "2020-10-16",
+      "dev": "Digital Arrow",
+      "files": {
+        "key": [
+          "Steam:254370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 254370",
+          "Gog:1365179539",
+          "WinReg:GOG.com/Games/1365179539"
+        ]
+      }
+    },
+    "S3FG": {
+      "name": "SpellForce 3: Fallen God",
+      "url": "https://en.wikipedia.org/wiki/SpellForce_3:_Fallen_God",
+      "date": "2020-11-03",
+      "dev": "Grimlore Games",
+      "files": {
+        "key": [
+          "Steam:1154040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1154040",
+          "Gog:1929113855",
+          "WinReg:GOG.com/Games/1929113855"
+        ]
+      }
+    },
+    "SpellForce3": {
+      "name": "SpellForce 3: Versus",
+      "url": "https://en.wikipedia.org/wiki/SpellForce_3",
+      "date": "2020-11-03",
+      "dev": "Grimlore Games"
+    },
+    "CBTA": {
+      "name": "Chronos: Before the Ashes",
+      "url": "https://en.wikipedia.org/wiki/Chronos:_Before_the_Ashes",
+      "date": "2020-12-01",
+      "dev": "Gunfire Games",
+      "files": {
+        "key": [
+          "Steam:967390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 967390",
+          "Gog:1678001942",
+          "WinReg:GOG.com/Games/1678001942"
+        ]
+      }
+    },
+    "MJST2": {
+      "name": "Monster Jam: Steel Titans 2",
+      "url": "https://en.wikipedia.org/wiki/Monster_Jam:_Steel_Titans_2",
+      "date": "2021-03-02",
+      "dev": "Rainbow Studios",
+      "files": {
+        "key": [
+          "Steam:1205480",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1205480",
+          "Gog:1671189852",
+          "WinReg:GOG.com/Games/1671189852"
+        ]
+      }
+    },
+    "Biomutant": {
+      "name": "Biomutant",
+      "url": "https://en.wikipedia.org/wiki/Biomutant",
+      "date": "2021-05-25",
+      "dev": "Experiment 101",
+      "files": {
+        "key": [
+          "Steam:597820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 597820",
+          "Gog:1633865805",
+          "WinReg:GOG.com/Games/1633865805"
+        ]
+      }
+    },
+    "WAF": {
+      "name": "We Are Football",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2021-06-10",
+      "dev": "Winning Streak Games",
+      "files": {
+        "key": [
+          "Steam:1196470",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1196470",
+          "Gog:1739783364",
+          "WinReg:GOG.com/Games/1739783364"
+        ]
+      }
+    },
+    "Comanche": {
+      "name": "Comanche",
+      "url": "https://en.wikipedia.org/wiki/Comanche_(video_game_series)",
+      "date": "2021-08-26",
+      "dev": "Ashborne Games",
+      "files": {
+        "key": [
+          "Steam:879000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 879000",
+          "Gog:1835921084",
+          "WinReg:GOG.com/Games/1835921084"
+        ]
+      }
+    },
+    "TQEE": {
+      "name": "Titan Quest: Eternal Embers",
+      "url": "https://en.wikipedia.org/wiki/Titan_Quest",
+      "date": "2021-12-03",
+      "dev": "Digital Arrow"
+    },
+    "ThisIsThePresident": {
+      "name": "This Is the President",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2021-12-06",
+      "dev": "Super PAC",
+      "files": {
+        "key": [
+          "Steam:730430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 730430",
+          "Gog:1346542028",
+          "WinReg:GOG.com/Games/1346542028"
+        ]
+      }
+    },
+    "KoARR:F": {
+      "name": "Kingdoms of Amalur: Re-Reckoning - Fatesworn",
+      "url": "https://en.wikipedia.org/wiki/Kingdoms_of_Amalur:_Reckoning",
+      "date": "2021-12-14",
+      "dev": "Kaiko"
+    },
+    "ER": {
+      "name": "Expeditions: Rome",
+      "url": "https://en.wikipedia.org/wiki/Expeditions:_Rome",
+      "date": "2022-01-20",
+      "dev": "Logic Artists",
+      "files": {
+        "key": [
+          "Steam:987840",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 987840",
+          "Gog:1572737047",
+          "WinReg:GOG.com/Games/1572737047"
+        ]
+      }
+    },
+    "DAHCC": {
+      "name": "Destroy All Humans!: Clone Carnage",
+      "url": "https://en.wikipedia.org/wiki/Destroy_All_Humans!_(2020_video_game)",
+      "date": "2022-06-01",
+      "dev": "Black Forest Games",
+      "files": {
+        "key": [
+          "Steam:1872550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1872550",
+          "Gog:1159146122",
+          "WinReg:GOG.com/Games/1159146122"
+        ]
+      }
+    },
+    "S3R": {
+      "name": "SpellForce 3: Reforced",
+      "url": "https://en.wikipedia.org/wiki/SpellForce_3",
+      "date": "2022-06-07",
+      "dev": "BlitWorks",
+      "files": {
+        "key": [
+          "Steam:311290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 311290"
+        ]
+      }
+    },
+    "S3R:FG": {
+      "name": "SpellForce 3: Reforced - Fallen God",
+      "url": "https://en.wikipedia.org/wiki/SpellForce_3",
+      "date": "2022-06-07",
+      "dev": "BlitWorks"
+    },
+    "S3R:SH": {
+      "name": "SpellForce 3: Reforced - Soul Harvest",
+      "url": "https://en.wikipedia.org/wiki/SpellForce_3:_Soul_Harvest",
+      "date": "2022-06-07",
+      "dev": "BlitWorks"
+    },
+    "Guild3": {
+      "name": "The Guild 3",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2022-06-14",
+      "dev": "Purple Lamp Studios",
+      "files": {
+        "key": [
+          "Steam:311260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 311260",
+          "Gog:1584560456",
+          "WinReg:GOG.com/Games/1584560456"
+        ]
+      }
+    },
+    "DAH2R": {
+      "name": "Destroy All Humans! 2: Reprobed",
+      "url": "https://en.wikipedia.org/wiki/Destroy_All_Humans!_2:_Reprobed",
+      "date": "2022-08-30",
+      "dev": "Black Forest Games",
+      "files": {
+        "key": [
+          "Steam:1266700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1266700"
+        ]
+      }
+    },
+    "SuperPower3": {
+      "name": "SuperPower 3",
+      "url": "https://en.wikipedia.org/wiki/SuperPower_3",
+      "date": "2022-10-07",
+      "dev": "GolemLabs",
+      "files": {
+        "key": [
+          "Steam:1563130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1563130",
+          "Gog:1955819598",
+          "WinReg:GOG.com/Games/1955819598"
+        ]
+      }
+    },
+    "Valiant": {
+      "name": "The Valiant",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2022-10-19",
+      "dev": "Kite Games",
+      "files": {
+        "key": [
+          "Steam:959860",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 959860",
+          "Gog:1738429241",
+          "WinReg:GOG.com/Games/1738429241"
+        ]
+      }
+    },
+    "WAFNT": {
+      "name": "We Are Football: National Teams",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2022-11-14",
+      "dev": "Winning Streak Games"
+    },
+    "KoH2S": {
+      "name": "Knights of Honor II: Sovereign",
+      "url": "https://en.wikipedia.org/wiki/Knights_of_Honor_(video_game)",
+      "date": "2022-12-06",
+      "dev": "Black Sea Games",
+      "files": {
+        "key": [
+          "Steam:736820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 736820",
+          "Gog:1265763708",
+          "WinReg:GOG.com/Games/1265763708"
+        ]
+      }
+    },
+    "SSTCS": {
+      "name": "SpongeBob SquarePants: The Cosmic Shake",
+      "url": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants:_The_Cosmic_Shake",
+      "date": "2023-01-31",
+      "dev": "Purple Lamp Studios",
+      "files": {
+        "key": [
+          "Steam:1282150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1282150",
+          "Gog:1074395858",
+          "WinReg:GOG.com/Games/1074395858"
+        ]
+      }
+    },
+    "SCoE": {
+      "name": "SpellForce: Conquest of Eo",
+      "url": "https://en.wikipedia.org/wiki/SpellForce:_Conquest_of_Eo",
+      "date": "2023-02-03",
+      "dev": "Owned by Gravity",
+      "files": {
+        "key": [
+          "Steam:1581770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1581770"
+        ]
+      }
+    },
+    "Jected:R": {
+      "name": "Jected - Rivals",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2023-05-04",
+      "dev": "Pow Wow Entertainment",
+      "files": {
+        "key": [
+          "Steam:1366850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1366850"
+        ]
+      }
+    },
+    "AFF": {
+      "name": "AEW Fight Forever",
+      "url": "https://en.wikipedia.org/wiki/AEW_Fight_Forever",
+      "date": "2023-06-29",
+      "dev": "Yuke's",
+      "files": {
+        "key": [
+          "Steam:1913210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1913210"
+        ]
+      }
+    },
+    "JA3": {
+      "name": "Jagged Alliance 3",
+      "url": "https://en.wikipedia.org/wiki/Jagged_Alliance_3",
+      "date": "2023-07-14",
+      "dev": "Haemimont Games",
+      "files": {
+        "key": [
+          "Steam:1084160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1084160",
+          "Gog:1556263729",
+          "WinReg:GOG.com/Games/1556263729"
+        ]
+      }
+    },
+    "T5CC": {
+      "name": "Trine 5: A Clockwork Conspiracy",
+      "url": "https://en.wikipedia.org/wiki/Trine_5:_A_Clockwork_Conspiracy",
+      "date": "2023-08-31",
+      "dev": "Frozenbyte",
+      "files": {
+        "key": [
+          "Steam:1436700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1436700",
+          "Gog:1804557033",
+          "WinReg:GOG.com/Games/1804557033"
+        ]
+      }
+    },
+    "GC": {
+      "name": "Gothic Classic",
+      "url": "https://en.wikipedia.org/wiki/Gothic_(video_game)",
+      "date": "2023-09-28",
+      "dev": "Piranha Bytes"
+    },
+    "LTH": {
+      "name": "Last Train Home",
+      "url": "https://en.wikipedia.org/wiki/Last_Train_Home_(video_game)",
+      "date": "2023-11-28",
+      "dev": "Ashborne Games",
+      "files": {
+        "key": [
+          "Steam:1469610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1469610",
+          "Gog:1997060859",
+          "WinReg:GOG.com/Games/1997060859"
+        ]
+      }
+    },
+    "G2CC": {
+      "name": "Gothic II Complete Classic",
+      "url": "https://en.wikipedia.org/wiki/Gothic_II",
+      "date": "2023-11-29",
+      "dev": "Piranha Bytes"
+    },
+    "ONB": {
+      "name": "Outcast: A New Beginning",
+      "url": "https://en.wikipedia.org/wiki/Outcast:_A_New_Beginning",
+      "date": "2024-03-15",
+      "dev": "Appeal Studios",
+      "files": {
+        "key": [
+          "Steam:1013140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1013140",
+          "Gog:1299791510",
+          "WinReg:GOG.com/Games/1299791510"
+        ]
+      }
+    },
+    "ATD": {
+      "name": "Alone in the Dark",
+      "url": "https://en.wikipedia.org/wiki/Alone_in_the_Dark_(2024_video_game)",
+      "date": "2024-03-20",
+      "dev": "Pieces Interactive",
+      "files": {
+        "key": [
+          "Steam:1310410",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1310410",
+          "Gog:1177195295",
+          "WinReg:GOG.com/Games/1177195295"
+        ]
+      }
+    },
+    "SPSD": {
+      "name": "South Park: Snow Day!",
+      "url": "https://en.wikipedia.org/wiki/South_Park:_Snow_Day!",
+      "date": "2024-03-26",
+      "dev": "Question, South Park Digital Studios",
+      "files": {
+        "key": [
+          "Steam:1214650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1214650"
+        ]
+      }
+    },
+    "EMR": {
+      "name": "Epic Mickey: Rebrushed",
+      "url": "https://en.wikipedia.org/wiki/Epic_Mickey:_Rebrushed",
+      "date": "2024-09-24",
+      "dev": "Purple Lamp Studios"
+    },
+    "Locomoto": {
+      "name": "Locomoto",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2025-04-08",
+      "dev": "Green Tile Digital",
+      "files": {
+        "key": [
+          "Steam:2328650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2328650"
+        ]
+      }
+    },
+    "Wreckreation": {
+      "name": "Wreckreation",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2025-10-28",
+      "dev": "Three Fields Entertainment",
+      "files": {
+        "key": [
+          "Steam:1594040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1594040",
+          "Gog:1535202607",
+          "WinReg:GOG.com/Games/1535202607"
+        ]
+      }
+    },
+    "S2R": {
+      "name": "Sacred 2 Remaster",
+      "url": "https://en.wikipedia.org/wiki/Sacred_2:_Fallen_Angel",
+      "date": "2025-11-11",
+      "dev": "SparklingBit, Funatics",
+      "files": {
+        "key": [
+          "Steam:3906660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3906660"
+        ]
+      }
+    },
+    "SSToTT": {
+      "name": "SpongeBob SquarePants: Titans of the Tide",
+      "url": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants:_Titans_of_the_Tide",
+      "date": "2025-11-18",
+      "dev": "Purple Lamp Studios",
+      "files": {
+        "key": [
+          "Steam:2479650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2479650",
+          "Gog:1564930022",
+          "WinReg:GOG.com/Games/1564930022"
+        ]
+      }
+    },
+    "Reanimal": {
+      "name": "Reanimal",
+      "url": "https://en.wikipedia.org/wiki/Reanimal",
+      "date": "2026-02-13",
+      "dev": "Tarsier Studios",
+      "files": {
+        "key": [
+          "Steam:2129530",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2129530",
+          "Gog:1209105161",
+          "WinReg:GOG.com/Games/1209105161"
+        ]
+      }
+    },
+    "PTCoTPK": {
+      "name": "Pumuckl and the Crown of the Pirate King",
+      "url": "https://en.wikipedia.org/wiki/List_of_THQ_Nordic_games",
+      "date": "2026-03-05",
+      "dev": "Quantumfrog",
+      "files": {
+        "key": [
+          "Steam:3864960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3864960"
+        ]
+      }
+    },
+    "ToT": {
+      "name": "Tides of Tomorrow",
+      "url": "https://en.wikipedia.org/wiki/Tides_of_Tomorrow_(video_game)",
+      "date": "2026-04-22",
+      "dev": "DigixArt",
+      "files": {
+        "key": [
+          "Steam:2678080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2678080",
+          "Gog:1175822148",
+          "WinReg:GOG.com/Games/1175822148"
+        ]
+      }
+    },
+    "G1R": {
+      "name": "Gothic 1 Remake",
+      "url": "https://en.wikipedia.org/wiki/Gothic_1_Remake",
+      "date": "2026-06-05",
+      "dev": "Alkimia Interactive, Gate21",
+      "files": {
+        "key": [
+          "Steam:1297900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1297900",
+          "Gog:1537831577",
+          "WinReg:GOG.com/Games/1537831577"
+        ]
+      }
+    },
+    "G3C": {
+      "name": "Gothic 3 Classic",
+      "url": "https://en.wikipedia.org/wiki/Gothic_3",
+      "date": "2026-11-24",
+      "dev": "Piranha Bytes",
+      "files": {
+        "key": [
+          "Steam:39500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 39500"
+        ]
+      }
+    },
+    "TQ2": {
+      "name": "Titan Quest II",
+      "url": "https://en.wikipedia.org/wiki/Titan_Quest_II",
+      "date": "2027-01-19",
+      "dev": "Grimlore Games",
+      "files": {
+        "key": [
+          "Steam:1154030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1154030"
+        ]
+      }
+    }
+  }
+}

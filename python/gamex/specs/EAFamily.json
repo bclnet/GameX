@@ -5,7 +5,10 @@
   "description": "The file formats used by Electronic Arts",
   "history": [
     { "date": "1982", "event": "Founded" },
-    { "date": "", "event": "Public company. No controlling sale is recorded here" }
+    { "date": "", "event": "Public company. No controlling sale is recorded here" },
+    { "date": "2011-07-12", "event": "EA acquires PopCap. The sale is accepted. The games stay EA+PopCap" },
+    { "date": "2015-07-13", "event": "Motive Studio is founded inside EA. The games stay EA+Motive" },
+    { "date": "2021-01-26", "event": "EA founds Full Circle. The games stay EA+FullCircle" }
   ],
   "url": [
     "https://en.wikipedia.org/wiki/Electronic_Arts",
@@ -17,9 +20,12 @@
     "EAFamily+Codemasters.Sample.json",
     "EAFamily+DICE.Sample.json",
     "EAFamily+EA.Sample.json",
+    "EAFamily+FullCircle.Sample.json",
     "EAFamily+Maxis.Sample.json",
+    "EAFamily+Motive.Sample.json",
     "EAFamily+Mythic.Sample.json",
     "EAFamily+Origin.Sample.json",
+    "EAFamily+PopCap.Sample.json",
     "EAFamily+Respawn.Sample.json"
   ],
   "specs": [
@@ -28,9 +34,12 @@
     "EAFamily+Codemasters.json",
     "EAFamily+DICE.json",
     "EAFamily+EA.json",
+    "EAFamily+FullCircle.json",
     "EAFamily+Maxis.json",
+    "EAFamily+Motive.json",
     "EAFamily+Mythic.json",
     "EAFamily+Origin.json",
+    "EAFamily+PopCap.json",
     "EAFamily+Respawn.json"
   ],
   "engines": {}

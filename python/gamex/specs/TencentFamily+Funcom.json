@@ -1,0 +1,243 @@
+﻿{
+  "id": "Tencent+Funcom",
+  "name": "Funcom",
+  "studio": "Funcom",
+  "description": "Funcom games from the Wikipedia developed list. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1993",
+      "event": "Founded by Erik Gloersen, Tyr Neilsen, Andre Backen, Gaute Godager, and Olav Mørkrid"
+    },
+    {
+      "date": "2019-09",
+      "event": "Tencent takes a 29 percent minority stake"
+    },
+    {
+      "date": "2020-07",
+      "event": "Tencent completes the acquisition. The sale is accepted. The games stay Tencent+Funcom"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Funcom",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Tencent.FuncomArchive, GameX.Tencent"
+    },
+    "DT": {
+      "name": "A Dinosaur's Tale",
+      "url": "https://en.wikipedia.org/wiki/Funcom",
+      "date": "1993-01-01"
+    },
+    "DBC": {
+      "name": "Daze Before Christmas",
+      "url": "https://en.wikipedia.org/wiki/Daze_Before_Christmas",
+      "date": "1994-01-01"
+    },
+    "FFS": {
+      "name": "Fatal Fury Special",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Fury_Special",
+      "date": "1995-01-01",
+      "files": {
+        "key": [
+          "Gog:1226880572",
+          "WinReg:GOG.com/Games/1226880572"
+        ]
+      }
+    },
+    "SS": {
+      "name": "Samurai Shodown",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown",
+      "date": "1995-01-01",
+      "files": {
+        "key": [
+          "Steam:1342260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1342260"
+        ]
+      }
+    },
+    "DP": {
+      "name": "Disney's Pocahontas",
+      "url": "https://en.wikipedia.org/wiki/Disney's_Pocahontas_(video_game)",
+      "date": "1996-01-01"
+    },
+    "NC": {
+      "name": "Nightmare Circus",
+      "url": "https://en.wikipedia.org/wiki/Nightmare_Circus",
+      "date": "1996-01-01",
+      "files": {
+        "key": [
+          "Steam:3227900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3227900"
+        ]
+      }
+    },
+    "WG": {
+      "name": "Winter Gold",
+      "url": "https://en.wikipedia.org/wiki/Winter_Gold",
+      "date": "1996-01-01"
+    },
+    "DFS": {
+      "name": "DragonHeart: Fire & Steel",
+      "url": "https://en.wikipedia.org/wiki/DragonHeart:_Fire_%26_Steel",
+      "date": "1996-01-01"
+    },
+    "IR": {
+      "name": "Impact Racing",
+      "url": "https://en.wikipedia.org/wiki/Funcom",
+      "date": "1996-01-01"
+    },
+    "Casper": {
+      "name": "Casper",
+      "url": "https://en.wikipedia.org/wiki/Casper_(video_game)",
+      "date": "1996-01-01"
+    },
+    "NH": {
+      "name": "NBA Hangtime",
+      "url": "https://en.wikipedia.org/wiki/NBA_Hangtime",
+      "date": "1996-01-01"
+    },
+    "SF": {
+      "name": "Speed Freaks",
+      "url": "https://en.wikipedia.org/wiki/Speed_Freaks",
+      "date": "1999-01-01"
+    },
+    "LJ": {
+      "name": "The Longest Journey",
+      "url": "https://en.wikipedia.org/wiki/The_Longest_Journey_(video_game)",
+      "date": "1999-01-01",
+      "files": {
+        "key": [
+          "Steam:6310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6310",
+          "Gog:1207658794",
+          "WinReg:GOG.com/Games/1207658794"
+        ]
+      }
+    },
+    "CMRC": {
+      "name": "Championship Motocross featuring Ricky Carmichael",
+      "url": "https://en.wikipedia.org/wiki/Championship_Motocross_featuring_Ricky_Carmichael",
+      "date": "1999-01-01"
+    },
+    "NE": {
+      "name": "No Escape",
+      "url": "https://en.wikipedia.org/wiki/Funcom",
+      "date": "2000-01-01"
+    },
+    "CM2001RC": {
+      "name": "Championship Motocross 2001 Featuring Ricky Carmichael",
+      "url": "https://en.wikipedia.org/wiki/Championship_Motocross_2001_Featuring_Ricky_Carmichael",
+      "date": "2001-01-01"
+    },
+    "AO": {
+      "name": "Anarchy Online",
+      "url": "https://en.wikipedia.org/wiki/Anarchy_Online",
+      "date": "2001-01-01"
+    },
+    "DTLJ": {
+      "name": "Dreamfall: The Longest Journey",
+      "url": "https://en.wikipedia.org/wiki/Dreamfall:_The_Longest_Journey",
+      "date": "2006-01-01",
+      "files": {
+        "key": [
+          "Steam:6300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6300",
+          "Gog:1207659045",
+          "WinReg:GOG.com/Games/1207659045"
+        ]
+      }
+    },
+    "AoCU": {
+      "name": "Age of Conan: Unchained",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Conan",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:217750",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 217750"
+        ]
+      }
+    },
+    "AoCRoTG": {
+      "name": "Age of Conan: Rise of the Godslayer",
+      "url": "https://en.wikipedia.org/wiki/Age_of_Conan:_Rise_of_the_Godslayer",
+      "date": "2010-01-01"
+    },
+    "SW": {
+      "name": "The Secret World",
+      "url": "https://en.wikipedia.org/wiki/The_Secret_World",
+      "date": "2012-01-01"
+    },
+    "FWL": {
+      "name": "Fashion Week Live",
+      "url": "https://en.wikipedia.org/wiki/Funcom",
+      "date": "2012-01-01"
+    },
+    "PvM": {
+      "name": "Pets vs. Monsters",
+      "url": "https://en.wikipedia.org/wiki/Funcom",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:217710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 217710"
+        ]
+      }
+    },
+    "LMO": {
+      "name": "Lego Minifigures Online",
+      "url": "https://en.wikipedia.org/wiki/Lego_Minifigures_Online",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:324790",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 324790"
+        ]
+      }
+    },
+    "Park": {
+      "name": "The Park",
+      "url": "https://en.wikipedia.org/wiki/The_Park_(video_game)",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:402020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 402020",
+          "Gog:1409316604",
+          "WinReg:GOG.com/Games/1409316604"
+        ]
+      }
+    },
+    "HS": {
+      "name": "Hide and Shriek",
+      "url": "https://en.wikipedia.org/wiki/Funcom",
+      "date": "2016-01-01"
+    },
+    "SWL": {
+      "name": "Secret World Legends",
+      "url": "https://en.wikipedia.org/wiki/Funcom",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:215280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 215280"
+        ]
+      }
+    },
+    "CE": {
+      "name": "Conan Exiles",
+      "url": "https://en.wikipedia.org/wiki/Conan_Exiles",
+      "date": "2018-01-01"
+    },
+    "DA": {
+      "name": "Dune: Awakening",
+      "url": "https://en.wikipedia.org/wiki/Dune:_Awakening",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:1172710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1172710"
+        ]
+      }
+    }
+  }
+}

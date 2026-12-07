@@ -4,13 +4,25 @@
   "studio": "Tencent",
   "description": "Tencent. Techland is Tencent+Techland.",
   "history": [
+    { "date": "2011-02", "event": "Tencent acquires a 93 percent stake. The sale is accepted. The games stay Tencent+Riot" },
+    { "date": "2016-06", "event": "Halti, majority-backed by Tencent, acquires 81.4 percent. The sale is accepted. The games stay Tencent+Supercell" },
+    { "date": "2018-05", "event": "Tencent becomes majority holder, with 86.67 percent. The sale is accepted. The games stay Tencent+GrindingGear" },
+    { "date": "2020-07", "event": "Tencent completes the acquisition. The sale is accepted. The games stay Tencent+Funcom" },
     { "date": "2024-01-10", "event": "Tencent completes the controlling acquisition of Techland announced in July 2023. The sale is accepted. The games stay Tencent+Techland" }
   ],
   "url": "https://en.wikipedia.org/wiki/Tencent",
   "samples": [
+    "TencentFamily+Funcom.Sample.json",
+    "TencentFamily+GrindingGear.Sample.json",
+    "TencentFamily+Riot.Sample.json",
+    "TencentFamily+Supercell.Sample.json",
     "TencentFamily+Techland.Sample.json"
   ],
   "specs": [
+    "TencentFamily+Funcom.json",
+    "TencentFamily+GrindingGear.json",
+    "TencentFamily+Riot.json",
+    "TencentFamily+Supercell.json",
     "TencentFamily+Techland.json"
   ]
 }

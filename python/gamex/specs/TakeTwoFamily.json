@@ -6,17 +6,26 @@
   "history": [
     { "date": "1998", "event": "Rockstar is founded as a Take-Two label. The games stay TakeTwo+Rockstar" },
     { "date": "2005", "event": "Take-Two forms the 2K label. The games stay TakeTwo+X2K" },
-    { "date": "2005-11", "event": "Take-Two acquires Firaxis. The sale is accepted. The games stay TakeTwo+Firaxis" }
+    { "date": "2005-01-24", "event": "Take-Two Interactive acquires Visual Concepts from Sega. The sale is accepted. The games stay TakeTwo+VisualConcepts" },
+    { "date": "2005-11", "event": "Take-Two acquires Firaxis. The sale is accepted. The games stay TakeTwo+Firaxis" },
+    { "date": "2014-12-04", "event": "2K founds Hangar 13 in Novato with Haden Blackman. The sale is accepted. The games stay TakeTwo+Hangar13" },
+    { "date": "2024-06-12", "event": "Take-Two Interactive completes the acquisition of Gearbox announced on 2024-03-28. The sale is accepted. The games stay TakeTwo+Gearbox" }
   ],
   "url": "https://en.wikipedia.org/wiki/Take-Two_Interactive",
   "samples": [
     "TakeTwoFamily+Firaxis.Sample.json",
+    "TakeTwoFamily+Gearbox.Sample.json",
+    "TakeTwoFamily+Hangar13.Sample.json",
     "TakeTwoFamily+Rockstar.Sample.json",
+    "TakeTwoFamily+VisualConcepts.Sample.json",
     "TakeTwoFamily+X2K.Sample.json"
   ],
   "specs": [
     "TakeTwoFamily+Firaxis.json",
+    "TakeTwoFamily+Gearbox.json",
+    "TakeTwoFamily+Hangar13.json",
     "TakeTwoFamily+Rockstar.json",
+    "TakeTwoFamily+VisualConcepts.json",
     "TakeTwoFamily+X2K.json"
   ]
 }

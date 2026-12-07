@@ -1,0 +1,875 @@
+﻿{
+  "id": "NipponIchi",
+  "name": "Nippon Ichi Software",
+  "studio": "Nippon Ichi Software",
+  "description": "Nippon Ichi Software games. No archive extension is set, and no reader exists yet.",
+  "history": [
+    {"date": "1991-09-01", "event": "Founded as Prism Kikaku"},
+    {"date": "1993-07-12", "event": "Reincorporated as Nippon Ichi Software"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+  "samples": [
+    "NipponIchiFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.NipponIchi.NipponIchiArchive, GameX.NipponIchi"
+    },
+    "Pieces": {
+      "name": "Pieces",
+      "url": "https://en.wikipedia.org/wiki/Pieces_(video_game)",
+      "date": "1994-07-22",
+      "files": {
+        "key": [
+          "Steam:4590010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4590010"
+        ]
+      }
+    },
+    "JigsawWorld": {
+      "name": "Jigsaw World",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "1995-02-03"
+    },
+    "TheOniTaijiMezaseNidaimeMomotaro": {
+      "name": "The Oni Taiji: Mezase! Nidaime Momotarō",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "1995-10-13"
+    },
+    "HanafudaGraffitiKoikoiMonogatari": {
+      "name": "Hanafuda Graffiti: Koikoi Monogatari",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "1996-05-10"
+    },
+    "JigsawIslandJapanGraffiti": {
+      "name": "Jigsaw Island: Japan Graffiti",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "1996-09-13"
+    },
+    "SoryuLogicalMahjong": {
+      "name": "Sōryu: Logical Mahjong",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "1996-12-20"
+    },
+    "AngelBladeNeoTokyoGuardians": {
+      "name": "Angel Blade: Neo Tokyo Guardians",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "1997-07-03"
+    },
+    "DokiDokiShutterChanceKoiNoPuzzleOKumitatete": {
+      "name": "Doki Doki Shutter Chance: Koi no Puzzle o Kumitatete",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "1997-10-23"
+    },
+    "Satellitv": {
+      "name": "SatelliTV",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "1998-01-08"
+    },
+    "CookingFighterHao": {
+      "name": "Cooking Fighter Hao",
+      "url": "https://en.wikipedia.org/wiki/Cooking_Fighter_Hao",
+      "date": "1998-05-21"
+    },
+    "RhapsodyAMusicalAdventure": {
+      "name": "Rhapsody: A Musical Adventure",
+      "url": "https://en.wikipedia.org/wiki/Rhapsody:_A_Musical_Adventure",
+      "date": "1998-12-17",
+      "files": {
+        "key": [
+          "Steam:1866430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1866430"
+        ]
+      }
+    },
+    "LogicMahjongSoryu": {
+      "name": "Logic Mahjong Sōryu",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "1999-05-04"
+    },
+    "RhapsodyIIBalladOfTheLittlePrincess": {
+      "name": "Rhapsody II: Ballad of the Little Princess",
+      "url": "https://en.wikipedia.org/wiki/Rhapsody_II:_Ballad_of_the_Little_Princess",
+      "date": "1999-11-25",
+      "files": {
+        "key": [
+          "Steam:2002870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2002870"
+        ]
+      }
+    },
+    "RhapsodyIIIMemoriesOfMarlKingdom": {
+      "name": "Rhapsody III: Memories of Marl Kingdom",
+      "url": "https://en.wikipedia.org/wiki/Rhapsody_III:_Memories_of_Marl_Kingdom",
+      "date": "2000-12-21",
+      "files": {
+        "key": [
+          "Steam:2002880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2002880"
+        ]
+      }
+    },
+    "MarlDeJigsaw": {
+      "name": "Marl de Jigsaw",
+      "url": "https://en.wikipedia.org/wiki/Rhapsody_(video_game_series)",
+      "date": "2001-11-15"
+    },
+    "LaPucelleTactics": {
+      "name": "La Pucelle: Tactics",
+      "url": "https://en.wikipedia.org/wiki/La_Pucelle:_Tactics",
+      "date": "2002-01-31"
+    },
+    "JigsawMadness": {
+      "name": "Jigsaw Madness",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2002-12-01"
+    },
+    "DisgaeaHourOfDarkness": {
+      "name": "Disgaea: Hour of Darkness",
+      "url": "https://en.wikipedia.org/wiki/Disgaea:_Hour_of_Darkness",
+      "date": "2003-01-30"
+    },
+    "MethEtherealSeireiNoSumuShima": {
+      "name": "Meth Ethereal: Seirei no Sumu Shima",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2003-04-01"
+    },
+    "MarlJong": {
+      "name": "Marl Jong!!",
+      "url": "https://en.wikipedia.org/wiki/Marl_Jong!!",
+      "date": "2003-04-23"
+    },
+    "PhantomBrave": {
+      "name": "Phantom Brave",
+      "url": "https://en.wikipedia.org/wiki/Phantom_Brave",
+      "date": "2004-01-22"
+    },
+    "MugenKeitaiDisgaea": {
+      "name": "Mugen Keitai Disgaea",
+      "url": "https://en.wikipedia.org/wiki/Disgaea",
+      "date": "2004-04-25"
+    },
+    "HayarigamiKeishichoKaiiJikenFile": {
+      "name": "Hayarigami: Keishichō Kaii Jiken File",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2004-08-05"
+    },
+    "MarlOkokuNoNingyoHimeI": {
+      "name": "Marl Ōkoku no Ningyō Hime i",
+      "url": "https://en.wikipedia.org/wiki/Rhapsody:_A_Musical_Adventure",
+      "date": "2005-01-24"
+    },
+    "MakaiKingdomChroniclesOfTheSacredTome": {
+      "name": "Makai Kingdom: Chronicles of the Sacred Tome",
+      "url": "https://en.wikipedia.org/wiki/Makai_Kingdom:_Chronicles_of_the_Sacred_Tome",
+      "date": "2005-03-17"
+    },
+    "HayarigamiRevengeKeishichoKaiiJikenFile": {
+      "name": "Hayarigami Revenge: Keishichō Kaii Jiken File",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2005-07-14"
+    },
+    "HayarigamiPortableKeishichoKaiiJikenFile": {
+      "name": "Hayarigami Portable: Keishichō Kaii Jiken File",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2005-12-15"
+    },
+    "Duologue": {
+      "name": "Duologue",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2006-02-20"
+    },
+    "Disgaea2CursedMemories": {
+      "name": "Disgaea 2: Cursed Memories",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_2:_Cursed_Memories",
+      "date": "2006-02-23"
+    },
+    "DisgaeaAfternoonOfDarkness": {
+      "name": "Disgaea: Afternoon of Darkness",
+      "url": "https://en.wikipedia.org/wiki/Disgaea:_Hour_of_Darkness",
+      "date": "2006-11-30"
+    },
+    "LittlePrincessI": {
+      "name": "Little Princess i",
+      "url": "https://en.wikipedia.org/wiki/Little_Princess:_Marl_%C5%8Ckoku_no_Ningy%C5%8D_Hime_2",
+      "date": "2006-12-18"
+    },
+    "SoulNomadAndTheWorldEaters": {
+      "name": "Soul Nomad & the World Eaters",
+      "url": "https://en.wikipedia.org/wiki/Soul_Nomad_%26_the_World_Eaters",
+      "date": "2007-02-15",
+      "files": {
+        "key": [
+          "Steam:1535610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1535610"
+        ]
+      }
+    },
+    "Grimgrimoire": {
+      "name": "GrimGrimoire",
+      "url": "https://en.wikipedia.org/wiki/GrimGrimoire",
+      "date": "2007-04-12"
+    },
+    "HayarigamiMobileKeishichoKaiiJikenFile": {
+      "name": "Hayarigami Mobile: Keishichō Kaii Jiken File",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2007-07-01"
+    },
+    "Hayarigami2KeishichoKaiiJikenFile": {
+      "name": "Hayarigami 2: Keishichō Kaii Jiken File",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2007-11-15"
+    },
+    "KuonNoKizuna": {
+      "name": "Kuon no Kizuna",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2008-01-28"
+    },
+    "Disgaea3AbsenceOfJustice": {
+      "name": "Disgaea 3: Absence of Justice",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_3:_Absence_of_Justice",
+      "date": "2008-01-31"
+    },
+    "JigsawWorldDaigekitoJigBattleHeroes": {
+      "name": "Jigsaw World: Daigekitō! Jig-Battle Heroes",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2008-06-26"
+    },
+    "DisgaeaDS": {
+      "name": "Disgaea DS",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_DS",
+      "date": "2008-06-26"
+    },
+    "MakaiGakuenDisgaea": {
+      "name": "Makai Gakuen Disgaea",
+      "url": "https://en.wikipedia.org/wiki/Disgaea",
+      "date": "2008-06-30"
+    },
+    "Dragonvein": {
+      "name": "Dragonvein",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2008-06-30"
+    },
+    "InfiniteLoopKojjoGaMisetaYume": {
+      "name": "Infinite Loop: Kojjō ga Miseta Yume",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2008-07-24"
+    },
+    "Hayarigami2PortableKeishichoKaiiJikenFile": {
+      "name": "Hayarigami 2 Portable: Keishichō Kaii Jiken File",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2008-08-07"
+    },
+    "PrinnyCanIReallyBeTheHero": {
+      "name": "Prinny: Can I Really Be the Hero?",
+      "url": "https://en.wikipedia.org/wiki/Prinny:_Can_I_Really_Be_the_Hero%3F",
+      "date": "2008-11-20"
+    },
+    "Disgaea2DarkHeroDays": {
+      "name": "Disgaea 2: Dark Hero Days",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_2:_Dark_Hero_Days",
+      "date": "2009-03-26"
+    },
+    "DeepDiver": {
+      "name": "Deep Diver",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2009-04-06",
+      "files": {
+        "key": [
+          "Steam:4592430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4592430"
+        ]
+      }
+    },
+    "MissingPartsMobileNaranaiOrugoru": {
+      "name": "Missing Parts Mobile: Naranai Orugōru",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2009-04-06"
+    },
+    "HayarigamiDSToshiDensetsuKaiiJiken": {
+      "name": "Hayarigami DS: Toshi Densetsu Kaii Jiken",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2009-06-11"
+    },
+    "Hayarigami2DSToshiDensetsuKaiiJiken": {
+      "name": "Hayarigami 2 DS: Toshi Densetsu Kaii Jiken",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2009-07-09"
+    },
+    "Hayarigami3KeishichoKaiiJikenFile": {
+      "name": "Hayarigami 3: Keishichō Kaii Jiken File",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2009-08-06"
+    },
+    "TrinityUniverse": {
+      "name": "Trinity Universe",
+      "url": "https://en.wikipedia.org/wiki/Trinity_Universe_(video_game)",
+      "date": "2009-10-01"
+    },
+    "DisgaeaInfinite": {
+      "name": "Disgaea Infinite",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_Infinite",
+      "date": "2009-11-01"
+    },
+    "LaPucelleRagnarok": {
+      "name": "La Pucelle Ragnarok",
+      "url": "https://en.wikipedia.org/wiki/La_Pucelle:_Tactics",
+      "date": "2009-11-26",
+      "files": {
+        "key": [
+          "Steam:1866420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1866420"
+        ]
+      }
+    },
+    "LastRebellion": {
+      "name": "Last Rebellion",
+      "url": "https://en.wikipedia.org/wiki/Last_Rebellion",
+      "date": "2010-01-28"
+    },
+    "ZHPUnlosingRangerVSDarkdeathEvilman": {
+      "name": "Z.H.P. Unlosing Ranger VS Darkdeath Evilman",
+      "url": "https://en.wikipedia.org/wiki/Z.H.P._Unlosing_Ranger_VS_Darkdeath_Evilman",
+      "date": "2010-03-11"
+    },
+    "Prinny2DawnOfOperationPantiesDood": {
+      "name": "Prinny 2: Dawn of Operation Panties, Dood!",
+      "url": "https://en.wikipedia.org/wiki/Prinny_2:_Dawn_of_Operation_Panties%2C_Dood!",
+      "date": "2010-03-25"
+    },
+    "UtaNoPrinceSama": {
+      "name": "Uta no Prince-sama",
+      "url": "https://en.wikipedia.org/wiki/Uta_no_Prince-sama",
+      "date": "2010-06-24"
+    },
+    "GendaiIbunHayarigamiDaiReiWa": {
+      "name": "Gendai Ibun Hayarigami: Dai Rei-wa",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2010-08-07"
+    },
+    "GendaiIbunHayarigamiDaiIchiWa": {
+      "name": "Gendai Ibun Hayarigami: Dai Ichi-wa",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2010-08-19"
+    },
+    "GendaiIbunHayarigamiDaiNiWa": {
+      "name": "Gendai Ibun Hayarigami: Dai Ni-wa",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2010-08-19"
+    },
+    "GendaiIbunHayarigamiDaiSaishuBanashi": {
+      "name": "Gendai Ibun Hayarigami: Dai Saishū Banashi",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2010-09-17"
+    },
+    "PhantomBraveTheHermudaTriangle": {
+      "name": "Phantom Brave: The Hermuda Triangle",
+      "url": "https://en.wikipedia.org/wiki/Phantom_Brave",
+      "date": "2010-10-28"
+    },
+    "UtaNoPrinceSamaAmazingAria": {
+      "name": "Uta no Prince-sama: Amazing Aria",
+      "url": "https://en.wikipedia.org/wiki/Uta_no_Prince-sama",
+      "date": "2010-12-23"
+    },
+    "UtaNoPrinceSamaSweetSerenade": {
+      "name": "Uta no Prince-sama: Sweet Serenade",
+      "url": "https://en.wikipedia.org/wiki/Uta_no_Prince-sama",
+      "date": "2011-02-10"
+    },
+    "Disgaea4APromiseUnforgotten": {
+      "name": "Disgaea 4: A Promise Unforgotten",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_4:_A_Promise_Unforgotten",
+      "date": "2011-02-24"
+    },
+    "BikkurimanKanjukuHaohSanmiDoranSensoki": {
+      "name": "Bikkuriman Kanjuku Haoh: Sanmi Dōran Sensōki",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2011-07-21"
+    },
+    "UtaNoPrinceSamaRepeat": {
+      "name": "Uta no Prince-sama Repeat",
+      "url": "https://en.wikipedia.org/wiki/Uta_no_Prince-sama",
+      "date": "2011-08-11"
+    },
+    "PhantomKingdomPortable": {
+      "name": "Phantom Kingdom Portable",
+      "url": "https://en.wikipedia.org/wiki/Makai_Kingdom:_Chronicles_of_the_Sacred_Tome",
+      "date": "2011-10-06"
+    },
+    "UtaNoPrinceSamaMusic": {
+      "name": "Uta no Prince-sama Music",
+      "url": "https://en.wikipedia.org/wiki/Uta_no_Prince-sama",
+      "date": "2011-11-24"
+    },
+    "Disgaea3AbsenceOfDetention": {
+      "name": "Disgaea 3: Absence of Detention",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_3:_Absence_of_Justice",
+      "date": "2011-12-17"
+    },
+    "UtaNoPrinceSamaDebut": {
+      "name": "Uta no Prince-sama Debut",
+      "url": "https://en.wikipedia.org/wiki/Uta_no_Prince-sama",
+      "date": "2012-05-24"
+    },
+    "SpecialReportDivision": {
+      "name": "Special Report Division",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2012-08-23"
+    },
+    "TheGuidedFateParadox": {
+      "name": "The Guided Fate Paradox",
+      "url": "https://en.wikipedia.org/wiki/The_Guided_Fate_Paradox",
+      "date": "2013-01-24"
+    },
+    "UtaNoPrinceSamaAllStar": {
+      "name": "Uta no Prince-sama All Star",
+      "url": "https://en.wikipedia.org/wiki/Uta_no_Prince-sama",
+      "date": "2013-03-07"
+    },
+    "DisgaeaD2ABrighterDarkness": {
+      "name": "Disgaea D2: A Brighter Darkness",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_D2:_A_Brighter_Darkness",
+      "date": "2013-03-20"
+    },
+    "DisgaeaLegionBattle": {
+      "name": "Disgaea Legion Battle",
+      "url": "https://en.wikipedia.org/wiki/Disgaea",
+      "date": "2013-04-25"
+    },
+    "ZXZillionsOfEnemyXZekkaiNoCrusade": {
+      "name": "Z/X Zillions of Enemy X: Zekkai no Crusade",
+      "url": "https://en.wikipedia.org/wiki/Z%2FX",
+      "date": "2013-05-23"
+    },
+    "TheWitchAndTheHundredKnight": {
+      "name": "The Witch and the Hundred Knight",
+      "url": "https://en.wikipedia.org/wiki/The_Witch_and_the_Hundred_Knight",
+      "date": "2013-07-25"
+    },
+    "UtaNoPrinceSamaMusic2": {
+      "name": "Uta no Prince-sama Music 2",
+      "url": "https://en.wikipedia.org/wiki/Uta_no_Prince-sama",
+      "date": "2013-09-05"
+    },
+    "BattlePrincessOfArcadias": {
+      "name": "Battle Princess of Arcadias",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2013-09-26"
+    },
+    "KamigamiNoAsobiLudereDeorum": {
+      "name": "Kamigami no Asobi: Ludere deorum",
+      "url": "https://en.wikipedia.org/wiki/Kamigami_no_Asobi",
+      "date": "2013-10-24"
+    },
+    "Disgaea4APromiseRevisited": {
+      "name": "Disgaea 4: A Promise Revisited",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_4:_A_Promise_Unforgotten",
+      "date": "2014-01-30"
+    },
+    "IfYouThoughtItWasHaremParadiseItWasYandereHell": {
+      "name": "If You Thought It Was Harem Paradise, It Was Yandere Hell",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2014-04-24"
+    },
+    "HotaruNoNikkiTheFireflyDiary": {
+      "name": "Hotaru no Nikki: The Firefly Diary",
+      "url": "https://en.wikipedia.org/wiki/Hotaru_no_Nikki",
+      "date": "2014-06-19"
+    },
+    "ShinHayarigami": {
+      "name": "Shin Hayarigami",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2014-08-07"
+    },
+    "TheAwakenedFateUltimatum": {
+      "name": "The Awakened Fate Ultimatum",
+      "url": "https://en.wikipedia.org/wiki/The_Awakened_Fate_Ultimatum",
+      "date": "2014-09-25"
+    },
+    "GreatEdoBlacksmith": {
+      "name": "Great Edo Blacksmith",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2014-11-27"
+    },
+    "CriminalGirlsBusse": {
+      "name": "Criminal Girls: Busse",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2015-01-06"
+    },
+    "UtaNoPrinceSamaAllStarAfterSecret": {
+      "name": "Uta no Prince-sama All Star After Secret",
+      "url": "https://en.wikipedia.org/wiki/Uta_no_Prince-sama",
+      "date": "2015-02-26"
+    },
+    "Disgaea5AllianceOfVengeance": {
+      "name": "Disgaea 5: Alliance of Vengeance",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_5:_Alliance_of_Vengeance",
+      "date": "2015-03-26"
+    },
+    "TheWitchAndTheHundredKnightRevivalEdition": {
+      "name": "The Witch and the Hundred Knight Revival Edition",
+      "url": "https://en.wikipedia.org/wiki/The_Witch_and_the_Hundred_Knight",
+      "date": "2015-09-25"
+    },
+    "YomawariNightAlone": {
+      "name": "Yomawari: Night Alone",
+      "url": "https://en.wikipedia.org/wiki/Yomawari:_Night_Alone",
+      "date": "2015-10-29",
+      "files": {
+        "key": [
+          "Steam:477870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 477870"
+        ]
+      }
+    },
+    "CriminalGirls2PartyFavors": {
+      "name": "Criminal Girls 2: Party Favors",
+      "url": "https://en.wikipedia.org/wiki/Criminal_Girls_2:_Party_Favors",
+      "date": "2015-11-26"
+    },
+    "DisgaeaPC": {
+      "name": "Disgaea PC",
+      "url": "https://en.wikipedia.org/wiki/Disgaea:_Hour_of_Darkness",
+      "date": "2016-02-24",
+      "files": {
+        "key": [
+          "Steam:405900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 405900"
+        ]
+      }
+    },
+    "KamigamiNoAsobiInfinite": {
+      "name": "Kamigami no Asobi InFinite",
+      "url": "https://en.wikipedia.org/wiki/Kamigami_no_Asobi",
+      "date": "2016-04-21"
+    },
+    "ARoseInTheTwilight": {
+      "name": "A Rose in the Twilight",
+      "url": "https://en.wikipedia.org/wiki/A_Rose_in_the_Twilight",
+      "date": "2016-04-26",
+      "files": {
+        "key": [
+          "Steam:548840",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 548840"
+        ]
+      }
+    },
+    "CladunReturnsThisIsSengoku": {
+      "name": "Cladun Returns: This is Sengoku!",
+      "url": "https://en.wikipedia.org/wiki/Cladun_Returns:_This_is_Sengoku!",
+      "date": "2016-05-26",
+      "files": {
+        "key": [
+          "Steam:506260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 506260"
+        ]
+      }
+    },
+    "LabyrinthOfRefrainCovenOfDusk": {
+      "name": "Labyrinth of Refrain: Coven of Dusk",
+      "url": "https://en.wikipedia.org/wiki/Labyrinth_of_Refrain:_Coven_of_Dusk",
+      "date": "2016-06-23",
+      "files": {
+        "key": [
+          "Steam:566540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 566540"
+        ]
+      }
+    },
+    "ShinHayarigami2": {
+      "name": "Shin Hayarigami 2",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2016-07-07"
+    },
+    "PhantomBravePC": {
+      "name": "Phantom Brave PC",
+      "url": "https://en.wikipedia.org/wiki/Phantom_Brave",
+      "date": "2016-07-25",
+      "files": {
+        "key": [
+          "Steam:409870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 409870"
+        ]
+      }
+    },
+    "TheLongestFiveMinutes": {
+      "name": "The Longest Five Minutes",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2016-07-28",
+      "files": {
+        "key": [
+          "Steam:504110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 504110"
+        ]
+      }
+    },
+    "PennyPunchingPrincess": {
+      "name": "Penny-Punching Princess",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2016-11-24"
+    },
+    "Disgaea2PC": {
+      "name": "Disgaea 2 PC",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_2",
+      "date": "2017-01-30",
+      "files": {
+        "key": [
+          "Steam:495280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 495280"
+        ]
+      }
+    },
+    "TheWitchAndTheHundredKnight2": {
+      "name": "The Witch and the Hundred Knight 2",
+      "url": "https://en.wikipedia.org/wiki/The_Witch_and_the_Hundred_Knight_2",
+      "date": "2017-02-23"
+    },
+    "Disgaea5Complete": {
+      "name": "Disgaea 5 Complete",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_5",
+      "date": "2017-03-03",
+      "files": {
+        "key": [
+          "Steam:803600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 803600"
+        ]
+      }
+    },
+    "HakoniwaCompanyWorks": {
+      "name": "Hakoniwa Company Works",
+      "url": "https://en.wikipedia.org/wiki/Hakoniwa_Company_Works",
+      "date": "2017-07-13"
+    },
+    "YomawariMidnightShadows": {
+      "name": "Yomawari: Midnight Shadows",
+      "url": "https://en.wikipedia.org/wiki/Yomawari:_Midnight_Shadows",
+      "date": "2017-08-24",
+      "files": {
+        "key": [
+          "Steam:625980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 625980"
+        ]
+      }
+    },
+    "IwaihimeMatsuri": {
+      "name": "Iwaihime: Matsuri",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2017-09-07"
+    },
+    "MakaiWars": {
+      "name": "Makai Wars",
+      "url": "https://en.wikipedia.org/wiki/Makai_Wars",
+      "date": "2018-02-15"
+    },
+    "ThePrincessGuide": {
+      "name": "The Princess Guide",
+      "url": "https://en.wikipedia.org/wiki/The_Princess_Guide_(video_game)",
+      "date": "2018-03-08"
+    },
+    "LogicMahjongSouryuYoninUchiSanninUchi": {
+      "name": "Logic Mahjong Souryu: Yonin Uchi / Sannin Uchi",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2018-04-12"
+    },
+    "TheLiarPrincessAndTheBlindPrince": {
+      "name": "The Liar Princess and the Blind Prince",
+      "url": "https://en.wikipedia.org/wiki/The_Liar_Princess_and_the_Blind_Prince",
+      "date": "2018-05-31",
+      "files": {
+        "key": [
+          "Steam:3901910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3901910"
+        ]
+      }
+    },
+    "ClosedNightmare": {
+      "name": "Closed Nightmare",
+      "url": "https://en.wikipedia.org/wiki/Closed_Nightmare",
+      "date": "2018-07-19"
+    },
+    "Disgaea1Complete": {
+      "name": "Disgaea 1 Complete",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_1_Complete",
+      "date": "2018-07-26"
+    },
+    "YomawariTheLongNightCollection": {
+      "name": "Yomawari: The Long Night Collection",
+      "url": "https://en.wikipedia.org/wiki/Yomawari:_Night_Alone",
+      "date": "2018-10-25"
+    },
+    "LapisXLabyrinth": {
+      "name": "Lapis x Labyrinth",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2018-11-29"
+    },
+    "DestinyConnect": {
+      "name": "Destiny Connect",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2019-03-14"
+    },
+    "MurdererDetectiveJackTheRipper": {
+      "name": "Murderer Detective: Jack the Ripper",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2019-04-25"
+    },
+    "VoidTerrarium": {
+      "name": "Void Terrarium",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2020-01-23"
+    },
+    "PoisonControl": {
+      "name": "Poison Control",
+      "url": "https://en.wikipedia.org/wiki/Poison_Control",
+      "date": "2020-06-25"
+    },
+    "YoruTomosu": {
+      "name": "Yoru, Tomosu",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2020-07-30"
+    },
+    "MadRatDead": {
+      "name": "Mad Rat Dead",
+      "url": "https://en.wikipedia.org/wiki/Mad_Rat_Dead",
+      "date": "2020-10-29"
+    },
+    "LabyrinthOfGalleriaTheMoonSociety": {
+      "name": "Labyrinth of Galleria: The Moon Society",
+      "url": "https://en.wikipedia.org/wiki/Labyrinth_of_Galleria:_The_Moon_Society",
+      "date": "2020-11-26",
+      "files": {
+        "key": [
+          "Steam:1998340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1998340"
+        ]
+      }
+    },
+    "Disgaea6DefianceOfDestiny": {
+      "name": "Disgaea 6: Defiance of Destiny",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_6:_Defiance_of_Destiny",
+      "date": "2021-01-28"
+    },
+    "ProcessOfElimination": {
+      "name": "Process of Elimination",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2021-05-27"
+    },
+    "TheCruelKingAndTheGreatHero": {
+      "name": "The Cruel King and the Great Hero",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2021-06-24"
+    },
+    "ShinHayarigami3": {
+      "name": "Shin Hayarigami 3",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2021-07-29"
+    },
+    "Asatsugutori": {
+      "name": "Asatsugutori",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2021-11-25"
+    },
+    "MonsterMenuTheScavengersCookbook": {
+      "name": "Monster Menu: The Scavenger's Cookbook",
+      "url": "https://en.wikipedia.org/wiki/Monster_Menu:_The_Scavenger's_Cookbook",
+      "date": "2022-01-27"
+    },
+    "YomawariLostInTheDark": {
+      "name": "Yomawari: Lost in the Dark",
+      "url": "https://en.wikipedia.org/wiki/Yomawari:_Lost_in_the_Dark",
+      "date": "2022-04-21",
+      "files": {
+        "key": [
+          "Steam:1998330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1998330"
+        ]
+      }
+    },
+    "VoidTerrarium2": {
+      "name": "Void Terrarium 2",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2022-06-30"
+    },
+    "Disgaea7VowsOfTheVirtueless": {
+      "name": "Disgaea 7: Vows of the Virtueless",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_7:_Vows_of_the_Virtueless",
+      "date": "2023-01-26",
+      "files": {
+        "key": [
+          "Steam:2250600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2250600"
+        ]
+      }
+    },
+    "Xicatrice": {
+      "name": "Xicatrice",
+      "url": "https://en.wikipedia.org/wiki/Xicatrice",
+      "date": "2023-06-29"
+    },
+    "BarStellaAbyss": {
+      "name": "Bar Stella Abyss",
+      "url": "https://en.wikipedia.org/wiki/Bar_Stella_Abyss",
+      "date": "2024-02-29"
+    },
+    "PhantomBraveTheLostHero": {
+      "name": "Phantom Brave: The Lost Hero",
+      "url": "https://en.wikipedia.org/wiki/Phantom_Brave:_The_Lost_Hero",
+      "date": "2025-01-30",
+      "files": {
+        "key": [
+          "Steam:3049990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3049990"
+        ]
+      }
+    },
+    "DisgaeaMayhem": {
+      "name": "Disgaea Mayhem",
+      "url": "https://en.wikipedia.org/wiki/Disgaea_Mayhem",
+      "date": "2026-01-29",
+      "files": {
+        "key": [
+          "Steam:4402250",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4402250"
+        ]
+      }
+    },
+    "TheGrimmReapressAndTheDrearytaleMonster": {
+      "name": "The Grimm Reapress and the Drearytale Monster",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2026-04-30"
+    },
+    "VillageInTheShade": {
+      "name": "Village in the Shade",
+      "url": "https://en.wikipedia.org/wiki/Village_in_the_Shade",
+      "date": "2026-07-29",
+      "files": {
+        "key": [
+          "Steam:3934250",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3934250"
+        ]
+      }
+    },
+    "GOBBLE": {
+      "name": "GOBBLE",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2026-09-24",
+      "files": {
+        "key": [
+          "Steam:4439670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4439670"
+        ]
+      }
+    },
+    "PrinnyPartyGoingOverboard": {
+      "name": "Prinny Party: Going Overboard!",
+      "url": "https://en.wikipedia.org/wiki/Nippon_Ichi_Software",
+      "date": "2026-11-12",
+      "files": {
+        "key": [
+          "Steam:4509300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4509300"
+        ]
+      }
+    }
+  }
+}

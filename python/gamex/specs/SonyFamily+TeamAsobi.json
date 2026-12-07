@@ -1,0 +1,47 @@
+﻿{
+  "id": "Sony+TeamAsobi",
+  "name": "Team Asobi",
+  "studio": "Team Asobi",
+  "description": "Team Asobi games from the Wikipedia developed list, including the Japan Studio years. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2012",
+      "event": "Formed inside Japan Studio by Nicolas Doucet"
+    },
+    {
+      "date": "2021-04-01",
+      "event": "Spun out as its own PlayStation Studios studio. There is no outside sale. The games stay Sony+TeamAsobi"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Team_Asobi",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Sony.TeamAsobiArchive, GameX.Sony"
+    },
+    "Playroom": {
+      "name": "The Playroom",
+      "url": "https://en.wikipedia.org/wiki/The_Playroom_(2013_video_game)",
+      "date": "2013-01-01"
+    },
+    "PlayroomVR": {
+      "name": "The Playroom VR",
+      "url": "https://en.wikipedia.org/wiki/The_Playroom_VR",
+      "date": "2016-01-01"
+    },
+    "ABRM": {
+      "name": "Astro Bot Rescue Mission",
+      "url": "https://en.wikipedia.org/wiki/Astro_Bot_Rescue_Mission",
+      "date": "2018-01-01"
+    },
+    "AP": {
+      "name": "Astro's Playroom",
+      "url": "https://en.wikipedia.org/wiki/Astro's_Playroom",
+      "date": "2020-01-01"
+    },
+    "AB": {
+      "name": "Astro Bot",
+      "url": "https://en.wikipedia.org/wiki/Astro_Bot",
+      "date": "2024-01-01"
+    }
+  }
+}

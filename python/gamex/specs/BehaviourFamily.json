@@ -1,0 +1,720 @@
+﻿{
+  "id": "Behaviour",
+  "name": "Behaviour Interactive",
+  "studio": "Behaviour Interactive",
+  "description": "Behaviour Interactive games, including the Megatoon Interactive and Artificial Mind & Movement years. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "",
+      "event": "Founded as Megatoon Interactive, later Artificial Mind & Movement, then Behaviour Interactive. The studio stays independent"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+  "samples": [
+    "BehaviourFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Behaviour.BehaviourArchive, GameX.Behaviour"
+    },
+    "GA:LL": {
+      "name": "Goferwinkel's Adventures: The Lavender Land",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "1992-01-01"
+    },
+    "WJ:BBS": {
+      "name": "Wallobee Jack: The Bingi Burra Stone",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "1993-01-01"
+    },
+    "WJ:LL": {
+      "name": "Wallobee Jack: The Lost Lionardo",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "1994-01-01"
+    },
+    "WJ:SS": {
+      "name": "Wallobee Jack: Secret of the Sphinx",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "1994-01-01"
+    },
+    "WJ:TSA": {
+      "name": "Wallobee Jack: The Thai Sun Adventure",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "1994-01-01"
+    },
+    "TM:SWJ": {
+      "name": "The Temple of Monakumba: Starring Wallobee Jack",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "1994-01-01"
+    },
+    "MM": {
+      "name": "Mighty Machines",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "1996-01-01"
+    },
+    "JD": {
+      "name": "Jersey Devil",
+      "url": "https://en.wikipedia.org/wiki/Jersey_Devil_(video_game)",
+      "date": "1997-01-01"
+    },
+    "BB:LT": {
+      "name": "Bugs Bunny: Lost in Time",
+      "url": "https://en.wikipedia.org/wiki/Bugs_Bunny:_Lost_in_Time",
+      "date": "1999-01-01"
+    },
+    "Grinch": {
+      "name": "The Grinch",
+      "url": "https://en.wikipedia.org/wiki/The_Grinch_(video_game)",
+      "date": "2000-01-01"
+    },
+    "BBT:TB": {
+      "name": "Bugs Bunny & Taz: Time Busters",
+      "url": "https://en.wikipedia.org/wiki/Bugs_Bunny_&_Taz:_Time_Busters",
+      "date": "2000-01-01"
+    },
+    "SR": {
+      "name": "Smurf Racer!",
+      "url": "https://en.wikipedia.org/wiki/List_of_The_Smurfs_video_games",
+      "date": "2001-01-01"
+    },
+    "MIST": {
+      "name": "Monsters, Inc. Scream Team",
+      "url": "https://en.wikipedia.org/wiki/Monsters,_Inc._Scream_Team",
+      "date": "2001-01-01"
+    },
+    "IA": {
+      "name": "Ice Age",
+      "url": "https://en.wikipedia.org/wiki/Ice_Age_(2002_video_game)",
+      "date": "2002-01-01",
+      "files": {
+        "key": [
+          "Steam:4394890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4394890"
+        ]
+      }
+    },
+    "SDMM": {
+      "name": "Scooby-Doo! Mystery Mayhem",
+      "url": "https://en.wikipedia.org/wiki/Scooby-Doo!_Mystery_Mayhem",
+      "date": "2003-01-01"
+    },
+    "CS:SSD": {
+      "name": "Carmen Sandiego: The Secret of the Stolen Drums",
+      "url": "https://en.wikipedia.org/wiki/Carmen_Sandiego:_The_Secret_of_the_Stolen_Drums",
+      "date": "2004-01-01"
+    },
+    "HR": {
+      "name": "Home on the Range",
+      "url": "https://en.wikipedia.org/wiki/Home_on_the_Range_(video_game)",
+      "date": "2004-01-01"
+    },
+    "DKP2:DD": {
+      "name": "Disney's Kim Possible 2: Drakken's Demise",
+      "url": "https://en.wikipedia.org/wiki/Disney's_Kim_Possible_2:_Drakken's_Demise",
+      "date": "2004-01-01"
+    },
+    "Scaler": {
+      "name": "Scaler",
+      "url": "https://en.wikipedia.org/wiki/Scaler_(video_game)",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Steam:3117600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3117600"
+        ]
+      }
+    },
+    "GDM": {
+      "name": "Get on da Mic",
+      "url": "https://en.wikipedia.org/wiki/Get_on_da_Mic",
+      "date": "2004-01-01"
+    },
+    "LM2:LD": {
+      "name": "Lizzie McGuire 2: Lizzie Diaries",
+      "url": "https://en.wikipedia.org/wiki/Lizzie_McGuire",
+      "date": "2004-01-01"
+    },
+    "DM": {
+      "name": "Disney Move",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "2004-01-01"
+    },
+    "SDU": {
+      "name": "Scooby-Doo! Unmasked",
+      "url": "https://en.wikipedia.org/wiki/Scooby-Doo!_Unmasked",
+      "date": "2005-01-01"
+    },
+    "DKP3:TP": {
+      "name": "Disney's Kim Possible 3: Team Possible",
+      "url": "https://en.wikipedia.org/wiki/Disney's_Kim_Possible_3:_Team_Possible",
+      "date": "2005-01-01"
+    },
+    "TSR2:SS": {
+      "name": "That's So Raven 2: Supernatural Style",
+      "url": "https://en.wikipedia.org/wiki/That's_So_Raven#Video_games",
+      "date": "2005-01-01"
+    },
+    "EYWP": {
+      "name": "everGirl... your way to play!",
+      "url": "https://en.wikipedia.org/wiki/everGirl",
+      "date": "2005-01-01"
+    },
+    "CL": {
+      "name": "Chicken Little",
+      "url": "https://en.wikipedia.org/wiki/Chicken_Little_(video_game)",
+      "date": "2005-01-01",
+      "files": {
+        "key": [
+          "Steam:339040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 339040"
+        ]
+      }
+    },
+    "TT": {
+      "name": "Teen Titans",
+      "url": "https://en.wikipedia.org/wiki/Teen_Titans_(2005_video_game)",
+      "date": "2005-01-01"
+    },
+    "EENE:ME": {
+      "name": "Ed, Edd n Eddy: The Mis-Edventures",
+      "url": "https://en.wikipedia.org/wiki/Ed,_Edd_n_Eddy:_The_Mis-Edventures",
+      "date": "2005-01-01"
+    },
+    "Flow:UDU": {
+      "name": "Flow: Urban Dance Uprising",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "2005-01-01"
+    },
+    "DKP:Kimmunicator": {
+      "name": "Disney's Kim Possible: Kimmunicator",
+      "url": "https://en.wikipedia.org/wiki/Disney's_Kim_Possible:_Kimmunicator",
+      "date": "2005-01-01"
+    },
+    "TeenTitans": {
+      "name": "Teen Titans",
+      "url": "https://en.wikipedia.org/wiki/Teen_Titans_(2006_video_game)",
+      "date": "2006-01-01"
+    },
+    "MH": {
+      "name": "Monster House",
+      "url": "https://en.wikipedia.org/wiki/Monster_House_(video_game)",
+      "date": "2006-01-01"
+    },
+    "AB": {
+      "name": "The Ant Bully",
+      "url": "https://en.wikipedia.org/wiki/The_Ant_Bully_(video_game)",
+      "date": "2006-01-01"
+    },
+    "SLZC:TC": {
+      "name": "The Suite Life of Zack & Cody: Tipton Caper",
+      "url": "https://en.wikipedia.org/wiki/The_Suite_Life_of_Zack_&_Cody#Merchandising",
+      "date": "2006-01-01"
+    },
+    "SLZC:TT": {
+      "name": "The Suite Life of Zack & Cody: Tipton Trouble",
+      "url": "https://en.wikipedia.org/wiki/The_Suite_Life_of_Zack_&_Cody#Merchandising",
+      "date": "2006-01-01"
+    },
+    "TT2:BR": {
+      "name": "Teen Titans 2: The Brotherhood's Revenge",
+      "url": "https://en.wikipedia.org/wiki/Teen_Titans_(GBA_game)",
+      "date": "2006-01-01"
+    },
+    "DKP:WS": {
+      "name": "Disney's Kim Possible: What's the Switch?",
+      "url": "https://en.wikipedia.org/wiki/Disney's_Kim_Possible:_What's_the_Switch?",
+      "date": "2006-01-01"
+    },
+    "Sims2:Pets": {
+      "name": "The Sims 2: Pets",
+      "url": "https://en.wikipedia.org/wiki/The_Sims_2:_Pets",
+      "date": "2006-01-01"
+    },
+    "HF": {
+      "name": "Happy Feet",
+      "url": "https://en.wikipedia.org/wiki/Happy_Feet_(video_game)",
+      "date": "2006-01-01"
+    },
+    "DKP:GG": {
+      "name": "Disney's Kim Possible: Global Gemini",
+      "url": "https://en.wikipedia.org/wiki/Disney's_Kim_Possible:_Global_Gemini",
+      "date": "2007-01-01"
+    },
+    "DJ": {
+      "name": "Drake & Josh",
+      "url": "https://en.wikipedia.org/wiki/Drake_&_Josh_(video_game)",
+      "date": "2007-01-01"
+    },
+    "DJ:TS": {
+      "name": "Drake & Josh: Talent Showdown",
+      "url": "https://en.wikipedia.org/wiki/Drake_&_Josh:_Talent_Showdown",
+      "date": "2007-01-01"
+    },
+    "Enchanted:OUA": {
+      "name": "Enchanted: Once Upon Andalasia",
+      "url": "https://en.wikipedia.org/wiki/Enchanted_(film)#Merchandising",
+      "date": "2007-01-01"
+    },
+    "HSM:LD": {
+      "name": "High School Musical: Livin' the Dream",
+      "url": "https://en.wikipedia.org/wiki/High_School_Musical:_Livin'_the_Dream",
+      "date": "2007-01-01"
+    },
+    "HSM:MC": {
+      "name": "High School Musical: Makin' the Cut!",
+      "url": "https://en.wikipedia.org/wiki/High_School_Musical:_Makin'_the_Cut!",
+      "date": "2007-01-01"
+    },
+    "SpiderMan:FOF": {
+      "name": "Spider-Man: Friend or Foe",
+      "url": "https://en.wikipedia.org/wiki/Spider-Man:_Friend_or_Foe",
+      "date": "2007-01-01"
+    },
+    "SLZC:CS": {
+      "name": "The Suite Life of Zack & Cody: Circle of Spies",
+      "url": "https://en.wikipedia.org/wiki/The_Suite_Life_of_Zack_&_Cody#Merchandising",
+      "date": "2007-01-01"
+    },
+    "PR:SL": {
+      "name": "Power Rangers: Super Legends",
+      "url": "https://en.wikipedia.org/wiki/Power_Rangers:_Super_Legends",
+      "date": "2007-01-01"
+    },
+    "HSM:SI": {
+      "name": "High School Musical: Sing It!",
+      "url": "https://en.wikipedia.org/wiki/High_School_Musical:_Sing_It!",
+      "date": "2007-01-01"
+    },
+    "GC": {
+      "name": "The Golden Compass",
+      "url": "https://en.wikipedia.org/wiki/The_Golden_Compass_(video_game)",
+      "date": "2007-01-01",
+      "files": {
+        "key": [
+          "Steam:10440",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 10440"
+        ]
+      }
+    },
+    "HSM2:WTO": {
+      "name": "High School Musical 2: Work This Out!",
+      "url": "https://en.wikipedia.org/wiki/High_School_Musical_2:_Work_This_Out!",
+      "date": "2008-01-01"
+    },
+    "IM": {
+      "name": "Iron Man",
+      "url": "https://en.wikipedia.org/wiki/Iron_Man_(video_game)",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:10490",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 10490"
+        ]
+      }
+    },
+    "Mummy:TDE": {
+      "name": "The Mummy: Tomb of the Dragon Emperor",
+      "url": "https://en.wikipedia.org/wiki/The_Mummy:_Tomb_of_the_Dragon_Emperor_(video_game)",
+      "date": "2008-01-01"
+    },
+    "Mercenaries2:WF": {
+      "name": "Mercenaries 2: World in Flames",
+      "url": "https://en.wikipedia.org/wiki/Mercenaries_2:_World_in_Flames",
+      "date": "2008-01-01"
+    },
+    "TA:Game": {
+      "name": "Transformers Animated: The Game",
+      "url": "https://en.wikipedia.org/wiki/Transformers_Animated:_The_Game",
+      "date": "2008-01-01"
+    },
+    "KFP:LW": {
+      "name": "Kung Fu Panda: Legendary Warriors",
+      "url": "https://en.wikipedia.org/wiki/Kung_Fu_Panda:_Legendary_Warriors",
+      "date": "2008-01-01"
+    },
+    "LR:Conquest": {
+      "name": "The Lord of the Rings: Conquest",
+      "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_Conquest",
+      "date": "2009-01-01"
+    },
+    "MR": {
+      "name": "MySims Racing",
+      "url": "https://en.wikipedia.org/wiki/MySims_Racing",
+      "date": "2009-01-01"
+    },
+    "SIBLBS": {
+      "name": "Scene It? Bright Lights! Big Screen!",
+      "url": "https://en.wikipedia.org/wiki/Scene_It?_Bright_Lights!_Big_Screen!",
+      "date": "2009-01-01"
+    },
+    "IA:DD": {
+      "name": "Ice Age: Dawn of the Dinosaurs",
+      "url": "https://en.wikipedia.org/wiki/Ice_Age:_Dawn_of_the_Dinosaurs_(video_game)",
+      "date": "2009-01-01"
+    },
+    "IJSK": {
+      "name": "Indiana Jones and the Staff of Kings",
+      "url": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Staff_of_Kings",
+      "date": "2009-01-01"
+    },
+    "Shorts": {
+      "name": "Shorts",
+      "url": "https://en.wikipedia.org/wiki/Shorts_(2009_film)",
+      "date": "2009-01-01"
+    },
+    "Tetris": {
+      "name": "Tetris",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tetris_variants",
+      "date": "2009-01-01"
+    },
+    "Wet": {
+      "name": "Wet",
+      "url": "https://en.wikipedia.org/wiki/Wet_(video_game)",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:3447390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3447390"
+        ]
+      }
+    },
+    "MS": {
+      "name": "MySims SkyHeroes",
+      "url": "https://en.wikipedia.org/wiki/MySims_SkyHeroes",
+      "date": "2010-01-01"
+    },
+    "DCC": {
+      "name": "Doritos Crash Course",
+      "url": "https://en.wikipedia.org/wiki/Doritos_Crash_Course",
+      "date": "2010-01-01"
+    },
+    "DI": {
+      "name": "Dante's Inferno",
+      "url": "https://en.wikipedia.org/wiki/Dante's_Inferno_(video_game)",
+      "date": "2010-01-01"
+    },
+    "RWD": {
+      "name": "Revenge of the Wounded Dragons",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "2010-01-01"
+    },
+    "NB": {
+      "name": "Naughty Bear",
+      "url": "https://en.wikipedia.org/wiki/Naughty_Bear",
+      "date": "2010-01-01"
+    },
+    "X3UMA2": {
+      "name": "3D Ultra Minigolf Adventures 2",
+      "url": "https://en.wikipedia.org/wiki/3D_Ultra_Minigolf_(game_series)#3D_Ultra_Mini_Golf_Adventures_2",
+      "date": "2010-01-01"
+    },
+    "MQ": {
+      "name": "Monkey Quest",
+      "url": "https://en.wikipedia.org/wiki/Monkey_Quest",
+      "date": "2011-01-01"
+    },
+    "Ghostbusters:SS": {
+      "name": "Ghostbusters: Sanctum of Slime",
+      "url": "https://en.wikipedia.org/wiki/Ghostbusters:_Sanctum_of_Slime",
+      "date": "2011-01-01",
+      "files": {
+        "key": [
+          "Steam:9990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 9990"
+        ]
+      }
+    },
+    "Rango:VG": {
+      "name": "Rango: The Video Game",
+      "url": "https://en.wikipedia.org/wiki/Rango_(video_game)",
+      "date": "2011-01-01"
+    },
+    "Transformers:DM": {
+      "name": "Transformers: Dark of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Transformers:_Dark_of_the_Moon_(video_game)",
+      "date": "2011-01-01"
+    },
+    "WZ": {
+      "name": "Wipeout in the Zone",
+      "url": "https://en.wikipedia.org/wiki/Wipeout_in_the_Zone",
+      "date": "2011-01-01"
+    },
+    "AC:Chipwrecked": {
+      "name": "Alvin and the Chipmunks: Chipwrecked",
+      "url": "https://en.wikipedia.org/wiki/Alvin_and_the_Chipmunks:_Chipwrecked_(video_game)",
+      "date": "2011-01-01"
+    },
+    "Victorious:HAD": {
+      "name": "Victorious: Hollywood Arts Debut",
+      "url": "https://en.wikipedia.org/wiki/Victorious#Video_games",
+      "date": "2011-01-01"
+    },
+    "Voltron:DU": {
+      "name": "Voltron: Defender of the Universe",
+      "url": "https://en.wikipedia.org/wiki/Voltron:_Defender_of_the_Universe_(video_game)",
+      "date": "2011-01-01"
+    },
+    "Brave:VG": {
+      "name": "Brave: The Video Game",
+      "url": "https://en.wikipedia.org/wiki/Brave_(2012_video_game)",
+      "date": "2012-01-01"
+    },
+    "IA:CDAG": {
+      "name": "Ice Age: Continental Drift – Arctic Games",
+      "url": "https://en.wikipedia.org/wiki/Ice_Age:_Continental_Drift_–_Arctic_Games",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:224360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 224360"
+        ]
+      }
+    },
+    "Wipeout3": {
+      "name": "Wipeout 3",
+      "url": "https://en.wikipedia.org/wiki/Wipeout_(2008_U.S._game_show)#Wipeout:_The_Game",
+      "date": "2012-01-01"
+    },
+    "NB:PP": {
+      "name": "Naughty Bear: Panic in Paradise",
+      "url": "https://en.wikipedia.org/wiki/Naughty_Bear#Sequel",
+      "date": "2012-01-01"
+    },
+    "MU": {
+      "name": "Monsters University",
+      "url": "https://en.wikipedia.org/wiki/Monsters_University",
+      "date": "2013-01-01"
+    },
+    "AE": {
+      "name": "After Earth",
+      "url": "https://en.wikipedia.org/wiki/After_Earth#Video_game",
+      "date": "2013-01-01"
+    },
+    "DCC2": {
+      "name": "Doritos Crash Course 2",
+      "url": "https://en.wikipedia.org/wiki/Doritos_Crash_Course_2",
+      "date": "2013-01-01"
+    },
+    "DP": {
+      "name": "Disney's Planes",
+      "url": "https://en.wikipedia.org/wiki/Disney's_Planes#Video_game",
+      "date": "2013-01-01"
+    },
+    "PR:MG": {
+      "name": "Pacific Rim: The Mobile Game",
+      "url": "https://en.wikipedia.org/wiki/Pacific_Rim_(video_game)",
+      "date": "2013-01-01"
+    },
+    "PF:QCS": {
+      "name": "Phineas and Ferb: Quest for Cool Stuff",
+      "url": "https://en.wikipedia.org/wiki/Phineas_and_Ferb:_Quest_for_Cool_Stuff",
+      "date": "2013-01-01"
+    },
+    "SS:PRR": {
+      "name": "SpongeBob SquarePants: Plankton's Robotic Revenge",
+      "url": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants:_Plankton's_Robotic_Revenge",
+      "date": "2013-01-01"
+    },
+    "RBIB14": {
+      "name": "R.B.I. Baseball 14",
+      "url": "https://en.wikipedia.org/wiki/R.B.I._Baseball_14",
+      "date": "2014-01-01"
+    },
+    "ZT:Friends": {
+      "name": "Zoo Tycoon: Friends",
+      "url": "https://en.wikipedia.org/wiki/Zoo_Tycoon:_Friends",
+      "date": "2014-01-01"
+    },
+    "Middleearth:SM": {
+      "name": "Middle-earth: Shadow of Mordor",
+      "url": "https://en.wikipedia.org/wiki/Middle-earth:_Shadow_of_Mordor",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:241930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 241930"
+        ]
+      }
+    },
+    "PFG": {
+      "name": "Pro Feel Golf",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "2015-01-01"
+    },
+    "SH": {
+      "name": "SpongeBob HeroPants",
+      "url": "https://en.wikipedia.org/wiki/SpongeBob_HeroPants",
+      "date": "2015-01-01"
+    },
+    "Home:BP": {
+      "name": "Home: Boov Pop!",
+      "url": "https://en.wikipedia.org/wiki/Home_(2015_film)",
+      "date": "2015-01-01"
+    },
+    "FS": {
+      "name": "Fallout Shelter",
+      "url": "https://en.wikipedia.org/wiki/Fallout_Shelter",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:588430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 588430"
+        ]
+      }
+    },
+    "PM:SGA": {
+      "name": "The Peanuts Movie: Snoopy's Grand Adventure",
+      "url": "https://en.wikipedia.org/wiki/The_Peanuts_Movie:_Snoopy's_Grand_Adventure",
+      "date": "2015-01-01"
+    },
+    "DD": {
+      "name": "Dead by Daylight",
+      "url": "https://en.wikipedia.org/wiki/Dead_by_Daylight",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:381210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 381210"
+        ]
+      }
+    },
+    "Warhammer40000:EC": {
+      "name": "Warhammer 40,000: Eternal Crusade",
+      "url": "https://en.wikipedia.org/wiki/Warhammer_40,000:_Eternal_Crusade",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:375230",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 375230"
+        ]
+      }
+    },
+    "LHHG": {
+      "name": "Love & Hip Hop The Game",
+      "url": "https://en.wikipedia.org/wiki/Love_&_Hip_Hop",
+      "date": "2016-01-01"
+    },
+    "HW:DE": {
+      "name": "Halo Wars: Definitive Edition",
+      "url": "https://en.wikipedia.org/wiki/Halo_Wars",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:459220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 459220"
+        ]
+      }
+    },
+    "AC:Rebellion": {
+      "name": "Assassin's Creed: Rebellion",
+      "url": "https://en.wikipedia.org/wiki/Assassin's_Creed_Rebellion",
+      "date": "2017-01-01"
+    },
+    "Westworld": {
+      "name": "Westworld",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "2018-01-01"
+    },
+    "Deathgarden": {
+      "name": "Deathgarden",
+      "url": "https://en.wikipedia.org/wiki/Deathgarden",
+      "date": "2018-01-01"
+    },
+    "GT:BW": {
+      "name": "Game of Thrones: Beyond the Wall",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "2020-01-01"
+    },
+    "DDM": {
+      "name": "Dead by Daylight Mobile",
+      "url": "https://en.wikipedia.org/wiki/Dead_by_Daylight_Mobile",
+      "date": "2020-01-01"
+    },
+    "HY:DDDS": {
+      "name": "Hooked on You: A Dead by Daylight Dating Sim",
+      "url": "https://en.wikipedia.org/wiki/Hooked_on_You:_A_Dead_by_Daylight_Dating_Sim",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1866180",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1866180"
+        ]
+      }
+    },
+    "FM": {
+      "name": "Flippin Misfits",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1765520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1765520"
+        ]
+      }
+    },
+    "MYM": {
+      "name": "Meet Your Maker",
+      "url": "https://en.wikipedia.org/wiki/Meet_Your_Maker",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:1194810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1194810"
+        ]
+      }
+    },
+    "SH:Ascension": {
+      "name": "Silent Hill: Ascension",
+      "url": "https://en.wikipedia.org/wiki/Silent_Hill#Silent_Hill:_Ascension_(2023)",
+      "date": "2023-01-01"
+    },
+    "WF": {
+      "name": "What the Fog",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2139020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2139020"
+        ]
+      }
+    },
+    "WAW": {
+      "name": "Worms Across Worlds",
+      "url": "https://en.wikipedia.org/wiki/Behaviour_Interactive",
+      "date": "2025-01-01"
+    },
+    "Monopoly:SWHV": {
+      "name": "Monopoly: Star Wars Heroes vs. Villains",
+      "url": "https://en.wikipedia.org/wiki/Monopoly:_Star_Wars_Heroes_vs._Villains",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3936610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3936610"
+        ]
+      }
+    },
+    "SS:Shatterverse": {
+      "name": "Serious Sam: Shatterverse",
+      "url": "https://en.wikipedia.org/wiki/Serious_Sam:_Shatterverse",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:2067210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2067210"
+        ]
+      }
+    },
+    "Exterminauts": {
+      "name": "Exterminauts",
+      "url": "https://en.wikipedia.org/wiki/Exterminauts",
+      "files": {
+        "key": [
+          "Steam:4039200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4039200"
+        ]
+      }
+    }
+  }
+}

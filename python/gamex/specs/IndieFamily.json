@@ -1,0 +1,31 @@
+﻿{
+  "id": "Indie",
+  "name": "Indie",
+  "studio": "Indie",
+  "description": "Independent studios with fewer than 20 developed games. Each studio is an Indie+ child.",
+  "history": [
+    {
+      "date": "",
+      "event": "Each row is an independent studio. A publisher catalog is not in this family. The games stay on the Indie+ child"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Indie_game",
+  "samples": [
+    "IndieFamily+Drinkbox.Sample.json",
+    "IndieFamily+Facepunch.Sample.json",
+    "IndieFamily+HelloGames.Sample.json",
+    "IndieFamily+StudioMDHR.Sample.json",
+    "IndieFamily+Supergiant.Sample.json",
+    "IndieFamily+TeamCherry.Sample.json",
+    "IndieFamily+YachtClub.Sample.json"
+  ],
+  "specs": [
+    "IndieFamily+Drinkbox.json",
+    "IndieFamily+Facepunch.json",
+    "IndieFamily+HelloGames.json",
+    "IndieFamily+StudioMDHR.json",
+    "IndieFamily+Supergiant.json",
+    "IndieFamily+TeamCherry.json",
+    "IndieFamily+YachtClub.json"
+  ]
+}

@@ -1,0 +1,166 @@
+﻿{
+  "id": "Sony+Housemarque",
+  "name": "Housemarque",
+  "studio": "Housemarque",
+  "description": "Housemarque games from the Wikipedia developed list, including Bloodhouse and Terramarque. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1993",
+      "event": "Bloodhouse and Terramarque are founded, Finland's first commercial game studios"
+    },
+    {
+      "date": "1995-07-19",
+      "event": "The two studios merge as Housemarque Oy"
+    },
+    {
+      "date": "2021-06-29",
+      "event": "Sony Interactive Entertainment acquires Housemarque. The sale is accepted. The games stay Sony+Housemarque"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Housemarque",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Sony.HousemarqueArchive, GameX.Sony"
+    },
+    "Stardust": {
+      "name": "Stardust",
+      "url": "https://en.wikipedia.org/wiki/Stardust_(1993_video_game)",
+      "date": "1993-01-01"
+    },
+    "SS": {
+      "name": "Super Stardust",
+      "url": "https://en.wikipedia.org/wiki/Super_Stardust",
+      "date": "1994-01-01"
+    },
+    "Elfmania": {
+      "name": "Elfmania",
+      "url": "https://en.wikipedia.org/wiki/Elfmania",
+      "date": "1994-01-01"
+    },
+    "SS:DOS": {
+      "name": "Super Stardust",
+      "url": "https://en.wikipedia.org/wiki/Super_Stardust",
+      "date": "1996-01-01"
+    },
+    "AI": {
+      "name": "Alien Incident",
+      "url": "https://en.wikipedia.org/wiki/Alien_Incident",
+      "date": "1996-01-01"
+    },
+    "Reap": {
+      "name": "The Reap",
+      "url": "https://en.wikipedia.org/wiki/The_Reap",
+      "date": "1997-01-01"
+    },
+    "SSnow": {
+      "name": "Supreme Snowboarding",
+      "url": "https://en.wikipedia.org/wiki/Supreme_Snowboarding",
+      "date": "1999-01-01"
+    },
+    "TSnow": {
+      "name": "Transworld Snowboarding",
+      "url": "https://en.wikipedia.org/wiki/Transworld_Snowboarding_(video_game)",
+      "date": "2002-01-01"
+    },
+    "GM2005": {
+      "name": "Gizmondo Motocross 2005",
+      "url": "https://en.wikipedia.org/wiki/Housemarque",
+      "date": "2005-01-01"
+    },
+    "SSHD": {
+      "name": "Super Stardust HD",
+      "url": "https://en.wikipedia.org/wiki/Super_Stardust_HD",
+      "date": "2007-01-01"
+    },
+    "Golf": {
+      "name": "Golf: Tee It Up!",
+      "url": "https://en.wikipedia.org/wiki/Golf:_Tee_It_Up!",
+      "date": "2008-01-01"
+    },
+    "SSP": {
+      "name": "Super Stardust Portable",
+      "url": "https://en.wikipedia.org/wiki/Super_Stardust_HD",
+      "date": "2008-01-01"
+    },
+    "DN": {
+      "name": "Dead Nation",
+      "url": "https://en.wikipedia.org/wiki/Dead_Nation",
+      "date": "2010-01-01"
+    },
+    "Outland": {
+      "name": "Outland",
+      "url": "https://en.wikipedia.org/wiki/Outland_(video_game)",
+      "date": "2011-01-01",
+      "files": {
+        "key": [
+          "Steam:305050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 305050"
+        ]
+      }
+    },
+    "Furmins": {
+      "name": "Furmins",
+      "url": "https://en.wikipedia.org/wiki/Furmins",
+      "date": "2012-01-01"
+    },
+    "SSD": {
+      "name": "Super Stardust Delta",
+      "url": "https://en.wikipedia.org/wiki/Super_Stardust_Delta",
+      "date": "2012-01-01"
+    },
+    "ABT": {
+      "name": "Angry Birds Trilogy",
+      "url": "https://en.wikipedia.org/wiki/Angry_Birds_Trilogy",
+      "date": "2012-01-01"
+    },
+    "Resogun": {
+      "name": "Resogun",
+      "url": "https://en.wikipedia.org/wiki/Resogun",
+      "date": "2013-01-01"
+    },
+    "SSU": {
+      "name": "Super Stardust Ultra",
+      "url": "https://en.wikipedia.org/wiki/Super_Stardust_Ultra",
+      "date": "2015-01-01"
+    },
+    "Alienation": {
+      "name": "Alienation",
+      "url": "https://en.wikipedia.org/wiki/Alienation_(video_game)",
+      "date": "2016-01-01"
+    },
+    "NM": {
+      "name": "Nex Machina",
+      "url": "https://en.wikipedia.org/wiki/Nex_Machina",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:404540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 404540",
+          "Gog:1124718952",
+          "WinReg:GOG.com/Games/1124718952"
+        ]
+      }
+    },
+    "Matterfall": {
+      "name": "Matterfall",
+      "url": "https://en.wikipedia.org/wiki/Matterfall",
+      "date": "2017-01-01"
+    },
+    "Returnal": {
+      "name": "Returnal",
+      "url": "https://en.wikipedia.org/wiki/Returnal",
+      "date": "2021-01-01",
+      "files": {
+        "key": [
+          "Steam:1649240",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1649240"
+        ]
+      }
+    },
+    "Saros": {
+      "name": "Saros",
+      "url": "https://en.wikipedia.org/wiki/Saros_(video_game)",
+      "date": "2026-01-01"
+    }
+  }
+}

@@ -1,0 +1,207 @@
+﻿{
+  "id": "Bloober",
+  "name": "Bloober Team",
+  "studio": "Bloober Team",
+  "description": "Bloober Team games. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2008-11-06",
+      "event": "Founded"
+    },
+    {
+      "date": "2021-10",
+      "event": "Tencent acquires about 20 percent. That stake is not a sale of control"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Bloober_Team",
+  "samples": [
+    "BlooberFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Bloober.BlooberArchive, GameX.Bloober"
+    },
+    "History:EEE": {
+      "name": "History: Egypt – Engineering an Empire",
+      "url": "https://en.wikipedia.org/wiki/Engineering_an_Empire",
+      "date": "2010-01-01"
+    },
+    "HH": {
+      "name": "Hospital Havoc",
+      "url": "https://en.wikipedia.org/wiki/Bloober_Team",
+      "date": "2010-01-01"
+    },
+    "MM:Chopin": {
+      "name": "Music Master: Chopin",
+      "url": "https://en.wikipedia.org/wiki/Bloober_Team",
+      "date": "2010-01-01"
+    },
+    "PW:CF": {
+      "name": "Paper Wars: Cannon Fodder",
+      "url": "https://en.wikipedia.org/wiki/Paper_Wars:_Cannon_Fodder",
+      "date": "2010-01-01"
+    },
+    "DB": {
+      "name": "Double Bloob",
+      "url": "https://en.wikipedia.org/wiki/Double_Bloob",
+      "date": "2011-01-01"
+    },
+    "AMen": {
+      "name": "A-Men",
+      "url": "https://en.wikipedia.org/wiki/Bloober_Team",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:264460",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 264460"
+        ]
+      }
+    },
+    "DV": {
+      "name": "Deathmatch Village",
+      "url": "https://en.wikipedia.org/wiki/Bloober_Team",
+      "date": "2013-01-01"
+    },
+    "Men2": {
+      "name": "A-Men 2",
+      "url": "https://en.wikipedia.org/wiki/A-Men_2",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:294190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 294190"
+        ]
+      }
+    },
+    "BC": {
+      "name": "Basement Crawl",
+      "url": "https://en.wikipedia.org/wiki/Basement_Crawl",
+      "date": "2014-01-01"
+    },
+    "Brawl": {
+      "name": "Brawl",
+      "url": "https://en.wikipedia.org/wiki/Bloober_Team",
+      "date": "2015-01-01"
+    },
+    "LF": {
+      "name": "Layers of Fear",
+      "url": "https://en.wikipedia.org/wiki/Layers_of_Fear",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:1946700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1946700",
+          "Gog:1255378890",
+          "WinReg:GOG.com/Games/1255378890"
+        ]
+      }
+    },
+    "Observer": {
+      "name": "Observer",
+      "url": "https://en.wikipedia.org/wiki/Observer_(video_game)",
+      "date": "2017-01-01"
+    },
+    "LF2": {
+      "name": "Layers of Fear 2",
+      "url": "https://en.wikipedia.org/wiki/Layers_of_Fear_2",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:1029890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1029890",
+          "Gog:2032950534",
+          "WinReg:GOG.com/Games/2032950534"
+        ]
+      }
+    },
+    "BW": {
+      "name": "Blair Witch",
+      "url": "https://en.wikipedia.org/wiki/Blair_Witch_(video_game)",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:1092660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1092660",
+          "Gog:1823654232",
+          "WinReg:GOG.com/Games/1823654232"
+        ]
+      }
+    },
+    "Medium": {
+      "name": "The Medium",
+      "url": "https://en.wikipedia.org/wiki/The_Medium_(video_game)",
+      "date": "2021-01-01",
+      "files": {
+        "key": [
+          "Steam:1293160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1293160",
+          "Gog:1260828108",
+          "WinReg:GOG.com/Games/1260828108"
+        ]
+      }
+    },
+    "LayersFear": {
+      "name": "Layers of Fear",
+      "url": "https://en.wikipedia.org/wiki/Layers_of_Fear_(2023_video_game)",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:1946700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1946700",
+          "Gog:1255378890",
+          "WinReg:GOG.com/Games/1255378890"
+        ]
+      }
+    },
+    "SH2": {
+      "name": "Silent Hill 2",
+      "url": "https://en.wikipedia.org/wiki/Silent_Hill_2_(2024_video_game)",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2124490",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2124490",
+          "Gog:2051029707",
+          "WinReg:GOG.com/Games/2051029707"
+        ]
+      }
+    },
+    "Cronos:ND": {
+      "name": "Cronos: The New Dawn",
+      "url": "https://en.wikipedia.org/wiki/Cronos:_The_New_Dawn",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2101960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2101960",
+          "Gog:1546068368",
+          "WinReg:GOG.com/Games/1546068368"
+        ]
+      }
+    },
+    "ST:SF": {
+      "name": "Star Trek: Shadow Frontier",
+      "url": "https://en.wikipedia.org/wiki/Bloober_Team",
+      "date": "2027-01-01",
+      "files": {
+        "key": [
+          "Steam:4744030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4744030"
+        ]
+      }
+    },
+    "Onyx:DG": {
+      "name": "Onyx: The Dark Grip",
+      "url": "https://en.wikipedia.org/wiki/Onyx:_The_Dark_Grip",
+      "date": "2027-01-01"
+    },
+    "SH": {
+      "name": "Silent Hill",
+      "url": "https://en.wikipedia.org/wiki/Silent_Hill_(upcoming_game)"
+    },
+    "LF3": {
+      "name": "Layers of Fear 3",
+      "url": "https://en.wikipedia.org/wiki/Bloober_Team"
+    }
+  }
+}

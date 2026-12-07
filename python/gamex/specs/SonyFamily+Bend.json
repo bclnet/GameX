@@ -1,0 +1,119 @@
+﻿{
+  "id": "Sony+Bend",
+  "name": "Bend Studio",
+  "studio": "Bend Studio",
+  "description": "Bend Studio games from the Wikipedia developed list, including Blank, Berlyn & Co. and Eidetic. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1992",
+      "event": "Founded as Blank, Berlyn & Co. by Marc Blank and Michael Berlyn"
+    },
+    {
+      "date": "1995-04",
+      "event": "Renamed Eidetic"
+    },
+    {
+      "date": "2000",
+      "event": "Sony Computer Entertainment acquires Eidetic and renames it Bend Studio. The sale is accepted. The games stay Sony+Bend"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Bend_Studio",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Sony.BendArchive, GameX.Sony"
+    },
+    "CMC": {
+      "name": "Columbo's Mystery Capers",
+      "url": "https://en.wikipedia.org/wiki/Bend_Studio",
+      "date": "1993-01-01"
+    },
+    "DCP": {
+      "name": "Dell Crossword Puzzles",
+      "url": "https://en.wikipedia.org/wiki/Bend_Studio",
+      "date": "1993-01-01"
+    },
+    "DCP:W": {
+      "name": "Dell Crossword Puzzles and Other Word Games",
+      "url": "https://en.wikipedia.org/wiki/Bend_Studio",
+      "date": "1994-01-01"
+    },
+    "Motile": {
+      "name": "Motile",
+      "url": "https://en.wikipedia.org/wiki/Bend_Studio",
+      "date": "1994-01-01"
+    },
+    "LAF": {
+      "name": "Live Action Football",
+      "url": "https://en.wikipedia.org/wiki/Bend_Studio",
+      "date": "1994-01-01"
+    },
+    "Bubsy3D": {
+      "name": "Bubsy 3D",
+      "url": "https://en.wikipedia.org/wiki/Bubsy_3D",
+      "date": "1996-01-01"
+    },
+    "SF": {
+      "name": "Syphon Filter",
+      "url": "https://en.wikipedia.org/wiki/Syphon_Filter_(video_game)",
+      "date": "1999-01-01"
+    },
+    "SF2": {
+      "name": "Syphon Filter 2",
+      "url": "https://en.wikipedia.org/wiki/Syphon_Filter_2",
+      "date": "2000-01-01"
+    },
+    "SF3": {
+      "name": "Syphon Filter 3",
+      "url": "https://en.wikipedia.org/wiki/Syphon_Filter_3",
+      "date": "2001-01-01"
+    },
+    "SF:OS": {
+      "name": "Syphon Filter: The Omega Strain",
+      "url": "https://en.wikipedia.org/wiki/Syphon_Filter:_The_Omega_Strain",
+      "date": "2004-01-01"
+    },
+    "SF:DM": {
+      "name": "Syphon Filter: Dark Mirror",
+      "url": "https://en.wikipedia.org/wiki/Syphon_Filter:_Dark_Mirror",
+      "date": "2006-01-01"
+    },
+    "SF:LS": {
+      "name": "Syphon Filter: Logan's Shadow",
+      "url": "https://en.wikipedia.org/wiki/Syphon_Filter:_Logan's_Shadow",
+      "date": "2007-01-01"
+    },
+    "SF:CO": {
+      "name": "Syphon Filter: Combat Ops",
+      "url": "https://en.wikipedia.org/wiki/Syphon_Filter:_Combat_Ops",
+      "date": "2007-01-01"
+    },
+    "R:R": {
+      "name": "Resistance: Retribution",
+      "url": "https://en.wikipedia.org/wiki/Resistance:_Retribution",
+      "date": "2009-01-01"
+    },
+    "UC:GA": {
+      "name": "Uncharted: Golden Abyss",
+      "url": "https://en.wikipedia.org/wiki/Uncharted:_Golden_Abyss",
+      "date": "2011-01-01"
+    },
+    "UC:FFF": {
+      "name": "Uncharted: Fight for Fortune",
+      "url": "https://en.wikipedia.org/wiki/Uncharted:_Fight_for_Fortune",
+      "date": "2012-01-01"
+    },
+    "DG": {
+      "name": "Days Gone",
+      "url": "https://en.wikipedia.org/wiki/Days_Gone",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:1259420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1259420",
+          "Gog:1127395101",
+          "WinReg:GOG.com/Games/1127395101"
+        ]
+      }
+    }
+  }
+}

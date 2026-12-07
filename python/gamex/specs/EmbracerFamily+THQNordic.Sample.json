@@ -1,0 +1,438 @@
+﻿{
+  "AFoS": {
+    "name": "Arcania: Fall of Setarrif",
+    "files": []
+  },
+  "PRE": {
+    "name": "Painkiller: Recurring Evil",
+    "files": []
+  },
+  "BoUT": {
+    "name": "The Book of Unwritten Tales",
+    "files": []
+  },
+  "S2FD": {
+    "name": "SpellForce 2: Faith in Destiny",
+    "files": []
+  },
+  "MSVT": {
+    "name": "Mystery Series: A Vampire Tale",
+    "files": []
+  },
+  "DLM": {
+    "name": "Dungeon Lords: MMXII",
+    "files": []
+  },
+  "PHD": {
+    "name": "Painkiller: Hell & Damnation",
+    "files": []
+  },
+  "BoUTTCC": {
+    "name": "The Book of Unwritten Tales: The Critter Chronicles",
+    "files": []
+  },
+  "RE1": {
+    "name": "The Raven: Episode 1",
+    "files": []
+  },
+  "RE2": {
+    "name": "The Raven: Episode 2",
+    "files": []
+  },
+  "RE3": {
+    "name": "The Raven: Episode 3",
+    "files": []
+  },
+  "RLoMT": {
+    "name": "The Raven: Legacy of a Master Thief",
+    "files": []
+  },
+  "BWK": {
+    "name": "Battle Worlds: Kronos",
+    "files": []
+  },
+  "DA": {
+    "name": "Deadfall Adventures",
+    "files": []
+  },
+  "S2DoTP": {
+    "name": "SpellForce 2: Demons of the Past",
+    "files": []
+  },
+  "MvAS": {
+    "name": "MX vs. ATV: Supercross",
+    "files": []
+  },
+  "BoUT2": {
+    "name": "The Book of Unwritten Tales 2",
+    "files": []
+  },
+  "SCBL": {
+    "name": "Shadowrun Chronicles: Boston Lockdown",
+    "files": []
+  },
+  "LoKA": {
+    "name": "Legend of Kay: Anniversary",
+    "files": []
+  },
+  "MvASE": {
+    "name": "MX vs. ATV Supercross Encore",
+    "files": []
+  },
+  "D2DE": {
+    "name": "Darksiders II: Deathinitive Edition",
+    "files": []
+  },
+  "TITP": {
+    "name": "This Is the Police",
+    "files": []
+  },
+  "TQAE": {
+    "name": "Titan Quest: Anniversary Edition",
+    "files": []
+  },
+  "DWE": {
+    "name": "Darksiders: Warmastered Edition",
+    "files": []
+  },
+  "WS": {
+    "name": "We Sing",
+    "files": []
+  },
+  "DB": {
+    "name": "De Blob",
+    "files": []
+  },
+  "LQ": {
+    "name": "Lock's Quest",
+    "files": []
+  },
+  "NHSO": {
+    "name": "Neighbours from Hell: Season One",
+    "files": []
+  },
+  "DB2": {
+    "name": "De Blob 2",
+    "files": []
+  },
+  "SME": {
+    "name": "Sine Mora EX",
+    "files": []
+  },
+  "SvT": {
+    "name": "Snipers vs. Thieves",
+    "files": []
+  },
+  "PP": {
+    "name": "Puzzle Pests",
+    "files": []
+  },
+  "BEoCH": {
+    "name": "Baja: Edge of Control HD",
+    "files": []
+  },
+  "BCN": {
+    "name": "Battle Chasers: Nightwar",
+    "files": []
+  },
+  "WSP": {
+    "name": "We Sing Pop!",
+    "files": []
+  },
+  "MH": {
+    "name": "The Muscle Hustle",
+    "files": []
+  },
+  "STCM": {
+    "name": "Sphinx and the Cursed Mummy",
+    "files": []
+  },
+  "TQRK": {
+    "name": "Titan Quest: Ragnarök",
+    "files": []
+  },
+  "BM": {
+    "name": "Black Mirror",
+    "files": []
+  },
+  "S3": {
+    "name": "SpellForce 3",
+    "files": []
+  },
+  "RR": {
+    "name": "Rad Rodgers",
+    "files": []
+  },
+  "RavenRemastered": {
+    "name": "The Raven Remastered",
+    "files": []
+  },
+  "TQ": {
+    "name": "Titan Quest",
+    "files": []
+  },
+  "MvAAO": {
+    "name": "MX vs. ATV All Out",
+    "files": []
+  },
+  "Wreckfest": {
+    "name": "Wreckfest",
+    "files": []
+  },
+  "TITP2": {
+    "name": "This Is the Police 2",
+    "files": []
+  },
+  "Darksiders3": {
+    "name": "Darksiders III",
+    "files": []
+  },
+  "JAR": {
+    "name": "Jagged Alliance: Rage!",
+    "files": []
+  },
+  "D3TC": {
+    "name": "Darksiders III: The Crucible",
+    "files": []
+  },
+  "FadeSilence": {
+    "name": "Fade to Silence",
+    "files": []
+  },
+  "TQA": {
+    "name": "Titan Quest: Atlantis",
+    "files": []
+  },
+  "S3SH": {
+    "name": "SpellForce 3: Soul Harvest",
+    "files": []
+  },
+  "MJST": {
+    "name": "Monster Jam: Steel Titans",
+    "files": []
+  },
+  "D3KoTV": {
+    "name": "Darksiders III: Keepers of the Void",
+    "files": []
+  },
+  "RC": {
+    "name": "Rebel Cops",
+    "files": []
+  },
+  "MKHIB": {
+    "name": "Monkey King: Hero Is Back",
+    "files": []
+  },
+  "MKHIB:UH": {
+    "name": "Monkey King: Hero Is Back - Uproar in Heaven",
+    "files": []
+  },
+  "DG": {
+    "name": "Darksiders Genesis",
+    "files": []
+  },
+  "MKHIB:MP": {
+    "name": "Monkey King: Hero Is Back - Mind Palace",
+    "files": []
+  },
+  "DCL:TG": {
+    "name": "DCL - The Game",
+    "files": []
+  },
+  "Desperados3": {
+    "name": "Desperados III",
+    "files": []
+  },
+  "SSBBB:R": {
+    "name": "SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated",
+    "files": []
+  },
+  "DAH": {
+    "name": "Destroy All Humans!",
+    "files": []
+  },
+  "KoARR": {
+    "name": "Kingdoms of Amalur: Re-Reckoning",
+    "files": []
+  },
+  "ADD": {
+    "name": "AquaNox: Deep Descent",
+    "files": []
+  },
+  "S3FG": {
+    "name": "SpellForce 3: Fallen God",
+    "files": []
+  },
+  "SpellForce3": {
+    "name": "SpellForce 3: Versus",
+    "files": []
+  },
+  "CBTA": {
+    "name": "Chronos: Before the Ashes",
+    "files": []
+  },
+  "MJST2": {
+    "name": "Monster Jam: Steel Titans 2",
+    "files": []
+  },
+  "Biomutant": {
+    "name": "Biomutant",
+    "files": []
+  },
+  "WAF": {
+    "name": "We Are Football",
+    "files": []
+  },
+  "Comanche": {
+    "name": "Comanche",
+    "files": []
+  },
+  "TQEE": {
+    "name": "Titan Quest: Eternal Embers",
+    "files": []
+  },
+  "ThisIsThePresident": {
+    "name": "This Is the President",
+    "files": []
+  },
+  "KoARR:F": {
+    "name": "Kingdoms of Amalur: Re-Reckoning - Fatesworn",
+    "files": []
+  },
+  "ER": {
+    "name": "Expeditions: Rome",
+    "files": []
+  },
+  "DAHCC": {
+    "name": "Destroy All Humans!: Clone Carnage",
+    "files": []
+  },
+  "S3R": {
+    "name": "SpellForce 3: Reforced",
+    "files": []
+  },
+  "S3R:FG": {
+    "name": "SpellForce 3: Reforced - Fallen God",
+    "files": []
+  },
+  "S3R:SH": {
+    "name": "SpellForce 3: Reforced - Soul Harvest",
+    "files": []
+  },
+  "Guild3": {
+    "name": "The Guild 3",
+    "files": []
+  },
+  "DAH2R": {
+    "name": "Destroy All Humans! 2: Reprobed",
+    "files": []
+  },
+  "SuperPower3": {
+    "name": "SuperPower 3",
+    "files": []
+  },
+  "Valiant": {
+    "name": "The Valiant",
+    "files": []
+  },
+  "WAFNT": {
+    "name": "We Are Football: National Teams",
+    "files": []
+  },
+  "KoH2S": {
+    "name": "Knights of Honor II: Sovereign",
+    "files": []
+  },
+  "SSTCS": {
+    "name": "SpongeBob SquarePants: The Cosmic Shake",
+    "files": []
+  },
+  "SCoE": {
+    "name": "SpellForce: Conquest of Eo",
+    "files": []
+  },
+  "Jected:R": {
+    "name": "Jected - Rivals",
+    "files": []
+  },
+  "AFF": {
+    "name": "AEW Fight Forever",
+    "files": []
+  },
+  "JA3": {
+    "name": "Jagged Alliance 3",
+    "files": []
+  },
+  "T5CC": {
+    "name": "Trine 5: A Clockwork Conspiracy",
+    "files": []
+  },
+  "GC": {
+    "name": "Gothic Classic",
+    "files": []
+  },
+  "LTH": {
+    "name": "Last Train Home",
+    "files": []
+  },
+  "G2CC": {
+    "name": "Gothic II Complete Classic",
+    "files": []
+  },
+  "ONB": {
+    "name": "Outcast: A New Beginning",
+    "files": []
+  },
+  "ATD": {
+    "name": "Alone in the Dark",
+    "files": []
+  },
+  "SPSD": {
+    "name": "South Park: Snow Day!",
+    "files": []
+  },
+  "EMR": {
+    "name": "Epic Mickey: Rebrushed",
+    "files": []
+  },
+  "Locomoto": {
+    "name": "Locomoto",
+    "files": []
+  },
+  "Wreckreation": {
+    "name": "Wreckreation",
+    "files": []
+  },
+  "S2R": {
+    "name": "Sacred 2 Remaster",
+    "files": []
+  },
+  "SSToTT": {
+    "name": "SpongeBob SquarePants: Titans of the Tide",
+    "files": []
+  },
+  "Reanimal": {
+    "name": "Reanimal",
+    "files": []
+  },
+  "PTCoTPK": {
+    "name": "Pumuckl and the Crown of the Pirate King",
+    "files": []
+  },
+  "ToT": {
+    "name": "Tides of Tomorrow",
+    "files": []
+  },
+  "G1R": {
+    "name": "Gothic 1 Remake",
+    "files": []
+  },
+  "G3C": {
+    "name": "Gothic 3 Classic",
+    "files": []
+  },
+  "TQ2": {
+    "name": "Titan Quest II",
+    "files": []
+  }
+}

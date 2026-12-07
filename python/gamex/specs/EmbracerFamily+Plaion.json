@@ -1,0 +1,1484 @@
+﻿{
+  "id": "Embracer+Plaion",
+  "name": "Plaion",
+  "studio": "Plaion",
+  "description": "Plaion games from the Deep Silver published list. The company page has no developed table. Warhorse and 4A games stay on their own specs. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1994",
+      "event": "Founded as Koch Media by Franz Koch and Klemens Kundratitz"
+    },
+    {
+      "date": "2018-02-14",
+      "event": "THQ Nordic AB, now Embracer, acquires Koch Media. The sale is accepted. The games stay Embracer+Plaion"
+    },
+    {
+      "date": "2022-08-04",
+      "event": "Rebranded Plaion. Deep Silver is the games label"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Plaion",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Embracer.PlaionArchive, GameX.Embracer"
+    },
+    "WW2FC": {
+      "name": "World War II: Frontline Command",
+      "url": "https://en.wikipedia.org/wiki/World_War_II:_Frontline_Command",
+      "date": "2003-05-02",
+      "dev": "The Bitmap Brothers"
+    },
+    "XTT": {
+      "name": "X²: The Threat",
+      "url": "https://en.wikipedia.org/wiki/X2:_The_Threat",
+      "date": "2004-02-04",
+      "dev": "Egosoft"
+    },
+    "SFUYL": {
+      "name": "Singles: Flirt Up Your Life!",
+      "url": "https://en.wikipedia.org/wiki/Singles:_Flirt_Up_Your_Life",
+      "date": "2004-02-11",
+      "dev": "Rotobee Realtime 3D"
+    },
+    "KM2004": {
+      "name": "Kicker Manager 2004",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2004-06-11",
+      "dev": "Proline Software"
+    },
+    "FLDoG": {
+      "name": "The Fall: Last Days of Gaia",
+      "url": "https://en.wikipedia.org/wiki/The_Fall:_Last_Days_of_Gaia",
+      "date": "2004-11-15",
+      "dev": "Silver Style Entertainment"
+    },
+    "Scrapland": {
+      "name": "Scrapland",
+      "url": "https://en.wikipedia.org/wiki/Scrapland",
+      "date": "2005-02-04",
+      "dev": "Mercury Steam Entertainment / The Mauretania Import Export Company"
+    },
+    "S2TT": {
+      "name": "Singles 2: Triple Trouble",
+      "url": "https://en.wikipedia.org/wiki/Singles_2:_Triple_Trouble",
+      "date": "2005-05-27",
+      "dev": "Rotobee Realtime 3D"
+    },
+    "ATHH": {
+      "name": "Alexander: The Heroes Hour",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2005-06-02",
+      "dev": "Meridian'93"
+    },
+    "E2160": {
+      "name": "Earth 2160",
+      "url": "https://en.wikipedia.org/wiki/Earth_2160",
+      "date": "2005-09-02",
+      "dev": "Reality Pump",
+      "files": {
+        "key": [
+          "Steam:1900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1900",
+          "Gog:1207658740",
+          "WinReg:GOG.com/Games/1207658740"
+        ]
+      }
+    },
+    "NH": {
+      "name": "Neuro Hunter",
+      "url": "https://en.wikipedia.org/wiki/Neuro_Hunter",
+      "date": "2005-09-02",
+      "dev": "Media Art",
+      "files": {
+        "key": [
+          "Steam:4899790",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4899790"
+        ]
+      }
+    },
+    "KUFH": {
+      "name": "Kingdom Under Fire: Heroes",
+      "url": "https://en.wikipedia.org/wiki/Kingdom_Under_Fire:_Heroes",
+      "date": "2005-10-07",
+      "dev": "Blueside",
+      "files": {
+        "key": [
+          "Steam:1315200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1315200",
+          "Gog:1664426576",
+          "WinReg:GOG.com/Games/1664426576"
+        ]
+      }
+    },
+    "XR": {
+      "name": "X³: Reunion",
+      "url": "https://en.wikipedia.org/wiki/X3:_Reunion",
+      "date": "2005-10-28",
+      "dev": "Egosoft"
+    },
+    "KM": {
+      "name": "Kicker Manager",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2006-03-03",
+      "dev": "Proline Software"
+    },
+    "S2SW": {
+      "name": "SpellForce 2: Shadow Wars",
+      "url": "https://en.wikipedia.org/wiki/SpellForce_2:_Shadow_Wars",
+      "date": "2006-04-07",
+      "dev": "Phenomic Game Development",
+      "files": {
+        "key": [
+          "Steam:17800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 17800"
+        ]
+      }
+    },
+    "WT": {
+      "name": "War on Terror",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2006-04-07",
+      "dev": "Digital Reality Software"
+    },
+    "CL": {
+      "name": "City Life",
+      "url": "https://en.wikipedia.org/wiki/City_Life_(video_game)",
+      "date": "2006-04-28",
+      "dev": "Monte Cristo",
+      "files": {
+        "key": [
+          "Steam:4400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4400"
+        ]
+      }
+    },
+    "WZ": {
+      "name": "Wildlife Zoo",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2006-05-12",
+      "dev": "B-Alive"
+    },
+    "RB": {
+      "name": "Rush for Berlin",
+      "url": "https://en.wikipedia.org/wiki/Rush_for_Berlin",
+      "date": "2006-05-26",
+      "dev": "StormRegion"
+    },
+    "SFT": {
+      "name": "Secret Files: Tunguska",
+      "url": "https://en.wikipedia.org/wiki/Secret_Files:_Tunguska",
+      "date": "2006-09-04",
+      "dev": "Fusionsphere Systems / Animation Arts",
+      "files": {
+        "key": [
+          "Steam:40330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 40330",
+          "Gog:1131357530",
+          "WinReg:GOG.com/Games/1131357530"
+        ]
+      }
+    },
+    "ParaWorld": {
+      "name": "ParaWorld",
+      "url": "https://en.wikipedia.org/wiki/ParaWorld",
+      "date": "2006-09-15",
+      "dev": "SEK"
+    },
+    "Guild2": {
+      "name": "The Guild 2",
+      "url": "https://en.wikipedia.org/wiki/The_Guild_2",
+      "date": "2006-09-15",
+      "dev": "4HEAD Studios",
+      "files": {
+        "key": [
+          "Steam:39650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 39650",
+          "Gog:1207660743",
+          "WinReg:GOG.com/Games/1207660743"
+        ]
+      }
+    },
+    "X1701D": {
+      "name": "1701 A.D.",
+      "url": "https://en.wikipedia.org/wiki/Anno_1701",
+      "date": "2006-10-26",
+      "dev": "Related Designs"
+    },
+    "WMoC": {
+      "name": "Warhammer: Mark of Chaos",
+      "url": "https://en.wikipedia.org/wiki/Warhammer:_Mark_of_Chaos",
+      "date": "2006-11-14",
+      "dev": "Black Hole Entertainment"
+    },
+    "XRX": {
+      "name": "Xpand Rally Xtreme",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2006-12-01",
+      "dev": "Prominence",
+      "files": {
+        "key": [
+          "Steam:3050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3050"
+        ]
+      }
+    },
+    "WP2H": {
+      "name": "Wildlife Park 2: Horses",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2007-01-01",
+      "dev": "B-Alive",
+      "files": {
+        "key": [
+          "Steam:307770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 307770"
+        ]
+      }
+    },
+    "S2DS": {
+      "name": "SpellForce 2: Dragon Storm",
+      "url": "https://en.wikipedia.org/wiki/SpellForce_2:_Dragon_Storm",
+      "date": "2007-03-23",
+      "dev": "Phenomic Game Development",
+      "files": {
+        "key": [
+          "Steam:17810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 17810"
+        ]
+      }
+    },
+    "WP2CZ": {
+      "name": "Wildlife Park 2: Crazy Zoo",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2007-03-30",
+      "dev": "B-Alive",
+      "files": {
+        "key": [
+          "Steam:306480",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 306480"
+        ]
+      }
+    },
+    "CLWE": {
+      "name": "City Life: World Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2007-04-13",
+      "dev": "Monte Cristo"
+    },
+    "DoM": {
+      "name": "Dawn of Magic",
+      "url": "https://en.wikipedia.org/wiki/Dawn_of_Magic",
+      "date": "2007-04-27",
+      "dev": "SkyFallen Entertainment",
+      "files": {
+        "key": [
+          "Steam:4938460",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4938460"
+        ]
+      }
+    },
+    "RBRTB": {
+      "name": "Rush for Berlin: Rush for the Bomb",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2007-04-27",
+      "dev": "StormRegion"
+    },
+    "G2PoTES": {
+      "name": "The Guild 2: Pirates of the European Seas",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2007-05-18",
+      "dev": "4HEAD Studios",
+      "files": {
+        "key": [
+          "Steam:39660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 39660",
+          "Gog:1207660753",
+          "WinReg:GOG.com/Games/1207660753"
+        ]
+      }
+    },
+    "WP2MW": {
+      "name": "Wildlife Park 2: Marine World",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2007-08-31",
+      "dev": "B-Alive",
+      "files": {
+        "key": [
+          "Steam:307900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 307900"
+        ]
+      }
+    },
+    "WSCS200708": {
+      "name": "World Snooker Championship: Season 2007-08",
+      "url": "https://en.wikipedia.org/wiki/World_Snooker_Championship:_Season_2007-08",
+      "date": "2007-10-26",
+      "dev": "Blade Interactive"
+    },
+    "CL2008E": {
+      "name": "City Life: 2008 Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2007-11-26",
+      "dev": "Monte Cristo"
+    },
+    "CrossworDS": {
+      "name": "CrossworDS",
+      "url": "https://en.wikipedia.org/wiki/CrossworDS_(2007_video_game)",
+      "date": "2007-11-27",
+      "dev": "Independent Arts",
+      "files": {
+        "key": [
+          "Steam:5457670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 5457670"
+        ]
+      }
+    },
+    "A1701TSD": {
+      "name": "Anno 1701: The Sunken Dragon",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2007-12-01",
+      "dev": "Related Designs"
+    },
+    "IoTPRA": {
+      "name": "The Immortals of Terra: A Perry Rhodan Adventure",
+      "url": "https://en.wikipedia.org/wiki/The_Immortals_of_Terra:_A_Perry_Rhodan_Adventure",
+      "date": "2008-02-29",
+      "dev": "3D-IO Games"
+    },
+    "EE2DO": {
+      "name": "Enemy Engaged 2: Desert Operations",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2008-08-22",
+      "dev": "Gameyus Interactive",
+      "files": {
+        "key": [
+          "Steam:1581200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1581200"
+        ]
+      }
+    },
+    "SF2PC": {
+      "name": "Secret Files 2: Puritas Cordis",
+      "url": "https://en.wikipedia.org/wiki/Secret_Files_2:_Puritas_Cordis",
+      "date": "2008-08-29",
+      "dev": "Animation Arts / Fusionsphere Systems / Creatown",
+      "files": {
+        "key": [
+          "Gog:1425136034",
+          "WinReg:GOG.com/Games/1425136034"
+        ]
+      }
+    },
+    "STLKERCS": {
+      "name": "S.T.A.L.K.E.R.: Clear Sky",
+      "url": "https://en.wikipedia.org/wiki/S.T.A.L.K.E.R.:_Clear_Sky",
+      "date": "2008-08-29",
+      "dev": "GSC Game World"
+    },
+    "WMoC:BM": {
+      "name": "Warhammer: Mark of Chaos - Battle March",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2008-09-03",
+      "dev": "Black Hole Entertainment"
+    },
+    "S2FA": {
+      "name": "Sacred 2: Fallen Angel",
+      "url": "https://en.wikipedia.org/wiki/Sacred_2:_Fallen_Angel",
+      "date": "2008-10-02",
+      "dev": "Studio II Software",
+      "files": {
+        "key": [
+          "Steam:22700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 22700"
+        ]
+      }
+    },
+    "XTC": {
+      "name": "X³: Terran Conflict",
+      "url": "https://en.wikipedia.org/wiki/X3:_Terran_Conflict",
+      "date": "2008-10-16",
+      "dev": "Egosoft"
+    },
+    "PHWG": {
+      "name": "Professor Heinz Wolff's Gravity",
+      "url": "https://en.wikipedia.org/wiki/Professor_Heinz_Wolff's_Gravity",
+      "date": "2008-11-14",
+      "dev": "Extra Mile Studios"
+    },
+    "EWHL": {
+      "name": "Ellen Whitaker's Horse Life",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2008-11-18",
+      "dev": "Neko Entertainment"
+    },
+    "TWT": {
+      "name": "Tecktonik: World Tour",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2008-11-21",
+      "dev": "Dancing Dots / Neko Entertainment"
+    },
+    "LPS": {
+      "name": "Let's Play: Schools",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2008-12-05",
+      "dev": "ZigZag Island"
+    },
+    "MagicRoundabout": {
+      "name": "The Magic Roundabout",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2008-12-19",
+      "dev": "Black Sheep Studio"
+    },
+    "PVDU": {
+      "name": "Pet Vet: Down Under",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2009-03-17",
+      "dev": "BrainGame"
+    },
+    "MW": {
+      "name": "Mytran Wars",
+      "url": "https://en.wikipedia.org/wiki/Mytran_Wars",
+      "date": "2009-04-17",
+      "dev": "StormRegion"
+    },
+    "EFU77": {
+      "name": "Elite Forces: Unit 77",
+      "url": "https://en.wikipedia.org/wiki/Elite_Forces:_Unit_77",
+      "date": "2009-04-28",
+      "dev": "Abylight"
+    },
+    "TYBDK": {
+      "name": "Train Your Brain with Dr. Kawashima",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2009-06-12",
+      "dev": "Chimera Entertainment / Nikoli"
+    },
+    "FC": {
+      "name": "Fritz Chess",
+      "url": "https://en.wikipedia.org/wiki/Fritz_Chess",
+      "date": "2009-06-30",
+      "dev": "Freedom Factory Studios"
+    },
+    "WW": {
+      "name": "The Whispered World",
+      "url": "https://en.wikipedia.org/wiki/The_Whispered_World",
+      "date": "2009-08-28",
+      "dev": "Daedalic Entertainment",
+      "files": {
+        "key": [
+          "Steam:18490",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 18490"
+        ]
+      }
+    },
+    "CM": {
+      "name": "Cursed Mountain",
+      "url": "https://en.wikipedia.org/wiki/Cursed_Mountain",
+      "date": "2009-09-04",
+      "dev": "Sproing Interactive / Deep Silver Vienna"
+    },
+    "HM2010": {
+      "name": "Handball Manager 2010",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2009-09-18",
+      "dev": "Netmin"
+    },
+    "HMTA": {
+      "name": "The Humans: Meet the Ancestors!",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2009-09-18",
+      "dev": "Blue Monkey Studios",
+      "files": {
+        "key": [
+          "Steam:2214040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2214040",
+          "Gog:1861080426",
+          "WinReg:GOG.com/Games/1861080426"
+        ]
+      }
+    },
+    "ADTSYH": {
+      "name": "Astrology DS: The Stars in your Hands",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2009-09-22",
+      "dev": "Sproing Interactive"
+    },
+    "Carcassonne": {
+      "name": "Carcassonne",
+      "url": "https://en.wikipedia.org/wiki/Carcassonne_(video_game)",
+      "date": "2009-10-23",
+      "dev": "Independent Arts Software"
+    },
+    "IP": {
+      "name": "Inferno Pool",
+      "url": "https://en.wikipedia.org/wiki/Inferno_Pool",
+      "date": "2009-10-29",
+      "dev": "Dark Energy Digital"
+    },
+    "DS": {
+      "name": "DJ Star",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2009-11-10",
+      "dev": "Gamelife"
+    },
+    "DMH": {
+      "name": "Dead Mountaineer's Hotel",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2009-11-27",
+      "dev": "Electronic Paradise",
+      "files": {
+        "key": [
+          "Steam:10230",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 10230"
+        ]
+      }
+    },
+    "STLKERCoP": {
+      "name": "S.T.A.L.K.E.R.: Call of Pripyat",
+      "url": "https://en.wikipedia.org/wiki/S.T.A.L.K.E.R.:_Call_of_Pripyat",
+      "date": "2010-02-02",
+      "dev": "GSC Game World",
+      "files": {
+        "key": [
+          "Steam:41700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 41700"
+        ]
+      }
+    },
+    "PBTC": {
+      "name": "Prison Break: The Conspiracy",
+      "url": "https://en.wikipedia.org/wiki/Prison_Break:_The_Conspiracy",
+      "date": "2010-03-30",
+      "dev": "ZootFly"
+    },
+    "LPG": {
+      "name": "Let's Play Garden",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2010-06-08",
+      "dev": "ZigZag Island"
+    },
+    "LH": {
+      "name": "Lost Horizon",
+      "url": "https://en.wikipedia.org/wiki/Lost_Horizon_(video_game)",
+      "date": "2010-08-20",
+      "dev": "Animation Arts",
+      "files": {
+        "key": [
+          "Steam:40350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 40350",
+          "Gog:1196011241",
+          "WinReg:GOG.com/Games/1196011241"
+        ]
+      }
+    },
+    "E2012": {
+      "name": "Emergency 2012",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2010-11-05",
+      "dev": "Quadriga Games",
+      "files": {
+        "key": [
+          "Steam:40370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 40370"
+        ]
+      }
+    },
+    "WP2FW": {
+      "name": "Wildlife Park 2: Farm World",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2010-11-19",
+      "dev": "B-Alive",
+      "files": {
+        "key": [
+          "Steam:307920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 307920"
+        ]
+      }
+    },
+    "Naild": {
+      "name": "Nail'd",
+      "url": "https://en.wikipedia.org/wiki/Nail'd",
+      "date": "2010-11-30",
+      "dev": "Techland / Artifex Mundi",
+      "files": {
+        "key": [
+          "Steam:40380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 40380"
+        ]
+      }
+    },
+    "DNCM": {
+      "name": "Duke Nukem: Critical Mass",
+      "url": "https://en.wikipedia.org/wiki/Duke_Nukem:_Critical_Mass",
+      "date": "2011-04-08",
+      "dev": "Frontline Studios"
+    },
+    "DI": {
+      "name": "Dead Island",
+      "url": "https://en.wikipedia.org/wiki/Dead_Island",
+      "date": "2011-09-06",
+      "dev": "Techland",
+      "files": {
+        "key": [
+          "Steam:91310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 91310"
+        ]
+      }
+    },
+    "R2DW:TI": {
+      "name": "Risen 2: Dark Waters - Treasure Isle",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2012-04-27",
+      "dev": "Piranha Bytes"
+    },
+    "IFL1944": {
+      "name": "Iron Front: Liberation 1944",
+      "url": "https://en.wikipedia.org/wiki/Iron_Front:_Liberation_1944",
+      "date": "2012-05-25",
+      "dev": "X1 Software",
+      "files": {
+        "key": [
+          "Steam:91330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 91330"
+        ]
+      }
+    },
+    "R2DW:AT": {
+      "name": "Risen 2: Dark Waters - Air Temple",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2012-05-25",
+      "dev": "Piranha Bytes"
+    },
+    "SS2012": {
+      "name": "Summer Stars 2012",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2012-07-10",
+      "dev": "49Games"
+    },
+    "SF3": {
+      "name": "Secret Files 3",
+      "url": "https://en.wikipedia.org/wiki/Secret_Files_3",
+      "date": "2012-09-14",
+      "dev": "Animation Arts / Creatown / Fusionsphere Systems",
+      "files": {
+        "key": [
+          "Steam:216210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 216210",
+          "Gog:1977477840",
+          "WinReg:GOG.com/Games/1977477840"
+        ]
+      }
+    },
+    "E2013": {
+      "name": "Emergency 2013",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2012-11-09",
+      "dev": "Quadriga Games",
+      "files": {
+        "key": [
+          "Steam:222820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 222820"
+        ]
+      }
+    },
+    "SC": {
+      "name": "Sacred Citadel",
+      "url": "https://en.wikipedia.org/wiki/Sacred_Citadel",
+      "date": "2013-04-17",
+      "dev": "SouthEnd Interactive",
+      "files": {
+        "key": [
+          "Steam:207930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 207930"
+        ]
+      }
+    },
+    "DIR": {
+      "name": "Dead Island: Riptide",
+      "url": "https://en.wikipedia.org/wiki/Dead_Island:_Riptide",
+      "date": "2013-04-23",
+      "dev": "Techland",
+      "files": {
+        "key": [
+          "Steam:216250",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 216250"
+        ]
+      }
+    },
+    "RHR": {
+      "name": "Ride to Hell: Retribution",
+      "url": "https://en.wikipedia.org/wiki/Ride_to_Hell:_Retribution",
+      "date": "2013-06-25",
+      "dev": "Eutechnyx",
+      "files": {
+        "key": [
+          "Steam:209340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 209340"
+        ]
+      }
+    },
+    "NT": {
+      "name": "Narco Terror",
+      "url": "https://en.wikipedia.org/wiki/Narco_Terror",
+      "date": "2013-07-31",
+      "dev": "ZootFly",
+      "files": {
+        "key": [
+          "Steam:225180",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 225180"
+        ]
+      }
+    },
+    "DEM": {
+      "name": "The Dark Eye: Memoria",
+      "url": "https://en.wikipedia.org/wiki/The_Dark_Eye:_Memoria",
+      "date": "2013-08-30",
+      "dev": "Daedalic Entertainment"
+    },
+    "FR": {
+      "name": "Freefall Racers",
+      "url": "https://en.wikipedia.org/wiki/Freefall_Racers",
+      "date": "2013-09-06",
+      "dev": "Smoking Gun Interactive"
+    },
+    "LSD": {
+      "name": "Let's Sing and Dance",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2013-10-10",
+      "dev": "Voxler"
+    },
+    "SFSP": {
+      "name": "Secret Files: Sam Peters",
+      "url": "https://en.wikipedia.org/wiki/Secret_Files:_Sam_Peters",
+      "date": "2013-10-18",
+      "dev": "Animation Arts / Fusionsphere Systems",
+      "files": {
+        "key": [
+          "Steam:257220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 257220",
+          "Gog:1555921669",
+          "WinReg:GOG.com/Games/1555921669"
+        ]
+      }
+    },
+    "SR4ETD": {
+      "name": "Saints Row IV: Enter the Dominatrix",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2013-10-22",
+      "dev": "Volition"
+    },
+    "GFA": {
+      "name": "Galaxy on Fire: Alliances",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2013-11-21",
+      "dev": "Fishlabs"
+    },
+    "SR4HTSSC": {
+      "name": "Saints Row IV: How the Saints Save Christmas",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2013-12-10",
+      "dev": "Volition"
+    },
+    "N14": {
+      "name": "NASCAR '14",
+      "url": "https://en.wikipedia.org/wiki/NASCAR_'14",
+      "date": "2014-02-18",
+      "dev": "Eutechnyx",
+      "files": {
+        "key": [
+          "Steam:254130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 254130"
+        ]
+      }
+    },
+    "KIDNE": {
+      "name": "Killer Is Dead: Nightmare Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2014-05-23",
+      "dev": "Grasshopper Manufacture",
+      "files": {
+        "key": [
+          "Gog:1408399958",
+          "WinReg:GOG.com/Games/1408399958"
+        ]
+      }
+    },
+    "Sacred3": {
+      "name": "Sacred 3",
+      "url": "https://en.wikipedia.org/wiki/Sacred_3",
+      "date": "2014-07-31",
+      "dev": "Keen Games",
+      "files": {
+        "key": [
+          "Steam:247950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 247950"
+        ]
+      }
+    },
+    "S3U": {
+      "name": "Sacred 3: Underworld",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2014-07-31",
+      "dev": "Keen Games"
+    },
+    "W2": {
+      "name": "Wasteland 2",
+      "url": "https://en.wikipedia.org/wiki/Wasteland_2",
+      "date": "2014-09-30",
+      "dev": "InXile Entertainment",
+      "files": {
+        "key": [
+          "Steam:240760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 240760"
+        ]
+      }
+    },
+    "S3O": {
+      "name": "Sacred 3: Orcland",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2014-10-22",
+      "dev": "Keen Games"
+    },
+    "EDI": {
+      "name": "Escape Dead Island",
+      "url": "https://en.wikipedia.org/wiki/Escape_Dead_Island",
+      "date": "2014-11-20",
+      "dev": "Fatshark",
+      "files": {
+        "key": [
+          "Steam:226560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 226560"
+        ]
+      }
+    },
+    "E5": {
+      "name": "Emergency 5",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2014-11-28",
+      "dev": "Sixteen Tons Entertainment"
+    },
+    "SR4RE": {
+      "name": "Saints Row IV: Re-Elected",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2015-01-27",
+      "dev": "High Voltage Software",
+      "files": {
+        "key": [
+          "Gog:2037689757",
+          "WinReg:GOG.com/Games/2037689757"
+        ]
+      }
+    },
+    "TNE": {
+      "name": "Trainz: A New Era",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2015-05-14",
+      "dev": "N3V Games",
+      "files": {
+        "key": [
+          "Steam:315660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 315660"
+        ]
+      }
+    },
+    "R3TL:EE": {
+      "name": "Risen 3: Titan Lords - Enhanced Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2015-08-21",
+      "dev": "Piranha Bytes",
+      "files": {
+        "key": [
+          "Steam:362990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 362990"
+        ]
+      }
+    },
+    "LH2": {
+      "name": "Lost Horizon 2",
+      "url": "https://en.wikipedia.org/wiki/Lost_Horizon_2",
+      "date": "2015-10-01",
+      "dev": "Animation Arts",
+      "files": {
+        "key": [
+          "Steam:395560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 395560",
+          "Gog:1632524832",
+          "WinReg:GOG.com/Games/1632524832"
+        ]
+      }
+    },
+    "W2DC": {
+      "name": "Wasteland 2: Director's Cut",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2015-10-13",
+      "dev": "InXile Entertainment",
+      "files": {
+        "key": [
+          "Steam:404730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 404730"
+        ]
+      }
+    },
+    "E2016": {
+      "name": "Emergency 2016",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2015-10-16",
+      "dev": "Sixteen Tons Entertainment",
+      "files": {
+        "key": [
+          "Steam:404920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 404920"
+        ]
+      }
+    },
+    "GFMR": {
+      "name": "Galaxy on Fire: Manticore Rising",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2015-12-16",
+      "dev": "Fishlabs"
+    },
+    "TWoMTLO": {
+      "name": "This War of Mine: The Little Ones",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2016-01-29",
+      "dev": "11 Bit Studios"
+    },
+    "HTR": {
+      "name": "Homefront: The Revolution",
+      "url": "https://en.wikipedia.org/wiki/Homefront:_The_Revolution",
+      "date": "2016-05-17",
+      "dev": "Dambuster Studios",
+      "files": {
+        "key": [
+          "Steam:223100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 223100"
+        ]
+      }
+    },
+    "WarpShift": {
+      "name": "Warp Shift",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2016-05-25",
+      "dev": "Isbit Games"
+    },
+    "DIDE": {
+      "name": "Dead Island: Definitive Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2016-05-31",
+      "dev": "Techland",
+      "files": {
+        "key": [
+          "Steam:383150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 383150"
+        ]
+      }
+    },
+    "DIRR": {
+      "name": "Dead Island: Retro Revenge",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2016-06-01",
+      "dev": "Empty Clip Studios",
+      "files": {
+        "key": [
+          "Steam:337360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 337360"
+        ]
+      }
+    },
+    "DDC": {
+      "name": "Deadlight: Director's Cut",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2016-06-21",
+      "dev": "Tequila Works / Abstraction Games",
+      "files": {
+        "key": [
+          "Steam:423950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 423950",
+          "Gog:1230412827",
+          "WinReg:GOG.com/Games/1230412827"
+        ]
+      }
+    },
+    "MN9": {
+      "name": "Mighty No. 9",
+      "url": "https://en.wikipedia.org/wiki/Mighty_No._9",
+      "date": "2016-06-21",
+      "dev": "Inti Creates / Comcept",
+      "files": {
+        "key": [
+          "Steam:314710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 314710"
+        ]
+      }
+    },
+    "SL": {
+      "name": "Sacred Legends",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2016-08-24",
+      "dev": "Chimera Entertainment"
+    },
+    "HTR:TVoF": {
+      "name": "Homefront: The Revolution - The Voice of Freedom",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2016-09-28",
+      "dev": "Dambuster Studios"
+    },
+    "HTR:A": {
+      "name": "Homefront: The Revolution - Aftermath",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2016-11-09",
+      "dev": "Dambuster Studios"
+    },
+    "GF3M": {
+      "name": "Galaxy on Fire 3: Manticore",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2016-12-07",
+      "dev": "Fishlabs"
+    },
+    "HTR:BTW": {
+      "name": "Homefront: The Revolution - Beyond the Walls",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2017-03-08",
+      "dev": "Dambuster Studios"
+    },
+    "AR": {
+      "name": "APB: Reloaded",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2017-03-31",
+      "dev": "Reloaded Productions",
+      "files": {
+        "key": [
+          "Steam:113400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 113400"
+        ]
+      }
+    },
+    "DC": {
+      "name": "Dreamfall Chapters",
+      "url": "https://en.wikipedia.org/wiki/Dreamfall_Chapters",
+      "date": "2017-05-05",
+      "dev": "Red Thread Games",
+      "files": {
+        "key": [
+          "Steam:237850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 237850"
+        ]
+      }
+    },
+    "JJ": {
+      "name": "Jumping Joe!",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2017-05-08",
+      "dev": "Power Up Game Studio",
+      "files": {
+        "key": [
+          "Steam:1273590",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1273590"
+        ]
+      }
+    },
+    "MGF": {
+      "name": "Manticore: Galaxy on Fire",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2018-04-19",
+      "dev": "Deep Silver Fishlabs"
+    },
+    "DIS": {
+      "name": "Dead Island: Survivors",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2018-07-04",
+      "dev": "Deep Silver Fishlabs"
+    },
+    "D18": {
+      "name": "Dakar 18",
+      "url": "https://en.wikipedia.org/wiki/Dakar_18",
+      "date": "2018-09-25",
+      "dev": "BigMoon Entertainment",
+      "files": {
+        "key": [
+          "Steam:767390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 767390"
+        ]
+      }
+    },
+    "PK": {
+      "name": "Pathfinder: Kingmaker",
+      "url": "https://en.wikipedia.org/wiki/Pathfinder:_Kingmaker",
+      "date": "2018-09-25",
+      "dev": "Owlcat Games",
+      "files": {
+        "key": [
+          "Steam:640820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 640820"
+        ]
+      }
+    },
+    "TWoMCE": {
+      "name": "This War of Mine: Complete Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2018-11-27",
+      "dev": "11 Bit Studios"
+    },
+    "PK:VL": {
+      "name": "Pathfinder: Kingmaker - Varnhold's Lot",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2019-02-28",
+      "dev": "Owlcat Games"
+    },
+    "Outward": {
+      "name": "Outward",
+      "url": "https://en.wikipedia.org/wiki/Outward",
+      "date": "2019-03-26",
+      "dev": "Nine Dots Studio",
+      "files": {
+        "key": [
+          "Steam:794260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 794260"
+        ]
+      }
+    },
+    "SRTT:TFP": {
+      "name": "Saints Row: The Third - The Full Package",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2019-05-10",
+      "dev": "Deep Silver Fishlabs",
+      "files": {
+        "key": [
+          "Gog:1430740694",
+          "WinReg:GOG.com/Games/1430740694"
+        ]
+      }
+    },
+    "LSC": {
+      "name": "Let's Sing Country",
+      "url": "https://en.wikipedia.org/wiki/Let's_Sing_Country",
+      "date": "2019-10-25",
+      "dev": "Voxler"
+    },
+    "Shenmue3": {
+      "name": "Shenmue III",
+      "url": "https://en.wikipedia.org/wiki/Shenmue_III",
+      "date": "2019-11-19",
+      "dev": "Neilo / Ys Net",
+      "files": {
+        "key": [
+          "Steam:878670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 878670",
+          "Gog:1832790021",
+          "WinReg:GOG.com/Games/1832790021"
+        ]
+      }
+    },
+    "HS": {
+      "name": "Hunt: Showdown",
+      "url": "https://en.wikipedia.org/wiki/Hunt:_Showdown",
+      "date": "2020-01-16",
+      "dev": "Crytek"
+    },
+    "S3SQP": {
+      "name": "Shenmue III: Story Quest Pack",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2020-02-18",
+      "dev": "Neilo / Ys Net"
+    },
+    "S3BMC": {
+      "name": "Shenmue III: Big Merry Cruise",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2020-03-17",
+      "dev": "Neilo / Ys Net"
+    },
+    "DIR:DE": {
+      "name": "Dead Island: Riptide - Definitive Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2020-05-14",
+      "dev": "Techland",
+      "files": {
+        "key": [
+          "Steam:383180",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 383180"
+        ]
+      }
+    },
+    "SRTTR": {
+      "name": "Saints Row: The Third Remastered",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2020-05-22",
+      "dev": "Sperasoft",
+      "files": {
+        "key": [
+          "Steam:978300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 978300",
+          "Gog:1435738629",
+          "WinReg:GOG.com/Games/1435738629"
+        ]
+      }
+    },
+    "S2FA:IB": {
+      "name": "Sacred 2: Fallen Angel - Ice & Blood",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2020-07-05",
+      "dev": "Ascaron"
+    },
+    "PK:DE": {
+      "name": "Pathfinder: Kingmaker - Definitive Edition",
+      "url": "https://en.wikipedia.org/wiki/Pathfinder:_Kingmaker",
+      "date": "2020-08-18",
+      "dev": "Owlcat Games"
+    },
+    "W3": {
+      "name": "Wasteland 3",
+      "url": "https://en.wikipedia.org/wiki/Wasteland_3",
+      "date": "2020-08-28",
+      "dev": "InXile Entertainment",
+      "files": {
+        "key": [
+          "Steam:719040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 719040"
+        ]
+      }
+    },
+    "Windbound": {
+      "name": "Windbound",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2020-08-28",
+      "dev": "5 Lives Studios",
+      "files": {
+        "key": [
+          "Steam:1162130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1162130",
+          "Gog:1583820607",
+          "WinReg:GOG.com/Games/1583820607"
+        ]
+      }
+    },
+    "IH": {
+      "name": "Iron Harvest",
+      "url": "https://en.wikipedia.org/wiki/Iron_Harvest",
+      "date": "2020-09-01",
+      "dev": "King Art Games",
+      "files": {
+        "key": [
+          "Steam:826630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 826630"
+        ]
+      }
+    },
+    "Maneater": {
+      "name": "Maneater",
+      "url": "https://en.wikipedia.org/wiki/Maneater_(video_game)",
+      "date": "2020-11-10",
+      "dev": "Tripwire Interactive",
+      "files": {
+        "key": [
+          "Steam:629820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 629820",
+          "Gog:1173089864",
+          "WinReg:GOG.com/Games/1173089864"
+        ]
+      }
+    },
+    "OTTB": {
+      "name": "Outward: The Two Brothers",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2020-12-15",
+      "dev": "Nine Dots Studio"
+    },
+    "IHRR": {
+      "name": "Iron Harvest: Rusviet Revolution",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2020-12-17",
+      "dev": "King Art Games"
+    },
+    "GWF": {
+      "name": "Gods Will Fall",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2021-01-29",
+      "dev": "Clever Beans",
+      "files": {
+        "key": [
+          "Steam:1243690",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1243690",
+          "Gog:1919321830",
+          "WinReg:GOG.com/Games/1919321830"
+        ]
+      }
+    },
+    "GWFVoTDG:P1": {
+      "name": "Gods Will Fall: Valley of the Dormant Gods - Part 1",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2021-05-18",
+      "dev": "Clever Beans"
+    },
+    "OutwardTheThreeBrothers": {
+      "name": "Outward: The Three Brothers",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2021-05-18",
+      "dev": "Nine Dots Studio"
+    },
+    "SaintRowTheThirdRemastered": {
+      "name": "Saint Row: The Third Remastered",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2021-05-25",
+      "dev": "Sperasoft"
+    },
+    "IHOE": {
+      "name": "Iron Harvest: Operation Eagle",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2021-05-27",
+      "dev": "King Art Games"
+    },
+    "W3TBoS": {
+      "name": "Wasteland 3: The Battle of Steeltown",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2021-06-03",
+      "dev": "InXile Entertainment"
+    },
+    "C2": {
+      "name": "Chivalry 2",
+      "url": "https://en.wikipedia.org/wiki/Chivalry_2",
+      "date": "2021-06-08",
+      "dev": "Tripwire Interactive",
+      "files": {
+        "key": [
+          "Steam:1824220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1824220"
+        ]
+      }
+    },
+    "GWFVoTDG:P2": {
+      "name": "Gods Will Fall: Valley of the Dormant Gods - Part 2",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2021-06-30",
+      "dev": "Clever Beans"
+    },
+    "GWFVoTDG:P3": {
+      "name": "Gods Will Fall: Valley of the Dormant Gods - Part 3",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2021-08-31",
+      "dev": "Clever Beans"
+    },
+    "Chorus": {
+      "name": "Chorus",
+      "url": "https://en.wikipedia.org/wiki/Chorus_(video_game)",
+      "date": "2021-12-03",
+      "dev": "Deep Silver Fishlabs, Deep Silver Dambuster Studios",
+      "files": {
+        "key": [
+          "Steam:1153640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1153640",
+          "Gog:1986080547",
+          "WinReg:GOG.com/Games/1986080547"
+        ]
+      }
+    },
+    "SRBF": {
+      "name": "Saints Row: Boss Factory",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2022-06-09",
+      "dev": "Deep Silver Volition"
+    },
+    "BC": {
+      "name": "Beyond Contact",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2023-04-04",
+      "dev": "PlayCorp Studios",
+      "files": {
+        "key": [
+          "Steam:877010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 877010"
+        ]
+      }
+    },
+    "DI2": {
+      "name": "Dead Island 2",
+      "url": "https://en.wikipedia.org/wiki/Dead_Island_2",
+      "date": "2023-04-28",
+      "dev": "Deep Silver Dambuster Studios, Deep Silver Fishlabs",
+      "files": {
+        "key": [
+          "Steam:934700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 934700"
+        ]
+      }
+    },
+    "SR:SoID": {
+      "name": "Saints Row - A Song of Ice and Dust",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2023-08-08",
+      "dev": "Deep Silver Volition"
+    },
+    "P3": {
+      "name": "Payday 3",
+      "url": "https://en.wikipedia.org/wiki/Payday_3",
+      "date": "2023-09-09",
+      "dev": "Starbreeze Studios",
+      "files": {
+        "key": [
+          "Steam:1272080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1272080"
+        ]
+      }
+    },
+    "DI2:H": {
+      "name": "Dead Island 2 - HAUS",
+      "url": "https://en.wikipedia.org/wiki/List_of_Deep_Silver_games",
+      "date": "2023-11-02",
+      "dev": "Deep Silver Dambuster Studios, Deep Silver Fishlabs"
+    },
+    "MA": {
+      "name": "Metro Awakening",
+      "url": "https://en.wikipedia.org/wiki/Metro_Awakening",
+      "date": "2024-11-07",
+      "dev": "Vertigo Games",
+      "files": {
+        "key": [
+          "Steam:2669410",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2669410"
+        ]
+      }
+    },
+    "Undisputed": {
+      "name": "Undisputed",
+      "url": "https://en.wikipedia.org/wiki/Undisputed_(video_game)",
+      "date": "2024-11-10",
+      "dev": "Steel City Interactive",
+      "files": {
+        "key": [
+          "Steam:1451190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1451190"
+        ]
+      }
+    },
+    "EoTE": {
+      "name": "Echoes of the End",
+      "url": "https://en.wikipedia.org/wiki/Echoes_of_the_End",
+      "date": "2025-08-12",
+      "dev": "Myrkur Games"
+    },
+    "MetalEden": {
+      "name": "Metal Eden",
+      "url": "https://en.wikipedia.org/wiki/Metal_Eden",
+      "date": "2025-09-02",
+      "dev": "Reikon Games",
+      "files": {
+        "key": [
+          "Steam:990380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 990380",
+          "Gog:1253025084",
+          "WinReg:GOG.com/Games/1253025084"
+        ]
+      }
+    },
+    "W40000DoW4": {
+      "name": "Warhammer 40,000: Dawn of War IV",
+      "url": "https://en.wikipedia.org/wiki/Warhammer_40,000:_Dawn_of_War_IV",
+      "date": "2026-12-03",
+      "dev": "King Art Games",
+      "files": {
+        "key": [
+          "Steam:2272360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2272360"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+﻿{
+  "id": "TakeTwo+Gearbox",
+  "name": "Gearbox Software",
+  "studio": "Gearbox Software",
+  "description": "Gearbox Software games from the Wikipedia developed list. Half-Life, Brothers in Arms, and Borderlands do not share one archive. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "1999-02-16", "event": "Founded by Randy Pitchford, Brian Martel, Stephen Bahl, Landon Montgomery, and Rob Heironimus" },
+    { "date": "2021-04", "event": "Embracer Group acquires Gearbox Entertainment" },
+    { "date": "2024-06-12", "event": "Take-Two Interactive completes the acquisition announced on 2024-03-28. The sale is accepted. The games stay TakeTwo+Gearbox" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Gearbox_Software",
+  "games": {
+    "*": {
+      "archiveType": "GameX.TakeTwo.GearboxArchive, GameX.TakeTwo"
+    },
+    "HLOF": {
+      "name": "Half-Life: Opposing Force",
+      "url": "https://en.wikipedia.org/wiki/Half-Life:_Opposing_Force",
+      "date": "1999-01-01",
+      "files": {
+        "key": [
+          "Steam:50",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 50"
+        ]
+      }
+    },
+    "HLBS": {
+      "name": "Half-Life: Blue Shift",
+      "url": "https://en.wikipedia.org/wiki/Half-Life:_Blue_Shift",
+      "date": "2001-01-01",
+      "files": {
+        "key": [
+          "Steam:130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 130"
+        ]
+      }
+    },
+    "HL": {
+      "name": "Half-Life",
+      "url": "https://en.wikipedia.org/wiki/Half-Life_(video_game)",
+      "date": "2001-01-01",
+      "files": {
+        "key": [
+          "Steam:70",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 70"
+        ]
+      }
+    },
+    "HLDecay": {
+      "name": "Half-Life: Decay",
+      "url": "https://en.wikipedia.org/wiki/Half-Life:_Decay",
+      "date": "2001-01-01"
+    },
+    "THPS3": {
+      "name": "Tony Hawk's Pro Skater 3",
+      "url": "https://en.wikipedia.org/wiki/Tony_Hawk%27s_Pro_Skater_3",
+      "date": "2002-01-01"
+    },
+    "Nightfire": {
+      "name": "James Bond 007: Nightfire",
+      "url": "https://en.wikipedia.org/wiki/James_Bond_007:_Nightfire",
+      "date": "2002-01-01"
+    },
+    "HaloCE": {
+      "name": "Halo: Combat Evolved",
+      "url": "https://en.wikipedia.org/wiki/Halo:_Combat_Evolved",
+      "date": "2003-01-01"
+    },
+    "BiA": {
+      "name": "Brothers in Arms: Road to Hill 30",
+      "url": "https://en.wikipedia.org/wiki/Brothers_in_Arms:_Road_to_Hill_30",
+      "date": "2005-01-01",
+      "files": {
+        "key": [
+          "Steam:15190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15190",
+          "Gog:1993805983",
+          "WinReg:GOG.com/Games/1993805983"
+        ]
+      }
+    },
+    "BiA:EIB": {
+      "name": "Brothers in Arms: Earned in Blood",
+      "url": "https://en.wikipedia.org/wiki/Brothers_in_Arms:_Earned_in_Blood",
+      "date": "2005-01-01",
+      "files": {
+        "key": [
+          "Steam:19800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 19800",
+          "Gog:1239584357",
+          "WinReg:GOG.com/Games/1239584357"
+        ]
+      }
+    },
+    "BiA:DD": {
+      "name": "Brothers in Arms: D-Day",
+      "url": "https://en.wikipedia.org/wiki/Brothers_in_Arms:_D-Day",
+      "date": "2006-01-01"
+    },
+    "BiADS": {
+      "name": "Brothers in Arms DS",
+      "url": "https://en.wikipedia.org/wiki/Brothers_in_Arms_DS",
+      "date": "2007-01-01"
+    },
+    "Samba": {
+      "name": "Samba de Amigo",
+      "url": "https://en.wikipedia.org/wiki/Samba_de_Amigo",
+      "date": "2008-01-01"
+    },
+    "BiA:DT": {
+      "name": "Brothers in Arms: Double Time",
+      "url": "https://en.wikipedia.org/wiki/Brothers_in_Arms:_Double_Time",
+      "date": "2008-01-01"
+    },
+    "BiA:HH": {
+      "name": "Brothers in Arms: Hell's Highway",
+      "url": "https://en.wikipedia.org/wiki/Brothers_in_Arms:_Hell%27s_Highway",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:15390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15390",
+          "Gog:1796017250",
+          "WinReg:GOG.com/Games/1796017250"
+        ]
+      }
+    },
+    "ACM": {
+      "name": "Aliens: Colonial Marines",
+      "url": "https://en.wikipedia.org/wiki/Aliens:_Colonial_Marines",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:49540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 49540"
+        ]
+      }
+    },
+    "HW:R": {
+      "name": "Homeworld Remastered Collection",
+      "url": "https://en.wikipedia.org/wiki/Homeworld_Remastered_Collection",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:244160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 244160",
+          "Gog:2114871440",
+          "WinReg:GOG.com/Games/2114871440"
+        ]
+      }
+    },
+    "DN3D": {
+      "name": "Duke Nukem 3D: 20th Anniversary World Tour",
+      "url": "https://en.wikipedia.org/wiki/Duke_Nukem_3D:_20th_Anniversary_World_Tour",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:434050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 434050"
+        ]
+      }
+    },
+    "Penn": {
+      "name": "Penn & Teller VR: F U, U, U, & U",
+      "url": "https://en.wikipedia.org/wiki/Gearbox_Software",
+      "date": "2019-01-01"
+    },
+    "BL4": {
+      "name": "Borderlands 4",
+      "url": "https://en.wikipedia.org/wiki/Borderlands_4",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:1285190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1285190"
+        ]
+      }
+    }
+  }
+}

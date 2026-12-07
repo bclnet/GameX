@@ -1,0 +1,85 @@
+﻿{
+  "id": "Indie+HelloGames",
+  "name": "Hello Games",
+  "studio": "Hello Games",
+  "description": "Hello Games games. Fewer than 20 developed games, so the studio stays Indie+HelloGames. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "",
+      "event": "Independent. The games stay Indie+HelloGames"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Hello_Games",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Indie.IndieArchive, GameX.Indie"
+    },
+    "JD": {
+      "name": "Joe Danger",
+      "url": "https://en.wikipedia.org/wiki/Joe_Danger",
+      "date": "2010-01-01",
+      "dev": "Hello Games",
+      "files": {
+        "key": [
+          "Steam:229890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 229890"
+        ]
+      }
+    },
+    "JD2:Movie": {
+      "name": "Joe Danger 2: The Movie",
+      "url": "https://en.wikipedia.org/wiki/Joe_Danger_2:_The_Movie",
+      "date": "2012-01-01",
+      "dev": "Hello Games",
+      "files": {
+        "key": [
+          "Steam:242110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 242110"
+        ]
+      }
+    },
+    "JDI": {
+      "name": "Joe Danger Infinity",
+      "url": "https://en.wikipedia.org/wiki/Joe_Danger_Infinity",
+      "date": "2014-01-01",
+      "dev": "Hello Games"
+    },
+    "NMS": {
+      "name": "No Man's Sky",
+      "url": "https://en.wikipedia.org/wiki/No_Man's_Sky",
+      "date": "2016-01-01",
+      "dev": "Hello Games",
+      "files": {
+        "key": [
+          "Steam:275850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 275850",
+          "Gog:1446213994",
+          "WinReg:GOG.com/Games/1446213994"
+        ]
+      }
+    },
+    "LC": {
+      "name": "The Last Campfire",
+      "url": "https://en.wikipedia.org/wiki/The_Last_Campfire",
+      "date": "2020-01-01",
+      "dev": "Hello Games",
+      "files": {
+        "key": [
+          "Steam:990630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 990630"
+        ]
+      }
+    },
+    "LNF": {
+      "name": "Light No Fire",
+      "url": "https://en.wikipedia.org/wiki/Light_No_Fire",
+      "dev": "Hello Games",
+      "files": {
+        "key": [
+          "Steam:2719590",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2719590"
+        ]
+      }
+    }
+  }
+}

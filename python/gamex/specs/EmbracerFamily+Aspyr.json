@@ -1,0 +1,1400 @@
+﻿{
+  "id": "Embracer+Aspyr",
+  "name": "Aspyr",
+  "studio": "Aspyr",
+  "description": "Aspyr games from the Wikipedia list of developed, ported, and published titles. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1996-09-27",
+      "event": "Founded by Michael Rogers and Ted Staloch"
+    },
+    {
+      "date": "2021-02",
+      "event": "Embracer acquires Aspyr and places it under Saber Interactive. The sale is accepted. The games stay Embracer+Aspyr"
+    },
+    {
+      "date": "2024-03",
+      "event": "Saber is divested and Aspyr stays a direct Embracer subsidiary"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Aspyr",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Embracer.AspyrArchive, GameX.Embracer"
+    },
+    "MJP": {
+      "name": "Mah Jong Parlour",
+      "url": "https://en.wikipedia.org/wiki/Mah_Jong_Parlour",
+      "date": "1996-01-01"
+    },
+    "Bonkheads": {
+      "name": "Bonkheads",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "1997-01-01"
+    },
+    "Carmageddon": {
+      "name": "Carmageddon",
+      "url": "https://en.wikipedia.org/wiki/Carmageddon",
+      "date": "1997-01-01"
+    },
+    "TR2": {
+      "name": "Tomb Raider II",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider_II",
+      "date": "1998-01-01",
+      "dev": "Westlake Interactive",
+      "files": {
+        "key": [
+          "Steam:225300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 225300"
+        ]
+      }
+    },
+    "Bugdom": {
+      "name": "Bugdom",
+      "url": "https://en.wikipedia.org/wiki/Bugdom",
+      "date": "1999-01-01",
+      "dev": "Pangea Software"
+    },
+    "MN2000": {
+      "name": "Madden NFL 2000",
+      "url": "https://en.wikipedia.org/wiki/Madden_NFL_2000",
+      "date": "1999-01-01"
+    },
+    "TR3AoLC": {
+      "name": "Tomb Raider III: Adventures of Lara Croft",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider_III",
+      "date": "1999-01-01",
+      "dev": "Westlake Interactive",
+      "files": {
+        "key": [
+          "Steam:225320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 225320"
+        ]
+      }
+    },
+    "TRG": {
+      "name": "Tomb Raider: Gold",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "1999-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "DE": {
+      "name": "Deus Ex",
+      "url": "https://en.wikipedia.org/wiki/Deus_Ex_(video_game)",
+      "date": "2000-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "SMAC": {
+      "name": "Sid Meier's Alpha Centauri",
+      "url": "https://en.wikipedia.org/wiki/Sid_Meier's_Alpha_Centauri",
+      "date": "2000-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "STV:EF": {
+      "name": "Star Trek: Voyager - Elite Force",
+      "url": "https://en.wikipedia.org/wiki/Star_Trek:_Voyager_%E2%80%93_Elite_Force",
+      "date": "2000-01-01",
+      "dev": "Westlake Interactive",
+      "files": {
+        "key": [
+          "Gog:1581756945",
+          "WinReg:GOG.com/Games/1581756945"
+        ]
+      }
+    },
+    "Sims": {
+      "name": "The Sims",
+      "url": "https://en.wikipedia.org/wiki/The_Sims_(video_game)",
+      "date": "2000-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "TRTLR": {
+      "name": "Tomb Raider: The Last Revelation",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_The_Last_Revelation",
+      "date": "2000-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "AMA": {
+      "name": "American McGee's Alice",
+      "url": "https://en.wikipedia.org/wiki/American_McGee's_Alice",
+      "date": "2001-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "EMI": {
+      "name": "Escape from Monkey Island",
+      "url": "https://en.wikipedia.org/wiki/Escape_from_Monkey_Island",
+      "date": "2001-01-01",
+      "dev": "Westlake Interactive",
+      "files": {
+        "key": [
+          "Steam:730830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 730830",
+          "Gog:1885026907",
+          "WinReg:GOG.com/Games/1885026907"
+        ]
+      }
+    },
+    "IPCCC": {
+      "name": "iPuppet presents: Colin's Classic Cards",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2001-01-01",
+      "dev": "Freeverse"
+    },
+    "OM": {
+      "name": "Otto Matic",
+      "url": "https://en.wikipedia.org/wiki/Otto_Matic",
+      "date": "2001-01-01",
+      "dev": "Pangea Software"
+    },
+    "TRC": {
+      "name": "Tomb Raider: Chronicles",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Chronicles",
+      "date": "2001-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "THPS2": {
+      "name": "Tony Hawk's Pro Skater 2",
+      "url": "https://en.wikipedia.org/wiki/Tony_Hawk's_Pro_Skater_2",
+      "date": "2001-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "X4x4E2": {
+      "name": "4x4 Evo 2",
+      "url": "https://en.wikipedia.org/wiki/4x4_Evo_2",
+      "date": "2002-01-01"
+    },
+    "CBU": {
+      "name": "Clive Barker's Undying",
+      "url": "https://en.wikipedia.org/wiki/Clive_Barker's_Undying",
+      "date": "2002-01-01",
+      "dev": "Westlake Interactive",
+      "files": {
+        "key": [
+          "Gog:1207659191",
+          "WinReg:GOG.com/Games/1207659191"
+        ]
+      }
+    },
+    "HPTSS": {
+      "name": "Harry Potter and the Sorcerer's Stone",
+      "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone_(PlayStation_video_game)",
+      "date": "2002-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "MoHAA": {
+      "name": "Medal of Honor: Allied Assault",
+      "url": "https://en.wikipedia.org/wiki/Medal_of_Honor:_Allied_Assault",
+      "date": "2002-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "RCW": {
+      "name": "Return to Castle Wolfenstein",
+      "url": "https://en.wikipedia.org/wiki/Return_to_Castle_Wolfenstein",
+      "date": "2002-01-01",
+      "dev": "Westlake Interactive",
+      "files": {
+        "key": [
+          "Steam:9010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 9010"
+        ]
+      }
+    },
+    "SM": {
+      "name": "Spider-Man",
+      "url": "https://en.wikipedia.org/wiki/Spider-Man_(2000_video_game)",
+      "date": "2002-01-01",
+      "dev": "LTI Gray Matter"
+    },
+    "SWGB": {
+      "name": "Star Wars: Galactic Battlegrounds",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Galactic_Battlegrounds",
+      "date": "2002-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "SWJK2:JO": {
+      "name": "Star Wars: Jedi Knight II - Jedi Outcast",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight_II:_Jedi_Outcast",
+      "date": "2002-01-01",
+      "dev": "Westlake Interactive",
+      "files": {
+        "key": [
+          "Steam:6030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6030",
+          "Gog:1428935917",
+          "WinReg:GOG.com/Games/1428935917"
+        ]
+      }
+    },
+    "TCGR": {
+      "name": "Tom Clancy's Ghost Recon",
+      "url": "https://en.wikipedia.org/wiki/Tom_Clancy's_Ghost_Recon_(2001_video_game)",
+      "date": "2002-01-01",
+      "dev": "i5works",
+      "files": {
+        "key": [
+          "Steam:15300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15300",
+          "Gog:1207658751",
+          "WinReg:GOG.com/Games/1207658751"
+        ]
+      }
+    },
+    "ActivisionAnthology": {
+      "name": "Activision Anthology",
+      "url": "https://en.wikipedia.org/wiki/Activision_Anthology",
+      "date": "2003-01-01"
+    },
+    "BloodRayne": {
+      "name": "BloodRayne",
+      "url": "https://en.wikipedia.org/wiki/BloodRayne_(video_game)",
+      "date": "2003-01-01",
+      "files": {
+        "key": [
+          "Steam:3810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3810"
+        ]
+      }
+    },
+    "HPTCoS": {
+      "name": "Harry Potter and the Chamber of Secrets",
+      "url": "https://en.wikipedia.org/wiki/Harry_Potter_and_the_Chamber_of_Secrets_(video_game)",
+      "date": "2003-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "KSPS": {
+      "name": "Kelly Slater's Pro Surfer",
+      "url": "https://en.wikipedia.org/wiki/Kelly_Slater's_Pro_Surfer",
+      "date": "2003-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "LODTM": {
+      "name": "Law & Order: Dead on the Money",
+      "url": "https://en.wikipedia.org/wiki/Law_%26_Order:_Dead_on_the_Money",
+      "date": "2003-01-01",
+      "dev": "TransGaming"
+    },
+    "NR2002S": {
+      "name": "NASCAR Racing 2002 Season",
+      "url": "https://en.wikipedia.org/wiki/NASCAR_Racing_2002_Season",
+      "date": "2003-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "NR2003S": {
+      "name": "NASCAR Racing 2003 Season",
+      "url": "https://en.wikipedia.org/wiki/NASCAR_Racing_2003_Season",
+      "date": "2003-01-01",
+      "dev": "Westlake Interactive"
+    },
+    "S4": {
+      "name": "SimCity 4",
+      "url": "https://en.wikipedia.org/wiki/SimCity_4",
+      "date": "2003-01-01",
+      "dev": "i5works"
+    },
+    "SH": {
+      "name": "Spy Hunter",
+      "url": "https://en.wikipedia.org/wiki/SpyHunter",
+      "date": "2003-01-01",
+      "dev": "TransGaming"
+    },
+    "STEF2": {
+      "name": "Star Trek: Elite Force II",
+      "url": "https://en.wikipedia.org/wiki/Star_Trek:_Elite_Force_II",
+      "date": "2003-01-01",
+      "dev": "Westlake Interactive",
+      "files": {
+        "key": [
+          "Gog:2125201406",
+          "WinReg:GOG.com/Games/2125201406"
+        ]
+      }
+    },
+    "SWJK:JA": {
+      "name": "Star Wars: Jedi Knight - Jedi Academy",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Jedi_Knight:_Jedi_Academy",
+      "date": "2003-01-01",
+      "files": {
+        "key": [
+          "Steam:6020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6020",
+          "Gog:1428935726",
+          "WinReg:GOG.com/Games/1428935726"
+        ]
+      }
+    },
+    "TWPT2003": {
+      "name": "Tiger Woods PGA Tour 2003",
+      "url": "https://en.wikipedia.org/wiki/Tiger_Woods_PGA_Tour_2003",
+      "date": "2003-01-01"
+    },
+    "TCRS3RS": {
+      "name": "Tom Clancy's Rainbow Six 3: Raven Shield",
+      "url": "https://en.wikipedia.org/wiki/Tom_Clancy's_Rainbow_Six_3:_Raven_Shield",
+      "date": "2003-01-01",
+      "dev": "i5works"
+    },
+    "TRTAoD": {
+      "name": "Tomb Raider: The Angel of Darkness",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_The_Angel_of_Darkness",
+      "date": "2003-01-01",
+      "dev": "Beenox",
+      "files": {
+        "key": [
+          "Gog:1207659089",
+          "WinReg:GOG.com/Games/1207659089"
+        ]
+      }
+    },
+    "THPS3": {
+      "name": "Tony Hawk's Pro Skater 3",
+      "url": "https://en.wikipedia.org/wiki/Tony_Hawk's_Pro_Skater_3",
+      "date": "2003-01-01",
+      "dev": "Beenox"
+    },
+    "THPS4": {
+      "name": "Tony Hawk's Pro Skater 4",
+      "url": "https://en.wikipedia.org/wiki/Tony_Hawk's_Pro_Skater_4",
+      "date": "2003-01-01",
+      "dev": "Beenox"
+    },
+    "WUSM": {
+      "name": "Wakeboarding Unleashed featuring Shaun Murray",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2003-01-01",
+      "dev": "Small Rockets"
+    },
+    "XWR": {
+      "name": "X2: Wolverine's Revenge",
+      "url": "https://en.wikipedia.org/wiki/X2:_Wolverine's_Revenge",
+      "date": "2003-01-01",
+      "dev": "i5works"
+    },
+    "ZT": {
+      "name": "Zoo Tycoon",
+      "url": "https://en.wikipedia.org/wiki/Zoo_Tycoon_(2001_video_game)",
+      "date": "2003-01-01",
+      "dev": "Westlake Interactive",
+      "files": {
+        "key": [
+          "Steam:613880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 613880"
+        ]
+      }
+    },
+    "X007N": {
+      "name": "007: Nightfire",
+      "url": "https://en.wikipedia.org/wiki/James_Bond_007:_Nightfire",
+      "date": "2004-01-01",
+      "dev": "TransGaming"
+    },
+    "B1942DE": {
+      "name": "Battlefield 1942: Deluxe Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2004-01-01"
+    },
+    "CoD": {
+      "name": "Call of Duty",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Duty_(video_game)",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Steam:1938090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1938090"
+        ]
+      }
+    },
+    "CCG": {
+      "name": "Command & Conquer: Generals",
+      "url": "https://en.wikipedia.org/wiki/Command_%26_Conquer:_Generals",
+      "date": "2004-01-01",
+      "dev": "i5works",
+      "files": {
+        "key": [
+          "Steam:2229870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2229870"
+        ]
+      }
+    },
+    "CCSI": {
+      "name": "CSI: Crime Scene Investigation",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2004-01-01"
+    },
+    "DFBHD": {
+      "name": "Delta Force: Black Hawk Down",
+      "url": "https://en.wikipedia.org/wiki/Delta_Force:_Black_Hawk_Down",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Steam:32670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 32670"
+        ]
+      }
+    },
+    "H2": {
+      "name": "Homeworld 2",
+      "url": "https://en.wikipedia.org/wiki/Homeworld_2",
+      "date": "2004-01-01",
+      "dev": "Beenox"
+    },
+    "IJTET": {
+      "name": "Indiana Jones and the Emperor's Tomb",
+      "url": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Emperor's_Tomb",
+      "date": "2004-01-01",
+      "dev": "TransGaming",
+      "files": {
+        "key": [
+          "Steam:560430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 560430",
+          "Gog:1425034773",
+          "WinReg:GOG.com/Games/1425034773"
+        ]
+      }
+    },
+    "MM": {
+      "name": "MTX Mototrax",
+      "url": "https://en.wikipedia.org/wiki/MTX_Mototrax",
+      "date": "2004-01-01",
+      "dev": "Beenox"
+    },
+    "PTLE": {
+      "name": "Pitfall: The Lost Expedition",
+      "url": "https://en.wikipedia.org/wiki/Pitfall:_The_Lost_Expedition",
+      "date": "2004-01-01",
+      "dev": "Beenox"
+    },
+    "Shrek2": {
+      "name": "Shrek 2",
+      "url": "https://en.wikipedia.org/wiki/Shrek_2_(video_game)",
+      "date": "2004-01-01"
+    },
+    "SpaceColony": {
+      "name": "Space Colony",
+      "url": "https://en.wikipedia.org/wiki/Space_Colony_(video_game)",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Steam:297920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 297920"
+        ]
+      }
+    },
+    "SM2TG": {
+      "name": "Spider-Man 2: The Game",
+      "url": "https://en.wikipedia.org/wiki/Spider-Man_2_(2004_video_game)",
+      "date": "2004-01-01"
+    },
+    "SWKoTOR": {
+      "name": "Star Wars: Knights of the Old Republic",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Knights_of_the_Old_Republic_(video_game)",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Steam:32370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 32370",
+          "Gog:1207666283",
+          "WinReg:GOG.com/Games/1207666283"
+        ]
+      }
+    },
+    "LoTRTRoTK": {
+      "name": "The Lord of the Rings: The Return of the King",
+      "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_The_Return_of_the_King_(video_game)",
+      "date": "2004-01-01",
+      "dev": "Beenox"
+    },
+    "TCSC": {
+      "name": "Tom Clancy's Splinter Cell",
+      "url": "https://en.wikipedia.org/wiki/Tom_Clancy's_Splinter_Cell_(video_game)",
+      "date": "2004-01-01",
+      "dev": "i5works",
+      "files": {
+        "key": [
+          "Steam:13560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13560",
+          "Gog:1207659034",
+          "WinReg:GOG.com/Games/1207659034"
+        ]
+      }
+    },
+    "Doom3": {
+      "name": "Doom 3",
+      "url": "https://en.wikipedia.org/wiki/Doom_3",
+      "date": "2005-01-01",
+      "files": {
+        "key": [
+          "Steam:9050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 9050"
+        ]
+      }
+    },
+    "LSWTVG": {
+      "name": "LEGO Star Wars: The Video Game",
+      "url": "https://en.wikipedia.org/wiki/Lego_Star_Wars:_The_Video_Game",
+      "date": "2005-01-01",
+      "dev": "i5works"
+    },
+    "RT3": {
+      "name": "RollerCoaster Tycoon 3",
+      "url": "https://en.wikipedia.org/wiki/RollerCoaster_Tycoon_3",
+      "date": "2005-01-01"
+    },
+    "SSTM": {
+      "name": "SpongeBob SquarePants: The Movie",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2005-01-01"
+    },
+    "SWB": {
+      "name": "Star Wars: Battlefront",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Battlefront_(2004_video_game)",
+      "date": "2005-01-01",
+      "dev": "Beenox",
+      "files": {
+        "key": [
+          "Steam:1237980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1237980"
+        ]
+      }
+    },
+    "STZRWP": {
+      "name": "Stubbs the Zombie in Rebel Without a Pulse",
+      "url": "https://en.wikipedia.org/wiki/Stubbs_the_Zombie_in_Rebel_Without_a_Pulse",
+      "date": "2005-01-01",
+      "dev": "Wideload Games",
+      "files": {
+        "key": [
+          "Steam:7800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7800",
+          "Gog:1862877679",
+          "WinReg:GOG.com/Games/1862877679"
+        ]
+      }
+    },
+    "GGE": {
+      "name": "The Guild: Gold Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2005-01-01",
+      "files": {
+        "key": [
+          "Steam:39520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 39520",
+          "Gog:1207658720",
+          "WinReg:GOG.com/Games/1207658720"
+        ]
+      }
+    },
+    "Sims2": {
+      "name": "The Sims 2",
+      "url": "https://en.wikipedia.org/wiki/The_Sims_2",
+      "date": "2005-01-01"
+    },
+    "TWPT2005": {
+      "name": "Tiger Woods PGA Tour 2005",
+      "url": "https://en.wikipedia.org/wiki/Tiger_Woods_PGA_Tour_2005",
+      "date": "2005-01-01"
+    },
+    "TCSoL": {
+      "name": "True Crime: Streets of LA",
+      "url": "https://en.wikipedia.org/wiki/True_Crime:_Streets_of_LA",
+      "date": "2005-01-01",
+      "dev": "Trihedron"
+    },
+    "WET": {
+      "name": "Wolfenstein: Enemy Territory",
+      "url": "https://en.wikipedia.org/wiki/Wolfenstein:_Enemy_Territory",
+      "date": "2005-01-01",
+      "files": {
+        "key": [
+          "Steam:1873030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1873030",
+          "Gog:1126166849",
+          "WinReg:GOG.com/Games/1126166849"
+        ]
+      }
+    },
+    "BDL": {
+      "name": "Bad Day LA",
+      "url": "https://en.wikipedia.org/wiki/Bad_Day_L.A.",
+      "date": "2006-01-01",
+      "dev": "The Mauretania Import Export Company"
+    },
+    "CoD2": {
+      "name": "Call of Duty 2",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Duty_2",
+      "date": "2006-01-01",
+      "dev": "i5works",
+      "files": {
+        "key": [
+          "Steam:2630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2630"
+        ]
+      }
+    },
+    "DTLJ": {
+      "name": "Dreamfall: The Longest Journey",
+      "url": "https://en.wikipedia.org/wiki/Dreamfall:_The_Longest_Journey",
+      "date": "2006-01-01",
+      "dev": "Funcom",
+      "files": {
+        "key": [
+          "Steam:6300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6300",
+          "Gog:1207659045",
+          "WinReg:GOG.com/Games/1207659045"
+        ]
+      }
+    },
+    "Q4": {
+      "name": "Quake 4",
+      "url": "https://en.wikipedia.org/wiki/Quake_4",
+      "date": "2006-01-01",
+      "files": {
+        "key": [
+          "Steam:2210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2210"
+        ]
+      }
+    },
+    "SMC3C": {
+      "name": "Sid Meier's Civilization III: Complete",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2006-01-01",
+      "files": {
+        "key": [
+          "Steam:3910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3910",
+          "Gog:1471405734",
+          "WinReg:GOG.com/Games/1471405734"
+        ]
+      }
+    },
+    "SMC4": {
+      "name": "Sid Meier's Civilization IV",
+      "url": "https://en.wikipedia.org/wiki/Civilization_IV",
+      "date": "2006-01-01"
+    },
+    "THAW": {
+      "name": "Tony Hawk's American Wasteland",
+      "url": "https://en.wikipedia.org/wiki/Tony_Hawk's_American_Wasteland",
+      "date": "2006-01-01"
+    },
+    "TS2": {
+      "name": "Top Spin 2",
+      "url": "https://en.wikipedia.org/wiki/Top_Spin_2",
+      "date": "2006-01-01",
+      "files": {
+        "key": [
+          "Steam:7810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7810"
+        ]
+      }
+    },
+    "TCNYC": {
+      "name": "True Crime: New York City",
+      "url": "https://en.wikipedia.org/wiki/True_Crime:_New_York_City",
+      "date": "2006-01-01"
+    },
+    "GH3LoR": {
+      "name": "Guitar Hero III: Legends of Rock",
+      "url": "https://en.wikipedia.org/wiki/Guitar_Hero_III:_Legends_of_Rock",
+      "date": "2007-01-01"
+    },
+    "MMCoTFB": {
+      "name": "Made Man: Confessions of the Family Blood",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2007-01-01",
+      "dev": "SilverBack Studios"
+    },
+    "PCPV": {
+      "name": "Paws & Claws: Pet Vet",
+      "url": "https://en.wikipedia.org/wiki/Paws_and_Claws:_Pet_Vet",
+      "date": "2007-01-01",
+      "files": {
+        "key": [
+          "Steam:33720",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 33720"
+        ]
+      }
+    },
+    "Prey": {
+      "name": "Prey",
+      "url": "https://en.wikipedia.org/wiki/Prey_(2006_video_game)",
+      "date": "2007-01-01",
+      "files": {
+        "key": [
+          "Gog:1158493447",
+          "WinReg:GOG.com/Games/1158493447"
+        ]
+      }
+    },
+    "SWEW": {
+      "name": "Star Wars: Empire at War",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Empire_at_War",
+      "date": "2007-01-01"
+    },
+    "STG": {
+      "name": "The Shield: The Game",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2007-01-01",
+      "dev": "Point of View"
+    },
+    "SLS": {
+      "name": "The Sims: Life Stories",
+      "url": "https://en.wikipedia.org/wiki/The_Sims_Life_Stories",
+      "date": "2007-01-01"
+    },
+    "SPS": {
+      "name": "The Sims: Pet Stories",
+      "url": "https://en.wikipedia.org/wiki/The_Sims_Pet_Stories",
+      "date": "2007-01-01"
+    },
+    "VVTLC": {
+      "name": "Virtual Villagers: The Lost Children",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2007-01-01"
+    },
+    "CoD4MW": {
+      "name": "Call of Duty 4: Modern Warfare",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Duty_4:_Modern_Warfare",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:7950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7950"
+        ]
+      }
+    },
+    "ETF": {
+      "name": "Emma at the Farm",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2008-01-01",
+      "dev": "Neko Entertainment"
+    },
+    "ETM": {
+      "name": "Emma in the Mountains",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2008-01-01",
+      "dev": "Nobilis France"
+    },
+    "ETQW": {
+      "name": "Enemy Territory: Quake Wars",
+      "url": "https://en.wikipedia.org/wiki/Enemy_Territory:_Quake_Wars",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:10000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 10000"
+        ]
+      }
+    },
+    "FTPGS": {
+      "name": "FutureU: The Prep Game for SAT",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2008-01-01"
+    },
+    "GHA": {
+      "name": "Guitar Hero: Aerosmith",
+      "url": "https://en.wikipedia.org/wiki/Guitar_Hero:_Aerosmith",
+      "date": "2008-01-01"
+    },
+    "ME2A": {
+      "name": "Madagascar: Escape 2 Africa",
+      "url": "https://en.wikipedia.org/wiki/Madagascar:_Escape_2_Africa_(video_game)",
+      "date": "2008-01-01"
+    },
+    "NN2": {
+      "name": "Neverwinter Nights 2",
+      "url": "https://en.wikipedia.org/wiki/Neverwinter_Nights_2",
+      "date": "2008-01-01"
+    },
+    "PL": {
+      "name": "Pony Luv",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2008-01-01"
+    },
+    "SMWoS": {
+      "name": "Spider-Man: Web of Shadows",
+      "url": "https://en.wikipedia.org/wiki/Spider-Man:_Web_of_Shadows",
+      "date": "2008-01-01"
+    },
+    "SupremeCommander": {
+      "name": "Supreme Commander",
+      "url": "https://en.wikipedia.org/wiki/Supreme_Commander_(video_game)",
+      "date": "2008-01-01",
+      "dev": "Hellbent Games",
+      "files": {
+        "key": [
+          "Steam:9350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 9350"
+        ]
+      }
+    },
+    "SCS": {
+      "name": "The Sims: Castaway Stories",
+      "url": "https://en.wikipedia.org/wiki/The_Sims_Castaway_Stories",
+      "date": "2008-01-01"
+    },
+    "Turok": {
+      "name": "Turok",
+      "url": "https://en.wikipedia.org/wiki/Turok_(video_game)",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:405820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 405820",
+          "Gog:1444038183",
+          "WinReg:GOG.com/Games/1444038183"
+        ]
+      }
+    },
+    "DSMoT": {
+      "name": "Death to Spies: Moment of Truth",
+      "url": "https://en.wikipedia.org/wiki/Death_to_Spies:_Moment_of_Truth",
+      "date": "2009-01-01",
+      "dev": "Haggard Games",
+      "files": {
+        "key": [
+          "Steam:34410",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 34410",
+          "Gog:1426250716",
+          "WinReg:GOG.com/Games/1426250716"
+        ]
+      }
+    },
+    "DGTA": {
+      "name": "Defense Grid: The Awakening",
+      "url": "https://en.wikipedia.org/wiki/Defense_Grid:_The_Awakening",
+      "date": "2009-01-01",
+      "dev": "Hidden Path Entertainment",
+      "files": {
+        "key": [
+          "Steam:18500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 18500"
+        ]
+      }
+    },
+    "Dreamkiller": {
+      "name": "Dreamkiller",
+      "url": "https://en.wikipedia.org/wiki/Dreamkiller_(video_game)",
+      "date": "2009-01-01",
+      "dev": "Mindware Studios"
+    },
+    "FFTWoFM": {
+      "name": "Fighting Fantasy: The Warlock of Firetop Mountain",
+      "url": "https://en.wikipedia.org/wiki/Fighting_Fantasy:_The_Warlock_of_Firetop_Mountain",
+      "date": "2009-01-01",
+      "dev": "Big Blue Bubble"
+    },
+    "GHWT": {
+      "name": "Guitar Hero: World Tour",
+      "url": "https://en.wikipedia.org/wiki/Guitar_Hero_World_Tour",
+      "date": "2009-01-01"
+    },
+    "MoW": {
+      "name": "Men of War",
+      "url": "https://en.wikipedia.org/wiki/Men_of_War_(video_game)",
+      "date": "2009-01-01",
+      "dev": "Best Way",
+      "files": {
+        "key": [
+          "Steam:7830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7830"
+        ]
+      }
+    },
+    "TM": {
+      "name": "Touch Mechanic",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2009-01-01",
+      "dev": "Kando Games"
+    },
+    "TW": {
+      "name": "Treasure World",
+      "url": "https://en.wikipedia.org/wiki/Treasure_World",
+      "date": "2009-01-01"
+    },
+    "SMCV": {
+      "name": "Sid Meier's Civilization V",
+      "url": "https://en.wikipedia.org/wiki/Civilization_V",
+      "date": "2010-01-01"
+    },
+    "SWTFU2": {
+      "name": "Star Wars: The Force Unleashed II",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_The_Force_Unleashed_II",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:32500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 32500",
+          "Gog:1174280500",
+          "WinReg:GOG.com/Games/1174280500"
+        ]
+      }
+    },
+    "SWTFU:USE": {
+      "name": "Star Wars: The Force Unleashed - Ultimate Sith Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:32430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 32430",
+          "Gog:1189268228",
+          "WinReg:GOG.com/Games/1189268228"
+        ]
+      }
+    },
+    "DNF": {
+      "name": "Duke Nukem Forever",
+      "url": "https://en.wikipedia.org/wiki/Duke_Nukem_Forever",
+      "date": "2011-01-01"
+    },
+    "B2": {
+      "name": "Borderlands 2",
+      "url": "https://en.wikipedia.org/wiki/Borderlands_2",
+      "date": "2011-01-01",
+      "files": {
+        "key": [
+          "Steam:49520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 49520"
+        ]
+      }
+    },
+    "CoDBO": {
+      "name": "Call of Duty: Black Ops",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops",
+      "date": "2011-01-01"
+    },
+    "CoHA": {
+      "name": "Company of Heroes: Anthology",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2012-01-01"
+    },
+    "Rage": {
+      "name": "Rage",
+      "url": "https://en.wikipedia.org/wiki/Rage_(video_game)",
+      "date": "2012-01-01"
+    },
+    "SWKoTOR2:TSL": {
+      "name": "Star Wars: Knights of the Old Republic II - The Sith Lords",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Knights_of_the_Old_Republic_II:_The_Sith_Lords",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:208580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 208580",
+          "Gog:1421404581",
+          "WinReg:GOG.com/Games/1421404581"
+        ]
+      }
+    },
+    "BTPS": {
+      "name": "Borderlands: The Pre-Sequel!",
+      "url": "https://en.wikipedia.org/wiki/Borderlands:_The_Pre-Sequel",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:261640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 261640"
+        ]
+      }
+    },
+    "CoDMW2": {
+      "name": "Call of Duty: Modern Warfare 2",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_2",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:10199",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 10199"
+        ]
+      }
+    },
+    "CoDMW3": {
+      "name": "Call of Duty: Modern Warfare 3",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_3",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:42699",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 42699"
+        ]
+      }
+    },
+    "GW3D:E": {
+      "name": "Geometry Wars 3: Dimensions - Evolved",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:310790",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 310790"
+        ]
+      }
+    },
+    "SMCBE": {
+      "name": "Sid Meier's Civilization: Beyond Earth",
+      "url": "https://en.wikipedia.org/wiki/Civilization:_Beyond_Earth",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:65980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 65980"
+        ]
+      }
+    },
+    "FIP:R": {
+      "name": "Fahrenheit: Indigo Prophecy - Remastered",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:312840",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 312840"
+        ]
+      }
+    },
+    "HRC": {
+      "name": "Homeworld: Remastered Collection",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:244160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 244160",
+          "Gog:2114871440",
+          "WinReg:GOG.com/Games/2114871440"
+        ]
+      }
+    },
+    "JESE": {
+      "name": "Jade Empire: Special Edition",
+      "url": "https://en.wikipedia.org/wiki/Jade_Empire",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:7110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7110",
+          "Gog:1207659237",
+          "WinReg:GOG.com/Games/1207659237"
+        ]
+      }
+    },
+    "LoF": {
+      "name": "Layers of Fear",
+      "url": "https://en.wikipedia.org/wiki/Layers_of_Fear",
+      "date": "2016-01-01",
+      "dev": "Bloober Team",
+      "files": {
+        "key": [
+          "Steam:1946700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1946700",
+          "Gog:1255378890",
+          "WinReg:GOG.com/Games/1255378890"
+        ]
+      }
+    },
+    "SMC6": {
+      "name": "Sid Meier's Civilization VI",
+      "url": "https://en.wikipedia.org/wiki/Civilization_VI",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:289070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 289070"
+        ]
+      }
+    },
+    "BTHC": {
+      "name": "Borderlands: The Handsome Collection",
+      "url": "https://en.wikipedia.org/wiki/Borderlands:_The_Handsome_Collection",
+      "date": "2017-01-01"
+    },
+    "M3": {
+      "name": "Mafia III",
+      "url": "https://en.wikipedia.org/wiki/Mafia_III",
+      "date": "2017-01-01"
+    },
+    "Observer": {
+      "name": "Observer",
+      "url": "https://en.wikipedia.org/wiki/Observer_(video_game)",
+      "date": "2017-01-01",
+      "dev": "Bloober Team"
+    },
+    "InnerSpace": {
+      "name": "InnerSpace",
+      "url": "https://en.wikipedia.org/wiki/InnerSpace_(video_game)",
+      "date": "2018-01-01",
+      "dev": "PolyKnight Games",
+      "files": {
+        "key": [
+          "Steam:347000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 347000"
+        ]
+      }
+    },
+    "NUH": {
+      "name": "Next Up Hero",
+      "url": "https://en.wikipedia.org/wiki/Next_Up_Hero",
+      "date": "2018-01-01",
+      "dev": "Digital Continue",
+      "files": {
+        "key": [
+          "Steam:667810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 667810"
+        ]
+      }
+    },
+    "Torn": {
+      "name": "Torn",
+      "url": "https://en.wikipedia.org/wiki/Torn_(2018_video_game)",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:557520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 557520"
+        ]
+      }
+    },
+    "Morkredd": {
+      "name": "Morkredd",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2019-01-01",
+      "dev": "Hyper Games",
+      "files": {
+        "key": [
+          "Steam:1331910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1331910"
+        ]
+      }
+    },
+    "PC": {
+      "name": "Planet Coaster",
+      "url": "https://en.wikipedia.org/wiki/Planet_Coaster",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:493340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 493340"
+        ]
+      }
+    },
+    "Lightmatter": {
+      "name": "Lightmatter",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2020-01-01",
+      "dev": "Tunnel Vision Games",
+      "files": {
+        "key": [
+          "Steam:994140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 994140"
+        ]
+      }
+    },
+    "SWEI:R": {
+      "name": "Star Wars: Episode I - Racer",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Episode_I:_Racer",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:808910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 808910",
+          "Gog:1288119483",
+          "WinReg:GOG.com/Games/1288119483"
+        ]
+      }
+    },
+    "RGE:DE": {
+      "name": "RWBY: Grimm Eclipse - Definitive Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_games_ported_by_Aspyr",
+      "date": "2021-01-01"
+    },
+    "SWRC": {
+      "name": "Star Wars: Republic Commando",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Republic_Commando",
+      "date": "2021-01-01",
+      "files": {
+        "key": [
+          "Steam:6000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 6000",
+          "Gog:1421405135",
+          "WinReg:GOG.com/Games/1421405135"
+        ]
+      }
+    },
+    "SWTFU": {
+      "name": "Star Wars: The Force Unleashed",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_The_Force_Unleashed",
+      "date": "2022-01-01"
+    },
+    "TRI3RSLC": {
+      "name": "Tomb Raider I-III Remastered Starring Lara Croft",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider_I%E2%80%93III_Remastered",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2478970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2478970",
+          "Gog:1407750955",
+          "WinReg:GOG.com/Games/1407750955"
+        ]
+      }
+    },
+    "SWBCC": {
+      "name": "Star Wars: Battlefront Classic Collection",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Battlefront_(series)",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2446550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2446550"
+        ]
+      }
+    },
+    "SWBH": {
+      "name": "Star Wars: Bounty Hunter",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars:_Bounty_Hunter",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2419090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2419090",
+          "Gog:1158717618",
+          "WinReg:GOG.com/Games/1158717618"
+        ]
+      }
+    },
+    "LoKSR12R": {
+      "name": "Legacy of Kain: Soul Reaver 1 & 2 Remastered",
+      "url": "https://en.wikipedia.org/wiki/Legacy_of_Kain:_Soul_Reaver_1_%26_2_Remastered",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2521380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2521380",
+          "Gog:1214553287",
+          "WinReg:GOG.com/Games/1214553287"
+        ]
+      }
+    },
+    "SWEIJPB": {
+      "name": "Star Wars Episode I: Jedi Power Battles",
+      "url": "https://en.wikipedia.org/wiki/Star_Wars_Episode_I:_Jedi_Power_Battles",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2443630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2443630",
+          "Gog:2099316746",
+          "WinReg:GOG.com/Games/2099316746"
+        ]
+      }
+    },
+    "TR46R": {
+      "name": "Tomb Raider IV-VI Remastered",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider_IV%E2%80%93VI_Remastered",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2525380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2525380",
+          "Gog:1288534304",
+          "WinReg:GOG.com/Games/1288534304"
+        ]
+      }
+    },
+    "DDNN2EE": {
+      "name": "Dungeons & Dragons Neverwinter Nights 2: Enhanced Edition",
+      "url": "https://en.wikipedia.org/wiki/Neverwinter_Nights_2",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2738630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2738630",
+          "Gog:1993442013",
+          "WinReg:GOG.com/Games/1993442013"
+        ]
+      }
+    },
+    "TRDE": {
+      "name": "Tomb Raider: Definitive Edition",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider_(2013_video_game)",
+      "date": "2025-01-01"
+    },
+    "DER": {
+      "name": "Deus Ex: Remastered",
+      "url": "https://en.wikipedia.org/wiki/Deus_Ex_(video_game)",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3131640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3131640"
+        ]
+      }
+    },
+    "RoTTR20YC": {
+      "name": "Rise of the Tomb Raider: 20 Year Celebration",
+      "url": "https://en.wikipedia.org/wiki/Rise_of_the_Tomb_Raider",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Gog:1926077727",
+          "WinReg:GOG.com/Games/1926077727"
+        ]
+      }
+    },
+    "LoTRWTN:LE": {
+      "name": "The Lord of the Rings: War in the North - Legacy Edition",
+      "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings:_War_in_the_North",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:2523770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2523770",
+          "Gog:1134024811",
+          "WinReg:GOG.com/Games/1134024811"
+        ]
+      }
+    },
+    "MESoM": {
+      "name": "Middle-earth: Shadow of Mordor",
+      "url": "https://en.wikipedia.org/wiki/Middle-earth:_Shadow_of_Mordor",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:241930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 241930"
+        ]
+      }
+    },
+    "MESoW": {
+      "name": "Middle-earth: Shadow of War",
+      "url": "https://en.wikipedia.org/wiki/Middle-earth:_Shadow_of_War",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:356190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 356190",
+          "Gog:1324471032",
+          "WinReg:GOG.com/Games/1324471032"
+        ]
+      }
+    },
+    "SoTTRDE": {
+      "name": "Shadow of the Tomb Raider: Definitive Edition",
+      "url": "https://en.wikipedia.org/wiki/Shadow_of_the_Tomb_Raider:_Definitive_Edition",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Gog:1356518037",
+          "WinReg:GOG.com/Games/1356518037"
+        ]
+      }
+    },
+    "Shrek2Remastered": {
+      "name": "Shrek 2 Remastered",
+      "url": "https://en.wikipedia.org/wiki/Shrek_2_(video_game)",
+      "date": "2026-01-01"
+    }
+  }
+}

@@ -1,0 +1,590 @@
+﻿{
+  "FunPack": {
+    "name": "FunPack",
+    "files": []
+  },
+  "MPAPP": {
+    "name": "My Paint! The Animated Paint Program",
+    "files": []
+  },
+  "MUC": {
+    "name": "Mickey's Ultimate Challenge",
+    "files": []
+  },
+  "MC": {
+    "name": "Math Challenge!",
+    "files": []
+  },
+  "MSH:AM": {
+    "name": "Marvel Super Heroes: Amazing Math",
+    "files": []
+  },
+  "KPD2": {
+    "name": "Kid Pack 2 Deluxe",
+    "files": []
+  },
+  "AT:AM": {
+    "name": "An American Tail: Animated MovieBook",
+    "files": []
+  },
+  "MK:RTS": {
+    "name": "Muppet Kids: Reading and Thinking Series",
+    "files": []
+  },
+  "SW": {
+    "name": "Star Warped",
+    "files": []
+  },
+  "FoolsX:SIOT": {
+    "name": "The X-Fools: The Spoof Is Out There",
+    "files": []
+  },
+  "FC": {
+    "name": "Final Conflict",
+    "files": []
+  },
+  "LS:AMA": {
+    "name": "Lost in Space: Animated Math Adventure",
+    "files": []
+  },
+  "Casper:SBAC": {
+    "name": "Casper: A Spirited Beginning Activity Center",
+    "files": []
+  },
+  "Babe:AER": {
+    "name": "Babe: Animated Early Reader",
+    "files": []
+  },
+  "MW98": {
+    "name": "Microshaft Winblows 98",
+    "files": []
+  },
+  "WPZ": {
+    "name": "Way Point Zeta",
+    "files": []
+  },
+  "XSA:SE": {
+    "name": "Xtreme Sports Arcade: Summer Edition",
+    "files": []
+  },
+  "LBT:PA": {
+    "name": "The Land Before Time: Preschool Adventure",
+    "files": []
+  },
+  "BBBH:BSA": {
+    "name": "Bear in the Big Blue House: Bear's Sense of Adventure",
+    "files": []
+  },
+  "KI:ATA": {
+    "name": "The King and I: Animated Thinking Adventure",
+    "files": []
+  },
+  "LLLBB": {
+    "name": "Life's Little Lessons with The Berenstain Bears",
+    "files": []
+  },
+  "KTC": {
+    "name": "KISS Trivia Challenge",
+    "files": []
+  },
+  "SS": {
+    "name": "Super Scattergories",
+    "files": []
+  },
+  "HMVCG": {
+    "name": "Howard Marks Video Casino Games",
+    "files": []
+  },
+  "F3": {
+    "name": "FunPack 3D",
+    "files": []
+  },
+  "GI2": {
+    "name": "GAMES Interactive 2",
+    "files": []
+  },
+  "KER2001": {
+    "name": "Kaplan Essential Reviews [2001]",
+    "files": []
+  },
+  "GI": {
+    "name": "GAMES Interactive",
+    "files": []
+  },
+  "WM": {
+    "name": "WCW Mayhem",
+    "files": []
+  },
+  "XS": {
+    "name": "Xtreme Sports",
+    "files": []
+  },
+  "Wendy:EWW": {
+    "name": "Wendy: Every Witch Way",
+    "files": []
+  },
+  "Sabrina:ASZ": {
+    "name": "Sabrina: The Animated Series: Zapped!",
+    "files": []
+  },
+  "PH:DF": {
+    "name": "Pearl Harbor: Defend the Fleet",
+    "files": []
+  },
+  "WB": {
+    "name": "WWF Betrayal",
+    "files": []
+  },
+  "Sabrina:ASS": {
+    "name": "Sabrina: The Animated Series: Spooked!",
+    "files": []
+  },
+  "SK:SO": {
+    "name": "The Scorpion King: Sword of Osiris",
+    "files": []
+  },
+  "Shantae": {
+    "name": "Shantae",
+    "files": []
+  },
+  "Godzilla:Domination": {
+    "name": "Godzilla: Domination",
+    "files": []
+  },
+  "PG": {
+    "name": "Pacific Gunner",
+    "files": []
+  },
+  "RH:BB": {
+    "name": "Rescue Heroes: Billy Blazes",
+    "files": []
+  },
+  "NTT3": {
+    "name": "Nickelodeon Toon Twister 3D",
+    "files": []
+  },
+  "Barbie:PP": {
+    "name": "Barbie: The Princess and the Pauper",
+    "files": []
+  },
+  "SSM": {
+    "name": "The SpongeBob SquarePants Movie",
+    "files": []
+  },
+  "PP": {
+    "name": "Ping Pals",
+    "files": []
+  },
+  "CM": {
+    "name": "Cosmic Math",
+    "files": []
+  },
+  "Letterpillar": {
+    "name": "Letterpillar",
+    "files": []
+  },
+  "NR": {
+    "name": "Number Raiders",
+    "files": []
+  },
+  "WC": {
+    "name": "Word Chasers",
+    "files": []
+  },
+  "Batman:MDC": {
+    "name": "The Batman: Multiply, Divide and Conquer",
+    "files": []
+  },
+  "TMNT:BC": {
+    "name": "Teenage Mutant Ninja Turtles: Battle for the City",
+    "files": []
+  },
+  "SSS": {
+    "name": "Sigma Star Saga",
+    "files": []
+  },
+  "BMP": {
+    "name": "Barbie and the Magic of Pegasus",
+    "files": []
+  },
+  "Tak:GJC": {
+    "name": "Tak: The Great Juju Challenge",
+    "files": []
+  },
+  "LTDP:DDAA": {
+    "name": "Looney Tunes Double Pack: Dizzy Driving / Acme Antics",
+    "files": []
+  },
+  "SS:LCP": {
+    "name": "SpongeBob SquarePants: Lights, Camera, Pants!",
+    "files": []
+  },
+  "TMNT:MMM": {
+    "name": "Teenage Mutant Ninja Turtles: Mutant & Monster Mayhem",
+    "files": []
+  },
+  "XMen:OG": {
+    "name": "X-Men: The Official Game",
+    "files": []
+  },
+  "Unfabulous": {
+    "name": "Unfabulous",
+    "files": []
+  },
+  "AD:JLADD": {
+    "name": "American Dragon: Jake Long – Attack of the Dark Dragon",
+    "files": []
+  },
+  "AD:JLRH": {
+    "name": "American Dragon: Jake Long – Rise of the Huntsclan",
+    "files": []
+  },
+  "SS:CKK": {
+    "name": "SpongeBob SquarePants: Creature from the Krusty Krab",
+    "files": []
+  },
+  "JLH:Flash": {
+    "name": "Justice League Heroes: The Flash",
+    "files": []
+  },
+  "BDP12": {
+    "name": "Barbie in the 12 Dancing Princesses",
+    "files": []
+  },
+  "GW:Betrayal": {
+    "name": "God of War: Betrayal",
+    "files": []
+  },
+  "LT:DA": {
+    "name": "Looney Tunes: Duck Amuck",
+    "files": []
+  },
+  "Shrek:OD": {
+    "name": "Shrek: Ogres & Dronkeys",
+    "files": []
+  },
+  "Contra4": {
+    "name": "Contra 4",
+    "files": []
+  },
+  "SS:FF": {
+    "name": "SpongeBob Squarepants: Fists of Foam",
+    "files": []
+  },
+  "Nicktoons:AI": {
+    "name": "Nicktoons: Android Invasion",
+    "files": []
+  },
+  "LW": {
+    "name": "LIT [WiiWare]",
+    "files": []
+  },
+  "MFC": {
+    "name": "Mighty Flip Champs!",
+    "files": []
+  },
+  "BB": {
+    "name": "Baseball Blast!",
+    "files": []
+  },
+  "BHB": {
+    "name": "A Boy and His Blob",
+    "files": []
+  },
+  "WWTA": {
+    "name": "Where the Wild Things Are",
+    "files": []
+  },
+  "SC": {
+    "name": "Space Chimps",
+    "files": []
+  },
+  "BTM": {
+    "name": "Barbie and the Three Musketeers",
+    "files": []
+  },
+  "GTB": {
+    "name": "Galactic Taz Ball",
+    "files": []
+  },
+  "DM:GMM": {
+    "name": "Despicable Me: The Game - Minion Mayhem",
+    "files": []
+  },
+  "Batman:BBV": {
+    "name": "Batman: The Brave and the Bold – The Videogame",
+    "files": []
+  },
+  "Shantae:RR": {
+    "name": "Shantae: Risky's Revenge",
+    "files": []
+  },
+  "Thor:GT": {
+    "name": "Thor: God of Thunder",
+    "files": []
+  },
+  "MMW": {
+    "name": "Mighty Milky Way",
+    "files": []
+  },
+  "SpongeBobSquigglePants": {
+    "name": "SpongeBob SquigglePants",
+    "files": []
+  },
+  "MFCD": {
+    "name": "Mighty Flip Champs! DX",
+    "files": []
+  },
+  "BloodRayne:Betrayal": {
+    "name": "BloodRayne: Betrayal",
+    "files": []
+  },
+  "Aliens:Infestation": {
+    "name": "Aliens: Infestation",
+    "files": []
+  },
+  "Centipede:Infestation": {
+    "name": "Centipede: Infestation",
+    "files": []
+  },
+  "HFT:VG": {
+    "name": "Happy Feet Two: The Video Game",
+    "files": []
+  },
+  "MSF": {
+    "name": "Mighty Switch Force!",
+    "files": []
+  },
+  "iCarly:GF": {
+    "name": "iCarly: Groovy Foodie!",
+    "files": []
+  },
+  "DDN": {
+    "name": "Double Dragon Neon",
+    "files": []
+  },
+  "HT": {
+    "name": "Hotel Transylvania",
+    "files": []
+  },
+  "SH:BM": {
+    "name": "Silent Hill: Book of Memories",
+    "files": []
+  },
+  "Lalaloopsy:CF": {
+    "name": "Lalaloopsy: Carnival of Friends",
+    "files": []
+  },
+  "AT:HIKWYSOG": {
+    "name": "Adventure Time: Hey Ice King! Why'd You Steal Our Garbage?!",
+    "files": []
+  },
+  "MSF2": {
+    "name": "Mighty Switch Force! 2",
+    "files": []
+  },
+  "Smurfs2": {
+    "name": "The Smurfs 2",
+    "files": []
+  },
+  "DuckTales:Remastered": {
+    "name": "DuckTales: Remastered",
+    "files": []
+  },
+  "RS:MRBL8": {
+    "name": "Regular Show: Mordecai and Rigby in 8-Bit Land",
+    "files": []
+  },
+  "AT:EDBIDK": {
+    "name": "Adventure Time: Explore the Dungeon Because I Don't Know!",
+    "files": []
+  },
+  "MSFHDE": {
+    "name": "Mighty Switch Force! Hyper Drive Edition",
+    "files": []
+  },
+  "Transformers:RDS": {
+    "name": "Transformers: Rise of the Dark Spark",
+    "files": []
+  },
+  "SDLTCU:Adventure": {
+    "name": "Scooby Doo! & Looney Tunes Cartoon Universe: Adventure",
+    "files": []
+  },
+  "WM:TB": {
+    "name": "Wonder Momo: Typhoon Booster",
+    "files": []
+  },
+  "TML": {
+    "name": "Til Morning's Light",
+    "files": []
+  },
+  "SPC": {
+    "name": "Shantae and the Pirate's Curse",
+    "files": []
+  },
+  "TMNT:DO": {
+    "name": "Teenage Mutant Ninja Turtles: Danger of the Ooze",
+    "files": []
+  },
+  "AT:SNK": {
+    "name": "Adventure Time: The Secret of the Nameless Kingdom",
+    "files": []
+  },
+  "MSFHID": {
+    "name": "Mighty Switch Force! Hose It Down!",
+    "files": []
+  },
+  "WQHT": {
+    "name": "Watch Quest! Heroes of Time",
+    "files": []
+  },
+  "Shantae:RRDC": {
+    "name": "Shantae: Risky's Revenge - Director's Cut",
+    "files": []
+  },
+  "AT:PQ": {
+    "name": "Adventure Time: Puzzle Quest",
+    "files": []
+  },
+  "Goosebumps": {
+    "name": "Goosebumps",
+    "files": []
+  },
+  "MPQ:DR": {
+    "name": "Marvel Puzzle Quest: Dark Reign",
+    "files": []
+  },
+  "LIT2015": {
+    "name": "LIT [2015]",
+    "files": []
+  },
+  "Descendants": {
+    "name": "Descendants",
+    "files": []
+  },
+  "MSFA": {
+    "name": "Mighty Switch Force! Academy",
+    "files": []
+  },
+  "CGWS:AmuseBouche": {
+    "name": "Cat Girl Without Salad: Amuse-Bouche",
+    "files": []
+  },
+  "IS:DoublePack": {
+    "name": "Indie Stars: Double-Pack!",
+    "files": []
+  },
+  "Shantae:HGH": {
+    "name": "Shantae: Half-Genie Hero",
+    "files": []
+  },
+  "MB": {
+    "name": "Mystik Belle",
+    "files": []
+  },
+  "MD": {
+    "name": "The Mummy Demastered",
+    "files": []
+  },
+  "Shantae:HGHUE": {
+    "name": "Shantae: Half-Genie Hero Ultimate Edition",
+    "files": []
+  },
+  "MSFC": {
+    "name": "Mighty Switch Force! Collection",
+    "files": []
+  },
+  "RCG": {
+    "name": "River City Girls",
+    "files": []
+  },
+  "Spidersaurs": {
+    "name": "Spidersaurs",
+    "files": []
+  },
+  "MiraculousCrush": {
+    "name": "Miraculous Crush",
+    "files": []
+  },
+  "ShantaeSevenSirens": {
+    "name": "Shantae and the Seven Sirens",
+    "files": []
+  },
+  "MKND": {
+    "name": "Marble Knights (now discontinued)",
+    "files": []
+  },
+  "VC": {
+    "name": "Vitamin Connection",
+    "files": []
+  },
+  "Trollhunters:DA": {
+    "name": "Trollhunters: Defenders of Arcadia",
+    "files": []
+  },
+  "Bakugan:CV": {
+    "name": "Bakugan: Champions of Vestroia",
+    "files": []
+  },
+  "BB:FB": {
+    "name": "BloodRayne Betrayal: Fresh Bites",
+    "files": []
+  },
+  "RCGZ": {
+    "name": "River City Girls Zero",
+    "files": []
+  },
+  "DM": {
+    "name": "Dawn of the Monsters",
+    "files": []
+  },
+  "RWBY:Arrowfell": {
+    "name": "RWBY: Arrowfell",
+    "files": []
+  },
+  "RCG2": {
+    "name": "River City Girls 2",
+    "files": []
+  },
+  "Lunark": {
+    "name": "Lunark",
+    "files": []
+  },
+  "AW12:RBC": {
+    "name": "Advance Wars 1+2: Re-Boot Camp",
+    "files": []
+  },
+  "Contra:OG": {
+    "name": "Contra: Operation Galuga",
+    "files": []
+  },
+  "RCC": {
+    "name": "Rose & Camellia Collection",
+    "files": []
+  },
+  "YR": {
+    "name": "Yars Rising",
+    "files": []
+  },
+  "RetroRealms": {
+    "name": "RetroRealms",
+    "files": []
+  },
+  "CT": {
+    "name": "Clock Tower",
+    "files": []
+  },
+  "SA:RR": {
+    "name": "Shantae Advance: Risky Revolution",
+    "files": []
+  },
+  "SSSD": {
+    "name": "Sigma Star Saga DX",
+    "files": []
+  },
+  "Shantae7": {
+    "name": "Shantae 7",
+    "files": []
+  }
+}

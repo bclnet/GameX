@@ -1,0 +1,82 @@
+﻿{
+  "id": "Krafton+Tango",
+  "name": "Tango Gameworks",
+  "studio": "Tango Gameworks",
+  "description": "Tango Gameworks games. The Krafton acquisition is accepted and the games stay Krafton+Tango. No archive extension is set and no reader exists yet.",
+  "history": [
+    {"date": "2010-03-01", "event": "Founded by Shinji Mikami"},
+    {"date": "2010-10-28", "event": "ZeniMax Media acquires Tango Gameworks"},
+    {"date": "2021-03-01", "event": "Microsoft completes its acquisition of ZeniMax. The id stays with the studio"},
+    {"date": "2024-06-14", "event": "The studio is closed"},
+    {"date": "2024-08-01", "event": "Krafton acquires Tango Gameworks. The sale is accepted. The games stay Krafton+Tango"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Tango_Gameworks",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Krafton.TangoArchive, GameX.Krafton"
+    },
+    "TheEvilWithin": {
+      "name": "The Evil Within",
+      "url": "https://en.wikipedia.org/wiki/The_Evil_Within",
+      "date": "2014-01-01",
+      "dev": "Tango Gameworks",
+      "files": {
+        "key": [
+          "Steam:268050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 268050",
+          "Gog:1171957437",
+          "WinReg:GOG.com/Games/1171957437"
+        ]
+      }
+    },
+    "TheEvilWithin2": {
+      "name": "The Evil Within 2",
+      "url": "https://en.wikipedia.org/wiki/The_Evil_Within_2",
+      "date": "2017-01-01",
+      "dev": "Tango Gameworks",
+      "files": {
+        "key": [
+          "Steam:601430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 601430",
+          "Gog:1083619800",
+          "WinReg:GOG.com/Games/1083619800"
+        ]
+      }
+    },
+    "GhostwireTokyo": {
+      "name": "Ghostwire: Tokyo",
+      "url": "https://en.wikipedia.org/wiki/Ghostwire:_Tokyo",
+      "date": "2022-01-01",
+      "dev": "Tango Gameworks",
+      "files": {
+        "key": [
+          "Steam:1475810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1475810",
+          "Gog:1180670910",
+          "WinReg:GOG.com/Games/1180670910"
+        ]
+      }
+    },
+    "HeroDice": {
+      "name": "Hero Dice",
+      "date": "2022-01-01",
+      "dev": "Tango Gameworks"
+    },
+    "HiFiRush": {
+      "name": "Hi-Fi Rush",
+      "url": "https://en.wikipedia.org/wiki/Hi-Fi_Rush",
+      "date": "2023-01-01",
+      "dev": "Tango Gameworks",
+      "files": {
+        "key": [
+          "Steam:1817230",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1817230"
+        ]
+      }
+    },
+    "HiFiRush2": {
+      "name": "Hi-Fi Rush 2",
+      "dev": "Tango Gameworks"
+    }
+  }
+}

@@ -4,28 +4,55 @@
   "studio": "Sony Interactive Entertainment",
   "description": "PlayStation studios. Each studio is a Sony+ split.",
   "history": [
+    { "date": "1998-04-02", "event": "Reestablished as Polyphony Digital, still inside Sony. There is no outside sale. The games stay Sony+Polyphony" },
     { "date": "1999-01-01", "event": "Santa Monica Studio is founded as a Sony first-party studio. The games stay Sony+SantaMonica" },
+    { "date": "2000", "event": "Sony Computer Entertainment acquires Eidetic and renames it Bend Studio. The sale is accepted. The games stay Sony+Bend" },
     { "date": "2001-01-22", "event": "Sony Computer Entertainment acquires Naughty Dog. The sale is accepted. The games stay Sony+NaughtyDog" },
     { "date": "2005-12-07", "event": "Sony Computer Entertainment acquires Guerrilla Games. The sale is accepted. The games stay Sony+Guerrilla" },
+    { "date": "2010-03-02", "event": "Sony Computer Entertainment acquires Media Molecule. The sale is accepted. The games stay Sony+MediaMolecule" },
     { "date": "2011-08-02", "event": "Sony acquires Sucker Punch Productions. The sale is accepted. The games stay Sony+SuckerPunch" },
     { "date": "2019-11-15", "event": "Sony Interactive Entertainment completes the Insomniac acquisition announced on 2019-08-19. The sale is accepted. The games stay Sony+Insomniac" },
+    { "date": "2021-04-01", "event": "Team Asobi is spun out of Japan Studio as its own PlayStation Studios studio. The games stay Sony+TeamAsobi" },
+    { "date": "2021-06-29", "event": "Sony Interactive Entertainment acquires Housemarque. The sale is accepted. The games stay Sony+Housemarque" },
+    { "date": "2021-07-01", "event": "Sony Interactive Entertainment acquires Nixxes Software. The sale is accepted. The games stay Sony+Nixxes" },
+    { "date": "2021-09-08", "event": "Sony Interactive Entertainment acquires Firesprite. The sale is accepted. The games stay Sony+Firesprite" },
+    { "date": "2021-09-30", "event": "Sony Interactive Entertainment acquires Bluepoint Games. The sale is accepted. The games stay Sony+Bluepoint" },
+    { "date": "2022-07-11", "event": "Sony Interactive Entertainment completes the Haven Studios acquisition. The sale is accepted. The games stay Sony+Haven" },
     { "date": "2022-07-15", "event": "Sony Interactive Entertainment completes the Bungie acquisition announced on 2022-01-31. The sale is accepted. The games stay Sony+Bungie" }
   ],
   "url": "https://en.wikipedia.org/wiki/Sony_Interactive_Entertainment",
   "samples": [
+    "SonyFamily+Bend.Sample.json",
+    "SonyFamily+Bluepoint.Sample.json",
     "SonyFamily+Bungie.Sample.json",
+    "SonyFamily+Firesprite.Sample.json",
     "SonyFamily+Guerrilla.Sample.json",
+    "SonyFamily+Haven.Sample.json",
+    "SonyFamily+Housemarque.Sample.json",
     "SonyFamily+Insomniac.Sample.json",
+    "SonyFamily+MediaMolecule.Sample.json",
     "SonyFamily+NaughtyDog.Sample.json",
+    "SonyFamily+Nixxes.Sample.json",
+    "SonyFamily+Polyphony.Sample.json",
     "SonyFamily+SantaMonica.Sample.json",
-    "SonyFamily+SuckerPunch.Sample.json"
+    "SonyFamily+SuckerPunch.Sample.json",
+    "SonyFamily+TeamAsobi.Sample.json"
   ],
   "specs": [
+    "SonyFamily+Bend.json",
+    "SonyFamily+Bluepoint.json",
     "SonyFamily+Bungie.json",
+    "SonyFamily+Firesprite.json",
     "SonyFamily+Guerrilla.json",
+    "SonyFamily+Haven.json",
+    "SonyFamily+Housemarque.json",
     "SonyFamily+Insomniac.json",
+    "SonyFamily+MediaMolecule.json",
     "SonyFamily+NaughtyDog.json",
+    "SonyFamily+Nixxes.json",
+    "SonyFamily+Polyphony.json",
     "SonyFamily+SantaMonica.json",
-    "SonyFamily+SuckerPunch.json"
+    "SonyFamily+SuckerPunch.json",
+    "SonyFamily+TeamAsobi.json"
   ]
 }

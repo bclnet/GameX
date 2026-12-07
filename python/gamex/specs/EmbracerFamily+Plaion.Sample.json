@@ -1,0 +1,650 @@
+﻿{
+  "WW2FC": {
+    "name": "World War II: Frontline Command",
+    "files": []
+  },
+  "XTT": {
+    "name": "X²: The Threat",
+    "files": []
+  },
+  "SFUYL": {
+    "name": "Singles: Flirt Up Your Life!",
+    "files": []
+  },
+  "KM2004": {
+    "name": "Kicker Manager 2004",
+    "files": []
+  },
+  "FLDoG": {
+    "name": "The Fall: Last Days of Gaia",
+    "files": []
+  },
+  "Scrapland": {
+    "name": "Scrapland",
+    "files": []
+  },
+  "S2TT": {
+    "name": "Singles 2: Triple Trouble",
+    "files": []
+  },
+  "ATHH": {
+    "name": "Alexander: The Heroes Hour",
+    "files": []
+  },
+  "E2160": {
+    "name": "Earth 2160",
+    "files": []
+  },
+  "NH": {
+    "name": "Neuro Hunter",
+    "files": []
+  },
+  "KUFH": {
+    "name": "Kingdom Under Fire: Heroes",
+    "files": []
+  },
+  "XR": {
+    "name": "X³: Reunion",
+    "files": []
+  },
+  "KM": {
+    "name": "Kicker Manager",
+    "files": []
+  },
+  "S2SW": {
+    "name": "SpellForce 2: Shadow Wars",
+    "files": []
+  },
+  "WT": {
+    "name": "War on Terror",
+    "files": []
+  },
+  "CL": {
+    "name": "City Life",
+    "files": []
+  },
+  "WZ": {
+    "name": "Wildlife Zoo",
+    "files": []
+  },
+  "RB": {
+    "name": "Rush for Berlin",
+    "files": []
+  },
+  "SFT": {
+    "name": "Secret Files: Tunguska",
+    "files": []
+  },
+  "ParaWorld": {
+    "name": "ParaWorld",
+    "files": []
+  },
+  "Guild2": {
+    "name": "The Guild 2",
+    "files": []
+  },
+  "X1701D": {
+    "name": "1701 A.D.",
+    "files": []
+  },
+  "WMoC": {
+    "name": "Warhammer: Mark of Chaos",
+    "files": []
+  },
+  "XRX": {
+    "name": "Xpand Rally Xtreme",
+    "files": []
+  },
+  "WP2H": {
+    "name": "Wildlife Park 2: Horses",
+    "files": []
+  },
+  "S2DS": {
+    "name": "SpellForce 2: Dragon Storm",
+    "files": []
+  },
+  "WP2CZ": {
+    "name": "Wildlife Park 2: Crazy Zoo",
+    "files": []
+  },
+  "CLWE": {
+    "name": "City Life: World Edition",
+    "files": []
+  },
+  "DoM": {
+    "name": "Dawn of Magic",
+    "files": []
+  },
+  "RBRTB": {
+    "name": "Rush for Berlin: Rush for the Bomb",
+    "files": []
+  },
+  "G2PoTES": {
+    "name": "The Guild 2: Pirates of the European Seas",
+    "files": []
+  },
+  "WP2MW": {
+    "name": "Wildlife Park 2: Marine World",
+    "files": []
+  },
+  "WSCS200708": {
+    "name": "World Snooker Championship: Season 2007-08",
+    "files": []
+  },
+  "CL2008E": {
+    "name": "City Life: 2008 Edition",
+    "files": []
+  },
+  "CrossworDS": {
+    "name": "CrossworDS",
+    "files": []
+  },
+  "A1701TSD": {
+    "name": "Anno 1701: The Sunken Dragon",
+    "files": []
+  },
+  "IoTPRA": {
+    "name": "The Immortals of Terra: A Perry Rhodan Adventure",
+    "files": []
+  },
+  "EE2DO": {
+    "name": "Enemy Engaged 2: Desert Operations",
+    "files": []
+  },
+  "SF2PC": {
+    "name": "Secret Files 2: Puritas Cordis",
+    "files": []
+  },
+  "STLKERCS": {
+    "name": "S.T.A.L.K.E.R.: Clear Sky",
+    "files": []
+  },
+  "WMoC:BM": {
+    "name": "Warhammer: Mark of Chaos - Battle March",
+    "files": []
+  },
+  "S2FA": {
+    "name": "Sacred 2: Fallen Angel",
+    "files": []
+  },
+  "XTC": {
+    "name": "X³: Terran Conflict",
+    "files": []
+  },
+  "PHWG": {
+    "name": "Professor Heinz Wolff's Gravity",
+    "files": []
+  },
+  "EWHL": {
+    "name": "Ellen Whitaker's Horse Life",
+    "files": []
+  },
+  "TWT": {
+    "name": "Tecktonik: World Tour",
+    "files": []
+  },
+  "LPS": {
+    "name": "Let's Play: Schools",
+    "files": []
+  },
+  "MagicRoundabout": {
+    "name": "The Magic Roundabout",
+    "files": []
+  },
+  "PVDU": {
+    "name": "Pet Vet: Down Under",
+    "files": []
+  },
+  "MW": {
+    "name": "Mytran Wars",
+    "files": []
+  },
+  "EFU77": {
+    "name": "Elite Forces: Unit 77",
+    "files": []
+  },
+  "TYBDK": {
+    "name": "Train Your Brain with Dr. Kawashima",
+    "files": []
+  },
+  "FC": {
+    "name": "Fritz Chess",
+    "files": []
+  },
+  "WW": {
+    "name": "The Whispered World",
+    "files": []
+  },
+  "CM": {
+    "name": "Cursed Mountain",
+    "files": []
+  },
+  "HM2010": {
+    "name": "Handball Manager 2010",
+    "files": []
+  },
+  "HMTA": {
+    "name": "The Humans: Meet the Ancestors!",
+    "files": []
+  },
+  "ADTSYH": {
+    "name": "Astrology DS: The Stars in your Hands",
+    "files": []
+  },
+  "Carcassonne": {
+    "name": "Carcassonne",
+    "files": []
+  },
+  "IP": {
+    "name": "Inferno Pool",
+    "files": []
+  },
+  "DS": {
+    "name": "DJ Star",
+    "files": []
+  },
+  "DMH": {
+    "name": "Dead Mountaineer's Hotel",
+    "files": []
+  },
+  "STLKERCoP": {
+    "name": "S.T.A.L.K.E.R.: Call of Pripyat",
+    "files": []
+  },
+  "PBTC": {
+    "name": "Prison Break: The Conspiracy",
+    "files": []
+  },
+  "LPG": {
+    "name": "Let's Play Garden",
+    "files": []
+  },
+  "LH": {
+    "name": "Lost Horizon",
+    "files": []
+  },
+  "E2012": {
+    "name": "Emergency 2012",
+    "files": []
+  },
+  "WP2FW": {
+    "name": "Wildlife Park 2: Farm World",
+    "files": []
+  },
+  "Naild": {
+    "name": "Nail'd",
+    "files": []
+  },
+  "DNCM": {
+    "name": "Duke Nukem: Critical Mass",
+    "files": []
+  },
+  "DI": {
+    "name": "Dead Island",
+    "files": []
+  },
+  "R2DW:TI": {
+    "name": "Risen 2: Dark Waters - Treasure Isle",
+    "files": []
+  },
+  "IFL1944": {
+    "name": "Iron Front: Liberation 1944",
+    "files": []
+  },
+  "R2DW:AT": {
+    "name": "Risen 2: Dark Waters - Air Temple",
+    "files": []
+  },
+  "SS2012": {
+    "name": "Summer Stars 2012",
+    "files": []
+  },
+  "SF3": {
+    "name": "Secret Files 3",
+    "files": []
+  },
+  "E2013": {
+    "name": "Emergency 2013",
+    "files": []
+  },
+  "SC": {
+    "name": "Sacred Citadel",
+    "files": []
+  },
+  "DIR": {
+    "name": "Dead Island: Riptide",
+    "files": []
+  },
+  "RHR": {
+    "name": "Ride to Hell: Retribution",
+    "files": []
+  },
+  "NT": {
+    "name": "Narco Terror",
+    "files": []
+  },
+  "DEM": {
+    "name": "The Dark Eye: Memoria",
+    "files": []
+  },
+  "FR": {
+    "name": "Freefall Racers",
+    "files": []
+  },
+  "LSD": {
+    "name": "Let's Sing and Dance",
+    "files": []
+  },
+  "SFSP": {
+    "name": "Secret Files: Sam Peters",
+    "files": []
+  },
+  "SR4ETD": {
+    "name": "Saints Row IV: Enter the Dominatrix",
+    "files": []
+  },
+  "GFA": {
+    "name": "Galaxy on Fire: Alliances",
+    "files": []
+  },
+  "SR4HTSSC": {
+    "name": "Saints Row IV: How the Saints Save Christmas",
+    "files": []
+  },
+  "N14": {
+    "name": "NASCAR '14",
+    "files": []
+  },
+  "KIDNE": {
+    "name": "Killer Is Dead: Nightmare Edition",
+    "files": []
+  },
+  "Sacred3": {
+    "name": "Sacred 3",
+    "files": []
+  },
+  "S3U": {
+    "name": "Sacred 3: Underworld",
+    "files": []
+  },
+  "W2": {
+    "name": "Wasteland 2",
+    "files": []
+  },
+  "S3O": {
+    "name": "Sacred 3: Orcland",
+    "files": []
+  },
+  "EDI": {
+    "name": "Escape Dead Island",
+    "files": []
+  },
+  "E5": {
+    "name": "Emergency 5",
+    "files": []
+  },
+  "SR4RE": {
+    "name": "Saints Row IV: Re-Elected",
+    "files": []
+  },
+  "TNE": {
+    "name": "Trainz: A New Era",
+    "files": []
+  },
+  "R3TL:EE": {
+    "name": "Risen 3: Titan Lords - Enhanced Edition",
+    "files": []
+  },
+  "LH2": {
+    "name": "Lost Horizon 2",
+    "files": []
+  },
+  "W2DC": {
+    "name": "Wasteland 2: Director's Cut",
+    "files": []
+  },
+  "E2016": {
+    "name": "Emergency 2016",
+    "files": []
+  },
+  "GFMR": {
+    "name": "Galaxy on Fire: Manticore Rising",
+    "files": []
+  },
+  "TWoMTLO": {
+    "name": "This War of Mine: The Little Ones",
+    "files": []
+  },
+  "HTR": {
+    "name": "Homefront: The Revolution",
+    "files": []
+  },
+  "WarpShift": {
+    "name": "Warp Shift",
+    "files": []
+  },
+  "DIDE": {
+    "name": "Dead Island: Definitive Edition",
+    "files": []
+  },
+  "DIRR": {
+    "name": "Dead Island: Retro Revenge",
+    "files": []
+  },
+  "DDC": {
+    "name": "Deadlight: Director's Cut",
+    "files": []
+  },
+  "MN9": {
+    "name": "Mighty No. 9",
+    "files": []
+  },
+  "SL": {
+    "name": "Sacred Legends",
+    "files": []
+  },
+  "HTR:TVoF": {
+    "name": "Homefront: The Revolution - The Voice of Freedom",
+    "files": []
+  },
+  "HTR:A": {
+    "name": "Homefront: The Revolution - Aftermath",
+    "files": []
+  },
+  "GF3M": {
+    "name": "Galaxy on Fire 3: Manticore",
+    "files": []
+  },
+  "HTR:BTW": {
+    "name": "Homefront: The Revolution - Beyond the Walls",
+    "files": []
+  },
+  "AR": {
+    "name": "APB: Reloaded",
+    "files": []
+  },
+  "DC": {
+    "name": "Dreamfall Chapters",
+    "files": []
+  },
+  "JJ": {
+    "name": "Jumping Joe!",
+    "files": []
+  },
+  "MGF": {
+    "name": "Manticore: Galaxy on Fire",
+    "files": []
+  },
+  "DIS": {
+    "name": "Dead Island: Survivors",
+    "files": []
+  },
+  "D18": {
+    "name": "Dakar 18",
+    "files": []
+  },
+  "PK": {
+    "name": "Pathfinder: Kingmaker",
+    "files": []
+  },
+  "TWoMCE": {
+    "name": "This War of Mine: Complete Edition",
+    "files": []
+  },
+  "PK:VL": {
+    "name": "Pathfinder: Kingmaker - Varnhold's Lot",
+    "files": []
+  },
+  "Outward": {
+    "name": "Outward",
+    "files": []
+  },
+  "SRTT:TFP": {
+    "name": "Saints Row: The Third - The Full Package",
+    "files": []
+  },
+  "LSC": {
+    "name": "Let's Sing Country",
+    "files": []
+  },
+  "Shenmue3": {
+    "name": "Shenmue III",
+    "files": []
+  },
+  "HS": {
+    "name": "Hunt: Showdown",
+    "files": []
+  },
+  "S3SQP": {
+    "name": "Shenmue III: Story Quest Pack",
+    "files": []
+  },
+  "S3BMC": {
+    "name": "Shenmue III: Big Merry Cruise",
+    "files": []
+  },
+  "DIR:DE": {
+    "name": "Dead Island: Riptide - Definitive Edition",
+    "files": []
+  },
+  "SRTTR": {
+    "name": "Saints Row: The Third Remastered",
+    "files": []
+  },
+  "S2FA:IB": {
+    "name": "Sacred 2: Fallen Angel - Ice & Blood",
+    "files": []
+  },
+  "PK:DE": {
+    "name": "Pathfinder: Kingmaker - Definitive Edition",
+    "files": []
+  },
+  "W3": {
+    "name": "Wasteland 3",
+    "files": []
+  },
+  "Windbound": {
+    "name": "Windbound",
+    "files": []
+  },
+  "IH": {
+    "name": "Iron Harvest",
+    "files": []
+  },
+  "Maneater": {
+    "name": "Maneater",
+    "files": []
+  },
+  "OTTB": {
+    "name": "Outward: The Two Brothers",
+    "files": []
+  },
+  "IHRR": {
+    "name": "Iron Harvest: Rusviet Revolution",
+    "files": []
+  },
+  "GWF": {
+    "name": "Gods Will Fall",
+    "files": []
+  },
+  "GWFVoTDG:P1": {
+    "name": "Gods Will Fall: Valley of the Dormant Gods - Part 1",
+    "files": []
+  },
+  "OutwardTheThreeBrothers": {
+    "name": "Outward: The Three Brothers",
+    "files": []
+  },
+  "SaintRowTheThirdRemastered": {
+    "name": "Saint Row: The Third Remastered",
+    "files": []
+  },
+  "IHOE": {
+    "name": "Iron Harvest: Operation Eagle",
+    "files": []
+  },
+  "W3TBoS": {
+    "name": "Wasteland 3: The Battle of Steeltown",
+    "files": []
+  },
+  "C2": {
+    "name": "Chivalry 2",
+    "files": []
+  },
+  "GWFVoTDG:P2": {
+    "name": "Gods Will Fall: Valley of the Dormant Gods - Part 2",
+    "files": []
+  },
+  "GWFVoTDG:P3": {
+    "name": "Gods Will Fall: Valley of the Dormant Gods - Part 3",
+    "files": []
+  },
+  "Chorus": {
+    "name": "Chorus",
+    "files": []
+  },
+  "SRBF": {
+    "name": "Saints Row: Boss Factory",
+    "files": []
+  },
+  "BC": {
+    "name": "Beyond Contact",
+    "files": []
+  },
+  "DI2": {
+    "name": "Dead Island 2",
+    "files": []
+  },
+  "SR:SoID": {
+    "name": "Saints Row - A Song of Ice and Dust",
+    "files": []
+  },
+  "P3": {
+    "name": "Payday 3",
+    "files": []
+  },
+  "DI2:H": {
+    "name": "Dead Island 2 - HAUS",
+    "files": []
+  },
+  "MA": {
+    "name": "Metro Awakening",
+    "files": []
+  },
+  "Undisputed": {
+    "name": "Undisputed",
+    "files": []
+  },
+  "EoTE": {
+    "name": "Echoes of the End",
+    "files": []
+  },
+  "MetalEden": {
+    "name": "Metal Eden",
+    "files": []
+  },
+  "W40000DoW4": {
+    "name": "Warhammer 40,000: Dawn of War IV",
+    "files": []
+  }
+}

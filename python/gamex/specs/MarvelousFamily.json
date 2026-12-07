@@ -1,0 +1,327 @@
+﻿{
+  "id": "Marvelous",
+  "name": "Marvelous",
+  "studio": "Marvelous",
+  "description": "Marvelous games. No archive extension is set, and no reader exists yet.",
+  "history": [
+    {"date": "1997-06-25", "event": "Founded as Marvelous Entertainment"},
+    {"date": "2011-05-10", "event": "Merges with AQ Interactive. Marvelous Entertainment is the surviving company and is renamed Marvelous AQL"},
+    {"date": "2014-07-01", "event": "Renamed Marvelous"},
+    {"date": "2017-01-01", "event": "Hakama and Honey Parade Games are established as internal studios"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Marvelous_(company)",
+  "samples": [
+    "MarvelousFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Marvelous.MarvelousArchive, GameX.Marvelous"
+    },
+    "DengenTenshiTaisenJanshiShangriLaCyberAngelMahjongBattle": {
+      "name": "Dengen Tenshi Taisen Janshi Shangri-la: Cyber Angel Mahjong Battle",
+      "url": "https://en.wikipedia.org/wiki/Dengen_Tenshi_Taisen_Janshi_Shangri-la:_Cyber_Angel_Mahjong_Battle",
+      "date": "1999-08-01"
+    },
+    "TheKingOfFightersEXNeoBlood": {
+      "name": "The King of Fighters EX: Neo Blood",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_EX:_Neo_Blood",
+      "date": "2002-01-01"
+    },
+    "TheKingOfFightersEx2HowlingBlood": {
+      "name": "The King of Fighters EX2: Howling Blood",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_EX2:_Howling_Blood",
+      "date": "2003-01-01"
+    },
+    "HarvestMoonFriendsOfMineralTown": {
+      "name": "Harvest Moon: Friends of Mineral Town",
+      "url": "https://en.wikipedia.org/wiki/Harvest_Moon:_Friends_of_Mineral_Town",
+      "date": "2003-04-01"
+    },
+    "HarvestMoonAWonderfulLife": {
+      "name": "Harvest Moon: A Wonderful Life",
+      "url": "https://en.wikipedia.org/wiki/Harvest_Moon:_A_Wonderful_Life",
+      "date": "2003-09-01"
+    },
+    "HarvestMoonMoreFriendsOfMineralTown": {
+      "name": "Harvest Moon: More Friends of Mineral Town",
+      "url": "https://en.wikipedia.org/wiki/Harvest_Moon:_More_Friends_of_Mineral_Town",
+      "date": "2003-12-01"
+    },
+    "HarvestMoonAnotherWonderfulLife": {
+      "name": "Harvest Moon: Another Wonderful Life",
+      "url": "https://en.wikipedia.org/wiki/Harvest_Moon:_Another_Wonderful_Life",
+      "date": "2004-08-01"
+    },
+    "HarvestMoonAWonderfulLifeSpecialEdition": {
+      "name": "Harvest Moon: A Wonderful Life Special Edition",
+      "url": "https://en.wikipedia.org/wiki/Harvest_Moon:_Another_Wonderful_Life",
+      "date": "2004-11-01"
+    },
+    "HarvestMoonDS": {
+      "name": "Harvest Moon DS",
+      "url": "https://en.wikipedia.org/wiki/Harvest_Moon_DS",
+      "date": "2005-03-01"
+    },
+    "HarvestMoonMagicalMelody": {
+      "name": "Harvest Moon: Magical Melody",
+      "url": "https://en.wikipedia.org/wiki/Harvest_Moon:_Magical_Melody",
+      "date": "2005-11-01"
+    },
+    "HarvestMoonDSCute": {
+      "name": "Harvest Moon DS Cute",
+      "url": "https://en.wikipedia.org/wiki/Harvest_Moon_DS_Cute",
+      "date": "2005-12-01"
+    },
+    "HarvestMoonIslandOfHappiness": {
+      "name": "Harvest Moon: Island of Happiness",
+      "url": "https://en.wikipedia.org/wiki/Harvest_Moon:_Island_of_Happiness",
+      "date": "2007-02-01"
+    },
+    "HarvestMoonTreeOfTranquility": {
+      "name": "Harvest Moon: Tree of Tranquility",
+      "url": "https://en.wikipedia.org/wiki/Harvest_Moon:_Tree_of_Tranquility",
+      "date": "2007-06-01"
+    },
+    "HalfMinuteHero": {
+      "name": "Half-Minute Hero",
+      "url": "https://en.wikipedia.org/wiki/Half-Minute_Hero",
+      "date": "2009-10-01"
+    },
+    "HarvestMoonTheTaleOfTwoTowns": {
+      "name": "Harvest Moon: The Tale of Two Towns",
+      "url": "https://en.wikipedia.org/wiki/Harvest_Moon:_The_Tale_of_Two_Towns",
+      "date": "2010-07-01"
+    },
+    "IkenieNoYoru": {
+      "name": "Ikenie no Yoru",
+      "url": "https://en.wikipedia.org/wiki/Night_of_Sacrifice",
+      "date": "2011-03-01"
+    },
+    "HalfMinuteHeroSuperMegaNeoClimax": {
+      "name": "Half-Minute Hero: Super Mega Neo Climax",
+      "url": "https://en.wikipedia.org/wiki/Half-Minute_Hero",
+      "date": "2011-06-01"
+    },
+    "FishEyes3d": {
+      "name": "Fish Eyes 3D",
+      "url": "https://en.wikipedia.org/wiki/Fish_Eyes_3D",
+      "date": "2011-06-01"
+    },
+    "HalfMinuteHero2": {
+      "name": "Half-Minute Hero 2",
+      "url": "https://en.wikipedia.org/wiki/Half-Minute_Hero_2",
+      "date": "2011-08-01"
+    },
+    "BokujouMonogatariHajimariNoDaichiHarvestMoon3dANewBeginning": {
+      "name": "Bokujou Monogatari: Hajimari no Daichi / Harvest Moon 3D: A New Beginning",
+      "url": "https://en.wikipedia.org/wiki/List_of_Marvelous_Entertainment_games",
+      "date": "2012-02-01"
+    },
+    "HarvestMoonANewBeginning": {
+      "name": "Harvest Moon: A New Beginning",
+      "url": "https://en.wikipedia.org/wiki/Harvest_Moon:_A_New_Beginning",
+      "date": "2012-02-23"
+    },
+    "StoryOfSeasons": {
+      "name": "Story of Seasons",
+      "url": "https://en.wikipedia.org/wiki/Story_of_Seasons_(video_game)",
+      "date": "2014-02-27"
+    },
+    "ReturnToPopolocroisAStoryOfSeasonsFairytale": {
+      "name": "Return to PopoloCrois: A Story of Seasons Fairytale",
+      "url": "https://en.wikipedia.org/wiki/Return_to_PopoloCrois:_A_Story_of_Seasons_Fairytale",
+      "date": "2015-06-01"
+    },
+    "StoryOfSeasonsTrioOfTowns": {
+      "name": "Story of Seasons: Trio of Towns",
+      "url": "https://en.wikipedia.org/wiki/Story_of_Seasons:_Trio_of_Towns",
+      "date": "2016-06-23"
+    },
+    "MonsterHunterStories": {
+      "name": "Monster Hunter Stories",
+      "url": "https://en.wikipedia.org/wiki/Monster_Hunter_Stories",
+      "date": "2016-10-08",
+      "files": {
+        "key": [
+          "Steam:2356560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2356560"
+        ]
+      }
+    },
+    "DoraemonStoryOfSeasons": {
+      "name": "Doraemon Story of Seasons",
+      "url": "https://en.wikipedia.org/wiki/Doraemon_Story_of_Seasons",
+      "date": "2019-06-13",
+      "files": {
+        "key": [
+          "Steam:965230",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 965230"
+        ]
+      }
+    },
+    "RuneFactory4Special": {
+      "name": "Rune Factory 4 Special",
+      "url": "https://en.wikipedia.org/wiki/Rune_Factory_4_Special",
+      "date": "2019-07-25",
+      "files": {
+        "key": [
+          "Steam:1580240",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1580240"
+        ]
+      }
+    },
+    "StoryOfSeasonsFriendsOfMineralTown": {
+      "name": "Story of Seasons: Friends of Mineral Town",
+      "url": "https://en.wikipedia.org/wiki/Story_of_Seasons:_Friends_of_Mineral_Town",
+      "date": "2019-10-17",
+      "files": {
+        "key": [
+          "Steam:978780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 978780"
+        ]
+      }
+    },
+    "StoryOfSeasonsPioneersOfOliveTown": {
+      "name": "Story of Seasons: Pioneers of Olive Town",
+      "url": "https://en.wikipedia.org/wiki/Story_of_Seasons:_Pioneers_of_Olive_Town",
+      "date": "2021-02-25",
+      "files": {
+        "key": [
+          "Steam:1392960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1392960"
+        ]
+      }
+    },
+    "RuneFactory5": {
+      "name": "Rune Factory 5",
+      "url": "https://en.wikipedia.org/wiki/Rune_Factory_5",
+      "date": "2021-05-20",
+      "files": {
+        "key": [
+          "Steam:1702330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1702330"
+        ]
+      }
+    },
+    "MonsterHunterStories2WingsOfRuin": {
+      "name": "Monster Hunter Stories 2: Wings of Ruin",
+      "url": "https://en.wikipedia.org/wiki/Monster_Hunter_Stories_2:_Wings_of_Ruin",
+      "date": "2021-07-09",
+      "files": {
+        "key": [
+          "Steam:1277400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1277400"
+        ]
+      }
+    },
+    "DoraemonStoryOfSeasonsFriendsOfTheGreatKingdom": {
+      "name": "Doraemon Story of Seasons: Friends of the Great Kingdom",
+      "url": "https://en.wikipedia.org/wiki/Doraemon_Story_of_Seasons:_Friends_of_the_Great_Kingdom",
+      "date": "2022-11-02",
+      "files": {
+        "key": [
+          "Steam:1492730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1492730"
+        ]
+      }
+    },
+    "RuneFactory3Special": {
+      "name": "Rune Factory 3 Special",
+      "url": "https://en.wikipedia.org/wiki/Rune_Factory_3_Special",
+      "date": "2023-03-02",
+      "files": {
+        "key": [
+          "Steam:2243710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2243710"
+        ]
+      }
+    },
+    "StoryOfSeasonsAWonderfulLife": {
+      "name": "Story of Seasons: A Wonderful Life",
+      "url": "https://en.wikipedia.org/wiki/Story_of_Seasons:_A_Wonderful_Life",
+      "date": "2023-06-27",
+      "files": {
+        "key": [
+          "Steam:2111170",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2111170"
+        ]
+      }
+    },
+    "RuneFactoryGuardiansOfAzuma": {
+      "name": "Rune Factory: Guardians of Azuma",
+      "url": "https://en.wikipedia.org/wiki/Rune_Factory:_Guardians_of_Azuma",
+      "date": "2025-06-05",
+      "files": {
+        "key": [
+          "Steam:2864560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2864560"
+        ]
+      }
+    },
+    "StoryOfSeasonsGrandBazaar": {
+      "name": "Story of Seasons: Grand Bazaar",
+      "url": "https://en.wikipedia.org/wiki/Story_of_Seasons:_Grand_Bazaar",
+      "date": "2025-08-27",
+      "files": {
+        "key": [
+          "Steam:2508780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2508780"
+        ]
+      }
+    },
+    "SoulSacrifice": {
+      "name": "Soul Sacrifice",
+      "url": "https://en.wikipedia.org/wiki/Soul_Sacrifice_(video_game)"
+    },
+    "SoulSacrificeDelta": {
+      "name": "Soul Sacrifice Delta",
+      "url": "https://en.wikipedia.org/wiki/Soul_Sacrifice_Delta"
+    },
+    "KandagawaJetGirls": {
+      "name": "Kandagawa Jet Girls",
+      "url": "https://en.wikipedia.org/wiki/Kandagawa_Jet_Girls",
+      "files": {
+        "key": [
+          "Steam:1233800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1233800"
+        ]
+      }
+    },
+    "PokemonBattario": {
+      "name": "Pokémon Battario",
+      "url": "https://en.wikipedia.org/wiki/Marvelous_(company)"
+    },
+    "PokemonTretta": {
+      "name": "Pokémon Tretta",
+      "url": "https://en.wikipedia.org/wiki/Marvelous_(company)"
+    },
+    "PokemonGaOle": {
+      "name": "Pokémon Ga-Olé",
+      "url": "https://en.wikipedia.org/wiki/Marvelous_(company)"
+    },
+    "PokemonMezastar": {
+      "name": "Pokémon Mezastar",
+      "url": "https://en.wikipedia.org/wiki/Marvelous_(company)"
+    },
+    "PokemonFrienda": {
+      "name": "Pokémon Frienda",
+      "url": "https://en.wikipedia.org/wiki/Marvelous_(company)"
+    },
+    "TatakaeDragonQuestScanBattlers": {
+      "name": "Tatakae! Dragon Quest Scan Battlers",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Quest:_Monster_Battle_Road"
+    },
+    "Wacca": {
+      "name": "Wacca",
+      "url": "https://en.wikipedia.org/wiki/Wacca_(game)"
+    },
+    "ShinobiMasterSenranKaguraNewLink": {
+      "name": "Shinobi Master Senran Kagura: New Link",
+      "url": "https://en.wikipedia.org/wiki/Marvelous_(company)"
+    },
+    "LogresOfSwordsAndSorcery": {
+      "name": "Logres of Swords and Sorcery",
+      "url": "https://en.wikipedia.org/wiki/Marvelous_(company)"
+    }
+  }
+}

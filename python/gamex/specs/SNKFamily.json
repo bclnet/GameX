@@ -1,0 +1,1848 @@
+﻿{
+  "id": "SNK",
+  "name": "SNK",
+  "studio": "SNK",
+  "description": "SNK games. No archive extension is set, and no reader exists yet.",
+  "history": [
+    {"date": "1973-01-01", "event": "Founded as Shin Nihon Kikaku"},
+    {"date": "1978-07-22", "event": "Reorganized as Shin Nihon Kikaku Corporation"},
+    {"date": "1981-01-01", "event": "The initials SNK come into use"},
+    {"date": "1986-04-01", "event": "Renamed SNK Corporation"},
+    {"date": "2001-08-01", "event": "Playmore Corporation is established by Eikichi Kawasaki"},
+    {"date": "2001-10-30", "event": "Playmore acquires the SNK intellectual property in the bankruptcy bid"},
+    {"date": "2003-07-01", "event": "Renamed SNK Playmore Corporation"},
+    {"date": "2015-08-01", "event": "Leyou acquires a controlling stake through Ledo"},
+    {"date": "2016-12-01", "event": "Renamed SNK Corporation"},
+    {"date": "2020-11-01", "event": "The Misk Foundation acquires a stake through Electronic Gaming Development Company"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/SNK",
+  "samples": [
+    "SNKFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.SNK.SNKArchive, GameX.SNK"
+    },
+    "MiconKit": {
+      "name": "Micon Kit",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1978-01-01"
+    },
+    "Yosaku": {
+      "name": "Yosaku",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1979-01-01"
+    },
+    "OzmaWars": {
+      "name": "Ozma Wars",
+      "url": "https://en.wikipedia.org/wiki/Ozma_Wars",
+      "date": "1979-12-01"
+    },
+    "SafariRally": {
+      "name": "Safari Rally",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1979-12-01"
+    },
+    "AtomSmasher": {
+      "name": "Atom Smasher",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1980-01-01"
+    },
+    "Zarzon": {
+      "name": "Zarzon",
+      "url": "https://en.wikipedia.org/wiki/Zarzon",
+      "date": "1981-03-01"
+    },
+    "Fantasy": {
+      "name": "Fantasy",
+      "url": "https://en.wikipedia.org/wiki/Fantasy_(video_game)",
+      "date": "1981-10-01"
+    },
+    "PioneerBalloon": {
+      "name": "Pioneer Balloon",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1982-03-01"
+    },
+    "Lasso": {
+      "name": "Lasso",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1982-08-01"
+    },
+    "MahjongClassroom": {
+      "name": "Mahjong Classroom",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1983-01-01"
+    },
+    "MunchMobile": {
+      "name": "Munch Mobile",
+      "url": "https://en.wikipedia.org/wiki/Munch_Mobile",
+      "date": "1983-01-01"
+    },
+    "MarvinsMaze": {
+      "name": "Marvin's Maze",
+      "url": "https://en.wikipedia.org/wiki/Marvin's_Maze",
+      "date": "1983-12-01"
+    },
+    "Gladiator1984": {
+      "name": "Gladiator 1984",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1984-01-01"
+    },
+    "JumpingCross": {
+      "name": "Jumping Cross",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1984-01-01"
+    },
+    "VanguardII": {
+      "name": "Vanguard II",
+      "url": "https://en.wikipedia.org/wiki/Vanguard_II_(video_game)",
+      "date": "1984-03-01"
+    },
+    "MainEvent": {
+      "name": "Main Event",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1984-11-01"
+    },
+    "MadCrasher": {
+      "name": "Mad Crasher",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1984-12-01"
+    },
+    "AlphaMission": {
+      "name": "Alpha Mission",
+      "url": "https://en.wikipedia.org/wiki/Alpha_Mission",
+      "date": "1985-01-01"
+    },
+    "CanvasCroquis": {
+      "name": "Canvas Croquis",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1985-01-01"
+    },
+    "HAL21": {
+      "name": "HAL 21",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1985-03-01"
+    },
+    "TNKIII": {
+      "name": "TNK III",
+      "url": "https://en.wikipedia.org/wiki/TNK_III",
+      "date": "1985-09-01"
+    },
+    "Mejinsen": {
+      "name": "Mejinsen",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1986-01-01"
+    },
+    "IkariWarriors": {
+      "name": "Ikari Warriors",
+      "url": "https://en.wikipedia.org/wiki/Ikari_Warriors",
+      "date": "1986-02-01",
+      "files": {
+        "key": [
+          "Steam:220920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 220920"
+        ]
+      }
+    },
+    "Athena": {
+      "name": "Athena",
+      "url": "https://en.wikipedia.org/wiki/Athena_(video_game)",
+      "date": "1986-07-01"
+    },
+    "VictoryRoad": {
+      "name": "Victory Road",
+      "url": "https://en.wikipedia.org/wiki/Victory_Road_(video_game)",
+      "date": "1986-10-01"
+    },
+    "Jongbou": {
+      "name": "Jongbou",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1987-01-01"
+    },
+    "JongbouII": {
+      "name": "Jongbou II",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1987-01-01"
+    },
+    "TouchdownFever": {
+      "name": "Touchdown Fever",
+      "url": "https://en.wikipedia.org/wiki/Touchdown_Fever",
+      "date": "1987-01-01"
+    },
+    "BermudaTriangle": {
+      "name": "Bermuda Triangle",
+      "url": "https://en.wikipedia.org/wiki/Bermuda_Triangle_(video_game)",
+      "date": "1987-02-01"
+    },
+    "GuerrillaWar": {
+      "name": "Guerrilla War",
+      "url": "https://en.wikipedia.org/wiki/Guerrilla_War_(video_game)",
+      "date": "1987-03-01"
+    },
+    "PsychoSoldier": {
+      "name": "Psycho Soldier",
+      "url": "https://en.wikipedia.org/wiki/Psycho_Soldier",
+      "date": "1987-03-01"
+    },
+    "WorldWars": {
+      "name": "World Wars",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1987-05-01"
+    },
+    "CountryClub": {
+      "name": "Country Club",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1988-01-01"
+    },
+    "GoldMedalist": {
+      "name": "Gold Medalist",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1988-01-01"
+    },
+    "PaddleMania": {
+      "name": "Paddle Mania",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1988-01-01"
+    },
+    "TouchdownFever2": {
+      "name": "Touchdown Fever 2",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1988-01-01"
+    },
+    "FightingSoccer": {
+      "name": "Fighting Soccer",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1988-05-01"
+    },
+    "LeeTrevinosFightingGolf": {
+      "name": "Lee Trevino's Fighting Golf",
+      "url": "https://en.wikipedia.org/wiki/Lee_Trevino's_Fighting_Golf",
+      "date": "1988-05-01"
+    },
+    "ChopperI": {
+      "name": "Chopper I",
+      "url": "https://en.wikipedia.org/wiki/Chopper_I",
+      "date": "1988-06-01"
+    },
+    "POWPrisonersOfWar": {
+      "name": "P.O.W.: Prisoners of War",
+      "url": "https://en.wikipedia.org/wiki/P.O.W.:_Prisoners_of_War",
+      "date": "1988-08-01"
+    },
+    "IkariIIITheRescue": {
+      "name": "Ikari III: The Rescue",
+      "url": "https://en.wikipedia.org/wiki/Ikari_III:_The_Rescue",
+      "date": "1989-01-01"
+    },
+    "SuperChampionBaseball": {
+      "name": "Super Champion Baseball",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1989-01-01"
+    },
+    "MechanizedAttack": {
+      "name": "Mechanized Attack",
+      "url": "https://en.wikipedia.org/wiki/Mechanized_Attack",
+      "date": "1989-03-01"
+    },
+    "PrehistoricIsleIn1930": {
+      "name": "Prehistoric Isle in 1930",
+      "url": "https://en.wikipedia.org/wiki/Prehistoric_Isle_in_1930",
+      "date": "1989-06-01"
+    },
+    "StreetSmart": {
+      "name": "Street Smart",
+      "url": "https://en.wikipedia.org/wiki/Street_Smart_(video_game)",
+      "date": "1989-08-01"
+    },
+    "BeastBusters": {
+      "name": "Beast Busters",
+      "url": "https://en.wikipedia.org/wiki/Beast_Busters",
+      "date": "1989-11-01"
+    },
+    "SARSearchAndRescue": {
+      "name": "SAR: Search and Rescue",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "date": "1989-12-01"
+    },
+    "MahjongKyoretsudenHigashiNipponHen": {
+      "name": "MahJong Kyoretsuden: Higashi Nippon Hen",
+      "url": "https://en.wikipedia.org/wiki/MahJong_Kyoretsuden:_Higashi_Nippon_Hen",
+      "date": "1990-01-01"
+    },
+    "BaseballStarsProfessional": {
+      "name": "Baseball Stars Professional",
+      "url": "https://en.wikipedia.org/wiki/Baseball_Stars_Professional",
+      "date": "1990-04-26"
+    },
+    "MahjongKyoretsudenNishiNihonHen": {
+      "name": "Mahjong Kyōretsuden: Nishi Nihon Hen",
+      "url": "https://en.wikipedia.org/wiki/Mahjong_Ky%C5%8Dretsuden:_Nishi_Nihon_Hen",
+      "date": "1990-04-26"
+    },
+    "NAM1975": {
+      "name": "NAM-1975",
+      "url": "https://en.wikipedia.org/wiki/NAM-1975",
+      "date": "1990-04-26"
+    },
+    "TopPlayersGolf": {
+      "name": "Top Player's Golf",
+      "url": "https://en.wikipedia.org/wiki/Top_Player's_Golf",
+      "date": "1990-05-23"
+    },
+    "RidingHero": {
+      "name": "Riding Hero",
+      "url": "https://en.wikipedia.org/wiki/Riding_Hero",
+      "date": "1990-07-24"
+    },
+    "TheSuperSpy": {
+      "name": "The Super Spy",
+      "url": "https://en.wikipedia.org/wiki/The_Super_Spy",
+      "date": "1990-10-08",
+      "files": {
+        "key": [
+          "Gog:1217573536",
+          "WinReg:GOG.com/Games/1217573536"
+        ]
+      }
+    },
+    "CyberLip": {
+      "name": "Cyber-Lip",
+      "url": "https://en.wikipedia.org/wiki/Cyber-Lip",
+      "date": "1990-11-07"
+    },
+    "Puzzled": {
+      "name": "Puzzled",
+      "url": "https://en.wikipedia.org/wiki/Puzzled_(video_game)",
+      "date": "1990-11-20"
+    },
+    "LeagueBowling": {
+      "name": "League Bowling",
+      "url": "https://en.wikipedia.org/wiki/League_Bowling",
+      "date": "1990-12-10"
+    },
+    "SoccerBrawl": {
+      "name": "Soccer Brawl",
+      "url": "https://en.wikipedia.org/wiki/Soccer_Brawl",
+      "date": "1991-01-01",
+      "files": {
+        "key": [
+          "Gog:1097533180",
+          "WinReg:GOG.com/Games/1097533180"
+        ]
+      }
+    },
+    "GreatQuizDetective": {
+      "name": "Great Quiz Detective",
+      "url": "https://en.wikipedia.org/wiki/Great_Quiz_Detective",
+      "date": "1991-01-01"
+    },
+    "MinnaSanNoOkageSamaDesuDaiSugorokuTaikai": {
+      "name": "Minna-san no Okage-sama Desu! Dai Sugoroku Taikai",
+      "url": "https://en.wikipedia.org/wiki/Minna-san_no_Okage-sama_Desu!_Dai_Sugoroku_Taikai",
+      "date": "1991-01-01"
+    },
+    "QuizDaisousaSenTheLastCountDown": {
+      "name": "Quiz Daisousa Sen: The Last Count Down",
+      "url": "https://en.wikipedia.org/wiki/Quiz_Daisousa_Sen:_The_Last_Count_Down",
+      "date": "1991-01-01"
+    },
+    "GhostPilots": {
+      "name": "Ghost Pilots",
+      "url": "https://en.wikipedia.org/wiki/Ghost_Pilots",
+      "date": "1991-01-25",
+      "files": {
+        "key": [
+          "Gog:1200802424",
+          "WinReg:GOG.com/Games/1200802424"
+        ]
+      }
+    },
+    "Sengoku": {
+      "name": "Sengoku (1991)",
+      "url": "https://en.wikipedia.org/wiki/Sengoku_(1991_video_game)",
+      "date": "1991-02-12"
+    },
+    "KingOfTheMonsters": {
+      "name": "King of the Monsters",
+      "url": "https://en.wikipedia.org/wiki/King_of_the_Monsters_(video_game)",
+      "date": "1991-02-25",
+      "files": {
+        "key": [
+          "Gog:1652749096",
+          "WinReg:GOG.com/Games/1652749096"
+        ]
+      }
+    },
+    "AlphaMissionII": {
+      "name": "Alpha Mission II",
+      "url": "https://en.wikipedia.org/wiki/Alpha_Mission_II",
+      "date": "1991-03-25",
+      "files": {
+        "key": [
+          "Gog:1630900859",
+          "WinReg:GOG.com/Games/1630900859"
+        ]
+      }
+    },
+    "BurningFight": {
+      "name": "Burning Fight",
+      "url": "https://en.wikipedia.org/wiki/Burning_Fight",
+      "date": "1991-05-20"
+    },
+    "EightMan": {
+      "name": "Eight Man",
+      "url": "https://en.wikipedia.org/wiki/Eight_Man_(video_game)",
+      "date": "1991-06-07"
+    },
+    "QuizDaisosasenTheLastCountDown": {
+      "name": "Quiz Daisōsasen: The Last Count Down",
+      "url": "https://en.wikipedia.org/wiki/List_of_Neo_Geo_games",
+      "date": "1991-08-30"
+    },
+    "SuperBaseball2020": {
+      "name": "Super Baseball 2020",
+      "url": "https://en.wikipedia.org/wiki/Super_Baseball_2020",
+      "date": "1991-09-20"
+    },
+    "RoboArmy": {
+      "name": "Robo Army",
+      "url": "https://en.wikipedia.org/wiki/Robo_Army",
+      "date": "1991-10-30",
+      "files": {
+        "key": [
+          "Gog:1459016986",
+          "WinReg:GOG.com/Games/1459016986"
+        ]
+      }
+    },
+    "FatalFuryKingOfFighters": {
+      "name": "Fatal Fury: King of Fighters",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Fury:_King_of_Fighters",
+      "date": "1991-11-25"
+    },
+    "KingOfTheMonsters2TheNextThing": {
+      "name": "King of the Monsters 2: The Next Thing",
+      "url": "https://en.wikipedia.org/wiki/King_of_the_Monsters_2",
+      "date": "1992-01-01",
+      "files": {
+        "key": [
+          "Gog:1867335796",
+          "WinReg:GOG.com/Games/1867335796"
+        ]
+      }
+    },
+    "QuizMeitanteiNeoGeo": {
+      "name": "Quiz Meitantei Neo Geo",
+      "url": "https://en.wikipedia.org/wiki/Quiz_Meitantei_Neo_Geo",
+      "date": "1992-01-01"
+    },
+    "FootballFrenzy": {
+      "name": "Football Frenzy",
+      "url": "https://en.wikipedia.org/wiki/Football_Frenzy",
+      "date": "1992-01-31"
+    },
+    "MutationNation": {
+      "name": "Mutation Nation",
+      "url": "https://en.wikipedia.org/wiki/Mutation_Nation",
+      "date": "1992-03-16",
+      "files": {
+        "key": [
+          "Gog:1730886196",
+          "WinReg:GOG.com/Games/1730886196"
+        ]
+      }
+    },
+    "LastResort": {
+      "name": "Last Resort",
+      "url": "https://en.wikipedia.org/wiki/Last_Resort_(video_game)",
+      "date": "1992-03-23",
+      "files": {
+        "key": [
+          "Gog:2012333384",
+          "WinReg:GOG.com/Games/2012333384"
+        ]
+      }
+    },
+    "BaseballStars2": {
+      "name": "Baseball Stars 2",
+      "url": "https://en.wikipedia.org/wiki/Baseball_Stars_2",
+      "date": "1992-04-15",
+      "files": {
+        "key": [
+          "Steam:366230",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 366230",
+          "Gog:2020914910",
+          "WinReg:GOG.com/Games/2020914910"
+        ]
+      }
+    },
+    "QuizMeitanteiNeoAndGeoQuizDaisosasenPart2": {
+      "name": "Quiz Meitantei Neo & Geo: Quiz Daisōsasen Part 2",
+      "url": "https://en.wikipedia.org/wiki/List_of_Neo_Geo_games",
+      "date": "1992-04-24"
+    },
+    "KingOfTheMonsters2": {
+      "name": "King of the Monsters 2",
+      "url": "https://en.wikipedia.org/wiki/King_of_the_Monsters_2",
+      "date": "1992-05-25"
+    },
+    "ArtOfFighting": {
+      "name": "Art of Fighting",
+      "url": "https://en.wikipedia.org/wiki/Art_of_Fighting_(video_game)",
+      "date": "1992-09-24"
+    },
+    "FatalFury2": {
+      "name": "Fatal Fury 2",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Fury_2",
+      "date": "1992-12-10"
+    },
+    "SuperSidekicks": {
+      "name": "Super Sidekicks",
+      "url": "https://en.wikipedia.org/wiki/Super_Sidekicks_(video_game)",
+      "date": "1992-12-14",
+      "files": {
+        "key": [
+          "Gog:1410950050",
+          "WinReg:GOG.com/Games/1410950050"
+        ]
+      }
+    },
+    "N3CountBout": {
+      "name": "3 Count Bout",
+      "url": "https://en.wikipedia.org/wiki/3_Count_Bout",
+      "date": "1993-01-01",
+      "files": {
+        "key": [
+          "Gog:1570570320",
+          "WinReg:GOG.com/Games/1570570320"
+        ]
+      }
+    },
+    "Sengoku2": {
+      "name": "Sengoku 2",
+      "url": "https://en.wikipedia.org/wiki/Sengoku_2",
+      "date": "1993-02-18",
+      "files": {
+        "key": [
+          "Gog:1574833832",
+          "WinReg:GOG.com/Games/1574833832"
+        ]
+      }
+    },
+    "SamuraiShodown": {
+      "name": "Samurai Shodown (1993)",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_(1993_video_game)",
+      "date": "1993-07-07"
+    },
+    "FatalFurySpecial": {
+      "name": "Fatal Fury Special",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Fury_Special",
+      "date": "1993-09-16",
+      "files": {
+        "key": [
+          "Gog:1226880572",
+          "WinReg:GOG.com/Games/1226880572"
+        ]
+      }
+    },
+    "ArtOfFighting2": {
+      "name": "Art of Fighting 2",
+      "url": "https://en.wikipedia.org/wiki/Art_of_Fighting_2",
+      "date": "1994-02-03",
+      "files": {
+        "key": [
+          "Gog:1429723205",
+          "WinReg:GOG.com/Games/1429723205"
+        ]
+      }
+    },
+    "SuperSidekicks2TheWorldChampionship": {
+      "name": "Super Sidekicks 2: The World Championship",
+      "url": "https://en.wikipedia.org/wiki/Super_Sidekicks_2:_The_World_Championship",
+      "date": "1994-04-19"
+    },
+    "TopHunterRoddyAndCathy": {
+      "name": "Top Hunter: Roddy & Cathy",
+      "url": "https://en.wikipedia.org/wiki/Top_Hunter:_Roddy_%26_Cathy",
+      "date": "1994-05-18",
+      "files": {
+        "key": [
+          "Gog:1635944408",
+          "WinReg:GOG.com/Games/1635944408"
+        ]
+      }
+    },
+    "FightFever": {
+      "name": "Fight Fever",
+      "url": "https://en.wikipedia.org/wiki/Fight_Fever",
+      "date": "1994-06-28"
+    },
+    "TheKingOfFighters94": {
+      "name": "The King of Fighters '94",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'94",
+      "date": "1994-08-25"
+    },
+    "SamuraiShodownII": {
+      "name": "Samurai Shodown II",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_II",
+      "date": "1994-10-28",
+      "files": {
+        "key": [
+          "Gog:1263414276",
+          "WinReg:GOG.com/Games/1263414276"
+        ]
+      }
+    },
+    "TaisenIdolMahjongFinalRomance2": {
+      "name": "Taisen Idol-Mahjong Final Romance 2",
+      "url": "https://en.wikipedia.org/wiki/Taisen_Idol-Mahjong_Final_Romance_2",
+      "date": "1995-01-01"
+    },
+    "QuizKingOfFighters": {
+      "name": "Quiz King of Fighters",
+      "url": "https://en.wikipedia.org/wiki/Quiz_King_of_Fighters",
+      "date": "1995-02-01"
+    },
+    "SuperSidekicks3TheNextGlory": {
+      "name": "Super Sidekicks 3: The Next Glory",
+      "url": "https://en.wikipedia.org/wiki/Super_Sidekicks_3:_The_Next_Glory",
+      "date": "1995-03-07"
+    },
+    "FatalFury3RoadToTheFinalVictory": {
+      "name": "Fatal Fury 3: Road to the Final Victory",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Fury_3:_Road_to_the_Final_Victory",
+      "date": "1995-03-27"
+    },
+    "SavageReign": {
+      "name": "Savage Reign",
+      "url": "https://en.wikipedia.org/wiki/Savage_Reign",
+      "date": "1995-04-25"
+    },
+    "TheKingOfFighters95": {
+      "name": "The King of Fighters '95",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'95",
+      "date": "1995-07-25"
+    },
+    "MasterOfSyougi": {
+      "name": "Master of Syougi",
+      "url": "https://en.wikipedia.org/wiki/Master_of_Syougi",
+      "date": "1995-09-28"
+    },
+    "SamuraiShodownIIIBladesOfBlood": {
+      "name": "Samurai Shodown III: Blades of Blood",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_III",
+      "date": "1995-11-15"
+    },
+    "RealBoutFatalFury": {
+      "name": "Real Bout Fatal Fury",
+      "url": "https://en.wikipedia.org/wiki/Real_Bout_Fatal_Fury",
+      "date": "1995-12-21"
+    },
+    "NeoGeoCDSpecial": {
+      "name": "Neo Geo CD Special",
+      "url": "https://en.wikipedia.org/wiki/List_of_Neo_Geo_games",
+      "date": "1995-12-22"
+    },
+    "KizunaEncounterSuperTagBattle": {
+      "name": "Kizuna Encounter: Super Tag Battle",
+      "url": "https://en.wikipedia.org/wiki/Kizuna_Encounter",
+      "date": "1996-01-01",
+      "files": {
+        "key": [
+          "Steam:3359910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3359910",
+          "Gog:1414598496",
+          "WinReg:GOG.com/Games/1414598496"
+        ]
+      }
+    },
+    "NeoTurfMasters": {
+      "name": "Neo Turf Masters",
+      "url": "https://en.wikipedia.org/wiki/Neo_Turf_Masters",
+      "date": "1996-01-29"
+    },
+    "ArtOfFighting3ThePathOfTheWarrior": {
+      "name": "Art of Fighting 3: The Path of the Warrior",
+      "url": "https://en.wikipedia.org/wiki/Art_of_Fighting_3:_The_Path_of_the_Warrior",
+      "date": "1996-03-12",
+      "files": {
+        "key": [
+          "Gog:2120392755",
+          "WinReg:GOG.com/Games/2120392755"
+        ]
+      }
+    },
+    "MetalSlug": {
+      "name": "Metal Slug (1996)",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_(1996_video_game)",
+      "date": "1996-04-19"
+    },
+    "NinjaMastersHaoNinpoCho": {
+      "name": "Ninja Master's: Haō Ninpō Chō",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Master's:_Ha%C5%8D_Ninp%C5%8D_Ch%C5%8D",
+      "date": "1996-05-27"
+    },
+    "TheKingOfFighters96": {
+      "name": "The King of Fighters '96",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'96",
+      "date": "1996-07-30"
+    },
+    "KizunaEncounter": {
+      "name": "Kizuna Encounter",
+      "url": "https://en.wikipedia.org/wiki/Kizuna_Encounter",
+      "date": "1996-09-20"
+    },
+    "TheUltimate11SNKFootballChampionship": {
+      "name": "The Ultimate 11: SNK Football Championship",
+      "url": "https://en.wikipedia.org/wiki/The_Ultimate_11:_SNK_Football_Championship",
+      "date": "1996-10-16"
+    },
+    "SamuraiShodownIVAmakusasRevenge": {
+      "name": "Samurai Shodown IV: Amakusa's Revenge",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_IV",
+      "date": "1996-10-25",
+      "files": {
+        "key": [
+          "Gog:1494927564",
+          "WinReg:GOG.com/Games/1494927564"
+        ]
+      }
+    },
+    "RoadsEdge": {
+      "name": "Road's Edge",
+      "url": "https://en.wikipedia.org/wiki/Road's_Edge",
+      "date": "1997-01-01"
+    },
+    "SamuraiShodown64": {
+      "name": "Samurai Shodown 64",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_64",
+      "date": "1997-01-01"
+    },
+    "SamuraiShodownRPG": {
+      "name": "Samurai Shodown RPG",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_RPG",
+      "date": "1997-01-01"
+    },
+    "RealBoutFatalFurySpecial": {
+      "name": "Real Bout Fatal Fury Special",
+      "url": "https://en.wikipedia.org/wiki/Real_Bout_Fatal_Fury_Special",
+      "date": "1997-01-28"
+    },
+    "TheKingOfFighters96Collection": {
+      "name": "The King of Fighters '96 Collection",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'96",
+      "date": "1997-02-14"
+    },
+    "ShinsetsuSamuraiSpiritsBushidoRetsuden": {
+      "name": "Shinsetsu Samurai Spirits Bushidō Retsuden",
+      "url": "https://en.wikipedia.org/wiki/Shinsetsu_Samurai_Spirits_Bushid%C5%8D_Retsuden",
+      "date": "1997-06-27"
+    },
+    "TheKingOfFighters97": {
+      "name": "The King of Fighters '97",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'97",
+      "date": "1997-07-28"
+    },
+    "TheIrritatingMaze": {
+      "name": "The Irritating Maze",
+      "url": "https://en.wikipedia.org/wiki/List_of_Neo_Geo_games",
+      "date": "1997-08-25"
+    },
+    "TheLastBlade": {
+      "name": "The Last Blade",
+      "url": "https://en.wikipedia.org/wiki/The_Last_Blade",
+      "date": "1997-12-05",
+      "files": {
+        "key": [
+          "Steam:465840",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 465840",
+          "Gog:2146639333",
+          "WinReg:GOG.com/Games/2146639333"
+        ]
+      }
+    },
+    "FatalFuryWildAmbition": {
+      "name": "Fatal Fury: Wild Ambition",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Fury:_Wild_Ambition",
+      "date": "1998-01-01"
+    },
+    "SamuraiShodown64WarriorsRage": {
+      "name": "Samurai Shodown 64: Warriors Rage",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_64:_Warriors_Rage",
+      "date": "1998-01-01"
+    },
+    "OffBeatRacerXtremeRally": {
+      "name": "Off Beat Racer!/Xtreme Rally",
+      "url": "https://en.wikipedia.org/wiki/Off_Beat_Racer!%2FXtreme_Rally",
+      "date": "1998-01-01"
+    },
+    "BaseballStars": {
+      "name": "Baseball Stars",
+      "url": "https://en.wikipedia.org/wiki/Baseball_Stars",
+      "date": "1998-01-01"
+    },
+    "TheKingOfFightersR1": {
+      "name": "The King of Fighters R-1",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_R-1",
+      "date": "1998-01-01"
+    },
+    "MelonChansGrowthDiary": {
+      "name": "Melon Chan's Growth Diary",
+      "url": "https://en.wikipedia.org/wiki/Melon_Chan's_Growth_Diary",
+      "date": "1998-01-01"
+    },
+    "NeoGeoCup98": {
+      "name": "Neo Geo Cup '98",
+      "url": "https://en.wikipedia.org/wiki/Neo_Geo_Cup_'98",
+      "date": "1998-01-01"
+    },
+    "PocketTennis": {
+      "name": "Pocket Tennis",
+      "url": "https://en.wikipedia.org/wiki/Pocket_Tennis_Color",
+      "date": "1998-01-01"
+    },
+    "PuzzleLink": {
+      "name": "Puzzle Link",
+      "url": "https://en.wikipedia.org/wiki/Puzzle_Link",
+      "date": "1998-01-01"
+    },
+    "SamuraiShodown1998": {
+      "name": "Samurai Shodown!",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown!",
+      "date": "1998-01-01",
+      "files": {
+        "key": [
+          "Steam:1342260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1342260"
+        ]
+      }
+    },
+    "MetalSlug2": {
+      "name": "Metal Slug 2",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_2",
+      "date": "1998-02-23",
+      "files": {
+        "key": [
+          "Steam:366260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 366260",
+          "Gog:1241813850",
+          "WinReg:GOG.com/Games/1241813850"
+        ]
+      }
+    },
+    "RealBoutFatalFury2TheNewcomers": {
+      "name": "Real Bout Fatal Fury 2: The Newcomers",
+      "url": "https://en.wikipedia.org/wiki/Real_Bout_Fatal_Fury_2:_The_Newcomers",
+      "date": "1998-03-20",
+      "files": {
+        "key": [
+          "Steam:3359900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3359900",
+          "Gog:1490050478",
+          "WinReg:GOG.com/Games/1490050478"
+        ]
+      }
+    },
+    "NeoGeoCup98TheRoadToTheVictory": {
+      "name": "Neo Geo Cup '98: The Road to the Victory",
+      "url": "https://en.wikipedia.org/wiki/Neo_Geo_Cup_'98:_The_Road_to_the_Victory",
+      "date": "1998-05-28"
+    },
+    "TheKingOfFighters98TheSlugfest": {
+      "name": "The King of Fighters '98: The Slugfest",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'98",
+      "date": "1998-07-23"
+    },
+    "TheLastBlade2": {
+      "name": "The Last Blade 2",
+      "url": "https://en.wikipedia.org/wiki/The_Last_Blade_2",
+      "date": "1998-11-25",
+      "files": {
+        "key": [
+          "Steam:702110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 702110",
+          "Gog:1956006479",
+          "WinReg:GOG.com/Games/1956006479"
+        ]
+      }
+    },
+    "BeastBustersSecondNightmare": {
+      "name": "Beast Busters: Second Nightmare",
+      "url": "https://en.wikipedia.org/wiki/Beast_Busters:_Second_Nightmare",
+      "date": "1999-01-01"
+    },
+    "BurikiOne": {
+      "name": "Buriki One",
+      "url": "https://en.wikipedia.org/wiki/Buriki_One",
+      "date": "1999-01-01"
+    },
+    "BaseballStarsColor": {
+      "name": "Baseball Stars Color",
+      "url": "https://en.wikipedia.org/wiki/Baseball_Stars_Color",
+      "date": "1999-01-01"
+    },
+    "BilliardBreakShot": {
+      "name": "Billiard Break Shot",
+      "url": "https://en.wikipedia.org/wiki/Billiard_Break_Shot",
+      "date": "1999-01-01"
+    },
+    "BiomotorUnitron": {
+      "name": "Biomotor Unitron",
+      "url": "https://en.wikipedia.org/wiki/Biomotor_Unitron",
+      "date": "1999-01-01"
+    },
+    "BustAMovePocket": {
+      "name": "Bust-A-Move Pocket",
+      "url": "https://en.wikipedia.org/wiki/Bust-A-Move_Pocket",
+      "date": "1999-01-01"
+    },
+    "CrushRoller": {
+      "name": "Crush Roller",
+      "url": "https://en.wikipedia.org/wiki/Crush_Roller",
+      "date": "1999-01-01"
+    },
+    "DarkArmsBeastBusters": {
+      "name": "Dark Arms: Beast Busters",
+      "url": "https://en.wikipedia.org/wiki/Dark_Arms:_Beast_Busters",
+      "date": "1999-01-01"
+    },
+    "FatalFuryFirstContact": {
+      "name": "Fatal Fury: First Contact",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Fury:_First_Contact",
+      "date": "1999-01-01"
+    },
+    "TheKingOfFightersR2": {
+      "name": "The King of Fighters R-2",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_R-2",
+      "date": "1999-01-01"
+    },
+    "MagicalDropPocket": {
+      "name": "Magical Drop Pocket",
+      "url": "https://en.wikipedia.org/wiki/Magical_Drop",
+      "date": "1999-01-01"
+    },
+    "MetalSlug1stMission": {
+      "name": "Metal Slug: 1st Mission",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug:_1st_Mission",
+      "date": "1999-01-01"
+    },
+    "Neo21": {
+      "name": "Neo 21",
+      "url": "https://en.wikipedia.org/wiki/Neo_21",
+      "date": "1999-01-01"
+    },
+    "NeoGeoCup98PlusColor": {
+      "name": "Neo Geo Cup '98 Plus Color",
+      "url": "https://en.wikipedia.org/wiki/Neo_Geo_Cup_'98_Plus_Color",
+      "date": "1999-01-01"
+    },
+    "NeoCherryMasterColor": {
+      "name": "Neo Cherry Master Color",
+      "url": "https://en.wikipedia.org/wiki/Neo_Cherry_Master_Color",
+      "date": "1999-01-01"
+    },
+    "NeoDragonsWild": {
+      "name": "Neo Dragon's Wild",
+      "url": "https://en.wikipedia.org/wiki/Neo_Dragon's_Wild",
+      "date": "1999-01-01"
+    },
+    "NeoMysteryBonus": {
+      "name": "Neo Mystery Bonus",
+      "url": "https://en.wikipedia.org/wiki/Neo_Mystery_Bonus",
+      "date": "1999-01-01"
+    },
+    "PartyMail": {
+      "name": "Party Mail",
+      "url": "https://en.wikipedia.org/wiki/Party_Mail",
+      "date": "1999-01-01"
+    },
+    "PocketTennisColor": {
+      "name": "Pocket Tennis Color",
+      "url": "https://en.wikipedia.org/wiki/Pocket_Tennis_Color",
+      "date": "1999-01-01"
+    },
+    "PuyoPop": {
+      "name": "Puyo Pop",
+      "url": "https://en.wikipedia.org/wiki/Puyo_Pop",
+      "date": "1999-01-01"
+    },
+    "PuzzleBobbleMini": {
+      "name": "Puzzle Bobble Mini",
+      "url": "https://en.wikipedia.org/wiki/Puzzle_Bobble_Mini",
+      "date": "1999-01-01"
+    },
+    "PuzzleLink2": {
+      "name": "Puzzle Link 2",
+      "url": "https://en.wikipedia.org/wiki/Puzzle_Link_2",
+      "date": "1999-01-01"
+    },
+    "SamuraiShodown2": {
+      "name": "Samurai Shodown! 2",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown!_2",
+      "date": "1999-01-01",
+      "files": {
+        "key": [
+          "Gog:1263414276",
+          "WinReg:GOG.com/Games/1263414276"
+        ]
+      }
+    },
+    "ShanghaiMini": {
+      "name": "Shanghai Mini",
+      "url": "https://en.wikipedia.org/wiki/Shanghai_Mini",
+      "date": "1999-01-01"
+    },
+    "SNKVsCapcomCardFightersClash": {
+      "name": "SNK vs. Capcom: Card Fighters' Clash",
+      "url": "https://en.wikipedia.org/wiki/SNK_vs._Capcom:_Card_Fighters'_Clash",
+      "date": "1999-01-01"
+    },
+    "SNKVsCapcomTheMatchOfTheMillennium": {
+      "name": "SNK vs. Capcom: The Match of the Millennium",
+      "url": "https://en.wikipedia.org/wiki/SNK_vs._Capcom:_The_Match_of_the_Millennium",
+      "date": "1999-01-01",
+      "files": {
+        "key": [
+          "Steam:1575670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1575670"
+        ]
+      }
+    },
+    "SonicTheHedgehogPocketAdventure": {
+      "name": "Sonic the Hedgehog Pocket Adventure",
+      "url": "https://en.wikipedia.org/wiki/Sonic_the_Hedgehog_Pocket_Adventure",
+      "date": "1999-01-01"
+    },
+    "ZeroKichi": {
+      "name": "Zero Kichi",
+      "url": "https://en.wikipedia.org/wiki/Zero_Kichi",
+      "date": "1999-01-01"
+    },
+    "MetalSlugX": {
+      "name": "Metal Slug X",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_2",
+      "date": "1999-03-19",
+      "files": {
+        "key": [
+          "Steam:312610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 312610",
+          "Gog:2046360890",
+          "WinReg:GOG.com/Games/2046360890"
+        ]
+      }
+    },
+    "TheKingOfFighters99MillenniumBattle": {
+      "name": "The King of Fighters '99: Millennium Battle",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'99",
+      "date": "1999-07-22"
+    },
+    "GarouMarkOfTheWolves": {
+      "name": "Garou: Mark of the Wolves",
+      "url": "https://en.wikipedia.org/wiki/Garou:_Mark_of_the_Wolves",
+      "date": "1999-11-26",
+      "files": {
+        "key": [
+          "Steam:366240",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 366240",
+          "Gog:1830215906",
+          "WinReg:GOG.com/Games/1830215906"
+        ]
+      }
+    },
+    "Cotton": {
+      "name": "Cotton",
+      "url": "https://en.wikipedia.org/wiki/Cotton:_Fantastic_Night_Dreams",
+      "date": "2000-01-01"
+    },
+    "Ballistic": {
+      "name": "Ballistic",
+      "url": "https://en.wikipedia.org/wiki/Puzz_Loop",
+      "date": "2000-01-01"
+    },
+    "BattleRoyal": {
+      "name": "Battle Royal",
+      "url": "https://en.wikipedia.org/wiki/Battle_Royal",
+      "date": "2000-01-01"
+    },
+    "BigBangProWrestling": {
+      "name": "Big Bang Pro-Wrestling",
+      "url": "https://en.wikipedia.org/wiki/Big_Bang_Pro-Wrestling",
+      "date": "2000-01-01"
+    },
+    "Bikkuriman2000": {
+      "name": "Bikkuriman 2000",
+      "url": "https://en.wikipedia.org/wiki/Bikkuriman_2000",
+      "date": "2000-01-01"
+    },
+    "CoolBoardersPocket": {
+      "name": "Cool Boarders Pocket",
+      "url": "https://en.wikipedia.org/wiki/Cool_Boarders_Pocket",
+      "date": "2000-01-01"
+    },
+    "CoolCoolJam": {
+      "name": "Cool Cool Jam",
+      "url": "https://en.wikipedia.org/wiki/Cool_Cool_Jam",
+      "date": "2000-01-01"
+    },
+    "DelSol2": {
+      "name": "Del Sol 2",
+      "url": "https://en.wikipedia.org/wiki/Del_Sol_2",
+      "date": "2000-01-01"
+    },
+    "DeltaWarp": {
+      "name": "Delta Warp",
+      "url": "https://en.wikipedia.org/wiki/Delta_Warp",
+      "date": "2000-01-01"
+    },
+    "DenshaDeGo2KosokuHen": {
+      "name": "Densha de Go! 2 Kōsoku-hen",
+      "url": "https://en.wikipedia.org/wiki/Densha_de_Go!_2_K%C5%8Dsoku-hen",
+      "date": "2000-01-01"
+    },
+    "DigitalPrimate": {
+      "name": "Digital Primate",
+      "url": "https://en.wikipedia.org/wiki/Digital_Primate",
+      "date": "2000-01-01"
+    },
+    "DynamiteSlugger": {
+      "name": "Dynamite Slugger",
+      "url": "https://en.wikipedia.org/wiki/Dynamite_Slugger",
+      "date": "2000-01-01"
+    },
+    "EvolutionEternalDungeons": {
+      "name": "Evolution: Eternal Dungeons",
+      "url": "https://en.wikipedia.org/wiki/Evolution:_Eternal_Dungeons",
+      "date": "2000-01-01"
+    },
+    "GanbareNeoPokeKun": {
+      "name": "Ganbare Neo Poke-Kun",
+      "url": "https://en.wikipedia.org/wiki/Ganbare_Neo_Poke-Kun",
+      "date": "2000-01-01"
+    },
+    "GraduationPhotograph": {
+      "name": "Graduation Photograph",
+      "url": "https://en.wikipedia.org/wiki/Graduation_Photograph",
+      "date": "2000-01-01"
+    },
+    "KikouSeikiUnitron": {
+      "name": "Kikou Seiki Unitron",
+      "url": "https://en.wikipedia.org/wiki/Kikou_Seiki_Unitron",
+      "date": "2000-01-01"
+    },
+    "TheKingOfFightersBattleDeParadise": {
+      "name": "The King of Fighters: Battle de Paradise",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters:_Battle_de_Paradise",
+      "date": "2000-01-01"
+    },
+    "KoiKoiMahjong": {
+      "name": "Koi Koi Mahjong",
+      "url": "https://en.wikipedia.org/wiki/Koi_Koi_Mahjong",
+      "date": "2000-01-01"
+    },
+    "TheLastBladeBeyondTheDestiny": {
+      "name": "The Last Blade: Beyond the Destiny",
+      "url": "https://en.wikipedia.org/wiki/The_Last_Blade:_Beyond_the_Destiny",
+      "date": "2000-01-01"
+    },
+    "MelonChansGrowthDiary2": {
+      "name": "Melon Chan's Growth Diary 2",
+      "url": "https://en.wikipedia.org/wiki/Melon_Chan's_Growth_Diary_2",
+      "date": "2000-01-01"
+    },
+    "MetalSlug2ndMission": {
+      "name": "Metal Slug: 2nd Mission",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug:_2nd_Mission",
+      "date": "2000-01-01"
+    },
+    "NeoBaccarat": {
+      "name": "Neo Baccarat",
+      "url": "https://en.wikipedia.org/wiki/Neo_Baccarat",
+      "date": "2000-01-01"
+    },
+    "NeoPocketBassFishing": {
+      "name": "Neo Pocket Bass Fishing",
+      "url": "https://en.wikipedia.org/wiki/Neo_Pocket_Bass_Fishing",
+      "date": "2000-01-01"
+    },
+    "OekakiPuzzle": {
+      "name": "Oekaki Puzzle",
+      "url": "https://en.wikipedia.org/wiki/Oekaki_Puzzle",
+      "date": "2000-01-01"
+    },
+    "OgreBattleGaidenPrinceOfZenobia": {
+      "name": "Ogre Battle Gaiden: Prince of Zenobia",
+      "url": "https://en.wikipedia.org/wiki/Ogre_Battle_Gaiden:_Prince_of_Zenobia",
+      "date": "2000-01-01"
+    },
+    "PachinkoSimulationVol1": {
+      "name": "Pachinko Simulation Vol. 1",
+      "url": "https://en.wikipedia.org/wiki/Pachinko_Simulation_Vol._1",
+      "date": "2000-01-01"
+    },
+    "PocketFishing": {
+      "name": "Pocket Fishing",
+      "url": "https://en.wikipedia.org/wiki/Pocket_Fishing",
+      "date": "2000-01-01"
+    },
+    "PocketLoveIf": {
+      "name": "Pocket Love - If",
+      "url": "https://en.wikipedia.org/wiki/Pocket_Love_-_If",
+      "date": "2000-01-01"
+    },
+    "PocketReversi": {
+      "name": "Pocket Reversi",
+      "url": "https://en.wikipedia.org/wiki/Pocket_Reversi",
+      "date": "2000-01-01"
+    },
+    "PopeyeAndBetty": {
+      "name": "Popeye and Betty",
+      "url": "https://en.wikipedia.org/wiki/Popeye_and_Betty",
+      "date": "2000-01-01"
+    },
+    "PuzzleTsunagetePon": {
+      "name": "Puzzle Tsunagete Pon",
+      "url": "https://en.wikipedia.org/wiki/Puzzle_Tsunagete_Pon",
+      "date": "2000-01-01"
+    },
+    "ShigeruMizukisGhostPhotoGallery": {
+      "name": "Shigeru Mizuki's Ghost Photo Gallery",
+      "url": "https://en.wikipedia.org/wiki/Shigeru_Mizuki's_Ghost_Photo_Gallery",
+      "date": "2000-01-01"
+    },
+    "SNKGalsFighters": {
+      "name": "SNK Gals' Fighters",
+      "url": "https://en.wikipedia.org/wiki/SNK_Gals'_Fighters",
+      "date": "2000-01-01"
+    },
+    "SoccerManagerSimulation": {
+      "name": "Soccer Manager Simulation",
+      "url": "https://en.wikipedia.org/wiki/Soccer_Manager_Simulation",
+      "date": "2000-01-01"
+    },
+    "SuperProducer": {
+      "name": "Super Producer",
+      "url": "https://en.wikipedia.org/wiki/Super_Producer",
+      "date": "2000-01-01"
+    },
+    "SuperRealMahjongPremiumCollection": {
+      "name": "Super Real Mahjong: Premium Collection",
+      "url": "https://en.wikipedia.org/wiki/Super_Real_Mahjong:_Premium_Collection",
+      "date": "2000-01-01"
+    },
+    "ThunderV": {
+      "name": "Thunder V",
+      "url": "https://en.wikipedia.org/wiki/Thunder_V",
+      "date": "2000-01-01"
+    },
+    "TsunagetePon2": {
+      "name": "Tsunagete Pon! 2",
+      "url": "https://en.wikipedia.org/wiki/Tsunagete_Pon!_2",
+      "date": "2000-01-01"
+    },
+    "WardOfLights": {
+      "name": "Ward of Lights",
+      "url": "https://en.wikipedia.org/wiki/Ward_of_Lights",
+      "date": "2000-01-01"
+    },
+    "MetalSlug3": {
+      "name": "Metal Slug 3",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_3",
+      "date": "2000-03-23",
+      "files": {
+        "key": [
+          "Steam:250180",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 250180",
+          "Gog:1370911530",
+          "WinReg:GOG.com/Games/1370911530"
+        ]
+      }
+    },
+    "TheKingOfFighters2000": {
+      "name": "The King of Fighters 2000",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_2000",
+      "date": "2000-07-26",
+      "files": {
+        "key": [
+          "Gog:2092821172",
+          "WinReg:GOG.com/Games/2092821172"
+        ]
+      }
+    },
+    "SNKVsCapcomCardFighters2ExpandEdition": {
+      "name": "SNK vs. Capcom: Card Fighters 2 Expand Edition",
+      "url": "https://en.wikipedia.org/wiki/SNK_vs._Capcom:_Card_Fighters_2_Expand_Edition",
+      "date": "2001-01-01"
+    },
+    "MetalSlug4": {
+      "name": "Metal Slug 4",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_4",
+      "date": "2002-03-27",
+      "files": {
+        "key": [
+          "Gog:1773574593",
+          "WinReg:GOG.com/Games/1773574593"
+        ]
+      }
+    },
+    "TheKingOfFighters2002ChallengeToUltimateBattle": {
+      "name": "The King of Fighters 2002: Challenge to Ultimate Battle",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_2002",
+      "date": "2002-10-10"
+    },
+    "PowerInstinctMatrimelee": {
+      "name": "Power Instinct Matrimelee",
+      "url": "https://en.wikipedia.org/wiki/Power_Instinct",
+      "date": "2003-01-01"
+    },
+    "SNKVsCapcomSVCChaos": {
+      "name": "SNK vs. Capcom: SVC Chaos",
+      "url": "https://en.wikipedia.org/wiki/SNK_vs._Capcom:_SVC_Chaos",
+      "date": "2003-07-24",
+      "files": {
+        "key": [
+          "Steam:2442380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2442380",
+          "Gog:1769068461",
+          "WinReg:GOG.com/Games/1769068461"
+        ]
+      }
+    },
+    "MetalSlug5": {
+      "name": "Metal Slug 5",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_5",
+      "date": "2003-11-13"
+    },
+    "TheKingOfFightersNeowave": {
+      "name": "The King of Fighters Neowave",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_Neowave",
+      "date": "2004-01-01"
+    },
+    "NeoGeoBattleColiseum": {
+      "name": "Neo Geo Battle Coliseum",
+      "url": "https://en.wikipedia.org/wiki/Neo_Geo_Battle_Coliseum",
+      "date": "2005-01-01"
+    },
+    "SamuraiShodownVI": {
+      "name": "Samurai Shodown VI",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_VI",
+      "date": "2005-01-01"
+    },
+    "TheKingOfFightersXI": {
+      "name": "The King of Fighters XI",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_XI",
+      "date": "2005-01-01"
+    },
+    "MetalSlug6": {
+      "name": "Metal Slug 6",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_6",
+      "date": "2006-01-01"
+    },
+    "KOFMaximumImpactRegulationA": {
+      "name": "KOF: Maximum Impact Regulation A",
+      "url": "https://en.wikipedia.org/wiki/KOF:_Maximum_Impact_2",
+      "date": "2007-01-01"
+    },
+    "SamuraiShodownSen": {
+      "name": "Samurai Shodown Sen",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_Sen",
+      "date": "2008-01-01"
+    },
+    "TheKingOfFighters98UltimateMatch": {
+      "name": "The King of Fighters '98: Ultimate Match",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'98",
+      "date": "2008-01-01"
+    },
+    "TheKingOfFighters2002UnlimitedMatch": {
+      "name": "The King of Fighters 2002: Unlimited Match",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_2002",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:222440",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 222440",
+          "Gog:1409524666",
+          "WinReg:GOG.com/Games/1409524666"
+        ]
+      }
+    },
+    "TheKingOfFightersXII": {
+      "name": "The King of Fighters XII",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_XII",
+      "date": "2009-01-01"
+    },
+    "TheKingOfFightersXIII": {
+      "name": "The King of Fighters XIII",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_XIII",
+      "date": "2010-01-01"
+    },
+    "KOFSkyStage": {
+      "name": "KOF Sky Stage",
+      "url": "https://en.wikipedia.org/wiki/KOF_Sky_Stage",
+      "date": "2010-01-01"
+    },
+    "TheKingOfFightersXIV": {
+      "name": "The King of Fighters XIV",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_XIV",
+      "date": "2017-01-01"
+    },
+    "SNKHeroinesTagTeamFrenzy": {
+      "name": "SNK Heroines: Tag Team Frenzy",
+      "url": "https://en.wikipedia.org/wiki/SNK_Heroines:_Tag_Team_Frenzy",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:794580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 794580"
+        ]
+      }
+    },
+    "SamuraiShodown2019": {
+      "name": "Samurai Shodown (2019)",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_(2019_video_game)",
+      "date": "2019-01-01"
+    },
+    "MetalSlug83d": {
+      "name": "Metal Slug 8 3D",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_8",
+      "date": "2028-01-01"
+    },
+    "Crystalis": {
+      "name": "Crystalis",
+      "url": "https://en.wikipedia.org/wiki/Crystalis"
+    },
+    "FightingGolf": {
+      "name": "Fighting Golf",
+      "url": "https://en.wikipedia.org/wiki/Fighting_Golf"
+    },
+    "IkariWarriorsIIVictoryRoad": {
+      "name": "Ikari Warriors II: Victory Road",
+      "url": "https://en.wikipedia.org/wiki/Ikari_Warriors_II:_Victory_Road"
+    },
+    "IkariWarriorsIIITheRescue": {
+      "name": "Ikari Warriors III: The Rescue",
+      "url": "https://en.wikipedia.org/wiki/Ikari_Warriors_III:_The_Rescue"
+    },
+    "IronTank": {
+      "name": "Iron Tank",
+      "url": "https://en.wikipedia.org/wiki/Iron_Tank"
+    },
+    "LittleLeagueBaseballChampionshipSeries": {
+      "name": "Little League Baseball: Championship Series",
+      "url": "https://en.wikipedia.org/wiki/Little_League_Baseball:_Championship_Series"
+    },
+    "SatomiHakkenden": {
+      "name": "Satomi Hakkenden",
+      "url": "https://en.wikipedia.org/wiki/Satomi_Hakkenden_(video_game)"
+    },
+    "Dexterity": {
+      "name": "Dexterity",
+      "url": "https://en.wikipedia.org/wiki/Dexterity_(video_game)",
+      "files": {
+        "key": [
+          "Steam:772100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 772100"
+        ]
+      }
+    },
+    "SamuraiShodownIII": {
+      "name": "Samurai Shodown III",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_III"
+    },
+    "MagicalDrop2": {
+      "name": "Magical Drop 2",
+      "url": "https://en.wikipedia.org/wiki/Magical_Drop_II"
+    },
+    "SengokuDenshou": {
+      "name": "Sengoku Denshou (1991)",
+      "url": "https://en.wikipedia.org/wiki/Sengoku_(1991_video_game)"
+    },
+    "TheKingOfFightersBestCollection": {
+      "name": "The King of Fighters Best Collection",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_Best_Collection"
+    },
+    "RealBoutFatalFuryBestCollection": {
+      "name": "Real Bout Fatal Fury Best Collection",
+      "url": "https://en.wikipedia.org/wiki/Real_Bout_Fatal_Fury"
+    },
+    "SamuraiShodownIVAmasukasRevenge": {
+      "name": "Samurai Shodown IV: Amasuka's Revenge",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_IV"
+    },
+    "ShinOhKen": {
+      "name": "Shin-Oh-Ken",
+      "url": "https://en.wikipedia.org/wiki/Ragnagard"
+    },
+    "TheKingOfFighters98": {
+      "name": "The King of Fighters '98",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'98"
+    },
+    "TheKingOfFighters99": {
+      "name": "The King of Fighters '99",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'99"
+    },
+    "TheKingOfFightersKyo": {
+      "name": "The King of Fighters: Kyo",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters:_Kyo"
+    },
+    "AthenaAwakeningFromTheOrdinaryLife": {
+      "name": "Athena: Awakening from the Ordinary Life",
+      "url": "https://en.wikipedia.org/wiki/Athena:_Awakening_from_the_Ordinary_Life"
+    },
+    "RealBoutFatalFurySpecialDominatedMind": {
+      "name": "Real Bout Fatal Fury Special: Dominated Mind",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games"
+    },
+    "SamuraiShodown1And2": {
+      "name": "Samurai Shodown 1+2",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_1%2B2"
+    },
+    "SamuraiShodownIVSpecial": {
+      "name": "Samurai Shodown IV Special",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_IV_Special"
+    },
+    "SamuraiShodownWarriorsRage": {
+      "name": "Samurai Shodown: Warriors Rage",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown:_Warriors_Rage"
+    },
+    "CoolCoolToon": {
+      "name": "Cool Cool Toon",
+      "url": "https://en.wikipedia.org/wiki/Cool_Cool_Toon"
+    },
+    "TheKingOfFightersDreamMatch99": {
+      "name": "The King of Fighters: Dream Match '99",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'98"
+    },
+    "TheKingOfFightersEvolution": {
+      "name": "The King of Fighters: Evolution",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters:_Evolution"
+    },
+    "TheKingOfFighters2002": {
+      "name": "The King of Fighters 2002",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_2002",
+      "files": {
+        "key": [
+          "Gog:2114035213",
+          "WinReg:GOG.com/Games/2114035213"
+        ]
+      }
+    },
+    "NakoruruAnoHitoKaraNoOkurimono": {
+      "name": "Nakoruru: Ano Hito kara no Okurimono",
+      "url": "https://en.wikipedia.org/wiki/Nakoruru:_Ano_Hito_kara_no_Okurimono"
+    },
+    "ArtOfFightingAnthology": {
+      "name": "Art of Fighting Anthology",
+      "url": "https://en.wikipedia.org/wiki/Art_of_Fighting"
+    },
+    "FatalFuryBattleArchivesVol1": {
+      "name": "Fatal Fury Battle Archives Vol. 1",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Fury"
+    },
+    "FatalFuryBattleArchivesVol2": {
+      "name": "Fatal Fury Battle Archives Vol. 2",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Fury"
+    },
+    "TheKingOfFighters94ReBout": {
+      "name": "The King of Fighters '94 Re-Bout",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'94"
+    },
+    "TheKingOfFightersOrochiCollection": {
+      "name": "The King of Fighters Orochi Collection",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters"
+    },
+    "TheKingOfFightersOrochiHen": {
+      "name": "The King of Fighters: Orochi Hen",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games"
+    },
+    "TheKingOfFightersNestsHen": {
+      "name": "The King of Fighters: Nests Hen",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games"
+    },
+    "KOFMaximumImpact": {
+      "name": "KOF: Maximum Impact",
+      "url": "https://en.wikipedia.org/wiki/KOF:_Maximum_Impact"
+    },
+    "KOFMaximumImpact2": {
+      "name": "KOF: Maximum Impact 2",
+      "url": "https://en.wikipedia.org/wiki/KOF:_Maximum_Impact_2"
+    },
+    "MetalSlugAnthology": {
+      "name": "Metal Slug Anthology",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_Anthology"
+    },
+    "MetalSlug7": {
+      "name": "Metal Slug (2006)",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_(2006_video_game)"
+    },
+    "SamuraiShodownAnthology": {
+      "name": "Samurai Shodown Anthology",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_Anthology"
+    },
+    "SNKArcadeClassicsVol1": {
+      "name": "SNK Arcade Classics Vol. 1",
+      "url": "https://en.wikipedia.org/wiki/SNK_Arcade_Classics_Vol._1"
+    },
+    "SunsoftCollection": {
+      "name": "Sunsoft Collection",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games"
+    },
+    "ADKDamashii": {
+      "name": "ADK Damashii",
+      "url": "https://en.wikipedia.org/wiki/ADK_Damashii"
+    },
+    "TheKingOfFightersEXNeoBlood": {
+      "name": "The King of Fighters EX: Neo Blood",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_EX:_Neo_Blood"
+    },
+    "TheKingOfFightersEx2HowlingBlood": {
+      "name": "The King of Fighters EX2: Howling Blood",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_EX2:_Howling_Blood"
+    },
+    "MetalSlugAdvance": {
+      "name": "Metal Slug Advance",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_Advance"
+    },
+    "KOFMaximumImpactManiax": {
+      "name": "KOF: Maximum Impact Maniax",
+      "url": "https://en.wikipedia.org/wiki/KOF:_Maximum_Impact"
+    },
+    "DaysOfMemories": {
+      "name": "Days of Memories",
+      "url": "https://en.wikipedia.org/wiki/Days_of_Memories"
+    },
+    "DaysOfMemories2": {
+      "name": "Days of Memories 2",
+      "url": "https://en.wikipedia.org/wiki/Days_of_Memories_2"
+    },
+    "DaysOfMemories3": {
+      "name": "Days of Memories 3",
+      "url": "https://en.wikipedia.org/wiki/Days_of_Memories_3"
+    },
+    "DokiDokiMajoShinpan": {
+      "name": "Doki Doki Majo Shinpan!",
+      "url": "https://en.wikipedia.org/wiki/Doki_Doki_Majo_Shinpan!"
+    },
+    "DokiDokiMajoShinpan2DUO": {
+      "name": "Doki Doki Majo Shinpan! 2 DUO",
+      "url": "https://en.wikipedia.org/wiki/Doki_Doki_Majo_Shinpan_2_Duo"
+    },
+    "DokiMajoPlus": {
+      "name": "Doki Majo Plus",
+      "url": "https://en.wikipedia.org/wiki/Doki_Majo_Plus"
+    },
+    "KimiNoYusha": {
+      "name": "Kimi no Yusha",
+      "url": "https://en.wikipedia.org/wiki/Kimi_no_Yusha"
+    },
+    "MetalSlug72": {
+      "name": "Metal Slug 7",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_7"
+    },
+    "SNKVsCapcomCardFightersDS": {
+      "name": "SNK vs. Capcom: Card Fighters DS",
+      "url": "https://en.wikipedia.org/wiki/SNK_vs._Capcom:_Card_Fighters_DS"
+    },
+    "TheKingOfFightersCollectionTheOrochiSaga": {
+      "name": "The King of Fighters Collection: The Orochi Saga",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters"
+    },
+    "MetalSlugXX": {
+      "name": "Metal Slug XX",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_7",
+      "files": {
+        "key": [
+          "Steam:975680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 975680"
+        ]
+      }
+    },
+    "NeoGeoHeroesUltimateShooting": {
+      "name": "Neo Geo Heroes: Ultimate Shooting",
+      "url": "https://en.wikipedia.org/wiki/Neo_Geo_Heroes:_Ultimate_Shooting"
+    },
+    "SNKArcadeClassicsVol0": {
+      "name": "SNK Arcade Classics Vol. 0",
+      "url": "https://en.wikipedia.org/wiki/SNK_Arcade_Classics_Vol._0"
+    },
+    "TroubleWitchesNeo": {
+      "name": "Trouble Witches Neo!",
+      "url": "https://en.wikipedia.org/wiki/Trouble_Witches_Neo!"
+    },
+    "SNK40thAnniversaryCollection": {
+      "name": "SNK 40th Anniversary Collection",
+      "url": "https://en.wikipedia.org/wiki/SNK_40th_Anniversary_Collection",
+      "files": {
+        "key": [
+          "Steam:865940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 865940",
+          "Gog:1679795887",
+          "WinReg:GOG.com/Games/1679795887"
+        ]
+      }
+    },
+    "SamuraiShodownNeoGeoCollection": {
+      "name": "Samurai Shodown Neo Geo Collection",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown"
+    },
+    "TheKingOfFightersXV": {
+      "name": "The King of Fighters XV",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_XV",
+      "files": {
+        "key": [
+          "Steam:1498570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1498570"
+        ]
+      }
+    },
+    "TheKingOfFightersXIIIGlobalMatch": {
+      "name": "The King of Fighters XIII Global Match",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "files": {
+        "key": [
+          "Steam:3050220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3050220"
+        ]
+      }
+    },
+    "MetalSlugAttackReloaded": {
+      "name": "Metal Slug Attack Reloaded",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "files": {
+        "key": [
+          "Steam:2322440",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2322440"
+        ]
+      }
+    },
+    "FatalFuryCityOfTheWolves": {
+      "name": "Fatal Fury: City of the Wolves",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Fury:_City_of_the_Wolves",
+      "files": {
+        "key": [
+          "Steam:2492040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2492040"
+        ]
+      }
+    },
+    "NeoGeoPocketColorSelectionVol1": {
+      "name": "Neo Geo Pocket Color Selection Vol. 1",
+      "url": "https://en.wikipedia.org/wiki/Neo_Geo_Pocket_Color_Selection"
+    },
+    "NeoGeoPocketColorSelectionVol2": {
+      "name": "Neo Geo Pocket Color Selection Vol. 2",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games"
+    },
+    "MetalSlugUltimateCollection": {
+      "name": "Metal Slug Ultimate Collection",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games"
+    },
+    "MetalSlugCollectionPC": {
+      "name": "Metal Slug Collection PC",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_Anthology"
+    },
+    "MetalSlug8": {
+      "name": "Metal Slug",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug",
+      "files": {
+        "key": [
+          "Steam:366250",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 366250",
+          "Gog:1136471182",
+          "WinReg:GOG.com/Games/1136471182"
+        ]
+      }
+    },
+    "SamuraiShodownIV": {
+      "name": "Samurai Shodown IV",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Shodown_IV"
+    },
+    "Sengoku3": {
+      "name": "Sengoku",
+      "url": "https://en.wikipedia.org/wiki/Sengoku",
+      "files": {
+        "key": [
+          "Steam:73210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 73210"
+        ]
+      }
+    },
+    "TheKingOfFighters97GlobalMatch": {
+      "name": "The King of Fighters '97 Global Match",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "files": {
+        "key": [
+          "Steam:702120",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 702120",
+          "Gog:1622647555",
+          "WinReg:GOG.com/Games/1622647555"
+        ]
+      }
+    },
+    "TheKingOfFighters98UltimateMatchFinalEdition": {
+      "name": "The King of Fighters '98: Ultimate Match Final Edition",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_'98",
+      "files": {
+        "key": [
+          "Steam:222420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 222420",
+          "Gog:2097726164",
+          "WinReg:GOG.com/Games/2097726164"
+        ]
+      }
+    },
+    "TheKingOfFightersXIIISteamEdition": {
+      "name": "The King of Fighters XIII Steam Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "files": {
+        "key": [
+          "Steam:222940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 222940"
+        ]
+      }
+    },
+    "TheKingOfFightersXIVSteamEdition": {
+      "name": "The King of Fighters XIV Steam Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_SNK_games",
+      "files": {
+        "key": [
+          "Steam:571260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 571260"
+        ]
+      }
+    },
+    "KizunaEncounterSuperTagBattle4wayBattleVersion": {
+      "name": "Kizuna Encounter: Super Tag Battle \"4Way Battle Version\"",
+      "url": "https://en.wikipedia.org/wiki/Kizuna_Encounter:_Super_Tag_Battle"
+    },
+    "MetalSlugDefense": {
+      "name": "Metal Slug Defense",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_Defense",
+      "files": {
+        "key": [
+          "Steam:356310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 356310"
+        ]
+      }
+    },
+    "TheKingOfFightersA2012": {
+      "name": "The King of Fighters-A 2012",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_XIII"
+    },
+    "TheKingOfFightersI2012": {
+      "name": "The King of Fighters-i 2012",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_XIII"
+    },
+    "MetalSlugAttack": {
+      "name": "Metal Slug Attack",
+      "url": "https://en.wikipedia.org/wiki/Metal_Slug_Attack"
+    },
+    "TheKingOfFightersAllStar": {
+      "name": "The King of Fighters All Star",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_All_Star"
+    },
+    "TheKingOfFightersArena": {
+      "name": "The King of Fighters Arena",
+      "url": "https://en.wikipedia.org/wiki/The_King_of_Fighters_Arena"
+    }
+  }
+}

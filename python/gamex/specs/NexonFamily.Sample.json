@@ -1,0 +1,294 @@
+﻿{
+  "NexusTheKingdomOfTheWinds": {
+    "name": "Nexus: The Kingdom of the Winds",
+    "files": []
+  },
+  "Elancia": {
+    "name": "Elancia",
+    "files": []
+  },
+  "DarkAges": {
+    "name": "Dark Ages",
+    "files": []
+  },
+  "Asgard": {
+    "name": "Asgard",
+    "files": []
+  },
+  "CrazyArcade": {
+    "name": "Crazy Arcade",
+    "files": []
+  },
+  "MapleStory": {
+    "name": "MapleStory",
+    "files": []
+  },
+  "TalesWeaver": {
+    "name": "TalesWeaver",
+    "files": []
+  },
+  "CrazyracingKartrider": {
+    "name": "Crazyracing Kartrider",
+    "files": []
+  },
+  "Mabinogi": {
+    "name": "Mabinogi",
+    "files": []
+  },
+  "SuddenAttack": {
+    "name": "Sudden Attack",
+    "files": []
+  },
+  "DungeonFighterOnline": {
+    "name": "Dungeon Fighter Online",
+    "files": []
+  },
+  "Elsword": {
+    "name": "Elsword",
+    "files": []
+  },
+  "CounterStrikeOnline": {
+    "name": "Counter-Strike Online",
+    "files": []
+  },
+  "CombatArms": {
+    "name": "Combat Arms",
+    "files": []
+  },
+  "CrazyShootingBubbleFighter": {
+    "name": "Crazy Shooting Bubble Fighter",
+    "files": []
+  },
+  "Vindictus": {
+    "name": "Vindictus",
+    "files": []
+  },
+  "DragonNest": {
+    "name": "Dragon Nest",
+    "files": []
+  },
+  "Cyphers": {
+    "name": "Cyphers",
+    "files": []
+  },
+  "FIFAOnline3": {
+    "name": "FIFA Online 3",
+    "files": []
+  },
+  "ArcheAge": {
+    "name": "ArcheAge",
+    "files": []
+  },
+  "CounterStrikeOnline2": {
+    "name": "Counter-Strike Online 2",
+    "files": []
+  },
+  "FreeStyle2": {
+    "name": "FreeStyle 2",
+    "files": []
+  },
+  "Closers": {
+    "name": "Closers",
+    "files": []
+  },
+  "MonsterSquad": {
+    "name": "Monster Squad",
+    "files": []
+  },
+  "DomiNations": {
+    "name": "DomiNations",
+    "files": []
+  },
+  "MapleStory2": {
+    "name": "MapleStory 2",
+    "files": []
+  },
+  "TreeOfSavior": {
+    "name": "Tree of Savior",
+    "files": []
+  },
+  "SuddenAttack2": {
+    "name": "Sudden Attack 2",
+    "files": []
+  },
+  "TitanfallOnline": {
+    "name": "Titanfall Online",
+    "files": []
+  },
+  "GhostInTheShellStandAloneComplexFirstAssaultOnline": {
+    "name": "Ghost in the Shell: Stand Alone Complex – First Assault Online",
+    "files": []
+  },
+  "DynastyWarriorsUnleashed": {
+    "name": "Dynasty Warriors: Unleashed",
+    "files": []
+  },
+  "DarkAvenger3": {
+    "name": "Dark Avenger 3",
+    "files": []
+  },
+  "LawBreakers": {
+    "name": "LawBreakers",
+    "files": []
+  },
+  "AllianceVsEmpire": {
+    "name": "Alliance vs Empire",
+    "files": []
+  },
+  "DarknessRises": {
+    "name": "Darkness Rises",
+    "files": []
+  },
+  "DurangoWildLands": {
+    "name": "Durango: Wild Lands",
+    "files": []
+  },
+  "FIFAOnline4": {
+    "name": "FIFA Online 4",
+    "files": []
+  },
+  "MapleStoryM": {
+    "name": "MapleStory M",
+    "files": []
+  },
+  "KurtzPel": {
+    "name": "KurtzPel",
+    "files": []
+  },
+  "GodzillaDefenseForce": {
+    "name": "Godzilla Defense Force",
+    "files": []
+  },
+  "CrazyArcadeBnBM": {
+    "name": "Crazy Arcade BnB M",
+    "files": []
+  },
+  "KartRiderRushPlus": {
+    "name": "KartRider Rush+",
+    "files": []
+  },
+  "V4": {
+    "name": "V4",
+    "files": []
+  },
+  "TheKingdomOfTheWindsYeon": {
+    "name": "The Kingdom of the Winds: Yeon",
+    "files": []
+  },
+  "FIFAMobile": {
+    "name": "FIFA Mobile",
+    "files": []
+  },
+  "BlueArchive": {
+    "name": "Blue Archive",
+    "files": []
+  },
+  "KonoSubaFantasticDays": {
+    "name": "KonoSuba: Fantastic Days",
+    "files": []
+  },
+  "DungeonAndFighterMobile": {
+    "name": "Dungeon & Fighter Mobile",
+    "files": []
+  },
+  "DNFDuel": {
+    "name": "DNF Duel",
+    "files": []
+  },
+  "ArgentTwilightSecretsOfTheDarkOrbs": {
+    "name": "Argent Twilight: Secrets Of The Dark Orbs",
+    "files": []
+  },
+  "TalesWeaverSecondRun": {
+    "name": "TalesWeaver: Second Run",
+    "files": []
+  },
+  "MapleStoryWorlds": {
+    "name": "MapleStory Worlds",
+    "files": []
+  },
+  "KartRiderDrift": {
+    "name": "KartRider: Drift",
+    "files": []
+  },
+  "DaveTheDiver": {
+    "name": "Dave the Diver",
+    "files": []
+  },
+  "Warhaven": {
+    "name": "Warhaven",
+    "files": []
+  },
+  "EASportsFCMobile": {
+    "name": "EA Sports FC Mobile",
+    "files": []
+  },
+  "EASportsFCOnline": {
+    "name": "EA Sports FC Online",
+    "files": []
+  },
+  "TheFinals": {
+    "name": "The Finals",
+    "files": []
+  },
+  "DynastyWarriorsM": {
+    "name": "Dynasty Warriors M",
+    "files": []
+  },
+  "VeiledExperts": {
+    "name": "Veiled Experts",
+    "files": []
+  },
+  "TheFirstDescendant": {
+    "name": "The First Descendant",
+    "files": []
+  },
+  "TheFirstBerserkerKhazan": {
+    "name": "The First Berserker: Khazan",
+    "files": []
+  },
+  "ARCRaiders": {
+    "name": "ARC Raiders",
+    "files": []
+  },
+  "SuddenAttackZeroPoint": {
+    "name": "Sudden Attack: Zero Point",
+    "files": []
+  },
+  "NakwonLastParadise": {
+    "name": "Nakwon: Last Paradise",
+    "files": []
+  },
+  "Wakerunners": {
+    "name": "Wakerunners",
+    "files": []
+  },
+  "MabinogiMobile": {
+    "name": "Mabinogi Mobile",
+    "files": []
+  },
+  "Overkill": {
+    "name": "Overkill",
+    "files": []
+  },
+  "MapleStoryN": {
+    "name": "MapleStory N",
+    "files": []
+  },
+  "VindictusDefyingFate": {
+    "name": "Vindictus: Defying Fate",
+    "files": []
+  },
+  "Fareidolia": {
+    "name": "Fareidolia",
+    "files": []
+  },
+  "AzurPromilia": {
+    "name": "Azur Promilia",
+    "files": []
+  },
+  "EmbersOfTheUncrowned": {
+    "name": "Embers of the Uncrowned",
+    "files": []
+  }
+}

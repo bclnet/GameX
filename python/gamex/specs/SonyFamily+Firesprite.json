@@ -1,0 +1,58 @@
+﻿{
+  "id": "Sony+Firesprite",
+  "name": "Firesprite",
+  "studio": "Firesprite",
+  "description": "Firesprite games from the Wikipedia developed list. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2012",
+      "event": "Founded in Liverpool by former Studio Liverpool developers"
+    },
+    {
+      "date": "2021-09-08",
+      "event": "Sony Interactive Entertainment acquires Firesprite. The sale is accepted. The games stay Sony+Firesprite"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Firesprite",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Sony.FirespriteArchive, GameX.Sony"
+    },
+    "Playroom:F": {
+      "name": "The Playroom",
+      "url": "https://en.wikipedia.org/wiki/The_Playroom_(2013_video_game)",
+      "date": "2013-01-01"
+    },
+    "RSR": {
+      "name": "Run Sackboy! Run!",
+      "url": "https://en.wikipedia.org/wiki/Run_Sackboy!_Run!",
+      "date": "2014-01-01"
+    },
+    "AFSO": {
+      "name": "Air Force Special Ops: Nightfall",
+      "url": "https://en.wikipedia.org/wiki/Firesprite",
+      "date": "2017-01-01"
+    },
+    "Persistence": {
+      "name": "The Persistence",
+      "url": "https://en.wikipedia.org/wiki/The_Persistence",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:1140100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1140100"
+        ]
+      }
+    },
+    "HCotM:F": {
+      "name": "Horizon Call of the Mountain",
+      "url": "https://en.wikipedia.org/wiki/Horizon_Call_of_the_Mountain",
+      "date": "2023-01-01"
+    },
+    "UD2": {
+      "name": "Until Dawn 2",
+      "url": "https://en.wikipedia.org/wiki/Until_Dawn_2",
+      "date": "2027-01-01"
+    }
+  }
+}

@@ -1,0 +1,369 @@
+﻿{
+  "id": "Krafton",
+  "name": "Krafton",
+  "studio": "Krafton",
+  "description": "Krafton games, including titles developed or published as Bluehole and as Krafton. Tango Gameworks is Krafton+Tango. No archive extension is set and no reader exists yet.",
+  "history": [
+    {"date": "2007-03-01", "event": "Founded by Chang Byung-gyu as Bluehole"},
+    {"date": "2017-08-01", "event": "Tencent invests in Bluehole, about 13.86 percent. That stake is not a sale of control, so the id stays Krafton"},
+    {"date": "2018-11-05", "event": "Krafton is created as the holding company. The id stays Krafton"},
+    {"date": "2024-08-01", "event": "Krafton acquires Tango Gameworks. The sale is accepted. The games stay Krafton+Tango"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Krafton",
+  "samples": [
+    "KraftonFamily+Tango.Sample.json",
+    "KraftonFamily.Sample.json"
+  ],
+  "specs": [
+    "KraftonFamily+Tango.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Krafton.KraftonArchive, GameX.Krafton"
+    },
+    "TERA": {
+      "name": "TERA",
+      "url": "https://en.wikipedia.org/wiki/TERA_(video_game)",
+      "date": "2011-01-01",
+      "dev": "Bluehole Studio"
+    },
+    "Devilian": {
+      "name": "Devilian",
+      "url": "https://en.wikipedia.org/wiki/Devilian",
+      "date": "2015-01-01",
+      "dev": "Bluehole Studio",
+      "files": {
+        "key": [
+          "Steam:407510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 407510"
+        ]
+      }
+    },
+    "MiniGolfKing": {
+      "name": "Mini Golf King",
+      "date": "2017-01-01",
+      "dev": "Bluehole Studio"
+    },
+    "PUBGBattlegrounds": {
+      "name": "PUBG: Battlegrounds",
+      "url": "https://en.wikipedia.org/wiki/PUBG:_Battlegrounds",
+      "date": "2017-01-01",
+      "dev": "PUBG Studios",
+      "files": {
+        "key": [
+          "Steam:578080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 578080"
+        ]
+      }
+    },
+    "PUBGMobile": {
+      "name": "PUBG Mobile",
+      "url": "https://en.wikipedia.org/wiki/PUBG_Mobile",
+      "date": "2018-01-01",
+      "dev": "LightSpeed & Quantum Studio"
+    },
+    "RoadToValorWorldWarII": {
+      "name": "Road to Valor: World War II",
+      "date": "2019-01-01",
+      "dev": "Bluehole Studio"
+    },
+    "Mistover": {
+      "name": "Mistover",
+      "url": "https://en.wikipedia.org/wiki/Mistover",
+      "date": "2019-01-01",
+      "dev": "Krafton",
+      "files": {
+        "key": [
+          "Steam:909510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 909510"
+        ]
+      }
+    },
+    "Elyon": {
+      "name": "Elyon",
+      "url": "https://en.wikipedia.org/wiki/Elyon_(video_game)",
+      "date": "2020-01-01",
+      "dev": "Bluehole Studio",
+      "files": {
+        "key": [
+          "Steam:1674470",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1674470"
+        ]
+      }
+    },
+    "BattlegroundsMobileIndia": {
+      "name": "Battlegrounds Mobile India",
+      "url": "https://en.wikipedia.org/wiki/Battlegrounds_Mobile_India",
+      "date": "2021-01-01",
+      "dev": "Krafton"
+    },
+    "NewStateMobile": {
+      "name": "New State Mobile",
+      "url": "https://en.wikipedia.org/wiki/New_State_Mobile",
+      "date": "2021-01-01",
+      "dev": "PUBG Studios"
+    },
+    "ThunderTierOne": {
+      "name": "Thunder Tier One",
+      "date": "2021-01-01",
+      "dev": "Krafton",
+      "files": {
+        "key": [
+          "Steam:377300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 377300"
+        ]
+      }
+    },
+    "RoninTheLastSamurai": {
+      "name": "Ronin: The Last Samurai",
+      "date": "2021-01-01",
+      "dev": "Dreamotion Inc."
+    },
+    "TheCallistoProtocol": {
+      "name": "The Callisto Protocol",
+      "url": "https://en.wikipedia.org/wiki/The_Callisto_Protocol",
+      "date": "2022-01-01",
+      "dev": "Striking Distance Studios",
+      "files": {
+        "key": [
+          "Steam:1544020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1544020"
+        ]
+      }
+    },
+    "RoadToValorEmpires": {
+      "name": "Road to Valor: Empires",
+      "date": "2022-01-01",
+      "dev": "Dreamotion Inc."
+    },
+    "DefenseDerby": {
+      "name": "Defense Derby",
+      "date": "2023-01-01",
+      "dev": "Rising Wings"
+    },
+    "KillTheCrows": {
+      "name": "Kill The Crows",
+      "date": "2023-01-01",
+      "dev": "5minlab",
+      "files": {
+        "key": [
+          "Steam:2441270",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2441270"
+        ]
+      }
+    },
+    "GarudaSaga": {
+      "name": "Garuda Saga",
+      "date": "2024-01-01",
+      "dev": "Alchemist Games Inc."
+    },
+    "BulletEchoIndia": {
+      "name": "Bullet Echo India",
+      "date": "2024-01-01",
+      "dev": "ZeptoLab"
+    },
+    "Moonbreaker": {
+      "name": "Moonbreaker",
+      "url": "https://en.wikipedia.org/wiki/Moonbreaker",
+      "date": "2024-01-01",
+      "dev": "Unknown Worlds Entertainment",
+      "files": {
+        "key": [
+          "Steam:845890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 845890"
+        ]
+      }
+    },
+    "REDACTED": {
+      "name": "[REDACTED]",
+      "date": "2024-01-01",
+      "dev": "Striking Distance Studios"
+    },
+    "UncoverTheSmokingGun": {
+      "name": "Uncover the Smoking Gun",
+      "date": "2024-01-01",
+      "dev": "ReLU Games",
+      "files": {
+        "key": [
+          "Steam:2492290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2492290"
+        ]
+      }
+    },
+    "MagicalMicDuelSenpaiHearMySpell": {
+      "name": "Magical Mic Duel: Senpai, Hear My Spell",
+      "date": "2024-01-01",
+      "dev": "ReLU Games",
+      "files": {
+        "key": [
+          "Steam:2696400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2696400"
+        ]
+      }
+    },
+    "CookieRunIndia": {
+      "name": "Cookie Run India",
+      "url": "https://en.wikipedia.org/wiki/Cookie_Run",
+      "date": "2024-01-01",
+      "dev": "Devsisters"
+    },
+    "DarkAndDarkerMobile": {
+      "name": "Dark and Darker Mobile",
+      "url": "https://en.wikipedia.org/wiki/Dark_and_Darker_Mobile",
+      "date": "2025-01-01",
+      "dev": "Bluehole"
+    },
+    "CommanderQuest": {
+      "name": "Commander Quest",
+      "date": "2025-01-01",
+      "dev": "Flyway Games",
+      "files": {
+        "key": [
+          "Steam:2697930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2697930"
+        ]
+      }
+    },
+    "PrivateMilitaryManagerTacticalAutoBattler": {
+      "name": "Private Military Manager: Tactical Auto Battler",
+      "date": "2025-01-01",
+      "dev": "5minlab",
+      "files": {
+        "key": [
+          "Steam:2564320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2564320"
+        ]
+      }
+    },
+    "PizzaBandit": {
+      "name": "Pizza Bandit",
+      "date": "2025-01-01",
+      "dev": "JOFSOFT",
+      "files": {
+        "key": [
+          "Steam:2475010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2475010"
+        ]
+      }
+    },
+    "inZOI": {
+      "name": "inZOI",
+      "url": "https://en.wikipedia.org/wiki/inZOI",
+      "date": "2025-01-01",
+      "dev": "inZOI Studio",
+      "files": {
+        "key": [
+          "Steam:2456740",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2456740"
+        ]
+      }
+    },
+    "PUBGBlindspot": {
+      "name": "PUBG: Blindspot",
+      "date": "2026-01-01",
+      "dev": "ARC Team, PUBG Studios",
+      "files": {
+        "key": [
+          "Steam:3143710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3143710"
+        ]
+      }
+    },
+    "AscendToZERO": {
+      "name": "Ascend to ZERO",
+      "date": "2026-01-01",
+      "dev": "Flyway Games",
+      "files": {
+        "key": [
+          "Steam:2697940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2697940"
+        ]
+      }
+    },
+    "WPCAWorldPhaseboundControlAuthority": {
+      "name": "WPCA: World Phasebound Control Authority",
+      "dev": "5minlab",
+      "files": {
+        "key": [
+          "Steam:4455810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4455810"
+        ]
+      }
+    },
+    "ScavengerTOM": {
+      "name": "Scavenger T.O.M",
+      "dev": "ReLU Games",
+      "files": {
+        "key": [
+          "Steam:2801940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2801940"
+        ]
+      }
+    },
+    "ProjectZETA": {
+      "name": "Project ZETA",
+      "dev": "Nirvanana",
+      "files": {
+        "key": [
+          "Steam:2778110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2778110"
+        ]
+      }
+    },
+    "PUBGDEDNET": {
+      "name": "PUBG: DED.NET",
+      "dev": "PUBG Madison, PUBG Studios",
+      "files": {
+        "key": [
+          "Steam:2726580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2726580"
+        ]
+      }
+    },
+    "NoLaw": {
+      "name": "No Law",
+      "dev": "Neon Giant",
+      "files": {
+        "key": [
+          "Steam:2161710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2161710"
+        ]
+      }
+    },
+    "ProjectWindless": {
+      "name": "Project Windless",
+      "url": "https://en.wikipedia.org/wiki/The_Bird_that_Drinks_Tears",
+      "dev": "Krafton Montreal Studio"
+    },
+    "AgeTwisters": {
+      "name": "Age Twisters",
+      "dev": "Piccolo Studio",
+      "files": {
+        "key": [
+          "Steam:2643540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2643540"
+        ]
+      }
+    },
+    "TARAETheUnbound": {
+      "name": "TARAE: The Unbound",
+      "dev": "Boundary",
+      "files": {
+        "key": [
+          "Steam:4604540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4604540"
+        ]
+      }
+    },
+    "RivalsHoverLeague": {
+      "name": "Rivals Hover League",
+      "dev": "EF Games",
+      "files": {
+        "key": [
+          "Steam:3251280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3251280"
+        ]
+      }
+    }
+  }
+}

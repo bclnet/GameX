@@ -1,0 +1,102 @@
+﻿{
+  "id": "Embracer+EidosMontreal",
+  "name": "Eidos-Montréal",
+  "studio": "Eidos-Montréal",
+  "description": "Eidos-Montréal games from the Wikipedia developed list. Crystal Dynamics games stay on Embracer+Crystal. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2007-11-26",
+      "event": "Founded by Stéphane D'Astous under Eidos Interactive"
+    },
+    {
+      "date": "2009",
+      "event": "Becomes part of Square Enix"
+    },
+    {
+      "date": "2022-08-26",
+      "event": "Embracer completes the acquisition of Eidos-Montréal. The sale is accepted. The games stay Embracer+EidosMontreal"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Eidos-Montr%C3%A9al",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Embracer.EidosMontrealArchive, GameX.Embracer"
+    },
+    "DEHR": {
+      "name": "Deus Ex: Human Revolution",
+      "url": "https://en.wikipedia.org/wiki/Deus_Ex:_Human_Revolution",
+      "date": "2011-01-01"
+    },
+    "Thief": {
+      "name": "Thief",
+      "url": "https://en.wikipedia.org/wiki/Thief_(2014_video_game)",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:239160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 239160"
+        ]
+      }
+    },
+    "DEMD": {
+      "name": "Deus Ex: Mankind Divided",
+      "url": "https://en.wikipedia.org/wiki/Deus_Ex:_Mankind_Divided",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:337000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 337000",
+          "Gog:1296690054",
+          "WinReg:GOG.com/Games/1296690054"
+        ]
+      }
+    },
+    "MGoTG": {
+      "name": "Marvel's Guardians of the Galaxy",
+      "url": "https://en.wikipedia.org/wiki/Marvel's_Guardians_of_the_Galaxy",
+      "date": "2021-01-01",
+      "files": {
+        "key": [
+          "Steam:1088850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1088850"
+        ]
+      }
+    },
+    "ST": {
+      "name": "Stage Tour",
+      "url": "https://en.wikipedia.org/wiki/Stage_Tour",
+      "date": "2026-01-01",
+      "dev": "RedOctane Games and Third Kind Games",
+      "files": {
+        "key": [
+          "Steam:4452700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4452700"
+        ]
+      }
+    },
+    "Fable": {
+      "name": "Fable",
+      "url": "https://en.wikipedia.org/wiki/Fable_(2026_video_game)",
+      "date": "2027-01-01",
+      "dev": "Playground Games",
+      "files": {
+        "key": [
+          "Steam:2769570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2769570"
+        ]
+      }
+    },
+    "Grounded2": {
+      "name": "Grounded 2",
+      "url": "https://en.wikipedia.org/wiki/Grounded_2",
+      "date": "2027-01-01",
+      "dev": "Obsidian Entertainment",
+      "files": {
+        "key": [
+          "Steam:2661300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2661300"
+        ]
+      }
+    }
+  }
+}

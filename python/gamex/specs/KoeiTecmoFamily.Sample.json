@@ -1,0 +1,1990 @@
+﻿{
+  "Pleiads": {
+    "name": "Pleiads",
+    "files": []
+  },
+  "NightLife": {
+    "name": "Night Life",
+    "files": []
+  },
+  "Swimmer": {
+    "name": "Swimmer",
+    "files": []
+  },
+  "DanchiZumaNoYuuwaku": {
+    "name": "Danchi Zuma no Yuuwaku",
+    "files": []
+  },
+  "NobunagaNoYabo": {
+    "name": "Nobunaga no Yabō",
+    "files": []
+  },
+  "Guzzler": {
+    "name": "Guzzler",
+    "files": []
+  },
+  "Senjyo": {
+    "name": "Senjyo",
+    "files": []
+  },
+  "BombJack": {
+    "name": "Bomb Jack",
+    "files": []
+  },
+  "StarForce": {
+    "name": "Star Force",
+    "files": []
+  },
+  "AokiOkamiToShirokiMejika": {
+    "name": "Aoki Ōkami to Shiroki Mejika",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdoms": {
+    "name": "Romance of the Three Kingdoms",
+    "files": []
+  },
+  "GridironFight": {
+    "name": "Gridiron Fight",
+    "files": []
+  },
+  "LovelyCards": {
+    "name": "Lovely Cards",
+    "files": []
+  },
+  "PinballAction": {
+    "name": "Pinball Action",
+    "files": []
+  },
+  "TehkanWorldCup": {
+    "name": "Tehkan World Cup",
+    "files": []
+  },
+  "NobunagasAmbition": {
+    "name": "Nobunaga's Ambition",
+    "files": []
+  },
+  "BombJackII": {
+    "name": "Bomb Jack II",
+    "files": []
+  },
+  "Rygar": {
+    "name": "Rygar",
+    "files": []
+  },
+  "SolomonsKey": {
+    "name": "Solomon's Key",
+    "files": []
+  },
+  "SuperStarForceJikurekiNoHimitsu": {
+    "name": "Super Star Force: Jikūreki no Himitsu",
+    "files": []
+  },
+  "TeedOff": {
+    "name": "Tee'd Off",
+    "files": []
+  },
+  "GenghisKhan": {
+    "name": "Genghis Khan",
+    "files": []
+  },
+  "GeminiWing": {
+    "name": "Gemini Wing",
+    "files": []
+  },
+  "MightyBombJack": {
+    "name": "Mighty Bomb Jack",
+    "files": []
+  },
+  "TecmoBowl": {
+    "name": "Tecmo Bowl",
+    "files": []
+  },
+  "TsuppariOzumo": {
+    "name": "Tsuppari Ōzumō",
+    "files": []
+  },
+  "IshinNoArashi": {
+    "name": "Ishin no Arashi",
+    "files": []
+  },
+  "NobunagasAmbitionII": {
+    "name": "Nobunaga's Ambition II",
+    "files": []
+  },
+  "BackFire": {
+    "name": "Back Fire",
+    "files": []
+  },
+  "CaptainTsubasa": {
+    "name": "Captain Tsubasa",
+    "files": []
+  },
+  "NinjaGaiden": {
+    "name": "Ninja Gaiden",
+    "files": []
+  },
+  "SilkWorm": {
+    "name": "Silk Worm",
+    "files": []
+  },
+  "TecmoCupSoccerGame": {
+    "name": "Tecmo Cup Soccer Game",
+    "files": []
+  },
+  "BanditKingsOfAncientChina": {
+    "name": "Bandit Kings of Ancient China",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsII": {
+    "name": "Romance of the Three Kingdoms II",
+    "files": []
+  },
+  "AllGirlWrestlingUltimateAngels": {
+    "name": "All Girl Wrestling: Ultimate Angels",
+    "files": []
+  },
+  "BadNewsBaseball": {
+    "name": "Bad News Baseball",
+    "files": []
+  },
+  "NinjaGaiden1989": {
+    "name": "Ninja Gaiden",
+    "files": []
+  },
+  "TecmoBaseball": {
+    "name": "Tecmo Baseball",
+    "files": []
+  },
+  "TecmoKnight": {
+    "name": "Tecmo Knight",
+    "files": []
+  },
+  "TecmoWorldCup90": {
+    "name": "Tecmo World Cup '90",
+    "files": []
+  },
+  "TecmoWorldWrestling": {
+    "name": "Tecmo World Wrestling",
+    "files": []
+  },
+  "NobunagasAmbitionLordOfDarkness": {
+    "name": "Nobunaga's Ambition: Lord of Darkness",
+    "files": []
+  },
+  "TopManagement": {
+    "name": "Top Management",
+    "files": []
+  },
+  "CaptainTsubasa2": {
+    "name": "Captain Tsubasa 2",
+    "files": []
+  },
+  "HeadOn": {
+    "name": "Head On",
+    "files": []
+  },
+  "NinjaGaidenIITheDarkSwordOfChaos": {
+    "name": "Ninja Gaiden II: The Dark Sword of Chaos",
+    "files": []
+  },
+  "TecmoWorldCupSoccer": {
+    "name": "Tecmo World Cup Soccer",
+    "files": []
+  },
+  "Gemfire": {
+    "name": "Gemfire",
+    "files": []
+  },
+  "InindoWayOfTheNinja": {
+    "name": "Inindo: Way of the Ninja",
+    "files": []
+  },
+  "Lempereur": {
+    "name": "L'Empereur",
+    "files": []
+  },
+  "UnchartedWaters": {
+    "name": "Uncharted Waters",
+    "files": []
+  },
+  "NinjaGaidenIIITheAncientShipOfDoom": {
+    "name": "Ninja Gaiden III: The Ancient Ship of Doom",
+    "files": []
+  },
+  "NinjaGaidenShadow": {
+    "name": "Ninja Gaiden Shadow",
+    "files": []
+  },
+  "RadiaSenkiReimeihen": {
+    "name": "Radia Senki: Reimeihen",
+    "files": []
+  },
+  "SolomonsClub": {
+    "name": "Solomon's Club",
+    "files": []
+  },
+  "StratoFighter": {
+    "name": "Strato Fighter",
+    "files": []
+  },
+  "SuperPinballAction": {
+    "name": "Super Pinball Action",
+    "files": []
+  },
+  "SuperSangokushi2": {
+    "name": "Super Sangokushi 2",
+    "files": []
+  },
+  "TecmoSuperBowl": {
+    "name": "Tecmo Super Bowl",
+    "files": []
+  },
+  "Aerobiz": {
+    "name": "Aerobiz",
+    "files": []
+  },
+  "GenghisKhanIIClanOfTheGrayWolf": {
+    "name": "Genghis Khan II: Clan of the Gray Wolf",
+    "files": []
+  },
+  "NobunagaNoYaboHaoden": {
+    "name": "Nobunaga no Yabō: Haōden",
+    "files": []
+  },
+  "PTOPacificTheaterOfOperations": {
+    "name": "P.T.O.: Pacific Theater of Operations",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsIIIDragonOfDestiny": {
+    "name": "Romance of the Three Kingdoms III: Dragon of Destiny",
+    "files": []
+  },
+  "TaikoRisshiden": {
+    "name": "Taikō Risshiden",
+    "files": []
+  },
+  "CaptainTsubasa3KouteiNoChousen": {
+    "name": "Captain Tsubasa 3: Koutei no Chousen",
+    "files": []
+  },
+  "FinalStarForce": {
+    "name": "Final Star Force",
+    "files": []
+  },
+  "QuizKokology": {
+    "name": "Quiz Kokology",
+    "files": []
+  },
+  "Riot": {
+    "name": "Riot",
+    "files": []
+  },
+  "TecmoNBABasketball": {
+    "name": "Tecmo NBA Basketball",
+    "files": []
+  },
+  "TecmoSuperNBABasketball": {
+    "name": "Tecmo Super NBA Basketball",
+    "files": []
+  },
+  "TecmoWorldCup92": {
+    "name": "Tecmo World Cup '92",
+    "files": []
+  },
+  "AerobizSupersonic": {
+    "name": "Aerobiz Supersonic",
+    "files": []
+  },
+  "KamigamiNoDaichiKojikiGaiden": {
+    "name": "Kamigami no Daichi Kojiki Gaiden",
+    "files": []
+  },
+  "LeadingCompany": {
+    "name": "Leading Company",
+    "files": []
+  },
+  "OperationEuropePathToVictory": {
+    "name": "Operation Europe: Path to Victory",
+    "files": []
+  },
+  "RiseOfThePhoenix": {
+    "name": "Rise of the Phoenix",
+    "files": []
+  },
+  "TamashiiNoMonDanteNoShinkyokuYori": {
+    "name": "Tamashii no Mon: Dante no Shinkyoku yori",
+    "files": []
+  },
+  "WinningPost": {
+    "name": "Winning Post",
+    "files": []
+  },
+  "CaptainTsubasa4ProNoRivalTachi": {
+    "name": "Captain Tsubasa 4: Pro no Rival Tachi",
+    "files": []
+  },
+  "QuizKokology2": {
+    "name": "Quiz Kokology 2",
+    "files": []
+  },
+  "SolomonsKey2": {
+    "name": "Solomon's Key 2",
+    "files": []
+  },
+  "TecmosSecretOfTheStars": {
+    "name": "Tecmo's Secret of the Stars",
+    "files": []
+  },
+  "TsuppariOzumoRisshinShusseHen": {
+    "name": "Tsuppari Ōzumō: Risshin Shusse Hen",
+    "files": []
+  },
+  "Angelique": {
+    "name": "Angelique",
+    "files": []
+  },
+  "Brandish": {
+    "name": "Brandish",
+    "files": []
+  },
+  "LibertyOrDeath": {
+    "name": "Liberty or Death",
+    "files": []
+  },
+  "NobunagaNoYaboTenshoki": {
+    "name": "Nobunaga no Yabō: Tenshōki",
+    "files": []
+  },
+  "Progenitor": {
+    "name": "Progenitor",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsIVWallOfFire": {
+    "name": "Romance of the Three Kingdoms IV: Wall of Fire",
+    "files": []
+  },
+  "StopThatRoach": {
+    "name": "Stop That Roach!",
+    "files": []
+  },
+  "TopManagementII": {
+    "name": "Top Management II",
+    "files": []
+  },
+  "UnchartedWatersNewHorizons": {
+    "name": "Uncharted Waters: New Horizons",
+    "files": []
+  },
+  "CaptainTsubasa1994": {
+    "name": "Captain Tsubasa",
+    "files": []
+  },
+  "CaptainTsubasa5HashaNoShogoCampione": {
+    "name": "Captain Tsubasa 5: Hasha no Shogo Campione",
+    "files": []
+  },
+  "EightForces": {
+    "name": "Eight Forces",
+    "files": []
+  },
+  "SuperSangokushi": {
+    "name": "Super Sangokushi",
+    "files": []
+  },
+  "TecmoSuperBaseball": {
+    "name": "Tecmo Super Baseball",
+    "files": []
+  },
+  "TecmoSuperBowlIISpecialEdition": {
+    "name": "Tecmo Super Bowl II: Special Edition",
+    "files": []
+  },
+  "TecmoSuperHockey": {
+    "name": "Tecmo Super Hockey",
+    "files": []
+  },
+  "TecmoWorldCup94": {
+    "name": "Tecmo World Cup '94",
+    "files": []
+  },
+  "VGoalSoccer": {
+    "name": "V Goal Soccer",
+    "files": []
+  },
+  "AngeliqueSpecial": {
+    "name": "Angelique Special",
+    "files": []
+  },
+  "CelticTalesBalorOfTheEvilEye": {
+    "name": "Celtic Tales: Balor of the Evil Eye",
+    "files": []
+  },
+  "PTOIIPacificTheaterOfOperations": {
+    "name": "P.T.O. II: Pacific Theater of Operations",
+    "files": []
+  },
+  "SangokushiEiketsuden": {
+    "name": "Sangokushi Eiketsuden",
+    "files": []
+  },
+  "WinningPost2": {
+    "name": "Winning Post 2",
+    "files": []
+  },
+  "GanbareGinkun": {
+    "name": "Ganbare Ginkun",
+    "files": []
+  },
+  "NinjaGaidenTrilogy": {
+    "name": "Ninja Gaiden Trilogy",
+    "files": []
+  },
+  "NoryokuKojoIinkai": {
+    "name": "Nōryoku Kōjō Iinkai",
+    "files": []
+  },
+  "TecmoStackers": {
+    "name": "Tecmo Stackers",
+    "files": []
+  },
+  "TecmoSuperBowlIIIFinalEdition": {
+    "name": "Tecmo Super Bowl III: Final Edition",
+    "files": []
+  },
+  "AngeliqueSpecial2": {
+    "name": "Angelique Special 2",
+    "files": []
+  },
+  "DaikoukaiJidaiIIICostaDelSol": {
+    "name": "Daikoukai Jidai III: Costa del Sol",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsV": {
+    "name": "Romance of the Three Kingdoms V",
+    "files": []
+  },
+  "SangokushiKoumeiden": {
+    "name": "Sangokushi Koumeiden",
+    "files": []
+  },
+  "TaikoRisshidenII": {
+    "name": "Taikō Risshiden II",
+    "files": []
+  },
+  "TeitokuNoKetsudanIII": {
+    "name": "Teitoku no Ketsudan III",
+    "files": []
+  },
+  "DeadOrAlive": {
+    "name": "Dead or Alive",
+    "files": []
+  },
+  "GallopRacer": {
+    "name": "Gallop Racer",
+    "files": []
+  },
+  "TecmoWorldGolf": {
+    "name": "Tecmo World Golf",
+    "files": []
+  },
+  "TecmosDeceptionInvitationToDarkness": {
+    "name": "Tecmo's Deception: Invitation to Darkness",
+    "files": []
+  },
+  "TokidenshoAngelEyes": {
+    "name": "Tōkidenshō Angel Eyes",
+    "files": []
+  },
+  "VGoalSoccer96": {
+    "name": "V-Goal Soccer '96",
+    "files": []
+  },
+  "DaikoukaiJidaiGaiden": {
+    "name": "Daikoukai Jidai Gaiden",
+    "files": []
+  },
+  "DynastyWarriors": {
+    "name": "Dynasty Warriors (1997)",
+    "files": []
+  },
+  "HeirOfZendor": {
+    "name": "Heir of Zendor",
+    "files": []
+  },
+  "MouriMotonariChikaiNoSanshi": {
+    "name": "Mouri Motonari: Chikai no Sanshi",
+    "files": []
+  },
+  "NobunagaNoYaboShoseiroku": {
+    "name": "Nobunaga no Yabō: Shōseiroku",
+    "files": []
+  },
+  "SoulMaster": {
+    "name": "Soul Master",
+    "files": []
+  },
+  "WinningPost3": {
+    "name": "Winning Post 3",
+    "files": []
+  },
+  "GallopRacer2": {
+    "name": "Gallop Racer 2",
+    "files": []
+  },
+  "JLeagueGoGoGoal": {
+    "name": "J League Go Go Goal!",
+    "files": []
+  },
+  "MonsterRancher": {
+    "name": "Monster Rancher",
+    "files": []
+  },
+  "AngeliqueDuet": {
+    "name": "Angelique Duet",
+    "files": []
+  },
+  "AngeliqueTenkuNoRequiem": {
+    "name": "Angelique Tenkū no Requiem",
+    "files": []
+  },
+  "Destrega": {
+    "name": "Destrega",
+    "files": []
+  },
+  "GenghisKhanAokiOokamiToShirokiMejikaIV": {
+    "name": "Genghis Khan: Aoki Ookami to Shiroki Mejika IV",
+    "files": []
+  },
+  "IshinNoArashiBakumatsuShishiden": {
+    "name": "Ishin no Arashi: Bakumatsu Shishiden",
+    "files": []
+  },
+  "NobunagaNoYaboInternet": {
+    "name": "Nobunaga no Yabō Internet",
+    "files": []
+  },
+  "NobunagaOdaDen": {
+    "name": "Nobunaga Oda Den",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsVIAwakeningOfTheDragon": {
+    "name": "Romance of the Three Kingdoms VI: Awakening of the Dragon",
+    "files": []
+  },
+  "SangokushiSousouden": {
+    "name": "Sangokushi Sousouden",
+    "files": []
+  },
+  "SoldnerschildSpecial": {
+    "name": "Söldnerschild Special",
+    "files": []
+  },
+  "KageroDeceptionII": {
+    "name": "Kagero: Deception II",
+    "files": []
+  },
+  "TecmoWorldCup98": {
+    "name": "Tecmo World Cup '98",
+    "files": []
+  },
+  "DaikoukaiJidaiIVPortoEstado": {
+    "name": "Daikoukai Jidai IV: Porto Estado",
+    "files": []
+  },
+  "NobunagaNoYaboReppuden": {
+    "name": "Nobunaga no Yabō: Reppūden",
+    "files": []
+  },
+  "SangokushiInternet": {
+    "name": "Sangokushi Internet",
+    "files": []
+  },
+  "TaikoRisshidenIII": {
+    "name": "Taikō Risshiden III",
+    "files": []
+  },
+  "WinbackCovertOperations": {
+    "name": "WinBack: Covert Operations",
+    "files": []
+  },
+  "WinningPost4": {
+    "name": "Winning Post 4",
+    "files": []
+  },
+  "ZillOll": {
+    "name": "Zill O'll",
+    "files": []
+  },
+  "DeadOrAlive2": {
+    "name": "Dead or Alive 2",
+    "files": []
+  },
+  "DeceptionIIIDarkDelusion": {
+    "name": "Deception III: Dark Delusion",
+    "files": []
+  },
+  "GallopRacer3": {
+    "name": "Gallop Racer 3",
+    "files": []
+  },
+  "MonsterRancher2": {
+    "name": "Monster Rancher 2",
+    "files": []
+  },
+  "AngeliqueTrois": {
+    "name": "Angelique Trois",
+    "files": []
+  },
+  "DynastyWarriors2": {
+    "name": "Dynasty Warriors 2",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDe": {
+    "name": "Harukanaru Toki no Naka de",
+    "files": []
+  },
+  "Kessen": {
+    "name": "Kessen",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsVII": {
+    "name": "Romance of the Three Kingdoms VII",
+    "files": []
+  },
+  "GallopRacer2000": {
+    "name": "Gallop Racer 2000",
+    "files": []
+  },
+  "MonsterRancherExplorer": {
+    "name": "Monster Rancher Explorer",
+    "files": []
+  },
+  "MonsterRancherHopABout": {
+    "name": "Monster Rancher Hop-A-Bout",
+    "files": []
+  },
+  "TecmoWorldCupMillennium": {
+    "name": "Tecmo World Cup Millennium",
+    "files": []
+  },
+  "Unison": {
+    "name": "UNiSON",
+    "files": []
+  },
+  "DynastyWarriors3": {
+    "name": "Dynasty Warriors 3",
+    "files": []
+  },
+  "G1Jockey": {
+    "name": "G1 Jockey",
+    "files": []
+  },
+  "G1Jockey2": {
+    "name": "G1 Jockey 2",
+    "files": []
+  },
+  "GitarooMan": {
+    "name": "Gitaroo Man",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDe2": {
+    "name": "Harukanaru Toki no Naka de 2",
+    "files": []
+  },
+  "HerminaAndCulusAtelierLilieAnotherStory": {
+    "name": "Hermina and Culus: Atelier Lilie Another Story",
+    "files": []
+  },
+  "KessenII": {
+    "name": "Kessen II",
+    "files": []
+  },
+  "NobunagaNoYaboRanseiki": {
+    "name": "Nobunaga no Yabō: Ranseiki",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsVIII": {
+    "name": "Romance of the Three Kingdoms VIII",
+    "files": []
+  },
+  "TaikoRisshidenIV": {
+    "name": "Taikō Risshiden IV",
+    "files": []
+  },
+  "WinningPost5": {
+    "name": "Winning Post 5",
+    "files": []
+  },
+  "YanyaCaballistaCitySkater": {
+    "name": "Yanya Caballista: City Skater",
+    "files": []
+  },
+  "DeadOrAlive3": {
+    "name": "Dead or Alive 3",
+    "files": []
+  },
+  "FatalFrame": {
+    "name": "Fatal Frame",
+    "files": []
+  },
+  "GallopRacer2001": {
+    "name": "Gallop Racer 2001",
+    "files": []
+  },
+  "MonsterRancher3": {
+    "name": "Monster Rancher 3",
+    "files": []
+  },
+  "MonsterRancherAdvance": {
+    "name": "Monster Rancher Advance",
+    "files": []
+  },
+  "CrimsonSea": {
+    "name": "Crimson Sea",
+    "files": []
+  },
+  "DynastyTactics": {
+    "name": "Dynasty Tactics",
+    "files": []
+  },
+  "DynastyWarriors3XtremeLegends": {
+    "name": "Dynasty Warriors 3: Xtreme Legends",
+    "files": []
+  },
+  "MysticHeroes": {
+    "name": "Mystic Heroes",
+    "files": []
+  },
+  "NobunagaNoYaboSotensoku": {
+    "name": "Nobunaga no Yabō: Sōtensoku",
+    "files": []
+  },
+  "PTOIVPacificTheaterOfOperations": {
+    "name": "P.T.O. IV: Pacific Theater of Operations",
+    "files": []
+  },
+  "SangokushiBattlefield": {
+    "name": "Sangokushi Battlefield",
+    "files": []
+  },
+  "SangokushiMobile": {
+    "name": "Sangokushi Mobile",
+    "files": []
+  },
+  "GallopRacer2003ANewBreed": {
+    "name": "Gallop Racer 2003: A New Breed",
+    "files": []
+  },
+  "MonsterRancherAdvance2": {
+    "name": "Monster Rancher Advance 2",
+    "files": []
+  },
+  "RygarTheLegendaryAdventure": {
+    "name": "Rygar: The Legendary Adventure",
+    "files": []
+  },
+  "SuperShotSoccer": {
+    "name": "Super Shot Soccer",
+    "files": []
+  },
+  "AngeliqueEtoile": {
+    "name": "Angelique étoile",
+    "files": []
+  },
+  "DynastyTactics2": {
+    "name": "Dynasty Tactics 2",
+    "files": []
+  },
+  "DynastyWarriors4": {
+    "name": "Dynasty Warriors 4",
+    "files": []
+  },
+  "DynastyWarriors4XtremeLegends": {
+    "name": "Dynasty Warriors 4: Xtreme Legends",
+    "files": []
+  },
+  "G1Jockey3": {
+    "name": "G1 Jockey 3",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDeBanjoYugi": {
+    "name": "Harukanaru Toki no Naka de Banjo Yugi",
+    "files": []
+  },
+  "KiniroNoCorda": {
+    "name": "Kin'iro no Corda",
+    "files": []
+  },
+  "NobunagaNoYaboOnline": {
+    "name": "Nobunaga no Yabō Online",
+    "files": []
+  },
+  "NobunagaNoYaboTenkaSosei": {
+    "name": "Nobunaga no Yabō: Tenka Sōsei",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsIX": {
+    "name": "Romance of the Three Kingdoms IX",
+    "files": []
+  },
+  "WinningPost6": {
+    "name": "Winning Post 6",
+    "files": []
+  },
+  "DeadOrAliveXtremeBeachVolleyball": {
+    "name": "Dead or Alive Xtreme Beach Volleyball",
+    "files": []
+  },
+  "FatalFrameIICrimsonButterfly": {
+    "name": "Fatal Frame II: Crimson Butterfly",
+    "files": []
+  },
+  "MonsterRancher4": {
+    "name": "Monster Rancher 4",
+    "files": []
+  },
+  "RasshouPachisloSengen": {
+    "name": "Rasshou! Pachislo Sengen",
+    "files": []
+  },
+  "AtelierIrisEternalMana": {
+    "name": "Atelier Iris: Eternal Mana",
+    "files": []
+  },
+  "CrimsonSea2": {
+    "name": "Crimson Sea 2",
+    "files": []
+  },
+  "DynastyWarriors2004": {
+    "name": "Dynasty Warriors (2004)",
+    "files": []
+  },
+  "DynastyWarriors4Empires": {
+    "name": "Dynasty Warriors 4: Empires",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDe3": {
+    "name": "Harukanaru Toki no Naka de 3",
+    "files": []
+  },
+  "KessenIII": {
+    "name": "Kessen III",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsX": {
+    "name": "Romance of the Three Kingdoms X",
+    "files": []
+  },
+  "SamuraiWarriors": {
+    "name": "Samurai Warriors",
+    "files": []
+  },
+  "SamuraiWarriorsXtremeLegends": {
+    "name": "Samurai Warriors: Xtreme Legends",
+    "files": []
+  },
+  "SangokushiMobile2": {
+    "name": "Sangokushi Mobile 2",
+    "files": []
+  },
+  "TaikoRisshidenV": {
+    "name": "Taikō Risshiden V",
+    "files": []
+  },
+  "DeadOrAliveUltimate": {
+    "name": "Dead or Alive Ultimate",
+    "files": []
+  },
+  "FatalFrameIICrimsonButterflyDirectorsCut": {
+    "name": "Fatal Frame II: Crimson Butterfly - Director's Cut",
+    "files": []
+  },
+  "GallopRacer2004": {
+    "name": "Gallop Racer 2004",
+    "files": []
+  },
+  "MonsterRancherPOP": {
+    "name": "Monster Rancher POP",
+    "files": []
+  },
+  "MonsterRancherPOP2": {
+    "name": "Monster Rancher POP 2",
+    "files": []
+  },
+  "NinjaGaiden2004": {
+    "name": "Ninja Gaiden (2004)",
+    "files": []
+  },
+  "NinjaGaidenEpisode1Destiny": {
+    "name": "Ninja Gaiden Episode 1: Destiny",
+    "files": []
+  },
+  "NinjaGaidenHurricanePackVolumeI": {
+    "name": "Ninja Gaiden Hurricane Pack: Volume I",
+    "files": []
+  },
+  "NinjaGaidenHurricanePackVol2": {
+    "name": "Ninja Gaiden: Hurricane Pack Vol. 2",
+    "files": []
+  },
+  "RasshouPachisloSengen2Dekadan": {
+    "name": "Rasshou! Pachislo Sengen 2: Dekadan",
+    "files": []
+  },
+  "RealAnotherEdition": {
+    "name": "Real: Another Edition",
+    "files": []
+  },
+  "RightBrainGame": {
+    "name": "Right Brain Game",
+    "files": []
+  },
+  "TecmoHitParade": {
+    "name": "Tecmo Hit Parade",
+    "files": []
+  },
+  "AtelierIris2TheAzothOfDestiny": {
+    "name": "Atelier Iris 2: The Azoth of Destiny",
+    "files": []
+  },
+  "DynastyWarriors4Hyper": {
+    "name": "Dynasty Warriors 4 Hyper",
+    "files": []
+  },
+  "DynastyWarriors5": {
+    "name": "Dynasty Warriors 5",
+    "files": []
+  },
+  "DynastyWarriors5Special": {
+    "name": "Dynasty Warriors 5 Special",
+    "files": []
+  },
+  "DynastyWarriors5XtremeLegends": {
+    "name": "Dynasty Warriors 5: Xtreme Legends",
+    "files": []
+  },
+  "DynastyWarriorsAdvance": {
+    "name": "Dynasty Warriors Advance",
+    "files": []
+  },
+  "G1Jockey4": {
+    "name": "G1 Jockey 4",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDe3Izayoiki": {
+    "name": "Harukanaru Toki no Naka de 3 izayoiki",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDeHachiyosho": {
+    "name": "Harukanaru Toki no Naka de Hachiyosho",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDeHisutori": {
+    "name": "Harukanaru Toki no Naka de Hisutori",
+    "files": []
+  },
+  "NobunagaNoYaboKakushin": {
+    "name": "Nobunaga no Yabō: Kakushin",
+    "files": []
+  },
+  "SamuraiWarriorsStateOfWar": {
+    "name": "Samurai Warriors: State of War",
+    "files": []
+  },
+  "WinningPost7": {
+    "name": "Winning Post 7",
+    "files": []
+  },
+  "ZillOllInfinite": {
+    "name": "Zill O'll ~infinite~",
+    "files": []
+  },
+  "DeadOrAlive4": {
+    "name": "Dead or Alive 4",
+    "files": []
+  },
+  "DokodemoRasshouPachisloSengen": {
+    "name": "Dokodemo Rasshou! Pachislo Sengen",
+    "files": []
+  },
+  "FatalFrameIIITheTormented": {
+    "name": "Fatal Frame III: The Tormented",
+    "files": []
+  },
+  "MonsterRancherEVO": {
+    "name": "Monster Rancher EVO",
+    "files": []
+  },
+  "NinjaGaidenBlack": {
+    "name": "Ninja Gaiden Black",
+    "files": []
+  },
+  "RasshouPachisloSengen3RioDeCarnivalJuujika600Shiki": {
+    "name": "Rasshou! Pachislo Sengen 3: Rio de Carnival, Juujika 600 Shiki",
+    "files": []
+  },
+  "TecmoClassicArcade": {
+    "name": "Tecmo Classic Arcade",
+    "files": []
+  },
+  "Tokobot": {
+    "name": "Tokobot",
+    "files": []
+  },
+  "Trapt": {
+    "name": "Trapt",
+    "files": []
+  },
+  "AtelierIris3GrandPhantasm": {
+    "name": "Atelier Iris 3: Grand Phantasm",
+    "files": []
+  },
+  "DynastyWarriors5Empires": {
+    "name": "Dynasty Warriors 5: Empires",
+    "files": []
+  },
+  "DynastyWarriorsMahjong": {
+    "name": "Dynasty Warriors Mahjong",
+    "files": []
+  },
+  "DynastyWarriorsOnline": {
+    "name": "Dynasty Warriors Online",
+    "files": []
+  },
+  "DynastyWarriorsVol2": {
+    "name": "Dynasty Warriors Vol. 2",
+    "files": []
+  },
+  "GitarooManLives": {
+    "name": "Gitaroo Man Lives!",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDe3UnmeiNoRabirinsu": {
+    "name": "Harukanaru Toki no Naka de 3 unmei no rabirinsu",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDeMaihitoyo": {
+    "name": "Harukanaru Toki no Naka de Maihitoyo",
+    "files": []
+  },
+  "NavalOpsWarshipGunner2": {
+    "name": "Naval Ops: Warship Gunner 2",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsXI": {
+    "name": "Romance of the Three Kingdoms XI",
+    "files": []
+  },
+  "SamuraiWarriors2": {
+    "name": "Samurai Warriors 2",
+    "files": []
+  },
+  "SamuraiWarriors2Empires": {
+    "name": "Samurai Warriors 2: Empires",
+    "files": []
+  },
+  "SangokushiMobile3": {
+    "name": "Sangokushi Mobile 3",
+    "files": []
+  },
+  "DeadOrAliveXtreme2": {
+    "name": "Dead or Alive Xtreme 2",
+    "files": []
+  },
+  "GallopRacer2006": {
+    "name": "Gallop Racer 2006",
+    "files": []
+  },
+  "RasshouPachisloSengen4ShinMoguMoguFuurinkasanRioDeCarnival": {
+    "name": "Rasshou! Pachislo Sengen 4: Shin Mogu Mogu Fuurinkasan Rio de Carnival",
+    "files": []
+  },
+  "SuperSwingGolf": {
+    "name": "Super Swing Golf",
+    "files": []
+  },
+  "TecmoSportsBakuretsuKing": {
+    "name": "Tecmo Sports: Bakuretsu King",
+    "files": []
+  },
+  "TokobotPlusMysteriesOfTheKarakuri": {
+    "name": "Tokobot Plus: Mysteries of the Karakuri",
+    "files": []
+  },
+  "BladestormTheHundredYearsWar": {
+    "name": "Bladestorm: The Hundred Years' War",
+    "files": []
+  },
+  "DynastyWarriors6": {
+    "name": "Dynasty Warriors 6",
+    "files": []
+  },
+  "DynastyWarriorsDSFightersBattle": {
+    "name": "Dynasty Warriors DS: Fighter's Battle",
+    "files": []
+  },
+  "DynastyWarriorsGundam": {
+    "name": "Dynasty Warriors: Gundam",
+    "files": []
+  },
+  "FatalInertia": {
+    "name": "Fatal Inertia",
+    "files": []
+  },
+  "G1Jockey42007": {
+    "name": "G1 Jockey 4 2007",
+    "files": []
+  },
+  "KiniroNoCorda2": {
+    "name": "Kin'iro no Corda 2",
+    "files": []
+  },
+  "KiniroNoCorda2Encore": {
+    "name": "Kin'iro no Corda 2 encore",
+    "files": []
+  },
+  "SamuraiWarriorsKatana": {
+    "name": "Samurai Warriors: Katana",
+    "files": []
+  },
+  "SamuraiWarriors2XtremeLegends": {
+    "name": "Samurai Warriors 2: Xtreme Legends",
+    "files": []
+  },
+  "WarriorsOrochi": {
+    "name": "Warriors Orochi",
+    "files": []
+  },
+  "WinningPost7Maximum2007": {
+    "name": "Winning Post 7 Maximum 2007",
+    "files": []
+  },
+  "NinjaGaidenSigma": {
+    "name": "Ninja Gaiden Sigma",
+    "files": []
+  },
+  "RakushouPachiSlotSengen5RioParadise": {
+    "name": "Rakushou! Pachi-Slot Sengen 5: Rio Paradise",
+    "files": []
+  },
+  "RakushouPachiSlotSengen6Rio2CruisingVanadis": {
+    "name": "Rakushou! Pachi-Slot Sengen 6: Rio 2 Cruising Vanadis",
+    "files": []
+  },
+  "SuperSwingGolfSeason2": {
+    "name": "Super Swing Golf: Season 2",
+    "files": []
+  },
+  "AtelierLiseTheAlchemistOfOrde": {
+    "name": "Atelier Lise: The Alchemist of Orde",
+    "files": []
+  },
+  "DynastyWarriors6Special": {
+    "name": "Dynasty Warriors 6 Special",
+    "files": []
+  },
+  "DynastyWarriorsGundam2": {
+    "name": "Dynasty Warriors: Gundam 2",
+    "files": []
+  },
+  "DynastyWarriorsGundamSpecial": {
+    "name": "Dynasty Warriors: Gundam Special",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDe4": {
+    "name": "Harukanaru Toki no Naka de 4",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDeYumeNoUkihashi": {
+    "name": "Harukanaru Toki no Naka de Yume no Ukihashi",
+    "files": []
+  },
+  "MobileShinSangokumuso": {
+    "name": "Mobile Shin Sangokumusō",
+    "files": []
+  },
+  "NeoAngeliqueAbyss": {
+    "name": "Neo Angelique ~Abyss~",
+    "files": []
+  },
+  "PopCutieStreetFashionSimulation": {
+    "name": "Pop Cutie! Street Fashion Simulation",
+    "files": []
+  },
+  "PreyTheStars": {
+    "name": "Prey the Stars",
+    "files": []
+  },
+  "SaihaiNoYukue": {
+    "name": "Saihai no Yukue",
+    "files": []
+  },
+  "SangokushiMobile4": {
+    "name": "Sangokushi Mobile 4",
+    "files": []
+  },
+  "SangokushiOnline": {
+    "name": "Sangokushi Online",
+    "files": []
+  },
+  "WarriorsOrochi2": {
+    "name": "Warriors Orochi 2",
+    "files": []
+  },
+  "WinningPost7Maximum2008": {
+    "name": "Winning Post 7 Maximum 2008",
+    "files": []
+  },
+  "DeadOrAliveOnline": {
+    "name": "Dead or Alive Online",
+    "files": []
+  },
+  "FatalFrameMaskOfTheLunarEclipse": {
+    "name": "Fatal Frame: Mask of the Lunar Eclipse",
+    "files": []
+  },
+  "NinjaGaidenII": {
+    "name": "Ninja Gaiden II (2008)",
+    "files": []
+  },
+  "NinjaGaidenDragonSword": {
+    "name": "Ninja Gaiden Dragon Sword",
+    "files": []
+  },
+  "OyakuDeAsoberuDSEhonUkkariPenelope": {
+    "name": "Oyaku de Asoberu DS Ehon: Ukkari Penelope",
+    "files": []
+  },
+  "RygarTheBattleOfArgus": {
+    "name": "Rygar: The Battle of Argus",
+    "files": []
+  },
+  "DynastyWarriors6Empires": {
+    "name": "Dynasty Warriors 6: Empires",
+    "files": []
+  },
+  "DynastyWarriorsStrikeforce": {
+    "name": "Dynasty Warriors: Strikeforce",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDeYumeNoUkihashiSpecial": {
+    "name": "Harukanaru Toki no Naka de Yume no Ukihashi Special",
+    "files": []
+  },
+  "KiniroNoCorda2F": {
+    "name": "Kin'iro no Corda 2 f",
+    "files": []
+  },
+  "KiniroNoCorda2FEncore": {
+    "name": "Kin'iro no Corda 2 f encore",
+    "files": []
+  },
+  "LoveSummit": {
+    "name": "LoveφSummit",
+    "files": []
+  },
+  "MonsterRacers": {
+    "name": "Monster Racers",
+    "files": []
+  },
+  "MusouOrochiZ": {
+    "name": "Musou Orochi Z",
+    "files": []
+  },
+  "NobunagaNoYaboTendo": {
+    "name": "Nobunaga no Yabō: Tendō",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsTouch": {
+    "name": "Romance of the Three Kingdoms Touch",
+    "files": []
+  },
+  "SamuraiWarriors3": {
+    "name": "Samurai Warriors 3",
+    "files": []
+  },
+  "ZillOllInfinitePlus": {
+    "name": "Zill O'll ~infinite plus~",
+    "files": []
+  },
+  "AibouDS": {
+    "name": "Aibou DS",
+    "files": []
+  },
+  "TheGirlsOfDeadOrAliveBlackjack": {
+    "name": "The Girls of Dead or Alive: Blackjack",
+    "files": []
+  },
+  "NinjaGaidenSigma2": {
+    "name": "Ninja Gaiden Sigma 2",
+    "files": []
+  },
+  "SasamiKisscomi": {
+    "name": "Sasami Kisscomi",
+    "files": []
+  },
+  "UndeadKnights": {
+    "name": "Undead Knights",
+    "files": []
+  },
+  "AtelierLinaTheAlchemistOfStrahl": {
+    "name": "Atelier Lina: The Alchemist of Strahl",
+    "files": []
+  },
+  "WinningPostWorld": {
+    "name": "Winning Post World",
+    "files": []
+  },
+  "DynastyWarriorsGundam3": {
+    "name": "Dynasty Warriors: Gundam 3",
+    "files": []
+  },
+  "DynastyWarriorsStrikeforce2": {
+    "name": "Dynasty Warriors: Strikeforce 2",
+    "files": []
+  },
+  "IshinNoArashiShippuRyumaden": {
+    "name": "Ishin no Arashi: Shippū Ryūmaden",
+    "files": []
+  },
+  "KiniroNoCorda3": {
+    "name": "Kin'iro no Corda 3",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdoms2": {
+    "name": "Romance of the Three Kingdoms 2",
+    "files": []
+  },
+  "TrinitySoulsOfZillOll": {
+    "name": "Trinity: Souls of Zill O'll",
+    "files": []
+  },
+  "UnchartedWatersOnline": {
+    "name": "Uncharted Waters Online",
+    "files": []
+  },
+  "QuantumTheory": {
+    "name": "Quantum Theory",
+    "files": []
+  },
+  "TecmoBowlThrowback": {
+    "name": "Tecmo Bowl Throwback",
+    "files": []
+  },
+  "AtelierTotoriTheAdventurerOfArland": {
+    "name": "Atelier Totori: The Adventurer of Arland",
+    "files": []
+  },
+  "DeadOrAliveParadise": {
+    "name": "Dead or Alive Paradise",
+    "files": []
+  },
+  "FistOfTheNorthStarKensRage": {
+    "name": "Fist of the North Star: Ken's Rage",
+    "files": []
+  },
+  "MetroidOtherM": {
+    "name": "Metroid: Other M",
+    "files": []
+  },
+  "WinningPostWorld2010": {
+    "name": "Winning Post World 2010",
+    "files": []
+  },
+  "N100manNinNoKiniroNoCorda": {
+    "name": "100man-nin no Kiniro no Corda",
+    "files": []
+  },
+  "DynastyWarriors7": {
+    "name": "Dynasty Warriors 7",
+    "files": []
+  },
+  "DynastyWarriorsNext": {
+    "name": "Dynasty Warriors Next",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDe5": {
+    "name": "Harukanaru Toki no Naka de 5",
+    "files": []
+  },
+  "MISSPrincessMissPuri": {
+    "name": "MISS PRINCESS: Miss Puri!",
+    "files": []
+  },
+  "SamuraiCats": {
+    "name": "Samurai Cats",
+    "files": []
+  },
+  "SamuraiWarriorsChronicles": {
+    "name": "Samurai Warriors: Chronicles",
+    "files": []
+  },
+  "SengokuMuso3Moshoden": {
+    "name": "Sengoku Musō 3: Mōshōden",
+    "files": []
+  },
+  "SengokuMuso3Z": {
+    "name": "Sengoku Musō 3 Z",
+    "files": []
+  },
+  "AtelierMeruruTheApprenticeOfArland": {
+    "name": "Atelier Meruru: The Apprentice of Arland",
+    "files": []
+  },
+  "ChampionJockeyG1JockeyAndGallopRacer": {
+    "name": "Champion Jockey: G1 Jockey & Gallop Racer",
+    "files": []
+  },
+  "DeadOrAliveDimensions": {
+    "name": "Dead or Alive: Dimensions",
+    "files": []
+  },
+  "WarriorsLegendsOfTroy": {
+    "name": "Warriors: Legends of Troy",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDe5Kazahanaki": {
+    "name": "Harukanaru Toki no Naka de 5 kazahanaki",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsXII": {
+    "name": "Romance of the Three Kingdoms XII",
+    "files": []
+  },
+  "SengokuMuso3ZSpecial": {
+    "name": "Sengoku Musō 3 Z Special",
+    "files": []
+  },
+  "WarriorsOrochi3": {
+    "name": "Warriors Orochi 3",
+    "files": []
+  },
+  "WarriorsOrochi3Hyper": {
+    "name": "Warriors Orochi 3 Hyper",
+    "files": []
+  },
+  "WarriorsOrochi3Special": {
+    "name": "Warriors Orochi 3 Special",
+    "files": []
+  },
+  "AtelierAyeshaTheAlchemistOfDusk": {
+    "name": "Atelier Ayesha: The Alchemist of Dusk",
+    "files": []
+  },
+  "AtelierElkroneDearForOtomate": {
+    "name": "Atelier Elkrone: Dear for Otomate",
+    "files": []
+  },
+  "CielNosurge": {
+    "name": "Ciel Nosurge",
+    "files": []
+  },
+  "DeadOrAlive5": {
+    "name": "Dead or Alive 5",
+    "files": []
+  },
+  "FistOfTheNorthStarKensRage2": {
+    "name": "Fist of the North Star: Ken's Rage 2",
+    "files": []
+  },
+  "NinjaGaiden3": {
+    "name": "Ninja Gaiden 3",
+    "files": []
+  },
+  "NinjaGaiden3RazorsEdge": {
+    "name": "Ninja Gaiden 3: Razor's Edge",
+    "files": []
+  },
+  "OnePiecePirateWarriors": {
+    "name": "One Piece: Pirate Warriors",
+    "files": []
+  },
+  "PokemonConquest": {
+    "name": "Pokémon Conquest",
+    "files": []
+  },
+  "ProjectZero2WiiEdition": {
+    "name": "Project Zero 2: Wii Edition",
+    "files": []
+  },
+  "SpiritCameraTheCursedMemoir": {
+    "name": "Spirit Camera: The Cursed Memoir",
+    "files": []
+  },
+  "DynastyKingdoms": {
+    "name": "Dynasty Kingdoms",
+    "files": []
+  },
+  "NobunagasAmbitionSphereOfInfluence": {
+    "name": "Nobunaga's Ambition: Sphere of Influence",
+    "files": []
+  },
+  "WarriorsOrochi3Ultimate": {
+    "name": "Warriors Orochi 3 Ultimate",
+    "files": []
+  },
+  "AtelierEschaAndLogyAlchemistsOfTheDuskSky": {
+    "name": "Atelier Escha & Logy: Alchemists of the Dusk Sky",
+    "files": []
+  },
+  "DeadOrAlive5Ultimate": {
+    "name": "Dead or Alive 5 Ultimate",
+    "files": []
+  },
+  "DynastyWarriors8": {
+    "name": "Dynasty Warriors 8",
+    "files": []
+  },
+  "DynastyWarriors8XtremeLegends": {
+    "name": "Dynasty Warriors 8: Xtreme Legends",
+    "files": []
+  },
+  "DynastyWarriorsGundamReborn": {
+    "name": "Dynasty Warriors: Gundam Reborn",
+    "files": []
+  },
+  "GetenNoHana": {
+    "name": "Geten no Hana",
+    "files": []
+  },
+  "KiniroNoCorda3FullVoiceSpecial": {
+    "name": "Kin'iro no Corda 3: Full Voice Special",
+    "files": []
+  },
+  "OnePiecePirateWarriors2": {
+    "name": "One Piece: Pirate Warriors 2",
+    "files": []
+  },
+  "ToukidenTheAgeOfDemons": {
+    "name": "Toukiden: The Age of Demons",
+    "files": []
+  },
+  "SamuraiWarriorsChronicles3": {
+    "name": "Samurai Warriors: Chronicles 3",
+    "files": []
+  },
+  "ArNosurge": {
+    "name": "Ar Nosurge",
+    "files": []
+  },
+  "AtelierQuestboard": {
+    "name": "Atelier Questboard",
+    "files": []
+  },
+  "AtelierShallieAlchemistsOfTheDuskSea": {
+    "name": "Atelier Shallie: Alchemists of the Dusk Sea",
+    "files": []
+  },
+  "DaikoukaiJidaiVRoadToZipang": {
+    "name": "Daikoukai Jidai V: Road to Zipang",
+    "files": []
+  },
+  "DeceptionIVBloodTies": {
+    "name": "Deception IV: Blood Ties",
+    "files": []
+  },
+  "DerbyMusou": {
+    "name": "Derby Musou",
+    "files": []
+  },
+  "DynastyWarriors8Empires": {
+    "name": "Dynasty Warriors 8: Empires",
+    "files": []
+  },
+  "DynastyWarriorsOnline2014": {
+    "name": "Dynasty Warriors Online",
+    "files": []
+  },
+  "FatalFrameMaidenOfTheBlackWater": {
+    "name": "Fatal Frame: Maiden of the Black Water",
+    "files": []
+  },
+  "HyruleWarriors": {
+    "name": "Hyrule Warriors",
+    "files": []
+  },
+  "KiniroNoCorda3AnotherskyFeatAmaneGakuen": {
+    "name": "Kin'iro no Corda 3 AnotherSky feat. Amane Gakuen",
+    "files": []
+  },
+  "KiniroNoCorda3AnotherskyFeatJinnan": {
+    "name": "Kin'iro no Corda 3 AnotherSky feat. Jinnan",
+    "files": []
+  },
+  "KiniroNoCorda3AnotherskyFeatShiseikan": {
+    "name": "Kin'iro no Corda 3 AnotherSky feat. Shiseikan",
+    "files": []
+  },
+  "SamuraiWarriors4": {
+    "name": "Samurai Warriors 4",
+    "files": []
+  },
+  "SamuraiWarriors4II": {
+    "name": "Samurai Warriors 4-II",
+    "files": []
+  },
+  "SengokuMusouShoot": {
+    "name": "Sengoku Musou Shoot",
+    "files": []
+  },
+  "ToukidenKiwami": {
+    "name": "Toukiden: Kiwami",
+    "files": []
+  },
+  "WinningPostWorld8": {
+    "name": "Winning Post World 8",
+    "files": []
+  },
+  "YaibaNinjaGaidenZ": {
+    "name": "Yaiba: Ninja Gaiden Z",
+    "files": []
+  },
+  "ArslanTheWarriorsOfLegend": {
+    "name": "Arslan: The Warriors of Legend",
+    "files": []
+  },
+  "AtelierSophieTheAlchemistOfTheMysteriousBook": {
+    "name": "Atelier Sophie: The Alchemist of the Mysterious Book",
+    "files": []
+  },
+  "BladestormNightmare": {
+    "name": "Bladestorm: Nightmare",
+    "files": []
+  },
+  "DeadOrAlive5LastRound": {
+    "name": "Dead or Alive 5 Last Round",
+    "files": []
+  },
+  "DeceptionIVTheNightmarePrincess": {
+    "name": "Deception IV: The Nightmare Princess",
+    "files": []
+  },
+  "HarukanaruTokiNoNakaDe6": {
+    "name": "Harukanaru Toki no Naka de 6",
+    "files": []
+  },
+  "NightsOfAzure": {
+    "name": "Nights of Azure",
+    "files": []
+  },
+  "OnePiecePirateWarriors3": {
+    "name": "One Piece: Pirate Warriors 3",
+    "files": []
+  },
+  "SamuraiWarriors4Empires": {
+    "name": "Samurai Warriors 4: Empires",
+    "files": []
+  },
+  "AtelierFirisTheAlchemistAndTheMysteriousJourney": {
+    "name": "Atelier Firis: The Alchemist and the Mysterious Journey",
+    "files": []
+  },
+  "AttackOnTitan": {
+    "name": "Attack on Titan",
+    "files": []
+  },
+  "BerserkAndTheBandOfTheHawk": {
+    "name": "Berserk and the Band of the Hawk",
+    "files": []
+  },
+  "DeadOrAliveXtreme3": {
+    "name": "Dead or Alive Xtreme 3",
+    "files": []
+  },
+  "DynastyWarriorsGodseekers": {
+    "name": "Dynasty Warriors: Godseekers",
+    "files": []
+  },
+  "HyruleWarriorsLegends": {
+    "name": "Hyrule Warriors Legends",
+    "files": []
+  },
+  "KiniroNoCorda4": {
+    "name": "Kin'iro no Corda 4",
+    "files": []
+  },
+  "RomanceOfTheThreeKingdomsXIII": {
+    "name": "Romance of the Three Kingdoms XIII",
+    "files": []
+  },
+  "SamuraiWarriorsSpiritOfSanada": {
+    "name": "Samurai Warriors: Spirit of Sanada",
+    "files": []
+  },
+  "Toukiden2": {
+    "name": "Toukiden 2",
+    "files": []
+  },
+  "YoKaiSangokushi": {
+    "name": "Yo-kai Sangokushi",
+    "files": []
+  },
+  "AtelierLydieAndSoeurAlchemistsOfTheMysteriousPainting": {
+    "name": "Atelier Lydie & Soeur: Alchemists of the Mysterious Painting",
+    "files": []
+  },
+  "AttackOnTitanEscapeFromCertainDeath": {
+    "name": "Attack on Titan: Escape from Certain Death",
+    "files": []
+  },
+  "BlueReflection": {
+    "name": "Blue Reflection",
+    "files": []
+  },
+  "ChampionJockeySpecial": {
+    "name": "Champion Jockey Special",
+    "files": []
+  },
+  "FireEmblemWarriors": {
+    "name": "Fire Emblem Warriors",
+    "files": []
+  },
+  "KiniroNoCordaOctave": {
+    "name": "Kin'iro no Corda Octave",
+    "files": []
+  },
+  "NightsOfAzure2BrideOfTheNewMoon": {
+    "name": "Nights of Azure 2: Bride of the New Moon",
+    "files": []
+  },
+  "Nioh": {
+    "name": "Nioh",
+    "files": []
+  },
+  "NobunagasAmbitionTaishi": {
+    "name": "Nobunaga's Ambition: Taishi",
+    "files": []
+  },
+  "SangokushiLegion": {
+    "name": "Sangokushi Legion",
+    "files": []
+  },
+  "WarriorsAllStars": {
+    "name": "Warriors All-Stars",
+    "files": []
+  },
+  "WinningPost82017": {
+    "name": "Winning Post 8 2017",
+    "files": []
+  },
+  "AtelierOnlineAlchemistsOfTheBrasier": {
+    "name": "Atelier Online: Alchemists of the Brasier",
+    "files": []
+  },
+  "AttackOnTitan2": {
+    "name": "Attack on Titan 2",
+    "files": []
+  },
+  "DissidiaFinalFantasyNT": {
+    "name": "Dissidia Final Fantasy NT",
+    "files": []
+  },
+  "DynastyWarriors9": {
+    "name": "Dynasty Warriors 9",
+    "files": []
+  },
+  "NobunagasAmbitionNyapuri": {
+    "name": "Nobunaga's Ambition: Nyapuri!",
+    "files": []
+  },
+  "HyruleWarriorsDefinitiveEdition": {
+    "name": "Hyrule Warriors: Definitive Edition",
+    "files": []
+  },
+  "ShinSangokushi": {
+    "name": "Shin Sangokushi",
+    "files": []
+  },
+  "ShinSangokumusoVs": {
+    "name": "Shin Sangokumusō Vs",
+    "files": []
+  },
+  "WarriorsOrochi4": {
+    "name": "Warriors Orochi 4",
+    "files": []
+  },
+  "WinningPost82018": {
+    "name": "Winning Post 8 2018",
+    "files": []
+  },
+  "YoKaiSangokushiKunitoriWars": {
+    "name": "Yo-kai Sangokushi: Kunitori Wars",
+    "files": []
+  },
+  "AtelierLuluaTheScionOfArland": {
+    "name": "Atelier Lulua: The Scion of Arland",
+    "files": []
+  },
+  "AtelierRyzaEverDarknessAndTheSecretHideout": {
+    "name": "Atelier Ryza: Ever Darkness & the Secret Hideout",
+    "files": []
+  },
+  "DaikoukaiJidaiVI": {
+    "name": "Daikoukai Jidai VI",
+    "files": []
+  },
+  "DeadOrAlive6": {
+    "name": "Dead or Alive 6",
+    "files": []
+  },
+  "FireEmblemThreeHouses": {
+    "name": "Fire Emblem: Three Houses",
+    "files": []
+  },
+  "MarvelUltimateAlliance3TheBlackOrder": {
+    "name": "Marvel Ultimate Alliance 3: The Black Order",
+    "files": []
+  },
+  "NelkeAndTheLegendaryAlchemistsAteliersOfTheNewWorld": {
+    "name": "Nelke & the Legendary Alchemists: Ateliers of the New World",
+    "files": []
+  },
+  "WinningPost9": {
+    "name": "Winning Post 9",
+    "files": []
+  },
+  "AtelierRyza2LostLegendsAndTheSecretFairy": {
+    "name": "Atelier Ryza 2: Lost Legends & the Secret Fairy",
+    "files": []
+  },
+  "FairyTail": {
+    "name": "Fairy Tail",
+    "files": []
+  },
+  "HyruleWarriorsAgeOfCalamity": {
+    "name": "Hyrule Warriors: Age of Calamity",
+    "files": []
+  },
+  "Nioh2": {
+    "name": "Nioh 2",
+    "files": []
+  },
+  "OnePiecePirateWarriors4": {
+    "name": "One Piece: Pirate Warriors 4",
+    "files": []
+  },
+  "Persona5Strikers": {
+    "name": "Persona 5 Strikers",
+    "files": []
+  },
+  "BuddyMissionBond": {
+    "name": "Buddy Mission Bond",
+    "files": []
+  },
+  "NinjaGaidenMasterCollection": {
+    "name": "Ninja Gaiden: Master Collection",
+    "files": []
+  },
+  "AtelierSophie2TheAlchemistOfTheMysteriousDream": {
+    "name": "Atelier Sophie 2: The Alchemist of the Mysterious Dream",
+    "files": []
+  },
+  "DynastyWarriors9Empires": {
+    "name": "Dynasty Warriors 9 Empires",
+    "files": []
+  },
+  "FireEmblemWarriorsThreeHopes": {
+    "name": "Fire Emblem Warriors: Three Hopes",
+    "files": []
+  },
+  "StrangerOfParadiseFinalFantasyOrigin": {
+    "name": "Stranger of Paradise: Final Fantasy Origin",
+    "files": []
+  },
+  "AtelierMarieRemakeTheAlchemistOfSalburg": {
+    "name": "Atelier Marie Remake: The Alchemist of Salburg",
+    "files": []
+  },
+  "AtelierRyza3AlchemistOfTheEndAndTheSecretKey": {
+    "name": "Atelier Ryza 3: Alchemist of the End & the Secret Key",
+    "files": []
+  },
+  "FatalFrameMaskOfTheLunarEclipse2023": {
+    "name": "Fatal Frame: Mask of the Lunar Eclipse",
+    "files": []
+  },
+  "FateSamuraiRemnant": {
+    "name": "Fate/Samurai Remnant",
+    "files": []
+  },
+  "WildHearts": {
+    "name": "Wild Hearts",
+    "files": []
+  },
+  "WoLongFallenDynasty": {
+    "name": "Wo Long: Fallen Dynasty",
+    "files": []
+  },
+  "FairyTail2": {
+    "name": "Fairy Tail 2",
+    "files": []
+  },
+  "RiseOfTheRonin": {
+    "name": "Rise of the Rōnin",
+    "files": []
+  },
+  "AtelierReslerianaTheRedAlchemistAndTheWhiteGuardian": {
+    "name": "Atelier Resleriana: The Red Alchemist & the White Guardian",
+    "files": []
+  },
+  "AtelierYumiaTheAlchemistOfMemoriesAndTheEnvisionedLand": {
+    "name": "Atelier Yumia: The Alchemist of Memories & the Envisioned Land",
+    "files": []
+  },
+  "DynastyWarriorsOrigins": {
+    "name": "Dynasty Warriors: Origins",
+    "files": []
+  },
+  "HyruleWarriorsAgeOfImprisonment": {
+    "name": "Hyrule Warriors: Age of Imprisonment",
+    "files": []
+  },
+  "NinjaGaidenIIBlack": {
+    "name": "Ninja Gaiden II: Black",
+    "files": []
+  },
+  "NinjaGaiden4": {
+    "name": "Ninja Gaiden 4",
+    "files": []
+  },
+  "ThreeKingdomsHeroes": {
+    "name": "Three Kingdoms Heroes",
+    "files": []
+  },
+  "VenusVacationPrismDeadOrAliveXtreme": {
+    "name": "Venus Vacation Prism: Dead or Alive Xtreme",
+    "files": []
+  },
+  "WarriorsAbyss": {
+    "name": "Warriors: Abyss",
+    "files": []
+  },
+  "AttackOnTitan3": {
+    "name": "Attack on Titan 3",
+    "files": []
+  },
+  "BlueReflectionQuartet": {
+    "name": "Blue Reflection Quartet",
+    "files": []
+  },
+  "DeadOrAlive6LastRound": {
+    "name": "Dead or Alive 6 Last Round",
+    "files": []
+  },
+  "DynastyWarriors3CompleteEditionRemastered": {
+    "name": "Dynasty Warriors 3: Complete Edition Remastered",
+    "files": []
+  },
+  "TheApothecaryDiariesTheFalseImperialBrother": {
+    "name": "The Apothecary Diaries: The False Imperial Brother",
+    "files": []
+  },
+  "AtelierKariaTheNightKingdomAndTheGuideOfMemories": {
+    "name": "Atelier Karia: The Night Kingdom & the Guide of Memories",
+    "files": []
+  },
+  "WoLong2WingsOfEmber": {
+    "name": "Wo Long 2: Wings of Ember",
+    "files": []
+  }
+}

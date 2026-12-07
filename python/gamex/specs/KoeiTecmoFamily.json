@@ -1,0 +1,2915 @@
+﻿{
+  "id": "KoeiTecmo",
+  "name": "Koei Tecmo",
+  "studio": "Koei Tecmo",
+  "description": "Koei Tecmo games. No archive extension is set, and no reader exists yet.",
+  "history": [
+    {"date": "1967-07-31", "event": "Tecmo's predecessor, Nippon Yacht, is founded"},
+    {"date": "1977-10-01", "event": "The Imperial Trustee Corporation is renamed Tehkan Ltd"},
+    {"date": "1978-07-25", "event": "Koei is founded by Yōichi Erikawa and Keiko Erikawa"},
+    {"date": "1986-01-08", "event": "Tehkan Ltd is renamed Tecmo Ltd"},
+    {"date": "2007-01-01", "event": "Team Tachyon is founded as an internal Koei Tecmo department"},
+    {"date": "2009-04-01", "event": "Tecmo and Koei form Tecmo Koei Holdings"},
+    {"date": "2010-04-01", "event": "Koei and Tecmo are disbanded into the group. Team Ninja and Omega Force stay internal divisions, not child families"},
+    {"date": "2011-01-01", "event": "Koei Tecmo buys Gust"},
+    {"date": "2014-01-01", "event": "Gust is absorbed and stays an internal team"},
+    {"date": "2014-07-01", "event": "Tecmo Koei is renamed Koei Tecmo. Team Ninja, Omega Force, and Gust remain internal teams, not child specs"},
+    {"date": "2016-02-18", "event": "A reorganization drops the Team Tachyon, Koei, and Tecmo brand names"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Koei_Tecmo",
+  "samples": [
+    "KoeiTecmoFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.KoeiTecmo.KoeiTecmoArchive, GameX.KoeiTecmo"
+    },
+    "Pleiads": {
+      "name": "Pleiads",
+      "url": "https://en.wikipedia.org/wiki/Pleiads",
+      "date": "1981-01-01"
+    },
+    "NightLife": {
+      "name": "Night Life",
+      "url": "https://en.wikipedia.org/wiki/Night_Life_(video_game)",
+      "date": "1982-01-01"
+    },
+    "Swimmer": {
+      "name": "Swimmer",
+      "url": "https://en.wikipedia.org/wiki/Swimmer_(video_game)",
+      "date": "1982-01-01"
+    },
+    "DanchiZumaNoYuuwaku": {
+      "name": "Danchi Zuma no Yuuwaku",
+      "url": "https://en.wikipedia.org/wiki/Danchi_Zuma_no_Yuuwaku",
+      "date": "1983-01-01"
+    },
+    "NobunagaNoYabo": {
+      "name": "Nobunaga no Yabō",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "1983-01-01"
+    },
+    "Guzzler": {
+      "name": "Guzzler",
+      "url": "https://en.wikipedia.org/wiki/Guzzler",
+      "date": "1983-01-01"
+    },
+    "Senjyo": {
+      "name": "Senjyo",
+      "url": "https://en.wikipedia.org/wiki/Senjyo",
+      "date": "1983-01-01"
+    },
+    "BombJack": {
+      "name": "Bomb Jack",
+      "url": "https://en.wikipedia.org/wiki/Bomb_Jack",
+      "date": "1984-01-01"
+    },
+    "StarForce": {
+      "name": "Star Force",
+      "url": "https://en.wikipedia.org/wiki/Star_Force",
+      "date": "1984-01-01"
+    },
+    "AokiOkamiToShirokiMejika": {
+      "name": "Aoki Ōkami to Shiroki Mejika",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1985-01-01"
+    },
+    "RomanceOfTheThreeKingdoms": {
+      "name": "Romance of the Three Kingdoms",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_(video_game_series)",
+      "date": "1985-01-01",
+      "files": {
+        "key": [
+          "Steam:521670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 521670"
+        ]
+      }
+    },
+    "GridironFight": {
+      "name": "Gridiron Fight",
+      "url": "https://en.wikipedia.org/wiki/Gridiron_Fight",
+      "date": "1985-01-01"
+    },
+    "LovelyCards": {
+      "name": "Lovely Cards",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1985-01-01"
+    },
+    "PinballAction": {
+      "name": "Pinball Action",
+      "url": "https://en.wikipedia.org/wiki/Pinball_Action",
+      "date": "1985-01-01"
+    },
+    "TehkanWorldCup": {
+      "name": "Tehkan World Cup",
+      "url": "https://en.wikipedia.org/wiki/Tehkan_World_Cup",
+      "date": "1985-01-01"
+    },
+    "NobunagasAmbition": {
+      "name": "Nobunaga's Ambition",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "1986-01-01",
+      "files": {
+        "key": [
+          "Steam:544990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 544990"
+        ]
+      }
+    },
+    "BombJackII": {
+      "name": "Bomb Jack II",
+      "url": "https://en.wikipedia.org/wiki/Bomb_Jack",
+      "date": "1986-01-01"
+    },
+    "Rygar": {
+      "name": "Rygar",
+      "url": "https://en.wikipedia.org/wiki/Rygar",
+      "date": "1986-01-01"
+    },
+    "SolomonsKey": {
+      "name": "Solomon's Key",
+      "url": "https://en.wikipedia.org/wiki/Solomon's_Key",
+      "date": "1986-01-01"
+    },
+    "SuperStarForceJikurekiNoHimitsu": {
+      "name": "Super Star Force: Jikūreki no Himitsu",
+      "url": "https://en.wikipedia.org/wiki/Super_Star_Force:_Jik%C5%ABreki_no_Himitsu",
+      "date": "1986-01-01"
+    },
+    "TeedOff": {
+      "name": "Tee'd Off",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1986-01-01"
+    },
+    "GenghisKhan": {
+      "name": "Genghis Khan",
+      "url": "https://en.wikipedia.org/wiki/Genghis_Khan_(video_game)",
+      "date": "1987-01-01",
+      "files": {
+        "key": [
+          "Steam:521650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 521650"
+        ]
+      }
+    },
+    "GeminiWing": {
+      "name": "Gemini Wing",
+      "url": "https://en.wikipedia.org/wiki/Gemini_Wing",
+      "date": "1987-01-01"
+    },
+    "MightyBombJack": {
+      "name": "Mighty Bomb Jack",
+      "url": "https://en.wikipedia.org/wiki/Mighty_Bomb_Jack",
+      "date": "1987-01-01"
+    },
+    "TecmoBowl": {
+      "name": "Tecmo Bowl",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Bowl",
+      "date": "1987-01-01"
+    },
+    "TsuppariOzumo": {
+      "name": "Tsuppari Ōzumō",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1987-01-01"
+    },
+    "IshinNoArashi": {
+      "name": "Ishin no Arashi",
+      "url": "https://en.wikipedia.org/wiki/Ishin_no_Arashi",
+      "date": "1988-01-01",
+      "files": {
+        "key": [
+          "Steam:545010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 545010"
+        ]
+      }
+    },
+    "NobunagasAmbitionII": {
+      "name": "Nobunaga's Ambition II",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition_II",
+      "date": "1988-01-01"
+    },
+    "BackFire": {
+      "name": "Back Fire",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1988-01-01"
+    },
+    "CaptainTsubasa": {
+      "name": "Captain Tsubasa",
+      "url": "https://en.wikipedia.org/wiki/Captain_Tsubasa_(Famicom)",
+      "date": "1988-01-01"
+    },
+    "NinjaGaiden": {
+      "name": "Ninja Gaiden",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_(arcade_game)",
+      "date": "1988-01-01"
+    },
+    "SilkWorm": {
+      "name": "Silk Worm",
+      "url": "https://en.wikipedia.org/wiki/Silk_Worm",
+      "date": "1988-01-01"
+    },
+    "TecmoCupSoccerGame": {
+      "name": "Tecmo Cup Soccer Game",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Cup_Soccer_Game",
+      "date": "1988-01-01"
+    },
+    "BanditKingsOfAncientChina": {
+      "name": "Bandit Kings of Ancient China",
+      "url": "https://en.wikipedia.org/wiki/Bandit_Kings_of_Ancient_China",
+      "date": "1989-01-01",
+      "files": {
+        "key": [
+          "Steam:521680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 521680"
+        ]
+      }
+    },
+    "RomanceOfTheThreeKingdomsII": {
+      "name": "Romance of the Three Kingdoms II",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_II",
+      "date": "1989-01-01",
+      "files": {
+        "key": [
+          "Steam:521690",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 521690"
+        ]
+      }
+    },
+    "AllGirlWrestlingUltimateAngels": {
+      "name": "All Girl Wrestling: Ultimate Angels",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1989-01-01"
+    },
+    "BadNewsBaseball": {
+      "name": "Bad News Baseball",
+      "url": "https://en.wikipedia.org/wiki/Bad_News_Baseball",
+      "date": "1989-01-01"
+    },
+    "NinjaGaiden1989": {
+      "name": "Ninja Gaiden",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_(NES_video_game)",
+      "date": "1989-01-01"
+    },
+    "TecmoBaseball": {
+      "name": "Tecmo Baseball",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Baseball",
+      "date": "1989-01-01"
+    },
+    "TecmoKnight": {
+      "name": "Tecmo Knight",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Knight",
+      "date": "1989-01-01"
+    },
+    "TecmoWorldCup90": {
+      "name": "Tecmo World Cup '90",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_World_Cup_'90",
+      "date": "1989-01-01"
+    },
+    "TecmoWorldWrestling": {
+      "name": "Tecmo World Wrestling",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_World_Wrestling",
+      "date": "1989-01-01"
+    },
+    "NobunagasAmbitionLordOfDarkness": {
+      "name": "Nobunaga's Ambition: Lord of Darkness",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition:_Lord_of_Darkness",
+      "date": "1990-01-01"
+    },
+    "TopManagement": {
+      "name": "Top Management",
+      "url": "https://en.wikipedia.org/wiki/Top_Management_(video_game)",
+      "date": "1990-01-01"
+    },
+    "CaptainTsubasa2": {
+      "name": "Captain Tsubasa 2",
+      "url": "https://en.wikipedia.org/wiki/Captain_Tsubasa_Vol._II:_Super_Striker",
+      "date": "1990-01-01"
+    },
+    "HeadOn": {
+      "name": "Head On",
+      "url": "https://en.wikipedia.org/wiki/Head_On_(video_game)",
+      "date": "1990-01-01"
+    },
+    "NinjaGaidenIITheDarkSwordOfChaos": {
+      "name": "Ninja Gaiden II: The Dark Sword of Chaos",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_II:_The_Dark_Sword_of_Chaos",
+      "date": "1990-01-01"
+    },
+    "TecmoWorldCupSoccer": {
+      "name": "Tecmo World Cup Soccer",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_World_Cup_Soccer",
+      "date": "1990-01-01"
+    },
+    "Gemfire": {
+      "name": "Gemfire",
+      "url": "https://en.wikipedia.org/wiki/Gemfire",
+      "date": "1991-01-01"
+    },
+    "InindoWayOfTheNinja": {
+      "name": "Inindo: Way of the Ninja",
+      "url": "https://en.wikipedia.org/wiki/Inindo:_Way_of_the_Ninja",
+      "date": "1991-01-01"
+    },
+    "Lempereur": {
+      "name": "L'Empereur",
+      "url": "https://en.wikipedia.org/wiki/L'Empereur",
+      "date": "1991-01-01"
+    },
+    "UnchartedWaters": {
+      "name": "Uncharted Waters",
+      "url": "https://en.wikipedia.org/wiki/Uncharted_Waters",
+      "date": "1991-01-01",
+      "files": {
+        "key": [
+          "Steam:521720",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 521720"
+        ]
+      }
+    },
+    "NinjaGaidenIIITheAncientShipOfDoom": {
+      "name": "Ninja Gaiden III: The Ancient Ship of Doom",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_III:_The_Ancient_Ship_of_Doom",
+      "date": "1991-01-01"
+    },
+    "NinjaGaidenShadow": {
+      "name": "Ninja Gaiden Shadow",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_Shadow",
+      "date": "1991-01-01"
+    },
+    "RadiaSenkiReimeihen": {
+      "name": "Radia Senki: Reimeihen",
+      "url": "https://en.wikipedia.org/wiki/Radia_Senki:_Reimeihen",
+      "date": "1991-01-01"
+    },
+    "SolomonsClub": {
+      "name": "Solomon's Club",
+      "url": "https://en.wikipedia.org/wiki/Solomon's_Club",
+      "date": "1991-01-01"
+    },
+    "StratoFighter": {
+      "name": "Strato Fighter",
+      "url": "https://en.wikipedia.org/wiki/Strato_Fighter",
+      "date": "1991-01-01"
+    },
+    "SuperPinballAction": {
+      "name": "Super Pinball Action",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1991-01-01"
+    },
+    "SuperSangokushi2": {
+      "name": "Super Sangokushi 2",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1991-01-01"
+    },
+    "TecmoSuperBowl": {
+      "name": "Tecmo Super Bowl",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Super_Bowl",
+      "date": "1991-01-01"
+    },
+    "Aerobiz": {
+      "name": "Aerobiz",
+      "url": "https://en.wikipedia.org/wiki/Aerobiz",
+      "date": "1992-01-01"
+    },
+    "GenghisKhanIIClanOfTheGrayWolf": {
+      "name": "Genghis Khan II: Clan of the Gray Wolf",
+      "url": "https://en.wikipedia.org/wiki/Genghis_Khan_II:_Clan_of_the_Gray_Wolf",
+      "date": "1992-01-01",
+      "files": {
+        "key": [
+          "Steam:628160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 628160"
+        ]
+      }
+    },
+    "NobunagaNoYaboHaoden": {
+      "name": "Nobunaga no Yabō: Haōden",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "1992-01-01"
+    },
+    "PTOPacificTheaterOfOperations": {
+      "name": "P.T.O.: Pacific Theater of Operations",
+      "url": "https://en.wikipedia.org/wiki/P.T.O._(video_game)",
+      "date": "1992-01-01"
+    },
+    "RomanceOfTheThreeKingdomsIIIDragonOfDestiny": {
+      "name": "Romance of the Three Kingdoms III: Dragon of Destiny",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_III:_Dragon_of_Destiny",
+      "date": "1992-01-01"
+    },
+    "TaikoRisshiden": {
+      "name": "Taikō Risshiden",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1992-01-01"
+    },
+    "CaptainTsubasa3KouteiNoChousen": {
+      "name": "Captain Tsubasa 3: Koutei no Chousen",
+      "url": "https://en.wikipedia.org/wiki/Captain_Tsubasa_3:_Koutei_no_Chousen",
+      "date": "1992-01-01"
+    },
+    "FinalStarForce": {
+      "name": "Final Star Force",
+      "url": "https://en.wikipedia.org/wiki/Final_Star_Force",
+      "date": "1992-01-01"
+    },
+    "QuizKokology": {
+      "name": "Quiz Kokology",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1992-01-01"
+    },
+    "Riot": {
+      "name": "Riot",
+      "url": "https://en.wikipedia.org/wiki/Riot_(video_game)",
+      "date": "1992-01-01"
+    },
+    "TecmoNBABasketball": {
+      "name": "Tecmo NBA Basketball",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_NBA_Basketball",
+      "date": "1992-01-01"
+    },
+    "TecmoSuperNBABasketball": {
+      "name": "Tecmo Super NBA Basketball",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Super_NBA_Basketball",
+      "date": "1992-01-01"
+    },
+    "TecmoWorldCup92": {
+      "name": "Tecmo World Cup '92",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1992-01-01"
+    },
+    "AerobizSupersonic": {
+      "name": "Aerobiz Supersonic",
+      "url": "https://en.wikipedia.org/wiki/Aerobiz_Supersonic",
+      "date": "1993-01-01"
+    },
+    "KamigamiNoDaichiKojikiGaiden": {
+      "name": "Kamigami no Daichi Kojiki Gaiden",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1993-01-01"
+    },
+    "LeadingCompany": {
+      "name": "Leading Company",
+      "url": "https://en.wikipedia.org/wiki/Leading_Company",
+      "date": "1993-01-01"
+    },
+    "OperationEuropePathToVictory": {
+      "name": "Operation Europe: Path to Victory",
+      "url": "https://en.wikipedia.org/wiki/Operation_Europe:_Path_to_Victory",
+      "date": "1993-01-01"
+    },
+    "RiseOfThePhoenix": {
+      "name": "Rise of the Phoenix",
+      "url": "https://en.wikipedia.org/wiki/Rise_of_the_Phoenix_(video_game)",
+      "date": "1993-01-01"
+    },
+    "TamashiiNoMonDanteNoShinkyokuYori": {
+      "name": "Tamashii no Mon: Dante no Shinkyoku yori",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1993-01-01"
+    },
+    "WinningPost": {
+      "name": "Winning Post",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post",
+      "date": "1993-01-01",
+      "files": {
+        "key": [
+          "Steam:628180",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 628180"
+        ]
+      }
+    },
+    "CaptainTsubasa4ProNoRivalTachi": {
+      "name": "Captain Tsubasa 4: Pro no Rival Tachi",
+      "url": "https://en.wikipedia.org/wiki/Captain_Tsubasa_4:_Pro_no_Rival_Tachi",
+      "date": "1993-01-01"
+    },
+    "QuizKokology2": {
+      "name": "Quiz Kokology 2",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1993-01-01"
+    },
+    "SolomonsKey2": {
+      "name": "Solomon's Key 2",
+      "url": "https://en.wikipedia.org/wiki/Solomon's_Key_2",
+      "date": "1993-01-01"
+    },
+    "TecmosSecretOfTheStars": {
+      "name": "Tecmo's Secret of the Stars",
+      "url": "https://en.wikipedia.org/wiki/Secret_of_the_Stars",
+      "date": "1993-01-01"
+    },
+    "TsuppariOzumoRisshinShusseHen": {
+      "name": "Tsuppari Ōzumō: Risshin Shusse Hen",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1993-01-01"
+    },
+    "Angelique": {
+      "name": "Angelique",
+      "url": "https://en.wikipedia.org/wiki/Angelique_(video_game_series)",
+      "date": "1994-01-01"
+    },
+    "Brandish": {
+      "name": "Brandish",
+      "url": "https://en.wikipedia.org/wiki/Brandish_(video_game)",
+      "date": "1994-01-01"
+    },
+    "LibertyOrDeath": {
+      "name": "Liberty or Death",
+      "url": "https://en.wikipedia.org/wiki/Liberty_or_Death_(video_game)",
+      "date": "1994-01-01"
+    },
+    "NobunagaNoYaboTenshoki": {
+      "name": "Nobunaga no Yabō: Tenshōki",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "1994-01-01"
+    },
+    "Progenitor": {
+      "name": "Progenitor",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1994-01-01"
+    },
+    "RomanceOfTheThreeKingdomsIVWallOfFire": {
+      "name": "Romance of the Three Kingdoms IV: Wall of Fire",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_IV:_Wall_of_Fire",
+      "date": "1994-01-01"
+    },
+    "StopThatRoach": {
+      "name": "Stop That Roach!",
+      "url": "https://en.wikipedia.org/wiki/Stop_That_Roach!",
+      "date": "1994-01-01"
+    },
+    "TopManagementII": {
+      "name": "Top Management II",
+      "url": "https://en.wikipedia.org/wiki/Top_Management_II",
+      "date": "1994-01-01"
+    },
+    "UnchartedWatersNewHorizons": {
+      "name": "Uncharted Waters: New Horizons",
+      "url": "https://en.wikipedia.org/wiki/Uncharted_Waters",
+      "date": "1994-01-01"
+    },
+    "CaptainTsubasa1994": {
+      "name": "Captain Tsubasa",
+      "url": "https://en.wikipedia.org/wiki/Captain_Tsubasa_(Mega-CD_video_game)",
+      "date": "1994-01-01"
+    },
+    "CaptainTsubasa5HashaNoShogoCampione": {
+      "name": "Captain Tsubasa 5: Hasha no Shogo Campione",
+      "url": "https://en.wikipedia.org/wiki/Captain_Tsubasa_5:_Hasha_no_Shogo_Campione",
+      "date": "1994-01-01"
+    },
+    "EightForces": {
+      "name": "Eight Forces",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1994-01-01"
+    },
+    "SuperSangokushi": {
+      "name": "Super Sangokushi",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1994-01-01"
+    },
+    "TecmoSuperBaseball": {
+      "name": "Tecmo Super Baseball",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Super_Baseball",
+      "date": "1994-01-01"
+    },
+    "TecmoSuperBowlIISpecialEdition": {
+      "name": "Tecmo Super Bowl II: Special Edition",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Super_Bowl_II:_Special_Edition",
+      "date": "1994-01-01"
+    },
+    "TecmoSuperHockey": {
+      "name": "Tecmo Super Hockey",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Super_Hockey",
+      "date": "1994-01-01"
+    },
+    "TecmoWorldCup94": {
+      "name": "Tecmo World Cup '94",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1994-01-01"
+    },
+    "VGoalSoccer": {
+      "name": "V Goal Soccer",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1994-01-01"
+    },
+    "AngeliqueSpecial": {
+      "name": "Angelique Special",
+      "url": "https://en.wikipedia.org/wiki/Angelique_(video_game_series)",
+      "date": "1995-01-01"
+    },
+    "CelticTalesBalorOfTheEvilEye": {
+      "name": "Celtic Tales: Balor of the Evil Eye",
+      "url": "https://en.wikipedia.org/wiki/Celtic_Tales:_Balor_of_the_Evil_Eye",
+      "date": "1995-01-01"
+    },
+    "PTOIIPacificTheaterOfOperations": {
+      "name": "P.T.O. II: Pacific Theater of Operations",
+      "url": "https://en.wikipedia.org/wiki/P.T.O._II",
+      "date": "1995-01-01"
+    },
+    "SangokushiEiketsuden": {
+      "name": "Sangokushi Eiketsuden",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1995-01-01",
+      "files": {
+        "key": [
+          "Steam:628150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 628150"
+        ]
+      }
+    },
+    "WinningPost2": {
+      "name": "Winning Post 2",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post",
+      "date": "1995-01-01"
+    },
+    "GanbareGinkun": {
+      "name": "Ganbare Ginkun",
+      "url": "https://en.wikipedia.org/wiki/Ganbare_Ginkun",
+      "date": "1995-01-01"
+    },
+    "NinjaGaidenTrilogy": {
+      "name": "Ninja Gaiden Trilogy",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_Trilogy",
+      "date": "1995-01-01"
+    },
+    "NoryokuKojoIinkai": {
+      "name": "Nōryoku Kōjō Iinkai",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1995-01-01"
+    },
+    "TecmoStackers": {
+      "name": "Tecmo Stackers",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Stackers",
+      "date": "1995-01-01"
+    },
+    "TecmoSuperBowlIIIFinalEdition": {
+      "name": "Tecmo Super Bowl III: Final Edition",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Super_Bowl_3",
+      "date": "1995-01-01"
+    },
+    "AngeliqueSpecial2": {
+      "name": "Angelique Special 2",
+      "url": "https://en.wikipedia.org/wiki/Angelique_(video_game_series)",
+      "date": "1996-01-01"
+    },
+    "DaikoukaiJidaiIIICostaDelSol": {
+      "name": "Daikoukai Jidai III: Costa del Sol",
+      "url": "https://en.wikipedia.org/wiki/Uncharted_Waters",
+      "date": "1996-01-01"
+    },
+    "RomanceOfTheThreeKingdomsV": {
+      "name": "Romance of the Three Kingdoms V",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_V",
+      "date": "1996-01-01"
+    },
+    "SangokushiKoumeiden": {
+      "name": "Sangokushi Koumeiden",
+      "url": "https://en.wikipedia.org/wiki/Sangokushi_Koumeiden",
+      "date": "1996-01-01"
+    },
+    "TaikoRisshidenII": {
+      "name": "Taikō Risshiden II",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1996-01-01"
+    },
+    "TeitokuNoKetsudanIII": {
+      "name": "Teitoku no Ketsudan III",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1996-01-01"
+    },
+    "DeadOrAlive": {
+      "name": "Dead or Alive",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_(video_game)",
+      "date": "1996-01-01"
+    },
+    "GallopRacer": {
+      "name": "Gallop Racer",
+      "url": "https://en.wikipedia.org/wiki/Gallop_Racer",
+      "date": "1996-01-01"
+    },
+    "TecmoWorldGolf": {
+      "name": "Tecmo World Golf",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1996-01-01"
+    },
+    "TecmosDeceptionInvitationToDarkness": {
+      "name": "Tecmo's Deception: Invitation to Darkness",
+      "url": "https://en.wikipedia.org/wiki/Tecmo's_Deception:_Invitation_to_Darkness",
+      "date": "1996-01-01"
+    },
+    "TokidenshoAngelEyes": {
+      "name": "Tōkidenshō Angel Eyes",
+      "url": "https://en.wikipedia.org/wiki/T%C5%8Dkidensh%C5%8D_Angel_Eyes",
+      "date": "1996-01-01"
+    },
+    "VGoalSoccer96": {
+      "name": "V-Goal Soccer '96",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1996-01-01"
+    },
+    "DaikoukaiJidaiGaiden": {
+      "name": "Daikoukai Jidai Gaiden",
+      "url": "https://en.wikipedia.org/wiki/Uncharted_Waters",
+      "date": "1997-01-01"
+    },
+    "DynastyWarriors": {
+      "name": "Dynasty Warriors (1997)",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_(1997_video_game)",
+      "date": "1997-01-01"
+    },
+    "HeirOfZendor": {
+      "name": "Heir of Zendor",
+      "url": "https://en.wikipedia.org/wiki/Heir_of_Zendor",
+      "date": "1997-01-01"
+    },
+    "MouriMotonariChikaiNoSanshi": {
+      "name": "Mouri Motonari: Chikai no Sanshi",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1997-01-01"
+    },
+    "NobunagaNoYaboShoseiroku": {
+      "name": "Nobunaga no Yabō: Shōseiroku",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "1997-01-01"
+    },
+    "SoulMaster": {
+      "name": "Soul Master",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1997-01-01"
+    },
+    "WinningPost3": {
+      "name": "Winning Post 3",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post",
+      "date": "1997-01-01"
+    },
+    "GallopRacer2": {
+      "name": "Gallop Racer 2",
+      "url": "https://en.wikipedia.org/wiki/Gallop_Racer_2",
+      "date": "1997-01-01"
+    },
+    "JLeagueGoGoGoal": {
+      "name": "J League Go Go Goal!",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "1997-01-01"
+    },
+    "MonsterRancher": {
+      "name": "Monster Rancher",
+      "url": "https://en.wikipedia.org/wiki/Monster_Rancher_(video_game)",
+      "date": "1997-01-01"
+    },
+    "AngeliqueDuet": {
+      "name": "Angelique Duet",
+      "url": "https://en.wikipedia.org/wiki/Angelique_(video_game_series)",
+      "date": "1998-01-01"
+    },
+    "AngeliqueTenkuNoRequiem": {
+      "name": "Angelique Tenkū no Requiem",
+      "url": "https://en.wikipedia.org/wiki/Angelique_(video_game_series)",
+      "date": "1998-01-01"
+    },
+    "Destrega": {
+      "name": "Destrega",
+      "url": "https://en.wikipedia.org/wiki/Destrega",
+      "date": "1998-01-01"
+    },
+    "GenghisKhanAokiOokamiToShirokiMejikaIV": {
+      "name": "Genghis Khan: Aoki Ookami to Shiroki Mejika IV",
+      "url": "https://en.wikipedia.org/wiki/Genghis_Khan:_Aoki_Ookami_to_Shiroki_Mejika_IV",
+      "date": "1998-01-01"
+    },
+    "IshinNoArashiBakumatsuShishiden": {
+      "name": "Ishin no Arashi: Bakumatsu Shishiden",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1998-01-01"
+    },
+    "NobunagaNoYaboInternet": {
+      "name": "Nobunaga no Yabō Internet",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "1998-01-01"
+    },
+    "NobunagaOdaDen": {
+      "name": "Nobunaga Oda Den",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga_Oda_Den",
+      "date": "1998-01-01"
+    },
+    "RomanceOfTheThreeKingdomsVIAwakeningOfTheDragon": {
+      "name": "Romance of the Three Kingdoms VI: Awakening of the Dragon",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_VI:_Awakening_of_the_Dragon",
+      "date": "1998-01-01"
+    },
+    "SangokushiSousouden": {
+      "name": "Sangokushi Sousouden",
+      "url": "https://en.wikipedia.org/wiki/Sangokushi_Sousouden",
+      "date": "1998-01-01"
+    },
+    "SoldnerschildSpecial": {
+      "name": "Söldnerschild Special",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1998-01-01"
+    },
+    "KageroDeceptionII": {
+      "name": "Kagero: Deception II",
+      "url": "https://en.wikipedia.org/wiki/Kagero:_Deception_II",
+      "date": "1998-01-01"
+    },
+    "TecmoWorldCup98": {
+      "name": "Tecmo World Cup '98",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_World_Cup_'98",
+      "date": "1998-01-01"
+    },
+    "DaikoukaiJidaiIVPortoEstado": {
+      "name": "Daikoukai Jidai IV: Porto Estado",
+      "url": "https://en.wikipedia.org/wiki/Uncharted_Waters",
+      "date": "1999-01-01"
+    },
+    "NobunagaNoYaboReppuden": {
+      "name": "Nobunaga no Yabō: Reppūden",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "1999-01-01"
+    },
+    "SangokushiInternet": {
+      "name": "Sangokushi Internet",
+      "url": "https://en.wikipedia.org/wiki/Sangokushi_Internet",
+      "date": "1999-01-01"
+    },
+    "TaikoRisshidenIII": {
+      "name": "Taikō Risshiden III",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "1999-01-01"
+    },
+    "WinbackCovertOperations": {
+      "name": "WinBack: Covert Operations",
+      "url": "https://en.wikipedia.org/wiki/WinBack:_Covert_Operations",
+      "date": "1999-01-01"
+    },
+    "WinningPost4": {
+      "name": "Winning Post 4",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post",
+      "date": "1999-01-01"
+    },
+    "ZillOll": {
+      "name": "Zill O'll",
+      "url": "https://en.wikipedia.org/wiki/Zill_O'll",
+      "date": "1999-01-01"
+    },
+    "DeadOrAlive2": {
+      "name": "Dead or Alive 2",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_2",
+      "date": "1999-01-01"
+    },
+    "DeceptionIIIDarkDelusion": {
+      "name": "Deception III: Dark Delusion",
+      "url": "https://en.wikipedia.org/wiki/Deception_III:_Dark_Delusion",
+      "date": "1999-01-01"
+    },
+    "GallopRacer3": {
+      "name": "Gallop Racer 3",
+      "url": "https://en.wikipedia.org/wiki/Gallop_Racer_3",
+      "date": "1999-01-01"
+    },
+    "MonsterRancher2": {
+      "name": "Monster Rancher 2",
+      "url": "https://en.wikipedia.org/wiki/Monster_Rancher_2",
+      "date": "1999-01-01"
+    },
+    "AngeliqueTrois": {
+      "name": "Angelique Trois",
+      "url": "https://en.wikipedia.org/wiki/Angelique_(video_game_series)",
+      "date": "2000-01-01"
+    },
+    "DynastyWarriors2": {
+      "name": "Dynasty Warriors 2",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_2",
+      "date": "2000-01-01"
+    },
+    "HarukanaruTokiNoNakaDe": {
+      "name": "Harukanaru Toki no Naka de",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de",
+      "date": "2000-01-01"
+    },
+    "Kessen": {
+      "name": "Kessen",
+      "url": "https://en.wikipedia.org/wiki/Kessen",
+      "date": "2000-01-01"
+    },
+    "RomanceOfTheThreeKingdomsVII": {
+      "name": "Romance of the Three Kingdoms VII",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_VII",
+      "date": "2000-01-01"
+    },
+    "GallopRacer2000": {
+      "name": "Gallop Racer 2000",
+      "url": "https://en.wikipedia.org/wiki/Gallop_Racer",
+      "date": "2000-01-01"
+    },
+    "MonsterRancherExplorer": {
+      "name": "Monster Rancher Explorer",
+      "url": "https://en.wikipedia.org/wiki/Monster_Rancher_Explorer",
+      "date": "2000-01-01"
+    },
+    "MonsterRancherHopABout": {
+      "name": "Monster Rancher Hop-A-Bout",
+      "url": "https://en.wikipedia.org/wiki/Monster_Rancher_Hop-A-Bout",
+      "date": "2000-01-01"
+    },
+    "TecmoWorldCupMillennium": {
+      "name": "Tecmo World Cup Millennium",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "2000-01-01"
+    },
+    "Unison": {
+      "name": "UNiSON",
+      "url": "https://en.wikipedia.org/wiki/Unison:_Rebels_of_Rhythm_%26_Dance",
+      "date": "2000-01-01"
+    },
+    "DynastyWarriors3": {
+      "name": "Dynasty Warriors 3",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_3",
+      "date": "2001-01-01"
+    },
+    "G1Jockey": {
+      "name": "G1 Jockey",
+      "url": "https://en.wikipedia.org/wiki/G1_Jockey",
+      "date": "2001-01-01"
+    },
+    "G1Jockey2": {
+      "name": "G1 Jockey 2",
+      "url": "https://en.wikipedia.org/wiki/G1_Jockey",
+      "date": "2001-01-01"
+    },
+    "GitarooMan": {
+      "name": "Gitaroo Man",
+      "url": "https://en.wikipedia.org/wiki/Gitaroo_Man",
+      "date": "2001-01-01"
+    },
+    "HarukanaruTokiNoNakaDe2": {
+      "name": "Harukanaru Toki no Naka de 2",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de_2",
+      "date": "2001-01-01"
+    },
+    "HerminaAndCulusAtelierLilieAnotherStory": {
+      "name": "Hermina and Culus: Atelier Lilie Another Story",
+      "url": "https://en.wikipedia.org/wiki/Hermina_and_Culus:_Atelier_Lilie_Another_Story",
+      "date": "2001-01-01"
+    },
+    "KessenII": {
+      "name": "Kessen II",
+      "url": "https://en.wikipedia.org/wiki/Kessen_II",
+      "date": "2001-01-01"
+    },
+    "NobunagaNoYaboRanseiki": {
+      "name": "Nobunaga no Yabō: Ranseiki",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "2001-01-01"
+    },
+    "RomanceOfTheThreeKingdomsVIII": {
+      "name": "Romance of the Three Kingdoms VIII",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_VIII",
+      "date": "2001-01-01"
+    },
+    "TaikoRisshidenIV": {
+      "name": "Taikō Risshiden IV",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2001-01-01"
+    },
+    "WinningPost5": {
+      "name": "Winning Post 5",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post",
+      "date": "2001-01-01"
+    },
+    "YanyaCaballistaCitySkater": {
+      "name": "Yanya Caballista: City Skater",
+      "url": "https://en.wikipedia.org/wiki/Yanya_Caballista:_City_Skater",
+      "date": "2001-01-01"
+    },
+    "DeadOrAlive3": {
+      "name": "Dead or Alive 3",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_3",
+      "date": "2001-01-01"
+    },
+    "FatalFrame": {
+      "name": "Fatal Frame",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Frame_(video_game)",
+      "date": "2001-01-01"
+    },
+    "GallopRacer2001": {
+      "name": "Gallop Racer 2001",
+      "url": "https://en.wikipedia.org/wiki/Gallop_Racer_2001",
+      "date": "2001-01-01"
+    },
+    "MonsterRancher3": {
+      "name": "Monster Rancher 3",
+      "url": "https://en.wikipedia.org/wiki/Monster_Rancher_3",
+      "date": "2001-01-01"
+    },
+    "MonsterRancherAdvance": {
+      "name": "Monster Rancher Advance",
+      "url": "https://en.wikipedia.org/wiki/Monster_Rancher_Advance",
+      "date": "2001-01-01"
+    },
+    "CrimsonSea": {
+      "name": "Crimson Sea",
+      "url": "https://en.wikipedia.org/wiki/Crimson_Sea",
+      "date": "2002-01-01"
+    },
+    "DynastyTactics": {
+      "name": "Dynasty Tactics",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Tactics",
+      "date": "2002-01-01"
+    },
+    "DynastyWarriors3XtremeLegends": {
+      "name": "Dynasty Warriors 3: Xtreme Legends",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_3:_Xtreme_Legends",
+      "date": "2002-01-01"
+    },
+    "MysticHeroes": {
+      "name": "Mystic Heroes",
+      "url": "https://en.wikipedia.org/wiki/Mystic_Heroes",
+      "date": "2002-01-01"
+    },
+    "NobunagaNoYaboSotensoku": {
+      "name": "Nobunaga no Yabō: Sōtensoku",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "2002-01-01"
+    },
+    "PTOIVPacificTheaterOfOperations": {
+      "name": "P.T.O. IV: Pacific Theater of Operations",
+      "url": "https://en.wikipedia.org/wiki/P.T.O._IV:_Pacific_Theater_of_Operations",
+      "date": "2002-01-01"
+    },
+    "SangokushiBattlefield": {
+      "name": "Sangokushi Battlefield",
+      "url": "https://en.wikipedia.org/wiki/Sangokushi_Battlefield",
+      "date": "2002-01-01"
+    },
+    "SangokushiMobile": {
+      "name": "Sangokushi Mobile",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2002-01-01"
+    },
+    "GallopRacer2003ANewBreed": {
+      "name": "Gallop Racer 2003: A New Breed",
+      "url": "https://en.wikipedia.org/wiki/Gallop_Racer_2003:_A_New_Breed",
+      "date": "2002-01-01"
+    },
+    "MonsterRancherAdvance2": {
+      "name": "Monster Rancher Advance 2",
+      "url": "https://en.wikipedia.org/wiki/Monster_Rancher_Advance_2",
+      "date": "2002-01-01"
+    },
+    "RygarTheLegendaryAdventure": {
+      "name": "Rygar: The Legendary Adventure",
+      "url": "https://en.wikipedia.org/wiki/Rygar:_The_Legendary_Adventure",
+      "date": "2002-01-01"
+    },
+    "SuperShotSoccer": {
+      "name": "Super Shot Soccer",
+      "url": "https://en.wikipedia.org/wiki/Super_Shot_Soccer",
+      "date": "2002-01-01"
+    },
+    "AngeliqueEtoile": {
+      "name": "Angelique étoile",
+      "url": "https://en.wikipedia.org/wiki/Angelique_(video_game_series)",
+      "date": "2003-01-01"
+    },
+    "DynastyTactics2": {
+      "name": "Dynasty Tactics 2",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Tactics_2",
+      "date": "2003-01-01"
+    },
+    "DynastyWarriors4": {
+      "name": "Dynasty Warriors 4",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_4",
+      "date": "2003-01-01"
+    },
+    "DynastyWarriors4XtremeLegends": {
+      "name": "Dynasty Warriors 4: Xtreme Legends",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_4:_Xtreme_Legends",
+      "date": "2003-01-01"
+    },
+    "G1Jockey3": {
+      "name": "G1 Jockey 3",
+      "url": "https://en.wikipedia.org/wiki/G1_Jockey_3",
+      "date": "2003-01-01"
+    },
+    "HarukanaruTokiNoNakaDeBanjoYugi": {
+      "name": "Harukanaru Toki no Naka de Banjo Yugi",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de",
+      "date": "2003-01-01"
+    },
+    "KiniroNoCorda": {
+      "name": "Kin'iro no Corda",
+      "url": "https://en.wikipedia.org/wiki/Kin'iro_no_Corda",
+      "date": "2003-01-01"
+    },
+    "NobunagaNoYaboOnline": {
+      "name": "Nobunaga no Yabō Online",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "2003-01-01"
+    },
+    "NobunagaNoYaboTenkaSosei": {
+      "name": "Nobunaga no Yabō: Tenka Sōsei",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "2003-01-01"
+    },
+    "RomanceOfTheThreeKingdomsIX": {
+      "name": "Romance of the Three Kingdoms IX",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_IX",
+      "date": "2003-01-01"
+    },
+    "WinningPost6": {
+      "name": "Winning Post 6",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post",
+      "date": "2003-01-01"
+    },
+    "DeadOrAliveXtremeBeachVolleyball": {
+      "name": "Dead or Alive Xtreme Beach Volleyball",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_Xtreme_Beach_Volleyball",
+      "date": "2003-01-01"
+    },
+    "FatalFrameIICrimsonButterfly": {
+      "name": "Fatal Frame II: Crimson Butterfly",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Frame_II:_Crimson_Butterfly",
+      "date": "2003-01-01"
+    },
+    "MonsterRancher4": {
+      "name": "Monster Rancher 4",
+      "url": "https://en.wikipedia.org/wiki/Monster_Rancher_4",
+      "date": "2003-01-01"
+    },
+    "RasshouPachisloSengen": {
+      "name": "Rasshou! Pachislo Sengen",
+      "url": "https://en.wikipedia.org/wiki/Rasshou!_Pachislo_Sengen",
+      "date": "2003-01-01"
+    },
+    "AtelierIrisEternalMana": {
+      "name": "Atelier Iris: Eternal Mana",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Iris:_Eternal_Mana",
+      "date": "2004-01-01"
+    },
+    "CrimsonSea2": {
+      "name": "Crimson Sea 2",
+      "url": "https://en.wikipedia.org/wiki/Crimson_Sea_2",
+      "date": "2004-01-01"
+    },
+    "DynastyWarriors2004": {
+      "name": "Dynasty Warriors (2004)",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_(2004_video_game)",
+      "date": "2004-01-01"
+    },
+    "DynastyWarriors4Empires": {
+      "name": "Dynasty Warriors 4: Empires",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_4:_Empires",
+      "date": "2004-01-01"
+    },
+    "HarukanaruTokiNoNakaDe3": {
+      "name": "Harukanaru Toki no Naka de 3",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de_3",
+      "date": "2004-01-01"
+    },
+    "KessenIII": {
+      "name": "Kessen III",
+      "url": "https://en.wikipedia.org/wiki/Kessen_III",
+      "date": "2004-01-01"
+    },
+    "RomanceOfTheThreeKingdomsX": {
+      "name": "Romance of the Three Kingdoms X",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_X",
+      "date": "2004-01-01"
+    },
+    "SamuraiWarriors": {
+      "name": "Samurai Warriors",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors",
+      "date": "2004-01-01"
+    },
+    "SamuraiWarriorsXtremeLegends": {
+      "name": "Samurai Warriors: Xtreme Legends",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors:_Xtreme_Legends",
+      "date": "2004-01-01"
+    },
+    "SangokushiMobile2": {
+      "name": "Sangokushi Mobile 2",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2004-01-01"
+    },
+    "TaikoRisshidenV": {
+      "name": "Taikō Risshiden V",
+      "url": "https://en.wikipedia.org/wiki/Taikou_Risshiden_V",
+      "date": "2004-01-01"
+    },
+    "DeadOrAliveUltimate": {
+      "name": "Dead or Alive Ultimate",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_Ultimate",
+      "date": "2004-01-01"
+    },
+    "FatalFrameIICrimsonButterflyDirectorsCut": {
+      "name": "Fatal Frame II: Crimson Butterfly - Director's Cut",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Frame_II:_Crimson_Butterfly",
+      "date": "2004-01-01"
+    },
+    "GallopRacer2004": {
+      "name": "Gallop Racer 2004",
+      "url": "https://en.wikipedia.org/wiki/Gallop_Racer_2004",
+      "date": "2004-01-01"
+    },
+    "MonsterRancherPOP": {
+      "name": "Monster Rancher POP",
+      "url": "https://en.wikipedia.org/wiki/Monster_Rancher_POP",
+      "date": "2004-01-01"
+    },
+    "MonsterRancherPOP2": {
+      "name": "Monster Rancher POP 2",
+      "url": "https://en.wikipedia.org/wiki/Monster_Rancher_POP",
+      "date": "2004-01-01"
+    },
+    "NinjaGaiden2004": {
+      "name": "Ninja Gaiden (2004)",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_(2004_video_game)",
+      "date": "2004-01-01"
+    },
+    "NinjaGaidenEpisode1Destiny": {
+      "name": "Ninja Gaiden Episode 1: Destiny",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "2004-01-01"
+    },
+    "NinjaGaidenHurricanePackVolumeI": {
+      "name": "Ninja Gaiden Hurricane Pack: Volume I",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "2004-01-01"
+    },
+    "NinjaGaidenHurricanePackVol2": {
+      "name": "Ninja Gaiden: Hurricane Pack Vol. 2",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "2004-01-01"
+    },
+    "RasshouPachisloSengen2Dekadan": {
+      "name": "Rasshou! Pachislo Sengen 2: Dekadan",
+      "url": "https://en.wikipedia.org/wiki/Rasshou!_Pachislo_Sengen_2:_Dekadan",
+      "date": "2004-01-01"
+    },
+    "RealAnotherEdition": {
+      "name": "Real: Another Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "2004-01-01"
+    },
+    "RightBrainGame": {
+      "name": "Right Brain Game",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "2004-01-01"
+    },
+    "TecmoHitParade": {
+      "name": "Tecmo Hit Parade",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "2004-01-01"
+    },
+    "AtelierIris2TheAzothOfDestiny": {
+      "name": "Atelier Iris 2: The Azoth of Destiny",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Iris_2:_The_Azoth_of_Destiny",
+      "date": "2005-01-01"
+    },
+    "DynastyWarriors4Hyper": {
+      "name": "Dynasty Warriors 4 Hyper",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_4_Hyper",
+      "date": "2005-01-01"
+    },
+    "DynastyWarriors5": {
+      "name": "Dynasty Warriors 5",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_5",
+      "date": "2005-01-01"
+    },
+    "DynastyWarriors5Special": {
+      "name": "Dynasty Warriors 5 Special",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_5_Special",
+      "date": "2005-01-01"
+    },
+    "DynastyWarriors5XtremeLegends": {
+      "name": "Dynasty Warriors 5: Xtreme Legends",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_5:_Xtreme_Legends",
+      "date": "2005-01-01"
+    },
+    "DynastyWarriorsAdvance": {
+      "name": "Dynasty Warriors Advance",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_Advance",
+      "date": "2005-01-01"
+    },
+    "G1Jockey4": {
+      "name": "G1 Jockey 4",
+      "url": "https://en.wikipedia.org/wiki/G1_Jockey_4",
+      "date": "2005-01-01"
+    },
+    "HarukanaruTokiNoNakaDe3Izayoiki": {
+      "name": "Harukanaru Toki no Naka de 3 izayoiki",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de_3",
+      "date": "2005-01-01"
+    },
+    "HarukanaruTokiNoNakaDeHachiyosho": {
+      "name": "Harukanaru Toki no Naka de Hachiyosho",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de",
+      "date": "2005-01-01"
+    },
+    "HarukanaruTokiNoNakaDeHisutori": {
+      "name": "Harukanaru Toki no Naka de Hisutori",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de",
+      "date": "2005-01-01"
+    },
+    "NobunagaNoYaboKakushin": {
+      "name": "Nobunaga no Yabō: Kakushin",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "2005-01-01"
+    },
+    "SamuraiWarriorsStateOfWar": {
+      "name": "Samurai Warriors: State of War",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors:_State_of_War",
+      "date": "2005-01-01"
+    },
+    "WinningPost7": {
+      "name": "Winning Post 7",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post",
+      "date": "2005-01-01"
+    },
+    "ZillOllInfinite": {
+      "name": "Zill O'll ~infinite~",
+      "url": "https://en.wikipedia.org/wiki/Zill_O'll_Infinite",
+      "date": "2005-01-01"
+    },
+    "DeadOrAlive4": {
+      "name": "Dead or Alive 4",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_4",
+      "date": "2005-01-01"
+    },
+    "DokodemoRasshouPachisloSengen": {
+      "name": "Dokodemo Rasshou! Pachislo Sengen",
+      "url": "https://en.wikipedia.org/wiki/Dokodemo_Rasshou!_Pachislo_Sengen",
+      "date": "2005-01-01"
+    },
+    "FatalFrameIIITheTormented": {
+      "name": "Fatal Frame III: The Tormented",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Frame_III:_The_Tormented",
+      "date": "2005-01-01"
+    },
+    "MonsterRancherEVO": {
+      "name": "Monster Rancher EVO",
+      "url": "https://en.wikipedia.org/wiki/Monster_Rancher_EVO",
+      "date": "2005-01-01"
+    },
+    "NinjaGaidenBlack": {
+      "name": "Ninja Gaiden Black",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_Black",
+      "date": "2005-01-01"
+    },
+    "RasshouPachisloSengen3RioDeCarnivalJuujika600Shiki": {
+      "name": "Rasshou! Pachislo Sengen 3: Rio de Carnival, Juujika 600 Shiki",
+      "url": "https://en.wikipedia.org/wiki/Rasshou!_Pachislo_Sengen_3:_Rio_de_Carnival%2C_Juujika_600_Shiki",
+      "date": "2005-01-01"
+    },
+    "TecmoClassicArcade": {
+      "name": "Tecmo Classic Arcade",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Classic_Arcade",
+      "date": "2005-01-01"
+    },
+    "Tokobot": {
+      "name": "Tokobot",
+      "url": "https://en.wikipedia.org/wiki/Tokobot",
+      "date": "2005-01-01"
+    },
+    "Trapt": {
+      "name": "Trapt",
+      "url": "https://en.wikipedia.org/wiki/Trapt_(video_game)",
+      "date": "2005-01-01"
+    },
+    "AtelierIris3GrandPhantasm": {
+      "name": "Atelier Iris 3: Grand Phantasm",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Iris_3:_Grand_Phantasm",
+      "date": "2006-01-01"
+    },
+    "DynastyWarriors5Empires": {
+      "name": "Dynasty Warriors 5: Empires",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_5:_Empires",
+      "date": "2006-01-01"
+    },
+    "DynastyWarriorsMahjong": {
+      "name": "Dynasty Warriors Mahjong",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_Mahjong",
+      "date": "2006-01-01"
+    },
+    "DynastyWarriorsOnline": {
+      "name": "Dynasty Warriors Online",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_Online",
+      "date": "2006-01-01"
+    },
+    "DynastyWarriorsVol2": {
+      "name": "Dynasty Warriors Vol. 2",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_Vol._2",
+      "date": "2006-01-01"
+    },
+    "GitarooManLives": {
+      "name": "Gitaroo Man Lives!",
+      "url": "https://en.wikipedia.org/wiki/Gitaroo_Man_Lives!",
+      "date": "2006-01-01"
+    },
+    "HarukanaruTokiNoNakaDe3UnmeiNoRabirinsu": {
+      "name": "Harukanaru Toki no Naka de 3 unmei no rabirinsu",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de_3",
+      "date": "2006-01-01"
+    },
+    "HarukanaruTokiNoNakaDeMaihitoyo": {
+      "name": "Harukanaru Toki no Naka de Maihitoyo",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de",
+      "date": "2006-01-01"
+    },
+    "NavalOpsWarshipGunner2": {
+      "name": "Naval Ops: Warship Gunner 2",
+      "url": "https://en.wikipedia.org/wiki/Naval_Ops:_Warship_Gunner_2",
+      "date": "2006-01-01"
+    },
+    "RomanceOfTheThreeKingdomsXI": {
+      "name": "Romance of the Three Kingdoms XI",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_XI",
+      "date": "2006-01-01"
+    },
+    "SamuraiWarriors2": {
+      "name": "Samurai Warriors 2",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors_2",
+      "date": "2006-01-01"
+    },
+    "SamuraiWarriors2Empires": {
+      "name": "Samurai Warriors 2: Empires",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors_2:_Empires",
+      "date": "2006-01-01"
+    },
+    "SangokushiMobile3": {
+      "name": "Sangokushi Mobile 3",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2006-01-01"
+    },
+    "DeadOrAliveXtreme2": {
+      "name": "Dead or Alive Xtreme 2",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_Xtreme_2",
+      "date": "2006-01-01"
+    },
+    "GallopRacer2006": {
+      "name": "Gallop Racer 2006",
+      "url": "https://en.wikipedia.org/wiki/Gallop_Racer_2006",
+      "date": "2006-01-01"
+    },
+    "RasshouPachisloSengen4ShinMoguMoguFuurinkasanRioDeCarnival": {
+      "name": "Rasshou! Pachislo Sengen 4: Shin Mogu Mogu Fuurinkasan Rio de Carnival",
+      "url": "https://en.wikipedia.org/wiki/Rasshou!_Pachislo_Sengen_4:_Shin_Mogu_Mogu_Fuurinkasan_Rio_de_Carnival",
+      "date": "2006-01-01"
+    },
+    "SuperSwingGolf": {
+      "name": "Super Swing Golf",
+      "url": "https://en.wikipedia.org/wiki/Super_Swing_Golf",
+      "date": "2006-01-01"
+    },
+    "TecmoSportsBakuretsuKing": {
+      "name": "Tecmo Sports: Bakuretsu King",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "2006-01-01"
+    },
+    "TokobotPlusMysteriesOfTheKarakuri": {
+      "name": "Tokobot Plus: Mysteries of the Karakuri",
+      "url": "https://en.wikipedia.org/wiki/Tokobot_Plus:_Mysteries_of_the_Karakuri",
+      "date": "2006-01-01"
+    },
+    "BladestormTheHundredYearsWar": {
+      "name": "Bladestorm: The Hundred Years' War",
+      "url": "https://en.wikipedia.org/wiki/Bladestorm:_The_Hundred_Years'_War",
+      "date": "2007-01-01"
+    },
+    "DynastyWarriors6": {
+      "name": "Dynasty Warriors 6",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_6",
+      "date": "2007-01-01"
+    },
+    "DynastyWarriorsDSFightersBattle": {
+      "name": "Dynasty Warriors DS: Fighter's Battle",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_DS:_Fighter's_Battle",
+      "date": "2007-01-01"
+    },
+    "DynastyWarriorsGundam": {
+      "name": "Dynasty Warriors: Gundam",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors:_Gundam",
+      "date": "2007-01-01"
+    },
+    "FatalInertia": {
+      "name": "Fatal Inertia",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Inertia",
+      "date": "2007-01-01"
+    },
+    "G1Jockey42007": {
+      "name": "G1 Jockey 4 2007",
+      "url": "https://en.wikipedia.org/wiki/G1_Jockey_4_2007",
+      "date": "2007-01-01"
+    },
+    "KiniroNoCorda2": {
+      "name": "Kin'iro no Corda 2",
+      "url": "https://en.wikipedia.org/wiki/Kin'iro_no_Corda",
+      "date": "2007-01-01"
+    },
+    "KiniroNoCorda2Encore": {
+      "name": "Kin'iro no Corda 2 encore",
+      "url": "https://en.wikipedia.org/wiki/Kin'iro_no_Corda",
+      "date": "2007-01-01"
+    },
+    "SamuraiWarriorsKatana": {
+      "name": "Samurai Warriors: Katana",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors:_Katana",
+      "date": "2007-01-01"
+    },
+    "SamuraiWarriors2XtremeLegends": {
+      "name": "Samurai Warriors 2: Xtreme Legends",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors_2:_Xtreme_Legends",
+      "date": "2007-01-01"
+    },
+    "WarriorsOrochi": {
+      "name": "Warriors Orochi",
+      "url": "https://en.wikipedia.org/wiki/Warriors_Orochi",
+      "date": "2007-01-01"
+    },
+    "WinningPost7Maximum2007": {
+      "name": "Winning Post 7 Maximum 2007",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post_7_Maximum_2007",
+      "date": "2007-01-01"
+    },
+    "NinjaGaidenSigma": {
+      "name": "Ninja Gaiden Sigma",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_%CE%A3_PS3",
+      "date": "2007-01-01"
+    },
+    "RakushouPachiSlotSengen5RioParadise": {
+      "name": "Rakushou! Pachi-Slot Sengen 5: Rio Paradise",
+      "url": "https://en.wikipedia.org/wiki/Rasshou!_Pachislo_Sengen",
+      "date": "2007-01-01"
+    },
+    "RakushouPachiSlotSengen6Rio2CruisingVanadis": {
+      "name": "Rakushou! Pachi-Slot Sengen 6: Rio 2 Cruising Vanadis",
+      "url": "https://en.wikipedia.org/wiki/Rasshou!_Pachislo_Sengen",
+      "date": "2007-01-01"
+    },
+    "SuperSwingGolfSeason2": {
+      "name": "Super Swing Golf: Season 2",
+      "url": "https://en.wikipedia.org/wiki/Super_Swing_Golf:_Season_2",
+      "date": "2007-01-01"
+    },
+    "AtelierLiseTheAlchemistOfOrde": {
+      "name": "Atelier Lise: The Alchemist of Orde",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2007-01-01"
+    },
+    "DynastyWarriors6Special": {
+      "name": "Dynasty Warriors 6 Special",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_6_Special",
+      "date": "2008-01-01"
+    },
+    "DynastyWarriorsGundam2": {
+      "name": "Dynasty Warriors: Gundam 2",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors:_Gundam_2",
+      "date": "2008-01-01"
+    },
+    "DynastyWarriorsGundamSpecial": {
+      "name": "Dynasty Warriors: Gundam Special",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2008-01-01"
+    },
+    "HarukanaruTokiNoNakaDe4": {
+      "name": "Harukanaru Toki no Naka de 4",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de",
+      "date": "2008-01-01"
+    },
+    "HarukanaruTokiNoNakaDeYumeNoUkihashi": {
+      "name": "Harukanaru Toki no Naka de Yume no Ukihashi",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de",
+      "date": "2008-01-01"
+    },
+    "MobileShinSangokumuso": {
+      "name": "Mobile Shin Sangokumusō",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2008-01-01"
+    },
+    "NeoAngeliqueAbyss": {
+      "name": "Neo Angelique ~Abyss~",
+      "url": "https://en.wikipedia.org/wiki/Neo_Angelique_~Abyss~",
+      "date": "2008-01-01"
+    },
+    "PopCutieStreetFashionSimulation": {
+      "name": "Pop Cutie! Street Fashion Simulation",
+      "url": "https://en.wikipedia.org/wiki/Pop_Cutie!_Street_Fashion_Simulation",
+      "date": "2008-01-01"
+    },
+    "PreyTheStars": {
+      "name": "Prey the Stars",
+      "url": "https://en.wikipedia.org/wiki/Prey_the_Stars",
+      "date": "2008-01-01"
+    },
+    "SaihaiNoYukue": {
+      "name": "Saihai no Yukue",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2008-01-01"
+    },
+    "SangokushiMobile4": {
+      "name": "Sangokushi Mobile 4",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2008-01-01"
+    },
+    "SangokushiOnline": {
+      "name": "Sangokushi Online",
+      "url": "https://en.wikipedia.org/wiki/Sangokushi_Online",
+      "date": "2008-01-01"
+    },
+    "WarriorsOrochi2": {
+      "name": "Warriors Orochi 2",
+      "url": "https://en.wikipedia.org/wiki/Warriors_Orochi_2",
+      "date": "2008-01-01"
+    },
+    "WinningPost7Maximum2008": {
+      "name": "Winning Post 7 Maximum 2008",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post_7_Maximum_2008",
+      "date": "2008-01-01"
+    },
+    "DeadOrAliveOnline": {
+      "name": "Dead or Alive Online",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_Online",
+      "date": "2008-01-01"
+    },
+    "FatalFrameMaskOfTheLunarEclipse": {
+      "name": "Fatal Frame: Mask of the Lunar Eclipse",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Frame:_Mask_of_the_Lunar_Eclipse",
+      "date": "2008-01-01"
+    },
+    "NinjaGaidenII": {
+      "name": "Ninja Gaiden II (2008)",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_II_(2008_video_game)",
+      "date": "2008-01-01"
+    },
+    "NinjaGaidenDragonSword": {
+      "name": "Ninja Gaiden Dragon Sword",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_Dragon_Sword",
+      "date": "2008-01-01"
+    },
+    "OyakuDeAsoberuDSEhonUkkariPenelope": {
+      "name": "Oyaku de Asoberu DS Ehon: Ukkari Penelope",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "2008-01-01"
+    },
+    "RygarTheBattleOfArgus": {
+      "name": "Rygar: The Battle of Argus",
+      "url": "https://en.wikipedia.org/wiki/Rygar:_The_Legendary_Adventure",
+      "date": "2008-01-01"
+    },
+    "DynastyWarriors6Empires": {
+      "name": "Dynasty Warriors 6: Empires",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_6:_Empires",
+      "date": "2009-01-01"
+    },
+    "DynastyWarriorsStrikeforce": {
+      "name": "Dynasty Warriors: Strikeforce",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors:_Strikeforce",
+      "date": "2009-01-01"
+    },
+    "HarukanaruTokiNoNakaDeYumeNoUkihashiSpecial": {
+      "name": "Harukanaru Toki no Naka de Yume no Ukihashi Special",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de",
+      "date": "2009-01-01"
+    },
+    "KiniroNoCorda2F": {
+      "name": "Kin'iro no Corda 2 f",
+      "url": "https://en.wikipedia.org/wiki/Kin'iro_no_Corda",
+      "date": "2009-01-01"
+    },
+    "KiniroNoCorda2FEncore": {
+      "name": "Kin'iro no Corda 2 f encore",
+      "url": "https://en.wikipedia.org/wiki/Kin'iro_no_Corda",
+      "date": "2009-01-01"
+    },
+    "LoveSummit": {
+      "name": "LoveφSummit",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2009-01-01"
+    },
+    "MonsterRacers": {
+      "name": "Monster Racers",
+      "url": "https://en.wikipedia.org/wiki/Monster_Racers",
+      "date": "2009-01-01"
+    },
+    "MusouOrochiZ": {
+      "name": "Musou Orochi Z",
+      "url": "https://en.wikipedia.org/wiki/Musou_Orochi_Z",
+      "date": "2009-01-01"
+    },
+    "NobunagaNoYaboTendo": {
+      "name": "Nobunaga no Yabō: Tendō",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "2009-01-01"
+    },
+    "RomanceOfTheThreeKingdomsTouch": {
+      "name": "Romance of the Three Kingdoms Touch",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2009-01-01"
+    },
+    "SamuraiWarriors3": {
+      "name": "Samurai Warriors 3",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors_3",
+      "date": "2009-01-01"
+    },
+    "ZillOllInfinitePlus": {
+      "name": "Zill O'll ~infinite plus~",
+      "url": "https://en.wikipedia.org/wiki/Zill_O'll_Infinite",
+      "date": "2009-01-01"
+    },
+    "AibouDS": {
+      "name": "Aibou DS",
+      "url": "https://en.wikipedia.org/wiki/AIBOU:_Tokyo_Detective_Duo",
+      "date": "2009-01-01"
+    },
+    "TheGirlsOfDeadOrAliveBlackjack": {
+      "name": "The Girls of Dead or Alive: Blackjack",
+      "url": "https://en.wikipedia.org/wiki/The_Girls_of_Dead_or_Alive:_Blackjack",
+      "date": "2009-01-01"
+    },
+    "NinjaGaidenSigma2": {
+      "name": "Ninja Gaiden Sigma 2",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_Sigma_2",
+      "date": "2009-01-01"
+    },
+    "SasamiKisscomi": {
+      "name": "Sasami Kisscomi",
+      "url": "https://en.wikipedia.org/wiki/List_of_Tecmo_games",
+      "date": "2009-01-01"
+    },
+    "UndeadKnights": {
+      "name": "Undead Knights",
+      "url": "https://en.wikipedia.org/wiki/Undead_Knights",
+      "date": "2009-01-01"
+    },
+    "AtelierLinaTheAlchemistOfStrahl": {
+      "name": "Atelier Lina: The Alchemist of Strahl",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2009-01-01"
+    },
+    "WinningPostWorld": {
+      "name": "Winning Post World",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post",
+      "date": "2009-01-01"
+    },
+    "DynastyWarriorsGundam3": {
+      "name": "Dynasty Warriors: Gundam 3",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors:_Gundam_3",
+      "date": "2010-01-01"
+    },
+    "DynastyWarriorsStrikeforce2": {
+      "name": "Dynasty Warriors: Strikeforce 2",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2010-01-01"
+    },
+    "IshinNoArashiShippuRyumaden": {
+      "name": "Ishin no Arashi: Shippū Ryūmaden",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2010-01-01"
+    },
+    "KiniroNoCorda3": {
+      "name": "Kin'iro no Corda 3",
+      "url": "https://en.wikipedia.org/wiki/Kin'iro_no_Corda",
+      "date": "2010-01-01"
+    },
+    "RomanceOfTheThreeKingdoms2": {
+      "name": "Romance of the Three Kingdoms 2",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_2",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:521690",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 521690"
+        ]
+      }
+    },
+    "TrinitySoulsOfZillOll": {
+      "name": "Trinity: Souls of Zill O'll",
+      "url": "https://en.wikipedia.org/wiki/Trinity:_Souls_of_Zill_O'll",
+      "date": "2010-01-01"
+    },
+    "UnchartedWatersOnline": {
+      "name": "Uncharted Waters Online",
+      "url": "https://en.wikipedia.org/wiki/Uncharted_Waters_Online",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:224320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 224320"
+        ]
+      }
+    },
+    "QuantumTheory": {
+      "name": "Quantum Theory",
+      "url": "https://en.wikipedia.org/wiki/Quantum_Theory_(video_game)",
+      "date": "2010-01-01"
+    },
+    "TecmoBowlThrowback": {
+      "name": "Tecmo Bowl Throwback",
+      "url": "https://en.wikipedia.org/wiki/Tecmo_Bowl_Throwback",
+      "date": "2010-01-01"
+    },
+    "AtelierTotoriTheAdventurerOfArland": {
+      "name": "Atelier Totori: The Adventurer of Arland",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Totori:_The_Adventurer_of_Arland",
+      "date": "2010-01-01"
+    },
+    "DeadOrAliveParadise": {
+      "name": "Dead or Alive Paradise",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_Paradise",
+      "date": "2010-01-01"
+    },
+    "FistOfTheNorthStarKensRage": {
+      "name": "Fist of the North Star: Ken's Rage",
+      "url": "https://en.wikipedia.org/wiki/Fist_of_the_North_Star:_Ken's_Rage",
+      "date": "2010-01-01"
+    },
+    "MetroidOtherM": {
+      "name": "Metroid: Other M",
+      "url": "https://en.wikipedia.org/wiki/Metroid:_Other_M",
+      "date": "2010-01-01"
+    },
+    "WinningPostWorld2010": {
+      "name": "Winning Post World 2010",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post",
+      "date": "2010-01-01"
+    },
+    "N100manNinNoKiniroNoCorda": {
+      "name": "100man-nin no Kiniro no Corda",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2011-01-01"
+    },
+    "DynastyWarriors7": {
+      "name": "Dynasty Warriors 7",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_7",
+      "date": "2011-01-01"
+    },
+    "DynastyWarriorsNext": {
+      "name": "Dynasty Warriors Next",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_Next",
+      "date": "2011-01-01"
+    },
+    "HarukanaruTokiNoNakaDe5": {
+      "name": "Harukanaru Toki no Naka de 5",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de",
+      "date": "2011-01-01"
+    },
+    "MISSPrincessMissPuri": {
+      "name": "MISS PRINCESS: Miss Puri!",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_games",
+      "date": "2011-01-01"
+    },
+    "SamuraiCats": {
+      "name": "Samurai Cats",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "2011-01-01"
+    },
+    "SamuraiWarriorsChronicles": {
+      "name": "Samurai Warriors: Chronicles",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors:_Chronicles",
+      "date": "2011-01-01"
+    },
+    "SengokuMuso3Moshoden": {
+      "name": "Sengoku Musō 3: Mōshōden",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors_3",
+      "date": "2011-01-01"
+    },
+    "SengokuMuso3Z": {
+      "name": "Sengoku Musō 3 Z",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors_3",
+      "date": "2011-01-01"
+    },
+    "AtelierMeruruTheApprenticeOfArland": {
+      "name": "Atelier Meruru: The Apprentice of Arland",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Meruru:_The_Apprentice_of_Arland",
+      "date": "2011-01-01"
+    },
+    "ChampionJockeyG1JockeyAndGallopRacer": {
+      "name": "Champion Jockey: G1 Jockey & Gallop Racer",
+      "url": "https://en.wikipedia.org/wiki/Champion_Jockey:_G1_Jockey_%26_Gallop_Racer",
+      "date": "2011-01-01"
+    },
+    "DeadOrAliveDimensions": {
+      "name": "Dead or Alive: Dimensions",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive:_Dimensions",
+      "date": "2011-01-01"
+    },
+    "WarriorsLegendsOfTroy": {
+      "name": "Warriors: Legends of Troy",
+      "url": "https://en.wikipedia.org/wiki/Warriors:_Legends_of_Troy",
+      "date": "2011-01-01"
+    },
+    "HarukanaruTokiNoNakaDe5Kazahanaki": {
+      "name": "Harukanaru Toki no Naka de 5 kazahanaki",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de",
+      "date": "2012-01-01"
+    },
+    "RomanceOfTheThreeKingdomsXII": {
+      "name": "Romance of the Three Kingdoms XII",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_12",
+      "date": "2012-01-01"
+    },
+    "SengokuMuso3ZSpecial": {
+      "name": "Sengoku Musō 3 Z Special",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors_3",
+      "date": "2012-01-01"
+    },
+    "WarriorsOrochi3": {
+      "name": "Warriors Orochi 3",
+      "url": "https://en.wikipedia.org/wiki/Warriors_Orochi_3",
+      "date": "2012-01-01"
+    },
+    "WarriorsOrochi3Hyper": {
+      "name": "Warriors Orochi 3 Hyper",
+      "url": "https://en.wikipedia.org/wiki/Warriors_Orochi_3",
+      "date": "2012-01-01"
+    },
+    "WarriorsOrochi3Special": {
+      "name": "Warriors Orochi 3 Special",
+      "url": "https://en.wikipedia.org/wiki/Warriors_Orochi_3",
+      "date": "2012-01-01"
+    },
+    "AtelierAyeshaTheAlchemistOfDusk": {
+      "name": "Atelier Ayesha: The Alchemist of Dusk",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Ayesha:_The_Alchemist_of_Dusk",
+      "date": "2012-01-01"
+    },
+    "AtelierElkroneDearForOtomate": {
+      "name": "Atelier Elkrone: Dear for Otomate",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2012-01-01"
+    },
+    "CielNosurge": {
+      "name": "Ciel Nosurge",
+      "url": "https://en.wikipedia.org/wiki/Ciel_Nosurge",
+      "date": "2012-01-01"
+    },
+    "DeadOrAlive5": {
+      "name": "Dead or Alive 5",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_5",
+      "date": "2012-01-01"
+    },
+    "FistOfTheNorthStarKensRage2": {
+      "name": "Fist of the North Star: Ken's Rage 2",
+      "url": "https://en.wikipedia.org/wiki/Fist_of_the_North_Star:_Ken's_Rage_2",
+      "date": "2012-01-01"
+    },
+    "NinjaGaiden3": {
+      "name": "Ninja Gaiden 3",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_3",
+      "date": "2012-01-01"
+    },
+    "NinjaGaiden3RazorsEdge": {
+      "name": "Ninja Gaiden 3: Razor's Edge",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_3",
+      "date": "2012-01-01"
+    },
+    "OnePiecePirateWarriors": {
+      "name": "One Piece: Pirate Warriors",
+      "url": "https://en.wikipedia.org/wiki/One_Piece:_Pirate_Warriors",
+      "date": "2012-01-01"
+    },
+    "PokemonConquest": {
+      "name": "Pokémon Conquest",
+      "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Conquest",
+      "date": "2012-01-01"
+    },
+    "ProjectZero2WiiEdition": {
+      "name": "Project Zero 2: Wii Edition",
+      "url": "https://en.wikipedia.org/wiki/Project_Zero_2:_Wii_Edition",
+      "date": "2012-01-01"
+    },
+    "SpiritCameraTheCursedMemoir": {
+      "name": "Spirit Camera: The Cursed Memoir",
+      "url": "https://en.wikipedia.org/wiki/Spirit_Camera",
+      "date": "2012-01-01"
+    },
+    "DynastyKingdoms": {
+      "name": "Dynasty Kingdoms",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Kingdoms",
+      "date": "2013-01-01"
+    },
+    "NobunagasAmbitionSphereOfInfluence": {
+      "name": "Nobunaga's Ambition: Sphere of Influence",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:392470",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 392470"
+        ]
+      }
+    },
+    "WarriorsOrochi3Ultimate": {
+      "name": "Warriors Orochi 3 Ultimate",
+      "url": "https://en.wikipedia.org/wiki/Warriors_Orochi_3",
+      "date": "2013-01-01"
+    },
+    "AtelierEschaAndLogyAlchemistsOfTheDuskSky": {
+      "name": "Atelier Escha & Logy: Alchemists of the Dusk Sky",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Escha_%26_Logy:_Alchemists_of_the_Dusk_Sky",
+      "date": "2013-01-01"
+    },
+    "DeadOrAlive5Ultimate": {
+      "name": "Dead or Alive 5 Ultimate",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_5_Ultimate",
+      "date": "2013-01-01"
+    },
+    "DynastyWarriors8": {
+      "name": "Dynasty Warriors 8",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_8",
+      "date": "2013-01-01"
+    },
+    "DynastyWarriors8XtremeLegends": {
+      "name": "Dynasty Warriors 8: Xtreme Legends",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_8:_Xtreme_Legends",
+      "date": "2013-01-01"
+    },
+    "DynastyWarriorsGundamReborn": {
+      "name": "Dynasty Warriors: Gundam Reborn",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors:_Gundam_Reborn",
+      "date": "2013-01-01"
+    },
+    "GetenNoHana": {
+      "name": "Geten no Hana",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2013-01-01"
+    },
+    "KiniroNoCorda3FullVoiceSpecial": {
+      "name": "Kin'iro no Corda 3: Full Voice Special",
+      "url": "https://en.wikipedia.org/wiki/Kin'iro_no_Corda",
+      "date": "2013-01-01"
+    },
+    "OnePiecePirateWarriors2": {
+      "name": "One Piece: Pirate Warriors 2",
+      "url": "https://en.wikipedia.org/wiki/One_Piece:_Pirate_Warriors_2",
+      "date": "2013-01-01"
+    },
+    "ToukidenTheAgeOfDemons": {
+      "name": "Toukiden: The Age of Demons",
+      "url": "https://en.wikipedia.org/wiki/Toukiden:_The_Age_of_Demons",
+      "date": "2013-01-01"
+    },
+    "SamuraiWarriorsChronicles3": {
+      "name": "Samurai Warriors: Chronicles 3",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors:_Chronicles_3",
+      "date": "2014-01-01"
+    },
+    "ArNosurge": {
+      "name": "Ar Nosurge",
+      "url": "https://en.wikipedia.org/wiki/Ar_Nosurge",
+      "date": "2014-01-01"
+    },
+    "AtelierQuestboard": {
+      "name": "Atelier Questboard",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2014-01-01"
+    },
+    "AtelierShallieAlchemistsOfTheDuskSea": {
+      "name": "Atelier Shallie: Alchemists of the Dusk Sea",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Shallie:_Alchemists_of_the_Dusk_Sea",
+      "date": "2014-01-01"
+    },
+    "DaikoukaiJidaiVRoadToZipang": {
+      "name": "Daikoukai Jidai V: Road to Zipang",
+      "url": "https://en.wikipedia.org/wiki/Uncharted_Waters",
+      "date": "2014-01-01"
+    },
+    "DeceptionIVBloodTies": {
+      "name": "Deception IV: Blood Ties",
+      "url": "https://en.wikipedia.org/wiki/Deception_IV:_Blood_Ties",
+      "date": "2014-01-01"
+    },
+    "DerbyMusou": {
+      "name": "Derby Musou",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2014-01-01"
+    },
+    "DynastyWarriors8Empires": {
+      "name": "Dynasty Warriors 8: Empires",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_8:_Empires",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:322520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 322520"
+        ]
+      }
+    },
+    "DynastyWarriorsOnline2014": {
+      "name": "Dynasty Warriors Online",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_Online",
+      "date": "2014-01-01"
+    },
+    "FatalFrameMaidenOfTheBlackWater": {
+      "name": "Fatal Frame: Maiden of the Black Water",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Frame:_The_Black_Haired_Shrine_Maiden",
+      "date": "2014-01-01"
+    },
+    "HyruleWarriors": {
+      "name": "Hyrule Warriors",
+      "url": "https://en.wikipedia.org/wiki/Hyrule_Warriors",
+      "date": "2014-01-01"
+    },
+    "KiniroNoCorda3AnotherskyFeatAmaneGakuen": {
+      "name": "Kin'iro no Corda 3 AnotherSky feat. Amane Gakuen",
+      "url": "https://en.wikipedia.org/wiki/Kin'iro_no_Corda",
+      "date": "2014-01-01"
+    },
+    "KiniroNoCorda3AnotherskyFeatJinnan": {
+      "name": "Kin'iro no Corda 3 AnotherSky feat. Jinnan",
+      "url": "https://en.wikipedia.org/wiki/Kin'iro_no_Corda",
+      "date": "2014-01-01"
+    },
+    "KiniroNoCorda3AnotherskyFeatShiseikan": {
+      "name": "Kin'iro no Corda 3 AnotherSky feat. Shiseikan",
+      "url": "https://en.wikipedia.org/wiki/Kin'iro_no_Corda",
+      "date": "2014-01-01"
+    },
+    "SamuraiWarriors4": {
+      "name": "Samurai Warriors 4",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors_4",
+      "date": "2014-01-01"
+    },
+    "SamuraiWarriors4II": {
+      "name": "Samurai Warriors 4-II",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors_4-II",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:348470",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 348470"
+        ]
+      }
+    },
+    "SengokuMusouShoot": {
+      "name": "Sengoku Musou Shoot",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2014-01-01"
+    },
+    "ToukidenKiwami": {
+      "name": "Toukiden: Kiwami",
+      "url": "https://en.wikipedia.org/wiki/Toukiden:_The_Age_of_Demons",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:363130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 363130"
+        ]
+      }
+    },
+    "WinningPostWorld8": {
+      "name": "Winning Post World 8",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post_World_8",
+      "date": "2014-01-01"
+    },
+    "YaibaNinjaGaidenZ": {
+      "name": "Yaiba: Ninja Gaiden Z",
+      "url": "https://en.wikipedia.org/wiki/Yaiba:_Ninja_Gaiden_Z",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:252230",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 252230"
+        ]
+      }
+    },
+    "ArslanTheWarriorsOfLegend": {
+      "name": "Arslan: The Warriors of Legend",
+      "url": "https://en.wikipedia.org/wiki/Arslan:_The_Warriors_of_Legend",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:401890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 401890"
+        ]
+      }
+    },
+    "AtelierSophieTheAlchemistOfTheMysteriousBook": {
+      "name": "Atelier Sophie: The Alchemist of the Mysterious Book",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Sophie:_The_Alchemist_of_the_Mysterious_Book",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:527270",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 527270"
+        ]
+      }
+    },
+    "BladestormNightmare": {
+      "name": "Bladestorm: Nightmare",
+      "url": "https://en.wikipedia.org/wiki/Bladestorm:_Nightmare",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:350310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 350310"
+        ]
+      }
+    },
+    "DeadOrAlive5LastRound": {
+      "name": "Dead or Alive 5 Last Round",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_5_Last_Round",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:311730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 311730"
+        ]
+      }
+    },
+    "DeceptionIVTheNightmarePrincess": {
+      "name": "Deception IV: The Nightmare Princess",
+      "url": "https://en.wikipedia.org/wiki/Deception_IV:_The_Nightmare_Princess",
+      "date": "2015-01-01"
+    },
+    "HarukanaruTokiNoNakaDe6": {
+      "name": "Harukanaru Toki no Naka de 6",
+      "url": "https://en.wikipedia.org/wiki/Harukanaru_Toki_no_Naka_de",
+      "date": "2015-01-01"
+    },
+    "NightsOfAzure": {
+      "name": "Nights of Azure",
+      "url": "https://en.wikipedia.org/wiki/Nights_of_Azure",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:527280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 527280"
+        ]
+      }
+    },
+    "OnePiecePirateWarriors3": {
+      "name": "One Piece: Pirate Warriors 3",
+      "url": "https://en.wikipedia.org/wiki/One_Piece:_Pirate_Warriors_3",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:331600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 331600"
+        ]
+      }
+    },
+    "SamuraiWarriors4Empires": {
+      "name": "Samurai Warriors 4: Empires",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors_4",
+      "date": "2015-01-01"
+    },
+    "AtelierFirisTheAlchemistAndTheMysteriousJourney": {
+      "name": "Atelier Firis: The Alchemist and the Mysterious Journey",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Firis:_The_Alchemist_and_the_Mysterious_Journey",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:527290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 527290"
+        ]
+      }
+    },
+    "AttackOnTitan": {
+      "name": "Attack on Titan",
+      "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_(video_game)",
+      "date": "2016-01-01"
+    },
+    "BerserkAndTheBandOfTheHawk": {
+      "name": "Berserk and the Band of the Hawk",
+      "url": "https://en.wikipedia.org/wiki/Berserk_and_the_Band_of_the_Hawk",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:502280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 502280"
+        ]
+      }
+    },
+    "DeadOrAliveXtreme3": {
+      "name": "Dead or Alive Xtreme 3",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_Xtreme_3",
+      "date": "2016-01-01"
+    },
+    "DynastyWarriorsGodseekers": {
+      "name": "Dynasty Warriors: Godseekers",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors:_Godseekers",
+      "date": "2016-01-01"
+    },
+    "HyruleWarriorsLegends": {
+      "name": "Hyrule Warriors Legends",
+      "url": "https://en.wikipedia.org/wiki/Hyrule_Warriors",
+      "date": "2016-01-01"
+    },
+    "KiniroNoCorda4": {
+      "name": "Kin'iro no Corda 4",
+      "url": "https://en.wikipedia.org/wiki/Kin'iro_no_Corda",
+      "date": "2016-01-01"
+    },
+    "RomanceOfTheThreeKingdomsXIII": {
+      "name": "Romance of the Three Kingdoms XIII",
+      "url": "https://en.wikipedia.org/wiki/Romance_of_the_Three_Kingdoms_XIII",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:363150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 363150"
+        ]
+      }
+    },
+    "SamuraiWarriorsSpiritOfSanada": {
+      "name": "Samurai Warriors: Spirit of Sanada",
+      "url": "https://en.wikipedia.org/wiki/Samurai_Warriors:_Spirit_of_Sanada",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:595740",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 595740"
+        ]
+      }
+    },
+    "Toukiden2": {
+      "name": "Toukiden 2",
+      "url": "https://en.wikipedia.org/wiki/Toukiden_2",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:551730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 551730"
+        ]
+      }
+    },
+    "YoKaiSangokushi": {
+      "name": "Yo-kai Sangokushi",
+      "url": "https://en.wikipedia.org/wiki/Yo-kai_Sangokushi",
+      "date": "2016-01-01"
+    },
+    "AtelierLydieAndSoeurAlchemistsOfTheMysteriousPainting": {
+      "name": "Atelier Lydie & Soeur: Alchemists of the Mysterious Painting",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2017-01-01"
+    },
+    "AttackOnTitanEscapeFromCertainDeath": {
+      "name": "Attack on Titan: Escape from Certain Death",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2017-01-01"
+    },
+    "BlueReflection": {
+      "name": "Blue Reflection",
+      "url": "https://en.wikipedia.org/wiki/Blue_Reflection",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:658260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 658260"
+        ]
+      }
+    },
+    "ChampionJockeySpecial": {
+      "name": "Champion Jockey Special",
+      "url": "https://en.wikipedia.org/wiki/Champion_Jockey_Special",
+      "date": "2017-01-01"
+    },
+    "FireEmblemWarriors": {
+      "name": "Fire Emblem Warriors",
+      "url": "https://en.wikipedia.org/wiki/Fire_Emblem_Warriors",
+      "date": "2017-01-01"
+    },
+    "KiniroNoCordaOctave": {
+      "name": "Kin'iro no Corda Octave",
+      "url": "https://en.wikipedia.org/wiki/Kin'iro_no_Corda",
+      "date": "2017-01-01"
+    },
+    "NightsOfAzure2BrideOfTheNewMoon": {
+      "name": "Nights of Azure 2: Bride of the New Moon",
+      "url": "https://en.wikipedia.org/wiki/Nights_of_Azure_2:_Bride_of_the_New_Moon",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:636570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 636570"
+        ]
+      }
+    },
+    "Nioh": {
+      "name": "Nioh",
+      "url": "https://en.wikipedia.org/wiki/Nioh",
+      "date": "2017-01-01"
+    },
+    "NobunagasAmbitionTaishi": {
+      "name": "Nobunaga's Ambition: Taishi",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:628890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 628890"
+        ]
+      }
+    },
+    "SangokushiLegion": {
+      "name": "Sangokushi Legion",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2017-01-01"
+    },
+    "WarriorsAllStars": {
+      "name": "Warriors All-Stars",
+      "url": "https://en.wikipedia.org/wiki/Warriors_All-Stars",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:610190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 610190"
+        ]
+      }
+    },
+    "WinningPost82017": {
+      "name": "Winning Post 8 2017",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:526580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 526580"
+        ]
+      }
+    },
+    "AtelierOnlineAlchemistsOfTheBrasier": {
+      "name": "Atelier Online: Alchemists of the Brasier",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2018-01-01"
+    },
+    "AttackOnTitan2": {
+      "name": "Attack on Titan 2",
+      "url": "https://en.wikipedia.org/wiki/Attack_on_Titan_2",
+      "date": "2018-01-01"
+    },
+    "DissidiaFinalFantasyNT": {
+      "name": "Dissidia Final Fantasy NT",
+      "url": "https://en.wikipedia.org/wiki/Dissidia_Final_Fantasy_NT",
+      "date": "2018-01-01"
+    },
+    "DynastyWarriors9": {
+      "name": "Dynasty Warriors 9",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_9",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:730310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 730310"
+        ]
+      }
+    },
+    "NobunagasAmbitionNyapuri": {
+      "name": "Nobunaga's Ambition: Nyapuri!",
+      "url": "https://en.wikipedia.org/wiki/Nobunaga's_Ambition",
+      "date": "2018-01-01"
+    },
+    "HyruleWarriorsDefinitiveEdition": {
+      "name": "Hyrule Warriors: Definitive Edition",
+      "url": "https://en.wikipedia.org/wiki/Hyrule_Warriors",
+      "date": "2018-01-01"
+    },
+    "ShinSangokushi": {
+      "name": "Shin Sangokushi",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2018-01-01"
+    },
+    "ShinSangokumusoVs": {
+      "name": "Shin Sangokumusō Vs",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2018-01-01"
+    },
+    "WarriorsOrochi4": {
+      "name": "Warriors Orochi 4",
+      "url": "https://en.wikipedia.org/wiki/Warriors_Orochi_4",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:831560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 831560"
+        ]
+      }
+    },
+    "WinningPost82018": {
+      "name": "Winning Post 8 2018",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:723330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 723330"
+        ]
+      }
+    },
+    "YoKaiSangokushiKunitoriWars": {
+      "name": "Yo-kai Sangokushi: Kunitori Wars",
+      "url": "https://en.wikipedia.org/wiki/Yo-kai_Sangokushi:_Kunitori_Wars",
+      "date": "2018-01-01"
+    },
+    "AtelierLuluaTheScionOfArland": {
+      "name": "Atelier Lulua: The Scion of Arland",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Lulua:_The_Scion_of_Arland",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:1045620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1045620"
+        ]
+      }
+    },
+    "AtelierRyzaEverDarknessAndTheSecretHideout": {
+      "name": "Atelier Ryza: Ever Darkness & the Secret Hideout",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Ryza:_Ever_Darkness_%26_the_Secret_Hideout",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:1121560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1121560"
+        ]
+      }
+    },
+    "DaikoukaiJidaiVI": {
+      "name": "Daikoukai Jidai VI",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2019-01-01"
+    },
+    "DeadOrAlive6": {
+      "name": "Dead or Alive 6",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_6",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:838380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 838380"
+        ]
+      }
+    },
+    "FireEmblemThreeHouses": {
+      "name": "Fire Emblem: Three Houses",
+      "url": "https://en.wikipedia.org/wiki/Fire_Emblem:_Three_Houses",
+      "date": "2019-01-01"
+    },
+    "MarvelUltimateAlliance3TheBlackOrder": {
+      "name": "Marvel Ultimate Alliance 3: The Black Order",
+      "url": "https://en.wikipedia.org/wiki/Marvel_Ultimate_Alliance_3:_The_Black_Order",
+      "date": "2019-01-01"
+    },
+    "NelkeAndTheLegendaryAlchemistsAteliersOfTheNewWorld": {
+      "name": "Nelke & the Legendary Alchemists: Ateliers of the New World",
+      "url": "https://en.wikipedia.org/wiki/Nelke_%26_the_Legendary_Alchemists:_Ateliers_of_the_New_World",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:886820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 886820"
+        ]
+      }
+    },
+    "WinningPost9": {
+      "name": "Winning Post 9",
+      "url": "https://en.wikipedia.org/wiki/Winning_Post_9",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:939700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 939700"
+        ]
+      }
+    },
+    "AtelierRyza2LostLegendsAndTheSecretFairy": {
+      "name": "Atelier Ryza 2: Lost Legends & the Secret Fairy",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Ryza_2:_Lost_Legends_%26_the_Secret_Fairy",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:1257290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1257290"
+        ]
+      }
+    },
+    "FairyTail": {
+      "name": "Fairy Tail",
+      "url": "https://en.wikipedia.org/wiki/Fairy_Tail_(video_game)",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:1233260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1233260"
+        ]
+      }
+    },
+    "HyruleWarriorsAgeOfCalamity": {
+      "name": "Hyrule Warriors: Age of Calamity",
+      "url": "https://en.wikipedia.org/wiki/Hyrule_Warriors:_Age_of_Calamity",
+      "date": "2020-01-01"
+    },
+    "Nioh2": {
+      "name": "Nioh 2",
+      "url": "https://en.wikipedia.org/wiki/Nioh_2",
+      "date": "2020-01-01"
+    },
+    "OnePiecePirateWarriors4": {
+      "name": "One Piece: Pirate Warriors 4",
+      "url": "https://en.wikipedia.org/wiki/One_Piece:_Pirate_Warriors_4",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:1089090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1089090"
+        ]
+      }
+    },
+    "Persona5Strikers": {
+      "name": "Persona 5 Strikers",
+      "url": "https://en.wikipedia.org/wiki/Persona_5_Strikers",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:1382330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1382330"
+        ]
+      }
+    },
+    "BuddyMissionBond": {
+      "name": "Buddy Mission Bond",
+      "url": "https://en.wikipedia.org/wiki/Buddy_Mission_Bond",
+      "date": "2021-01-01"
+    },
+    "NinjaGaidenMasterCollection": {
+      "name": "Ninja Gaiden: Master Collection",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden",
+      "date": "2021-01-01"
+    },
+    "AtelierSophie2TheAlchemistOfTheMysteriousDream": {
+      "name": "Atelier Sophie 2: The Alchemist of the Mysterious Dream",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Sophie_2:_The_Alchemist_of_the_Mysterious_Dream",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1621310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1621310"
+        ]
+      }
+    },
+    "DynastyWarriors9Empires": {
+      "name": "Dynasty Warriors 9 Empires",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors_9:_Empires",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1341200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1341200"
+        ]
+      }
+    },
+    "FireEmblemWarriorsThreeHopes": {
+      "name": "Fire Emblem Warriors: Three Hopes",
+      "url": "https://en.wikipedia.org/wiki/Fire_Emblem_Warriors:_Three_Hopes",
+      "date": "2022-01-01"
+    },
+    "StrangerOfParadiseFinalFantasyOrigin": {
+      "name": "Stranger of Paradise: Final Fantasy Origin",
+      "url": "https://en.wikipedia.org/wiki/Stranger_of_Paradise:_Final_Fantasy_Origin",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1358700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1358700"
+        ]
+      }
+    },
+    "AtelierMarieRemakeTheAlchemistOfSalburg": {
+      "name": "Atelier Marie Remake: The Alchemist of Salburg",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Marie:_The_Alchemist_of_Salburg",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:2138090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2138090"
+        ]
+      }
+    },
+    "AtelierRyza3AlchemistOfTheEndAndTheSecretKey": {
+      "name": "Atelier Ryza 3: Alchemist of the End & the Secret Key",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Ryza_3:_Alchemist_of_the_End_%26_the_Secret_Key",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:1999770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1999770"
+        ]
+      }
+    },
+    "FatalFrameMaskOfTheLunarEclipse2023": {
+      "name": "Fatal Frame: Mask of the Lunar Eclipse",
+      "url": "https://en.wikipedia.org/wiki/Fatal_Frame:_Mask_of_the_Lunar_Eclipse",
+      "date": "2023-01-01"
+    },
+    "FateSamuraiRemnant": {
+      "name": "Fate/Samurai Remnant",
+      "url": "https://en.wikipedia.org/wiki/Fate%2FSamurai_Remnant",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:1902690",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1902690"
+        ]
+      }
+    },
+    "WildHearts": {
+      "name": "Wild Hearts",
+      "url": "https://en.wikipedia.org/wiki/Wild_Hearts_(video_game)",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:1938010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1938010"
+        ]
+      }
+    },
+    "WoLongFallenDynasty": {
+      "name": "Wo Long: Fallen Dynasty",
+      "url": "https://en.wikipedia.org/wiki/Wo_Long:_Fallen_Dynasty",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:1448440",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1448440"
+        ]
+      }
+    },
+    "FairyTail2": {
+      "name": "Fairy Tail 2",
+      "url": "https://en.wikipedia.org/wiki/Fairy_Tail_2",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:3002850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3002850"
+        ]
+      }
+    },
+    "RiseOfTheRonin": {
+      "name": "Rise of the Rōnin",
+      "url": "https://en.wikipedia.org/wiki/Rise_of_the_R%C5%8Dnin",
+      "date": "2024-01-01"
+    },
+    "AtelierReslerianaTheRedAlchemistAndTheWhiteGuardian": {
+      "name": "Atelier Resleriana: The Red Alchemist & the White Guardian",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3259600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3259600"
+        ]
+      }
+    },
+    "AtelierYumiaTheAlchemistOfMemoriesAndTheEnvisionedLand": {
+      "name": "Atelier Yumia: The Alchemist of Memories & the Envisioned Land",
+      "url": "https://en.wikipedia.org/wiki/Atelier_Yumia:_The_Alchemist_of_Memories_%26_the_Envisioned_Land",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3123410",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3123410"
+        ]
+      }
+    },
+    "DynastyWarriorsOrigins": {
+      "name": "Dynasty Warriors: Origins",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors:_Origins",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2384580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2384580"
+        ]
+      }
+    },
+    "HyruleWarriorsAgeOfImprisonment": {
+      "name": "Hyrule Warriors: Age of Imprisonment",
+      "url": "https://en.wikipedia.org/wiki/Hyrule_Warriors:_Age_of_Imprisonment",
+      "date": "2025-01-01"
+    },
+    "NinjaGaidenIIBlack": {
+      "name": "Ninja Gaiden II: Black",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3287520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3287520"
+        ]
+      }
+    },
+    "NinjaGaiden4": {
+      "name": "Ninja Gaiden 4",
+      "url": "https://en.wikipedia.org/wiki/Ninja_Gaiden_4",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2627260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2627260"
+        ]
+      }
+    },
+    "ThreeKingdomsHeroes": {
+      "name": "Three Kingdoms Heroes",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2025-01-01"
+    },
+    "VenusVacationPrismDeadOrAliveXtreme": {
+      "name": "Venus Vacation Prism: Dead or Alive Xtreme",
+      "url": "https://en.wikipedia.org/wiki/Venus_Vacation_Prism:_Dead_or_Alive_Xtreme",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3155730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3155730"
+        ]
+      }
+    },
+    "WarriorsAbyss": {
+      "name": "Warriors: Abyss",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3178350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3178350"
+        ]
+      }
+    },
+    "AttackOnTitan3": {
+      "name": "Attack on Titan 3",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2026-01-01"
+    },
+    "BlueReflectionQuartet": {
+      "name": "Blue Reflection Quartet",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3825390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3825390"
+        ]
+      }
+    },
+    "DeadOrAlive6LastRound": {
+      "name": "Dead or Alive 6 Last Round",
+      "url": "https://en.wikipedia.org/wiki/Dead_or_Alive_6",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:4144680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4144680"
+        ]
+      }
+    },
+    "DynastyWarriors3CompleteEditionRemastered": {
+      "name": "Dynasty Warriors 3: Complete Edition Remastered",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3841510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3841510"
+        ]
+      }
+    },
+    "TheApothecaryDiariesTheFalseImperialBrother": {
+      "name": "The Apothecary Diaries: The False Imperial Brother",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2027-01-01",
+      "files": {
+        "key": [
+          "Steam:4905780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4905780"
+        ]
+      }
+    },
+    "AtelierKariaTheNightKingdomAndTheGuideOfMemories": {
+      "name": "Atelier Karia: The Night Kingdom & the Guide of Memories",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2027-01-01",
+      "files": {
+        "key": [
+          "Steam:4532500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4532500"
+        ]
+      }
+    },
+    "WoLong2WingsOfEmber": {
+      "name": "Wo Long 2: Wings of Ember",
+      "url": "https://en.wikipedia.org/wiki/List_of_Koei_Tecmo_games",
+      "date": "2027-01-01",
+      "files": {
+        "key": [
+          "Steam:4507990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4507990"
+        ]
+      }
+    }
+  }
+}

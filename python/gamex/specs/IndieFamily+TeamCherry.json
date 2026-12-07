@@ -1,0 +1,46 @@
+﻿{
+  "id": "Indie+TeamCherry",
+  "name": "Team Cherry",
+  "studio": "Team Cherry",
+  "description": "Team Cherry games. Fewer than 20 developed games, so the studio stays Indie+TeamCherry. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "",
+      "event": "Independent. The games stay Indie+TeamCherry"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Team_Cherry",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Indie.IndieArchive, GameX.Indie"
+    },
+    "HK": {
+      "name": "Hollow Knight",
+      "url": "https://en.wikipedia.org/wiki/Hollow_Knight",
+      "date": "2017-01-01",
+      "dev": "Team Cherry",
+      "files": {
+        "key": [
+          "Steam:367520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 367520",
+          "Gog:1308320804",
+          "WinReg:GOG.com/Games/1308320804"
+        ]
+      }
+    },
+    "HK:Silksong": {
+      "name": "Hollow Knight: Silksong",
+      "url": "https://en.wikipedia.org/wiki/Hollow_Knight:_Silksong",
+      "date": "2025-01-01",
+      "dev": "Team Cherry",
+      "files": {
+        "key": [
+          "Steam:1030300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1030300",
+          "Gog:1558393671",
+          "WinReg:GOG.com/Games/1558393671"
+        ]
+      }
+    }
+  }
+}

@@ -10,7 +10,7 @@
   "url": "https://en.wikipedia.org/wiki/Techland",
   "games": {
     "*": {
-      "archiveType": "GameX.Techland.TechlandArchive, GameX.Techland"
+      "archiveType": "GameX.Tencent.TechlandArchive, GameX.Tencent"
     },
     "Exterminacja": {
       "name": "Exterminacja",

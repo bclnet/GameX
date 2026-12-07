@@ -1,0 +1,120 @@
+﻿{
+  "id": "Indie+Drinkbox",
+  "name": "Drinkbox Studios",
+  "studio": "Drinkbox Studios",
+  "description": "Drinkbox Studios games. Fewer than 20 developed games, so the studio stays Indie+Drinkbox. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "",
+      "event": "Independent. The games stay Indie+Drinkbox"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Drinkbox_Studios",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Indie.IndieArchive, GameX.Indie"
+    },
+    "TS:AB": {
+      "name": "Tales from Space: About a Blob",
+      "url": "https://en.wikipedia.org/wiki/Tales_from_Space:_About_a_Blob",
+      "date": "2011-01-01",
+      "dev": "Drinkbox Studios",
+      "files": {
+        "key": [
+          "Steam:96700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 96700"
+        ]
+      }
+    },
+    "TS:MBA": {
+      "name": "Tales from Space: Mutant Blobs Attack",
+      "url": "https://en.wikipedia.org/wiki/Tales_from_Space:_Mutant_Blobs_Attack",
+      "date": "2012-01-01",
+      "dev": "Drinkbox Studios",
+      "files": {
+        "key": [
+          "Steam:206370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 206370",
+          "Gog:1207659523",
+          "WinReg:GOG.com/Games/1207659523"
+        ]
+      }
+    },
+    "GGE": {
+      "name": "Guacamelee! Gold Edition",
+      "url": "https://en.wikipedia.org/wiki/Guacamelee!",
+      "date": "2013-01-01",
+      "dev": "Drinkbox Studios",
+      "files": {
+        "key": [
+          "Steam:214770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 214770"
+        ]
+      }
+    },
+    "Guacamelee": {
+      "name": "Guacamelee!",
+      "url": "https://en.wikipedia.org/wiki/Guacamelee!",
+      "date": "2013-01-01",
+      "dev": "Drinkbox Studios"
+    },
+    "GSTCE": {
+      "name": "Guacamelee! Super Turbo Championship Edition",
+      "url": "https://en.wikipedia.org/wiki/Guacamelee!_Super_Turbo_Championship_Edition",
+      "date": "2014-01-01",
+      "dev": "Drinkbox Studios",
+      "files": {
+        "key": [
+          "Steam:275390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 275390"
+        ]
+      }
+    },
+    "Severed": {
+      "name": "Severed",
+      "url": "https://en.wikipedia.org/wiki/Severed_(video_game)",
+      "date": "2016-01-01",
+      "dev": "Drinkbox Studios"
+    },
+    "Guacamelee2": {
+      "name": "Guacamelee! 2",
+      "url": "https://en.wikipedia.org/wiki/Guacamelee!_2",
+      "date": "2018-01-01",
+      "dev": "Drinkbox Studios",
+      "files": {
+        "key": [
+          "Steam:534550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 534550",
+          "Gog:1316908698",
+          "WinReg:GOG.com/Games/1316908698"
+        ]
+      }
+    },
+    "NSW": {
+      "name": "Nobody Saves the World",
+      "url": "https://en.wikipedia.org/wiki/Nobody_Saves_the_World",
+      "date": "2022-01-01",
+      "dev": "Drinkbox Studios",
+      "files": {
+        "key": [
+          "Steam:1432050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1432050",
+          "Gog:1133198607",
+          "WinReg:GOG.com/Games/1133198607"
+        ]
+      }
+    },
+    "Blighted": {
+      "name": "Blighted",
+      "url": "https://en.wikipedia.org/wiki/Blighted_(video_game)",
+      "date": "2027-01-01",
+      "dev": "Drinkbox Studios",
+      "files": {
+        "key": [
+          "Steam:2974160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2974160"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+﻿{
+  "id": "Tencent+Riot",
+  "name": "Riot Games",
+  "studio": "Riot Games",
+  "description": "Riot Games games from the Wikipedia developed list. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2006-09",
+      "event": "Founded by Brandon Beck and Marc Merrill in Santa Monica"
+    },
+    {
+      "date": "2011-02",
+      "event": "Tencent acquires a 93 percent stake. The sale is accepted. The games stay Tencent+Riot"
+    },
+    {
+      "date": "2015-12-16",
+      "event": "Tencent buys the remaining 7 percent"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Riot_Games",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Tencent.RiotArchive, GameX.Tencent"
+    },
+    "LoL": {
+      "name": "League of Legends",
+      "url": "https://en.wikipedia.org/wiki/League_of_Legends",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:20590",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 20590"
+        ]
+      }
+    },
+    "TT": {
+      "name": "Teamfight Tactics",
+      "url": "https://en.wikipedia.org/wiki/Teamfight_Tactics",
+      "date": "2019-01-01"
+    },
+    "LoLWR": {
+      "name": "League of Legends: Wild Rift",
+      "url": "https://en.wikipedia.org/wiki/League_of_Legends:_Wild_Rift",
+      "date": "2020-01-01"
+    },
+    "LoR": {
+      "name": "Legends of Runeterra",
+      "url": "https://en.wikipedia.org/wiki/Legends_of_Runeterra",
+      "date": "2020-01-01"
+    },
+    "Valorant": {
+      "name": "Valorant",
+      "url": "https://en.wikipedia.org/wiki/Valorant",
+      "date": "2020-01-01"
+    },
+    "GS": {
+      "name": "Golden Spatula",
+      "url": "https://en.wikipedia.org/wiki/Riot_Games",
+      "date": "2024-01-01"
+    },
+    "XKO": {
+      "name": "2XKO",
+      "url": "https://en.wikipedia.org/wiki/2XKO",
+      "date": "2026-01-01"
+    }
+  }
+}

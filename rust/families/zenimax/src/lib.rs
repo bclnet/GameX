@@ -11,4 +11,5 @@ pub mod engines;
 pub mod formats;
 pub mod games;
 pub mod id;
+pub mod machinegames;
 pub mod managers;

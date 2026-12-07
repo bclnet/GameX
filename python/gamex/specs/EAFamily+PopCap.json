@@ -1,0 +1,208 @@
+﻿{
+  "id": "EA+PopCap",
+  "name": "PopCap Games",
+  "studio": "PopCap Games",
+  "description": "PopCap Games develops casual puzzle games such as Bejeweled, Peggle, and Zuma. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "2000", "event": "Founded by John Vechey, Brian Fiete, and Jason Kapalka" },
+    { "date": "2011-07-12", "event": "EA acquires PopCap. The sale is accepted. The games stay EA+PopCap" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/PopCap_Games",
+  "games": {
+    "*": {
+      "archiveType": "GameX.EA.PopCapArchive, GameX.EA"
+    },
+    "FoxyPoker": {
+      "name": "Foxy Poker",
+      "date": "2000-01-01"
+    },
+    "DiamondMine": {
+      "name": "Diamond Mine",
+      "date": "2000-01-01"
+    },
+    "Bejeweled": {
+      "name": "Bejeweled",
+      "url": "https://en.wikipedia.org/wiki/Bejeweled_(video_game)",
+      "date": "2000-01-01"
+    },
+    "SevenSeas": {
+      "name": "Seven Seas",
+      "date": "2001-01-01"
+    },
+    "CandyTrain": {
+      "name": "Candy Train",
+      "date": "2001-01-01"
+    },
+    "Alchemy": {
+      "name": "Alchemy",
+      "date": "2001-01-01"
+    },
+    "Atomica": {
+      "name": "Atomica",
+      "date": "2002-01-01"
+    },
+    "BigMoney": {
+      "name": "Big Money!",
+      "date": "2002-01-01"
+    },
+    "MummyMaze": {
+      "name": "Mummy Maze",
+      "date": "2002-01-01"
+    },
+    "NoahsArk": {
+      "name": "Noah's Ark",
+      "date": "2002-01-01"
+    },
+    "Bookworm": {
+      "name": "Bookworm",
+      "url": "https://en.wikipedia.org/wiki/Bookworm_(video_game)",
+      "date": "2003-01-01"
+    },
+    "SweetTooth": {
+      "name": "Sweet Tooth To Go",
+      "date": "2003-01-01"
+    },
+    "TyperShark": {
+      "name": "Typer Shark",
+      "date": "2003-01-01"
+    },
+    "Zuma": {
+      "name": "Zuma",
+      "url": "https://en.wikipedia.org/wiki/Zuma_(video_game)",
+      "date": "2003-01-01"
+    },
+    "AstroPop": {
+      "name": "AstroPop",
+      "url": "https://en.wikipedia.org/wiki/AstroPop",
+      "date": "2004-01-01"
+    },
+    "HeavyWeapon": {
+      "name": "Heavy Weapon",
+      "url": "https://en.wikipedia.org/wiki/Heavy_Weapon",
+      "date": "2005-01-01"
+    },
+    "BookwormAdv": {
+      "name": "Bookworm Adventures",
+      "url": "https://en.wikipedia.org/wiki/Bookworm_Adventures",
+      "date": "2006-01-01"
+    },
+    "Peggle": {
+      "name": "Peggle",
+      "url": "https://en.wikipedia.org/wiki/Peggle",
+      "date": "2007-01-01"
+    },
+    "PeggleExtreme": {
+      "name": "Peggle Extreme",
+      "url": "https://en.wikipedia.org/wiki/Peggle_Extreme",
+      "date": "2007-01-01",
+      "files": {
+        "key": [
+          "Steam:3483",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3483"
+        ]
+      }
+    },
+    "WizardsPen": {
+      "name": "The Wizard's Pen",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:3580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3580"
+        ]
+      }
+    },
+    "BejeweledTwist": {
+      "name": "Bejeweled Twist",
+      "url": "https://en.wikipedia.org/wiki/Bejeweled_Twist",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:3560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3560"
+        ]
+      }
+    },
+    "PeggleNights": {
+      "name": "Peggle Nights",
+      "url": "https://en.wikipedia.org/wiki/Peggle_Nights",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:3540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3540"
+        ]
+      }
+    },
+    "Gyromancer": {
+      "name": "Gyromancer",
+      "url": "https://en.wikipedia.org/wiki/Gyromancer",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:23380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 23380"
+        ]
+      }
+    },
+    "BookwormAdv2": {
+      "name": "Bookworm Adventures: Volume 2",
+      "url": "https://en.wikipedia.org/wiki/Bookworm_Adventures:_Volume_2",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:3630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3630"
+        ]
+      }
+    },
+    "ZumaBlitz": {
+      "name": "Zuma Blitz",
+      "url": "https://en.wikipedia.org/wiki/Zuma_Blitz",
+      "date": "2010-01-01"
+    },
+    "BananaBugs": {
+      "name": "Banana Bugs",
+      "date": "2010-01-01"
+    },
+    "BejeweledClassic": {
+      "name": "Bejeweled: Classic",
+      "url": "https://en.wikipedia.org/wiki/Bejeweled_3",
+      "date": "2011-01-01"
+    },
+    "SolitaireBlitz": {
+      "name": "Solitaire Blitz",
+      "date": "2012-01-01"
+    },
+    "BejeweledLegends": {
+      "name": "Bejeweled Legends",
+      "date": "2012-01-01"
+    },
+    "BejeweledLive": {
+      "name": "Bejeweled: Live",
+      "date": "2013-01-01"
+    },
+    "BejeweledLivePlus": {
+      "name": "Bejeweled: Live+",
+      "date": "2013-01-01"
+    },
+    "PvZ2": {
+      "name": "Plants vs. Zombies 2",
+      "url": "https://en.wikipedia.org/wiki/Plants_vs._Zombies_2",
+      "date": "2013-01-01"
+    },
+    "PvZFree": {
+      "name": "Plants vs. Zombies FREE",
+      "url": "https://en.wikipedia.org/wiki/Plants_vs._Zombies",
+      "date": "2014-01-01"
+    },
+    "BejeweledChampions": {
+      "name": "Bejeweled Champions",
+      "date": "2020-01-01"
+    },
+    "PvZ3": {
+      "name": "Plants vs. Zombies 3",
+      "url": "https://en.wikipedia.org/wiki/Plants_vs._Zombies_3"
+    }
+  }
+}

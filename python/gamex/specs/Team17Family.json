@@ -1,0 +1,553 @@
+﻿{
+  "id": "Team17",
+  "name": "Team17",
+  "studio": "Team17",
+  "description": "Team17 games the studio developed. Titles it only published are not in this list. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1990",
+      "event": "Founded"
+    },
+    {
+      "date": "2025-01-23",
+      "event": "The parent group is rebranded Everplay. The studio id stays Team17"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Team17",
+  "samples": [
+    "Team17Family.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Team17.Team17Archive, GameX.Team17"
+    },
+    "FC": {
+      "name": "Full Contact",
+      "url": "https://en.wikipedia.org/wiki/Full_Contact_(video_game)",
+      "date": "1991-01-01",
+      "files": {
+        "key": [
+          "Steam:3785410",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3785410"
+        ]
+      }
+    },
+    "AB": {
+      "name": "Alien Breed",
+      "url": "https://en.wikipedia.org/wiki/Alien_Breed_(video_game)",
+      "date": "1991-01-01"
+    },
+    "ProjectX": {
+      "name": "Project-X",
+      "url": "https://en.wikipedia.org/wiki/Project-X",
+      "date": "1992-01-01"
+    },
+    "ABII:HC": {
+      "name": "Alien Breed II: The Horror Continues",
+      "url": "https://en.wikipedia.org/wiki/Alien_Breed_II:_The_Horror_Continues",
+      "date": "1993-01-01"
+    },
+    "Superfrog": {
+      "name": "Superfrog",
+      "url": "https://en.wikipedia.org/wiki/Superfrog",
+      "date": "1993-01-01"
+    },
+    "BB": {
+      "name": "Body Blows",
+      "url": "https://en.wikipedia.org/wiki/Body_Blows",
+      "date": "1993-01-01"
+    },
+    "AP": {
+      "name": "Arcade Pool",
+      "url": "https://en.wikipedia.org/wiki/Arcade_Pool",
+      "date": "1994-01-01"
+    },
+    "BBG": {
+      "name": "Body Blows Galactic",
+      "url": "https://en.wikipedia.org/wiki/Body_Blows_Galactic",
+      "date": "1994-01-01"
+    },
+    "Apache": {
+      "name": "Apache",
+      "url": "https://en.wikipedia.org/wiki/Team17",
+      "date": "1994-01-01"
+    },
+    "AB:TA": {
+      "name": "Alien Breed: Tower Assault",
+      "url": "https://en.wikipedia.org/wiki/Alien_Breed:_Tower_Assault",
+      "date": "1994-01-01"
+    },
+    "UBB": {
+      "name": "Ultimate Body Blows",
+      "url": "https://en.wikipedia.org/wiki/Ultimate_Body_Blows",
+      "date": "1994-01-01",
+      "files": {
+        "key": [
+          "Gog:1207659180",
+          "WinReg:GOG.com/Games/1207659180"
+        ]
+      }
+    },
+    "Kingpin:ASB": {
+      "name": "Kingpin: Arcade Sports Bowling",
+      "url": "https://en.wikipedia.org/wiki/Team17",
+      "date": "1995-01-01"
+    },
+    "Worms": {
+      "name": "Worms",
+      "url": "https://en.wikipedia.org/wiki/Worms_(1995_video_game)",
+      "date": "1995-01-01",
+      "files": {
+        "key": [
+          "Steam:70640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 70640"
+        ]
+      }
+    },
+    "AB3": {
+      "name": "Alien Breed 3D",
+      "url": "https://en.wikipedia.org/wiki/Alien_Breed_3D",
+      "date": "1995-01-01"
+    },
+    "AB3II:KG": {
+      "name": "Alien Breed 3D II: The Killing Grounds",
+      "url": "https://en.wikipedia.org/wiki/Alien_Breed_3D_II:_The_Killing_Grounds",
+      "date": "1996-01-01"
+    },
+    "WRF": {
+      "name": "World Rally Fever",
+      "url": "https://en.wikipedia.org/wiki/World_Rally_Fever",
+      "date": "1996-01-01"
+    },
+    "X2": {
+      "name": "X2",
+      "url": "https://en.wikipedia.org/wiki/X2_(video_game)",
+      "date": "1996-01-01"
+    },
+    "Worms:DC": {
+      "name": "Worms: The Director's Cut",
+      "url": "https://en.wikipedia.org/wiki/Worms:_The_Director's_Cut",
+      "date": "1997-01-01"
+    },
+    "Worms2": {
+      "name": "Worms 2",
+      "url": "https://en.wikipedia.org/wiki/Worms_2",
+      "date": "1997-01-01",
+      "files": {
+        "key": [
+          "Gog:1207659104",
+          "WinReg:GOG.com/Games/1207659104"
+        ]
+      }
+    },
+    "AddictionPinball": {
+      "name": "Addiction Pinball",
+      "url": "https://en.wikipedia.org/wiki/Addiction_Pinball",
+      "date": "1998-01-01"
+    },
+    "APII": {
+      "name": "Arcade Pool II",
+      "url": "https://en.wikipedia.org/wiki/Arcade_Pool_II",
+      "date": "1999-01-01"
+    },
+    "Phoenix": {
+      "name": "Phoenix",
+      "url": "https://en.wikipedia.org/wiki/Team17",
+      "date": "1999-01-01"
+    },
+    "WA": {
+      "name": "Worms Armageddon",
+      "url": "https://en.wikipedia.org/wiki/Worms_Armageddon",
+      "date": "1999-01-01",
+      "files": {
+        "key": [
+          "Steam:217200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 217200",
+          "Gog:1462173886",
+          "WinReg:GOG.com/Games/1462173886"
+        ]
+      }
+    },
+    "WP": {
+      "name": "Worms Pinball",
+      "url": "https://en.wikipedia.org/wiki/Worms_Pinball",
+      "date": "1999-01-01",
+      "files": {
+        "key": [
+          "Steam:70660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 70660"
+        ]
+      }
+    },
+    "WWP": {
+      "name": "Worms World Party",
+      "url": "https://en.wikipedia.org/wiki/Worms_World_Party",
+      "date": "2001-01-01"
+    },
+    "SG": {
+      "name": "Stunt GP",
+      "url": "https://en.wikipedia.org/wiki/Stunt_GP",
+      "date": "2001-01-01"
+    },
+    "WB": {
+      "name": "Worms Blast",
+      "url": "https://en.wikipedia.org/wiki/Worms_Blast",
+      "date": "2002-01-01",
+      "files": {
+        "key": [
+          "Steam:70650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 70650"
+        ]
+      }
+    },
+    "W3": {
+      "name": "Worms 3D",
+      "url": "https://en.wikipedia.org/wiki/Worms_3D",
+      "date": "2003-01-01"
+    },
+    "WF:US": {
+      "name": "Worms Forts: Under Siege",
+      "url": "https://en.wikipedia.org/wiki/Worms_Forts:_Under_Siege",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Gog:1207659170",
+          "WinReg:GOG.com/Games/1207659170"
+        ]
+      }
+    },
+    "Worms4:Mayhem": {
+      "name": "Worms 4: Mayhem",
+      "url": "https://en.wikipedia.org/wiki/Worms_4:_Mayhem",
+      "date": "2005-01-01"
+    },
+    "Worms:OW": {
+      "name": "Worms: Open Warfare",
+      "url": "https://en.wikipedia.org/wiki/Worms:_Open_Warfare",
+      "date": "2006-01-01"
+    },
+    "Lemmings": {
+      "name": "Lemmings",
+      "url": "https://en.wikipedia.org/wiki/Lemmings_(2006_video_game)",
+      "date": "2006-01-01"
+    },
+    "AM:MM": {
+      "name": "Army Men: Major Malfunction",
+      "url": "https://en.wikipedia.org/wiki/Army_Men:_Major_Malfunction",
+      "date": "2006-01-01"
+    },
+    "Lemmings2006": {
+      "name": "Lemmings",
+      "url": "https://en.wikipedia.org/wiki/Lemmings_(series)#Lemmings_(2006_PS3_game)",
+      "date": "2006-01-01"
+    },
+    "Worms2007": {
+      "name": "Worms",
+      "url": "https://en.wikipedia.org/wiki/Worms_(2007_video_game)",
+      "date": "2007-01-01",
+      "files": {
+        "key": [
+          "Steam:70640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 70640"
+        ]
+      }
+    },
+    "Worms:OW2": {
+      "name": "Worms: Open Warfare 2",
+      "url": "https://en.wikipedia.org/wiki/Worms:_Open_Warfare_2",
+      "date": "2007-01-01"
+    },
+    "Worms:SO": {
+      "name": "Worms: A Space Oddity",
+      "url": "https://en.wikipedia.org/wiki/Worms:_A_Space_Oddity",
+      "date": "2008-01-01"
+    },
+    "Worms2:Armageddon": {
+      "name": "Worms 2: Armageddon",
+      "url": "https://en.wikipedia.org/wiki/Worms_2:_Armageddon",
+      "date": "2009-01-01"
+    },
+    "LSL:BOB": {
+      "name": "Leisure Suit Larry: Box Office Bust",
+      "url": "https://en.wikipedia.org/wiki/Leisure_Suit_Larry:_Box_Office_Bust",
+      "date": "2009-01-01"
+    },
+    "ABE": {
+      "name": "Alien Breed Evolution",
+      "url": "https://en.wikipedia.org/wiki/Alien_Breed_Evolution",
+      "date": "2009-01-01"
+    },
+    "WR": {
+      "name": "Worms Reloaded",
+      "url": "https://en.wikipedia.org/wiki/Worms_Reloaded",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:22600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 22600"
+        ]
+      }
+    },
+    "AB:Impact": {
+      "name": "Alien Breed: Impact",
+      "url": "https://en.wikipedia.org/wiki/Alien_Breed:_Impact",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:22610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 22610",
+          "Gog:1905791638",
+          "WinReg:GOG.com/Games/1905791638"
+        ]
+      }
+    },
+    "AB2:Assault": {
+      "name": "Alien Breed 2: Assault",
+      "url": "https://en.wikipedia.org/wiki/Alien_Breed_2:_Assault",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:22650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 22650",
+          "Gog:1786995757",
+          "WinReg:GOG.com/Games/1786995757"
+        ]
+      }
+    },
+    "AB3:Descent": {
+      "name": "Alien Breed 3: Descent",
+      "url": "https://en.wikipedia.org/wiki/Alien_Breed_3:_Descent",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:22670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 22670",
+          "Gog:1743464065",
+          "WinReg:GOG.com/Games/1743464065"
+        ]
+      }
+    },
+    "Worms:BI": {
+      "name": "Worms: Battle Islands",
+      "url": "https://en.wikipedia.org/wiki/Worms:_Battle_Islands",
+      "date": "2010-01-01"
+    },
+    "WUM": {
+      "name": "Worms Ultimate Mayhem",
+      "url": "https://en.wikipedia.org/wiki/Worms_Ultimate_Mayhem",
+      "date": "2011-01-01",
+      "files": {
+        "key": [
+          "Steam:70600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 70600"
+        ]
+      }
+    },
+    "WCG": {
+      "name": "Worms Crazy Golf",
+      "url": "https://en.wikipedia.org/wiki/Worms_Crazy_Golf",
+      "date": "2011-01-01",
+      "files": {
+        "key": [
+          "Steam:70620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 70620",
+          "Gog:1434356072",
+          "WinReg:GOG.com/Games/1434356072"
+        ]
+      }
+    },
+    "WormsRevolution": {
+      "name": "Worms Revolution",
+      "url": "https://en.wikipedia.org/wiki/Worms_Revolution",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:200170",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 200170"
+        ]
+      }
+    },
+    "SH": {
+      "name": "Superfrog HD",
+      "url": "https://en.wikipedia.org/wiki/Superfrog_HD",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:234000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 234000"
+        ]
+      }
+    },
+    "WCW": {
+      "name": "Worms Clan Wars",
+      "url": "https://en.wikipedia.org/wiki/Worms_Clan_Wars",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:233840",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 233840"
+        ]
+      }
+    },
+    "Worms3": {
+      "name": "Worms 3",
+      "url": "https://en.wikipedia.org/wiki/Worms_3",
+      "date": "2013-01-01"
+    },
+    "WormsBattlegrounds": {
+      "name": "Worms Battlegrounds",
+      "url": "https://en.wikipedia.org/wiki/Worms_Battlegrounds",
+      "date": "2014-01-01"
+    },
+    "Revolve": {
+      "name": "(R)evolve",
+      "url": "https://en.wikipedia.org/wiki/Team17",
+      "date": "2014-01-01"
+    },
+    "Flockers": {
+      "name": "Flockers",
+      "url": "https://en.wikipedia.org/wiki/Flockers",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:260330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 260330"
+        ]
+      }
+    },
+    "WWPR": {
+      "name": "Worms World Party Remastered",
+      "url": "https://en.wikipedia.org/wiki/Worms_World_Party_Remastered",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:270910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 270910",
+          "Gog:1433238834",
+          "WinReg:GOG.com/Games/1433238834"
+        ]
+      }
+    },
+    "Worms4": {
+      "name": "Worms 4",
+      "url": "https://en.wikipedia.org/wiki/Worms_4_(2015_video_game)",
+      "date": "2015-01-01"
+    },
+    "Escapists:WD": {
+      "name": "The Escapists: The Walking Dead",
+      "url": "https://en.wikipedia.org/wiki/The_Escapists:_The_Walking_Dead",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:388060",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 388060",
+          "Gog:1441717336",
+          "WinReg:GOG.com/Games/1441717336"
+        ]
+      }
+    },
+    "MT10": {
+      "name": "10 Minute Tower",
+      "url": "https://en.wikipedia.org/wiki/Team17",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:477010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 477010"
+        ]
+      }
+    },
+    "WWMD": {
+      "name": "Worms W.M.D",
+      "url": "https://en.wikipedia.org/wiki/Worms_W.M.D",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:327030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 327030"
+        ]
+      }
+    },
+    "Escapists2": {
+      "name": "The Escapists 2",
+      "url": "https://en.wikipedia.org/wiki/The_Escapists_2",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:641990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 641990",
+          "Gog:2137491407",
+          "WinReg:GOG.com/Games/2137491407"
+        ]
+      }
+    },
+    "Overcooked2": {
+      "name": "Overcooked 2",
+      "url": "https://en.wikipedia.org/wiki/Overcooked_2",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:728880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 728880",
+          "Gog:1297999995",
+          "WinReg:GOG.com/Games/1297999995"
+        ]
+      }
+    },
+    "Survivalists": {
+      "name": "The Survivalists",
+      "url": "https://en.wikipedia.org/wiki/The_Survivalists",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:897450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 897450"
+        ]
+      }
+    },
+    "WormsRumble": {
+      "name": "Worms Rumble",
+      "url": "https://en.wikipedia.org/wiki/Worms_Rumble",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:1186040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1186040"
+        ]
+      }
+    },
+    "KF": {
+      "name": "Killer Frequency",
+      "url": "https://en.wikipedia.org/wiki/Killer_Frequency",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:1903620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1903620"
+        ]
+      }
+    },
+    "GYF2": {
+      "name": "Golf With Your Friends 2",
+      "url": "https://en.wikipedia.org/wiki/Golf_With_Your_Friends_2",
+      "date": "2027-01-01",
+      "files": {
+        "key": [
+          "Steam:3209660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3209660"
+        ]
+      }
+    },
+    "Escapists3": {
+      "name": "The Escapists 3",
+      "url": "https://en.wikipedia.org/wiki/Team17",
+      "date": "2027-01-01",
+      "files": {
+        "key": [
+          "Steam:3602260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3602260"
+        ]
+      }
+    }
+  }
+}

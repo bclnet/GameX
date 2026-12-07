@@ -1,0 +1,258 @@
+﻿{
+  "GG": {
+    "name": "Gnarly Golf",
+    "files": []
+  },
+  "GWS": {
+    "name": "Great Western Shootout",
+    "files": []
+  },
+  "SoS": {
+    "name": "Sword of Sodan",
+    "files": []
+  },
+  "Dino2": {
+    "name": "Designasaurus II",
+    "files": []
+  },
+  "PipeMania": {
+    "name": "Pipe Mania",
+    "files": []
+  },
+  "TaskForce": {
+    "name": "Task Force",
+    "files": []
+  },
+  "Trog": {
+    "name": "Trog",
+    "files": []
+  },
+  "MathCopter": {
+    "name": "MathCopter",
+    "files": []
+  },
+  "McDonaldland": {
+    "name": "McDonaldland",
+    "files": []
+  },
+  "Spot": {
+    "name": "Spot: The Cool Adventure",
+    "files": []
+  },
+  "ST25": {
+    "name": "Star Trek: 25th Anniversary",
+    "files": []
+  },
+  "DesertStrike": {
+    "name": "Desert Strike: Return to the Gulf",
+    "files": []
+  },
+  "BWCF": {
+    "name": "Bill Walsh College Football",
+    "files": []
+  },
+  "ClayFighter": {
+    "name": "ClayFighter",
+    "files": []
+  },
+  "HHA": {
+    "name": "Harley's Humongous Adventure",
+    "files": []
+  },
+  "Madden94": {
+    "name": "Madden NFL '94",
+    "files": []
+  },
+  "Taz": {
+    "name": "Taz-Mania",
+    "files": []
+  },
+  "WereBack": {
+    "name": "We're Back! A Dinosaur's Story",
+    "files": []
+  },
+  "ClayTE": {
+    "name": "ClayFighter: Tournament Edition",
+    "files": []
+  },
+  "Claymates": {
+    "name": "Claymates",
+    "files": []
+  },
+  "Dominus": {
+    "name": "Dominus",
+    "files": []
+  },
+  "Lester": {
+    "name": "Lester the Unlikely",
+    "files": []
+  },
+  "Madden95": {
+    "name": "Madden NFL '95",
+    "files": []
+  },
+  "MLBPA": {
+    "name": "MLBPA Baseball",
+    "files": []
+  },
+  "NHL95": {
+    "name": "NHL 95",
+    "files": []
+  },
+  "Toughman": {
+    "name": "Toughman Contest",
+    "files": []
+  },
+  "WeaponLord": {
+    "name": "WeaponLord",
+    "files": []
+  },
+  "Viewpoint": {
+    "name": "Viewpoint",
+    "files": []
+  },
+  "Madden96": {
+    "name": "Madden NFL '96",
+    "files": []
+  },
+  "NHL97": {
+    "name": "NHL 97",
+    "files": []
+  },
+  "NBAAction98": {
+    "name": "NBA Action 98",
+    "files": []
+  },
+  "NBAFast98": {
+    "name": "NBA Fastbreak '98",
+    "files": []
+  },
+  "One": {
+    "name": "One",
+    "files": []
+  },
+  "NBA2K": {
+    "name": "NBA 2K",
+    "files": []
+  },
+  "NFL2K": {
+    "name": "NFL 2K",
+    "files": []
+  },
+  "NBA2K1": {
+    "name": "NBA 2K1",
+    "files": []
+  },
+  "NFL2K1": {
+    "name": "NFL 2K1",
+    "files": []
+  },
+  "Floigan": {
+    "name": "Floigan Bros.",
+    "files": []
+  },
+  "NBA2K2": {
+    "name": "NBA 2K2",
+    "files": []
+  },
+  "NCAAF2K2": {
+    "name": "NCAA College Football 2K2: Road to the Rose Bowl",
+    "files": []
+  },
+  "NFL2K2": {
+    "name": "NFL 2K2",
+    "files": []
+  },
+  "NHL2K2": {
+    "name": "NHL 2K2",
+    "files": []
+  },
+  "Ooga": {
+    "name": "Ooga Booga",
+    "files": []
+  },
+  "WSB2K2": {
+    "name": "World Series Baseball 2K2",
+    "files": []
+  },
+  "NBA2K3": {
+    "name": "NBA 2K3",
+    "files": []
+  },
+  "NCAAB2K3": {
+    "name": "NCAA College Basketball 2K3",
+    "files": []
+  },
+  "NCAAF2K3": {
+    "name": "NCAA College Football 2K3",
+    "files": []
+  },
+  "NFL2K3": {
+    "name": "NFL 2K3",
+    "files": []
+  },
+  "NHL2K3": {
+    "name": "NHL 2K3",
+    "files": []
+  },
+  "SSS": {
+    "name": "Sega Soccer Slam",
+    "files": []
+  },
+  "TJE3": {
+    "name": "ToeJam & Earl III: Mission to Earth",
+    "files": []
+  },
+  "ESPNCH": {
+    "name": "ESPN College Hoops",
+    "files": []
+  },
+  "ESPNNBA": {
+    "name": "ESPN NBA Basketball",
+    "files": []
+  },
+  "ESPNNHL": {
+    "name": "ESPN NHL Hockey",
+    "files": []
+  },
+  "ESPNNFL": {
+    "name": "ESPN NFL Football",
+    "files": []
+  },
+  "WSB2K3": {
+    "name": "World Series Baseball 2K3",
+    "files": []
+  },
+  "ESPNCH2K5": {
+    "name": "ESPN College Hoops 2K5",
+    "files": []
+  },
+  "ESPNNBA2K5": {
+    "name": "ESPN NBA 2K5",
+    "files": []
+  },
+  "ESPNNFL2K5": {
+    "name": "ESPN NFL 2K5",
+    "files": []
+  },
+  "ESPNNHL2K5": {
+    "name": "ESPN NHL 2K5",
+    "files": []
+  },
+  "ESPNMLB": {
+    "name": "ESPN Major League Baseball",
+    "files": []
+  },
+  "WWE2K25": {
+    "name": "WWE 2K25",
+    "files": []
+  },
+  "NBA2K26": {
+    "name": "NBA 2K26",
+    "files": []
+  },
+  "WWE2K26": {
+    "name": "WWE 2K26",
+    "files": []
+  }
+}

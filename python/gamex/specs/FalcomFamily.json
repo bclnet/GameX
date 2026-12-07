@@ -1,0 +1,688 @@
+﻿{
+  "id": "Falcom",
+  "name": "Nihon Falcom",
+  "studio": "Nihon Falcom",
+  "description": "Nihon Falcom games. No archive extension is set, and no reader exists yet.",
+  "history": [
+    {"date": "1981-03-09", "event": "Founded by Masayuki Kato"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Nihon_Falcom",
+  "samples": [
+    "FalcomFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Falcom.FalcomArchive, GameX.Falcom"
+    },
+    "GalacticWars": {
+      "name": "Galactic Wars",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1982-01-01"
+    },
+    "SuperMahjong": {
+      "name": "Super Mahjong",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1983-01-01"
+    },
+    "ComputerTheGolf": {
+      "name": "Computer the Golf",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1983-01-01"
+    },
+    "HorrorHouse": {
+      "name": "Horror House",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1983-01-01",
+      "files": {
+        "key": [
+          "Steam:1636370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1636370"
+        ]
+      }
+    },
+    "PrivateStripper": {
+      "name": "Private Stripper",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1983-01-01"
+    },
+    "PanoramaToh": {
+      "name": "Panorama Toh",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1983-01-01"
+    },
+    "HorrorHousePartII": {
+      "name": "Horror House Part-II",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1983-01-01"
+    },
+    "MonsterHouse": {
+      "name": "Monster House",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1984-01-01"
+    },
+    "DemonsRing": {
+      "name": "Demon's Ring",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1984-01-01"
+    },
+    "Asteka": {
+      "name": "Asteka",
+      "url": "https://en.wikipedia.org/wiki/Asteka",
+      "date": "1984-01-01"
+    },
+    "EscapeFromTwilightZone": {
+      "name": "Escape from Twilight Zone",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1984-01-01"
+    },
+    "DragonSlayer": {
+      "name": "Dragon Slayer",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Slayer_(video_game)",
+      "date": "1984-01-01",
+      "files": {
+        "key": [
+          "Steam:1151770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1151770"
+        ]
+      }
+    },
+    "DragonSlayerIIXanadu": {
+      "name": "Dragon Slayer II: Xanadu",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Slayer_II:_Xanadu",
+      "date": "1985-01-01"
+    },
+    "XanaduScenarioII": {
+      "name": "Xanadu Scenario II",
+      "url": "https://en.wikipedia.org/wiki/Xanadu_Scenario_II",
+      "date": "1986-01-01"
+    },
+    "DragonSlayerJrRomancia": {
+      "name": "Dragon Slayer Jr: Romancia",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Slayer_Jr:_Romancia",
+      "date": "1986-01-01"
+    },
+    "TombsAndTreasure": {
+      "name": "Tombs & Treasure",
+      "url": "https://en.wikipedia.org/wiki/Tombs_%26_Treasure",
+      "date": "1986-01-01"
+    },
+    "YsI": {
+      "name": "Ys I",
+      "url": "https://en.wikipedia.org/wiki/Ys_I",
+      "date": "1987-01-01",
+      "files": {
+        "key": [
+          "Steam:223810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 223810"
+        ]
+      }
+    },
+    "DragonSlayerIVDrasleFamily": {
+      "name": "Dragon Slayer IV - Drasle Family",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Slayer_IV_-_Drasle_Family",
+      "date": "1987-01-01"
+    },
+    "Sorcerian": {
+      "name": "Sorcerian",
+      "url": "https://en.wikipedia.org/wiki/Sorcerian",
+      "date": "1987-01-01"
+    },
+    "YsII": {
+      "name": "Ys II",
+      "url": "https://en.wikipedia.org/wiki/Ys_II",
+      "date": "1988-01-01",
+      "files": {
+        "key": [
+          "Steam:223870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 223870"
+        ]
+      }
+    },
+    "LegacyOfTheWizard": {
+      "name": "Legacy of the Wizard",
+      "url": "https://en.wikipedia.org/wiki/Legacy_of_the_Wizard",
+      "date": "1989-01-01"
+    },
+    "StarTrader": {
+      "name": "Star Trader",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1989-01-01"
+    },
+    "YsIIIWanderersFromYs": {
+      "name": "Ys III: Wanderers from Ys",
+      "url": "https://en.wikipedia.org/wiki/Ys_III:_Wanderers_from_Ys",
+      "date": "1989-01-01"
+    },
+    "DragonSlayerTheLegendOfHeroes": {
+      "name": "Dragon Slayer: The Legend of Heroes",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Slayer:_The_Legend_of_Heroes",
+      "date": "1989-01-01"
+    },
+    "Dinosaur": {
+      "name": "Dinosaur",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1990-01-01",
+      "files": {
+        "key": [
+          "Steam:3294300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3294300"
+        ]
+      }
+    },
+    "LordMonarch": {
+      "name": "Lord Monarch",
+      "url": "https://en.wikipedia.org/wiki/Lord_Monarch",
+      "date": "1991-01-01"
+    },
+    "Brandish": {
+      "name": "Brandish",
+      "url": "https://en.wikipedia.org/wiki/Brandish_(video_game)",
+      "date": "1991-01-01"
+    },
+    "PopfulMail": {
+      "name": "Popful Mail",
+      "url": "https://en.wikipedia.org/wiki/Popful_Mail",
+      "date": "1991-01-01"
+    },
+    "DragonSlayerTheLegendOfHeroesII": {
+      "name": "Dragon Slayer: The Legend of Heroes II",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Slayer:_The_Legend_of_Heroes_II",
+      "date": "1992-01-01"
+    },
+    "Brandish2ThePlanetBuster": {
+      "name": "Brandish 2: The Planet Buster",
+      "url": "https://en.wikipedia.org/wiki/Brandish_2:_The_Planet_Buster",
+      "date": "1993-01-01"
+    },
+    "TheLegendOfXanadu": {
+      "name": "The Legend of Xanadu",
+      "url": "https://en.wikipedia.org/wiki/Xanadu_(video_game)",
+      "date": "1994-01-01"
+    },
+    "TheLegendOfHeroesIIITheWhiteWitch": {
+      "name": "The Legend of Heroes III: The White Witch",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes_II:_Prophecy_of_the_Moonlight_Witch",
+      "date": "1994-01-01"
+    },
+    "Brandish3SpiritOfBalcan": {
+      "name": "Brandish 3: Spirit of Balcan",
+      "url": "https://en.wikipedia.org/wiki/Brandish_3:_Spirit_of_Balcan",
+      "date": "1994-01-01"
+    },
+    "RevivalXanadu": {
+      "name": "Revival Xanadu",
+      "url": "https://en.wikipedia.org/wiki/Revival_Xanadu",
+      "date": "1994-01-01"
+    },
+    "TheLegendOfXanaduII": {
+      "name": "The Legend of Xanadu II",
+      "url": "https://en.wikipedia.org/wiki/Xanadu_(video_game)",
+      "date": "1995-01-01"
+    },
+    "RevivalXanaduIIRemix": {
+      "name": "Revival Xanadu II Remix",
+      "url": "https://en.wikipedia.org/wiki/Revival_Xanadu_II_Remix",
+      "date": "1995-01-01"
+    },
+    "YsVLostKefinKingdomOfSand": {
+      "name": "Ys V: Lost Kefin, Kingdom of Sand",
+      "url": "https://en.wikipedia.org/wiki/Ys_V:_Lost_Kefin%2C_Kingdom_of_Sand",
+      "date": "1995-01-01"
+    },
+    "TheLegendOfHeroesIVATearOfVermilion": {
+      "name": "The Legend of Heroes IV: A Tear of Vermilion",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_A_Tear_of_Vermillion",
+      "date": "1996-01-01"
+    },
+    "LordMonarchOriginal": {
+      "name": "Lord Monarch Original",
+      "url": "https://en.wikipedia.org/wiki/Lord_Monarch_Original",
+      "date": "1996-01-01"
+    },
+    "BrandishVT": {
+      "name": "Brandish VT",
+      "url": "https://en.wikipedia.org/wiki/Brandish_VT",
+      "date": "1996-01-01"
+    },
+    "LordMonarchFirst": {
+      "name": "Lord Monarch First",
+      "url": "https://en.wikipedia.org/wiki/Lord_Monarch_First",
+      "date": "1997-01-01"
+    },
+    "LordMonarchPro": {
+      "name": "Lord Monarch Pro",
+      "url": "https://en.wikipedia.org/wiki/Lord_Monarch_Pro",
+      "date": "1997-01-01"
+    },
+    "SorcerianForever": {
+      "name": "Sorcerian Forever",
+      "url": "https://en.wikipedia.org/wiki/Sorcerian_Forever",
+      "date": "1997-01-01"
+    },
+    "VantageMaster": {
+      "name": "Vantage Master",
+      "url": "https://en.wikipedia.org/wiki/Vantage_Master",
+      "date": "1997-01-01"
+    },
+    "YsIEternal": {
+      "name": "Ys I Eternal",
+      "url": "https://en.wikipedia.org/wiki/Ys_I_Eternal",
+      "date": "1998-01-01"
+    },
+    "VantageMasterV2": {
+      "name": "Vantage Master V2",
+      "url": "https://en.wikipedia.org/wiki/Vantage_Master_V2",
+      "date": "1998-01-01"
+    },
+    "MonarchMonarch": {
+      "name": "Monarch Monarch",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "1998-01-01"
+    },
+    "Brandish4": {
+      "name": "Brandish 4",
+      "url": "https://en.wikipedia.org/wiki/Brandish_4",
+      "date": "1999-01-01"
+    },
+    "TheLegendOfHeroesVCagesongOfTheOcean": {
+      "name": "The Legend of Heroes V: Cagesong of the Ocean",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes_III:_Song_of_the_Ocean",
+      "date": "1999-01-01"
+    },
+    "YsIIEternal": {
+      "name": "Ys II Eternal",
+      "url": "https://en.wikipedia.org/wiki/Ys_II_Eternal",
+      "date": "2000-01-01"
+    },
+    "SorcerianOriginal": {
+      "name": "Sorcerian Original",
+      "url": "https://en.wikipedia.org/wiki/Sorcerian_Original",
+      "date": "2000-01-01"
+    },
+    "YsIAndIIComplete": {
+      "name": "Ys I & II Complete",
+      "url": "https://en.wikipedia.org/wiki/Ys_I_%26_II_Complete",
+      "date": "2001-01-01"
+    },
+    "ZweiTheArgesAdventure": {
+      "name": "Zwei: The Arges Adventure",
+      "url": "https://en.wikipedia.org/wiki/Zwei:_The_Arges_Adventure",
+      "date": "2001-01-01",
+      "files": {
+        "key": [
+          "Steam:427680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 427680",
+          "Gog:2049521547",
+          "WinReg:GOG.com/Games/2049521547"
+        ]
+      }
+    },
+    "VMJapan": {
+      "name": "VM Japan",
+      "url": "https://en.wikipedia.org/wiki/VM_Japan",
+      "date": "2002-01-01"
+    },
+    "DinosaurResurrection": {
+      "name": "Dinosaur Resurrection",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "2002-01-01"
+    },
+    "YsVITheArkOfNapishtim": {
+      "name": "Ys VI: The Ark of Napishtim",
+      "url": "https://en.wikipedia.org/wiki/Ys_VI:_The_Ark_of_Napishtim",
+      "date": "2003-01-01",
+      "files": {
+        "key": [
+          "Steam:312540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 312540",
+          "Gog:1429178878",
+          "WinReg:GOG.com/Games/1429178878"
+        ]
+      }
+    },
+    "TheLegendOfHeroesTrailsInTheSky": {
+      "name": "The Legend of Heroes: Trails in the Sky",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_in_the_Sky",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Steam:251150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 251150",
+          "Gog:1207665083",
+          "WinReg:GOG.com/Games/1207665083"
+        ]
+      }
+    },
+    "Gurumin": {
+      "name": "Gurumin",
+      "url": "https://en.wikipedia.org/wiki/Gurumin",
+      "date": "2004-01-01"
+    },
+    "Rinne": {
+      "name": "Rinne",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "2005-01-01"
+    },
+    "YsTheOathInFelghana": {
+      "name": "Ys: The Oath in Felghana",
+      "url": "https://en.wikipedia.org/wiki/Ys:_The_Oath_in_Felghana",
+      "date": "2005-01-01",
+      "files": {
+        "key": [
+          "Steam:207320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 207320",
+          "Gog:1422357788",
+          "WinReg:GOG.com/Games/1422357788"
+        ]
+      }
+    },
+    "XanaduNext": {
+      "name": "Xanadu Next",
+      "url": "https://en.wikipedia.org/wiki/Xanadu_Next",
+      "date": "2005-01-01",
+      "files": {
+        "key": [
+          "Steam:312560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 312560",
+          "Gog:1284895531",
+          "WinReg:GOG.com/Games/1284895531"
+        ]
+      }
+    },
+    "TheLegendOfHeroesTrailsInTheSkySC": {
+      "name": "The Legend of Heroes: Trails in the Sky SC",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_in_the_Sky_SC",
+      "date": "2006-01-01",
+      "files": {
+        "key": [
+          "Steam:251290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 251290",
+          "Gog:1444826419",
+          "WinReg:GOG.com/Games/1444826419"
+        ]
+      }
+    },
+    "YsOrigin": {
+      "name": "Ys Origin",
+      "url": "https://en.wikipedia.org/wiki/Ys_Origin",
+      "date": "2006-01-01",
+      "files": {
+        "key": [
+          "Steam:207350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 207350",
+          "Gog:1422357892",
+          "WinReg:GOG.com/Games/1422357892"
+        ]
+      }
+    },
+    "TheLegendOfHeroesTrailsInTheSkyThe3rd": {
+      "name": "The Legend of Heroes: Trails in the Sky the 3rd",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_in_the_Sky_the_3rd",
+      "date": "2007-01-01",
+      "files": {
+        "key": [
+          "Steam:436670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 436670",
+          "Gog:1797747105",
+          "WinReg:GOG.com/Games/1797747105"
+        ]
+      }
+    },
+    "VantageMasterPortable": {
+      "name": "Vantage Master Portable",
+      "url": "https://en.wikipedia.org/wiki/Vantage_Master_Portable",
+      "date": "2008-01-01"
+    },
+    "ZweiTheIlvardInsurrection": {
+      "name": "Zwei: The Ilvard Insurrection",
+      "url": "https://en.wikipedia.org/wiki/Zwei:_The_Ilvard_Insurrection",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:427700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 427700",
+          "Gog:1572922743",
+          "WinReg:GOG.com/Games/1572922743"
+        ]
+      }
+    },
+    "BrandishTheDarkRevenant": {
+      "name": "Brandish: The Dark Revenant",
+      "url": "https://en.wikipedia.org/wiki/Brandish:_The_Dark_Revenant",
+      "date": "2009-01-01"
+    },
+    "YsIAndIIChronicles": {
+      "name": "Ys I & II Chronicles",
+      "url": "https://en.wikipedia.org/wiki/Ys_I_%26_II_Chronicles",
+      "date": "2009-01-01"
+    },
+    "YsSeven": {
+      "name": "Ys Seven",
+      "url": "https://en.wikipedia.org/wiki/Ys_Seven",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:587100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 587100",
+          "Gog:1344324173",
+          "WinReg:GOG.com/Games/1344324173"
+        ]
+      }
+    },
+    "YsVsTrailsInTheSky": {
+      "name": "Ys vs. Trails in the Sky",
+      "url": "https://en.wikipedia.org/wiki/Ys_vs._Trails_in_the_Sky",
+      "date": "2010-01-01"
+    },
+    "TheLegendOfHeroesTrailsFromZero": {
+      "name": "The Legend of Heroes: Trails from Zero",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_from_Zero",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:1668510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1668510",
+          "Gog:1342742250",
+          "WinReg:GOG.com/Games/1342742250"
+        ]
+      }
+    },
+    "TheLegendOfHeroesTrailsToAzure": {
+      "name": "The Legend of Heroes: Trails to Azure",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_to_Azure",
+      "date": "2011-01-01",
+      "files": {
+        "key": [
+          "Steam:1668520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1668520",
+          "Gog:1469465227",
+          "WinReg:GOG.com/Games/1469465227"
+        ]
+      }
+    },
+    "TheLegendOfNayutaBoundlessTrails": {
+      "name": "The Legend of Nayuta: Boundless Trails",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Nayuta:_Boundless_Trails",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:1668530",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1668530",
+          "Gog:2049140871",
+          "WinReg:GOG.com/Games/2049140871"
+        ]
+      }
+    },
+    "YsMemoriesOfCelceta": {
+      "name": "Ys: Memories of Celceta",
+      "url": "https://en.wikipedia.org/wiki/Ys:_Memories_of_Celceta",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:587110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 587110",
+          "Gog:2000358318",
+          "WinReg:GOG.com/Games/2000358318"
+        ]
+      }
+    },
+    "TheLegendOfHeroesTrailsOfColdSteel": {
+      "name": "The Legend of Heroes: Trails of Cold Steel",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_of_Cold_Steel",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:538680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 538680",
+          "Gog:2029703882",
+          "WinReg:GOG.com/Games/2029703882"
+        ]
+      }
+    },
+    "TheLegendOfHeroesTrailsOfColdSteelII": {
+      "name": "The Legend of Heroes: Trails of Cold Steel II",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_of_Cold_Steel_II",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:748490",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 748490",
+          "Gog:1451952142",
+          "WinReg:GOG.com/Games/1451952142"
+        ]
+      }
+    },
+    "TokyoXanadu": {
+      "name": "Tokyo Xanadu",
+      "url": "https://en.wikipedia.org/wiki/Tokyo_Xanadu",
+      "date": "2015-01-01"
+    },
+    "YsVIIILacrimosaOfDana": {
+      "name": "Ys VIII: Lacrimosa of Dana",
+      "url": "https://en.wikipedia.org/wiki/Ys_VIII:_Lacrimosa_of_Dana",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:579180",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 579180"
+        ]
+      }
+    },
+    "TheLegendOfHeroesTrailsOfColdSteelIII": {
+      "name": "The Legend of Heroes: Trails of Cold Steel III",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_of_Cold_Steel_III",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:991270",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 991270"
+        ]
+      }
+    },
+    "TheLegendOfHeroesTrailsOfColdSteelIV": {
+      "name": "The Legend of Heroes: Trails of Cold Steel IV",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_of_Cold_Steel_IV",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:1198090",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1198090"
+        ]
+      }
+    },
+    "YsIXMonstrumNox": {
+      "name": "Ys IX: Monstrum Nox",
+      "url": "https://en.wikipedia.org/wiki/Ys_IX:_Monstrum_Nox",
+      "date": "2019-01-01"
+    },
+    "TheLegendOfHeroesTrailsIntoReverie": {
+      "name": "The Legend of Heroes: Trails into Reverie",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_into_Reverie",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:1668540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1668540"
+        ]
+      }
+    },
+    "TheLegendOfHeroesTrailsThroughDaybreak": {
+      "name": "The Legend of Heroes: Trails Through Daybreak",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_Through_Daybreak",
+      "date": "2021-01-01",
+      "files": {
+        "key": [
+          "Steam:2138610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2138610"
+        ]
+      }
+    },
+    "TheLegendOfHeroesTrailsThroughDaybreakII": {
+      "name": "The Legend of Heroes: Trails Through Daybreak II",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_Through_Daybreak_II",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:2668430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2668430"
+        ]
+      }
+    },
+    "YsXNordics": {
+      "name": "Ys X: Nordics",
+      "url": "https://en.wikipedia.org/wiki/Ys_X:_Nordics",
+      "date": "2023-01-01"
+    },
+    "TheLegendOfHeroesTrailsBeyondTheHorizon": {
+      "name": "The Legend of Heroes: Trails Beyond the Horizon",
+      "url": "https://en.wikipedia.org/wiki/The_Legend_of_Heroes:_Trails_Beyond_the_Horizon",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:3316940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3316940",
+          "Gog:1501307817",
+          "WinReg:GOG.com/Games/1501307817"
+        ]
+      }
+    },
+    "YsXProudNordics": {
+      "name": "Ys X: Proud Nordics",
+      "url": "https://en.wikipedia.org/wiki/Ys_X:_Proud_Nordics",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Gog:1365167181",
+          "WinReg:GOG.com/Games/1365167181"
+        ]
+      }
+    },
+    "TrailsInTheSky1stChapter": {
+      "name": "Trails in the Sky 1st Chapter",
+      "url": "https://en.wikipedia.org/wiki/Trails_in_the_Sky_1st_Chapter",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3375780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3375780"
+        ]
+      }
+    },
+    "KyotoXanadu": {
+      "name": "Kyoto Xanadu",
+      "url": "https://en.wikipedia.org/wiki/List_of_Nihon_Falcom_video_games",
+      "date": "2026-01-01"
+    },
+    "TrailsInTheSky2ndChapter": {
+      "name": "Trails in the Sky 2nd Chapter",
+      "url": "https://en.wikipedia.org/wiki/Trails_in_the_Sky_2nd_Chapter",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:4225980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4225980"
+        ]
+      }
+    }
+  }
+}

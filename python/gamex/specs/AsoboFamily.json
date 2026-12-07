@@ -1,0 +1,254 @@
+﻿{
+  "id": "Asobo",
+  "name": "Asobo Studio",
+  "studio": "Asobo Studio",
+  "description": "Asobo Studio games. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2002-10-17",
+      "event": "Founded"
+    },
+    {
+      "date": "2021",
+      "event": "Sagard NewGen takes a minority stake just over 30 percent. That stake is not a sale of control"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Asobo_Studio",
+  "samples": [
+    "AsoboFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Asobo.AsoboArchive, GameX.Asobo"
+    },
+    "SF": {
+      "name": "Super Farm",
+      "url": "https://en.wikipedia.org/wiki/Super_Farm",
+      "date": "2003-01-01"
+    },
+    "SD": {
+      "name": "Sitting Ducks",
+      "url": "https://en.wikipedia.org/wiki/Sitting_Ducks_(TV_series)#Video_games",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Steam:4397060",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4397060"
+        ]
+      }
+    },
+    "Mummy:AS": {
+      "name": "The Mummy: The Animated Series",
+      "url": "https://en.wikipedia.org/wiki/The_Mummy:_The_Animated_Series_(video_game)",
+      "date": "2004-01-01"
+    },
+    "CSF:FE": {
+      "name": "CT Special Forces: Fire for Effect",
+      "url": "https://en.wikipedia.org/wiki/CT_Special_Forces:_Fire_for_Effect",
+      "date": "2005-01-01",
+      "files": {
+        "key": [
+          "Steam:283410",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 283410"
+        ]
+      }
+    },
+    "Garfield:TTK": {
+      "name": "Garfield: A Tail of Two Kitties",
+      "url": "https://en.wikipedia.org/wiki/Garfield:_A_Tail_of_Two_Kitties_(video_game)",
+      "date": "2006-01-01"
+    },
+    "Ratatouille": {
+      "name": "Ratatouille",
+      "url": "https://en.wikipedia.org/wiki/Ratatouille_(video_game)",
+      "date": "2007-01-01"
+    },
+    "WALLE": {
+      "name": "WALL-E",
+      "url": "https://en.wikipedia.org/wiki/WALL-E_(video_game)",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:331750",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 331750"
+        ]
+      }
+    },
+    "Fuel": {
+      "name": "Fuel",
+      "url": "https://en.wikipedia.org/wiki/Fuel_(video_game)",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:12800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 12800"
+        ]
+      }
+    },
+    "Up": {
+      "name": "Up",
+      "url": "https://en.wikipedia.org/wiki/Up_(video_game)",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:3826240",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3826240"
+        ]
+      }
+    },
+    "RSP": {
+      "name": "Racket Sports Party",
+      "url": "https://en.wikipedia.org/wiki/Racket_Sports_Party",
+      "date": "2010-01-01"
+    },
+    "TS3": {
+      "name": "Toy Story 3",
+      "url": "https://en.wikipedia.org/wiki/Toy_Story_3_(video_game)",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:300820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 300820"
+        ]
+      }
+    },
+    "RS": {
+      "name": "Racket Sports",
+      "url": "https://en.wikipedia.org/wiki/Racket_Sports_Party",
+      "date": "2010-01-01"
+    },
+    "KR:DPA": {
+      "name": "Kinect Rush: A Disney–Pixar Adventure",
+      "url": "https://en.wikipedia.org/wiki/Rush:_A_Disney–Pixar_Adventure",
+      "date": "2012-01-01"
+    },
+    "Crew": {
+      "name": "The Crew",
+      "url": "https://en.wikipedia.org/wiki/The_Crew_(video_game)",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:241560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 241560"
+        ]
+      }
+    },
+    "MP": {
+      "name": "Monopoly Plus",
+      "url": "https://en.wikipedia.org/wiki/Monopoly_in_video_games",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:562810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 562810"
+        ]
+      }
+    },
+    "LF": {
+      "name": "The Last Frontier",
+      "url": "https://en.wikipedia.org/wiki/Asobo_Studio",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:2416060",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2416060"
+        ]
+      }
+    },
+    "FH": {
+      "name": "Fragments – HoloLens",
+      "url": "https://en.wikipedia.org/wiki/Asobo_Studio",
+      "date": "2016-01-01"
+    },
+    "YCH": {
+      "name": "Young Conker – HoloLens",
+      "url": "https://en.wikipedia.org/wiki/Asobo_Studio",
+      "date": "2016-01-01"
+    },
+    "ReCore": {
+      "name": "ReCore",
+      "url": "https://en.wikipedia.org/wiki/ReCore",
+      "date": "2016-01-01"
+    },
+    "DA": {
+      "name": "Disneyland Adventures",
+      "url": "https://en.wikipedia.org/wiki/Kinect:_Disneyland_Adventures",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:630610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 630610"
+        ]
+      }
+    },
+    "ZT:UAC": {
+      "name": "Zoo Tycoon: Ultimate Animal Collection",
+      "url": "https://en.wikipedia.org/wiki/Zoo_Tycoon_(2013_video_game)",
+      "date": "2017-01-01"
+    },
+    "Crew2": {
+      "name": "The Crew 2",
+      "url": "https://en.wikipedia.org/wiki/The_Crew_2",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:646910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 646910"
+        ]
+      }
+    },
+    "PT:Innocence": {
+      "name": "A Plague Tale: Innocence",
+      "url": "https://en.wikipedia.org/wiki/A_Plague_Tale:_Innocence",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:752590",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 752590",
+          "Gog:1901367087",
+          "WinReg:GOG.com/Games/1901367087"
+        ]
+      }
+    },
+    "MFS": {
+      "name": "Microsoft Flight Simulator",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Flight_Simulator_(2020_video_game)",
+      "date": "2020-01-01"
+    },
+    "PT:Requiem": {
+      "name": "A Plague Tale: Requiem",
+      "url": "https://en.wikipedia.org/wiki/A_Plague_Tale:_Requiem",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1182900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1182900",
+          "Gog:1552771812",
+          "WinReg:GOG.com/Games/1552771812"
+        ]
+      }
+    },
+    "MFS2024": {
+      "name": "Microsoft Flight Simulator 2024",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_Flight_Simulator_2024",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2537590",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2537590"
+        ]
+      }
+    },
+    "Resonance:PTL": {
+      "name": "Resonance: A Plague Tale Legacy",
+      "url": "https://en.wikipedia.org/wiki/Resonance:_A_Plague_Tale_Legacy",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:2713000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2713000"
+        ]
+      }
+    }
+  }
+}

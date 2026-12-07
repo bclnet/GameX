@@ -1,0 +1,88 @@
+﻿{
+  "id": "ZeniMax+MachineGames",
+  "name": "MachineGames",
+  "studio": "MachineGames",
+  "description": "MachineGames games from the Wikipedia developed list. Wolfenstein and Indiana Jones do not share one archive. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "2009", "event": "Founded in Uppsala by seven former Starbreeze Studios employees" },
+    { "date": "2010-11", "event": "ZeniMax Media acquires MachineGames. The sale is accepted. The games stay ZeniMax+MachineGames" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/MachineGames",
+  "games": {
+    "*": {
+      "archiveType": "GameX.ZeniMax.MachineGamesArchive, GameX.ZeniMax"
+    },
+    "WolfTNO": {
+      "name": "Wolfenstein: The New Order",
+      "url": "https://en.wikipedia.org/wiki/Wolfenstein:_The_New_Order",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:201810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 201810",
+          "Gog:1943729964",
+          "WinReg:GOG.com/Games/1943729964"
+        ]
+      }
+    },
+    "WolfTOB": {
+      "name": "Wolfenstein: The Old Blood",
+      "url": "https://en.wikipedia.org/wiki/Wolfenstein:_The_Old_Blood",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:350080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 350080",
+          "Gog:1961572821",
+          "WinReg:GOG.com/Games/1961572821"
+        ]
+      }
+    },
+    "Wolf2": {
+      "name": "Wolfenstein II: The New Colossus",
+      "url": "https://en.wikipedia.org/wiki/Wolfenstein_II:_The_New_Colossus",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:612880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 612880"
+        ]
+      }
+    },
+    "WolfYB": {
+      "name": "Wolfenstein: Youngblood",
+      "url": "https://en.wikipedia.org/wiki/Wolfenstein:_Youngblood",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:1056960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1056960"
+        ]
+      }
+    },
+    "WolfCP": {
+      "name": "Wolfenstein: Cyberpilot",
+      "url": "https://en.wikipedia.org/wiki/Wolfenstein:_Cyberpilot",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:1056970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1056970"
+        ]
+      }
+    },
+    "IJGC": {
+      "name": "Indiana Jones and the Great Circle",
+      "url": "https://en.wikipedia.org/wiki/Indiana_Jones_and_the_Great_Circle",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2677660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2677660",
+          "Gog:1953447949",
+          "WinReg:GOG.com/Games/1953447949"
+        ]
+      }
+    }
+  }
+}

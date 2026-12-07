@@ -41,3 +41,66 @@ class X2KArchive(BinaryArchive):
             case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion
+
+# GearboxArchive
+class GearboxArchive(BinaryArchive):
+    def __init__(self, parent: Archive, state: BinaryState):
+        super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
+        self.assetFactoryFunc = self.assetFactory
+
+    #region Factories
+
+    @staticmethod
+    def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
+        match extension:
+            case '': return None
+            case _: raise ValueError(extension)
+
+    @staticmethod
+    def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
+        match _pathExtension(source.path).lower():
+            case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+# Hangar13Archive
+class Hangar13Archive(BinaryArchive):
+    def __init__(self, parent: Archive, state: BinaryState):
+        super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
+        self.assetFactoryFunc = self.assetFactory
+
+    #region Factories
+
+    @staticmethod
+    def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
+        match extension:
+            case '': return None
+            case _: raise ValueError(extension)
+
+    @staticmethod
+    def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
+        match _pathExtension(source.path).lower():
+            case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+# VisualConceptsArchive
+class VisualConceptsArchive(BinaryArchive):
+    def __init__(self, parent: Archive, state: BinaryState):
+        super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
+        self.assetFactoryFunc = self.assetFactory
+
+    #region Factories
+
+    @staticmethod
+    def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
+        match extension:
+            case '': return None
+            case _: raise ValueError(extension)
+
+    @staticmethod
+    def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
+        match _pathExtension(source.path).lower():
+            case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion

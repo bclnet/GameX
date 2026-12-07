@@ -1,0 +1,638 @@
+﻿{
+  "id": "Saber",
+  "name": "Saber Interactive",
+  "studio": "Saber Interactive",
+  "description": "Saber Interactive games the studio developed. Titles it only published are not in this list. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2020-02",
+      "event": "Embracer Group acquires Saber Interactive"
+    },
+    {
+      "date": "2024-03",
+      "event": "Sold to Beacon Interactive, controlled by Matthew Karch, and leaves Embracer. The id stays Saber"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Saber_Interactive",
+  "samples": [
+    "SaberFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Saber.SaberArchive, GameX.Saber"
+    },
+    "WR": {
+      "name": "Will Rock",
+      "url": "https://en.wikipedia.org/wiki/Will_Rock",
+      "date": "2003-06-09"
+    },
+    "TimeShift": {
+      "name": "TimeShift",
+      "url": "https://en.wikipedia.org/wiki/TimeShift",
+      "date": "2007-10-30",
+      "files": {
+        "key": [
+          "Gog:1460032883",
+          "WinReg:GOG.com/Games/1460032883"
+        ]
+      }
+    },
+    "Halo:CEA": {
+      "name": "Halo: Combat Evolved Anniversary",
+      "url": "https://en.wikipedia.org/wiki/Halo:_Combat_Evolved_Anniversary",
+      "date": "2011-11-15",
+      "dev": "343 Industries, Bungie, Saber Interactive"
+    },
+    "Inversion": {
+      "name": "Inversion",
+      "url": "https://en.wikipedia.org/wiki/Inversion_(video_game)",
+      "date": "2012-06-05",
+      "dev": "Saber Saint Petersburg"
+    },
+    "Halo:MCC": {
+      "name": "Halo: The Master Chief Collection",
+      "url": "https://en.wikipedia.org/wiki/Halo:_The_Master_Chief_Collection",
+      "date": "2014-11-11",
+      "dev": "343 Industries, Saber Interactive, Certain Affinity, United Front Games, Blur Studio",
+      "files": {
+        "key": [
+          "Steam:976730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 976730"
+        ]
+      }
+    },
+    "FS": {
+      "name": "FIE Swordplay",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2016-07-28",
+      "dev": "My.com, Saber Saint Petersburg, Pestel Crew"
+    },
+    "MN": {
+      "name": "MX Nitro",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2017-02-14"
+    },
+    "NP": {
+      "name": "NBA Playgrounds",
+      "url": "https://en.wikipedia.org/wiki/NBA_Playgrounds",
+      "date": "2017-05-09",
+      "dev": "Saber Madrid, Saber Saint Petersburg",
+      "files": {
+        "key": [
+          "Steam:545270",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 545270"
+        ]
+      }
+    },
+    "WS": {
+      "name": "World of Speed",
+      "url": "https://en.wikipedia.org/wiki/World_of_Speed",
+      "date": "2017-08-22",
+      "dev": "Redemption Ark, Saber Interactive",
+      "files": {
+        "key": [
+          "Steam:623880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 623880"
+        ]
+      }
+    },
+    "Spintires:MudRunner": {
+      "name": "Spintires: MudRunner",
+      "url": "https://en.wikipedia.org/wiki/Spintires:_MudRunner",
+      "date": "2017-10-31"
+    },
+    "NP:EE": {
+      "name": "NBA Playgrounds: Enhanced Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2018-01-04",
+      "dev": "Saber Madrid, Saber Saint Petersburg"
+    },
+    "AW": {
+      "name": "Armored Warfare",
+      "url": "https://en.wikipedia.org/wiki/Armored_Warfare",
+      "date": "2018-02-20",
+      "files": {
+        "key": [
+          "Steam:443110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 443110"
+        ]
+      }
+    },
+    "WW": {
+      "name": "World of Warriors",
+      "url": "https://en.wikipedia.org/wiki/World_of_Warriors",
+      "date": "2018-03-21"
+    },
+    "N2P2": {
+      "name": "NBA 2K Playgrounds 2",
+      "url": "https://en.wikipedia.org/wiki/NBA_2K_Playgrounds_2",
+      "date": "2018-10-16",
+      "files": {
+        "key": [
+          "Steam:726590",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 726590"
+        ]
+      }
+    },
+    "BPS:SCE": {
+      "name": "Bass Pro Shops: The Strike - Championship Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2018-10-23"
+    },
+    "CH:CE": {
+      "name": "Cabela's The Hunt: Championship Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2018-10-23"
+    },
+    "RR": {
+      "name": "Road Redemption",
+      "url": "https://en.wikipedia.org/wiki/Road_Redemption",
+      "date": "2018-11-06",
+      "files": {
+        "key": [
+          "Steam:300380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 300380",
+          "Gog:1293472819",
+          "WinReg:GOG.com/Games/1293472819"
+        ]
+      }
+    },
+    "Spintires:MAW": {
+      "name": "Spintires: MudRunner - American Wilds",
+      "url": "https://en.wikipedia.org/wiki/Spintires:_MudRunner_-_American_Wilds",
+      "date": "2018-11-27"
+    },
+    "WWZ": {
+      "name": "World War Z",
+      "url": "https://en.wikipedia.org/wiki/World_War_Z_(2019_video_game)",
+      "date": "2019-04-16",
+      "dev": "Saber Saint Petersburg",
+      "files": {
+        "key": [
+          "Steam:699130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 699130"
+        ]
+      }
+    },
+    "Ghostbusters:VGR": {
+      "name": "Ghostbusters: The Video Game Remastered",
+      "url": "https://en.wikipedia.org/wiki/Ghostbusters:_The_Video_Game_Remastered",
+      "date": "2019-10-04",
+      "files": {
+        "key": [
+          "Steam:1449280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1449280"
+        ]
+      }
+    },
+    "CC": {
+      "name": "Call of Cthulhu",
+      "url": "https://en.wikipedia.org/wiki/Call_of_Cthulhu_(video_game)",
+      "date": "2019-10-08",
+      "files": {
+        "key": [
+          "Steam:399810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 399810",
+          "Gog:1522289470",
+          "WinReg:GOG.com/Games/1522289470"
+        ]
+      }
+    },
+    "Witcher3:WHCE": {
+      "name": "The Witcher 3: Wild Hunt - Complete Edition",
+      "url": "https://en.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt",
+      "date": "2019-10-15",
+      "files": {
+        "key": [
+          "Steam:292030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 292030"
+        ]
+      }
+    },
+    "Vampyr": {
+      "name": "Vampyr",
+      "url": "https://en.wikipedia.org/wiki/Vampyr_(video_game)",
+      "date": "2019-10-29",
+      "files": {
+        "key": [
+          "Steam:427290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 427290",
+          "Gog:2098644729",
+          "WinReg:GOG.com/Games/2098644729"
+        ]
+      }
+    },
+    "MN:Unleashed": {
+      "name": "MX Nitro: Unleashed",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2020-02-27",
+      "files": {
+        "key": [
+          "Steam:488690",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 488690"
+        ]
+      }
+    },
+    "MN:UC": {
+      "name": "MX Nitro: Unleashed - City",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2020-02-27"
+    },
+    "Halo:CombatEvolvedAnniversary": {
+      "name": "Halo: Combat Evolved - Anniversary",
+      "url": "https://en.wikipedia.org/wiki/Halo:_Combat_Evolved_Anniversary",
+      "date": "2020-03-03",
+      "dev": "343 Industries, Saber Interactive"
+    },
+    "SnowRunner": {
+      "name": "SnowRunner",
+      "url": "https://en.wikipedia.org/wiki/Snowrunner",
+      "date": "2020-04-28",
+      "files": {
+        "key": [
+          "Steam:1465360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1465360"
+        ]
+      }
+    },
+    "Halo2:Anniversary": {
+      "name": "Halo 2: Anniversary",
+      "url": "https://en.wikipedia.org/wiki/Halo_2:_Anniversary",
+      "date": "2020-05-12",
+      "dev": "343 Industries, Saber Interactive"
+    },
+    "Halo3": {
+      "name": "Halo 3",
+      "url": "https://en.wikipedia.org/wiki/Halo_3",
+      "date": "2020-07-13",
+      "dev": "343 Industries, Saber Interactive"
+    },
+    "MudRunner": {
+      "name": "MudRunner",
+      "url": "https://en.wikipedia.org/wiki/Mudrunner",
+      "date": "2020-07-17",
+      "dev": "Saber Interactive, SmartPhone Labs",
+      "files": {
+        "key": [
+          "Steam:675010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 675010"
+        ]
+      }
+    },
+    "CR": {
+      "name": "Crysis Remastered",
+      "url": "https://en.wikipedia.org/wiki/Crysis_Remastered",
+      "date": "2020-07-27",
+      "dev": "Saber Porto",
+      "files": {
+        "key": [
+          "Steam:1715130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1715130",
+          "Gog:1103900211",
+          "WinReg:GOG.com/Games/1103900211"
+        ]
+      }
+    },
+    "W2B": {
+      "name": "WWE 2K Battlegrounds",
+      "url": "https://en.wikipedia.org/wiki/WWE_2K_Battlegrounds",
+      "date": "2020-09-18",
+      "dev": "Saber Madrid",
+      "files": {
+        "key": [
+          "Steam:1142100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1142100"
+        ]
+      }
+    },
+    "Halo3:ODST": {
+      "name": "Halo 3: ODST",
+      "url": "https://en.wikipedia.org/wiki/Halo_3:_ODST",
+      "date": "2020-09-22",
+      "dev": "343 Industries, Saber Interactive"
+    },
+    "Halo4": {
+      "name": "Halo 4",
+      "url": "https://en.wikipedia.org/wiki/Halo_4",
+      "date": "2020-11-16",
+      "dev": "343 Industries, Saber Interactive"
+    },
+    "SnowRunner2021": {
+      "name": "SnowRunner",
+      "url": "https://en.wikipedia.org/wiki/SnowRunner",
+      "date": "2021-05-18",
+      "files": {
+        "key": [
+          "Steam:1465360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1465360"
+        ]
+      }
+    },
+    "WWZ:Aftermath": {
+      "name": "World War Z: Aftermath",
+      "url": "https://en.wikipedia.org/wiki/World_War_Z:_Aftermath",
+      "date": "2021-09-21"
+    },
+    "PP:BE": {
+      "name": "Phoenix Point: Behemoth Edition",
+      "url": "https://en.wikipedia.org/wiki/Phoenix_Point",
+      "date": "2021-10-01",
+      "dev": "Snapshot Games, Saber Minsk"
+    },
+    "CR2": {
+      "name": "Crysis 2 Remastered",
+      "url": "https://en.wikipedia.org/wiki/Crysis_2_Remastered",
+      "date": "2021-10-15",
+      "dev": "Saber Porto",
+      "files": {
+        "key": [
+          "Steam:2096600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2096600",
+          "Gog:1337893609",
+          "WinReg:GOG.com/Games/1337893609"
+        ]
+      }
+    },
+    "CR3": {
+      "name": "Crysis 3 Remastered",
+      "url": "https://en.wikipedia.org/wiki/Crysis_3_Remastered",
+      "date": "2021-10-15",
+      "dev": "Saber Porto",
+      "files": {
+        "key": [
+          "Steam:2096610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2096610",
+          "Gog:2020416039",
+          "WinReg:GOG.com/Games/2020416039"
+        ]
+      }
+    },
+    "PhoenixPoint:BehemothEdition": {
+      "name": "Phoenix Point: Behemoth Edition",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2021-12-09",
+      "dev": "Snapshot Games, Saber Minsk"
+    },
+    "SlotoTerra": {
+      "name": "SlotoTerra",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2022-04-21"
+    },
+    "ED:Game": {
+      "name": "Evil Dead: The Game",
+      "url": "https://en.wikipedia.org/wiki/Evil_Dead:_The_Game",
+      "date": "2022-05-13",
+      "dev": "Saber Madrid",
+      "files": {
+        "key": [
+          "Steam:1493750",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1493750"
+        ]
+      }
+    },
+    "DD:IA": {
+      "name": "Demon Dungeons: Inferno Abyss",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2022-06-30",
+      "dev": "Saber Minsk"
+    },
+    "QC": {
+      "name": "Quake Champions",
+      "url": "https://en.wikipedia.org/wiki/Quake_Champions",
+      "date": "2022-08-18",
+      "dev": "Id Software, Saber Interactive",
+      "files": {
+        "key": [
+          "Steam:611500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 611500"
+        ]
+      }
+    },
+    "BP": {
+      "name": "Basketball Playgrounds",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2022-09-28"
+    },
+    "DAKAR:DR": {
+      "name": "DAKAR: Desert Rally",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2022-10-04",
+      "dev": "Saber Porto",
+      "files": {
+        "key": [
+          "Steam:1839940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1839940"
+        ]
+      }
+    },
+    "WorldWarZ:Aftermath": {
+      "name": "World War Z: Aftermath",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2023-01-23"
+    },
+    "WCF": {
+      "name": "Wild Card Football",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2023-10-10",
+      "files": {
+        "key": [
+          "Steam:1206370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1206370"
+        ]
+      }
+    },
+    "MudRunner2026": {
+      "name": "MudRunner",
+      "url": "https://en.wikipedia.org/wiki/MudRunner",
+      "date": "2026-08-26",
+      "files": {
+        "key": [
+          "Steam:675010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 675010"
+        ]
+      }
+    },
+    "CBH:Revival": {
+      "name": "Clive Barker's Hellraiser: Revival",
+      "url": "https://en.wikipedia.org/wiki/Clive_Barker's_Hellraiser:_Revival",
+      "date": "2026-10-08",
+      "files": {
+        "key": [
+          "Steam:1551980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1551980"
+        ]
+      }
+    },
+    "HCTR": {
+      "name": "Hitman Classic Trilogy Remastered",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2027-01-01",
+      "dev": "Saber Interactive, IO Interactive",
+      "files": {
+        "key": [
+          "Steam:4716160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4716160"
+        ]
+      }
+    },
+    "Turok:Origins": {
+      "name": "Turok: Origins",
+      "url": "https://en.wikipedia.org/wiki/Turok:_Origins",
+      "date": "2027-01-01",
+      "files": {
+        "key": [
+          "Steam:1967610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1967610"
+        ]
+      }
+    },
+    "RK": {
+      "name": "Road Kings",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "date": "2027-03-11",
+      "files": {
+        "key": [
+          "Steam:2141130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2141130"
+        ]
+      }
+    },
+    "Gloomhaven": {
+      "name": "Gloomhaven",
+      "url": "https://en.wikipedia.org/wiki/Gloomhaven_(video_game)",
+      "files": {
+        "key": [
+          "Steam:780290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 780290",
+          "Gog:2102122491",
+          "WinReg:GOG.com/Games/2102122491"
+        ]
+      }
+    },
+    "TRIRIII": {
+      "name": "Tomb Raider I–III Remastered",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider_I–III_Remastered",
+      "dev": "Aspyr, Saber Interactive"
+    },
+    "Expeditions:MG": {
+      "name": "Expeditions: A MudRunner Game",
+      "url": "https://en.wikipedia.org/wiki/Expeditions:_A_MudRunner_Game",
+      "files": {
+        "key": [
+          "Steam:2477340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2477340"
+        ]
+      }
+    },
+    "MV": {
+      "name": "MudRunner VR",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "files": {
+        "key": [
+          "Steam:3188340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3188340"
+        ]
+      }
+    },
+    "Warhammer40000:SM2": {
+      "name": "Warhammer 40,000: Space Marine 2",
+      "url": "https://en.wikipedia.org/wiki/Warhammer_40,000:_Space_Marine_2",
+      "dev": "Saber Saint Petersburg",
+      "files": {
+        "key": [
+          "Steam:2183900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2183900"
+        ]
+      }
+    },
+    "EKV": {
+      "name": "Exploding Kittens VR",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games"
+    },
+    "TRRIVVI": {
+      "name": "Tomb Raider IV–VI Remastered",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider_IV–VI_Remastered",
+      "dev": "Aspyr, Saber Interactive",
+      "files": {
+        "key": [
+          "Steam:2525380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2525380",
+          "Gog:1288534304",
+          "WinReg:GOG.com/Games/1288534304"
+        ]
+      }
+    },
+    "RoadCraft": {
+      "name": "RoadCraft",
+      "url": "https://en.wikipedia.org/wiki/RoadCraft",
+      "files": {
+        "key": [
+          "Steam:2104890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2104890"
+        ]
+      }
+    },
+    "WWZV": {
+      "name": "World War Z VR",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "files": {
+        "key": [
+          "Steam:3362660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3362660"
+        ]
+      }
+    },
+    "Docked": {
+      "name": "Docked",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "files": {
+        "key": [
+          "Steam:2487300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2487300"
+        ]
+      }
+    },
+    "JCTC": {
+      "name": "John Carpenter's Toxic Commando",
+      "url": "https://en.wikipedia.org/wiki/John_Carpenter's_Toxic_Commando",
+      "files": {
+        "key": [
+          "Steam:2157830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2157830"
+        ]
+      }
+    },
+    "JPS": {
+      "name": "Jurassic Park Survival",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "files": {
+        "key": [
+          "Steam:2208810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2208810"
+        ]
+      }
+    },
+    "RF:TD": {
+      "name": "Rails of Fury: Train Defence",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games"
+    },
+    "SW:KORR": {
+      "name": "Star Wars: Knights of the Old Republic Remake",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games"
+    },
+    "Warhammer40000:SM3": {
+      "name": "Warhammer 40,000: Space Marine 3",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games"
+    },
+    "Stuntman:Hollywood": {
+      "name": "Stuntman: Hollywood",
+      "url": "https://en.wikipedia.org/wiki/List_of_Saber_Interactive_games",
+      "files": {
+        "key": [
+          "Steam:2487330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2487330"
+        ]
+      }
+    }
+  }
+}

@@ -1,11 +1,11 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: 1a12a09779c86570
+// PORT-SHA: 7d87263b5f4f1a33
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
 // opens with.
 //
-// The C# is a 35-branch `#if` / `#elif` chain over family names, with
+// The C# is a 53-branch `#if` / `#elif` chain over family names, with
 // `#define Embracer` at the top of the file choosing one. Every branch assigns the
 // same `static GlobalOption Option`.
 //
@@ -15,7 +15,7 @@
 // one. A lookup table with a default is the honest translation: the same data,
 // selectable without editing source.
 //
-// The 35 entries below were extracted from the C# by script, not
+// The 53 entries below were extracted from the C# by script, not
 // transcribed. First attempt got that wrong in a way worth recording: each
 // branch carries several **commented-out** `Game = "..."` alternatives, and a
 // regex over the raw block reads the last one, so `Arkane` came out as `RF`
@@ -67,6 +67,42 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
+    ("Asobo", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Asobo"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("BandaiNamco", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("BandaiNamco"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("Behaviour", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Behaviour"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("Bloober", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Bloober"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("Bohemia", GlobalOption {
         engine: Some("GL"),
         findKey: None,
@@ -90,6 +126,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         findKey: None,
         family: Some("Cig"),
         game: Some("StarCitizen"),
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("CoffeeStain", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("CoffeeStain"),
+        game: None,
         edition: None,
         forcePath: Some("sample:*"),
         forceOpen: true,
@@ -184,10 +229,28 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
+    ("Indie", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Indie"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("Interplay", GlobalOption {
         engine: Some("GL"),
         findKey: None,
         family: Some("Interplay"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("IntiCreates", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("IntiCreates"),
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
@@ -211,6 +274,24 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
+    ("Konami", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Konami"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("Krafton", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Krafton"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("Larian", GlobalOption {
         engine: Some("GL"),
         findKey: None,
@@ -229,6 +310,33 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
+    ("NCSoft", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("NCSoft"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("NetEase", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("NetEase"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("Nexon", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Nexon"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("Nintendo", GlobalOption {
         engine: Some("GL"),
         findKey: None,
@@ -242,6 +350,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         engine: Some("GL"),
         findKey: None,
         family: Some("Paradox"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("PearlAbyss", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("PearlAbyss"),
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
@@ -274,10 +391,28 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
+    ("Saber", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Saber"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("Sega", GlobalOption {
         engine: Some("GL"),
         findKey: None,
         family: Some("Sega"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
+    ("Smilegate", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Smilegate"),
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
@@ -292,6 +427,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
+    ("SquareEnix", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("SquareEnix"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
+        forceOpen: true,
+    }),
     ("TakeTwo", GlobalOption {
         engine: Some("GL"),
         findKey: None,
@@ -299,6 +443,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         game: Some("XX"),
         edition: None,
         forcePath: Some("sample:0"),
+        forceOpen: true,
+    }),
+    ("Team17", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("Team17"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
         forceOpen: true,
     }),
     ("Tencent", GlobalOption {
@@ -344,6 +497,15 @@ pub static Options: &[(&str, GlobalOption)] = &[
         game: Some("HL:Src"),
         edition: None,
         forcePath: Some("sample:0"),
+        forceOpen: true,
+    }),
+    ("WayForward", GlobalOption {
+        engine: Some("GL"),
+        findKey: None,
+        family: Some("WayForward"),
+        game: None,
+        edition: None,
+        forcePath: Some("sample:*"),
         forceOpen: true,
     }),
     ("WB", GlobalOption {
@@ -1278,7 +1440,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
 ];
 
 /// C# `FamilyManager.FamilyIds`.
-pub static FamilyIds: &[&str] = &["Activision", "Bohemia", "Capcom", "Cig", "Crytek", "Disney", "EA", "Embracer", "Epic", "Frictional", "Frontier", "Gamebryo", "GoldenArc", "HoYoverse", "Interplay", "IO", "Kadokawa", "Larian", "Nacon", "Nintendo", "Paradox", "Red", "Remedy", "RenderWare", "Sega", "Sony", "TakeTwo", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WB", "Xbox", "ZeniMax"];
+pub static FamilyIds: &[&str] = &["Activision", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Frictional", "Frontier", "Gamebryo", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "Konami", "Krafton", "Larian", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "Paradox", "PearlAbyss", "Red", "Remedy", "RenderWare", "Saber", "Sega", "Smilegate", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax"];
 
 /// C# `FamilyManager.Option` — the selected option.
 pub fn option() -> GlobalOption {
@@ -1317,7 +1479,7 @@ mod tests {
 
     #[test]
     fn everyBranchWasExtracted() {
-        assert_eq!(Options.len(), 35);
+        assert_eq!(Options.len(), 53);
     }
 
     #[test]

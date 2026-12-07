@@ -5,4 +5,7 @@
 pub mod x2_k;
 pub mod rockstar;
 pub mod firaxis;
+pub mod gearbox;
+pub mod hangar13;
+pub mod visualconcepts;
 pub mod formats;

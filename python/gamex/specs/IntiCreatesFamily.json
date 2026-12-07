@@ -1,0 +1,597 @@
+﻿{
+  "id": "IntiCreates",
+  "name": "Inti Creates",
+  "studio": "Inti Creates",
+  "description": "Inti Creates games. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "",
+      "event": "Founded. The studio stays independent"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+  "samples": [
+    "IntiCreatesFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.IntiCreates.IntiCreatesArchive, GameX.IntiCreates"
+    },
+    "SPG": {
+      "name": "Speed Power Gunbike",
+      "url": "https://en.wikipedia.org/wiki/Speed_Power_Gunbike",
+      "date": "1998-01-01"
+    },
+    "LD": {
+      "name": "Love & Destroy",
+      "url": "https://en.wikipedia.org/wiki/Love_&_Destroy",
+      "date": "1999-01-01"
+    },
+    "KNGS": {
+      "name": "Kurohige no Golf Shiyouyo",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2002-01-01"
+    },
+    "MMZ": {
+      "name": "Mega Man Zero",
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_Zero_(video_game)",
+      "date": "2002-01-01"
+    },
+    "MMBCC": {
+      "name": "Mega Man Battle Chip Challenge",
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_Battle_Chip_Challenge",
+      "date": "2003-01-01"
+    },
+    "MMZ2": {
+      "name": "Mega Man Zero 2",
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_Zero_2",
+      "date": "2003-01-01"
+    },
+    "CSCAOYCLND": {
+      "name": "Crayon Shin-Chan Arashi o Yobu Cinema-Land no Daibouken!",
+      "url": "https://en.wikipedia.org/wiki/Crayon_Shin-chan",
+      "date": "2004-01-01"
+    },
+    "MMZ3": {
+      "name": "Mega Man Zero 3",
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_Zero_3",
+      "date": "2004-01-01"
+    },
+    "MMZ4": {
+      "name": "Mega Man Zero 4",
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_Zero_4",
+      "date": "2005-01-01"
+    },
+    "FC": {
+      "name": "Fantastic Children",
+      "url": "https://en.wikipedia.org/wiki/Fantastic_Children",
+      "date": "2005-01-01"
+    },
+    "CSCDOYONS": {
+      "name": "Crayon Shin-Chan Densetsu o Yobu Omake no To Shokkugaan!",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2006-01-01"
+    },
+    "MegaManZX": {
+      "name": "Mega Man ZX",
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_ZX",
+      "date": "2006-01-01"
+    },
+    "Eureka7V1:NW": {
+      "name": "Eureka 7 V.1: New Wave",
+      "url": "https://en.wikipedia.org/wiki/Eureka_7_V.1:_New_Wave",
+      "date": "2006-01-01"
+    },
+    "CSCD:AOYNCND": {
+      "name": "Crayon Shin-Chan DS: Arashi o Yobu Nutte Crayo~n Daisakusen!",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2007-01-01"
+    },
+    "MMZA": {
+      "name": "Mega Man ZX Advent",
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_ZX_Advent",
+      "date": "2007-01-01"
+    },
+    "KTS": {
+      "name": "Kabu Trader Shun",
+      "url": "https://en.wikipedia.org/wiki/Kabu_Trader_Shun",
+      "date": "2007-01-01"
+    },
+    "DNMNK": {
+      "name": "Doraemon Nobita to Midori no Kyojinden",
+      "url": "https://en.wikipedia.org/wiki/Doraemon",
+      "date": "2008-01-01"
+    },
+    "CSCAOYCLKD": {
+      "name": "Crayon Shin-Chan Arashi o Yobu Cinema-Land Kachinkogachinko Daikatsugeki!",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2008-01-01"
+    },
+    "MM9": {
+      "name": "Mega Man 9",
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_9",
+      "date": "2008-01-01"
+    },
+    "CSCAOYNND": {
+      "name": "Crayon Shin-Chan Arashi o Yobu Nendororo~n Daihenshin",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2009-01-01"
+    },
+    "CKG:GDWDA": {
+      "name": "Chougekijouban Keroro Gunsou: Gekishin Dragon Warriors de Arimasu!",
+      "url": "https://en.wikipedia.org/wiki/Sgt._Frog",
+      "date": "2009-01-01"
+    },
+    "CSCODSKNT": {
+      "name": "Crayon Shin-Chan Obaka Daininden Susume! Kasukabe Ninja Tai!",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2010-01-01"
+    },
+    "KKBKT": {
+      "name": "Keshikasu-kun Battle Kas-tival",
+      "url": "https://en.wikipedia.org/wiki/Keshikasu-kun_Battle_Kas-tival",
+      "date": "2010-01-01"
+    },
+    "DKSBBHNCKBDD": {
+      "name": "Do-Konjou Shogakussei Bon Bita Hadaka no Choujou Ketsusen!! Bita vs. Dokuro Dei!",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2010-01-01"
+    },
+    "MM10": {
+      "name": "Mega Man 10",
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_10",
+      "date": "2010-01-01"
+    },
+    "MMZC": {
+      "name": "Mega Man Zero Collection",
+      "url": "https://en.wikipedia.org/wiki/Mega_Man_Zero_Collection",
+      "date": "2010-01-01"
+    },
+    "PRS:Game": {
+      "name": "Power Rangers Samurai: The Game",
+      "url": "https://en.wikipedia.org/wiki/Power_Rangers_Samurai",
+      "date": "2011-01-01"
+    },
+    "GG": {
+      "name": "Gal Gun",
+      "url": "https://en.wikipedia.org/wiki/Gal_Gun",
+      "date": "2011-01-01"
+    },
+    "CSCUDAYNO": {
+      "name": "Crayon Shin-Chan Uchuu DE Achoo!? Yuujoo no Obakarate!!",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2011-01-01"
+    },
+    "BNK": {
+      "name": "Bokura no Kingdom",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2011-01-01"
+    },
+    "GBF": {
+      "name": "Great Battle Fullblast",
+      "url": "https://en.wikipedia.org/wiki/Great_Battle_Fullblast",
+      "date": "2012-01-01"
+    },
+    "NSPS": {
+      "name": "Naruto SD Powerful Shippuden",
+      "url": "https://en.wikipedia.org/wiki/Naruto_SD:_Rock_Lee_&_His_Ninja_Pals",
+      "date": "2012-01-01"
+    },
+    "Gon:BBBBA": {
+      "name": "Gon: Baku Baku Baku Baku Adventure",
+      "url": "https://en.wikipedia.org/wiki/Gon:_Baku_Baku_Baku_Baku_Adventure",
+      "date": "2012-01-01"
+    },
+    "JJR": {
+      "name": "J.J. Rockets",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2012-01-01"
+    },
+    "DJNNOJ1000": {
+      "name": "Dangerous Jiisan to 1000-nin no Otomodachi Ja",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2012-01-01"
+    },
+    "PMGA": {
+      "name": "Pac-Man and the Ghostly Adventures",
+      "url": "https://en.wikipedia.org/wiki/Pac-Man_and_the_Ghostly_Adventures_(video_game)",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:239720",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 239720"
+        ]
+      }
+    },
+    "BDB3": {
+      "name": "Battle Dodge Ball 3",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2013-01-01"
+    },
+    "FFFCDSDP": {
+      "name": "Fujiko F. Fujio Characters Daishuugou! SF Dotabata Party!!",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2014-01-01"
+    },
+    "ASG": {
+      "name": "Azure Striker Gunvolt",
+      "url": "https://en.wikipedia.org/wiki/Azure_Striker_Gunvolt",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:388800",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 388800"
+        ]
+      }
+    },
+    "MG": {
+      "name": "Mighty Gunvolt",
+      "url": "https://en.wikipedia.org/wiki/Mighty_Gunvolt",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:394600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 394600"
+        ]
+      }
+    },
+    "MJ:PTWCTLG": {
+      "name": "Mysterious Joker: The Phantom Thief Who Crosses Time & the Lost Gem",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2015-01-01"
+    },
+    "GG:DP": {
+      "name": "Gal Gun: Double Peace",
+      "url": "https://en.wikipedia.org/wiki/Gal_Gun:_Double_Peace",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:511740",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 511740"
+        ]
+      }
+    },
+    "ASG2": {
+      "name": "Azure Striker Gunvolt 2",
+      "url": "https://en.wikipedia.org/wiki/Azure_Striker_Gunvolt_2",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:1065180",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1065180"
+        ]
+      }
+    },
+    "ASG:SP": {
+      "name": "Azure Striker Gunvolt: Striker Pack",
+      "url": "https://en.wikipedia.org/wiki/Azure_Striker_Gunvolt:_Striker_Pack",
+      "date": "2016-01-01"
+    },
+    "MN9": {
+      "name": "Mighty No. 9",
+      "url": "https://en.wikipedia.org/wiki/Mighty_No._9",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:314710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 314710"
+        ]
+      }
+    },
+    "DU:AM": {
+      "name": "Digimon Universe: App Monsters",
+      "url": "https://en.wikipedia.org/wiki/Digimon_Universe:_App_Monsters",
+      "date": "2016-01-01"
+    },
+    "BMZ": {
+      "name": "Blaster Master Zero",
+      "url": "https://en.wikipedia.org/wiki/Blaster_Master_Zero",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:1034900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1034900"
+        ]
+      }
+    },
+    "GGV": {
+      "name": "Gal Gun VR",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:678520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 678520"
+        ]
+      }
+    },
+    "MGB": {
+      "name": "Mighty Gunvolt Burst",
+      "url": "https://en.wikipedia.org/wiki/Mighty_Gunvolt_Burst",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:774651",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 774651"
+        ]
+      }
+    },
+    "BBH": {
+      "name": "Bakutsuri Bar Hunter",
+      "url": "https://en.wikipedia.org/wiki/Bakutsuri_Bar_Hunter",
+      "date": "2018-01-01"
+    },
+    "Bloodstained:CM": {
+      "name": "Bloodstained: Curse of the Moon",
+      "url": "https://en.wikipedia.org/wiki/Bloodstained:_Curse_of_the_Moon",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:838310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 838310"
+        ]
+      }
+    },
+    "GG2": {
+      "name": "Gal Gun 2",
+      "url": "https://en.wikipedia.org/wiki/Gal_Gun_2",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:851890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 851890"
+        ]
+      }
+    },
+    "BH": {
+      "name": "Bakutsuri Hunters",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2019-01-01"
+    },
+    "BMZ2": {
+      "name": "Blaster Master Zero 2",
+      "url": "https://en.wikipedia.org/wiki/Blaster_Master_Zero_2",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:1034910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1034910"
+        ]
+      }
+    },
+    "DMD": {
+      "name": "Dragon Marked for Death",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Marked_for_Death",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:1149440",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1149440"
+        ]
+      }
+    },
+    "GC:LAiX": {
+      "name": "Gunvolt Chronicles: Luminous Avenger iX",
+      "url": "https://en.wikipedia.org/wiki/Gunvolt_Chronicles:_Luminous_Avenger_iX",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:1085180",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1085180"
+        ]
+      }
+    },
+    "Bloodstained:CM2": {
+      "name": "Bloodstained: Curse of the Moon 2",
+      "url": "https://en.wikipedia.org/wiki/Bloodstained:_Curse_of_the_Moon_2",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:1257360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1257360"
+        ]
+      }
+    },
+    "BMZ3": {
+      "name": "Blaster Master Zero 3",
+      "url": "https://en.wikipedia.org/wiki/Blaster_Master_Zero_3",
+      "date": "2021-01-01",
+      "files": {
+        "key": [
+          "Steam:1588380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1588380"
+        ]
+      }
+    },
+    "BMZT:MC": {
+      "name": "Blaster Master Zero Trilogy: MetaFight Chronicle",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2021-01-01"
+    },
+    "GGR": {
+      "name": "Gal Gun Returns",
+      "url": "https://en.wikipedia.org/wiki/Gal_Gun_Returns",
+      "date": "2021-01-01",
+      "files": {
+        "key": [
+          "Steam:1425730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1425730"
+        ]
+      }
+    },
+    "ASG3": {
+      "name": "Azure Striker Gunvolt 3",
+      "url": "https://en.wikipedia.org/wiki/Azure_Striker_Gunvolt_3",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1931690",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1931690"
+        ]
+      }
+    },
+    "GC:LAiX2": {
+      "name": "Gunvolt Chronicles: Luminous Avenger iX 2",
+      "url": "https://en.wikipedia.org/wiki/Gunvolt_Chronicles:_Luminous_Avenger_iX_2",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1733880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1733880"
+        ]
+      }
+    },
+    "Bloodstained:CMC": {
+      "name": "Bloodstained: Curse of the Moon Chronicles",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2023-01-01"
+    },
+    "GalGuardians:DemonPurge": {
+      "name": "Gal Guardians: Demon Purge",
+      "url": "https://en.wikipedia.org/wiki/Gal_Guardians:_Demon_Purge",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:2081400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2081400"
+        ]
+      }
+    },
+    "YP:BD": {
+      "name": "Yohane the Parhelion: Blaze in the Deepblue",
+      "url": "https://en.wikipedia.org/wiki/Yohane_the_Parhelion:_Sunshine_in_the_Mirror#Production_and_release",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:2404370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2404370"
+        ]
+      }
+    },
+    "GR:Cychronicle": {
+      "name": "Gunvolt Records: Cychronicle",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2585040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2585040"
+        ]
+      }
+    },
+    "ICGAC": {
+      "name": "Inti Creates Gold Archive Collection",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2024-01-01"
+    },
+    "PuzzMiX": {
+      "name": "PuzzMiX",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2838930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2838930"
+        ]
+      }
+    },
+    "Umbraclaw": {
+      "name": "Umbraclaw",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2428420",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2428420"
+        ]
+      }
+    },
+    "CardenCiel": {
+      "name": "Card-en-Ciel",
+      "url": "https://en.wikipedia.org/wiki/Card-en-Ciel",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2730540",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2730540"
+        ]
+      }
+    },
+    "DDF": {
+      "name": "Divine Dynamo Flamefrit",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:3068580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3068580"
+        ]
+      }
+    },
+    "ASGTE": {
+      "name": "Azure Striker Gunvolt Trilogy Enhanced",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3813350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3813350"
+        ]
+      }
+    },
+    "GG:SD": {
+      "name": "Gal Guardians: Servants of the Dark",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3253630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3253630"
+        ]
+      }
+    },
+    "Majogami": {
+      "name": "Majogami",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3837380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3837380"
+        ]
+      }
+    },
+    "KR:TEFAM": {
+      "name": "Kingdom's Return: Time-Eating Fruit and the Ancient Monster",
+      "url": "https://en.wikipedia.org/wiki/Inti_Creates",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3882650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3882650"
+        ]
+      }
+    },
+    "GC:LADCiX12": {
+      "name": "Gunvolt Chronicles: Luminous Avenger iX 1+2 Dual Collection",
+      "url": "https://en.wikipedia.org/wiki/Gunvolt_Chronicles:_Luminous_Avenger_iX_1+2_Dual_Collection",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:4282450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4282450"
+        ]
+      }
+    },
+    "GC:LAiX3": {
+      "name": "Gunvolt Chronicles: Luminous Avenger iX 3",
+      "url": "https://en.wikipedia.org/wiki/Gunvolt_Chronicles:_Luminous_Avenger_iX_3",
+      "files": {
+        "key": [
+          "Steam:4736510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4736510"
+        ]
+      }
+    }
+  }
+}

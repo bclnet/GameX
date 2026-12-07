@@ -1,0 +1,16 @@
+﻿{
+  "id": "TakeTwo+Hangar13",
+  "name": "Hangar 13",
+  "studio": "Hangar 13",
+  "description": "Hangar 13 games from the Wikipedia developed list. The Mafia games do not share one archive. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "2014-12-04", "event": "2K founds Hangar 13 in Novato with Haden Blackman. The sale is accepted. The games stay TakeTwo+Hangar13" },
+    { "date": "2017", "event": "2K Czech is merged into Hangar 13" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Hangar_13",
+  "games": {
+    "*": {
+      "archiveType": "GameX.TakeTwo.Hangar13Archive, GameX.TakeTwo"
+    }
+  }
+}

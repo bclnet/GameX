@@ -1,0 +1,982 @@
+﻿{
+  "id": "WayForward",
+  "name": "WayForward",
+  "studio": "WayForward",
+  "description": "WayForward games. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1990",
+      "event": "Founded. The first release is FunPack in 1992. The studio stays independent"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/WayForward",
+  "samples": [
+    "WayForwardFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.WayForward.WayForwardArchive, GameX.WayForward"
+    },
+    "FunPack": {
+      "name": "FunPack",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1992-01-01"
+    },
+    "MPAPP": {
+      "name": "My Paint! The Animated Paint Program",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1993-01-01"
+    },
+    "MUC": {
+      "name": "Mickey's Ultimate Challenge",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1993-01-01"
+    },
+    "MC": {
+      "name": "Math Challenge!",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1994-01-01"
+    },
+    "MSH:AM": {
+      "name": "Marvel Super Heroes: Amazing Math",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1996-01-01"
+    },
+    "KPD2": {
+      "name": "Kid Pack 2 Deluxe",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1996-01-01"
+    },
+    "AT:AM": {
+      "name": "An American Tail: Animated MovieBook",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1997-01-01"
+    },
+    "MK:RTS": {
+      "name": "Muppet Kids: Reading and Thinking Series",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1997-01-01"
+    },
+    "SW": {
+      "name": "Star Warped",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1997-01-01"
+    },
+    "FoolsX:SIOT": {
+      "name": "The X-Fools: The Spoof Is Out There",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1997-01-01"
+    },
+    "FC": {
+      "name": "Final Conflict",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1997-01-01"
+    },
+    "LS:AMA": {
+      "name": "Lost in Space: Animated Math Adventure",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1998-01-01"
+    },
+    "Casper:SBAC": {
+      "name": "Casper: A Spirited Beginning Activity Center",
+      "url": "https://en.wikipedia.org/wiki/Casper_the_Friendly_Ghost#Casper:_A_Spirited_Beginning_Activity_Center",
+      "date": "1998-01-01"
+    },
+    "Babe:AER": {
+      "name": "Babe: Animated Early Reader",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1998-01-01"
+    },
+    "MW98": {
+      "name": "Microshaft Winblows 98",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1998-01-01"
+    },
+    "WPZ": {
+      "name": "Way Point Zeta",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1998-01-01"
+    },
+    "XSA:SE": {
+      "name": "Xtreme Sports Arcade: Summer Edition",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1999-01-01"
+    },
+    "LBT:PA": {
+      "name": "The Land Before Time: Preschool Adventure",
+      "url": "https://en.wikipedia.org/wiki/List_of_The_Land_Before_Time_video_games",
+      "date": "1999-01-01"
+    },
+    "BBBH:BSA": {
+      "name": "Bear in the Big Blue House: Bear's Sense of Adventure",
+      "url": "https://en.wikipedia.org/wiki/Bear_in_the_Big_Blue_House",
+      "date": "1999-01-01"
+    },
+    "KI:ATA": {
+      "name": "The King and I: Animated Thinking Adventure",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1999-01-01"
+    },
+    "LLLBB": {
+      "name": "Life's Little Lessons with The Berenstain Bears",
+      "url": "https://en.wikipedia.org/wiki/Berenstain_Bears",
+      "date": "1999-01-01"
+    },
+    "KTC": {
+      "name": "KISS Trivia Challenge",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1999-01-01"
+    },
+    "SS": {
+      "name": "Super Scattergories",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1999-01-01"
+    },
+    "HMVCG": {
+      "name": "Howard Marks Video Casino Games",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1999-01-01"
+    },
+    "F3": {
+      "name": "FunPack 3D",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "1999-01-01"
+    },
+    "GI2": {
+      "name": "GAMES Interactive 2",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2000-01-01"
+    },
+    "KER2001": {
+      "name": "Kaplan Essential Reviews [2001]",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2000-01-01"
+    },
+    "GI": {
+      "name": "GAMES Interactive",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2000-01-01"
+    },
+    "WM": {
+      "name": "WCW Mayhem",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2000-01-01"
+    },
+    "XS": {
+      "name": "Xtreme Sports",
+      "url": "https://en.wikipedia.org/wiki/Xtreme_Sports_(video_game)",
+      "date": "2000-01-01"
+    },
+    "Wendy:EWW": {
+      "name": "Wendy: Every Witch Way",
+      "url": "https://en.wikipedia.org/wiki/Wendy:_Every_Witch_Way",
+      "date": "2000-01-01"
+    },
+    "Sabrina:ASZ": {
+      "name": "Sabrina: The Animated Series: Zapped!",
+      "url": "https://en.wikipedia.org/wiki/Sabrina:_The_Animated_Series",
+      "date": "2000-01-01"
+    },
+    "PH:DF": {
+      "name": "Pearl Harbor: Defend the Fleet",
+      "url": "https://en.wikipedia.org/wiki/Pearl_Harbor:_Defend_the_Fleet",
+      "date": "2001-01-01"
+    },
+    "WB": {
+      "name": "WWF Betrayal",
+      "url": "https://en.wikipedia.org/wiki/WWF_Betrayal",
+      "date": "2001-01-01"
+    },
+    "Sabrina:ASS": {
+      "name": "Sabrina: The Animated Series: Spooked!",
+      "url": "https://en.wikipedia.org/wiki/Sabrina:_The_Animated_Series",
+      "date": "2001-01-01"
+    },
+    "SK:SO": {
+      "name": "The Scorpion King: Sword of Osiris",
+      "url": "https://en.wikipedia.org/wiki/The_Scorpion_King:_Sword_of_Osiris",
+      "date": "2002-01-01"
+    },
+    "Shantae": {
+      "name": "Shantae",
+      "url": "https://en.wikipedia.org/wiki/Shantae_(video_game)",
+      "date": "2002-01-01"
+    },
+    "Godzilla:Domination": {
+      "name": "Godzilla: Domination",
+      "url": "https://en.wikipedia.org/wiki/Godzilla:_Destroy_All_Monsters_Melee",
+      "date": "2002-01-01"
+    },
+    "PG": {
+      "name": "Pacific Gunner",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2002-01-01"
+    },
+    "RH:BB": {
+      "name": "Rescue Heroes: Billy Blazes",
+      "url": "https://en.wikipedia.org/wiki/Rescue_Heroes",
+      "date": "2003-01-01"
+    },
+    "NTT3": {
+      "name": "Nickelodeon Toon Twister 3D",
+      "url": "https://en.wikipedia.org/wiki/Nickelodeon_Games",
+      "date": "2003-01-01"
+    },
+    "Barbie:PP": {
+      "name": "Barbie: The Princess and the Pauper",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2004-01-01"
+    },
+    "SSM": {
+      "name": "The SpongeBob SquarePants Movie",
+      "url": "https://en.wikipedia.org/wiki/The_SpongeBob_SquarePants_Movie_(video_game)",
+      "date": "2004-01-01"
+    },
+    "PP": {
+      "name": "Ping Pals",
+      "url": "https://en.wikipedia.org/wiki/Ping_Pals",
+      "date": "2004-01-01"
+    },
+    "CM": {
+      "name": "Cosmic Math",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2005-01-01"
+    },
+    "Letterpillar": {
+      "name": "Letterpillar",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2005-01-01"
+    },
+    "NR": {
+      "name": "Number Raiders",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2005-01-01"
+    },
+    "WC": {
+      "name": "Word Chasers",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2005-01-01"
+    },
+    "Batman:MDC": {
+      "name": "The Batman: Multiply, Divide and Conquer",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2005-01-01"
+    },
+    "TMNT:BC": {
+      "name": "Teenage Mutant Ninja Turtles: Battle for the City",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2005-01-01"
+    },
+    "SSS": {
+      "name": "Sigma Star Saga",
+      "url": "https://en.wikipedia.org/wiki/Sigma_Star_Saga",
+      "date": "2005-01-01"
+    },
+    "BMP": {
+      "name": "Barbie and the Magic of Pegasus",
+      "url": "https://en.wikipedia.org/wiki/Barbie_and_the_Magic_of_Pegasus",
+      "date": "2005-01-01"
+    },
+    "Tak:GJC": {
+      "name": "Tak: The Great Juju Challenge",
+      "url": "https://en.wikipedia.org/wiki/Tak:_The_Great_Juju_Challenge",
+      "date": "2005-01-01"
+    },
+    "LTDP:DDAA": {
+      "name": "Looney Tunes Double Pack: Dizzy Driving / Acme Antics",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2005-01-01"
+    },
+    "SS:LCP": {
+      "name": "SpongeBob SquarePants: Lights, Camera, Pants!",
+      "url": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants:_Lights,_Camera,_Pants!",
+      "date": "2005-01-01"
+    },
+    "TMNT:MMM": {
+      "name": "Teenage Mutant Ninja Turtles: Mutant & Monster Mayhem",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2006-01-01"
+    },
+    "XMen:OG": {
+      "name": "X-Men: The Official Game",
+      "url": "https://en.wikipedia.org/wiki/X-Men:_The_Official_Game",
+      "date": "2006-01-01"
+    },
+    "Unfabulous": {
+      "name": "Unfabulous",
+      "url": "https://en.wikipedia.org/wiki/Unfabulous",
+      "date": "2006-01-01"
+    },
+    "AD:JLADD": {
+      "name": "American Dragon: Jake Long – Attack of the Dark Dragon",
+      "url": "https://en.wikipedia.org/wiki/American_Dragon:_Jake_Long#Video_games",
+      "date": "2006-01-01"
+    },
+    "AD:JLRH": {
+      "name": "American Dragon: Jake Long – Rise of the Huntsclan",
+      "url": "https://en.wikipedia.org/wiki/American_Dragon:_Jake_Long#Video_games",
+      "date": "2006-01-01"
+    },
+    "SS:CKK": {
+      "name": "SpongeBob SquarePants: Creature from the Krusty Krab",
+      "url": "https://en.wikipedia.org/wiki/SpongeBob_SquarePants:_Creature_from_the_Krusty_Krab",
+      "date": "2006-01-01"
+    },
+    "JLH:Flash": {
+      "name": "Justice League Heroes: The Flash",
+      "url": "https://en.wikipedia.org/wiki/Justice_League_Heroes:_The_Flash",
+      "date": "2006-01-01"
+    },
+    "BDP12": {
+      "name": "Barbie in the 12 Dancing Princesses",
+      "url": "https://en.wikipedia.org/wiki/Barbie_in_the_12_Dancing_Princesses#Video_games",
+      "date": "2006-01-01"
+    },
+    "GW:Betrayal": {
+      "name": "God of War: Betrayal",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2007-01-01"
+    },
+    "LT:DA": {
+      "name": "Looney Tunes: Duck Amuck",
+      "url": "https://en.wikipedia.org/wiki/Looney_Tunes:_Duck_Amuck",
+      "date": "2007-01-01"
+    },
+    "Shrek:OD": {
+      "name": "Shrek: Ogres & Dronkeys",
+      "url": "https://en.wikipedia.org/wiki/Shrek:_Ogres_&_Dronkeys",
+      "date": "2007-01-01"
+    },
+    "Contra4": {
+      "name": "Contra 4",
+      "url": "https://en.wikipedia.org/wiki/Contra_4",
+      "date": "2007-01-01"
+    },
+    "SS:FF": {
+      "name": "SpongeBob Squarepants: Fists of Foam",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2008-01-01"
+    },
+    "Nicktoons:AI": {
+      "name": "Nicktoons: Android Invasion",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2008-01-01"
+    },
+    "LW": {
+      "name": "LIT [WiiWare]",
+      "url": "https://en.wikipedia.org/wiki/Lit_(video_game)",
+      "date": "2009-01-01"
+    },
+    "MFC": {
+      "name": "Mighty Flip Champs!",
+      "url": "https://en.wikipedia.org/wiki/Mighty_Flip_Champs!",
+      "date": "2009-01-01"
+    },
+    "BB": {
+      "name": "Baseball Blast!",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2009-01-01"
+    },
+    "BHB": {
+      "name": "A Boy and His Blob",
+      "url": "https://en.wikipedia.org/wiki/A_Boy_and_His_Blob",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:281200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 281200",
+          "Gog:1446645514",
+          "WinReg:GOG.com/Games/1446645514"
+        ]
+      }
+    },
+    "WWTA": {
+      "name": "Where the Wild Things Are",
+      "url": "https://en.wikipedia.org/wiki/Where_the_Wild_Things_Are_(video_game)",
+      "date": "2009-01-01"
+    },
+    "SC": {
+      "name": "Space Chimps",
+      "url": "https://en.wikipedia.org/wiki/Space_Chimps_(video_game)",
+      "date": "2009-01-01"
+    },
+    "BTM": {
+      "name": "Barbie and the Three Musketeers",
+      "url": "https://en.wikipedia.org/wiki/Barbie_and_the_Three_Musketeers#Video_Game",
+      "date": "2009-01-01"
+    },
+    "GTB": {
+      "name": "Galactic Taz Ball",
+      "url": "https://en.wikipedia.org/wiki/Galactic_Taz_Ball",
+      "date": "2010-01-01"
+    },
+    "DM:GMM": {
+      "name": "Despicable Me: The Game - Minion Mayhem",
+      "url": "https://en.wikipedia.org/wiki/Despicable_Me:_The_Game",
+      "date": "2010-01-01"
+    },
+    "Batman:BBV": {
+      "name": "Batman: The Brave and the Bold – The Videogame",
+      "url": "https://en.wikipedia.org/wiki/Batman:_The_Brave_and_the_Bold_–_The_Videogame",
+      "date": "2010-01-01"
+    },
+    "Shantae:RR": {
+      "name": "Shantae: Risky's Revenge",
+      "url": "https://en.wikipedia.org/wiki/Shantae:_Risky's_Revenge",
+      "date": "2010-01-01"
+    },
+    "Thor:GT": {
+      "name": "Thor: God of Thunder",
+      "url": "https://en.wikipedia.org/wiki/Thor:_God_of_Thunder",
+      "date": "2011-01-01",
+      "files": {
+        "key": [
+          "Steam:4453160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4453160"
+        ]
+      }
+    },
+    "MMW": {
+      "name": "Mighty Milky Way",
+      "url": "https://en.wikipedia.org/wiki/Mighty_Milky_Way",
+      "date": "2011-01-01"
+    },
+    "SpongeBobSquigglePants": {
+      "name": "SpongeBob SquigglePants",
+      "url": "https://en.wikipedia.org/wiki/SpongeBob_SquigglePants",
+      "date": "2011-01-01"
+    },
+    "MFCD": {
+      "name": "Mighty Flip Champs! DX",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2011-01-01"
+    },
+    "BloodRayne:Betrayal": {
+      "name": "BloodRayne: Betrayal",
+      "url": "https://en.wikipedia.org/wiki/BloodRayne:_Betrayal",
+      "date": "2011-01-01"
+    },
+    "Aliens:Infestation": {
+      "name": "Aliens: Infestation",
+      "url": "https://en.wikipedia.org/wiki/Aliens_Infestation",
+      "date": "2011-01-01"
+    },
+    "Centipede:Infestation": {
+      "name": "Centipede: Infestation",
+      "url": "https://en.wikipedia.org/wiki/Centipede:_Infestation",
+      "date": "2011-01-01"
+    },
+    "HFT:VG": {
+      "name": "Happy Feet Two: The Video Game",
+      "url": "https://en.wikipedia.org/wiki/Happy_Feet_Two",
+      "date": "2011-01-01"
+    },
+    "MSF": {
+      "name": "Mighty Switch Force!",
+      "url": "https://en.wikipedia.org/wiki/Mighty_Switch_Force!",
+      "date": "2011-01-01"
+    },
+    "iCarly:GF": {
+      "name": "iCarly: Groovy Foodie!",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2012-01-01"
+    },
+    "DDN": {
+      "name": "Double Dragon Neon",
+      "url": "https://en.wikipedia.org/wiki/Double_Dragon_Neon",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:252350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 252350"
+        ]
+      }
+    },
+    "HT": {
+      "name": "Hotel Transylvania",
+      "url": "https://en.wikipedia.org/wiki/Hotel_Transylvania",
+      "date": "2012-01-01"
+    },
+    "SH:BM": {
+      "name": "Silent Hill: Book of Memories",
+      "url": "https://en.wikipedia.org/wiki/Silent_Hill:_Book_of_Memories",
+      "date": "2012-01-01"
+    },
+    "Lalaloopsy:CF": {
+      "name": "Lalaloopsy: Carnival of Friends",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2012-01-01"
+    },
+    "AT:HIKWYSOG": {
+      "name": "Adventure Time: Hey Ice King! Why'd You Steal Our Garbage?!",
+      "url": "https://en.wikipedia.org/wiki/Adventure_Time:_Hey_Ice_King!_Why'd_You_Steal_Our_Garbage?!!",
+      "date": "2012-01-01"
+    },
+    "MSF2": {
+      "name": "Mighty Switch Force! 2",
+      "url": "https://en.wikipedia.org/wiki/Mighty_Switch_Force!_2",
+      "date": "2013-01-01"
+    },
+    "Smurfs2": {
+      "name": "The Smurfs 2",
+      "url": "https://en.wikipedia.org/wiki/The_Smurfs_2",
+      "date": "2013-01-01"
+    },
+    "DuckTales:Remastered": {
+      "name": "DuckTales: Remastered",
+      "url": "https://en.wikipedia.org/wiki/DuckTales:_Remastered",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:237630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 237630"
+        ]
+      }
+    },
+    "RS:MRBL8": {
+      "name": "Regular Show: Mordecai and Rigby in 8-Bit Land",
+      "url": "https://en.wikipedia.org/wiki/Regular_Show:_Mordecai_and_Rigby_in_8-Bit_Land",
+      "date": "2013-01-01"
+    },
+    "AT:EDBIDK": {
+      "name": "Adventure Time: Explore the Dungeon Because I Don't Know!",
+      "url": "https://en.wikipedia.org/wiki/Adventure_Time:_Explore_the_Dungeon_Because_I_Don't_Know!",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:243560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 243560"
+        ]
+      }
+    },
+    "MSFHDE": {
+      "name": "Mighty Switch Force! Hyper Drive Edition",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:366970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 366970"
+        ]
+      }
+    },
+    "Transformers:RDS": {
+      "name": "Transformers: Rise of the Dark Spark",
+      "url": "https://en.wikipedia.org/wiki/Transformers:_Rise_of_the_Dark_Spark",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:245760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 245760"
+        ]
+      }
+    },
+    "SDLTCU:Adventure": {
+      "name": "Scooby Doo! & Looney Tunes Cartoon Universe: Adventure",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:294280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 294280"
+        ]
+      }
+    },
+    "WM:TB": {
+      "name": "Wonder Momo: Typhoon Booster",
+      "url": "https://en.wikipedia.org/wiki/Wonder_Momo",
+      "date": "2014-01-01"
+    },
+    "TML": {
+      "name": "Til Morning's Light",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2014-01-01"
+    },
+    "SPC": {
+      "name": "Shantae and the Pirate's Curse",
+      "url": "https://en.wikipedia.org/wiki/Shantae_and_the_Pirate's_Curse",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:345820",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 345820",
+          "Gog:1456141287",
+          "WinReg:GOG.com/Games/1456141287"
+        ]
+      }
+    },
+    "TMNT:DO": {
+      "name": "Teenage Mutant Ninja Turtles: Danger of the Ooze",
+      "url": "https://en.wikipedia.org/wiki/Teenage_Mutant_Ninja_Turtles:_Danger_of_the_Ooze",
+      "date": "2014-01-01"
+    },
+    "AT:SNK": {
+      "name": "Adventure Time: The Secret of the Nameless Kingdom",
+      "url": "https://en.wikipedia.org/wiki/Adventure_Time:_The_Secret_of_the_Nameless_Kingdom",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:298890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 298890"
+        ]
+      }
+    },
+    "MSFHID": {
+      "name": "Mighty Switch Force! Hose It Down!",
+      "url": "https://en.wikipedia.org/wiki/Mighty_Switch_Force!_2#Mighty_Switch_Force.21_Hose_It_Down.21",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:375310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 375310"
+        ]
+      }
+    },
+    "WQHT": {
+      "name": "Watch Quest! Heroes of Time",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2015-01-01"
+    },
+    "Shantae:RRDC": {
+      "name": "Shantae: Risky's Revenge - Director's Cut",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:277890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 277890",
+          "Gog:1442832029",
+          "WinReg:GOG.com/Games/1442832029"
+        ]
+      }
+    },
+    "AT:PQ": {
+      "name": "Adventure Time: Puzzle Quest",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2015-01-01"
+    },
+    "Goosebumps": {
+      "name": "Goosebumps",
+      "url": "https://en.wikipedia.org/wiki/Goosebumps_(video_game_series)#Goosebumps:_The_Game_(2015)",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:361360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 361360"
+        ]
+      }
+    },
+    "MPQ:DR": {
+      "name": "Marvel Puzzle Quest: Dark Reign",
+      "url": "https://en.wikipedia.org/wiki/Marvel_Puzzle_Quest",
+      "date": "2015-01-01"
+    },
+    "LIT2015": {
+      "name": "LIT [2015]",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2015-01-01"
+    },
+    "Descendants": {
+      "name": "Descendants",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2015-01-01"
+    },
+    "MSFA": {
+      "name": "Mighty Switch Force! Academy",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:350210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 350210"
+        ]
+      }
+    },
+    "CGWS:AmuseBouche": {
+      "name": "Cat Girl Without Salad: Amuse-Bouche",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:3536870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3536870"
+        ]
+      }
+    },
+    "IS:DoublePack": {
+      "name": "Indie Stars: Double-Pack!",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2016-01-01"
+    },
+    "Shantae:HGH": {
+      "name": "Shantae: Half-Genie Hero",
+      "url": "https://en.wikipedia.org/wiki/Shantae:_Half-Genie_Hero",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:253840",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 253840"
+        ]
+      }
+    },
+    "MB": {
+      "name": "Mystik Belle",
+      "url": "https://en.wikipedia.org/wiki/Mystik_Belle",
+      "date": "2017-01-01"
+    },
+    "MD": {
+      "name": "The Mummy Demastered",
+      "url": "https://en.wikipedia.org/wiki/The_Mummy_Demastered",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:630310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 630310",
+          "Gog:1839071992",
+          "WinReg:GOG.com/Games/1839071992"
+        ]
+      }
+    },
+    "Shantae:HGHUE": {
+      "name": "Shantae: Half-Genie Hero Ultimate Edition",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:764300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 764300",
+          "Gog:1277886679",
+          "WinReg:GOG.com/Games/1277886679"
+        ]
+      }
+    },
+    "MSFC": {
+      "name": "Mighty Switch Force! Collection",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:832320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 832320",
+          "Gog:1948030341",
+          "WinReg:GOG.com/Games/1948030341"
+        ]
+      }
+    },
+    "RCG": {
+      "name": "River City Girls",
+      "url": "https://en.wikipedia.org/wiki/River_City_Girls",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:1049320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1049320",
+          "Gog:1439166945",
+          "WinReg:GOG.com/Games/1439166945"
+        ]
+      }
+    },
+    "Spidersaurs": {
+      "name": "Spidersaurs",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:1191620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1191620"
+        ]
+      }
+    },
+    "MiraculousCrush": {
+      "name": "Miraculous Crush",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2019-01-01"
+    },
+    "ShantaeSevenSirens": {
+      "name": "Shantae and the Seven Sirens",
+      "url": "https://en.wikipedia.org/wiki/Shantae_and_the_Seven_Sirens",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:1191630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1191630",
+          "Gog:1098998791",
+          "WinReg:GOG.com/Games/1098998791"
+        ]
+      }
+    },
+    "MKND": {
+      "name": "Marble Knights (now discontinued)",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2020-01-01"
+    },
+    "VC": {
+      "name": "Vitamin Connection",
+      "url": "https://en.wikipedia.org/wiki/Vitamin_Connection",
+      "date": "2020-01-01"
+    },
+    "Trollhunters:DA": {
+      "name": "Trollhunters: Defenders of Arcadia",
+      "url": "https://en.wikipedia.org/wiki/Trollhunters:_Defenders_of_Arcadia",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:1344070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1344070"
+        ]
+      }
+    },
+    "Bakugan:CV": {
+      "name": "Bakugan: Champions of Vestroia",
+      "url": "https://en.wikipedia.org/wiki/List_of_Bakugan_Battle_Brawlers_video_games#Bakugan:_Champions_of_Vestroia_(2020)",
+      "date": "2020-01-01"
+    },
+    "BB:FB": {
+      "name": "BloodRayne Betrayal: Fresh Bites",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2021-01-01",
+      "files": {
+        "key": [
+          "Steam:1550260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1550260"
+        ]
+      }
+    },
+    "RCGZ": {
+      "name": "River City Girls Zero",
+      "url": "https://en.wikipedia.org/wiki/River_City_Girls_Zero",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1851020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1851020"
+        ]
+      }
+    },
+    "DM": {
+      "name": "Dawn of the Monsters",
+      "url": "https://en.wikipedia.org/wiki/Dawn_of_the_Monsters",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1642170",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1642170",
+          "Gog:2057536907",
+          "WinReg:GOG.com/Games/2057536907"
+        ]
+      }
+    },
+    "RWBY:Arrowfell": {
+      "name": "RWBY: Arrowfell",
+      "url": "https://en.wikipedia.org/wiki/RWBY:_Arrowfell",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1982150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1982150"
+        ]
+      }
+    },
+    "RCG2": {
+      "name": "River City Girls 2",
+      "url": "https://en.wikipedia.org/wiki/River_City_Girls_2",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1920480",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1920480"
+        ]
+      }
+    },
+    "Lunark": {
+      "name": "Lunark",
+      "url": "https://en.wikipedia.org/wiki/Lunark",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:1050370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1050370"
+        ]
+      }
+    },
+    "AW12:RBC": {
+      "name": "Advance Wars 1+2: Re-Boot Camp",
+      "url": "https://en.wikipedia.org/wiki/Advance_Wars_1+2:_Re-Boot_Camp",
+      "date": "2023-01-01"
+    },
+    "Contra:OG": {
+      "name": "Contra: Operation Galuga",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2235020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2235020",
+          "Gog:1834314547",
+          "WinReg:GOG.com/Games/1834314547"
+        ]
+      }
+    },
+    "RCC": {
+      "name": "Rose & Camellia Collection",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2024-01-01"
+    },
+    "YR": {
+      "name": "Yars Rising",
+      "url": "https://en.wikipedia.org/wiki/Yars_Rising",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2534370",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2534370"
+        ]
+      }
+    },
+    "RetroRealms": {
+      "name": "RetroRealms",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2158030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2158030"
+        ]
+      }
+    },
+    "CT": {
+      "name": "Clock Tower",
+      "url": "https://en.wikipedia.org/wiki/Clock_Tower_(1995_video_game)",
+      "date": "2024-01-01"
+    },
+    "SA:RR": {
+      "name": "Shantae Advance: Risky Revolution",
+      "url": "https://en.wikipedia.org/wiki/Shantae_Advance:_Risky_Revolution",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3055950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3055950",
+          "Gog:1424160819",
+          "WinReg:GOG.com/Games/1424160819"
+        ]
+      }
+    },
+    "SSSD": {
+      "name": "Sigma Star Saga DX",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3281520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3281520"
+        ]
+      }
+    },
+    "Shantae7": {
+      "name": "Shantae 7",
+      "url": "https://en.wikipedia.org/wiki/WayForward",
+      "date": "2027-01-01"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+﻿{
+  "id": "Indie+StudioMDHR",
+  "name": "Studio MDHR",
+  "studio": "Studio MDHR",
+  "description": "Studio MDHR games. Fewer than 20 developed games, so the studio stays Indie+StudioMDHR. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "",
+      "event": "Independent. The games stay Indie+StudioMDHR"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Studio_MDHR",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Indie.IndieArchive, GameX.Indie"
+    },
+    "Cuphead": {
+      "name": "Cuphead",
+      "url": "https://en.wikipedia.org/wiki/Cuphead",
+      "date": "2017-01-01",
+      "dev": "Studio MDHR",
+      "files": {
+        "key": [
+          "Steam:268910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 268910",
+          "Gog:1963513391",
+          "WinReg:GOG.com/Games/1963513391"
+        ]
+      }
+    },
+    "MCA": {
+      "name": "Mighty Cuphead Adventure",
+      "url": "https://en.wikipedia.org/wiki/Mighty_Cuphead_Adventure",
+      "dev": "Studio MDHR"
+    }
+  }
+}

@@ -1,0 +1,1258 @@
+﻿{
+  "MiconKit": {
+    "name": "Micon Kit",
+    "files": []
+  },
+  "Yosaku": {
+    "name": "Yosaku",
+    "files": []
+  },
+  "OzmaWars": {
+    "name": "Ozma Wars",
+    "files": []
+  },
+  "SafariRally": {
+    "name": "Safari Rally",
+    "files": []
+  },
+  "AtomSmasher": {
+    "name": "Atom Smasher",
+    "files": []
+  },
+  "Zarzon": {
+    "name": "Zarzon",
+    "files": []
+  },
+  "Fantasy": {
+    "name": "Fantasy",
+    "files": []
+  },
+  "PioneerBalloon": {
+    "name": "Pioneer Balloon",
+    "files": []
+  },
+  "Lasso": {
+    "name": "Lasso",
+    "files": []
+  },
+  "MahjongClassroom": {
+    "name": "Mahjong Classroom",
+    "files": []
+  },
+  "MunchMobile": {
+    "name": "Munch Mobile",
+    "files": []
+  },
+  "MarvinsMaze": {
+    "name": "Marvin's Maze",
+    "files": []
+  },
+  "Gladiator1984": {
+    "name": "Gladiator 1984",
+    "files": []
+  },
+  "JumpingCross": {
+    "name": "Jumping Cross",
+    "files": []
+  },
+  "VanguardII": {
+    "name": "Vanguard II",
+    "files": []
+  },
+  "MainEvent": {
+    "name": "Main Event",
+    "files": []
+  },
+  "MadCrasher": {
+    "name": "Mad Crasher",
+    "files": []
+  },
+  "AlphaMission": {
+    "name": "Alpha Mission",
+    "files": []
+  },
+  "CanvasCroquis": {
+    "name": "Canvas Croquis",
+    "files": []
+  },
+  "HAL21": {
+    "name": "HAL 21",
+    "files": []
+  },
+  "TNKIII": {
+    "name": "TNK III",
+    "files": []
+  },
+  "Mejinsen": {
+    "name": "Mejinsen",
+    "files": []
+  },
+  "IkariWarriors": {
+    "name": "Ikari Warriors",
+    "files": []
+  },
+  "Athena": {
+    "name": "Athena",
+    "files": []
+  },
+  "VictoryRoad": {
+    "name": "Victory Road",
+    "files": []
+  },
+  "Jongbou": {
+    "name": "Jongbou",
+    "files": []
+  },
+  "JongbouII": {
+    "name": "Jongbou II",
+    "files": []
+  },
+  "TouchdownFever": {
+    "name": "Touchdown Fever",
+    "files": []
+  },
+  "BermudaTriangle": {
+    "name": "Bermuda Triangle",
+    "files": []
+  },
+  "GuerrillaWar": {
+    "name": "Guerrilla War",
+    "files": []
+  },
+  "PsychoSoldier": {
+    "name": "Psycho Soldier",
+    "files": []
+  },
+  "WorldWars": {
+    "name": "World Wars",
+    "files": []
+  },
+  "CountryClub": {
+    "name": "Country Club",
+    "files": []
+  },
+  "GoldMedalist": {
+    "name": "Gold Medalist",
+    "files": []
+  },
+  "PaddleMania": {
+    "name": "Paddle Mania",
+    "files": []
+  },
+  "TouchdownFever2": {
+    "name": "Touchdown Fever 2",
+    "files": []
+  },
+  "FightingSoccer": {
+    "name": "Fighting Soccer",
+    "files": []
+  },
+  "LeeTrevinosFightingGolf": {
+    "name": "Lee Trevino's Fighting Golf",
+    "files": []
+  },
+  "ChopperI": {
+    "name": "Chopper I",
+    "files": []
+  },
+  "POWPrisonersOfWar": {
+    "name": "P.O.W.: Prisoners of War",
+    "files": []
+  },
+  "IkariIIITheRescue": {
+    "name": "Ikari III: The Rescue",
+    "files": []
+  },
+  "SuperChampionBaseball": {
+    "name": "Super Champion Baseball",
+    "files": []
+  },
+  "MechanizedAttack": {
+    "name": "Mechanized Attack",
+    "files": []
+  },
+  "PrehistoricIsleIn1930": {
+    "name": "Prehistoric Isle in 1930",
+    "files": []
+  },
+  "StreetSmart": {
+    "name": "Street Smart",
+    "files": []
+  },
+  "BeastBusters": {
+    "name": "Beast Busters",
+    "files": []
+  },
+  "SARSearchAndRescue": {
+    "name": "SAR: Search and Rescue",
+    "files": []
+  },
+  "MahjongKyoretsudenHigashiNipponHen": {
+    "name": "MahJong Kyoretsuden: Higashi Nippon Hen",
+    "files": []
+  },
+  "BaseballStarsProfessional": {
+    "name": "Baseball Stars Professional",
+    "files": []
+  },
+  "MahjongKyoretsudenNishiNihonHen": {
+    "name": "Mahjong Kyōretsuden: Nishi Nihon Hen",
+    "files": []
+  },
+  "NAM1975": {
+    "name": "NAM-1975",
+    "files": []
+  },
+  "TopPlayersGolf": {
+    "name": "Top Player's Golf",
+    "files": []
+  },
+  "RidingHero": {
+    "name": "Riding Hero",
+    "files": []
+  },
+  "TheSuperSpy": {
+    "name": "The Super Spy",
+    "files": []
+  },
+  "CyberLip": {
+    "name": "Cyber-Lip",
+    "files": []
+  },
+  "Puzzled": {
+    "name": "Puzzled",
+    "files": []
+  },
+  "LeagueBowling": {
+    "name": "League Bowling",
+    "files": []
+  },
+  "SoccerBrawl": {
+    "name": "Soccer Brawl",
+    "files": []
+  },
+  "GreatQuizDetective": {
+    "name": "Great Quiz Detective",
+    "files": []
+  },
+  "MinnaSanNoOkageSamaDesuDaiSugorokuTaikai": {
+    "name": "Minna-san no Okage-sama Desu! Dai Sugoroku Taikai",
+    "files": []
+  },
+  "QuizDaisousaSenTheLastCountDown": {
+    "name": "Quiz Daisousa Sen: The Last Count Down",
+    "files": []
+  },
+  "GhostPilots": {
+    "name": "Ghost Pilots",
+    "files": []
+  },
+  "Sengoku": {
+    "name": "Sengoku (1991)",
+    "files": []
+  },
+  "KingOfTheMonsters": {
+    "name": "King of the Monsters",
+    "files": []
+  },
+  "AlphaMissionII": {
+    "name": "Alpha Mission II",
+    "files": []
+  },
+  "BurningFight": {
+    "name": "Burning Fight",
+    "files": []
+  },
+  "EightMan": {
+    "name": "Eight Man",
+    "files": []
+  },
+  "QuizDaisosasenTheLastCountDown": {
+    "name": "Quiz Daisōsasen: The Last Count Down",
+    "files": []
+  },
+  "SuperBaseball2020": {
+    "name": "Super Baseball 2020",
+    "files": []
+  },
+  "RoboArmy": {
+    "name": "Robo Army",
+    "files": []
+  },
+  "FatalFuryKingOfFighters": {
+    "name": "Fatal Fury: King of Fighters",
+    "files": []
+  },
+  "KingOfTheMonsters2TheNextThing": {
+    "name": "King of the Monsters 2: The Next Thing",
+    "files": []
+  },
+  "QuizMeitanteiNeoGeo": {
+    "name": "Quiz Meitantei Neo Geo",
+    "files": []
+  },
+  "FootballFrenzy": {
+    "name": "Football Frenzy",
+    "files": []
+  },
+  "MutationNation": {
+    "name": "Mutation Nation",
+    "files": []
+  },
+  "LastResort": {
+    "name": "Last Resort",
+    "files": []
+  },
+  "BaseballStars2": {
+    "name": "Baseball Stars 2",
+    "files": []
+  },
+  "QuizMeitanteiNeoAndGeoQuizDaisosasenPart2": {
+    "name": "Quiz Meitantei Neo & Geo: Quiz Daisōsasen Part 2",
+    "files": []
+  },
+  "KingOfTheMonsters2": {
+    "name": "King of the Monsters 2",
+    "files": []
+  },
+  "ArtOfFighting": {
+    "name": "Art of Fighting",
+    "files": []
+  },
+  "FatalFury2": {
+    "name": "Fatal Fury 2",
+    "files": []
+  },
+  "SuperSidekicks": {
+    "name": "Super Sidekicks",
+    "files": []
+  },
+  "N3CountBout": {
+    "name": "3 Count Bout",
+    "files": []
+  },
+  "Sengoku2": {
+    "name": "Sengoku 2",
+    "files": []
+  },
+  "SamuraiShodown": {
+    "name": "Samurai Shodown (1993)",
+    "files": []
+  },
+  "FatalFurySpecial": {
+    "name": "Fatal Fury Special",
+    "files": []
+  },
+  "ArtOfFighting2": {
+    "name": "Art of Fighting 2",
+    "files": []
+  },
+  "SuperSidekicks2TheWorldChampionship": {
+    "name": "Super Sidekicks 2: The World Championship",
+    "files": []
+  },
+  "TopHunterRoddyAndCathy": {
+    "name": "Top Hunter: Roddy & Cathy",
+    "files": []
+  },
+  "FightFever": {
+    "name": "Fight Fever",
+    "files": []
+  },
+  "TheKingOfFighters94": {
+    "name": "The King of Fighters '94",
+    "files": []
+  },
+  "SamuraiShodownII": {
+    "name": "Samurai Shodown II",
+    "files": []
+  },
+  "TaisenIdolMahjongFinalRomance2": {
+    "name": "Taisen Idol-Mahjong Final Romance 2",
+    "files": []
+  },
+  "QuizKingOfFighters": {
+    "name": "Quiz King of Fighters",
+    "files": []
+  },
+  "SuperSidekicks3TheNextGlory": {
+    "name": "Super Sidekicks 3: The Next Glory",
+    "files": []
+  },
+  "FatalFury3RoadToTheFinalVictory": {
+    "name": "Fatal Fury 3: Road to the Final Victory",
+    "files": []
+  },
+  "SavageReign": {
+    "name": "Savage Reign",
+    "files": []
+  },
+  "TheKingOfFighters95": {
+    "name": "The King of Fighters '95",
+    "files": []
+  },
+  "MasterOfSyougi": {
+    "name": "Master of Syougi",
+    "files": []
+  },
+  "SamuraiShodownIIIBladesOfBlood": {
+    "name": "Samurai Shodown III: Blades of Blood",
+    "files": []
+  },
+  "RealBoutFatalFury": {
+    "name": "Real Bout Fatal Fury",
+    "files": []
+  },
+  "NeoGeoCDSpecial": {
+    "name": "Neo Geo CD Special",
+    "files": []
+  },
+  "KizunaEncounterSuperTagBattle": {
+    "name": "Kizuna Encounter: Super Tag Battle",
+    "files": []
+  },
+  "NeoTurfMasters": {
+    "name": "Neo Turf Masters",
+    "files": []
+  },
+  "ArtOfFighting3ThePathOfTheWarrior": {
+    "name": "Art of Fighting 3: The Path of the Warrior",
+    "files": []
+  },
+  "MetalSlug": {
+    "name": "Metal Slug (1996)",
+    "files": []
+  },
+  "NinjaMastersHaoNinpoCho": {
+    "name": "Ninja Master's: Haō Ninpō Chō",
+    "files": []
+  },
+  "TheKingOfFighters96": {
+    "name": "The King of Fighters '96",
+    "files": []
+  },
+  "KizunaEncounter": {
+    "name": "Kizuna Encounter",
+    "files": []
+  },
+  "TheUltimate11SNKFootballChampionship": {
+    "name": "The Ultimate 11: SNK Football Championship",
+    "files": []
+  },
+  "SamuraiShodownIVAmakusasRevenge": {
+    "name": "Samurai Shodown IV: Amakusa's Revenge",
+    "files": []
+  },
+  "RoadsEdge": {
+    "name": "Road's Edge",
+    "files": []
+  },
+  "SamuraiShodown64": {
+    "name": "Samurai Shodown 64",
+    "files": []
+  },
+  "SamuraiShodownRPG": {
+    "name": "Samurai Shodown RPG",
+    "files": []
+  },
+  "RealBoutFatalFurySpecial": {
+    "name": "Real Bout Fatal Fury Special",
+    "files": []
+  },
+  "TheKingOfFighters96Collection": {
+    "name": "The King of Fighters '96 Collection",
+    "files": []
+  },
+  "ShinsetsuSamuraiSpiritsBushidoRetsuden": {
+    "name": "Shinsetsu Samurai Spirits Bushidō Retsuden",
+    "files": []
+  },
+  "TheKingOfFighters97": {
+    "name": "The King of Fighters '97",
+    "files": []
+  },
+  "TheIrritatingMaze": {
+    "name": "The Irritating Maze",
+    "files": []
+  },
+  "TheLastBlade": {
+    "name": "The Last Blade",
+    "files": []
+  },
+  "FatalFuryWildAmbition": {
+    "name": "Fatal Fury: Wild Ambition",
+    "files": []
+  },
+  "SamuraiShodown64WarriorsRage": {
+    "name": "Samurai Shodown 64: Warriors Rage",
+    "files": []
+  },
+  "OffBeatRacerXtremeRally": {
+    "name": "Off Beat Racer!/Xtreme Rally",
+    "files": []
+  },
+  "BaseballStars": {
+    "name": "Baseball Stars",
+    "files": []
+  },
+  "TheKingOfFightersR1": {
+    "name": "The King of Fighters R-1",
+    "files": []
+  },
+  "MelonChansGrowthDiary": {
+    "name": "Melon Chan's Growth Diary",
+    "files": []
+  },
+  "NeoGeoCup98": {
+    "name": "Neo Geo Cup '98",
+    "files": []
+  },
+  "PocketTennis": {
+    "name": "Pocket Tennis",
+    "files": []
+  },
+  "PuzzleLink": {
+    "name": "Puzzle Link",
+    "files": []
+  },
+  "SamuraiShodown1998": {
+    "name": "Samurai Shodown!",
+    "files": []
+  },
+  "MetalSlug2": {
+    "name": "Metal Slug 2",
+    "files": []
+  },
+  "RealBoutFatalFury2TheNewcomers": {
+    "name": "Real Bout Fatal Fury 2: The Newcomers",
+    "files": []
+  },
+  "NeoGeoCup98TheRoadToTheVictory": {
+    "name": "Neo Geo Cup '98: The Road to the Victory",
+    "files": []
+  },
+  "TheKingOfFighters98TheSlugfest": {
+    "name": "The King of Fighters '98: The Slugfest",
+    "files": []
+  },
+  "TheLastBlade2": {
+    "name": "The Last Blade 2",
+    "files": []
+  },
+  "BeastBustersSecondNightmare": {
+    "name": "Beast Busters: Second Nightmare",
+    "files": []
+  },
+  "BurikiOne": {
+    "name": "Buriki One",
+    "files": []
+  },
+  "BaseballStarsColor": {
+    "name": "Baseball Stars Color",
+    "files": []
+  },
+  "BilliardBreakShot": {
+    "name": "Billiard Break Shot",
+    "files": []
+  },
+  "BiomotorUnitron": {
+    "name": "Biomotor Unitron",
+    "files": []
+  },
+  "BustAMovePocket": {
+    "name": "Bust-A-Move Pocket",
+    "files": []
+  },
+  "CrushRoller": {
+    "name": "Crush Roller",
+    "files": []
+  },
+  "DarkArmsBeastBusters": {
+    "name": "Dark Arms: Beast Busters",
+    "files": []
+  },
+  "FatalFuryFirstContact": {
+    "name": "Fatal Fury: First Contact",
+    "files": []
+  },
+  "TheKingOfFightersR2": {
+    "name": "The King of Fighters R-2",
+    "files": []
+  },
+  "MagicalDropPocket": {
+    "name": "Magical Drop Pocket",
+    "files": []
+  },
+  "MetalSlug1stMission": {
+    "name": "Metal Slug: 1st Mission",
+    "files": []
+  },
+  "Neo21": {
+    "name": "Neo 21",
+    "files": []
+  },
+  "NeoGeoCup98PlusColor": {
+    "name": "Neo Geo Cup '98 Plus Color",
+    "files": []
+  },
+  "NeoCherryMasterColor": {
+    "name": "Neo Cherry Master Color",
+    "files": []
+  },
+  "NeoDragonsWild": {
+    "name": "Neo Dragon's Wild",
+    "files": []
+  },
+  "NeoMysteryBonus": {
+    "name": "Neo Mystery Bonus",
+    "files": []
+  },
+  "PartyMail": {
+    "name": "Party Mail",
+    "files": []
+  },
+  "PocketTennisColor": {
+    "name": "Pocket Tennis Color",
+    "files": []
+  },
+  "PuyoPop": {
+    "name": "Puyo Pop",
+    "files": []
+  },
+  "PuzzleBobbleMini": {
+    "name": "Puzzle Bobble Mini",
+    "files": []
+  },
+  "PuzzleLink2": {
+    "name": "Puzzle Link 2",
+    "files": []
+  },
+  "SamuraiShodown2": {
+    "name": "Samurai Shodown! 2",
+    "files": []
+  },
+  "ShanghaiMini": {
+    "name": "Shanghai Mini",
+    "files": []
+  },
+  "SNKVsCapcomCardFightersClash": {
+    "name": "SNK vs. Capcom: Card Fighters' Clash",
+    "files": []
+  },
+  "SNKVsCapcomTheMatchOfTheMillennium": {
+    "name": "SNK vs. Capcom: The Match of the Millennium",
+    "files": []
+  },
+  "SonicTheHedgehogPocketAdventure": {
+    "name": "Sonic the Hedgehog Pocket Adventure",
+    "files": []
+  },
+  "ZeroKichi": {
+    "name": "Zero Kichi",
+    "files": []
+  },
+  "MetalSlugX": {
+    "name": "Metal Slug X",
+    "files": []
+  },
+  "TheKingOfFighters99MillenniumBattle": {
+    "name": "The King of Fighters '99: Millennium Battle",
+    "files": []
+  },
+  "GarouMarkOfTheWolves": {
+    "name": "Garou: Mark of the Wolves",
+    "files": []
+  },
+  "Cotton": {
+    "name": "Cotton",
+    "files": []
+  },
+  "Ballistic": {
+    "name": "Ballistic",
+    "files": []
+  },
+  "BattleRoyal": {
+    "name": "Battle Royal",
+    "files": []
+  },
+  "BigBangProWrestling": {
+    "name": "Big Bang Pro-Wrestling",
+    "files": []
+  },
+  "Bikkuriman2000": {
+    "name": "Bikkuriman 2000",
+    "files": []
+  },
+  "CoolBoardersPocket": {
+    "name": "Cool Boarders Pocket",
+    "files": []
+  },
+  "CoolCoolJam": {
+    "name": "Cool Cool Jam",
+    "files": []
+  },
+  "DelSol2": {
+    "name": "Del Sol 2",
+    "files": []
+  },
+  "DeltaWarp": {
+    "name": "Delta Warp",
+    "files": []
+  },
+  "DenshaDeGo2KosokuHen": {
+    "name": "Densha de Go! 2 Kōsoku-hen",
+    "files": []
+  },
+  "DigitalPrimate": {
+    "name": "Digital Primate",
+    "files": []
+  },
+  "DynamiteSlugger": {
+    "name": "Dynamite Slugger",
+    "files": []
+  },
+  "EvolutionEternalDungeons": {
+    "name": "Evolution: Eternal Dungeons",
+    "files": []
+  },
+  "GanbareNeoPokeKun": {
+    "name": "Ganbare Neo Poke-Kun",
+    "files": []
+  },
+  "GraduationPhotograph": {
+    "name": "Graduation Photograph",
+    "files": []
+  },
+  "KikouSeikiUnitron": {
+    "name": "Kikou Seiki Unitron",
+    "files": []
+  },
+  "TheKingOfFightersBattleDeParadise": {
+    "name": "The King of Fighters: Battle de Paradise",
+    "files": []
+  },
+  "KoiKoiMahjong": {
+    "name": "Koi Koi Mahjong",
+    "files": []
+  },
+  "TheLastBladeBeyondTheDestiny": {
+    "name": "The Last Blade: Beyond the Destiny",
+    "files": []
+  },
+  "MelonChansGrowthDiary2": {
+    "name": "Melon Chan's Growth Diary 2",
+    "files": []
+  },
+  "MetalSlug2ndMission": {
+    "name": "Metal Slug: 2nd Mission",
+    "files": []
+  },
+  "NeoBaccarat": {
+    "name": "Neo Baccarat",
+    "files": []
+  },
+  "NeoPocketBassFishing": {
+    "name": "Neo Pocket Bass Fishing",
+    "files": []
+  },
+  "OekakiPuzzle": {
+    "name": "Oekaki Puzzle",
+    "files": []
+  },
+  "OgreBattleGaidenPrinceOfZenobia": {
+    "name": "Ogre Battle Gaiden: Prince of Zenobia",
+    "files": []
+  },
+  "PachinkoSimulationVol1": {
+    "name": "Pachinko Simulation Vol. 1",
+    "files": []
+  },
+  "PocketFishing": {
+    "name": "Pocket Fishing",
+    "files": []
+  },
+  "PocketLoveIf": {
+    "name": "Pocket Love - If",
+    "files": []
+  },
+  "PocketReversi": {
+    "name": "Pocket Reversi",
+    "files": []
+  },
+  "PopeyeAndBetty": {
+    "name": "Popeye and Betty",
+    "files": []
+  },
+  "PuzzleTsunagetePon": {
+    "name": "Puzzle Tsunagete Pon",
+    "files": []
+  },
+  "ShigeruMizukisGhostPhotoGallery": {
+    "name": "Shigeru Mizuki's Ghost Photo Gallery",
+    "files": []
+  },
+  "SNKGalsFighters": {
+    "name": "SNK Gals' Fighters",
+    "files": []
+  },
+  "SoccerManagerSimulation": {
+    "name": "Soccer Manager Simulation",
+    "files": []
+  },
+  "SuperProducer": {
+    "name": "Super Producer",
+    "files": []
+  },
+  "SuperRealMahjongPremiumCollection": {
+    "name": "Super Real Mahjong: Premium Collection",
+    "files": []
+  },
+  "ThunderV": {
+    "name": "Thunder V",
+    "files": []
+  },
+  "TsunagetePon2": {
+    "name": "Tsunagete Pon! 2",
+    "files": []
+  },
+  "WardOfLights": {
+    "name": "Ward of Lights",
+    "files": []
+  },
+  "MetalSlug3": {
+    "name": "Metal Slug 3",
+    "files": []
+  },
+  "TheKingOfFighters2000": {
+    "name": "The King of Fighters 2000",
+    "files": []
+  },
+  "SNKVsCapcomCardFighters2ExpandEdition": {
+    "name": "SNK vs. Capcom: Card Fighters 2 Expand Edition",
+    "files": []
+  },
+  "MetalSlug4": {
+    "name": "Metal Slug 4",
+    "files": []
+  },
+  "TheKingOfFighters2002ChallengeToUltimateBattle": {
+    "name": "The King of Fighters 2002: Challenge to Ultimate Battle",
+    "files": []
+  },
+  "PowerInstinctMatrimelee": {
+    "name": "Power Instinct Matrimelee",
+    "files": []
+  },
+  "SNKVsCapcomSVCChaos": {
+    "name": "SNK vs. Capcom: SVC Chaos",
+    "files": []
+  },
+  "MetalSlug5": {
+    "name": "Metal Slug 5",
+    "files": []
+  },
+  "TheKingOfFightersNeowave": {
+    "name": "The King of Fighters Neowave",
+    "files": []
+  },
+  "NeoGeoBattleColiseum": {
+    "name": "Neo Geo Battle Coliseum",
+    "files": []
+  },
+  "SamuraiShodownVI": {
+    "name": "Samurai Shodown VI",
+    "files": []
+  },
+  "TheKingOfFightersXI": {
+    "name": "The King of Fighters XI",
+    "files": []
+  },
+  "MetalSlug6": {
+    "name": "Metal Slug 6",
+    "files": []
+  },
+  "KOFMaximumImpactRegulationA": {
+    "name": "KOF: Maximum Impact Regulation A",
+    "files": []
+  },
+  "SamuraiShodownSen": {
+    "name": "Samurai Shodown Sen",
+    "files": []
+  },
+  "TheKingOfFighters98UltimateMatch": {
+    "name": "The King of Fighters '98: Ultimate Match",
+    "files": []
+  },
+  "TheKingOfFighters2002UnlimitedMatch": {
+    "name": "The King of Fighters 2002: Unlimited Match",
+    "files": []
+  },
+  "TheKingOfFightersXII": {
+    "name": "The King of Fighters XII",
+    "files": []
+  },
+  "TheKingOfFightersXIII": {
+    "name": "The King of Fighters XIII",
+    "files": []
+  },
+  "KOFSkyStage": {
+    "name": "KOF Sky Stage",
+    "files": []
+  },
+  "TheKingOfFightersXIV": {
+    "name": "The King of Fighters XIV",
+    "files": []
+  },
+  "SNKHeroinesTagTeamFrenzy": {
+    "name": "SNK Heroines: Tag Team Frenzy",
+    "files": []
+  },
+  "SamuraiShodown2019": {
+    "name": "Samurai Shodown (2019)",
+    "files": []
+  },
+  "MetalSlug83d": {
+    "name": "Metal Slug 8 3D",
+    "files": []
+  },
+  "Crystalis": {
+    "name": "Crystalis",
+    "files": []
+  },
+  "FightingGolf": {
+    "name": "Fighting Golf",
+    "files": []
+  },
+  "IkariWarriorsIIVictoryRoad": {
+    "name": "Ikari Warriors II: Victory Road",
+    "files": []
+  },
+  "IkariWarriorsIIITheRescue": {
+    "name": "Ikari Warriors III: The Rescue",
+    "files": []
+  },
+  "IronTank": {
+    "name": "Iron Tank",
+    "files": []
+  },
+  "LittleLeagueBaseballChampionshipSeries": {
+    "name": "Little League Baseball: Championship Series",
+    "files": []
+  },
+  "SatomiHakkenden": {
+    "name": "Satomi Hakkenden",
+    "files": []
+  },
+  "Dexterity": {
+    "name": "Dexterity",
+    "files": []
+  },
+  "SamuraiShodownIII": {
+    "name": "Samurai Shodown III",
+    "files": []
+  },
+  "MagicalDrop2": {
+    "name": "Magical Drop 2",
+    "files": []
+  },
+  "SengokuDenshou": {
+    "name": "Sengoku Denshou (1991)",
+    "files": []
+  },
+  "TheKingOfFightersBestCollection": {
+    "name": "The King of Fighters Best Collection",
+    "files": []
+  },
+  "RealBoutFatalFuryBestCollection": {
+    "name": "Real Bout Fatal Fury Best Collection",
+    "files": []
+  },
+  "SamuraiShodownIVAmasukasRevenge": {
+    "name": "Samurai Shodown IV: Amasuka's Revenge",
+    "files": []
+  },
+  "ShinOhKen": {
+    "name": "Shin-Oh-Ken",
+    "files": []
+  },
+  "TheKingOfFighters98": {
+    "name": "The King of Fighters '98",
+    "files": []
+  },
+  "TheKingOfFighters99": {
+    "name": "The King of Fighters '99",
+    "files": []
+  },
+  "TheKingOfFightersKyo": {
+    "name": "The King of Fighters: Kyo",
+    "files": []
+  },
+  "AthenaAwakeningFromTheOrdinaryLife": {
+    "name": "Athena: Awakening from the Ordinary Life",
+    "files": []
+  },
+  "RealBoutFatalFurySpecialDominatedMind": {
+    "name": "Real Bout Fatal Fury Special: Dominated Mind",
+    "files": []
+  },
+  "SamuraiShodown1And2": {
+    "name": "Samurai Shodown 1+2",
+    "files": []
+  },
+  "SamuraiShodownIVSpecial": {
+    "name": "Samurai Shodown IV Special",
+    "files": []
+  },
+  "SamuraiShodownWarriorsRage": {
+    "name": "Samurai Shodown: Warriors Rage",
+    "files": []
+  },
+  "CoolCoolToon": {
+    "name": "Cool Cool Toon",
+    "files": []
+  },
+  "TheKingOfFightersDreamMatch99": {
+    "name": "The King of Fighters: Dream Match '99",
+    "files": []
+  },
+  "TheKingOfFightersEvolution": {
+    "name": "The King of Fighters: Evolution",
+    "files": []
+  },
+  "TheKingOfFighters2002": {
+    "name": "The King of Fighters 2002",
+    "files": []
+  },
+  "NakoruruAnoHitoKaraNoOkurimono": {
+    "name": "Nakoruru: Ano Hito kara no Okurimono",
+    "files": []
+  },
+  "ArtOfFightingAnthology": {
+    "name": "Art of Fighting Anthology",
+    "files": []
+  },
+  "FatalFuryBattleArchivesVol1": {
+    "name": "Fatal Fury Battle Archives Vol. 1",
+    "files": []
+  },
+  "FatalFuryBattleArchivesVol2": {
+    "name": "Fatal Fury Battle Archives Vol. 2",
+    "files": []
+  },
+  "TheKingOfFighters94ReBout": {
+    "name": "The King of Fighters '94 Re-Bout",
+    "files": []
+  },
+  "TheKingOfFightersOrochiCollection": {
+    "name": "The King of Fighters Orochi Collection",
+    "files": []
+  },
+  "TheKingOfFightersOrochiHen": {
+    "name": "The King of Fighters: Orochi Hen",
+    "files": []
+  },
+  "TheKingOfFightersNestsHen": {
+    "name": "The King of Fighters: Nests Hen",
+    "files": []
+  },
+  "KOFMaximumImpact": {
+    "name": "KOF: Maximum Impact",
+    "files": []
+  },
+  "KOFMaximumImpact2": {
+    "name": "KOF: Maximum Impact 2",
+    "files": []
+  },
+  "MetalSlugAnthology": {
+    "name": "Metal Slug Anthology",
+    "files": []
+  },
+  "MetalSlug7": {
+    "name": "Metal Slug (2006)",
+    "files": []
+  },
+  "SamuraiShodownAnthology": {
+    "name": "Samurai Shodown Anthology",
+    "files": []
+  },
+  "SNKArcadeClassicsVol1": {
+    "name": "SNK Arcade Classics Vol. 1",
+    "files": []
+  },
+  "SunsoftCollection": {
+    "name": "Sunsoft Collection",
+    "files": []
+  },
+  "ADKDamashii": {
+    "name": "ADK Damashii",
+    "files": []
+  },
+  "TheKingOfFightersEXNeoBlood": {
+    "name": "The King of Fighters EX: Neo Blood",
+    "files": []
+  },
+  "TheKingOfFightersEx2HowlingBlood": {
+    "name": "The King of Fighters EX2: Howling Blood",
+    "files": []
+  },
+  "MetalSlugAdvance": {
+    "name": "Metal Slug Advance",
+    "files": []
+  },
+  "KOFMaximumImpactManiax": {
+    "name": "KOF: Maximum Impact Maniax",
+    "files": []
+  },
+  "DaysOfMemories": {
+    "name": "Days of Memories",
+    "files": []
+  },
+  "DaysOfMemories2": {
+    "name": "Days of Memories 2",
+    "files": []
+  },
+  "DaysOfMemories3": {
+    "name": "Days of Memories 3",
+    "files": []
+  },
+  "DokiDokiMajoShinpan": {
+    "name": "Doki Doki Majo Shinpan!",
+    "files": []
+  },
+  "DokiDokiMajoShinpan2DUO": {
+    "name": "Doki Doki Majo Shinpan! 2 DUO",
+    "files": []
+  },
+  "DokiMajoPlus": {
+    "name": "Doki Majo Plus",
+    "files": []
+  },
+  "KimiNoYusha": {
+    "name": "Kimi no Yusha",
+    "files": []
+  },
+  "MetalSlug72": {
+    "name": "Metal Slug 7",
+    "files": []
+  },
+  "SNKVsCapcomCardFightersDS": {
+    "name": "SNK vs. Capcom: Card Fighters DS",
+    "files": []
+  },
+  "TheKingOfFightersCollectionTheOrochiSaga": {
+    "name": "The King of Fighters Collection: The Orochi Saga",
+    "files": []
+  },
+  "MetalSlugXX": {
+    "name": "Metal Slug XX",
+    "files": []
+  },
+  "NeoGeoHeroesUltimateShooting": {
+    "name": "Neo Geo Heroes: Ultimate Shooting",
+    "files": []
+  },
+  "SNKArcadeClassicsVol0": {
+    "name": "SNK Arcade Classics Vol. 0",
+    "files": []
+  },
+  "TroubleWitchesNeo": {
+    "name": "Trouble Witches Neo!",
+    "files": []
+  },
+  "SNK40thAnniversaryCollection": {
+    "name": "SNK 40th Anniversary Collection",
+    "files": []
+  },
+  "SamuraiShodownNeoGeoCollection": {
+    "name": "Samurai Shodown Neo Geo Collection",
+    "files": []
+  },
+  "TheKingOfFightersXV": {
+    "name": "The King of Fighters XV",
+    "files": []
+  },
+  "TheKingOfFightersXIIIGlobalMatch": {
+    "name": "The King of Fighters XIII Global Match",
+    "files": []
+  },
+  "MetalSlugAttackReloaded": {
+    "name": "Metal Slug Attack Reloaded",
+    "files": []
+  },
+  "FatalFuryCityOfTheWolves": {
+    "name": "Fatal Fury: City of the Wolves",
+    "files": []
+  },
+  "NeoGeoPocketColorSelectionVol1": {
+    "name": "Neo Geo Pocket Color Selection Vol. 1",
+    "files": []
+  },
+  "NeoGeoPocketColorSelectionVol2": {
+    "name": "Neo Geo Pocket Color Selection Vol. 2",
+    "files": []
+  },
+  "MetalSlugUltimateCollection": {
+    "name": "Metal Slug Ultimate Collection",
+    "files": []
+  },
+  "MetalSlugCollectionPC": {
+    "name": "Metal Slug Collection PC",
+    "files": []
+  },
+  "MetalSlug8": {
+    "name": "Metal Slug",
+    "files": []
+  },
+  "SamuraiShodownIV": {
+    "name": "Samurai Shodown IV",
+    "files": []
+  },
+  "Sengoku3": {
+    "name": "Sengoku",
+    "files": []
+  },
+  "TheKingOfFighters97GlobalMatch": {
+    "name": "The King of Fighters '97 Global Match",
+    "files": []
+  },
+  "TheKingOfFighters98UltimateMatchFinalEdition": {
+    "name": "The King of Fighters '98: Ultimate Match Final Edition",
+    "files": []
+  },
+  "TheKingOfFightersXIIISteamEdition": {
+    "name": "The King of Fighters XIII Steam Edition",
+    "files": []
+  },
+  "TheKingOfFightersXIVSteamEdition": {
+    "name": "The King of Fighters XIV Steam Edition",
+    "files": []
+  },
+  "KizunaEncounterSuperTagBattle4wayBattleVersion": {
+    "name": "Kizuna Encounter: Super Tag Battle \"4Way Battle Version\"",
+    "files": []
+  },
+  "MetalSlugDefense": {
+    "name": "Metal Slug Defense",
+    "files": []
+  },
+  "TheKingOfFightersA2012": {
+    "name": "The King of Fighters-A 2012",
+    "files": []
+  },
+  "TheKingOfFightersI2012": {
+    "name": "The King of Fighters-i 2012",
+    "files": []
+  },
+  "MetalSlugAttack": {
+    "name": "Metal Slug Attack",
+    "files": []
+  },
+  "TheKingOfFightersAllStar": {
+    "name": "The King of Fighters All Star",
+    "files": []
+  },
+  "TheKingOfFightersArena": {
+    "name": "The King of Fighters Arena",
+    "files": []
+  }
+}

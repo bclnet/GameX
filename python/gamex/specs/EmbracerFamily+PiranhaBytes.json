@@ -1,0 +1,129 @@
+﻿{
+  "id": "Embracer+PiranhaBytes",
+  "name": "Piranha Bytes",
+  "studio": "Piranha Bytes",
+  "description": "Piranha Bytes games from the Wikipedia developed list. The studio is closed. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1997",
+      "event": "Founded in Bochum by Alex Brüggemann, Michael Hoge, Stefan Nyul, and Tom Putzki"
+    },
+    {
+      "date": "1999",
+      "event": "Phenomedia buys the studio"
+    },
+    {
+      "date": "2002-09",
+      "event": "Management buys the studio out of insolvency"
+    },
+    {
+      "date": "2019-05",
+      "event": "THQ Nordic acquires Piranha Bytes. The sale is accepted. The games stay Embracer+PiranhaBytes"
+    },
+    {
+      "date": "2024-06-30",
+      "event": "Embracer closes the studio"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Piranha_Bytes",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Embracer.PiranhaBytesArchive, GameX.Embracer"
+    },
+    "Gothic": {
+      "name": "Gothic",
+      "url": "https://en.wikipedia.org/wiki/Gothic_(video_game)",
+      "date": "2001-01-01",
+      "files": {
+        "key": [
+          "Gog:1207658682",
+          "WinReg:GOG.com/Games/1207658682"
+        ]
+      }
+    },
+    "G2": {
+      "name": "Gothic II",
+      "url": "https://en.wikipedia.org/wiki/Gothic_II",
+      "date": "2002-01-01"
+    },
+    "G2NoTR": {
+      "name": "Gothic II: Night of the Raven",
+      "url": "https://en.wikipedia.org/wiki/Gothic_II:_Night_of_the_Raven",
+      "date": "2003-01-01"
+    },
+    "G3": {
+      "name": "Gothic 3",
+      "url": "https://en.wikipedia.org/wiki/Gothic_3",
+      "date": "2006-01-01",
+      "files": {
+        "key": [
+          "Gog:1207658986",
+          "WinReg:GOG.com/Games/1207658986"
+        ]
+      }
+    },
+    "Risen": {
+      "name": "Risen",
+      "url": "https://en.wikipedia.org/wiki/Risen_(video_game)",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Gog:1207663153",
+          "WinReg:GOG.com/Games/1207663153"
+        ]
+      }
+    },
+    "R2DW": {
+      "name": "Risen 2: Dark Waters",
+      "url": "https://en.wikipedia.org/wiki/Risen_2:_Dark_Waters",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:40390",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 40390",
+          "Gog:1207663193",
+          "WinReg:GOG.com/Games/1207663193"
+        ]
+      }
+    },
+    "R3TL": {
+      "name": "Risen 3: Titan Lords",
+      "url": "https://en.wikipedia.org/wiki/Risen_3:_Titan_Lords",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:249230",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 249230",
+          "Gog:1454068042",
+          "WinReg:GOG.com/Games/1454068042"
+        ]
+      }
+    },
+    "ELEX": {
+      "name": "ELEX",
+      "url": "https://en.wikipedia.org/wiki/ELEX",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:411300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 411300",
+          "Gog:1885888793",
+          "WinReg:GOG.com/Games/1885888793"
+        ]
+      }
+    },
+    "E2": {
+      "name": "ELEX II",
+      "url": "https://en.wikipedia.org/wiki/ELEX_II",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:900040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 900040",
+          "Gog:1937944261",
+          "WinReg:GOG.com/Games/1937944261"
+        ]
+      }
+    }
+  }
+}

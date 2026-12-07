@@ -1,0 +1,460 @@
+﻿{
+  "id": "Level5",
+  "name": "Level-5",
+  "studio": "Level-5",
+  "description": "Level-5 games. No archive extension is set, and no reader exists yet.",
+  "history": [
+    {"date": "1998-10-28", "event": "Founded by Akihiro Hino after he left Riverhillsoft"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+  "samples": [
+    "Level5Family.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Level5.Level5Archive, GameX.Level5"
+    },
+    "DarkCloud": {
+      "name": "Dark Cloud",
+      "url": "https://en.wikipedia.org/wiki/Dark_Cloud",
+      "date": "2000-01-01"
+    },
+    "DarkChronicle": {
+      "name": "Dark Chronicle",
+      "url": "https://en.wikipedia.org/wiki/Dark_Chronicle",
+      "date": "2002-01-01"
+    },
+    "DragonQuestVIII": {
+      "name": "Dragon Quest VIII",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Quest_VIII",
+      "date": "2004-01-01"
+    },
+    "RogueGalaxy": {
+      "name": "Rogue Galaxy",
+      "url": "https://en.wikipedia.org/wiki/Rogue_Galaxy",
+      "date": "2005-01-01"
+    },
+    "JeanneDarc": {
+      "name": "Jeanne d'Arc",
+      "url": "https://en.wikipedia.org/wiki/Jeanne_d'Arc_(video_game)",
+      "date": "2006-01-01"
+    },
+    "ProfessorLaytonAndTheCuriousVillage": {
+      "name": "Professor Layton and the Curious Village",
+      "url": "https://en.wikipedia.org/wiki/Professor_Layton_and_the_Curious_Village",
+      "date": "2007-01-01"
+    },
+    "ProfessorLaytonAndTheDiabolicalBox": {
+      "name": "Professor Layton and the Diabolical Box",
+      "url": "https://en.wikipedia.org/wiki/Professor_Layton_and_the_Diabolical_Box",
+      "date": "2007-01-01"
+    },
+    "InazumaEleven": {
+      "name": "Inazuma Eleven",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven_(video_game)",
+      "date": "2008-01-01"
+    },
+    "ProfessorLaytonAndTheUnwoundFuture": {
+      "name": "Professor Layton and the Unwound Future",
+      "url": "https://en.wikipedia.org/wiki/Professor_Layton_and_the_Unwound_Future",
+      "date": "2008-01-01"
+    },
+    "WhiteKnightChronicles": {
+      "name": "White Knight Chronicles",
+      "url": "https://en.wikipedia.org/wiki/White_Knight_Chronicles",
+      "date": "2008-01-01"
+    },
+    "PaulSloaneAndDesMachalesIntriguingTales": {
+      "name": "Paul Sloane & Des MacHale's Intriguing Tales",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2009-01-01"
+    },
+    "ProfessorTagosMentalGymnastics1And2": {
+      "name": "Professor Tago's Mental Gymnastics #1 and #2",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2009-01-01"
+    },
+    "DragonQuestIX": {
+      "name": "Dragon Quest IX",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Quest_IX",
+      "date": "2009-01-01"
+    },
+    "PaulSloaneAndDesMachalesIntriguingTales2": {
+      "name": "Paul Sloane & Des MacHale's Intriguing Tales 2",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2009-01-01"
+    },
+    "InazumaEleven2": {
+      "name": "Inazuma Eleven 2",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven_2",
+      "date": "2009-01-01"
+    },
+    "ProfessorTagosMentalGymnastics3And4": {
+      "name": "Professor Tago's Mental Gymnastics #3 and #4",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2009-01-01"
+    },
+    "ProfessorLaytonAndTheLastSpecter": {
+      "name": "Professor Layton and the Last Specter",
+      "url": "https://en.wikipedia.org/wiki/Professor_Layton_and_the_Last_Specter",
+      "date": "2009-01-01"
+    },
+    "InazumaEleven3": {
+      "name": "Inazuma Eleven 3",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven_3",
+      "date": "2010-01-01"
+    },
+    "WhiteKnightChroniclesII": {
+      "name": "White Knight Chronicles II",
+      "url": "https://en.wikipedia.org/wiki/White_Knight_Chronicles_II",
+      "date": "2010-01-01"
+    },
+    "NiNoKuniDominionOfTheDarkDjinn": {
+      "name": "Ni no Kuni: Dominion of the Dark Djinn",
+      "url": "https://en.wikipedia.org/wiki/Ni_no_Kuni:_Dominion_of_the_Dark_Djinn",
+      "date": "2010-01-01"
+    },
+    "NiNoKuniHotroitStories": {
+      "name": "Ni no Kuni: Hotroit Stories",
+      "url": "https://en.wikipedia.org/wiki/Ni_no_Kuni:_Hotroit_Stories",
+      "date": "2010-01-01"
+    },
+    "ProfessorLaytonAndTheMiracleMask": {
+      "name": "Professor Layton and the Miracle Mask",
+      "url": "https://en.wikipedia.org/wiki/Professor_Layton_and_the_Miracle_Mask",
+      "date": "2011-01-01"
+    },
+    "DanballSenki": {
+      "name": "Danball Senki",
+      "url": "https://en.wikipedia.org/wiki/Danball_Senki",
+      "date": "2011-01-01"
+    },
+    "InazumaElevenStrikers": {
+      "name": "Inazuma Eleven Strikers",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven_Strikers",
+      "date": "2011-01-01"
+    },
+    "NiNoKuniWrathOfTheWhiteWitch": {
+      "name": "Ni no Kuni: Wrath of the White Witch",
+      "url": "https://en.wikipedia.org/wiki/Ni_no_Kuni:_Wrath_of_the_White_Witch",
+      "date": "2011-01-01"
+    },
+    "LittleBattlersExperienceBoost": {
+      "name": "Little Battlers eXperience Boost",
+      "url": "https://en.wikipedia.org/wiki/Little_Battlers_eXperience_Boost",
+      "date": "2011-01-01"
+    },
+    "InazumaElevenGO": {
+      "name": "Inazuma Eleven GO",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven_GO_(video_game)",
+      "date": "2011-01-01"
+    },
+    "InazumaElevenStrikers2012Xtreme": {
+      "name": "Inazuma Eleven Strikers 2012 Xtreme",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven_Strikers_2012_Xtreme",
+      "date": "2011-01-01"
+    },
+    "GirlsRPGCinderellife": {
+      "name": "Girls RPG: Cinderellife",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2012-01-01"
+    },
+    "NiNoKuniDaiboukenMonsters": {
+      "name": "Ni no Kuni: Daibouken Monsters",
+      "url": "https://en.wikipedia.org/wiki/Ni_no_Kuni:_Daibouken_Monsters",
+      "date": "2012-01-01"
+    },
+    "Guild01": {
+      "name": "Guild01",
+      "url": "https://en.wikipedia.org/wiki/Guild01",
+      "date": "2012-01-01"
+    },
+    "LittleBattlersExperience": {
+      "name": "Little Battlers eXperience",
+      "url": "https://en.wikipedia.org/wiki/Little_Battlers_eXperience",
+      "date": "2012-01-01"
+    },
+    "TimeTravelers": {
+      "name": "Time Travelers",
+      "url": "https://en.wikipedia.org/wiki/Time_Travelers_(video_game)",
+      "date": "2012-01-01"
+    },
+    "MobileSuitGundamAGEUniverseAccelCosmicDrive": {
+      "name": "Mobile Suit Gundam AGE Universe Accel/Cosmic Drive",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2012-01-01"
+    },
+    "LaytonBrothersMysteryRoom": {
+      "name": "Layton Brothers: Mystery Room",
+      "url": "https://en.wikipedia.org/wiki/Layton_Brothers:_Mystery_Room",
+      "date": "2012-01-01"
+    },
+    "LittleBattlersExperienceW": {
+      "name": "Little Battlers eXperience W",
+      "url": "https://en.wikipedia.org/wiki/Little_Battlers_eXperience_W",
+      "date": "2012-01-01"
+    },
+    "ProfessorLaytonAndThePhantomThieves": {
+      "name": "Professor Layton and the Phantom Thieves",
+      "url": "https://en.wikipedia.org/wiki/Professor_Layton_and_the_Phantom_Thieves",
+      "date": "2012-01-01"
+    },
+    "ProfessorLaytonVsPhoenixWrightAceAttorney": {
+      "name": "Professor Layton vs. Phoenix Wright: Ace Attorney",
+      "url": "https://en.wikipedia.org/wiki/Professor_Layton_vs._Phoenix_Wright:_Ace_Attorney",
+      "date": "2012-01-01"
+    },
+    "InazumaElevenGO2ChronoStone": {
+      "name": "Inazuma Eleven GO 2: Chrono Stone",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven_GO_2:_Chrono_Stone",
+      "date": "2012-01-01"
+    },
+    "InazumaElevenGOStrikers2013": {
+      "name": "Inazuma Eleven GO Strikers 2013",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven_GO_Strikers_2013",
+      "date": "2012-01-01"
+    },
+    "FantasyLife": {
+      "name": "Fantasy Life",
+      "url": "https://en.wikipedia.org/wiki/Fantasy_Life",
+      "date": "2012-01-01"
+    },
+    "ProfessorLaytonAndTheAzranLegacy": {
+      "name": "Professor Layton and the Azran Legacy",
+      "url": "https://en.wikipedia.org/wiki/Professor_Layton_and_the_Azran_Legacy",
+      "date": "2013-01-01"
+    },
+    "LiberationMaiden": {
+      "name": "Liberation Maiden",
+      "url": "https://en.wikipedia.org/wiki/Liberation_Maiden",
+      "date": "2013-01-01"
+    },
+    "Guild02": {
+      "name": "Guild02",
+      "url": "https://en.wikipedia.org/wiki/Guild02",
+      "date": "2013-01-01"
+    },
+    "EarthDevastatingBGradeGirlfriendZSpaceWar": {
+      "name": "Earth Devastating B-Grade Girlfriend Z: Space War",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2013-01-01"
+    },
+    "YoKaiWatch": {
+      "name": "Yo-kai Watch",
+      "url": "https://en.wikipedia.org/wiki/Yo-kai_Watch_(video_game)",
+      "date": "2013-01-01"
+    },
+    "LittleBattlersExperienceWSuperCustom": {
+      "name": "Little Battlers eXperience W: Super Custom",
+      "url": "https://en.wikipedia.org/wiki/Little_Battlers_eXperience_W:_Super_Custom",
+      "date": "2013-01-01"
+    },
+    "FantasyLifeLink": {
+      "name": "Fantasy Life Link!",
+      "url": "https://en.wikipedia.org/wiki/Fantasy_Life_Link!",
+      "date": "2013-01-01"
+    },
+    "LittleBattlersExperienceWars": {
+      "name": "Little Battlers eXperience: Wars",
+      "url": "https://en.wikipedia.org/wiki/Little_Battlers_eXperience:_Wars",
+      "date": "2013-01-01"
+    },
+    "InazumaElevenGO3Galaxy": {
+      "name": "Inazuma Eleven GO 3: Galaxy",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven_GO_3:_Galaxy",
+      "date": "2013-01-01"
+    },
+    "AttackOfTheFridayMonstersATokyoTale": {
+      "name": "Attack of the Friday Monsters! A Tokyo Tale",
+      "url": "https://en.wikipedia.org/wiki/Attack_of_the_Friday_Monsters!_A_Tokyo_Tale",
+      "date": "2013-01-01"
+    },
+    "WeaponShopDeOmasse": {
+      "name": "Weapon Shop de Omasse",
+      "url": "https://en.wikipedia.org/wiki/Weapon_Shop_de_Omasse",
+      "date": "2014-01-01"
+    },
+    "YoKaiWatch2": {
+      "name": "Yo-kai Watch 2",
+      "url": "https://en.wikipedia.org/wiki/Yo-kai_Watch_2",
+      "date": "2014-01-01"
+    },
+    "YoKaiWatchBlasters": {
+      "name": "Yo-kai Watch Blasters",
+      "url": "https://en.wikipedia.org/wiki/Yo-kai_Watch_Blasters",
+      "date": "2015-01-01"
+    },
+    "YoKaiWatchWibbleWobble": {
+      "name": "Yo-kai Watch: Wibble Wobble",
+      "url": "https://en.wikipedia.org/wiki/Yo-kai_Watch:_Wibble_Wobble",
+      "date": "2015-01-01"
+    },
+    "YoKaiWatchDanceJustDanceSpecialVersion": {
+      "name": "Yo-kai Watch Dance: Just Dance Special Version",
+      "url": "https://en.wikipedia.org/wiki/Yo-kai_Watch_Dance:_Just_Dance_Special_Version",
+      "date": "2015-01-01"
+    },
+    "YoKaiWatch3": {
+      "name": "Yo-kai Watch 3",
+      "url": "https://en.wikipedia.org/wiki/Yo-kai_Watch_3",
+      "date": "2016-01-01"
+    },
+    "InazumaElevenEverydayAnd": {
+      "name": "Inazuma Eleven: Everyday+",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven:_Everyday%2B",
+      "date": "2017-01-01"
+    },
+    "LaytonsMysteryJourney": {
+      "name": "Layton's Mystery Journey",
+      "url": "https://en.wikipedia.org/wiki/Layton's_Mystery_Journey",
+      "date": "2017-01-01"
+    },
+    "SnackWorldTrejarers": {
+      "name": "Snack World: Trejarers",
+      "url": "https://en.wikipedia.org/wiki/Snack_World:_Trejarers",
+      "date": "2017-01-01"
+    },
+    "NiNoKuniIIRevenantKingdom": {
+      "name": "Ni no Kuni II: Revenant Kingdom",
+      "url": "https://en.wikipedia.org/wiki/Ni_no_Kuni_II:_Revenant_Kingdom",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:589360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 589360"
+        ]
+      }
+    },
+    "SnackWorldTheDungeonCrawlGold": {
+      "name": "Snack World: The Dungeon Crawl - Gold",
+      "url": "https://en.wikipedia.org/wiki/Snack_World:_The_Dungeon_Crawl_%E2%80%93_Gold",
+      "date": "2018-01-01"
+    },
+    "YoKaiWatchGerapoRhythm": {
+      "name": "Yo-kai Watch: Gerapo Rhythm",
+      "url": "https://en.wikipedia.org/wiki/Yo-kai_Watch:_Gerapo_Rhythm",
+      "date": "2018-01-01"
+    },
+    "FantasyLifeOnline": {
+      "name": "Fantasy Life Online",
+      "url": "https://en.wikipedia.org/wiki/Fantasy_Life_Online",
+      "date": "2018-01-01"
+    },
+    "YoKaiWatch1": {
+      "name": "Yo-kai Watch 1",
+      "url": "https://en.wikipedia.org/wiki/Yo-kai_Watch_(video_game)",
+      "date": "2019-01-01"
+    },
+    "YoKaiWatch4": {
+      "name": "Yo-kai Watch 4",
+      "url": "https://en.wikipedia.org/wiki/Yo-kai_Watch_4",
+      "date": "2019-01-01"
+    },
+    "YoKaiWatchJamYoKaiAcademyY": {
+      "name": "Yo-kai Watch Jam: Yo-kai Academy Y",
+      "url": "https://en.wikipedia.org/wiki/Yo-kai_Watch_Jam:_Yo-kai_Academy_Y",
+      "date": "2020-01-01"
+    },
+    "MegatonMusashi": {
+      "name": "Megaton Musashi",
+      "url": "https://en.wikipedia.org/wiki/Megaton_Musashi",
+      "date": "2021-01-01"
+    },
+    "MegatonMusashiCross": {
+      "name": "Megaton Musashi Cross",
+      "url": "https://en.wikipedia.org/wiki/Megaton_Musashi_Cross",
+      "date": "2022-01-01"
+    },
+    "MegatonMusashiWWired": {
+      "name": "Megaton Musashi W: Wired",
+      "url": "https://en.wikipedia.org/wiki/Megaton_Musashi_W:_Wired",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2450450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2450450"
+        ]
+      }
+    },
+    "FantasyLifeITheGirlWhoStealsTime": {
+      "name": "Fantasy Life i: The Girl Who Steals Time",
+      "url": "https://en.wikipedia.org/wiki/Fantasy_Life_i:_The_Girl_Who_Steals_Time",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2993780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2993780"
+        ]
+      }
+    },
+    "InazumaElevenVictoryRoad": {
+      "name": "Inazuma Eleven: Victory Road",
+      "url": "https://en.wikipedia.org/wiki/Inazuma_Eleven:_Victory_Road",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2799860",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2799860"
+        ]
+      }
+    },
+    "InazumaElevenCross": {
+      "name": "Inazuma Eleven Cross",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2026-01-01"
+    },
+    "ProfessorLaytonAndTheNewWorldOfSteam": {
+      "name": "Professor Layton and the New World of Steam",
+      "url": "https://en.wikipedia.org/wiki/Professor_Layton_and_the_New_World_of_Steam",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3384600",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3384600"
+        ]
+      }
+    },
+    "InazumaElevenRE": {
+      "name": "Inazuma Eleven RE",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2026-01-01"
+    },
+    "PufflingsJourneyThroughAFantasyWorld": {
+      "name": "Pufflings: Journey Through a Fantasy World",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2026-01-01"
+    },
+    "Decapolice": {
+      "name": "DecaPolice",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2027-01-01"
+    },
+    "SnackWorldReloaded": {
+      "name": "Snack World: Reloaded",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2027-01-01"
+    },
+    "HolyHorrorMansion": {
+      "name": "Holy Horror Mansion",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2027-01-01"
+    },
+    "ProfessorLaytonAndTheCuriousVillageRemake": {
+      "name": "Professor Layton and the Curious Village Remake",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)",
+      "date": "2027-01-01"
+    },
+    "YoKaiWatch2HauntedDomain": {
+      "name": "Yo-kai Watch 2: Haunted Domain",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)"
+    },
+    "InazumaElevenBoldRevolution": {
+      "name": "Inazuma Eleven: Bold Revolution",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)"
+    },
+    "ProfessorLaytonAndThePrincessKaguyaOfTsukiyomi": {
+      "name": "Professor Layton and the Princess Kaguya of Tsukiyomi",
+      "url": "https://en.wikipedia.org/wiki/Level-5_(company)"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+﻿{
+  "HLOF": {
+    "name": "Half-Life: Opposing Force",
+    "files": []
+  },
+  "HLBS": {
+    "name": "Half-Life: Blue Shift",
+    "files": []
+  },
+  "HL": {
+    "name": "Half-Life",
+    "files": []
+  },
+  "HLDecay": {
+    "name": "Half-Life: Decay",
+    "files": []
+  },
+  "THPS3": {
+    "name": "Tony Hawk's Pro Skater 3",
+    "files": []
+  },
+  "Nightfire": {
+    "name": "James Bond 007: Nightfire",
+    "files": []
+  },
+  "HaloCE": {
+    "name": "Halo: Combat Evolved",
+    "files": []
+  },
+  "BiA": {
+    "name": "Brothers in Arms: Road to Hill 30",
+    "files": []
+  },
+  "BiA:EIB": {
+    "name": "Brothers in Arms: Earned in Blood",
+    "files": []
+  },
+  "BiA:DD": {
+    "name": "Brothers in Arms: D-Day",
+    "files": []
+  },
+  "BiADS": {
+    "name": "Brothers in Arms DS",
+    "files": []
+  },
+  "Samba": {
+    "name": "Samba de Amigo",
+    "files": []
+  },
+  "BiA:DT": {
+    "name": "Brothers in Arms: Double Time",
+    "files": []
+  },
+  "BiA:HH": {
+    "name": "Brothers in Arms: Hell's Highway",
+    "files": []
+  },
+  "ACM": {
+    "name": "Aliens: Colonial Marines",
+    "files": []
+  },
+  "HW:R": {
+    "name": "Homeworld Remastered Collection",
+    "files": []
+  },
+  "DN3D": {
+    "name": "Duke Nukem 3D: 20th Anniversary World Tour",
+    "files": []
+  },
+  "Penn": {
+    "name": "Penn & Teller VR: F U, U, U, & U",
+    "files": []
+  },
+  "BL4": {
+    "name": "Borderlands 4",
+    "files": []
+  }
+}

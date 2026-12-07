@@ -1,0 +1,26 @@
+﻿{
+  "id": "EA+FullCircle",
+  "name": "Full Circle",
+  "studio": "Full Circle",
+  "description": "Full Circle develops the skate. reboot for Electronic Arts. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "2021-01-26", "event": "EA founds Full Circle to develop skate. The games stay EA+FullCircle" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Full_Circle_(studio)",
+  "games": {
+    "*": {
+      "archiveType": "GameX.EA.FullCircleArchive, GameX.EA"
+    },
+    "skate.": {
+      "name": "skate.",
+      "url": "https://en.wikipedia.org/wiki/Skate_(upcoming_video_game)",
+      "date": "2025-09-16",
+      "files": {
+        "key": [
+          "Steam:3354750",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3354750"
+        ]
+      }
+    }
+  }
+}

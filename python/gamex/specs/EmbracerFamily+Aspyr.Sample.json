@@ -1,0 +1,642 @@
+﻿{
+  "MJP": {
+    "name": "Mah Jong Parlour",
+    "files": []
+  },
+  "Bonkheads": {
+    "name": "Bonkheads",
+    "files": []
+  },
+  "Carmageddon": {
+    "name": "Carmageddon",
+    "files": []
+  },
+  "TR2": {
+    "name": "Tomb Raider II",
+    "files": []
+  },
+  "Bugdom": {
+    "name": "Bugdom",
+    "files": []
+  },
+  "MN2000": {
+    "name": "Madden NFL 2000",
+    "files": []
+  },
+  "TR3AoLC": {
+    "name": "Tomb Raider III: Adventures of Lara Croft",
+    "files": []
+  },
+  "TRG": {
+    "name": "Tomb Raider: Gold",
+    "files": []
+  },
+  "DE": {
+    "name": "Deus Ex",
+    "files": []
+  },
+  "SMAC": {
+    "name": "Sid Meier's Alpha Centauri",
+    "files": []
+  },
+  "STV:EF": {
+    "name": "Star Trek: Voyager - Elite Force",
+    "files": []
+  },
+  "Sims": {
+    "name": "The Sims",
+    "files": []
+  },
+  "TRTLR": {
+    "name": "Tomb Raider: The Last Revelation",
+    "files": []
+  },
+  "AMA": {
+    "name": "American McGee's Alice",
+    "files": []
+  },
+  "EMI": {
+    "name": "Escape from Monkey Island",
+    "files": []
+  },
+  "IPCCC": {
+    "name": "iPuppet presents: Colin's Classic Cards",
+    "files": []
+  },
+  "OM": {
+    "name": "Otto Matic",
+    "files": []
+  },
+  "TRC": {
+    "name": "Tomb Raider: Chronicles",
+    "files": []
+  },
+  "THPS2": {
+    "name": "Tony Hawk's Pro Skater 2",
+    "files": []
+  },
+  "X4x4E2": {
+    "name": "4x4 Evo 2",
+    "files": []
+  },
+  "CBU": {
+    "name": "Clive Barker's Undying",
+    "files": []
+  },
+  "HPTSS": {
+    "name": "Harry Potter and the Sorcerer's Stone",
+    "files": []
+  },
+  "MoHAA": {
+    "name": "Medal of Honor: Allied Assault",
+    "files": []
+  },
+  "RCW": {
+    "name": "Return to Castle Wolfenstein",
+    "files": []
+  },
+  "SM": {
+    "name": "Spider-Man",
+    "files": []
+  },
+  "SWGB": {
+    "name": "Star Wars: Galactic Battlegrounds",
+    "files": []
+  },
+  "SWJK2:JO": {
+    "name": "Star Wars: Jedi Knight II - Jedi Outcast",
+    "files": []
+  },
+  "TCGR": {
+    "name": "Tom Clancy's Ghost Recon",
+    "files": []
+  },
+  "ActivisionAnthology": {
+    "name": "Activision Anthology",
+    "files": []
+  },
+  "BloodRayne": {
+    "name": "BloodRayne",
+    "files": []
+  },
+  "HPTCoS": {
+    "name": "Harry Potter and the Chamber of Secrets",
+    "files": []
+  },
+  "KSPS": {
+    "name": "Kelly Slater's Pro Surfer",
+    "files": []
+  },
+  "LODTM": {
+    "name": "Law & Order: Dead on the Money",
+    "files": []
+  },
+  "NR2002S": {
+    "name": "NASCAR Racing 2002 Season",
+    "files": []
+  },
+  "NR2003S": {
+    "name": "NASCAR Racing 2003 Season",
+    "files": []
+  },
+  "S4": {
+    "name": "SimCity 4",
+    "files": []
+  },
+  "SH": {
+    "name": "Spy Hunter",
+    "files": []
+  },
+  "STEF2": {
+    "name": "Star Trek: Elite Force II",
+    "files": []
+  },
+  "SWJK:JA": {
+    "name": "Star Wars: Jedi Knight - Jedi Academy",
+    "files": []
+  },
+  "TWPT2003": {
+    "name": "Tiger Woods PGA Tour 2003",
+    "files": []
+  },
+  "TCRS3RS": {
+    "name": "Tom Clancy's Rainbow Six 3: Raven Shield",
+    "files": []
+  },
+  "TRTAoD": {
+    "name": "Tomb Raider: The Angel of Darkness",
+    "files": []
+  },
+  "THPS3": {
+    "name": "Tony Hawk's Pro Skater 3",
+    "files": []
+  },
+  "THPS4": {
+    "name": "Tony Hawk's Pro Skater 4",
+    "files": []
+  },
+  "WUSM": {
+    "name": "Wakeboarding Unleashed featuring Shaun Murray",
+    "files": []
+  },
+  "XWR": {
+    "name": "X2: Wolverine's Revenge",
+    "files": []
+  },
+  "ZT": {
+    "name": "Zoo Tycoon",
+    "files": []
+  },
+  "X007N": {
+    "name": "007: Nightfire",
+    "files": []
+  },
+  "B1942DE": {
+    "name": "Battlefield 1942: Deluxe Edition",
+    "files": []
+  },
+  "CoD": {
+    "name": "Call of Duty",
+    "files": []
+  },
+  "CCG": {
+    "name": "Command & Conquer: Generals",
+    "files": []
+  },
+  "CCSI": {
+    "name": "CSI: Crime Scene Investigation",
+    "files": []
+  },
+  "DFBHD": {
+    "name": "Delta Force: Black Hawk Down",
+    "files": []
+  },
+  "H2": {
+    "name": "Homeworld 2",
+    "files": []
+  },
+  "IJTET": {
+    "name": "Indiana Jones and the Emperor's Tomb",
+    "files": []
+  },
+  "MM": {
+    "name": "MTX Mototrax",
+    "files": []
+  },
+  "PTLE": {
+    "name": "Pitfall: The Lost Expedition",
+    "files": []
+  },
+  "Shrek2": {
+    "name": "Shrek 2",
+    "files": []
+  },
+  "SpaceColony": {
+    "name": "Space Colony",
+    "files": []
+  },
+  "SM2TG": {
+    "name": "Spider-Man 2: The Game",
+    "files": []
+  },
+  "SWKoTOR": {
+    "name": "Star Wars: Knights of the Old Republic",
+    "files": []
+  },
+  "LoTRTRoTK": {
+    "name": "The Lord of the Rings: The Return of the King",
+    "files": []
+  },
+  "TCSC": {
+    "name": "Tom Clancy's Splinter Cell",
+    "files": []
+  },
+  "Doom3": {
+    "name": "Doom 3",
+    "files": []
+  },
+  "LSWTVG": {
+    "name": "LEGO Star Wars: The Video Game",
+    "files": []
+  },
+  "RT3": {
+    "name": "RollerCoaster Tycoon 3",
+    "files": []
+  },
+  "SSTM": {
+    "name": "SpongeBob SquarePants: The Movie",
+    "files": []
+  },
+  "SWB": {
+    "name": "Star Wars: Battlefront",
+    "files": []
+  },
+  "STZRWP": {
+    "name": "Stubbs the Zombie in Rebel Without a Pulse",
+    "files": []
+  },
+  "GGE": {
+    "name": "The Guild: Gold Edition",
+    "files": []
+  },
+  "Sims2": {
+    "name": "The Sims 2",
+    "files": []
+  },
+  "TWPT2005": {
+    "name": "Tiger Woods PGA Tour 2005",
+    "files": []
+  },
+  "TCSoL": {
+    "name": "True Crime: Streets of LA",
+    "files": []
+  },
+  "WET": {
+    "name": "Wolfenstein: Enemy Territory",
+    "files": []
+  },
+  "BDL": {
+    "name": "Bad Day LA",
+    "files": []
+  },
+  "CoD2": {
+    "name": "Call of Duty 2",
+    "files": []
+  },
+  "DTLJ": {
+    "name": "Dreamfall: The Longest Journey",
+    "files": []
+  },
+  "Q4": {
+    "name": "Quake 4",
+    "files": []
+  },
+  "SMC3C": {
+    "name": "Sid Meier's Civilization III: Complete",
+    "files": []
+  },
+  "SMC4": {
+    "name": "Sid Meier's Civilization IV",
+    "files": []
+  },
+  "THAW": {
+    "name": "Tony Hawk's American Wasteland",
+    "files": []
+  },
+  "TS2": {
+    "name": "Top Spin 2",
+    "files": []
+  },
+  "TCNYC": {
+    "name": "True Crime: New York City",
+    "files": []
+  },
+  "GH3LoR": {
+    "name": "Guitar Hero III: Legends of Rock",
+    "files": []
+  },
+  "MMCoTFB": {
+    "name": "Made Man: Confessions of the Family Blood",
+    "files": []
+  },
+  "PCPV": {
+    "name": "Paws & Claws: Pet Vet",
+    "files": []
+  },
+  "Prey": {
+    "name": "Prey",
+    "files": []
+  },
+  "SWEW": {
+    "name": "Star Wars: Empire at War",
+    "files": []
+  },
+  "STG": {
+    "name": "The Shield: The Game",
+    "files": []
+  },
+  "SLS": {
+    "name": "The Sims: Life Stories",
+    "files": []
+  },
+  "SPS": {
+    "name": "The Sims: Pet Stories",
+    "files": []
+  },
+  "VVTLC": {
+    "name": "Virtual Villagers: The Lost Children",
+    "files": []
+  },
+  "CoD4MW": {
+    "name": "Call of Duty 4: Modern Warfare",
+    "files": []
+  },
+  "ETF": {
+    "name": "Emma at the Farm",
+    "files": []
+  },
+  "ETM": {
+    "name": "Emma in the Mountains",
+    "files": []
+  },
+  "ETQW": {
+    "name": "Enemy Territory: Quake Wars",
+    "files": []
+  },
+  "FTPGS": {
+    "name": "FutureU: The Prep Game for SAT",
+    "files": []
+  },
+  "GHA": {
+    "name": "Guitar Hero: Aerosmith",
+    "files": []
+  },
+  "ME2A": {
+    "name": "Madagascar: Escape 2 Africa",
+    "files": []
+  },
+  "NN2": {
+    "name": "Neverwinter Nights 2",
+    "files": []
+  },
+  "PL": {
+    "name": "Pony Luv",
+    "files": []
+  },
+  "SMWoS": {
+    "name": "Spider-Man: Web of Shadows",
+    "files": []
+  },
+  "SupremeCommander": {
+    "name": "Supreme Commander",
+    "files": []
+  },
+  "SCS": {
+    "name": "The Sims: Castaway Stories",
+    "files": []
+  },
+  "Turok": {
+    "name": "Turok",
+    "files": []
+  },
+  "DSMoT": {
+    "name": "Death to Spies: Moment of Truth",
+    "files": []
+  },
+  "DGTA": {
+    "name": "Defense Grid: The Awakening",
+    "files": []
+  },
+  "Dreamkiller": {
+    "name": "Dreamkiller",
+    "files": []
+  },
+  "FFTWoFM": {
+    "name": "Fighting Fantasy: The Warlock of Firetop Mountain",
+    "files": []
+  },
+  "GHWT": {
+    "name": "Guitar Hero: World Tour",
+    "files": []
+  },
+  "MoW": {
+    "name": "Men of War",
+    "files": []
+  },
+  "TM": {
+    "name": "Touch Mechanic",
+    "files": []
+  },
+  "TW": {
+    "name": "Treasure World",
+    "files": []
+  },
+  "SMCV": {
+    "name": "Sid Meier's Civilization V",
+    "files": []
+  },
+  "SWTFU2": {
+    "name": "Star Wars: The Force Unleashed II",
+    "files": []
+  },
+  "SWTFU:USE": {
+    "name": "Star Wars: The Force Unleashed - Ultimate Sith Edition",
+    "files": []
+  },
+  "DNF": {
+    "name": "Duke Nukem Forever",
+    "files": []
+  },
+  "B2": {
+    "name": "Borderlands 2",
+    "files": []
+  },
+  "CoDBO": {
+    "name": "Call of Duty: Black Ops",
+    "files": []
+  },
+  "CoHA": {
+    "name": "Company of Heroes: Anthology",
+    "files": []
+  },
+  "Rage": {
+    "name": "Rage",
+    "files": []
+  },
+  "SWKoTOR2:TSL": {
+    "name": "Star Wars: Knights of the Old Republic II - The Sith Lords",
+    "files": []
+  },
+  "BTPS": {
+    "name": "Borderlands: The Pre-Sequel!",
+    "files": []
+  },
+  "CoDMW2": {
+    "name": "Call of Duty: Modern Warfare 2",
+    "files": []
+  },
+  "CoDMW3": {
+    "name": "Call of Duty: Modern Warfare 3",
+    "files": []
+  },
+  "GW3D:E": {
+    "name": "Geometry Wars 3: Dimensions - Evolved",
+    "files": []
+  },
+  "SMCBE": {
+    "name": "Sid Meier's Civilization: Beyond Earth",
+    "files": []
+  },
+  "FIP:R": {
+    "name": "Fahrenheit: Indigo Prophecy - Remastered",
+    "files": []
+  },
+  "HRC": {
+    "name": "Homeworld: Remastered Collection",
+    "files": []
+  },
+  "JESE": {
+    "name": "Jade Empire: Special Edition",
+    "files": []
+  },
+  "LoF": {
+    "name": "Layers of Fear",
+    "files": []
+  },
+  "SMC6": {
+    "name": "Sid Meier's Civilization VI",
+    "files": []
+  },
+  "BTHC": {
+    "name": "Borderlands: The Handsome Collection",
+    "files": []
+  },
+  "M3": {
+    "name": "Mafia III",
+    "files": []
+  },
+  "Observer": {
+    "name": "Observer",
+    "files": []
+  },
+  "InnerSpace": {
+    "name": "InnerSpace",
+    "files": []
+  },
+  "NUH": {
+    "name": "Next Up Hero",
+    "files": []
+  },
+  "Torn": {
+    "name": "Torn",
+    "files": []
+  },
+  "Morkredd": {
+    "name": "Morkredd",
+    "files": []
+  },
+  "PC": {
+    "name": "Planet Coaster",
+    "files": []
+  },
+  "Lightmatter": {
+    "name": "Lightmatter",
+    "files": []
+  },
+  "SWEI:R": {
+    "name": "Star Wars: Episode I - Racer",
+    "files": []
+  },
+  "RGE:DE": {
+    "name": "RWBY: Grimm Eclipse - Definitive Edition",
+    "files": []
+  },
+  "SWRC": {
+    "name": "Star Wars: Republic Commando",
+    "files": []
+  },
+  "SWTFU": {
+    "name": "Star Wars: The Force Unleashed",
+    "files": []
+  },
+  "TRI3RSLC": {
+    "name": "Tomb Raider I-III Remastered Starring Lara Croft",
+    "files": []
+  },
+  "SWBCC": {
+    "name": "Star Wars: Battlefront Classic Collection",
+    "files": []
+  },
+  "SWBH": {
+    "name": "Star Wars: Bounty Hunter",
+    "files": []
+  },
+  "LoKSR12R": {
+    "name": "Legacy of Kain: Soul Reaver 1 & 2 Remastered",
+    "files": []
+  },
+  "SWEIJPB": {
+    "name": "Star Wars Episode I: Jedi Power Battles",
+    "files": []
+  },
+  "TR46R": {
+    "name": "Tomb Raider IV-VI Remastered",
+    "files": []
+  },
+  "DDNN2EE": {
+    "name": "Dungeons & Dragons Neverwinter Nights 2: Enhanced Edition",
+    "files": []
+  },
+  "TRDE": {
+    "name": "Tomb Raider: Definitive Edition",
+    "files": []
+  },
+  "DER": {
+    "name": "Deus Ex: Remastered",
+    "files": []
+  },
+  "RoTTR20YC": {
+    "name": "Rise of the Tomb Raider: 20 Year Celebration",
+    "files": []
+  },
+  "LoTRWTN:LE": {
+    "name": "The Lord of the Rings: War in the North - Legacy Edition",
+    "files": []
+  },
+  "MESoM": {
+    "name": "Middle-earth: Shadow of Mordor",
+    "files": []
+  },
+  "MESoW": {
+    "name": "Middle-earth: Shadow of War",
+    "files": []
+  },
+  "SoTTRDE": {
+    "name": "Shadow of the Tomb Raider: Definitive Edition",
+    "files": []
+  },
+  "Shrek2Remastered": {
+    "name": "Shrek 2 Remastered",
+    "files": []
+  }
+}

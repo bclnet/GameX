@@ -1,0 +1,362 @@
+﻿{
+  "GalacticWars": {
+    "name": "Galactic Wars",
+    "files": []
+  },
+  "SuperMahjong": {
+    "name": "Super Mahjong",
+    "files": []
+  },
+  "ComputerTheGolf": {
+    "name": "Computer the Golf",
+    "files": []
+  },
+  "HorrorHouse": {
+    "name": "Horror House",
+    "files": []
+  },
+  "PrivateStripper": {
+    "name": "Private Stripper",
+    "files": []
+  },
+  "PanoramaToh": {
+    "name": "Panorama Toh",
+    "files": []
+  },
+  "HorrorHousePartII": {
+    "name": "Horror House Part-II",
+    "files": []
+  },
+  "MonsterHouse": {
+    "name": "Monster House",
+    "files": []
+  },
+  "DemonsRing": {
+    "name": "Demon's Ring",
+    "files": []
+  },
+  "Asteka": {
+    "name": "Asteka",
+    "files": []
+  },
+  "EscapeFromTwilightZone": {
+    "name": "Escape from Twilight Zone",
+    "files": []
+  },
+  "DragonSlayer": {
+    "name": "Dragon Slayer",
+    "files": []
+  },
+  "DragonSlayerIIXanadu": {
+    "name": "Dragon Slayer II: Xanadu",
+    "files": []
+  },
+  "XanaduScenarioII": {
+    "name": "Xanadu Scenario II",
+    "files": []
+  },
+  "DragonSlayerJrRomancia": {
+    "name": "Dragon Slayer Jr: Romancia",
+    "files": []
+  },
+  "TombsAndTreasure": {
+    "name": "Tombs & Treasure",
+    "files": []
+  },
+  "YsI": {
+    "name": "Ys I",
+    "files": []
+  },
+  "DragonSlayerIVDrasleFamily": {
+    "name": "Dragon Slayer IV - Drasle Family",
+    "files": []
+  },
+  "Sorcerian": {
+    "name": "Sorcerian",
+    "files": []
+  },
+  "YsII": {
+    "name": "Ys II",
+    "files": []
+  },
+  "LegacyOfTheWizard": {
+    "name": "Legacy of the Wizard",
+    "files": []
+  },
+  "StarTrader": {
+    "name": "Star Trader",
+    "files": []
+  },
+  "YsIIIWanderersFromYs": {
+    "name": "Ys III: Wanderers from Ys",
+    "files": []
+  },
+  "DragonSlayerTheLegendOfHeroes": {
+    "name": "Dragon Slayer: The Legend of Heroes",
+    "files": []
+  },
+  "Dinosaur": {
+    "name": "Dinosaur",
+    "files": []
+  },
+  "LordMonarch": {
+    "name": "Lord Monarch",
+    "files": []
+  },
+  "Brandish": {
+    "name": "Brandish",
+    "files": []
+  },
+  "PopfulMail": {
+    "name": "Popful Mail",
+    "files": []
+  },
+  "DragonSlayerTheLegendOfHeroesII": {
+    "name": "Dragon Slayer: The Legend of Heroes II",
+    "files": []
+  },
+  "Brandish2ThePlanetBuster": {
+    "name": "Brandish 2: The Planet Buster",
+    "files": []
+  },
+  "TheLegendOfXanadu": {
+    "name": "The Legend of Xanadu",
+    "files": []
+  },
+  "TheLegendOfHeroesIIITheWhiteWitch": {
+    "name": "The Legend of Heroes III: The White Witch",
+    "files": []
+  },
+  "Brandish3SpiritOfBalcan": {
+    "name": "Brandish 3: Spirit of Balcan",
+    "files": []
+  },
+  "RevivalXanadu": {
+    "name": "Revival Xanadu",
+    "files": []
+  },
+  "TheLegendOfXanaduII": {
+    "name": "The Legend of Xanadu II",
+    "files": []
+  },
+  "RevivalXanaduIIRemix": {
+    "name": "Revival Xanadu II Remix",
+    "files": []
+  },
+  "YsVLostKefinKingdomOfSand": {
+    "name": "Ys V: Lost Kefin, Kingdom of Sand",
+    "files": []
+  },
+  "TheLegendOfHeroesIVATearOfVermilion": {
+    "name": "The Legend of Heroes IV: A Tear of Vermilion",
+    "files": []
+  },
+  "LordMonarchOriginal": {
+    "name": "Lord Monarch Original",
+    "files": []
+  },
+  "BrandishVT": {
+    "name": "Brandish VT",
+    "files": []
+  },
+  "LordMonarchFirst": {
+    "name": "Lord Monarch First",
+    "files": []
+  },
+  "LordMonarchPro": {
+    "name": "Lord Monarch Pro",
+    "files": []
+  },
+  "SorcerianForever": {
+    "name": "Sorcerian Forever",
+    "files": []
+  },
+  "VantageMaster": {
+    "name": "Vantage Master",
+    "files": []
+  },
+  "YsIEternal": {
+    "name": "Ys I Eternal",
+    "files": []
+  },
+  "VantageMasterV2": {
+    "name": "Vantage Master V2",
+    "files": []
+  },
+  "MonarchMonarch": {
+    "name": "Monarch Monarch",
+    "files": []
+  },
+  "Brandish4": {
+    "name": "Brandish 4",
+    "files": []
+  },
+  "TheLegendOfHeroesVCagesongOfTheOcean": {
+    "name": "The Legend of Heroes V: Cagesong of the Ocean",
+    "files": []
+  },
+  "YsIIEternal": {
+    "name": "Ys II Eternal",
+    "files": []
+  },
+  "SorcerianOriginal": {
+    "name": "Sorcerian Original",
+    "files": []
+  },
+  "YsIAndIIComplete": {
+    "name": "Ys I & II Complete",
+    "files": []
+  },
+  "ZweiTheArgesAdventure": {
+    "name": "Zwei: The Arges Adventure",
+    "files": []
+  },
+  "VMJapan": {
+    "name": "VM Japan",
+    "files": []
+  },
+  "DinosaurResurrection": {
+    "name": "Dinosaur Resurrection",
+    "files": []
+  },
+  "YsVITheArkOfNapishtim": {
+    "name": "Ys VI: The Ark of Napishtim",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsInTheSky": {
+    "name": "The Legend of Heroes: Trails in the Sky",
+    "files": []
+  },
+  "Gurumin": {
+    "name": "Gurumin",
+    "files": []
+  },
+  "Rinne": {
+    "name": "Rinne",
+    "files": []
+  },
+  "YsTheOathInFelghana": {
+    "name": "Ys: The Oath in Felghana",
+    "files": []
+  },
+  "XanaduNext": {
+    "name": "Xanadu Next",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsInTheSkySC": {
+    "name": "The Legend of Heroes: Trails in the Sky SC",
+    "files": []
+  },
+  "YsOrigin": {
+    "name": "Ys Origin",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsInTheSkyThe3rd": {
+    "name": "The Legend of Heroes: Trails in the Sky the 3rd",
+    "files": []
+  },
+  "VantageMasterPortable": {
+    "name": "Vantage Master Portable",
+    "files": []
+  },
+  "ZweiTheIlvardInsurrection": {
+    "name": "Zwei: The Ilvard Insurrection",
+    "files": []
+  },
+  "BrandishTheDarkRevenant": {
+    "name": "Brandish: The Dark Revenant",
+    "files": []
+  },
+  "YsIAndIIChronicles": {
+    "name": "Ys I & II Chronicles",
+    "files": []
+  },
+  "YsSeven": {
+    "name": "Ys Seven",
+    "files": []
+  },
+  "YsVsTrailsInTheSky": {
+    "name": "Ys vs. Trails in the Sky",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsFromZero": {
+    "name": "The Legend of Heroes: Trails from Zero",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsToAzure": {
+    "name": "The Legend of Heroes: Trails to Azure",
+    "files": []
+  },
+  "TheLegendOfNayutaBoundlessTrails": {
+    "name": "The Legend of Nayuta: Boundless Trails",
+    "files": []
+  },
+  "YsMemoriesOfCelceta": {
+    "name": "Ys: Memories of Celceta",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsOfColdSteel": {
+    "name": "The Legend of Heroes: Trails of Cold Steel",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsOfColdSteelII": {
+    "name": "The Legend of Heroes: Trails of Cold Steel II",
+    "files": []
+  },
+  "TokyoXanadu": {
+    "name": "Tokyo Xanadu",
+    "files": []
+  },
+  "YsVIIILacrimosaOfDana": {
+    "name": "Ys VIII: Lacrimosa of Dana",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsOfColdSteelIII": {
+    "name": "The Legend of Heroes: Trails of Cold Steel III",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsOfColdSteelIV": {
+    "name": "The Legend of Heroes: Trails of Cold Steel IV",
+    "files": []
+  },
+  "YsIXMonstrumNox": {
+    "name": "Ys IX: Monstrum Nox",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsIntoReverie": {
+    "name": "The Legend of Heroes: Trails into Reverie",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsThroughDaybreak": {
+    "name": "The Legend of Heroes: Trails Through Daybreak",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsThroughDaybreakII": {
+    "name": "The Legend of Heroes: Trails Through Daybreak II",
+    "files": []
+  },
+  "YsXNordics": {
+    "name": "Ys X: Nordics",
+    "files": []
+  },
+  "TheLegendOfHeroesTrailsBeyondTheHorizon": {
+    "name": "The Legend of Heroes: Trails Beyond the Horizon",
+    "files": []
+  },
+  "YsXProudNordics": {
+    "name": "Ys X: Proud Nordics",
+    "files": []
+  },
+  "TrailsInTheSky1stChapter": {
+    "name": "Trails in the Sky 1st Chapter",
+    "files": []
+  },
+  "KyotoXanadu": {
+    "name": "Kyoto Xanadu",
+    "files": []
+  },
+  "TrailsInTheSky2ndChapter": {
+    "name": "Trails in the Sky 2nd Chapter",
+    "files": []
+  }
+}

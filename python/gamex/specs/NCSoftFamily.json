@@ -1,0 +1,304 @@
+﻿{
+  "id": "NCSoft",
+  "name": "NCSoft",
+  "studio": "NCSoft",
+  "description": "NCSoft games developed or published by NC. No archive extension is set and no reader exists yet.",
+  "history": [
+    {"date": "1997-03-01", "event": "Founded by Kim Taek-jin as NCSoft. The company is now NC, and the id stays NCSoft"},
+    {"date": "2001-04-01", "event": "NCSoft acquires Destination Games and opens NC Interactive in Austin"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/NC_(company)",
+  "samples": [
+    "NCSoftFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.NCSoft.NCSoftArchive, GameX.NCSoft"
+    },
+    "Lineage": {
+      "name": "Lineage",
+      "url": "https://en.wikipedia.org/wiki/Lineage_(video_game)",
+      "date": "1998-01-01",
+      "dev": "NCSoft (Team L2Live)",
+      "files": {
+        "key": [
+          "Steam:29520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 29520"
+        ]
+      }
+    },
+    "LineageII": {
+      "name": "Lineage II",
+      "url": "https://en.wikipedia.org/wiki/Lineage_II",
+      "date": "2003-01-01",
+      "dev": "NCSoft",
+      "files": {
+        "key": [
+          "Steam:373700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 373700"
+        ]
+      }
+    },
+    "CityOfHeroes": {
+      "name": "City of Heroes",
+      "url": "https://en.wikipedia.org/wiki/City_of_Heroes",
+      "date": "2004-01-01",
+      "dev": "Paragon Studios",
+      "files": {
+        "key": [
+          "Steam:29550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 29550"
+        ]
+      }
+    },
+    "GuildWars": {
+      "name": "Guild Wars",
+      "url": "https://en.wikipedia.org/wiki/Guild_Wars",
+      "date": "2005-01-01",
+      "dev": "ArenaNet"
+    },
+    "AutoAssault": {
+      "name": "Auto Assault",
+      "url": "https://en.wikipedia.org/wiki/Auto_Assault",
+      "date": "2006-01-01",
+      "dev": "NetDevil"
+    },
+    "DungeonRunners": {
+      "name": "Dungeon Runners",
+      "url": "https://en.wikipedia.org/wiki/Dungeon_Runners",
+      "date": "2007-01-01",
+      "dev": "NCSoft"
+    },
+    "TabulaRasa": {
+      "name": "Tabula Rasa",
+      "url": "https://en.wikipedia.org/wiki/Tabula_Rasa_(video_game)",
+      "date": "2007-01-01",
+      "dev": "Destination Games"
+    },
+    "Exteel": {
+      "name": "Exteel",
+      "url": "https://en.wikipedia.org/wiki/Exteel",
+      "date": "2007-01-01",
+      "dev": "NCSoft (E&G Studios)"
+    },
+    "PointBlank": {
+      "name": "Point Blank",
+      "url": "https://en.wikipedia.org/wiki/Point_Blank_(2008_video_game)",
+      "date": "2008-01-01",
+      "dev": "Zepetto"
+    },
+    "Aion": {
+      "name": "Aion",
+      "url": "https://en.wikipedia.org/wiki/Aion_(video_game)",
+      "date": "2009-01-01",
+      "dev": "NCSoft (Team Aion)"
+    },
+    "GemKeeper": {
+      "name": "Gem Keeper",
+      "url": "https://en.wikipedia.org/wiki/Gem_Keeper",
+      "date": "2011-01-01",
+      "dev": "NCSoft"
+    },
+    "BladeAndSoul": {
+      "name": "Blade & Soul",
+      "url": "https://en.wikipedia.org/wiki/Blade_%26_Soul",
+      "date": "2012-01-01",
+      "dev": "NCSoft (Team Bloodlust)"
+    },
+    "GuildWars2": {
+      "name": "Guild Wars 2",
+      "url": "https://en.wikipedia.org/wiki/Guild_Wars_2",
+      "date": "2012-01-01",
+      "dev": "ArenaNet",
+      "files": {
+        "key": [
+          "Steam:1284210",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1284210"
+        ]
+      }
+    },
+    "ShinJanRyuMon": {
+      "name": "Shin Jan Ryu Mon",
+      "date": "2013-01-01",
+      "dev": "NCSoft Japan"
+    },
+    "WildStar": {
+      "name": "WildStar",
+      "url": "https://en.wikipedia.org/wiki/WildStar_(video_game)",
+      "date": "2014-01-01",
+      "dev": "NCSoft (Carbine)",
+      "files": {
+        "key": [
+          "Steam:376570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 376570"
+        ]
+      }
+    },
+    "LoveBeat": {
+      "name": "Love Beat",
+      "date": "2016-01-01",
+      "dev": "CrazyDiamond"
+    },
+    "LineageRedKnight": {
+      "name": "Lineage Red Knight",
+      "date": "2016-01-01",
+      "dev": "NCSoft"
+    },
+    "FinalBlade": {
+      "name": "Final Blade",
+      "date": "2017-01-01",
+      "dev": "NCSoft"
+    },
+    "ProBaseballH2": {
+      "name": "Pro Baseball H2!",
+      "date": "2017-01-01",
+      "dev": "NTREEV (Baseball Team)"
+    },
+    "MasterXMaster": {
+      "name": "Master X Master",
+      "url": "https://en.wikipedia.org/wiki/Master_X_Master",
+      "date": "2017-01-01",
+      "dev": "NCSoft (Studio MXM)"
+    },
+    "LineageM": {
+      "name": "Lineage M",
+      "date": "2017-01-01",
+      "dev": "NCSoft"
+    },
+    "AionLegionsOfWar": {
+      "name": "Aion: Legions of War",
+      "date": "2017-01-01",
+      "dev": "NCSoft"
+    },
+    "LineageIIM": {
+      "name": "Lineage II M",
+      "date": "2019-01-01",
+      "dev": "NCSoft (Team L2Live)"
+    },
+    "FUSER": {
+      "name": "FUSER",
+      "url": "https://en.wikipedia.org/wiki/Fuser_(video_game)",
+      "date": "2020-01-01",
+      "dev": "Harmonix",
+      "files": {
+        "key": [
+          "Steam:1331440",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1331440"
+        ]
+      }
+    },
+    "ProBaseballH3": {
+      "name": "Pro Baseball H3!",
+      "date": "2021-01-01",
+      "dev": "NTREEV (Baseball Team)"
+    },
+    "TricksterM": {
+      "name": "Trickster M",
+      "date": "2021-01-01",
+      "dev": "NTREEV (Trickster Team)"
+    },
+    "BladeAndSoul2": {
+      "name": "Blade & Soul 2",
+      "url": "https://en.wikipedia.org/wiki/Blade_%26_Soul_2",
+      "date": "2021-01-01",
+      "dev": "NCSoft (Team Bloodlust)"
+    },
+    "LineageW": {
+      "name": "Lineage W",
+      "url": "https://en.wikipedia.org/wiki/Lineage_W",
+      "date": "2021-01-01",
+      "dev": "Studio W"
+    },
+    "BattleCrush": {
+      "name": "Battle Crush",
+      "date": "2024-01-01",
+      "dev": "NCSoft",
+      "files": {
+        "key": [
+          "Steam:2287920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2287920"
+        ]
+      }
+    },
+    "ThroneAndLiberty": {
+      "name": "Throne and Liberty",
+      "url": "https://en.wikipedia.org/wiki/Throne_and_Liberty",
+      "date": "2024-01-01",
+      "dev": "FirstSpark Games",
+      "files": {
+        "key": [
+          "Steam:2429640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2429640"
+        ]
+      }
+    },
+    "BladeAndSoulHeroes": {
+      "name": "Blade & Soul Heroes",
+      "date": "2024-01-01",
+      "dev": "NCSoft",
+      "files": {
+        "key": [
+          "Steam:3616890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3616890"
+        ]
+      }
+    },
+    "AION2": {
+      "name": "AION 2",
+      "url": "https://en.wikipedia.org/wiki/Aion_2_(video_game)",
+      "date": "2025-01-01",
+      "dev": "NCSoft (Team Aion)",
+      "files": {
+        "key": [
+          "Steam:3393110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3393110"
+        ]
+      }
+    },
+    "GuildWars3": {
+      "name": "Guild Wars 3",
+      "url": "https://en.wikipedia.org/wiki/Guild_Wars_3",
+      "date": "2027-01-01",
+      "dev": "ArenaNet",
+      "files": {
+        "key": [
+          "Steam:4743930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4743930"
+        ]
+      }
+    },
+    "CinderCity": {
+      "name": "Cinder City",
+      "dev": "BigFire Games"
+    },
+    "TimeTakers": {
+      "name": "Time:Takers",
+      "dev": "Mistil Games",
+      "files": {
+        "key": [
+          "Steam:3596040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3596040"
+        ]
+      }
+    },
+    "LimitZeroBreakers": {
+      "name": "Limit Zero Breakers",
+      "dev": "Vic Game Studios, Kadokawa Games",
+      "files": {
+        "key": [
+          "Steam:3764400",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3764400"
+        ]
+      }
+    },
+    "HorizonSteelFrontiers": {
+      "name": "Horizon Steel Frontiers",
+      "url": "https://en.wikipedia.org/wiki/Horizon_Steel_Frontiers",
+      "dev": "NC"
+    },
+    "AstraeOratio": {
+      "name": "Astrae Oratio",
+      "dev": "Dynamis One"
+    }
+  }
+}

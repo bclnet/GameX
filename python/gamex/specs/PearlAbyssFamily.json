@@ -1,0 +1,54 @@
+﻿{
+  "id": "PearlAbyss",
+  "name": "Pearl Abyss",
+  "studio": "Pearl Abyss",
+  "description": "Pearl Abyss games. No archive extension is set and no reader exists yet.",
+  "history": [
+    {"date": "2010-09-01", "event": "Founded by Kim Daeil and Youn Jaemin"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Pearl_Abyss",
+  "samples": [
+    "PearlAbyssFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.PearlAbyss.PearlAbyssArchive, GameX.PearlAbyss"
+    },
+    "BlackDesertOnline": {
+      "name": "Black Desert Online",
+      "url": "https://en.wikipedia.org/wiki/Black_Desert_Online",
+      "date": "2014-01-01",
+      "dev": "Pearl Abyss"
+    },
+    "BlackDesertMobile": {
+      "name": "Black Desert Mobile",
+      "date": "2018-01-01",
+      "dev": "Pearl Abyss"
+    },
+    "CrimsonDesert": {
+      "name": "Crimson Desert",
+      "url": "https://en.wikipedia.org/wiki/Crimson_Desert",
+      "date": "2026-01-01",
+      "dev": "Pearl Abyss"
+    },
+    "DokeV": {
+      "name": "DokeV",
+      "url": "https://en.wikipedia.org/wiki/DokeV",
+      "dev": "Pearl Abyss"
+    },
+    "Plan8": {
+      "name": "Plan 8",
+      "dev": "Pearl Abyss"
+    },
+    "ShadowArena": {
+      "name": "Shadow Arena",
+      "dev": "Pearl Abyss",
+      "files": {
+        "key": [
+          "Steam:1226470",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1226470"
+        ]
+      }
+    }
+  }
+}

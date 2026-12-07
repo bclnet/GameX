@@ -1,0 +1,70 @@
+﻿{
+  "CMC": {
+    "name": "Columbo's Mystery Capers",
+    "files": []
+  },
+  "DCP": {
+    "name": "Dell Crossword Puzzles",
+    "files": []
+  },
+  "DCP:W": {
+    "name": "Dell Crossword Puzzles and Other Word Games",
+    "files": []
+  },
+  "Motile": {
+    "name": "Motile",
+    "files": []
+  },
+  "LAF": {
+    "name": "Live Action Football",
+    "files": []
+  },
+  "Bubsy3D": {
+    "name": "Bubsy 3D",
+    "files": []
+  },
+  "SF": {
+    "name": "Syphon Filter",
+    "files": []
+  },
+  "SF2": {
+    "name": "Syphon Filter 2",
+    "files": []
+  },
+  "SF3": {
+    "name": "Syphon Filter 3",
+    "files": []
+  },
+  "SF:OS": {
+    "name": "Syphon Filter: The Omega Strain",
+    "files": []
+  },
+  "SF:DM": {
+    "name": "Syphon Filter: Dark Mirror",
+    "files": []
+  },
+  "SF:LS": {
+    "name": "Syphon Filter: Logan's Shadow",
+    "files": []
+  },
+  "SF:CO": {
+    "name": "Syphon Filter: Combat Ops",
+    "files": []
+  },
+  "R:R": {
+    "name": "Resistance: Retribution",
+    "files": []
+  },
+  "UC:GA": {
+    "name": "Uncharted: Golden Abyss",
+    "files": []
+  },
+  "UC:FFF": {
+    "name": "Uncharted: Fight for Fortune",
+    "files": []
+  },
+  "DG": {
+    "name": "Days Gone",
+    "files": []
+  }
+}

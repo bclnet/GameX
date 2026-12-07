@@ -1,0 +1,30 @@
+﻿{
+  "LoL": {
+    "name": "League of Legends",
+    "files": []
+  },
+  "TT": {
+    "name": "Teamfight Tactics",
+    "files": []
+  },
+  "LoLWR": {
+    "name": "League of Legends: Wild Rift",
+    "files": []
+  },
+  "LoR": {
+    "name": "Legends of Runeterra",
+    "files": []
+  },
+  "Valorant": {
+    "name": "Valorant",
+    "files": []
+  },
+  "GS": {
+    "name": "Golden Spatula",
+    "files": []
+  },
+  "XKO": {
+    "name": "2XKO",
+    "files": []
+  }
+}

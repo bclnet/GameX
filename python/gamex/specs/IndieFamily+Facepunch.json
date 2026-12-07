@@ -1,0 +1,66 @@
+﻿{
+  "id": "Indie+Facepunch",
+  "name": "Facepunch Studios",
+  "studio": "Facepunch Studios",
+  "description": "Facepunch Studios games. Fewer than 20 developed games, so the studio stays Indie+Facepunch. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "",
+      "event": "Independent. The games stay Indie+Facepunch"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Facepunch_Studios",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Indie.IndieArchive, GameX.Indie"
+    },
+    "GM": {
+      "name": "Garry's Mod",
+      "url": "https://en.wikipedia.org/wiki/Garry's_Mod",
+      "date": "2006-01-01",
+      "dev": "Facepunch Studios",
+      "files": {
+        "key": [
+          "Steam:4000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4000"
+        ]
+      }
+    },
+    "Clatter": {
+      "name": "Clatter",
+      "url": "https://en.wikipedia.org/wiki/Facepunch_Studios",
+      "date": "2018-01-01",
+      "dev": "Facepunch Studios"
+    },
+    "Rust": {
+      "name": "Rust",
+      "url": "https://en.wikipedia.org/wiki/Rust_(video_game)",
+      "date": "2018-01-01",
+      "dev": "Facepunch Studios",
+      "files": {
+        "key": [
+          "Steam:252490",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 252490"
+        ]
+      }
+    },
+    "Chippy": {
+      "name": "Chippy",
+      "url": "https://en.wikipedia.org/wiki/Facepunch_Studios",
+      "date": "2019-01-01",
+      "dev": "Facepunch Studios",
+      "files": {
+        "key": [
+          "Steam:602700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 602700"
+        ]
+      }
+    },
+    "Sbox": {
+      "name": "S&box",
+      "url": "https://en.wikipedia.org/wiki/S&box",
+      "date": "2026-01-01",
+      "dev": "Facepunch Studios"
+    }
+  }
+}

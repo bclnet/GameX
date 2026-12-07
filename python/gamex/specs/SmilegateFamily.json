@@ -1,0 +1,263 @@
+﻿{
+  "id": "Smilegate",
+  "name": "Smilegate",
+  "studio": "Smilegate",
+  "description": "Smilegate games developed or published by Smilegate. No archive extension is set and no reader exists yet.",
+  "history": [
+    {"date": "2002-01-01", "event": "Established in South Korea"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Smilegate",
+  "samples": [
+    "SmilegateFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Smilegate.SmilegateArchive, GameX.Smilegate"
+    },
+    "TalesRunner": {
+      "name": "TalesRunner",
+      "date": "2005-01-01",
+      "dev": "Rhaon Entertainment"
+    },
+    "Crossfire": {
+      "name": "Crossfire",
+      "url": "https://en.wikipedia.org/wiki/Crossfire_(2007_video_game)",
+      "date": "2007-01-01",
+      "dev": "Smilegate"
+    },
+    "ProBaseballManagerOnline": {
+      "name": "ProBaseball Manager Online",
+      "date": "2010-01-01",
+      "dev": "Sega"
+    },
+    "Freestyle2StreetBasketball": {
+      "name": "Freestyle2: Street Basketball",
+      "date": "2011-01-01",
+      "dev": "JoyCity"
+    },
+    "MVPBaseballOnline": {
+      "name": "MVP baseball online",
+      "date": "2012-01-01"
+    },
+    "DevilMakerTokyo": {
+      "name": "Devil Maker: Tokyo",
+      "date": "2013-01-01",
+      "dev": "Ncrew Entertainment"
+    },
+    "EasternBlade": {
+      "name": "Eastern Blade",
+      "date": "2013-01-01"
+    },
+    "QurareMagicLibrary": {
+      "name": "Qurare: Magic Library",
+      "date": "2014-01-01",
+      "dev": "Palmple, iO Studio"
+    },
+    "DragonFate": {
+      "name": "Dragon Fate",
+      "date": "2015-01-01",
+      "dev": "Lion Games Studios"
+    },
+    "Bunnypang": {
+      "name": "Bunnypang",
+      "date": "2015-01-01",
+      "dev": "Smilegate"
+    },
+    "AZERA": {
+      "name": "AZERA",
+      "date": "2015-01-01",
+      "dev": "Timber Games"
+    },
+    "CrossfireMobile": {
+      "name": "Crossfire: Mobile",
+      "date": "2015-01-01",
+      "dev": "Smilegate Entertainment"
+    },
+    "SoulWorker": {
+      "name": "SoulWorker",
+      "url": "https://en.wikipedia.org/wiki/SoulWorker",
+      "date": "2017-01-01",
+      "dev": "Lion Games Studios"
+    },
+    "SuperTankRumble": {
+      "name": "Super Tank Rumble",
+      "date": "2017-01-01",
+      "dev": "Lumidia Games"
+    },
+    "TAHN": {
+      "name": "TAHN",
+      "date": "2017-01-01",
+      "dev": "Tencent Games"
+    },
+    "ChaosMasters": {
+      "name": "ChaosMasters",
+      "date": "2017-01-01",
+      "dev": "Neoact"
+    },
+    "WarReign": {
+      "name": "WarReign",
+      "date": "2017-01-01",
+      "dev": "Red Sahara Studio"
+    },
+    "ArcaneStraight": {
+      "name": "Arcane Straight",
+      "date": "2018-01-01",
+      "dev": "Gameplete"
+    },
+    "LostArk": {
+      "name": "Lost Ark",
+      "url": "https://en.wikipedia.org/wiki/Lost_Ark_(video_game)",
+      "date": "2018-01-01",
+      "dev": "Smilegate RPG, Tripod Studio",
+      "files": {
+        "key": [
+          "Steam:1599340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1599340"
+        ]
+      }
+    },
+    "EpicSeven": {
+      "name": "Epic Seven",
+      "date": "2018-01-01",
+      "dev": "Super Creative",
+      "files": {
+        "key": [
+          "Steam:5019180",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 5019180"
+        ]
+      }
+    },
+    "ROGANTheThiefInTheCastle": {
+      "name": "ROGAN: The Thief in the Castle",
+      "date": "2019-01-01",
+      "dev": "Smilegate",
+      "files": {
+        "key": [
+          "Steam:966560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 966560"
+        ]
+      }
+    },
+    "FocusOnYou": {
+      "name": "Focus on You",
+      "url": "https://en.wikipedia.org/wiki/Focus_on_You",
+      "date": "2019-01-01",
+      "dev": "Smilegate",
+      "files": {
+        "key": [
+          "Steam:1032670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1032670"
+        ]
+      }
+    },
+    "FinalAssault": {
+      "name": "Final Assault",
+      "date": "2019-01-01",
+      "dev": "Phaser Lock Interactive",
+      "files": {
+        "key": [
+          "Steam:793690",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 793690"
+        ]
+      }
+    },
+    "CrossfireZero": {
+      "name": "Crossfire: Zero",
+      "date": "2020-01-01",
+      "dev": "Smilegate"
+    },
+    "CrossfireWarzone": {
+      "name": "Crossfire: Warzone",
+      "date": "2020-01-01",
+      "dev": "JoyCity"
+    },
+    "CrossfireHD": {
+      "name": "Crossfire HD",
+      "date": "2021-01-01",
+      "dev": "Smilegate"
+    },
+    "CrossfireX": {
+      "name": "CrossfireX",
+      "url": "https://en.wikipedia.org/wiki/CrossfireX",
+      "date": "2022-01-01",
+      "dev": "Smilegate, Remedy Entertainment"
+    },
+    "CrossfireLegion": {
+      "name": "Crossfire: Legion",
+      "url": "https://en.wikipedia.org/wiki/Crossfire_Legion",
+      "date": "2022-01-01",
+      "dev": "Blackbird Interactive",
+      "files": {
+        "key": [
+          "Steam:1072190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1072190"
+        ]
+      }
+    },
+    "OUTERPLANE": {
+      "name": "OUTERPLANE",
+      "date": "2023-01-01",
+      "dev": "VA Games",
+      "files": {
+        "key": [
+          "Steam:4247320",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4247320"
+        ]
+      }
+    },
+    "CrossfireSierraSquad": {
+      "name": "Crossfire: Sierra Squad",
+      "date": "2023-01-01",
+      "dev": "Smilegate",
+      "files": {
+        "key": [
+          "Steam:1636030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1636030"
+        ]
+      }
+    },
+    "Lordnine": {
+      "name": "Lordnine",
+      "date": "2024-01-01",
+      "dev": "NX3GAMES"
+    },
+    "ChaosZeroNightmare": {
+      "name": "Chaos Zero Nightmare",
+      "date": "2025-01-01",
+      "dev": "Super Creative"
+    },
+    "MIRESIInvisibleFuture": {
+      "name": "MIRESI: Invisible Future",
+      "date": "2026-01-01",
+      "dev": "Control9"
+    },
+    "SkySagaInfiniteIsles": {
+      "name": "SkySaga: Infinite Isles",
+      "url": "https://en.wikipedia.org/wiki/SkySaga:_Infinite_Isles",
+      "dev": "Radiant Worlds"
+    },
+    "Crossfire2": {
+      "name": "Crossfire 2",
+      "dev": "Smilegate",
+      "files": {
+        "key": [
+          "Steam:1377680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1377680"
+        ]
+      }
+    },
+    "CrossfireUpcoming": {
+      "name": "Crossfire",
+      "url": "https://en.wikipedia.org/wiki/Crossfire_(upcoming_video_game)",
+      "dev": "That's No Moon"
+    },
+    "UntitledSciFiGame": {
+      "name": "Untitled sci-fi game",
+      "dev": "Absurd Ventures"
+    },
+    "UntitledActionAdventureGame": {
+      "name": "Untitled action-adventure game",
+      "dev": "Absurd Ventures"
+    }
+  }
+}

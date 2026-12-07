@@ -8,5 +8,8 @@ pub mod ea;
 pub mod bioware;
 pub mod bullfrog;
 pub mod dice;
+pub mod fullcircle;
+pub mod motive;
 pub mod mythic;
 pub mod origin;
+pub mod popcap;

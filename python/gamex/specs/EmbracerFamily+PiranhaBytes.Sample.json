@@ -1,0 +1,38 @@
+﻿{
+  "Gothic": {
+    "name": "Gothic",
+    "files": []
+  },
+  "G2": {
+    "name": "Gothic II",
+    "files": []
+  },
+  "G2NoTR": {
+    "name": "Gothic II: Night of the Raven",
+    "files": []
+  },
+  "G3": {
+    "name": "Gothic 3",
+    "files": []
+  },
+  "Risen": {
+    "name": "Risen",
+    "files": []
+  },
+  "R2DW": {
+    "name": "Risen 2: Dark Waters",
+    "files": []
+  },
+  "R3TL": {
+    "name": "Risen 3: Titan Lords",
+    "files": []
+  },
+  "ELEX": {
+    "name": "ELEX",
+    "files": []
+  },
+  "E2": {
+    "name": "ELEX II",
+    "files": []
+  }
+}

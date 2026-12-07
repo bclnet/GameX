@@ -1,0 +1,310 @@
+﻿{
+  "SPG": {
+    "name": "Speed Power Gunbike",
+    "files": []
+  },
+  "LD": {
+    "name": "Love & Destroy",
+    "files": []
+  },
+  "KNGS": {
+    "name": "Kurohige no Golf Shiyouyo",
+    "files": []
+  },
+  "MMZ": {
+    "name": "Mega Man Zero",
+    "files": []
+  },
+  "MMBCC": {
+    "name": "Mega Man Battle Chip Challenge",
+    "files": []
+  },
+  "MMZ2": {
+    "name": "Mega Man Zero 2",
+    "files": []
+  },
+  "CSCAOYCLND": {
+    "name": "Crayon Shin-Chan Arashi o Yobu Cinema-Land no Daibouken!",
+    "files": []
+  },
+  "MMZ3": {
+    "name": "Mega Man Zero 3",
+    "files": []
+  },
+  "MMZ4": {
+    "name": "Mega Man Zero 4",
+    "files": []
+  },
+  "FC": {
+    "name": "Fantastic Children",
+    "files": []
+  },
+  "CSCDOYONS": {
+    "name": "Crayon Shin-Chan Densetsu o Yobu Omake no To Shokkugaan!",
+    "files": []
+  },
+  "MegaManZX": {
+    "name": "Mega Man ZX",
+    "files": []
+  },
+  "Eureka7V1:NW": {
+    "name": "Eureka 7 V.1: New Wave",
+    "files": []
+  },
+  "CSCD:AOYNCND": {
+    "name": "Crayon Shin-Chan DS: Arashi o Yobu Nutte Crayo~n Daisakusen!",
+    "files": []
+  },
+  "MMZA": {
+    "name": "Mega Man ZX Advent",
+    "files": []
+  },
+  "KTS": {
+    "name": "Kabu Trader Shun",
+    "files": []
+  },
+  "DNMNK": {
+    "name": "Doraemon Nobita to Midori no Kyojinden",
+    "files": []
+  },
+  "CSCAOYCLKD": {
+    "name": "Crayon Shin-Chan Arashi o Yobu Cinema-Land Kachinkogachinko Daikatsugeki!",
+    "files": []
+  },
+  "MM9": {
+    "name": "Mega Man 9",
+    "files": []
+  },
+  "CSCAOYNND": {
+    "name": "Crayon Shin-Chan Arashi o Yobu Nendororo~n Daihenshin",
+    "files": []
+  },
+  "CKG:GDWDA": {
+    "name": "Chougekijouban Keroro Gunsou: Gekishin Dragon Warriors de Arimasu!",
+    "files": []
+  },
+  "CSCODSKNT": {
+    "name": "Crayon Shin-Chan Obaka Daininden Susume! Kasukabe Ninja Tai!",
+    "files": []
+  },
+  "KKBKT": {
+    "name": "Keshikasu-kun Battle Kas-tival",
+    "files": []
+  },
+  "DKSBBHNCKBDD": {
+    "name": "Do-Konjou Shogakussei Bon Bita Hadaka no Choujou Ketsusen!! Bita vs. Dokuro Dei!",
+    "files": []
+  },
+  "MM10": {
+    "name": "Mega Man 10",
+    "files": []
+  },
+  "MMZC": {
+    "name": "Mega Man Zero Collection",
+    "files": []
+  },
+  "PRS:Game": {
+    "name": "Power Rangers Samurai: The Game",
+    "files": []
+  },
+  "GG": {
+    "name": "Gal Gun",
+    "files": []
+  },
+  "CSCUDAYNO": {
+    "name": "Crayon Shin-Chan Uchuu DE Achoo!? Yuujoo no Obakarate!!",
+    "files": []
+  },
+  "BNK": {
+    "name": "Bokura no Kingdom",
+    "files": []
+  },
+  "GBF": {
+    "name": "Great Battle Fullblast",
+    "files": []
+  },
+  "NSPS": {
+    "name": "Naruto SD Powerful Shippuden",
+    "files": []
+  },
+  "Gon:BBBBA": {
+    "name": "Gon: Baku Baku Baku Baku Adventure",
+    "files": []
+  },
+  "JJR": {
+    "name": "J.J. Rockets",
+    "files": []
+  },
+  "DJNNOJ1000": {
+    "name": "Dangerous Jiisan to 1000-nin no Otomodachi Ja",
+    "files": []
+  },
+  "PMGA": {
+    "name": "Pac-Man and the Ghostly Adventures",
+    "files": []
+  },
+  "BDB3": {
+    "name": "Battle Dodge Ball 3",
+    "files": []
+  },
+  "FFFCDSDP": {
+    "name": "Fujiko F. Fujio Characters Daishuugou! SF Dotabata Party!!",
+    "files": []
+  },
+  "ASG": {
+    "name": "Azure Striker Gunvolt",
+    "files": []
+  },
+  "MG": {
+    "name": "Mighty Gunvolt",
+    "files": []
+  },
+  "MJ:PTWCTLG": {
+    "name": "Mysterious Joker: The Phantom Thief Who Crosses Time & the Lost Gem",
+    "files": []
+  },
+  "GG:DP": {
+    "name": "Gal Gun: Double Peace",
+    "files": []
+  },
+  "ASG2": {
+    "name": "Azure Striker Gunvolt 2",
+    "files": []
+  },
+  "ASG:SP": {
+    "name": "Azure Striker Gunvolt: Striker Pack",
+    "files": []
+  },
+  "MN9": {
+    "name": "Mighty No. 9",
+    "files": []
+  },
+  "DU:AM": {
+    "name": "Digimon Universe: App Monsters",
+    "files": []
+  },
+  "BMZ": {
+    "name": "Blaster Master Zero",
+    "files": []
+  },
+  "GGV": {
+    "name": "Gal Gun VR",
+    "files": []
+  },
+  "MGB": {
+    "name": "Mighty Gunvolt Burst",
+    "files": []
+  },
+  "BBH": {
+    "name": "Bakutsuri Bar Hunter",
+    "files": []
+  },
+  "Bloodstained:CM": {
+    "name": "Bloodstained: Curse of the Moon",
+    "files": []
+  },
+  "GG2": {
+    "name": "Gal Gun 2",
+    "files": []
+  },
+  "BH": {
+    "name": "Bakutsuri Hunters",
+    "files": []
+  },
+  "BMZ2": {
+    "name": "Blaster Master Zero 2",
+    "files": []
+  },
+  "DMD": {
+    "name": "Dragon Marked for Death",
+    "files": []
+  },
+  "GC:LAiX": {
+    "name": "Gunvolt Chronicles: Luminous Avenger iX",
+    "files": []
+  },
+  "Bloodstained:CM2": {
+    "name": "Bloodstained: Curse of the Moon 2",
+    "files": []
+  },
+  "BMZ3": {
+    "name": "Blaster Master Zero 3",
+    "files": []
+  },
+  "BMZT:MC": {
+    "name": "Blaster Master Zero Trilogy: MetaFight Chronicle",
+    "files": []
+  },
+  "GGR": {
+    "name": "Gal Gun Returns",
+    "files": []
+  },
+  "ASG3": {
+    "name": "Azure Striker Gunvolt 3",
+    "files": []
+  },
+  "GC:LAiX2": {
+    "name": "Gunvolt Chronicles: Luminous Avenger iX 2",
+    "files": []
+  },
+  "Bloodstained:CMC": {
+    "name": "Bloodstained: Curse of the Moon Chronicles",
+    "files": []
+  },
+  "GalGuardians:DemonPurge": {
+    "name": "Gal Guardians: Demon Purge",
+    "files": []
+  },
+  "YP:BD": {
+    "name": "Yohane the Parhelion: Blaze in the Deepblue",
+    "files": []
+  },
+  "GR:Cychronicle": {
+    "name": "Gunvolt Records: Cychronicle",
+    "files": []
+  },
+  "ICGAC": {
+    "name": "Inti Creates Gold Archive Collection",
+    "files": []
+  },
+  "PuzzMiX": {
+    "name": "PuzzMiX",
+    "files": []
+  },
+  "Umbraclaw": {
+    "name": "Umbraclaw",
+    "files": []
+  },
+  "CardenCiel": {
+    "name": "Card-en-Ciel",
+    "files": []
+  },
+  "DDF": {
+    "name": "Divine Dynamo Flamefrit",
+    "files": []
+  },
+  "ASGTE": {
+    "name": "Azure Striker Gunvolt Trilogy Enhanced",
+    "files": []
+  },
+  "GG:SD": {
+    "name": "Gal Guardians: Servants of the Dark",
+    "files": []
+  },
+  "Majogami": {
+    "name": "Majogami",
+    "files": []
+  },
+  "KR:TEFAM": {
+    "name": "Kingdom's Return: Time-Eating Fruit and the Ancient Monster",
+    "files": []
+  },
+  "GC:LADCiX12": {
+    "name": "Gunvolt Chronicles: Luminous Avenger iX 1+2 Dual Collection",
+    "files": []
+  },
+  "GC:LAiX3": {
+    "name": "Gunvolt Chronicles: Luminous Avenger iX 3",
+    "files": []
+  }
+}

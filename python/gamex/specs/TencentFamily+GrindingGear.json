@@ -1,0 +1,48 @@
+﻿{
+  "id": "Tencent+GrindingGear",
+  "name": "Grinding Gear Games",
+  "studio": "Grinding Gear Games",
+  "description": "Grinding Gear Games games from the Wikipedia developed list. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2006",
+      "event": "Founded in Auckland by Chris Wilson, Jonathan Rogers, and Erik Olofsson"
+    },
+    {
+      "date": "2018-05",
+      "event": "Tencent becomes majority holder, with 86.67 percent. The sale is accepted. The games stay Tencent+GrindingGear"
+    },
+    {
+      "date": "2024-03",
+      "event": "Tencent becomes sole owner"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Grinding_Gear_Games",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Tencent.GrindingGearArchive, GameX.Tencent"
+    },
+    "PoE": {
+      "name": "Path of Exile",
+      "url": "https://en.wikipedia.org/wiki/Path_of_Exile",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:238960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 238960"
+        ]
+      }
+    },
+    "PoE2": {
+      "name": "Path of Exile 2",
+      "url": "https://en.wikipedia.org/wiki/Path_of_Exile_2",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2694490",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2694490"
+        ]
+      }
+    }
+  }
+}

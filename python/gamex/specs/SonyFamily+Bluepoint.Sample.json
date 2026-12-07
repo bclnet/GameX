@@ -1,0 +1,34 @@
+﻿{
+  "BlastFactor": {
+    "name": "Blast Factor",
+    "files": []
+  },
+  "GoW:C": {
+    "name": "God of War Collection",
+    "files": []
+  },
+  "Ico:C": {
+    "name": "The Ico & Shadow of the Colossus Collection",
+    "files": []
+  },
+  "MGS:HD": {
+    "name": "Metal Gear Solid HD Collection",
+    "files": []
+  },
+  "UC:NDC": {
+    "name": "Uncharted: The Nathan Drake Collection",
+    "files": []
+  },
+  "GR:R": {
+    "name": "Gravity Rush Remastered",
+    "files": []
+  },
+  "SotC": {
+    "name": "Shadow of the Colossus",
+    "files": []
+  },
+  "DeS": {
+    "name": "Demon's Souls",
+    "files": []
+  }
+}

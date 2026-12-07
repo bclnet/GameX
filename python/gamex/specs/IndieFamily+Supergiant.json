@@ -1,0 +1,84 @@
+﻿{
+  "id": "Indie+Supergiant",
+  "name": "Supergiant Games",
+  "studio": "Supergiant Games",
+  "description": "Supergiant Games games. Fewer than 20 developed games, so the studio stays Indie+Supergiant. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "",
+      "event": "Independent. The games stay Indie+Supergiant"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Supergiant_Games",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Indie.IndieArchive, GameX.Indie"
+    },
+    "Bastion": {
+      "name": "Bastion",
+      "url": "https://en.wikipedia.org/wiki/Bastion_(video_game)",
+      "date": "2011-01-01",
+      "dev": "Supergiant Games",
+      "files": {
+        "key": [
+          "Steam:107100",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 107100",
+          "Gog:1423058311",
+          "WinReg:GOG.com/Games/1423058311"
+        ]
+      }
+    },
+    "Transistor": {
+      "name": "Transistor",
+      "url": "https://en.wikipedia.org/wiki/Transistor_(video_game)",
+      "date": "2014-01-01",
+      "dev": "Supergiant Games",
+      "files": {
+        "key": [
+          "Steam:237930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 237930",
+          "Gog:1429612159",
+          "WinReg:GOG.com/Games/1429612159"
+        ]
+      }
+    },
+    "Pyre": {
+      "name": "Pyre",
+      "url": "https://en.wikipedia.org/wiki/Pyre_(video_game)",
+      "date": "2017-01-01",
+      "dev": "Supergiant Games",
+      "files": {
+        "key": [
+          "Steam:462770",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 462770",
+          "Gog:1408852789",
+          "WinReg:GOG.com/Games/1408852789"
+        ]
+      }
+    },
+    "Hades": {
+      "name": "Hades",
+      "url": "https://en.wikipedia.org/wiki/Hades_(video_game)",
+      "date": "2020-01-01",
+      "dev": "Supergiant Games",
+      "files": {
+        "key": [
+          "Steam:1145360",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1145360"
+        ]
+      }
+    },
+    "HadesII": {
+      "name": "Hades II",
+      "url": "https://en.wikipedia.org/wiki/Hades_II",
+      "date": "2025-01-01",
+      "dev": "Supergiant Games",
+      "files": {
+        "key": [
+          "Steam:1145350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1145350"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+﻿{
+  "id": "Sony+Haven",
+  "name": "Haven Studios",
+  "studio": "Haven Studios",
+  "description": "Haven Studios has no Wikipedia developed-games table. Fairgames was cancelled before release and is not listed. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2021-03-16",
+      "event": "Jade Raymond founds Haven Studios"
+    },
+    {
+      "date": "2022-07-11",
+      "event": "Sony Interactive Entertainment completes the acquisition. The sale is accepted. The games stay Sony+Haven"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Haven_Studios",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Sony.HavenArchive, GameX.Sony"
+    }
+  }
+}

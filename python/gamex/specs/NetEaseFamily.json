@@ -1,0 +1,397 @@
+﻿{
+  "id": "NetEase",
+  "name": "NetEase",
+  "studio": "NetEase",
+  "description": "NetEase games developed or published by NetEase. No archive extension is set and no reader exists yet.",
+  "history": [
+    {"date": "1997-06-01", "event": "Founded by Ding Lei"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/NetEase",
+  "samples": [
+    "NetEaseFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.NetEase.NetEaseArchive, GameX.NetEase"
+    },
+    "FantasyWestwardJourney": {
+      "name": "Fantasy Westward Journey",
+      "url": "https://en.wikipedia.org/wiki/Fantasy_Westward_Journey",
+      "date": "2001-01-01",
+      "dev": "NetEase Games"
+    },
+    "WestwardJourneyOnlineII": {
+      "name": "Westward Journey Online II",
+      "url": "https://en.wikipedia.org/wiki/Westward_Journey_Online_II",
+      "date": "2002-01-01",
+      "dev": "NetEase Games"
+    },
+    "RevelationOnline": {
+      "name": "Revelation Online",
+      "url": "https://en.wikipedia.org/wiki/Revelation_Online",
+      "date": "2015-01-01",
+      "dev": "NetEase Games",
+      "files": {
+        "key": [
+          "Steam:876330",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 876330"
+        ]
+      }
+    },
+    "RulesOfSurvival": {
+      "name": "Rules of Survival",
+      "url": "https://en.wikipedia.org/wiki/Rules_of_Survival",
+      "date": "2017-01-01",
+      "dev": "NetEase Games",
+      "files": {
+        "key": [
+          "Steam:788260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 788260"
+        ]
+      }
+    },
+    "CreativeDestruction": {
+      "name": "Creative Destruction",
+      "date": "2018-01-01",
+      "dev": "NetEase Games"
+    },
+    "GalacticFrontline": {
+      "name": "Galactic Frontline",
+      "date": "2018-01-01",
+      "dev": "NetEase Games"
+    },
+    "IdentityV": {
+      "name": "Identity V",
+      "url": "https://en.wikipedia.org/wiki/Identity_V",
+      "date": "2018-01-01",
+      "dev": "NetEase Games"
+    },
+    "LifeAfter": {
+      "name": "LifeAfter",
+      "url": "https://en.wikipedia.org/wiki/LifeAfter",
+      "date": "2018-01-01",
+      "dev": "NetEase Games"
+    },
+    "ProEvolutionSoccer2018": {
+      "name": "Pro Evolution Soccer 2018",
+      "url": "https://en.wikipedia.org/wiki/Pro_Evolution_Soccer_2018",
+      "date": "2018-01-01",
+      "dev": "PES Productions (Konami)",
+      "files": {
+        "key": [
+          "Steam:592580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 592580"
+        ]
+      }
+    },
+    "JusticeOnline": {
+      "name": "Justice Online",
+      "date": "2018-01-01",
+      "dev": "Zhurong Studio(Thunder Fire)"
+    },
+    "CyberHunter": {
+      "name": "Cyber Hunter",
+      "url": "https://en.wikipedia.org/wiki/Cyber_Hunter",
+      "date": "2019-01-01",
+      "dev": "NetEase Games",
+      "files": {
+        "key": [
+          "Steam:1209040",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1209040"
+        ]
+      }
+    },
+    "SkyChildrenOfTheLight": {
+      "name": "Sky: Children of the Light",
+      "url": "https://en.wikipedia.org/wiki/Sky:_Children_of_the_Light",
+      "date": "2019-01-01",
+      "dev": "NetEase Games",
+      "files": {
+        "key": [
+          "Steam:2325290",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2325290"
+        ]
+      }
+    },
+    "MarvelSuperWar": {
+      "name": "Marvel Super War",
+      "url": "https://en.wikipedia.org/wiki/Marvel_Super_War",
+      "date": "2019-01-01",
+      "dev": "NetEase Games"
+    },
+    "SuperMechaChampions": {
+      "name": "Super Mecha Champions",
+      "date": "2019-01-01",
+      "dev": "NetEase Games",
+      "files": {
+        "key": [
+          "Steam:1368910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1368910"
+        ]
+      }
+    },
+    "ProEvolutionSoccer2019": {
+      "name": "Pro Evolution Soccer 2019",
+      "url": "https://en.wikipedia.org/wiki/Pro_Evolution_Soccer_2019",
+      "date": "2019-01-01",
+      "dev": "PES Productions (Konami)",
+      "files": {
+        "key": [
+          "Steam:770240",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 770240"
+        ]
+      }
+    },
+    "MarvelDuel": {
+      "name": "Marvel Duel",
+      "url": "https://en.wikipedia.org/wiki/Marvel_Duel",
+      "date": "2020-01-01",
+      "dev": "NetEase Games"
+    },
+    "BloodstainedRitualOfTheNight": {
+      "name": "Bloodstained: Ritual of the Night",
+      "url": "https://en.wikipedia.org/wiki/Bloodstained:_Ritual_of_the_Night",
+      "date": "2020-01-01",
+      "dev": "ArtPlay",
+      "files": {
+        "key": [
+          "Steam:692850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 692850",
+          "Gog:1133514031",
+          "WinReg:GOG.com/Games/1133514031"
+        ]
+      }
+    },
+    "eFootballPES2020": {
+      "name": "eFootball PES 2020",
+      "url": "https://en.wikipedia.org/wiki/eFootball_PES_2020",
+      "date": "2020-01-01",
+      "dev": "PES Productions (Konami)",
+      "files": {
+        "key": [
+          "Steam:996470",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 996470"
+        ]
+      }
+    },
+    "AceRacer": {
+      "name": "Ace Racer",
+      "url": "https://en.wikipedia.org/wiki/Ace_Racer",
+      "date": "2021-01-01",
+      "dev": "NetEase Games"
+    },
+    "RacingMaster": {
+      "name": "Racing Master",
+      "date": "2021-01-01",
+      "dev": "Dahua Studios, Codemasters"
+    },
+    "HarryPotterMagicAwakened": {
+      "name": "Harry Potter: Magic Awakened",
+      "url": "https://en.wikipedia.org/wiki/Harry_Potter:_Magic_Awakened",
+      "date": "2021-01-01",
+      "dev": "NetEase, Envoy Games"
+    },
+    "NarakaBladepoint": {
+      "name": "Naraka: Bladepoint",
+      "url": "https://en.wikipedia.org/wiki/Naraka:_Bladepoint",
+      "date": "2021-01-01",
+      "dev": "24 Entertainment",
+      "files": {
+        "key": [
+          "Steam:1203220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1203220"
+        ]
+      }
+    },
+    "Astracraft": {
+      "name": "Astracraft",
+      "date": "2021-01-01",
+      "dev": "NetEase Games"
+    },
+    "TheLordOfTheRingsRiseToWar": {
+      "name": "The Lord of the Rings: Rise to War",
+      "date": "2021-01-01",
+      "dev": "NetEase Games"
+    },
+    "eFootballPES2021SeasonUpdate": {
+      "name": "eFootball PES 2021 Season Update",
+      "url": "https://en.wikipedia.org/wiki/EFootball_PES_2020",
+      "date": "2021-01-01",
+      "dev": "PES Productions (Konami)",
+      "files": {
+        "key": [
+          "Steam:1259970",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1259970"
+        ]
+      }
+    },
+    "DeadByDaylightMobile": {
+      "name": "Dead by Daylight Mobile",
+      "url": "https://en.wikipedia.org/wiki/Dead_by_Daylight_Mobile",
+      "date": "2022-01-01",
+      "dev": "Behaviour Interactive, NetEase Games"
+    },
+    "DiabloImmortal": {
+      "name": "Diablo Immortal",
+      "url": "https://en.wikipedia.org/wiki/Diablo_Immortal",
+      "date": "2022-01-01",
+      "dev": "NetEase Games, Blizzard Entertainment"
+    },
+    "EggyParty": {
+      "name": "Eggy Party",
+      "url": "https://en.wikipedia.org/wiki/Eggy_Party",
+      "date": "2022-01-01",
+      "dev": "NetEase Games"
+    },
+    "MissionZero": {
+      "name": "Mission Zero",
+      "date": "2022-01-01",
+      "dev": "NetEase Games"
+    },
+    "HyperFront": {
+      "name": "Hyper Front",
+      "date": "2022-01-01",
+      "dev": "NetEase Games, BattleFun Games"
+    },
+    "LostLight": {
+      "name": "Lost Light",
+      "date": "2022-01-01",
+      "dev": "NetEase Games"
+    },
+    "eFootball": {
+      "name": "eFootball",
+      "url": "https://en.wikipedia.org/wiki/eFootball",
+      "date": "2022-01-01",
+      "dev": "Konami",
+      "files": {
+        "key": [
+          "Steam:1665460",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1665460"
+        ]
+      }
+    },
+    "SwordOfJustice": {
+      "name": "Sword of Justice",
+      "date": "2023-01-01",
+      "dev": "Zhurong Studio (Thunder Fire)"
+    },
+    "BloodStrike": {
+      "name": "Blood Strike",
+      "date": "2024-01-01",
+      "dev": "NetEase Games"
+    },
+    "OnceHuman": {
+      "name": "Once Human",
+      "url": "https://en.wikipedia.org/wiki/Once_Human_(video_game)",
+      "date": "2024-01-01",
+      "dev": "Starry Studio",
+      "files": {
+        "key": [
+          "Steam:2139460",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2139460"
+        ]
+      }
+    },
+    "MarvelRivals": {
+      "name": "Marvel Rivals",
+      "url": "https://en.wikipedia.org/wiki/Marvel_Rivals",
+      "date": "2024-01-01",
+      "dev": "Fantasy Studio Group",
+      "files": {
+        "key": [
+          "Steam:2767030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2767030"
+        ]
+      }
+    },
+    "WhereWindsMeet": {
+      "name": "Where Winds Meet",
+      "url": "https://en.wikipedia.org/wiki/Where_Winds_Meet",
+      "date": "2024-01-01",
+      "dev": "Everstone Studio",
+      "files": {
+        "key": [
+          "Steam:3564740",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3564740"
+        ]
+      }
+    },
+    "RustyRabbit": {
+      "name": "Rusty Rabbit",
+      "url": "https://en.wikipedia.org/wiki/Rusty_Rabbit",
+      "date": "2025-01-01",
+      "dev": "Nitroplus",
+      "files": {
+        "key": [
+          "Steam:2530560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2530560"
+        ]
+      }
+    },
+    "FragPunk": {
+      "name": "FragPunk",
+      "url": "https://en.wikipedia.org/wiki/FragPunk",
+      "date": "2025-01-01",
+      "dev": "Bad Guitar Studio",
+      "files": {
+        "key": [
+          "Steam:2943650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2943650"
+        ]
+      }
+    },
+    "DestinyRising": {
+      "name": "Destiny: Rising",
+      "url": "https://en.wikipedia.org/wiki/Destiny:_Rising",
+      "date": "2025-01-01",
+      "dev": "NetEase Games"
+    },
+    "MarvelMysticMayhem": {
+      "name": "Marvel Mystic Mayhem",
+      "date": "2025-01-01",
+      "dev": "NetEase Games"
+    },
+    "SwordOfJusticeGlobalRelease": {
+      "name": "Sword of Justice(global release)",
+      "date": "2025-01-01",
+      "dev": "Zhurong Studio(Thunder Fire)"
+    },
+    "SeaOfRemnants": {
+      "name": "Sea of Remnants",
+      "url": "https://en.wikipedia.org/wiki/Sea_of_Remnants",
+      "date": "2027-01-01",
+      "dev": "NetEase Games",
+      "files": {
+        "key": [
+          "Steam:3633680",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3633680"
+        ]
+      }
+    },
+    "Ananta": {
+      "name": "Ananta",
+      "url": "https://en.wikipedia.org/wiki/Ananta_(video_game)",
+      "date": "2027-01-01",
+      "dev": "Naked Rain",
+      "files": {
+        "key": [
+          "Steam:4814120",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 4814120"
+        ]
+      }
+    },
+    "BloodMessage": {
+      "name": "Blood Message",
+      "url": "https://en.wikipedia.org/wiki/Blood_Message",
+      "dev": "24 Entertainment"
+    },
+    "TomAndJerryChase": {
+      "name": "Tom and Jerry: Chase",
+      "dev": "NetEase Games"
+    },
+    "ECCREDLINEProjectEXTREME": {
+      "name": "ECC: REDLINE (Project: EXTREME)",
+      "dev": "NetEase Games"
+    }
+  }
+}

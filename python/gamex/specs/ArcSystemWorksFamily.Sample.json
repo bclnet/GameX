@@ -1,0 +1,490 @@
+﻿{
+  "FinalLap": {
+    "name": "Final Lap",
+    "files": []
+  },
+  "DoubleDragon": {
+    "name": "Double Dragon",
+    "files": []
+  },
+  "ScrambleSpirits": {
+    "name": "Scramble Spirits",
+    "files": []
+  },
+  "RollingThunder": {
+    "name": "Rolling Thunder",
+    "files": []
+  },
+  "BattleOutRun": {
+    "name": "Battle Out Run",
+    "files": []
+  },
+  "Vigilante": {
+    "name": "Vigilante",
+    "files": []
+  },
+  "GhoulsNGhosts": {
+    "name": "Ghouls 'n Ghosts",
+    "files": []
+  },
+  "MichaelJacksonsMoonwalker": {
+    "name": "Michael Jackson's Moonwalker",
+    "files": []
+  },
+  "CodeNameViper": {
+    "name": "Code Name: Viper",
+    "files": []
+  },
+  "ChiyonofujiNoOicho": {
+    "name": "Chiyonofuji no Ōichō",
+    "files": []
+  },
+  "OperationWolf": {
+    "name": "Operation Wolf",
+    "files": []
+  },
+  "Pengo": {
+    "name": "Pengo",
+    "files": []
+  },
+  "SuperMonacoGP": {
+    "name": "Super Monaco GP",
+    "files": []
+  },
+  "HissatsuShigotonin": {
+    "name": "Hissatsu Shigotonin",
+    "files": []
+  },
+  "SDSengokuBushoRetsudenRekkaNoGotokuTenkaONusure": {
+    "name": "SD Sengoku Bushō Retsuden: Rekka no Gotoku Tenka o Nusure!",
+    "files": []
+  },
+  "BattleCommanderHachibushuShuraNoHeihou": {
+    "name": "Battle Commander: Hachibushu Shura no Heihou",
+    "files": []
+  },
+  "PizzaPop": {
+    "name": "Pizza Pop!",
+    "files": []
+  },
+  "KyoryuSentaiZyuranger": {
+    "name": "Kyōryū Sentai Zyuranger",
+    "files": []
+  },
+  "GreatBattleCyber": {
+    "name": "Great Battle Cyber",
+    "files": []
+  },
+  "BishoujoSenshiSailorMoon": {
+    "name": "Bishoujo Senshi Sailor Moon",
+    "files": []
+  },
+  "CyberSpin": {
+    "name": "Cyber Spin",
+    "files": []
+  },
+  "AyrtonSennasSuperMonacoGPII": {
+    "name": "Ayrton Senna's Super Monaco GP II",
+    "files": []
+  },
+  "Battletoads": {
+    "name": "Battletoads (1991)",
+    "files": []
+  },
+  "Suzuka8Hours": {
+    "name": "Suzuka 8 Hours",
+    "files": []
+  },
+  "GaiaSaver": {
+    "name": "Gaia Saver",
+    "files": []
+  },
+  "BishojoSenshiSailorMoon": {
+    "name": "Bishōjo Senshi Sailor Moon (1993)",
+    "files": []
+  },
+  "BishojoSenshiSailorMoonSJogaiRantoShuyakuSodatsusen": {
+    "name": "Bishōjo Senshi Sailor Moon S: Jōgai Rantō!? Shuyaku Sōdatsusen",
+    "files": []
+  },
+  "Exector": {
+    "name": "Exector",
+    "files": []
+  },
+  "WizardsHarmony": {
+    "name": "Wizard's Harmony",
+    "files": []
+  },
+  "WizardsHarmony2": {
+    "name": "Wizard's Harmony 2",
+    "files": []
+  },
+  "GuiltyGear": {
+    "name": "Guilty Gear",
+    "files": []
+  },
+  "WizardsHarmonyR": {
+    "name": "Wizard's Harmony R",
+    "files": []
+  },
+  "Prismaticallization": {
+    "name": "Prismaticallization",
+    "files": []
+  },
+  "TanakaTorahikoNoUruToraryuuShogi": {
+    "name": "Tanaka Torahiko no Uru Toraryuu Shogi",
+    "files": []
+  },
+  "GuiltyGearX": {
+    "name": "Guilty Gear X",
+    "files": []
+  },
+  "GrapplerBakiBakiSaikyoRetsuden": {
+    "name": "Grappler Baki: Baki Saikyo Retsuden",
+    "files": []
+  },
+  "GuiltyGearXPlus": {
+    "name": "Guilty Gear X Plus",
+    "files": []
+  },
+  "DigitalHolmes": {
+    "name": "Digital Holmes",
+    "files": []
+  },
+  "GuiltyGearX2": {
+    "name": "Guilty Gear X2",
+    "files": []
+  },
+  "GuiltyGearXVer15": {
+    "name": "Guilty Gear X Ver.1.5",
+    "files": []
+  },
+  "GuiltyGearX2Reload": {
+    "name": "Guilty Gear X2#Reload",
+    "files": []
+  },
+  "GuiltyGearIsuka": {
+    "name": "Guilty Gear Isuka",
+    "files": []
+  },
+  "DragonBallZSupersonicWarriors": {
+    "name": "Dragon Ball Z: Supersonic Warriors",
+    "files": []
+  },
+  "FistOfTheNorthStar": {
+    "name": "Fist of the North Star (2005)",
+    "files": []
+  },
+  "DragonBallZSupersonicWarriors2": {
+    "name": "Dragon Ball Z: Supersonic Warriors 2",
+    "files": []
+  },
+  "GuiltyGearXXSlash": {
+    "name": "Guilty Gear XX Slash",
+    "files": []
+  },
+  "GuiltyGearXXAccentCore": {
+    "name": "Guilty Gear XX Accent Core",
+    "files": []
+  },
+  "GuiltyGear2Overture": {
+    "name": "Guilty Gear 2: Overture",
+    "files": []
+  },
+  "BattleFantasia": {
+    "name": "Battle Fantasia",
+    "files": []
+  },
+  "HoshigamiRemix": {
+    "name": "Hoshigami Remix",
+    "files": []
+  },
+  "GuiltyGearXXAccentCorePlus": {
+    "name": "Guilty Gear XX Accent Core Plus",
+    "files": []
+  },
+  "BlazblueCalamityTrigger": {
+    "name": "BlazBlue: Calamity Trigger",
+    "files": []
+  },
+  "SengokuBasaraX": {
+    "name": "Sengoku Basara X",
+    "files": []
+  },
+  "SuperDodgeballBrawlers": {
+    "name": "Super Dodgeball Brawlers",
+    "files": []
+  },
+  "TanteiJingujiSaburoDS": {
+    "name": "Tantei Jinguji Saburo DS",
+    "files": []
+  },
+  "PetitCopter": {
+    "name": "Petit Copter",
+    "files": []
+  },
+  "FamilyTableTennis": {
+    "name": "Family Table Tennis",
+    "files": []
+  },
+  "DivaGirlsPrincessOnIce": {
+    "name": "Diva Girls: Princess on Ice",
+    "files": []
+  },
+  "FamilyGlideHockey": {
+    "name": "Family Glide Hockey",
+    "files": []
+  },
+  "FamilyPirateParty": {
+    "name": "Family Pirate Party",
+    "files": []
+  },
+  "FamilyMiniGolf": {
+    "name": "Family Mini Golf",
+    "files": []
+  },
+  "FamilySlotCarRacing": {
+    "name": "Family Slot Car Racing",
+    "files": []
+  },
+  "FamilyCardGames": {
+    "name": "Family Card Games",
+    "files": []
+  },
+  "FamilyGrandTennis": {
+    "name": "Family Grand Tennis",
+    "files": []
+  },
+  "BlazblueContinuumShift": {
+    "name": "BlazBlue: Continuum Shift",
+    "files": []
+  },
+  "AnimalPuzzleAdventure": {
+    "name": "Animal Puzzle Adventure",
+    "files": []
+  },
+  "JazzyBilliards": {
+    "name": "Jazzy Billiards",
+    "files": []
+  },
+  "Othello": {
+    "name": "Othello",
+    "files": []
+  },
+  "BlazblueContinuumShiftII": {
+    "name": "BlazBlue: Continuum Shift II",
+    "files": []
+  },
+  "BlayzblooSuperMeleeBrawlersBattleRoyale": {
+    "name": "BlayzBloo: Super Melee Brawlers Battle Royale",
+    "files": []
+  },
+  "ProJumperGuiltyGearTangent": {
+    "name": "Pro Jumper! Guilty Gear Tangent!?",
+    "files": []
+  },
+  "HardCorpsUprising": {
+    "name": "Hard Corps: Uprising",
+    "files": []
+  },
+  "NurarihyonNoMagoHyakkiRyouranTaisen": {
+    "name": "Nurarihyon no Mago: Hyakki Ryouran Taisen",
+    "files": []
+  },
+  "BlazblueChronophantasma": {
+    "name": "BlazBlue: Chronophantasma",
+    "files": []
+  },
+  "GuiltyGearXXAccentCorePlusR": {
+    "name": "Guilty Gear XX Accent Core Plus R",
+    "files": []
+  },
+  "BlazblueContinuumShiftExtend": {
+    "name": "BlazBlue: Continuum Shift Extend",
+    "files": []
+  },
+  "Persona4Arena": {
+    "name": "Persona 4 Arena",
+    "files": []
+  },
+  "KyukoshaNoShojo": {
+    "name": "Kyūkōsha no Shōjo",
+    "files": []
+  },
+  "PhiBrainKizunaNoPuzzle": {
+    "name": "Phi Brain: Kizuna no Puzzle",
+    "files": []
+  },
+  "Persona4ArenaUltimax": {
+    "name": "Persona 4 Arena Ultimax",
+    "files": []
+  },
+  "XblazeCodeEmbryo": {
+    "name": "Xblaze Code: Embryo",
+    "files": []
+  },
+  "MagicalBeat": {
+    "name": "Magical Beat",
+    "files": []
+  },
+  "DamascusGearOperationTokyo": {
+    "name": "Damascus Gear: Operation Tokyo",
+    "files": []
+  },
+  "GuiltyGearXrdSIGN": {
+    "name": "Guilty Gear Xrd -SIGN",
+    "files": []
+  },
+  "BlazblueChronophantasmaExtend": {
+    "name": "BlazBlue: Chronophantasma Extend",
+    "files": []
+  },
+  "ConveniDream": {
+    "name": "Conveni Dream",
+    "files": []
+  },
+  "FantasyHeroUnsignedLegacy": {
+    "name": "Fantasy Hero: Unsigned Legacy",
+    "files": []
+  },
+  "SliceIt": {
+    "name": "Slice It!",
+    "files": []
+  },
+  "DowntownNekketsuKoushinkyokuSoreyukeDaiundoukaiAllStarSpecial": {
+    "name": "Downtown Nekketsu Koushinkyoku: Soreyuke Daiundoukai All-Star Special",
+    "files": []
+  },
+  "FamilyTennisSP": {
+    "name": "Family Tennis SP",
+    "files": []
+  },
+  "BlazblueCentralFiction": {
+    "name": "BlazBlue: Central Fiction",
+    "files": []
+  },
+  "XblazeLostMemories": {
+    "name": "Xblaze Lost: Memories",
+    "files": []
+  },
+  "DragonBallZExtremeButoden": {
+    "name": "Dragon Ball Z: Extreme Butōden",
+    "files": []
+  },
+  "GuiltyGearXrdRevelator": {
+    "name": "Guilty Gear Xrd -REVELATOR",
+    "files": []
+  },
+  "ChaseColdCaseInvestigationsDistantMemories": {
+    "name": "Chase: Cold Case Investigations - Distant Memories",
+    "files": []
+  },
+  "InfernoClimber": {
+    "name": "Inferno Climber",
+    "files": []
+  },
+  "OnePieceGreatPirateColosseum": {
+    "name": "One Piece: Great Pirate Colosseum",
+    "files": []
+  },
+  "RiverCityMeleeBattleRoyaleSP": {
+    "name": "River City Melee: Battle Royale SP",
+    "files": []
+  },
+  "DoubleDragonIV": {
+    "name": "Double Dragon IV",
+    "files": []
+  },
+  "SimpleMahjongOnline": {
+    "name": "Simple Mahjong Online",
+    "files": []
+  },
+  "BirthdaysTheBeginning": {
+    "name": "Birthdays the Beginning",
+    "files": []
+  },
+  "JakeHunterDetectiveStoryGhostOfTheDusk": {
+    "name": "Jake Hunter Detective Story: Ghost of the Dusk",
+    "files": []
+  },
+  "Shephy": {
+    "name": "Shephy",
+    "files": []
+  },
+  "DragonBallFighterz": {
+    "name": "Dragon Ball FighterZ",
+    "files": []
+  },
+  "HappyBirthdays": {
+    "name": "Happy Birthdays",
+    "files": []
+  },
+  "BlazblueCrossTagBattle": {
+    "name": "BlazBlue: Cross Tag Battle",
+    "files": []
+  },
+  "WizardsSymphony": {
+    "name": "Wizard's Symphony",
+    "files": []
+  },
+  "RiverCityMeleeMach": {
+    "name": "River City Melee Mach",
+    "files": []
+  },
+  "StayCoolKobayashiSanARiverCityRansomStory": {
+    "name": "Stay Cool, Kobayashi-San!: A River City Ransom Story",
+    "files": []
+  },
+  "CodeShifter": {
+    "name": "Code Shifter",
+    "files": []
+  },
+  "GranblueFantasyVersus": {
+    "name": "Granblue Fantasy Versus",
+    "files": []
+  },
+  "GuiltyGearStrive": {
+    "name": "Guilty Gear Strive",
+    "files": []
+  },
+  "DNFDuel": {
+    "name": "DNF Duel",
+    "files": []
+  },
+  "GranblueFantasyVersusRising": {
+    "name": "Granblue Fantasy Versus: Rising",
+    "files": []
+  },
+  "AnotherCodeRecollection": {
+    "name": "Another Code: Recollection",
+    "files": []
+  },
+  "UmamusumePrettyDerbyPartyDash": {
+    "name": "Umamusume: Pretty Derby - Party Dash",
+    "files": []
+  },
+  "DearMeIWas": {
+    "name": "Dear me, I was",
+    "files": []
+  },
+  "Goritaire": {
+    "name": "Goritaire",
+    "files": []
+  },
+  "DamonAndBaby": {
+    "name": "Damon and Baby",
+    "files": []
+  },
+  "MarvelTokonFightingSouls": {
+    "name": "Marvel Tōkon: Fighting Souls",
+    "files": []
+  },
+  "Donutal": {
+    "name": "Donutal",
+    "files": []
+  },
+  "RiverCitySurvivorsDowntownOfTheDead": {
+    "name": "River City Survivors: Downtown of the Dead",
+    "files": []
+  }
+}

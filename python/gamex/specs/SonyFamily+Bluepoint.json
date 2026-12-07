@@ -1,0 +1,66 @@
+﻿{
+  "id": "Sony+Bluepoint",
+  "name": "Bluepoint Games",
+  "studio": "Bluepoint Games",
+  "description": "Bluepoint Games remasters and remakes from the Wikipedia developed list. The support table is not listed. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2006",
+      "event": "Founded by Andy O'Neil and Marco Thrush"
+    },
+    {
+      "date": "2021-09-30",
+      "event": "Sony Interactive Entertainment acquires Bluepoint Games. The sale is accepted. The games stay Sony+Bluepoint"
+    },
+    {
+      "date": "2026-02-19",
+      "event": "Sony announces it will shut Bluepoint Games down in March 2026. The games stay Sony+Bluepoint"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Bluepoint_Games",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Sony.BluepointArchive, GameX.Sony"
+    },
+    "BlastFactor": {
+      "name": "Blast Factor",
+      "url": "https://en.wikipedia.org/wiki/Blast_Factor",
+      "date": "2006-01-01"
+    },
+    "GoW:C": {
+      "name": "God of War Collection",
+      "url": "https://en.wikipedia.org/wiki/God_of_War_video_game_collections#God_of_War_Collection",
+      "date": "2009-01-01"
+    },
+    "Ico:C": {
+      "name": "The Ico & Shadow of the Colossus Collection",
+      "url": "https://en.wikipedia.org/wiki/The_Ico_%26_Shadow_of_the_Colossus_Collection",
+      "date": "2011-01-01"
+    },
+    "MGS:HD": {
+      "name": "Metal Gear Solid HD Collection",
+      "url": "https://en.wikipedia.org/wiki/Metal_Gear_Solid_HD_Collection",
+      "date": "2011-01-01"
+    },
+    "UC:NDC": {
+      "name": "Uncharted: The Nathan Drake Collection",
+      "url": "https://en.wikipedia.org/wiki/Uncharted:_The_Nathan_Drake_Collection",
+      "date": "2015-01-01"
+    },
+    "GR:R": {
+      "name": "Gravity Rush Remastered",
+      "url": "https://en.wikipedia.org/wiki/Gravity_Rush#Gravity_Rush_Remastered",
+      "date": "2015-01-01"
+    },
+    "SotC": {
+      "name": "Shadow of the Colossus",
+      "url": "https://en.wikipedia.org/wiki/Shadow_of_the_Colossus_(2018_video_game)",
+      "date": "2018-01-01"
+    },
+    "DeS": {
+      "name": "Demon's Souls",
+      "url": "https://en.wikipedia.org/wiki/Demon's_Souls_(2020_video_game)",
+      "date": "2020-01-01"
+    }
+  }
+}

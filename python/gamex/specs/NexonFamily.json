@@ -1,0 +1,598 @@
+﻿{
+  "id": "Nexon",
+  "name": "Nexon",
+  "studio": "Nexon",
+  "description": "Nexon games developed or published by Nexon. No archive extension is set and no reader exists yet.",
+  "history": [
+    {"date": "1994-12-26", "event": "Established in Seoul by Kim Jung-ju"},
+    {"date": "2005-01-01", "event": "Headquarters move to Tokyo. NXC is the largest shareholder. The move is not a sale, so the id stays Nexon"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Nexon",
+  "samples": [
+    "NexonFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Nexon.NexonArchive, GameX.Nexon"
+    },
+    "NexusTheKingdomOfTheWinds": {
+      "name": "Nexus: The Kingdom of the Winds",
+      "url": "https://en.wikipedia.org/wiki/Nexus:_The_Kingdom_of_the_Winds",
+      "date": "1996-01-01",
+      "dev": "Nexon"
+    },
+    "Elancia": {
+      "name": "Elancia",
+      "date": "1999-01-01",
+      "dev": "Nexon"
+    },
+    "DarkAges": {
+      "name": "Dark Ages",
+      "url": "https://en.wikipedia.org/wiki/Dark_Ages_(1999_video_game)",
+      "date": "1999-01-01",
+      "dev": "Nexon",
+      "files": {
+        "key": [
+          "Steam:358440",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 358440"
+        ]
+      }
+    },
+    "Asgard": {
+      "name": "Asgard",
+      "date": "2001-01-01",
+      "dev": "Nexon"
+    },
+    "CrazyArcade": {
+      "name": "Crazy Arcade",
+      "url": "https://en.wikipedia.org/wiki/Crazy_Arcade",
+      "date": "2001-01-01",
+      "dev": "Nexon"
+    },
+    "MapleStory": {
+      "name": "MapleStory",
+      "url": "https://en.wikipedia.org/wiki/MapleStory",
+      "date": "2003-01-01",
+      "dev": "Wizet",
+      "files": {
+        "key": [
+          "Steam:216150",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 216150"
+        ]
+      }
+    },
+    "TalesWeaver": {
+      "name": "TalesWeaver",
+      "url": "https://en.wikipedia.org/wiki/TalesWeaver",
+      "date": "2003-01-01",
+      "dev": "Softmax"
+    },
+    "CrazyracingKartrider": {
+      "name": "Crazyracing Kartrider",
+      "url": "https://en.wikipedia.org/wiki/Crazyracing_Kartrider",
+      "date": "2004-01-01",
+      "dev": "Nexon"
+    },
+    "Mabinogi": {
+      "name": "Mabinogi",
+      "url": "https://en.wikipedia.org/wiki/Mabinogi_(video_game)",
+      "date": "2004-01-01",
+      "dev": "Devcat",
+      "files": {
+        "key": [
+          "Steam:212200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 212200"
+        ]
+      }
+    },
+    "SuddenAttack": {
+      "name": "Sudden Attack",
+      "url": "https://en.wikipedia.org/wiki/Sudden_Attack",
+      "date": "2005-01-01",
+      "dev": "Nexon GT",
+      "files": {
+        "key": [
+          "Steam:212260",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 212260"
+        ]
+      }
+    },
+    "DungeonFighterOnline": {
+      "name": "Dungeon Fighter Online",
+      "url": "https://en.wikipedia.org/wiki/Dungeon_Fighter_Online",
+      "date": "2005-01-01",
+      "dev": "Neople"
+    },
+    "Elsword": {
+      "name": "Elsword",
+      "url": "https://en.wikipedia.org/wiki/Elsword",
+      "date": "2007-01-01",
+      "dev": "KOG Studios",
+      "files": {
+        "key": [
+          "Steam:237310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 237310"
+        ]
+      }
+    },
+    "CounterStrikeOnline": {
+      "name": "Counter-Strike Online",
+      "url": "https://en.wikipedia.org/wiki/Counter-Strike_Online",
+      "date": "2008-01-01",
+      "dev": "Nexon, Valve"
+    },
+    "CombatArms": {
+      "name": "Combat Arms",
+      "url": "https://en.wikipedia.org/wiki/Combat_Arms",
+      "date": "2008-01-01",
+      "dev": "Nexon",
+      "files": {
+        "key": [
+          "Steam:212180",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 212180"
+        ]
+      }
+    },
+    "CrazyShootingBubbleFighter": {
+      "name": "Crazy Shooting Bubble Fighter",
+      "date": "2009-01-01",
+      "dev": "Nexon"
+    },
+    "Vindictus": {
+      "name": "Vindictus",
+      "url": "https://en.wikipedia.org/wiki/Vindictus",
+      "date": "2010-01-01",
+      "dev": "Devcat",
+      "files": {
+        "key": [
+          "Steam:212160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 212160"
+        ]
+      }
+    },
+    "DragonNest": {
+      "name": "Dragon Nest",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Nest",
+      "date": "2010-01-01",
+      "dev": "Eyedentity Games",
+      "files": {
+        "key": [
+          "Steam:11610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 11610"
+        ]
+      }
+    },
+    "Cyphers": {
+      "name": "Cyphers",
+      "date": "2011-01-01",
+      "dev": "Neople"
+    },
+    "FIFAOnline3": {
+      "name": "FIFA Online 3",
+      "url": "https://en.wikipedia.org/wiki/FIFA_Online_3",
+      "date": "2012-01-01",
+      "dev": "Electronic Arts"
+    },
+    "ArcheAge": {
+      "name": "ArcheAge",
+      "url": "https://en.wikipedia.org/wiki/ArcheAge",
+      "date": "2013-01-01",
+      "dev": "XL Games",
+      "files": {
+        "key": [
+          "Steam:304030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 304030"
+        ]
+      }
+    },
+    "CounterStrikeOnline2": {
+      "name": "Counter-Strike Online 2",
+      "url": "https://en.wikipedia.org/wiki/Counter-Strike_Online_2",
+      "date": "2013-01-01",
+      "dev": "Nexon, Valve"
+    },
+    "FreeStyle2": {
+      "name": "FreeStyle 2",
+      "date": "2014-01-01",
+      "dev": "JOYCITY"
+    },
+    "Closers": {
+      "name": "Closers",
+      "url": "https://en.wikipedia.org/wiki/Closers_(video_game)",
+      "date": "2014-01-01",
+      "dev": "Naddic Games",
+      "files": {
+        "key": [
+          "Steam:215830",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 215830"
+        ]
+      }
+    },
+    "MonsterSquad": {
+      "name": "Monster Squad",
+      "date": "2014-01-01",
+      "dev": "Nexon GT, Timecast"
+    },
+    "DomiNations": {
+      "name": "DomiNations",
+      "url": "https://en.wikipedia.org/wiki/DomiNations",
+      "date": "2015-01-01",
+      "dev": "Nexon, Big Huge Games"
+    },
+    "MapleStory2": {
+      "name": "MapleStory 2",
+      "url": "https://en.wikipedia.org/wiki/MapleStory_2",
+      "date": "2015-01-01",
+      "dev": "NSquare",
+      "files": {
+        "key": [
+          "Steam:560380",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 560380"
+        ]
+      }
+    },
+    "TreeOfSavior": {
+      "name": "Tree of Savior",
+      "url": "https://en.wikipedia.org/wiki/Tree_of_Savior",
+      "date": "2016-01-01",
+      "dev": "IMC Games"
+    },
+    "SuddenAttack2": {
+      "name": "Sudden Attack 2",
+      "url": "https://en.wikipedia.org/wiki/Sudden_Attack_2",
+      "date": "2016-01-01",
+      "dev": "Nexon GT"
+    },
+    "TitanfallOnline": {
+      "name": "Titanfall Online",
+      "url": "https://en.wikipedia.org/wiki/Titanfall_Online",
+      "date": "2016-01-01",
+      "dev": "Nexon"
+    },
+    "GhostInTheShellStandAloneComplexFirstAssaultOnline": {
+      "name": "Ghost in the Shell: Stand Alone Complex – First Assault Online",
+      "url": "https://en.wikipedia.org/wiki/Ghost_in_the_Shell:_Stand_Alone_Complex_%E2%80%93_First_Assault_Online",
+      "date": "2016-01-01",
+      "dev": "Neople",
+      "files": {
+        "key": [
+          "Steam:369200",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 369200"
+        ]
+      }
+    },
+    "DynastyWarriorsUnleashed": {
+      "name": "Dynasty Warriors: Unleashed",
+      "url": "https://en.wikipedia.org/wiki/Dynasty_Warriors:_Unleashed",
+      "date": "2017-01-01",
+      "dev": "XPEC Entertainment"
+    },
+    "DarkAvenger3": {
+      "name": "Dark Avenger 3",
+      "date": "2017-01-01",
+      "dev": "Boolean Games"
+    },
+    "LawBreakers": {
+      "name": "LawBreakers",
+      "url": "https://en.wikipedia.org/wiki/LawBreakers",
+      "date": "2017-01-01",
+      "dev": "Boss Key Productions",
+      "files": {
+        "key": [
+          "Steam:350280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 350280"
+        ]
+      }
+    },
+    "AllianceVsEmpire": {
+      "name": "Alliance vs Empire",
+      "date": "2017-01-01",
+      "dev": "Nexon RED"
+    },
+    "DarknessRises": {
+      "name": "Darkness Rises",
+      "date": "2018-01-01",
+      "dev": "Nexon"
+    },
+    "DurangoWildLands": {
+      "name": "Durango: Wild Lands",
+      "date": "2018-01-01",
+      "dev": "Nexon, What! Studio"
+    },
+    "FIFAOnline4": {
+      "name": "FIFA Online 4",
+      "url": "https://en.wikipedia.org/wiki/FIFA_Online_4",
+      "date": "2018-01-01",
+      "dev": "EA Spearhead"
+    },
+    "MapleStoryM": {
+      "name": "MapleStory M",
+      "url": "https://en.wikipedia.org/wiki/MapleStory#MapleStory_M",
+      "date": "2018-01-01",
+      "dev": "Nexon",
+      "files": {
+        "key": [
+          "Steam:3969080",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3969080"
+        ]
+      }
+    },
+    "KurtzPel": {
+      "name": "KurtzPel",
+      "url": "https://en.wikipedia.org/wiki/KurtzPel",
+      "date": "2019-01-01",
+      "dev": "KOG Studios",
+      "files": {
+        "key": [
+          "Steam:844870",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 844870"
+        ]
+      }
+    },
+    "GodzillaDefenseForce": {
+      "name": "Godzilla Defense Force",
+      "date": "2019-01-01",
+      "dev": "Neople, Studio 42"
+    },
+    "CrazyArcadeBnBM": {
+      "name": "Crazy Arcade BnB M",
+      "url": "https://en.wikipedia.org/wiki/Crazy_Arcade#Mobile_Crazy_Arcade(M)",
+      "date": "2019-01-01",
+      "dev": "Nexon"
+    },
+    "KartRiderRushPlus": {
+      "name": "KartRider Rush+",
+      "url": "https://en.wikipedia.org/wiki/Crazyracing_Kartrider",
+      "date": "2020-01-01",
+      "dev": "Nexon"
+    },
+    "V4": {
+      "name": "V4",
+      "date": "2020-01-01",
+      "dev": "NAT Games"
+    },
+    "TheKingdomOfTheWindsYeon": {
+      "name": "The Kingdom of the Winds: Yeon",
+      "date": "2020-01-01",
+      "dev": "Nexon Korea"
+    },
+    "FIFAMobile": {
+      "name": "FIFA Mobile",
+      "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_Mobile",
+      "date": "2020-01-01",
+      "dev": "EA Mobile"
+    },
+    "BlueArchive": {
+      "name": "Blue Archive",
+      "url": "https://en.wikipedia.org/wiki/Blue_Archive",
+      "date": "2021-01-01",
+      "dev": "IO Division; MX Studio",
+      "files": {
+        "key": [
+          "Steam:3557620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3557620"
+        ]
+      }
+    },
+    "KonoSubaFantasticDays": {
+      "name": "KonoSuba: Fantastic Days",
+      "url": "https://en.wikipedia.org/wiki/KonoSuba",
+      "date": "2021-01-01",
+      "dev": "Sumzap"
+    },
+    "DungeonAndFighterMobile": {
+      "name": "Dungeon & Fighter Mobile",
+      "url": "https://en.wikipedia.org/wiki/Dungeon_%26_Fighter#Dungeon_%26_Fighter_Mobile",
+      "date": "2022-01-01",
+      "dev": "Neople"
+    },
+    "DNFDuel": {
+      "name": "DNF Duel",
+      "url": "https://en.wikipedia.org/wiki/DNF_Duel",
+      "date": "2022-01-01",
+      "dev": "Arc System Works, Eighting, Neople",
+      "files": {
+        "key": [
+          "Steam:1216060",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1216060"
+        ]
+      }
+    },
+    "ArgentTwilightSecretsOfTheDarkOrbs": {
+      "name": "Argent Twilight: Secrets Of The Dark Orbs",
+      "date": "2022-01-01"
+    },
+    "TalesWeaverSecondRun": {
+      "name": "TalesWeaver: Second Run",
+      "url": "https://en.wikipedia.org/wiki/TalesWeaver",
+      "date": "2022-01-01"
+    },
+    "MapleStoryWorlds": {
+      "name": "MapleStory Worlds",
+      "date": "2022-01-01",
+      "dev": "Nexon"
+    },
+    "KartRiderDrift": {
+      "name": "KartRider: Drift",
+      "url": "https://en.wikipedia.org/wiki/KartRider:_Drift",
+      "date": "2023-01-01",
+      "dev": "Nitro Studios",
+      "files": {
+        "key": [
+          "Steam:1184140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1184140"
+        ]
+      }
+    },
+    "DaveTheDiver": {
+      "name": "Dave the Diver",
+      "url": "https://en.wikipedia.org/wiki/Dave_the_Diver",
+      "date": "2023-01-01",
+      "dev": "Mintrocket",
+      "files": {
+        "key": [
+          "Steam:1868140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1868140"
+        ]
+      }
+    },
+    "Warhaven": {
+      "name": "Warhaven",
+      "date": "2023-01-01",
+      "dev": "Nexon",
+      "files": {
+        "key": [
+          "Steam:2107670",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2107670"
+        ]
+      }
+    },
+    "EASportsFCMobile": {
+      "name": "EA Sports FC Mobile",
+      "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_Mobile",
+      "date": "2023-01-01",
+      "dev": "EA Mobile"
+    },
+    "EASportsFCOnline": {
+      "name": "EA Sports FC Online",
+      "url": "https://en.wikipedia.org/wiki/EA_Sports_FC_Online",
+      "date": "2023-01-01",
+      "dev": "EA Spearhead"
+    },
+    "TheFinals": {
+      "name": "The Finals",
+      "url": "https://en.wikipedia.org/wiki/The_Finals",
+      "date": "2023-01-01",
+      "dev": "Embark Studios",
+      "files": {
+        "key": [
+          "Steam:2073850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2073850"
+        ]
+      }
+    },
+    "DynastyWarriorsM": {
+      "name": "Dynasty Warriors M",
+      "date": "2023-01-01",
+      "dev": "Neobards Entertainment"
+    },
+    "VeiledExperts": {
+      "name": "Veiled Experts",
+      "date": "2023-01-01",
+      "dev": "Nexon",
+      "files": {
+        "key": [
+          "Steam:1934780",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1934780"
+        ]
+      }
+    },
+    "TheFirstDescendant": {
+      "name": "The First Descendant",
+      "url": "https://en.wikipedia.org/wiki/The_First_Descendant",
+      "date": "2024-01-01",
+      "dev": "Nexon",
+      "files": {
+        "key": [
+          "Steam:2074920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2074920"
+        ]
+      }
+    },
+    "TheFirstBerserkerKhazan": {
+      "name": "The First Berserker: Khazan",
+      "url": "https://en.wikipedia.org/wiki/The_First_Berserker:_Khazan",
+      "date": "2025-01-01",
+      "dev": "Neople",
+      "files": {
+        "key": [
+          "Steam:2680010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2680010"
+        ]
+      }
+    },
+    "ARCRaiders": {
+      "name": "ARC Raiders",
+      "url": "https://en.wikipedia.org/wiki/ARC_Raiders",
+      "date": "2025-01-01",
+      "dev": "Embark Studios",
+      "files": {
+        "key": [
+          "Steam:1808500",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1808500"
+        ]
+      }
+    },
+    "SuddenAttackZeroPoint": {
+      "name": "Sudden Attack: Zero Point",
+      "date": "2026-01-01",
+      "dev": "Nexon",
+      "files": {
+        "key": [
+          "Steam:3576070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3576070"
+        ]
+      }
+    },
+    "NakwonLastParadise": {
+      "name": "Nakwon: Last Paradise",
+      "dev": "Mintrocket",
+      "files": {
+        "key": [
+          "Steam:2582960",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2582960"
+        ]
+      }
+    },
+    "Wakerunners": {
+      "name": "Wakerunners",
+      "dev": "Mintrocket",
+      "files": {
+        "key": [
+          "Steam:2616910",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2616910"
+        ]
+      }
+    },
+    "MabinogiMobile": {
+      "name": "Mabinogi Mobile",
+      "dev": "Devcat"
+    },
+    "Overkill": {
+      "name": "Overkill",
+      "dev": "Neople"
+    },
+    "MapleStoryN": {
+      "name": "MapleStory N"
+    },
+    "VindictusDefyingFate": {
+      "name": "Vindictus: Defying Fate",
+      "files": {
+        "key": [
+          "Steam:2814860",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2814860"
+        ]
+      }
+    },
+    "Fareidolia": {
+      "name": "Fareidolia",
+      "url": "https://en.wikipedia.org/wiki/Fareidolia",
+      "dev": "IO Division; RX Studio"
+    },
+    "AzurPromilia": {
+      "name": "Azur Promilia",
+      "url": "https://en.wikipedia.org/wiki/Azur_Promilia",
+      "dev": "Shanghai Manjuu"
+    },
+    "EmbersOfTheUncrowned": {
+      "name": "Embers of the Uncrowned",
+      "dev": "Nexon",
+      "files": {
+        "key": [
+          "Steam:3767660",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3767660"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+﻿{
+  "id": "Indie+YachtClub",
+  "name": "Yacht Club Games",
+  "studio": "Yacht Club Games",
+  "description": "Yacht Club Games games. Fewer than 20 developed games, so the studio stays Indie+YachtClub. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "",
+      "event": "Independent. The games stay Indie+YachtClub"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Yacht_Club_Games",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Indie.IndieArchive, GameX.Indie"
+    },
+    "SK": {
+      "name": "Shovel Knight",
+      "url": "https://en.wikipedia.org/wiki/Shovel_Knight",
+      "date": "2014-01-01",
+      "dev": "Yacht Club Games"
+    },
+    "SKPD": {
+      "name": "Shovel Knight Pocket Dungeon",
+      "url": "https://en.wikipedia.org/wiki/Shovel_Knight_Pocket_Dungeon",
+      "date": "2021-01-01",
+      "dev": "Yacht Club Games",
+      "files": {
+        "key": [
+          "Steam:1184760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1184760"
+        ]
+      }
+    },
+    "SKD": {
+      "name": "Shovel Knight Dig",
+      "url": "https://en.wikipedia.org/wiki/Shovel_Knight_Dig",
+      "date": "2022-01-01",
+      "dev": "Yacht Club Games",
+      "files": {
+        "key": [
+          "Steam:1416050",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1416050"
+        ]
+      }
+    },
+    "MH": {
+      "name": "Mina the Hollower",
+      "url": "https://en.wikipedia.org/wiki/Mina_the_Hollower",
+      "date": "2026-01-01",
+      "dev": "Yacht Club Games",
+      "files": {
+        "key": [
+          "Steam:1875580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1875580",
+          "Gog:1413488655",
+          "WinReg:GOG.com/Games/1413488655"
+        ]
+      }
+    },
+    "SK:SHD": {
+      "name": "Shovel Knight: Shovel of Hope DX",
+      "url": "https://en.wikipedia.org/wiki/Yacht_Club_Games",
+      "dev": "Yacht Club Games"
+    }
+  }
+}

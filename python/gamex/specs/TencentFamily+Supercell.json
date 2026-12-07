@@ -1,0 +1,118 @@
+﻿{
+  "id": "Tencent+Supercell",
+  "name": "Supercell",
+  "studio": "Supercell",
+  "description": "Supercell games from the Wikipedia developed list. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2010-05-14",
+      "event": "Founded by Ilkka Paananen and Mikko Kodisoja"
+    },
+    {
+      "date": "2016-06",
+      "event": "Halti, majority-backed by Tencent, acquires 81.4 percent. The sale is accepted. The games stay Tencent+Supercell"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Tencent.SupercellArchive, GameX.Tencent"
+    },
+    "Gunshine": {
+      "name": "Gunshine.net (later Zombies Online)",
+      "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+      "date": "2011-01-01"
+    },
+    "PvO": {
+      "name": "Pets vs Orcs",
+      "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+      "date": "2012-01-01"
+    },
+    "BB": {
+      "name": "Battle Buddies",
+      "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+      "date": "2012-01-01"
+    },
+    "HD": {
+      "name": "Hay Day",
+      "url": "https://en.wikipedia.org/wiki/Hay_Day",
+      "date": "2012-01-01"
+    },
+    "CoC": {
+      "name": "Clash of Clans",
+      "url": "https://en.wikipedia.org/wiki/Clash_of_Clans",
+      "date": "2012-01-01"
+    },
+    "BoomBeach": {
+      "name": "Boom Beach",
+      "url": "https://en.wikipedia.org/wiki/Boom_Beach",
+      "date": "2014-01-01"
+    },
+    "SP": {
+      "name": "Spooky Pop",
+      "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+      "date": "2014-01-01"
+    },
+    "SmashLand": {
+      "name": "Smash Land",
+      "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+      "date": "2015-01-01"
+    },
+    "CR": {
+      "name": "Clash Royale",
+      "url": "https://en.wikipedia.org/wiki/Clash_Royale",
+      "date": "2016-01-01"
+    },
+    "BS": {
+      "name": "Brawl Stars",
+      "url": "https://en.wikipedia.org/wiki/Brawl_Stars",
+      "date": "2018-01-01"
+    },
+    "RW": {
+      "name": "Rush Wars",
+      "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+      "date": "2019-01-01"
+    },
+    "HDP": {
+      "name": "Hay Day Pop",
+      "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+      "date": "2020-01-01"
+    },
+    "CQ": {
+      "name": "Clash Quest",
+      "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+      "date": "2021-01-01"
+    },
+    "CM": {
+      "name": "Clash Mini",
+      "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+      "date": "2021-01-01"
+    },
+    "Everdale": {
+      "name": "Everdale",
+      "url": "https://en.wikipedia.org/wiki/Everdale",
+      "date": "2021-01-01"
+    },
+    "BBF": {
+      "name": "Boom Beach: Frontlines",
+      "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+      "date": "2022-01-01",
+      "dev": "Space Ape Games"
+    },
+    "FR": {
+      "name": "Flood Rush",
+      "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+      "date": "2023-01-01"
+    },
+    "SB": {
+      "name": "Squad Busters",
+      "url": "https://en.wikipedia.org/wiki/Squad_Busters",
+      "date": "2024-01-01"
+    },
+    "Moco": {
+      "name": "mo.co",
+      "url": "https://en.wikipedia.org/wiki/Supercell_(company)",
+      "date": "2025-01-01"
+    }
+  }
+}

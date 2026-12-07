@@ -1,0 +1,466 @@
+﻿{
+  "GA:LL": {
+    "name": "Goferwinkel's Adventures: The Lavender Land",
+    "files": []
+  },
+  "WJ:BBS": {
+    "name": "Wallobee Jack: The Bingi Burra Stone",
+    "files": []
+  },
+  "WJ:LL": {
+    "name": "Wallobee Jack: The Lost Lionardo",
+    "files": []
+  },
+  "WJ:SS": {
+    "name": "Wallobee Jack: Secret of the Sphinx",
+    "files": []
+  },
+  "WJ:TSA": {
+    "name": "Wallobee Jack: The Thai Sun Adventure",
+    "files": []
+  },
+  "TM:SWJ": {
+    "name": "The Temple of Monakumba: Starring Wallobee Jack",
+    "files": []
+  },
+  "MM": {
+    "name": "Mighty Machines",
+    "files": []
+  },
+  "JD": {
+    "name": "Jersey Devil",
+    "files": []
+  },
+  "BB:LT": {
+    "name": "Bugs Bunny: Lost in Time",
+    "files": []
+  },
+  "Grinch": {
+    "name": "The Grinch",
+    "files": []
+  },
+  "BBT:TB": {
+    "name": "Bugs Bunny & Taz: Time Busters",
+    "files": []
+  },
+  "SR": {
+    "name": "Smurf Racer!",
+    "files": []
+  },
+  "MIST": {
+    "name": "Monsters, Inc. Scream Team",
+    "files": []
+  },
+  "IA": {
+    "name": "Ice Age",
+    "files": []
+  },
+  "SDMM": {
+    "name": "Scooby-Doo! Mystery Mayhem",
+    "files": []
+  },
+  "CS:SSD": {
+    "name": "Carmen Sandiego: The Secret of the Stolen Drums",
+    "files": []
+  },
+  "HR": {
+    "name": "Home on the Range",
+    "files": []
+  },
+  "DKP2:DD": {
+    "name": "Disney's Kim Possible 2: Drakken's Demise",
+    "files": []
+  },
+  "Scaler": {
+    "name": "Scaler",
+    "files": []
+  },
+  "GDM": {
+    "name": "Get on da Mic",
+    "files": []
+  },
+  "LM2:LD": {
+    "name": "Lizzie McGuire 2: Lizzie Diaries",
+    "files": []
+  },
+  "DM": {
+    "name": "Disney Move",
+    "files": []
+  },
+  "SDU": {
+    "name": "Scooby-Doo! Unmasked",
+    "files": []
+  },
+  "DKP3:TP": {
+    "name": "Disney's Kim Possible 3: Team Possible",
+    "files": []
+  },
+  "TSR2:SS": {
+    "name": "That's So Raven 2: Supernatural Style",
+    "files": []
+  },
+  "EYWP": {
+    "name": "everGirl... your way to play!",
+    "files": []
+  },
+  "CL": {
+    "name": "Chicken Little",
+    "files": []
+  },
+  "TT": {
+    "name": "Teen Titans",
+    "files": []
+  },
+  "EENE:ME": {
+    "name": "Ed, Edd n Eddy: The Mis-Edventures",
+    "files": []
+  },
+  "Flow:UDU": {
+    "name": "Flow: Urban Dance Uprising",
+    "files": []
+  },
+  "DKP:Kimmunicator": {
+    "name": "Disney's Kim Possible: Kimmunicator",
+    "files": []
+  },
+  "TeenTitans": {
+    "name": "Teen Titans",
+    "files": []
+  },
+  "MH": {
+    "name": "Monster House",
+    "files": []
+  },
+  "AB": {
+    "name": "The Ant Bully",
+    "files": []
+  },
+  "SLZC:TC": {
+    "name": "The Suite Life of Zack & Cody: Tipton Caper",
+    "files": []
+  },
+  "SLZC:TT": {
+    "name": "The Suite Life of Zack & Cody: Tipton Trouble",
+    "files": []
+  },
+  "TT2:BR": {
+    "name": "Teen Titans 2: The Brotherhood's Revenge",
+    "files": []
+  },
+  "DKP:WS": {
+    "name": "Disney's Kim Possible: What's the Switch?",
+    "files": []
+  },
+  "Sims2:Pets": {
+    "name": "The Sims 2: Pets",
+    "files": []
+  },
+  "HF": {
+    "name": "Happy Feet",
+    "files": []
+  },
+  "DKP:GG": {
+    "name": "Disney's Kim Possible: Global Gemini",
+    "files": []
+  },
+  "DJ": {
+    "name": "Drake & Josh",
+    "files": []
+  },
+  "DJ:TS": {
+    "name": "Drake & Josh: Talent Showdown",
+    "files": []
+  },
+  "Enchanted:OUA": {
+    "name": "Enchanted: Once Upon Andalasia",
+    "files": []
+  },
+  "HSM:LD": {
+    "name": "High School Musical: Livin' the Dream",
+    "files": []
+  },
+  "HSM:MC": {
+    "name": "High School Musical: Makin' the Cut!",
+    "files": []
+  },
+  "SpiderMan:FOF": {
+    "name": "Spider-Man: Friend or Foe",
+    "files": []
+  },
+  "SLZC:CS": {
+    "name": "The Suite Life of Zack & Cody: Circle of Spies",
+    "files": []
+  },
+  "PR:SL": {
+    "name": "Power Rangers: Super Legends",
+    "files": []
+  },
+  "HSM:SI": {
+    "name": "High School Musical: Sing It!",
+    "files": []
+  },
+  "GC": {
+    "name": "The Golden Compass",
+    "files": []
+  },
+  "HSM2:WTO": {
+    "name": "High School Musical 2: Work This Out!",
+    "files": []
+  },
+  "IM": {
+    "name": "Iron Man",
+    "files": []
+  },
+  "Mummy:TDE": {
+    "name": "The Mummy: Tomb of the Dragon Emperor",
+    "files": []
+  },
+  "Mercenaries2:WF": {
+    "name": "Mercenaries 2: World in Flames",
+    "files": []
+  },
+  "TA:Game": {
+    "name": "Transformers Animated: The Game",
+    "files": []
+  },
+  "KFP:LW": {
+    "name": "Kung Fu Panda: Legendary Warriors",
+    "files": []
+  },
+  "LR:Conquest": {
+    "name": "The Lord of the Rings: Conquest",
+    "files": []
+  },
+  "MR": {
+    "name": "MySims Racing",
+    "files": []
+  },
+  "SIBLBS": {
+    "name": "Scene It? Bright Lights! Big Screen!",
+    "files": []
+  },
+  "IA:DD": {
+    "name": "Ice Age: Dawn of the Dinosaurs",
+    "files": []
+  },
+  "IJSK": {
+    "name": "Indiana Jones and the Staff of Kings",
+    "files": []
+  },
+  "Shorts": {
+    "name": "Shorts",
+    "files": []
+  },
+  "Tetris": {
+    "name": "Tetris",
+    "files": []
+  },
+  "Wet": {
+    "name": "Wet",
+    "files": []
+  },
+  "MS": {
+    "name": "MySims SkyHeroes",
+    "files": []
+  },
+  "DCC": {
+    "name": "Doritos Crash Course",
+    "files": []
+  },
+  "DI": {
+    "name": "Dante's Inferno",
+    "files": []
+  },
+  "RWD": {
+    "name": "Revenge of the Wounded Dragons",
+    "files": []
+  },
+  "NB": {
+    "name": "Naughty Bear",
+    "files": []
+  },
+  "X3UMA2": {
+    "name": "3D Ultra Minigolf Adventures 2",
+    "files": []
+  },
+  "MQ": {
+    "name": "Monkey Quest",
+    "files": []
+  },
+  "Ghostbusters:SS": {
+    "name": "Ghostbusters: Sanctum of Slime",
+    "files": []
+  },
+  "Rango:VG": {
+    "name": "Rango: The Video Game",
+    "files": []
+  },
+  "Transformers:DM": {
+    "name": "Transformers: Dark of the Moon",
+    "files": []
+  },
+  "WZ": {
+    "name": "Wipeout in the Zone",
+    "files": []
+  },
+  "AC:Chipwrecked": {
+    "name": "Alvin and the Chipmunks: Chipwrecked",
+    "files": []
+  },
+  "Victorious:HAD": {
+    "name": "Victorious: Hollywood Arts Debut",
+    "files": []
+  },
+  "Voltron:DU": {
+    "name": "Voltron: Defender of the Universe",
+    "files": []
+  },
+  "Brave:VG": {
+    "name": "Brave: The Video Game",
+    "files": []
+  },
+  "IA:CDAG": {
+    "name": "Ice Age: Continental Drift – Arctic Games",
+    "files": []
+  },
+  "Wipeout3": {
+    "name": "Wipeout 3",
+    "files": []
+  },
+  "NB:PP": {
+    "name": "Naughty Bear: Panic in Paradise",
+    "files": []
+  },
+  "MU": {
+    "name": "Monsters University",
+    "files": []
+  },
+  "AE": {
+    "name": "After Earth",
+    "files": []
+  },
+  "DCC2": {
+    "name": "Doritos Crash Course 2",
+    "files": []
+  },
+  "DP": {
+    "name": "Disney's Planes",
+    "files": []
+  },
+  "PR:MG": {
+    "name": "Pacific Rim: The Mobile Game",
+    "files": []
+  },
+  "PF:QCS": {
+    "name": "Phineas and Ferb: Quest for Cool Stuff",
+    "files": []
+  },
+  "SS:PRR": {
+    "name": "SpongeBob SquarePants: Plankton's Robotic Revenge",
+    "files": []
+  },
+  "RBIB14": {
+    "name": "R.B.I. Baseball 14",
+    "files": []
+  },
+  "ZT:Friends": {
+    "name": "Zoo Tycoon: Friends",
+    "files": []
+  },
+  "Middleearth:SM": {
+    "name": "Middle-earth: Shadow of Mordor",
+    "files": []
+  },
+  "PFG": {
+    "name": "Pro Feel Golf",
+    "files": []
+  },
+  "SH": {
+    "name": "SpongeBob HeroPants",
+    "files": []
+  },
+  "Home:BP": {
+    "name": "Home: Boov Pop!",
+    "files": []
+  },
+  "FS": {
+    "name": "Fallout Shelter",
+    "files": []
+  },
+  "PM:SGA": {
+    "name": "The Peanuts Movie: Snoopy's Grand Adventure",
+    "files": []
+  },
+  "DD": {
+    "name": "Dead by Daylight",
+    "files": []
+  },
+  "Warhammer40000:EC": {
+    "name": "Warhammer 40,000: Eternal Crusade",
+    "files": []
+  },
+  "LHHG": {
+    "name": "Love & Hip Hop The Game",
+    "files": []
+  },
+  "HW:DE": {
+    "name": "Halo Wars: Definitive Edition",
+    "files": []
+  },
+  "AC:Rebellion": {
+    "name": "Assassin's Creed: Rebellion",
+    "files": []
+  },
+  "Westworld": {
+    "name": "Westworld",
+    "files": []
+  },
+  "Deathgarden": {
+    "name": "Deathgarden",
+    "files": []
+  },
+  "GT:BW": {
+    "name": "Game of Thrones: Beyond the Wall",
+    "files": []
+  },
+  "DDM": {
+    "name": "Dead by Daylight Mobile",
+    "files": []
+  },
+  "HY:DDDS": {
+    "name": "Hooked on You: A Dead by Daylight Dating Sim",
+    "files": []
+  },
+  "FM": {
+    "name": "Flippin Misfits",
+    "files": []
+  },
+  "MYM": {
+    "name": "Meet Your Maker",
+    "files": []
+  },
+  "SH:Ascension": {
+    "name": "Silent Hill: Ascension",
+    "files": []
+  },
+  "WF": {
+    "name": "What the Fog",
+    "files": []
+  },
+  "WAW": {
+    "name": "Worms Across Worlds",
+    "files": []
+  },
+  "Monopoly:SWHV": {
+    "name": "Monopoly: Star Wars Heroes vs. Villains",
+    "files": []
+  },
+  "SS:Shatterverse": {
+    "name": "Serious Sam: Shatterverse",
+    "files": []
+  },
+  "Exterminauts": {
+    "name": "Exterminauts",
+    "files": []
+  }
+}

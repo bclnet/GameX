@@ -1,0 +1,334 @@
+﻿{
+  "DarkCloud": {
+    "name": "Dark Cloud",
+    "files": []
+  },
+  "DarkChronicle": {
+    "name": "Dark Chronicle",
+    "files": []
+  },
+  "DragonQuestVIII": {
+    "name": "Dragon Quest VIII",
+    "files": []
+  },
+  "RogueGalaxy": {
+    "name": "Rogue Galaxy",
+    "files": []
+  },
+  "JeanneDarc": {
+    "name": "Jeanne d'Arc",
+    "files": []
+  },
+  "ProfessorLaytonAndTheCuriousVillage": {
+    "name": "Professor Layton and the Curious Village",
+    "files": []
+  },
+  "ProfessorLaytonAndTheDiabolicalBox": {
+    "name": "Professor Layton and the Diabolical Box",
+    "files": []
+  },
+  "InazumaEleven": {
+    "name": "Inazuma Eleven",
+    "files": []
+  },
+  "ProfessorLaytonAndTheUnwoundFuture": {
+    "name": "Professor Layton and the Unwound Future",
+    "files": []
+  },
+  "WhiteKnightChronicles": {
+    "name": "White Knight Chronicles",
+    "files": []
+  },
+  "PaulSloaneAndDesMachalesIntriguingTales": {
+    "name": "Paul Sloane & Des MacHale's Intriguing Tales",
+    "files": []
+  },
+  "ProfessorTagosMentalGymnastics1And2": {
+    "name": "Professor Tago's Mental Gymnastics #1 and #2",
+    "files": []
+  },
+  "DragonQuestIX": {
+    "name": "Dragon Quest IX",
+    "files": []
+  },
+  "PaulSloaneAndDesMachalesIntriguingTales2": {
+    "name": "Paul Sloane & Des MacHale's Intriguing Tales 2",
+    "files": []
+  },
+  "InazumaEleven2": {
+    "name": "Inazuma Eleven 2",
+    "files": []
+  },
+  "ProfessorTagosMentalGymnastics3And4": {
+    "name": "Professor Tago's Mental Gymnastics #3 and #4",
+    "files": []
+  },
+  "ProfessorLaytonAndTheLastSpecter": {
+    "name": "Professor Layton and the Last Specter",
+    "files": []
+  },
+  "InazumaEleven3": {
+    "name": "Inazuma Eleven 3",
+    "files": []
+  },
+  "WhiteKnightChroniclesII": {
+    "name": "White Knight Chronicles II",
+    "files": []
+  },
+  "NiNoKuniDominionOfTheDarkDjinn": {
+    "name": "Ni no Kuni: Dominion of the Dark Djinn",
+    "files": []
+  },
+  "NiNoKuniHotroitStories": {
+    "name": "Ni no Kuni: Hotroit Stories",
+    "files": []
+  },
+  "ProfessorLaytonAndTheMiracleMask": {
+    "name": "Professor Layton and the Miracle Mask",
+    "files": []
+  },
+  "DanballSenki": {
+    "name": "Danball Senki",
+    "files": []
+  },
+  "InazumaElevenStrikers": {
+    "name": "Inazuma Eleven Strikers",
+    "files": []
+  },
+  "NiNoKuniWrathOfTheWhiteWitch": {
+    "name": "Ni no Kuni: Wrath of the White Witch",
+    "files": []
+  },
+  "LittleBattlersExperienceBoost": {
+    "name": "Little Battlers eXperience Boost",
+    "files": []
+  },
+  "InazumaElevenGO": {
+    "name": "Inazuma Eleven GO",
+    "files": []
+  },
+  "InazumaElevenStrikers2012Xtreme": {
+    "name": "Inazuma Eleven Strikers 2012 Xtreme",
+    "files": []
+  },
+  "GirlsRPGCinderellife": {
+    "name": "Girls RPG: Cinderellife",
+    "files": []
+  },
+  "NiNoKuniDaiboukenMonsters": {
+    "name": "Ni no Kuni: Daibouken Monsters",
+    "files": []
+  },
+  "Guild01": {
+    "name": "Guild01",
+    "files": []
+  },
+  "LittleBattlersExperience": {
+    "name": "Little Battlers eXperience",
+    "files": []
+  },
+  "TimeTravelers": {
+    "name": "Time Travelers",
+    "files": []
+  },
+  "MobileSuitGundamAGEUniverseAccelCosmicDrive": {
+    "name": "Mobile Suit Gundam AGE Universe Accel/Cosmic Drive",
+    "files": []
+  },
+  "LaytonBrothersMysteryRoom": {
+    "name": "Layton Brothers: Mystery Room",
+    "files": []
+  },
+  "LittleBattlersExperienceW": {
+    "name": "Little Battlers eXperience W",
+    "files": []
+  },
+  "ProfessorLaytonAndThePhantomThieves": {
+    "name": "Professor Layton and the Phantom Thieves",
+    "files": []
+  },
+  "ProfessorLaytonVsPhoenixWrightAceAttorney": {
+    "name": "Professor Layton vs. Phoenix Wright: Ace Attorney",
+    "files": []
+  },
+  "InazumaElevenGO2ChronoStone": {
+    "name": "Inazuma Eleven GO 2: Chrono Stone",
+    "files": []
+  },
+  "InazumaElevenGOStrikers2013": {
+    "name": "Inazuma Eleven GO Strikers 2013",
+    "files": []
+  },
+  "FantasyLife": {
+    "name": "Fantasy Life",
+    "files": []
+  },
+  "ProfessorLaytonAndTheAzranLegacy": {
+    "name": "Professor Layton and the Azran Legacy",
+    "files": []
+  },
+  "LiberationMaiden": {
+    "name": "Liberation Maiden",
+    "files": []
+  },
+  "Guild02": {
+    "name": "Guild02",
+    "files": []
+  },
+  "EarthDevastatingBGradeGirlfriendZSpaceWar": {
+    "name": "Earth Devastating B-Grade Girlfriend Z: Space War",
+    "files": []
+  },
+  "YoKaiWatch": {
+    "name": "Yo-kai Watch",
+    "files": []
+  },
+  "LittleBattlersExperienceWSuperCustom": {
+    "name": "Little Battlers eXperience W: Super Custom",
+    "files": []
+  },
+  "FantasyLifeLink": {
+    "name": "Fantasy Life Link!",
+    "files": []
+  },
+  "LittleBattlersExperienceWars": {
+    "name": "Little Battlers eXperience: Wars",
+    "files": []
+  },
+  "InazumaElevenGO3Galaxy": {
+    "name": "Inazuma Eleven GO 3: Galaxy",
+    "files": []
+  },
+  "AttackOfTheFridayMonstersATokyoTale": {
+    "name": "Attack of the Friday Monsters! A Tokyo Tale",
+    "files": []
+  },
+  "WeaponShopDeOmasse": {
+    "name": "Weapon Shop de Omasse",
+    "files": []
+  },
+  "YoKaiWatch2": {
+    "name": "Yo-kai Watch 2",
+    "files": []
+  },
+  "YoKaiWatchBlasters": {
+    "name": "Yo-kai Watch Blasters",
+    "files": []
+  },
+  "YoKaiWatchWibbleWobble": {
+    "name": "Yo-kai Watch: Wibble Wobble",
+    "files": []
+  },
+  "YoKaiWatchDanceJustDanceSpecialVersion": {
+    "name": "Yo-kai Watch Dance: Just Dance Special Version",
+    "files": []
+  },
+  "YoKaiWatch3": {
+    "name": "Yo-kai Watch 3",
+    "files": []
+  },
+  "InazumaElevenEverydayAnd": {
+    "name": "Inazuma Eleven: Everyday+",
+    "files": []
+  },
+  "LaytonsMysteryJourney": {
+    "name": "Layton's Mystery Journey",
+    "files": []
+  },
+  "SnackWorldTrejarers": {
+    "name": "Snack World: Trejarers",
+    "files": []
+  },
+  "NiNoKuniIIRevenantKingdom": {
+    "name": "Ni no Kuni II: Revenant Kingdom",
+    "files": []
+  },
+  "SnackWorldTheDungeonCrawlGold": {
+    "name": "Snack World: The Dungeon Crawl - Gold",
+    "files": []
+  },
+  "YoKaiWatchGerapoRhythm": {
+    "name": "Yo-kai Watch: Gerapo Rhythm",
+    "files": []
+  },
+  "FantasyLifeOnline": {
+    "name": "Fantasy Life Online",
+    "files": []
+  },
+  "YoKaiWatch1": {
+    "name": "Yo-kai Watch 1",
+    "files": []
+  },
+  "YoKaiWatch4": {
+    "name": "Yo-kai Watch 4",
+    "files": []
+  },
+  "YoKaiWatchJamYoKaiAcademyY": {
+    "name": "Yo-kai Watch Jam: Yo-kai Academy Y",
+    "files": []
+  },
+  "MegatonMusashi": {
+    "name": "Megaton Musashi",
+    "files": []
+  },
+  "MegatonMusashiCross": {
+    "name": "Megaton Musashi Cross",
+    "files": []
+  },
+  "MegatonMusashiWWired": {
+    "name": "Megaton Musashi W: Wired",
+    "files": []
+  },
+  "FantasyLifeITheGirlWhoStealsTime": {
+    "name": "Fantasy Life i: The Girl Who Steals Time",
+    "files": []
+  },
+  "InazumaElevenVictoryRoad": {
+    "name": "Inazuma Eleven: Victory Road",
+    "files": []
+  },
+  "InazumaElevenCross": {
+    "name": "Inazuma Eleven Cross",
+    "files": []
+  },
+  "ProfessorLaytonAndTheNewWorldOfSteam": {
+    "name": "Professor Layton and the New World of Steam",
+    "files": []
+  },
+  "InazumaElevenRE": {
+    "name": "Inazuma Eleven RE",
+    "files": []
+  },
+  "PufflingsJourneyThroughAFantasyWorld": {
+    "name": "Pufflings: Journey Through a Fantasy World",
+    "files": []
+  },
+  "Decapolice": {
+    "name": "DecaPolice",
+    "files": []
+  },
+  "SnackWorldReloaded": {
+    "name": "Snack World: Reloaded",
+    "files": []
+  },
+  "HolyHorrorMansion": {
+    "name": "Holy Horror Mansion",
+    "files": []
+  },
+  "ProfessorLaytonAndTheCuriousVillageRemake": {
+    "name": "Professor Layton and the Curious Village Remake",
+    "files": []
+  },
+  "YoKaiWatch2HauntedDomain": {
+    "name": "Yo-kai Watch 2: Haunted Domain",
+    "files": []
+  },
+  "InazumaElevenBoldRevolution": {
+    "name": "Inazuma Eleven: Bold Revolution",
+    "files": []
+  },
+  "ProfessorLaytonAndThePrincessKaguyaOfTsukiyomi": {
+    "name": "Professor Layton and the Princess Kaguya of Tsukiyomi",
+    "files": []
+  }
+}

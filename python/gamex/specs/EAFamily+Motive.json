@@ -1,0 +1,26 @@
+﻿{
+  "id": "EA+Motive",
+  "name": "Motive Studio",
+  "studio": "Motive Studio",
+  "description": "Motive Studio develops action games for Electronic Arts. No archive extension is set until a reader exists.",
+  "history": [
+    { "date": "2015-07-13", "event": "Founded inside EA by Jade Raymond. The games stay EA+Motive" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Motive_Studio",
+  "games": {
+    "*": {
+      "archiveType": "GameX.EA.MotiveArchive, GameX.EA"
+    },
+    "DS:2023": {
+      "name": "Dead Space",
+      "url": "https://en.wikipedia.org/wiki/Dead_Space_(2023_video_game)",
+      "date": "2023-01-27",
+      "files": {
+        "key": [
+          "Steam:1693980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1693980"
+        ]
+      }
+    }
+  }
+}

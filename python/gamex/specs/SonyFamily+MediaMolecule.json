@@ -1,0 +1,52 @@
+﻿{
+  "id": "Sony+MediaMolecule",
+  "name": "Media Molecule",
+  "studio": "Media Molecule",
+  "description": "Media Molecule games from the Wikipedia games table where the studio is the developer or a co-developer. Supporting-only credits are not listed. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2006-01-04",
+      "event": "Incorporated by Mark Healey, Alex Evans, David Smith, and Kareem Ettouney"
+    },
+    {
+      "date": "2010-03-02",
+      "event": "Sony Computer Entertainment acquires Media Molecule. The sale is accepted. The games stay Sony+MediaMolecule"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Media_Molecule",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Sony.MediaMoleculeArchive, GameX.Sony"
+    },
+    "LBP": {
+      "name": "LittleBigPlanet",
+      "url": "https://en.wikipedia.org/wiki/LittleBigPlanet_(2008_video_game)",
+      "date": "2008-01-01"
+    },
+    "SPM": {
+      "name": "Sackboy's Prehistoric Moves",
+      "url": "https://en.wikipedia.org/wiki/LittleBigPlanet_2#Sackboy's_Prehistoric_Moves",
+      "date": "2010-01-01"
+    },
+    "LBP2": {
+      "name": "LittleBigPlanet 2",
+      "url": "https://en.wikipedia.org/wiki/LittleBigPlanet_2",
+      "date": "2011-01-01"
+    },
+    "Tearaway": {
+      "name": "Tearaway",
+      "url": "https://en.wikipedia.org/wiki/Tearaway_(video_game)",
+      "date": "2013-01-01"
+    },
+    "TU": {
+      "name": "Tearaway Unfolded",
+      "url": "https://en.wikipedia.org/wiki/Tearaway_Unfolded",
+      "date": "2015-01-01"
+    },
+    "Dreams": {
+      "name": "Dreams",
+      "url": "https://en.wikipedia.org/wiki/Dreams_(video_game)",
+      "date": "2020-01-01"
+    }
+  }
+}

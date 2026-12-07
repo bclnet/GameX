@@ -1,0 +1,562 @@
+﻿{
+  "Pieces": {
+    "name": "Pieces",
+    "files": []
+  },
+  "JigsawWorld": {
+    "name": "Jigsaw World",
+    "files": []
+  },
+  "TheOniTaijiMezaseNidaimeMomotaro": {
+    "name": "The Oni Taiji: Mezase! Nidaime Momotarō",
+    "files": []
+  },
+  "HanafudaGraffitiKoikoiMonogatari": {
+    "name": "Hanafuda Graffiti: Koikoi Monogatari",
+    "files": []
+  },
+  "JigsawIslandJapanGraffiti": {
+    "name": "Jigsaw Island: Japan Graffiti",
+    "files": []
+  },
+  "SoryuLogicalMahjong": {
+    "name": "Sōryu: Logical Mahjong",
+    "files": []
+  },
+  "AngelBladeNeoTokyoGuardians": {
+    "name": "Angel Blade: Neo Tokyo Guardians",
+    "files": []
+  },
+  "DokiDokiShutterChanceKoiNoPuzzleOKumitatete": {
+    "name": "Doki Doki Shutter Chance: Koi no Puzzle o Kumitatete",
+    "files": []
+  },
+  "Satellitv": {
+    "name": "SatelliTV",
+    "files": []
+  },
+  "CookingFighterHao": {
+    "name": "Cooking Fighter Hao",
+    "files": []
+  },
+  "RhapsodyAMusicalAdventure": {
+    "name": "Rhapsody: A Musical Adventure",
+    "files": []
+  },
+  "LogicMahjongSoryu": {
+    "name": "Logic Mahjong Sōryu",
+    "files": []
+  },
+  "RhapsodyIIBalladOfTheLittlePrincess": {
+    "name": "Rhapsody II: Ballad of the Little Princess",
+    "files": []
+  },
+  "RhapsodyIIIMemoriesOfMarlKingdom": {
+    "name": "Rhapsody III: Memories of Marl Kingdom",
+    "files": []
+  },
+  "MarlDeJigsaw": {
+    "name": "Marl de Jigsaw",
+    "files": []
+  },
+  "LaPucelleTactics": {
+    "name": "La Pucelle: Tactics",
+    "files": []
+  },
+  "JigsawMadness": {
+    "name": "Jigsaw Madness",
+    "files": []
+  },
+  "DisgaeaHourOfDarkness": {
+    "name": "Disgaea: Hour of Darkness",
+    "files": []
+  },
+  "MethEtherealSeireiNoSumuShima": {
+    "name": "Meth Ethereal: Seirei no Sumu Shima",
+    "files": []
+  },
+  "MarlJong": {
+    "name": "Marl Jong!!",
+    "files": []
+  },
+  "PhantomBrave": {
+    "name": "Phantom Brave",
+    "files": []
+  },
+  "MugenKeitaiDisgaea": {
+    "name": "Mugen Keitai Disgaea",
+    "files": []
+  },
+  "HayarigamiKeishichoKaiiJikenFile": {
+    "name": "Hayarigami: Keishichō Kaii Jiken File",
+    "files": []
+  },
+  "MarlOkokuNoNingyoHimeI": {
+    "name": "Marl Ōkoku no Ningyō Hime i",
+    "files": []
+  },
+  "MakaiKingdomChroniclesOfTheSacredTome": {
+    "name": "Makai Kingdom: Chronicles of the Sacred Tome",
+    "files": []
+  },
+  "HayarigamiRevengeKeishichoKaiiJikenFile": {
+    "name": "Hayarigami Revenge: Keishichō Kaii Jiken File",
+    "files": []
+  },
+  "HayarigamiPortableKeishichoKaiiJikenFile": {
+    "name": "Hayarigami Portable: Keishichō Kaii Jiken File",
+    "files": []
+  },
+  "Duologue": {
+    "name": "Duologue",
+    "files": []
+  },
+  "Disgaea2CursedMemories": {
+    "name": "Disgaea 2: Cursed Memories",
+    "files": []
+  },
+  "DisgaeaAfternoonOfDarkness": {
+    "name": "Disgaea: Afternoon of Darkness",
+    "files": []
+  },
+  "LittlePrincessI": {
+    "name": "Little Princess i",
+    "files": []
+  },
+  "SoulNomadAndTheWorldEaters": {
+    "name": "Soul Nomad & the World Eaters",
+    "files": []
+  },
+  "Grimgrimoire": {
+    "name": "GrimGrimoire",
+    "files": []
+  },
+  "HayarigamiMobileKeishichoKaiiJikenFile": {
+    "name": "Hayarigami Mobile: Keishichō Kaii Jiken File",
+    "files": []
+  },
+  "Hayarigami2KeishichoKaiiJikenFile": {
+    "name": "Hayarigami 2: Keishichō Kaii Jiken File",
+    "files": []
+  },
+  "KuonNoKizuna": {
+    "name": "Kuon no Kizuna",
+    "files": []
+  },
+  "Disgaea3AbsenceOfJustice": {
+    "name": "Disgaea 3: Absence of Justice",
+    "files": []
+  },
+  "JigsawWorldDaigekitoJigBattleHeroes": {
+    "name": "Jigsaw World: Daigekitō! Jig-Battle Heroes",
+    "files": []
+  },
+  "DisgaeaDS": {
+    "name": "Disgaea DS",
+    "files": []
+  },
+  "MakaiGakuenDisgaea": {
+    "name": "Makai Gakuen Disgaea",
+    "files": []
+  },
+  "Dragonvein": {
+    "name": "Dragonvein",
+    "files": []
+  },
+  "InfiniteLoopKojjoGaMisetaYume": {
+    "name": "Infinite Loop: Kojjō ga Miseta Yume",
+    "files": []
+  },
+  "Hayarigami2PortableKeishichoKaiiJikenFile": {
+    "name": "Hayarigami 2 Portable: Keishichō Kaii Jiken File",
+    "files": []
+  },
+  "PrinnyCanIReallyBeTheHero": {
+    "name": "Prinny: Can I Really Be the Hero?",
+    "files": []
+  },
+  "Disgaea2DarkHeroDays": {
+    "name": "Disgaea 2: Dark Hero Days",
+    "files": []
+  },
+  "DeepDiver": {
+    "name": "Deep Diver",
+    "files": []
+  },
+  "MissingPartsMobileNaranaiOrugoru": {
+    "name": "Missing Parts Mobile: Naranai Orugōru",
+    "files": []
+  },
+  "HayarigamiDSToshiDensetsuKaiiJiken": {
+    "name": "Hayarigami DS: Toshi Densetsu Kaii Jiken",
+    "files": []
+  },
+  "Hayarigami2DSToshiDensetsuKaiiJiken": {
+    "name": "Hayarigami 2 DS: Toshi Densetsu Kaii Jiken",
+    "files": []
+  },
+  "Hayarigami3KeishichoKaiiJikenFile": {
+    "name": "Hayarigami 3: Keishichō Kaii Jiken File",
+    "files": []
+  },
+  "TrinityUniverse": {
+    "name": "Trinity Universe",
+    "files": []
+  },
+  "DisgaeaInfinite": {
+    "name": "Disgaea Infinite",
+    "files": []
+  },
+  "LaPucelleRagnarok": {
+    "name": "La Pucelle Ragnarok",
+    "files": []
+  },
+  "LastRebellion": {
+    "name": "Last Rebellion",
+    "files": []
+  },
+  "ZHPUnlosingRangerVSDarkdeathEvilman": {
+    "name": "Z.H.P. Unlosing Ranger VS Darkdeath Evilman",
+    "files": []
+  },
+  "Prinny2DawnOfOperationPantiesDood": {
+    "name": "Prinny 2: Dawn of Operation Panties, Dood!",
+    "files": []
+  },
+  "UtaNoPrinceSama": {
+    "name": "Uta no Prince-sama",
+    "files": []
+  },
+  "GendaiIbunHayarigamiDaiReiWa": {
+    "name": "Gendai Ibun Hayarigami: Dai Rei-wa",
+    "files": []
+  },
+  "GendaiIbunHayarigamiDaiIchiWa": {
+    "name": "Gendai Ibun Hayarigami: Dai Ichi-wa",
+    "files": []
+  },
+  "GendaiIbunHayarigamiDaiNiWa": {
+    "name": "Gendai Ibun Hayarigami: Dai Ni-wa",
+    "files": []
+  },
+  "GendaiIbunHayarigamiDaiSaishuBanashi": {
+    "name": "Gendai Ibun Hayarigami: Dai Saishū Banashi",
+    "files": []
+  },
+  "PhantomBraveTheHermudaTriangle": {
+    "name": "Phantom Brave: The Hermuda Triangle",
+    "files": []
+  },
+  "UtaNoPrinceSamaAmazingAria": {
+    "name": "Uta no Prince-sama: Amazing Aria",
+    "files": []
+  },
+  "UtaNoPrinceSamaSweetSerenade": {
+    "name": "Uta no Prince-sama: Sweet Serenade",
+    "files": []
+  },
+  "Disgaea4APromiseUnforgotten": {
+    "name": "Disgaea 4: A Promise Unforgotten",
+    "files": []
+  },
+  "BikkurimanKanjukuHaohSanmiDoranSensoki": {
+    "name": "Bikkuriman Kanjuku Haoh: Sanmi Dōran Sensōki",
+    "files": []
+  },
+  "UtaNoPrinceSamaRepeat": {
+    "name": "Uta no Prince-sama Repeat",
+    "files": []
+  },
+  "PhantomKingdomPortable": {
+    "name": "Phantom Kingdom Portable",
+    "files": []
+  },
+  "UtaNoPrinceSamaMusic": {
+    "name": "Uta no Prince-sama Music",
+    "files": []
+  },
+  "Disgaea3AbsenceOfDetention": {
+    "name": "Disgaea 3: Absence of Detention",
+    "files": []
+  },
+  "UtaNoPrinceSamaDebut": {
+    "name": "Uta no Prince-sama Debut",
+    "files": []
+  },
+  "SpecialReportDivision": {
+    "name": "Special Report Division",
+    "files": []
+  },
+  "TheGuidedFateParadox": {
+    "name": "The Guided Fate Paradox",
+    "files": []
+  },
+  "UtaNoPrinceSamaAllStar": {
+    "name": "Uta no Prince-sama All Star",
+    "files": []
+  },
+  "DisgaeaD2ABrighterDarkness": {
+    "name": "Disgaea D2: A Brighter Darkness",
+    "files": []
+  },
+  "DisgaeaLegionBattle": {
+    "name": "Disgaea Legion Battle",
+    "files": []
+  },
+  "ZXZillionsOfEnemyXZekkaiNoCrusade": {
+    "name": "Z/X Zillions of Enemy X: Zekkai no Crusade",
+    "files": []
+  },
+  "TheWitchAndTheHundredKnight": {
+    "name": "The Witch and the Hundred Knight",
+    "files": []
+  },
+  "UtaNoPrinceSamaMusic2": {
+    "name": "Uta no Prince-sama Music 2",
+    "files": []
+  },
+  "BattlePrincessOfArcadias": {
+    "name": "Battle Princess of Arcadias",
+    "files": []
+  },
+  "KamigamiNoAsobiLudereDeorum": {
+    "name": "Kamigami no Asobi: Ludere deorum",
+    "files": []
+  },
+  "Disgaea4APromiseRevisited": {
+    "name": "Disgaea 4: A Promise Revisited",
+    "files": []
+  },
+  "IfYouThoughtItWasHaremParadiseItWasYandereHell": {
+    "name": "If You Thought It Was Harem Paradise, It Was Yandere Hell",
+    "files": []
+  },
+  "HotaruNoNikkiTheFireflyDiary": {
+    "name": "Hotaru no Nikki: The Firefly Diary",
+    "files": []
+  },
+  "ShinHayarigami": {
+    "name": "Shin Hayarigami",
+    "files": []
+  },
+  "TheAwakenedFateUltimatum": {
+    "name": "The Awakened Fate Ultimatum",
+    "files": []
+  },
+  "GreatEdoBlacksmith": {
+    "name": "Great Edo Blacksmith",
+    "files": []
+  },
+  "CriminalGirlsBusse": {
+    "name": "Criminal Girls: Busse",
+    "files": []
+  },
+  "UtaNoPrinceSamaAllStarAfterSecret": {
+    "name": "Uta no Prince-sama All Star After Secret",
+    "files": []
+  },
+  "Disgaea5AllianceOfVengeance": {
+    "name": "Disgaea 5: Alliance of Vengeance",
+    "files": []
+  },
+  "TheWitchAndTheHundredKnightRevivalEdition": {
+    "name": "The Witch and the Hundred Knight Revival Edition",
+    "files": []
+  },
+  "YomawariNightAlone": {
+    "name": "Yomawari: Night Alone",
+    "files": []
+  },
+  "CriminalGirls2PartyFavors": {
+    "name": "Criminal Girls 2: Party Favors",
+    "files": []
+  },
+  "DisgaeaPC": {
+    "name": "Disgaea PC",
+    "files": []
+  },
+  "KamigamiNoAsobiInfinite": {
+    "name": "Kamigami no Asobi InFinite",
+    "files": []
+  },
+  "ARoseInTheTwilight": {
+    "name": "A Rose in the Twilight",
+    "files": []
+  },
+  "CladunReturnsThisIsSengoku": {
+    "name": "Cladun Returns: This is Sengoku!",
+    "files": []
+  },
+  "LabyrinthOfRefrainCovenOfDusk": {
+    "name": "Labyrinth of Refrain: Coven of Dusk",
+    "files": []
+  },
+  "ShinHayarigami2": {
+    "name": "Shin Hayarigami 2",
+    "files": []
+  },
+  "PhantomBravePC": {
+    "name": "Phantom Brave PC",
+    "files": []
+  },
+  "TheLongestFiveMinutes": {
+    "name": "The Longest Five Minutes",
+    "files": []
+  },
+  "PennyPunchingPrincess": {
+    "name": "Penny-Punching Princess",
+    "files": []
+  },
+  "Disgaea2PC": {
+    "name": "Disgaea 2 PC",
+    "files": []
+  },
+  "TheWitchAndTheHundredKnight2": {
+    "name": "The Witch and the Hundred Knight 2",
+    "files": []
+  },
+  "Disgaea5Complete": {
+    "name": "Disgaea 5 Complete",
+    "files": []
+  },
+  "HakoniwaCompanyWorks": {
+    "name": "Hakoniwa Company Works",
+    "files": []
+  },
+  "YomawariMidnightShadows": {
+    "name": "Yomawari: Midnight Shadows",
+    "files": []
+  },
+  "IwaihimeMatsuri": {
+    "name": "Iwaihime: Matsuri",
+    "files": []
+  },
+  "MakaiWars": {
+    "name": "Makai Wars",
+    "files": []
+  },
+  "ThePrincessGuide": {
+    "name": "The Princess Guide",
+    "files": []
+  },
+  "LogicMahjongSouryuYoninUchiSanninUchi": {
+    "name": "Logic Mahjong Souryu: Yonin Uchi / Sannin Uchi",
+    "files": []
+  },
+  "TheLiarPrincessAndTheBlindPrince": {
+    "name": "The Liar Princess and the Blind Prince",
+    "files": []
+  },
+  "ClosedNightmare": {
+    "name": "Closed Nightmare",
+    "files": []
+  },
+  "Disgaea1Complete": {
+    "name": "Disgaea 1 Complete",
+    "files": []
+  },
+  "YomawariTheLongNightCollection": {
+    "name": "Yomawari: The Long Night Collection",
+    "files": []
+  },
+  "LapisXLabyrinth": {
+    "name": "Lapis x Labyrinth",
+    "files": []
+  },
+  "DestinyConnect": {
+    "name": "Destiny Connect",
+    "files": []
+  },
+  "MurdererDetectiveJackTheRipper": {
+    "name": "Murderer Detective: Jack the Ripper",
+    "files": []
+  },
+  "VoidTerrarium": {
+    "name": "Void Terrarium",
+    "files": []
+  },
+  "PoisonControl": {
+    "name": "Poison Control",
+    "files": []
+  },
+  "YoruTomosu": {
+    "name": "Yoru, Tomosu",
+    "files": []
+  },
+  "MadRatDead": {
+    "name": "Mad Rat Dead",
+    "files": []
+  },
+  "LabyrinthOfGalleriaTheMoonSociety": {
+    "name": "Labyrinth of Galleria: The Moon Society",
+    "files": []
+  },
+  "Disgaea6DefianceOfDestiny": {
+    "name": "Disgaea 6: Defiance of Destiny",
+    "files": []
+  },
+  "ProcessOfElimination": {
+    "name": "Process of Elimination",
+    "files": []
+  },
+  "TheCruelKingAndTheGreatHero": {
+    "name": "The Cruel King and the Great Hero",
+    "files": []
+  },
+  "ShinHayarigami3": {
+    "name": "Shin Hayarigami 3",
+    "files": []
+  },
+  "Asatsugutori": {
+    "name": "Asatsugutori",
+    "files": []
+  },
+  "MonsterMenuTheScavengersCookbook": {
+    "name": "Monster Menu: The Scavenger's Cookbook",
+    "files": []
+  },
+  "YomawariLostInTheDark": {
+    "name": "Yomawari: Lost in the Dark",
+    "files": []
+  },
+  "VoidTerrarium2": {
+    "name": "Void Terrarium 2",
+    "files": []
+  },
+  "Disgaea7VowsOfTheVirtueless": {
+    "name": "Disgaea 7: Vows of the Virtueless",
+    "files": []
+  },
+  "Xicatrice": {
+    "name": "Xicatrice",
+    "files": []
+  },
+  "BarStellaAbyss": {
+    "name": "Bar Stella Abyss",
+    "files": []
+  },
+  "PhantomBraveTheLostHero": {
+    "name": "Phantom Brave: The Lost Hero",
+    "files": []
+  },
+  "DisgaeaMayhem": {
+    "name": "Disgaea Mayhem",
+    "files": []
+  },
+  "TheGrimmReapressAndTheDrearytaleMonster": {
+    "name": "The Grimm Reapress and the Drearytale Monster",
+    "files": []
+  },
+  "VillageInTheShade": {
+    "name": "Village in the Shade",
+    "files": []
+  },
+  "GOBBLE": {
+    "name": "GOBBLE",
+    "files": []
+  },
+  "PrinnyPartyGoingOverboard": {
+    "name": "Prinny Party: Going Overboard!",
+    "files": []
+  }
+}

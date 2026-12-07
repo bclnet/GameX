@@ -1,0 +1,373 @@
+﻿{
+  "id": "Sony+Nixxes",
+  "name": "Nixxes Software",
+  "studio": "Nixxes Software",
+  "description": "Nixxes Software is a support studio. Wikipedia credits these titles to Nixxes as port, tools, renderer, or additional work, not as the original developer. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1999",
+      "event": "Founded by Jurjen Katsman to port Legacy of Kain: Soul Reaver"
+    },
+    {
+      "date": "2021-07-01",
+      "event": "Sony Interactive Entertainment acquires Nixxes Software. The sale is accepted. The games stay Sony+Nixxes"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Nixxes_Software",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Sony.NixxesArchive, GameX.Sony"
+    },
+    "LoK:SR": {
+      "name": "Legacy of Kain: Soul Reaver",
+      "url": "https://en.wikipedia.org/wiki/Legacy_of_Kain:_Soul_Reaver",
+      "date": "2000-01-01",
+      "files": {
+        "key": [
+          "Steam:224920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 224920"
+        ]
+      }
+    },
+    "MDR": {
+      "name": "Mad Dash Racing",
+      "url": "https://en.wikipedia.org/wiki/Mad_Dash_Racing",
+      "date": "2001-01-01"
+    },
+    "SR2": {
+      "name": "Soul Reaver 2",
+      "url": "https://en.wikipedia.org/wiki/Soul_Reaver_2",
+      "date": "2001-01-01"
+    },
+    "BO2": {
+      "name": "Blood Omen 2",
+      "url": "https://en.wikipedia.org/wiki/Blood_Omen_2",
+      "date": "2002-01-01"
+    },
+    "LoK:D": {
+      "name": "Legacy of Kain: Defiance",
+      "url": "https://en.wikipedia.org/wiki/Legacy_of_Kain:_Defiance",
+      "date": "2003-01-01",
+      "files": {
+        "key": [
+          "Steam:224300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 224300"
+        ]
+      }
+    },
+    "Whiplash": {
+      "name": "Whiplash",
+      "url": "https://en.wikipedia.org/wiki/Whiplash_(video_game)",
+      "date": "2003-01-01"
+    },
+    "P:S": {
+      "name": "Project: Snowblind",
+      "url": "https://en.wikipedia.org/wiki/Project_Snowblind",
+      "date": "2005-01-01",
+      "files": {
+        "key": [
+          "Steam:7010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7010"
+        ]
+      }
+    },
+    "TR:L": {
+      "name": "Tomb Raider: Legend",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Legend",
+      "date": "2006-01-01",
+      "files": {
+        "key": [
+          "Steam:7000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 7000",
+          "Gog:1810841502",
+          "WinReg:GOG.com/Games/1810841502"
+        ]
+      }
+    },
+    "TR:A": {
+      "name": "Tomb Raider: Anniversary",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Anniversary",
+      "date": "2007-01-01",
+      "files": {
+        "key": [
+          "Gog:1202885143",
+          "WinReg:GOG.com/Games/1202885143"
+        ]
+      }
+    },
+    "TR:U": {
+      "name": "Tomb Raider: Underworld",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Underworld",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:8140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 8140",
+          "Gog:1900745791",
+          "WinReg:GOG.com/Games/1900745791"
+        ]
+      }
+    },
+    "KL2": {
+      "name": "Kane & Lynch 2: Dog Days",
+      "url": "https://en.wikipedia.org/wiki/Kane_%26_Lynch_2:_Dog_Days",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:28000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 28000"
+        ]
+      }
+    },
+    "LC:GoL": {
+      "name": "Lara Croft and the Guardian of Light",
+      "url": "https://en.wikipedia.org/wiki/Lara_Croft_and_the_Guardian_of_Light",
+      "date": "2010-01-01",
+      "files": {
+        "key": [
+          "Steam:35130",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 35130",
+          "Gog:1963606710",
+          "WinReg:GOG.com/Games/1963606710"
+        ]
+      }
+    },
+    "DE:HR": {
+      "name": "Deus Ex: Human Revolution",
+      "url": "https://en.wikipedia.org/wiki/Deus_Ex:_Human_Revolution",
+      "date": "2011-01-01"
+    },
+    "H:A": {
+      "name": "Hitman: Absolution",
+      "url": "https://en.wikipedia.org/wiki/Hitman:_Absolution",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:203140",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 203140",
+          "Gog:1757179626",
+          "WinReg:GOG.com/Games/1757179626"
+        ]
+      }
+    },
+    "TR:2013": {
+      "name": "Tomb Raider",
+      "url": "https://en.wikipedia.org/wiki/Tomb_Raider_(2013_video_game)",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:203160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 203160"
+        ]
+      }
+    },
+    "KZ:SF": {
+      "name": "Killzone Shadow Fall",
+      "url": "https://en.wikipedia.org/wiki/Killzone_Shadow_Fall",
+      "date": "2013-01-01"
+    },
+    "Thief": {
+      "name": "Thief",
+      "url": "https://en.wikipedia.org/wiki/Thief_(2014_video_game)",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:239160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 239160"
+        ]
+      }
+    },
+    "LC:ToO": {
+      "name": "Lara Croft and the Temple of Osiris",
+      "url": "https://en.wikipedia.org/wiki/Lara_Croft_and_the_Temple_of_Osiris",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:289690",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 289690",
+          "Gog:1680301192",
+          "WinReg:GOG.com/Games/1680301192"
+        ]
+      }
+    },
+    "RotTR": {
+      "name": "Rise of the Tomb Raider",
+      "url": "https://en.wikipedia.org/wiki/Rise_of_the_Tomb_Raider",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:391220",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 391220"
+        ]
+      }
+    },
+    "DE:MD": {
+      "name": "Deus Ex: Mankind Divided",
+      "url": "https://en.wikipedia.org/wiki/Deus_Ex:_Mankind_Divided",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:337000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 337000",
+          "Gog:1296690054",
+          "WinReg:GOG.com/Games/1296690054"
+        ]
+      }
+    },
+    "SotTR": {
+      "name": "Shadow of the Tomb Raider",
+      "url": "https://en.wikipedia.org/wiki/Shadow_of_the_Tomb_Raider",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:750920",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 750920"
+        ]
+      }
+    },
+    "MAv": {
+      "name": "Marvel's Avengers",
+      "url": "https://en.wikipedia.org/wiki/Marvel's_Avengers_(video_game)",
+      "date": "2020-01-01"
+    },
+    "HZD:CE": {
+      "name": "Horizon Zero Dawn Complete Edition",
+      "url": "https://en.wikipedia.org/wiki/Horizon_Zero_Dawn",
+      "date": "2021-01-01",
+      "files": {
+        "key": [
+          "Steam:1151640",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1151640",
+          "Gog:1209025141",
+          "WinReg:GOG.com/Games/1209025141"
+        ]
+      }
+    },
+    "SM:R": {
+      "name": "Marvel's Spider-Man Remastered",
+      "url": "https://en.wikipedia.org/wiki/Marvel's_Spider-Man_Remastered",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1817070",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1817070"
+        ]
+      }
+    },
+    "SM:MM": {
+      "name": "Marvel's Spider-Man: Miles Morales",
+      "url": "https://en.wikipedia.org/wiki/Marvel's_Spider-Man:_Miles_Morales",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1817190",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1817190"
+        ]
+      }
+    },
+    "RC:Rift": {
+      "name": "Ratchet & Clank: Rift Apart",
+      "url": "https://en.wikipedia.org/wiki/Ratchet_%26_Clank:_Rift_Apart",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:1895880",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1895880"
+        ]
+      }
+    },
+    "HFW:CE": {
+      "name": "Horizon Forbidden West Complete Edition",
+      "url": "https://en.wikipedia.org/wiki/Horizon_Forbidden_West",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2420110",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2420110"
+        ]
+      }
+    },
+    "GoT:DC": {
+      "name": "Ghost of Tsushima Director's Cut",
+      "url": "https://en.wikipedia.org/wiki/Ghost_of_Tsushima",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2215430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2215430"
+        ]
+      }
+    },
+    "HZD:R": {
+      "name": "Horizon Zero Dawn Remastered",
+      "url": "https://en.wikipedia.org/wiki/Horizon_Zero_Dawn_Remastered",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2561580",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2561580"
+        ]
+      }
+    },
+    "SM2": {
+      "name": "Marvel's Spider-Man 2",
+      "url": "https://en.wikipedia.org/wiki/Marvel's_Spider-Man_2",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2651280",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2651280"
+        ]
+      }
+    },
+    "TLOU2:PC": {
+      "name": "The Last of Us Part II Remastered",
+      "url": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_II",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:2531310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2531310"
+        ]
+      }
+    },
+    "HD2": {
+      "name": "Helldivers 2",
+      "url": "https://en.wikipedia.org/wiki/Helldivers_2",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:553850",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 553850"
+        ]
+      }
+    },
+    "TLOU1:PC": {
+      "name": "The Last of Us Part I",
+      "url": "https://en.wikipedia.org/wiki/The_Last_of_Us_Part_I",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:1888930",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1888930"
+        ]
+      }
+    },
+    "DS2": {
+      "name": "Death Stranding 2: On the Beach",
+      "url": "https://en.wikipedia.org/wiki/Death_Stranding_2:_On_the_Beach",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3280350",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3280350"
+        ]
+      }
+    },
+    "Saros:A": {
+      "name": "Saros",
+      "url": "https://en.wikipedia.org/wiki/Saros_(video_game)",
+      "date": "2026-01-01"
+    }
+  }
+}

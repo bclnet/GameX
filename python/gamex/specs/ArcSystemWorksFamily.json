@@ -1,0 +1,827 @@
+﻿{
+  "id": "ArcSystemWorks",
+  "name": "Arc System Works",
+  "studio": "Arc System Works",
+  "description": "Arc System Works games. No archive extension is set, and no reader exists yet.",
+  "history": [
+    {"date": "1988-05-12", "event": "Founded by Minoru Kidooka and incorporated as Arc Co., Ltd."},
+    {"date": "1991-01-01", "event": "Renamed Arc System Works"}
+  ],
+  "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+  "samples": [
+    "ArcSystemWorksFamily.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.ArcSystemWorks.ArcSystemWorksArchive, GameX.ArcSystemWorks"
+    },
+    "FinalLap": {
+      "name": "Final Lap",
+      "url": "https://en.wikipedia.org/wiki/Final_Lap",
+      "date": "1988-01-01"
+    },
+    "DoubleDragon": {
+      "name": "Double Dragon",
+      "url": "https://en.wikipedia.org/wiki/Double_Dragon_(video_game)",
+      "date": "1988-01-01"
+    },
+    "ScrambleSpirits": {
+      "name": "Scramble Spirits",
+      "url": "https://en.wikipedia.org/wiki/Scramble_Spirits",
+      "date": "1989-01-01"
+    },
+    "RollingThunder": {
+      "name": "Rolling Thunder",
+      "url": "https://en.wikipedia.org/wiki/Rolling_Thunder_(video_game)",
+      "date": "1989-01-01"
+    },
+    "BattleOutRun": {
+      "name": "Battle Out Run",
+      "url": "https://en.wikipedia.org/wiki/Battle_Out_Run",
+      "date": "1989-01-01"
+    },
+    "Vigilante": {
+      "name": "Vigilante",
+      "url": "https://en.wikipedia.org/wiki/Vigilante_(video_game)",
+      "date": "1989-01-01"
+    },
+    "GhoulsNGhosts": {
+      "name": "Ghouls 'n Ghosts",
+      "url": "https://en.wikipedia.org/wiki/Ghouls_'n_Ghosts",
+      "date": "1990-01-01"
+    },
+    "MichaelJacksonsMoonwalker": {
+      "name": "Michael Jackson's Moonwalker",
+      "url": "https://en.wikipedia.org/wiki/Michael_Jackson's_Moonwalker",
+      "date": "1990-01-01"
+    },
+    "CodeNameViper": {
+      "name": "Code Name: Viper",
+      "url": "https://en.wikipedia.org/wiki/Code_Name:_Viper",
+      "date": "1990-01-01"
+    },
+    "ChiyonofujiNoOicho": {
+      "name": "Chiyonofuji no Ōichō",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "1990-01-01"
+    },
+    "OperationWolf": {
+      "name": "Operation Wolf",
+      "url": "https://en.wikipedia.org/wiki/Operation_Wolf",
+      "date": "1990-01-01"
+    },
+    "Pengo": {
+      "name": "Pengo",
+      "url": "https://en.wikipedia.org/wiki/Pengo_(video_game)",
+      "date": "1990-01-01"
+    },
+    "SuperMonacoGP": {
+      "name": "Super Monaco GP",
+      "url": "https://en.wikipedia.org/wiki/Super_Monaco_GP",
+      "date": "1990-01-01"
+    },
+    "HissatsuShigotonin": {
+      "name": "Hissatsu Shigotonin",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "1990-01-01"
+    },
+    "SDSengokuBushoRetsudenRekkaNoGotokuTenkaONusure": {
+      "name": "SD Sengoku Bushō Retsuden: Rekka no Gotoku Tenka o Nusure!",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "1990-01-01"
+    },
+    "BattleCommanderHachibushuShuraNoHeihou": {
+      "name": "Battle Commander: Hachibushu Shura no Heihou",
+      "url": "https://en.wikipedia.org/wiki/Compati_Hero_Series",
+      "date": "1991-01-01"
+    },
+    "PizzaPop": {
+      "name": "Pizza Pop!",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "1992-01-01"
+    },
+    "KyoryuSentaiZyuranger": {
+      "name": "Kyōryū Sentai Zyuranger",
+      "url": "https://en.wikipedia.org/wiki/Ky%C5%8Dry%C5%AB_Sentai_Zyuranger",
+      "date": "1992-01-01"
+    },
+    "GreatBattleCyber": {
+      "name": "Great Battle Cyber",
+      "url": "https://en.wikipedia.org/wiki/Great_Battle_Cyber",
+      "date": "1992-01-01"
+    },
+    "BishoujoSenshiSailorMoon": {
+      "name": "Bishoujo Senshi Sailor Moon",
+      "url": "https://en.wikipedia.org/wiki/List_of_Sailor_Moon_video_games",
+      "date": "1992-01-01"
+    },
+    "CyberSpin": {
+      "name": "Cyber Spin",
+      "url": "https://en.wikipedia.org/wiki/Cyber_Spin",
+      "date": "1992-01-01"
+    },
+    "AyrtonSennasSuperMonacoGPII": {
+      "name": "Ayrton Senna's Super Monaco GP II",
+      "url": "https://en.wikipedia.org/wiki/Ayrton_Senna's_Super_Monaco_GP_II",
+      "date": "1992-01-01"
+    },
+    "Battletoads": {
+      "name": "Battletoads (1991)",
+      "url": "https://en.wikipedia.org/wiki/Battletoads_(1991_video_game)",
+      "date": "1993-01-01"
+    },
+    "Suzuka8Hours": {
+      "name": "Suzuka 8 Hours",
+      "url": "https://en.wikipedia.org/wiki/Suzuka_8_Hours_(video_game)",
+      "date": "1993-01-01"
+    },
+    "GaiaSaver": {
+      "name": "Gaia Saver",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "1994-01-01"
+    },
+    "BishojoSenshiSailorMoon": {
+      "name": "Bishōjo Senshi Sailor Moon (1993)",
+      "url": "https://en.wikipedia.org/wiki/Sailor_Moon_(1993_video_game)",
+      "date": "1994-01-01"
+    },
+    "BishojoSenshiSailorMoonSJogaiRantoShuyakuSodatsusen": {
+      "name": "Bishōjo Senshi Sailor Moon S: Jōgai Rantō!? Shuyaku Sōdatsusen",
+      "url": "https://en.wikipedia.org/wiki/Bish%C5%8Djo_Senshi_Sailor_Moon_S:_J%C5%8Dgai_Rant%C5%8D!%3F_Shuyaku_S%C5%8Ddatsusen",
+      "date": "1994-01-01"
+    },
+    "Exector": {
+      "name": "Exector",
+      "url": "https://en.wikipedia.org/wiki/Exector",
+      "date": "1995-01-01"
+    },
+    "WizardsHarmony": {
+      "name": "Wizard's Harmony",
+      "url": "https://en.wikipedia.org/wiki/Wizard's_Harmony",
+      "date": "1995-01-01"
+    },
+    "WizardsHarmony2": {
+      "name": "Wizard's Harmony 2",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "1997-01-01"
+    },
+    "GuiltyGear": {
+      "name": "Guilty Gear",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_(video_game)",
+      "date": "1998-01-01",
+      "files": {
+        "key": [
+          "Steam:850980",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 850980"
+        ]
+      }
+    },
+    "WizardsHarmonyR": {
+      "name": "Wizard's Harmony R",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "1998-01-01"
+    },
+    "Prismaticallization": {
+      "name": "Prismaticallization",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "1999-01-01"
+    },
+    "TanakaTorahikoNoUruToraryuuShogi": {
+      "name": "Tanaka Torahiko no Uru Toraryuu Shogi",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "1999-01-01"
+    },
+    "GuiltyGearX": {
+      "name": "Guilty Gear X",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_X",
+      "date": "2000-01-01"
+    },
+    "GrapplerBakiBakiSaikyoRetsuden": {
+      "name": "Grappler Baki: Baki Saikyo Retsuden",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2000-01-01"
+    },
+    "GuiltyGearXPlus": {
+      "name": "Guilty Gear X Plus",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_X",
+      "date": "2001-01-01"
+    },
+    "DigitalHolmes": {
+      "name": "Digital Holmes",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2001-01-01"
+    },
+    "GuiltyGearX2": {
+      "name": "Guilty Gear X2",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_X2",
+      "date": "2002-01-01"
+    },
+    "GuiltyGearXVer15": {
+      "name": "Guilty Gear X Ver.1.5",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_X",
+      "date": "2003-01-01"
+    },
+    "GuiltyGearX2Reload": {
+      "name": "Guilty Gear X2#Reload",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_X2",
+      "date": "2003-01-01",
+      "files": {
+        "key": [
+          "Steam:314030",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 314030"
+        ]
+      }
+    },
+    "GuiltyGearIsuka": {
+      "name": "Guilty Gear Isuka",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_Isuka",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Steam:267900",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 267900"
+        ]
+      }
+    },
+    "DragonBallZSupersonicWarriors": {
+      "name": "Dragon Ball Z: Supersonic Warriors",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z:_Supersonic_Warriors",
+      "date": "2004-01-01"
+    },
+    "FistOfTheNorthStar": {
+      "name": "Fist of the North Star (2005)",
+      "url": "https://en.wikipedia.org/wiki/Fist_of_the_North_Star_(2005_video_game)",
+      "date": "2005-01-01"
+    },
+    "DragonBallZSupersonicWarriors2": {
+      "name": "Dragon Ball Z: Supersonic Warriors 2",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z:_Supersonic_Warriors_2",
+      "date": "2005-01-01"
+    },
+    "GuiltyGearXXSlash": {
+      "name": "Guilty Gear XX Slash",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_X2",
+      "date": "2005-01-01"
+    },
+    "GuiltyGearXXAccentCore": {
+      "name": "Guilty Gear XX Accent Core",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_X2",
+      "date": "2006-01-01"
+    },
+    "GuiltyGear2Overture": {
+      "name": "Guilty Gear 2: Overture",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_2:_Overture",
+      "date": "2007-01-01",
+      "files": {
+        "key": [
+          "Steam:437000",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 437000"
+        ]
+      }
+    },
+    "BattleFantasia": {
+      "name": "Battle Fantasia",
+      "url": "https://en.wikipedia.org/wiki/Battle_Fantasia",
+      "date": "2007-01-01"
+    },
+    "HoshigamiRemix": {
+      "name": "Hoshigami Remix",
+      "url": "https://en.wikipedia.org/wiki/Hoshigami_Remix",
+      "date": "2007-01-01"
+    },
+    "GuiltyGearXXAccentCorePlus": {
+      "name": "Guilty Gear XX Accent Core Plus",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_X2",
+      "date": "2008-01-01"
+    },
+    "BlazblueCalamityTrigger": {
+      "name": "BlazBlue: Calamity Trigger",
+      "url": "https://en.wikipedia.org/wiki/BlazBlue:_Calamity_Trigger",
+      "date": "2008-01-01",
+      "files": {
+        "key": [
+          "Steam:263300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 263300"
+        ]
+      }
+    },
+    "SengokuBasaraX": {
+      "name": "Sengoku Basara X",
+      "url": "https://en.wikipedia.org/wiki/Sengoku_Basara_X",
+      "date": "2008-01-01"
+    },
+    "SuperDodgeballBrawlers": {
+      "name": "Super Dodgeball Brawlers",
+      "url": "https://en.wikipedia.org/wiki/Super_Dodgeball_Brawlers",
+      "date": "2008-01-01"
+    },
+    "TanteiJingujiSaburoDS": {
+      "name": "Tantei Jinguji Saburo DS",
+      "url": "https://en.wikipedia.org/wiki/Tantei_Jing%C5%ABji_Sabur%C5%8D_(series)",
+      "date": "2008-01-01"
+    },
+    "PetitCopter": {
+      "name": "Petit Copter",
+      "url": "https://en.wikipedia.org/wiki/Petit_Copter",
+      "date": "2008-01-01"
+    },
+    "FamilyTableTennis": {
+      "name": "Family Table Tennis",
+      "url": "https://en.wikipedia.org/wiki/Family_Table_Tennis",
+      "date": "2008-01-01"
+    },
+    "DivaGirlsPrincessOnIce": {
+      "name": "Diva Girls: Princess on Ice",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2009-01-01"
+    },
+    "FamilyGlideHockey": {
+      "name": "Family Glide Hockey",
+      "url": "https://en.wikipedia.org/wiki/Family_Glide_Hockey",
+      "date": "2009-01-01"
+    },
+    "FamilyPirateParty": {
+      "name": "Family Pirate Party",
+      "url": "https://en.wikipedia.org/wiki/Family_Pirate_Party",
+      "date": "2009-01-01"
+    },
+    "FamilyMiniGolf": {
+      "name": "Family Mini Golf",
+      "url": "https://en.wikipedia.org/wiki/Family_Mini_Golf",
+      "date": "2009-01-01"
+    },
+    "FamilySlotCarRacing": {
+      "name": "Family Slot Car Racing",
+      "url": "https://en.wikipedia.org/wiki/Family_Slot_Car_Racing",
+      "date": "2009-01-01"
+    },
+    "FamilyCardGames": {
+      "name": "Family Card Games",
+      "url": "https://en.wikipedia.org/wiki/Family_Card_Games",
+      "date": "2009-01-01"
+    },
+    "FamilyGrandTennis": {
+      "name": "Family Grand Tennis",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2009-01-01"
+    },
+    "BlazblueContinuumShift": {
+      "name": "BlazBlue: Continuum Shift",
+      "url": "https://en.wikipedia.org/wiki/BlazBlue:_Continuum_Shift",
+      "date": "2009-01-01"
+    },
+    "AnimalPuzzleAdventure": {
+      "name": "Animal Puzzle Adventure",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2009-01-01"
+    },
+    "JazzyBilliards": {
+      "name": "Jazzy Billiards",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2009-01-01"
+    },
+    "Othello": {
+      "name": "Othello",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2009-01-01",
+      "files": {
+        "key": [
+          "Steam:307430",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 307430"
+        ]
+      }
+    },
+    "BlazblueContinuumShiftII": {
+      "name": "BlazBlue: Continuum Shift II",
+      "url": "https://en.wikipedia.org/wiki/BlazBlue:_Continuum_Shift",
+      "date": "2010-01-01"
+    },
+    "BlayzblooSuperMeleeBrawlersBattleRoyale": {
+      "name": "BlayzBloo: Super Melee Brawlers Battle Royale",
+      "url": "https://en.wikipedia.org/wiki/BlayzBloo:_Super_Melee_Brawlers_Battle_Royale",
+      "date": "2010-01-01"
+    },
+    "ProJumperGuiltyGearTangent": {
+      "name": "Pro Jumper! Guilty Gear Tangent!?",
+      "url": "https://en.wikipedia.org/wiki/Pro_Jumper!_Guilty_Gear_Tangent!%3F",
+      "date": "2010-01-01"
+    },
+    "HardCorpsUprising": {
+      "name": "Hard Corps: Uprising",
+      "url": "https://en.wikipedia.org/wiki/Hard_Corps:_Uprising",
+      "date": "2011-01-01"
+    },
+    "NurarihyonNoMagoHyakkiRyouranTaisen": {
+      "name": "Nurarihyon no Mago: Hyakki Ryouran Taisen",
+      "url": "https://en.wikipedia.org/wiki/Nura:_Rise_of_the_Yokai_Clan",
+      "date": "2011-01-01"
+    },
+    "BlazblueChronophantasma": {
+      "name": "BlazBlue: Chronophantasma",
+      "url": "https://en.wikipedia.org/wiki/BlazBlue:_Chrono_Phantasma",
+      "date": "2012-01-01"
+    },
+    "GuiltyGearXXAccentCorePlusR": {
+      "name": "Guilty Gear XX Accent Core Plus R",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_XX_%CE%9B_Core_Plus_R",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:348550",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 348550"
+        ]
+      }
+    },
+    "BlazblueContinuumShiftExtend": {
+      "name": "BlazBlue: Continuum Shift Extend",
+      "url": "https://en.wikipedia.org/wiki/BlazBlue:_Continuum_Shift",
+      "date": "2012-01-01",
+      "files": {
+        "key": [
+          "Steam:294810",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 294810"
+        ]
+      }
+    },
+    "Persona4Arena": {
+      "name": "Persona 4 Arena",
+      "url": "https://en.wikipedia.org/wiki/Persona_4_Arena",
+      "date": "2012-01-01"
+    },
+    "KyukoshaNoShojo": {
+      "name": "Kyūkōsha no Shōjo",
+      "url": "https://en.wikipedia.org/wiki/Ky%C5%ABk%C5%8Dsha_no_Sh%C5%8Djo",
+      "date": "2012-01-01"
+    },
+    "PhiBrainKizunaNoPuzzle": {
+      "name": "Phi Brain: Kizuna no Puzzle",
+      "url": "https://en.wikipedia.org/wiki/Phi_Brain:_Puzzle_of_God",
+      "date": "2012-01-01"
+    },
+    "Persona4ArenaUltimax": {
+      "name": "Persona 4 Arena Ultimax",
+      "url": "https://en.wikipedia.org/wiki/Persona_4_Arena_Ultimax",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:1602010",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1602010"
+        ]
+      }
+    },
+    "XblazeCodeEmbryo": {
+      "name": "Xblaze Code: Embryo",
+      "url": "https://en.wikipedia.org/wiki/Xblaze_Code:_Embryo",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:421610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 421610"
+        ]
+      }
+    },
+    "MagicalBeat": {
+      "name": "Magical Beat",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2013-01-01",
+      "files": {
+        "key": [
+          "Steam:3516620",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3516620"
+        ]
+      }
+    },
+    "DamascusGearOperationTokyo": {
+      "name": "Damascus Gear: Operation Tokyo",
+      "url": "https://en.wikipedia.org/wiki/Damascus_Gear:_Operation_Tokyo",
+      "date": "2013-01-01"
+    },
+    "GuiltyGearXrdSIGN": {
+      "name": "Guilty Gear Xrd -SIGN",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_Xrd",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:376300",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 376300"
+        ]
+      }
+    },
+    "BlazblueChronophantasmaExtend": {
+      "name": "BlazBlue: Chronophantasma Extend",
+      "url": "https://en.wikipedia.org/wiki/BlazBlue:_Chrono_Phantasma",
+      "date": "2014-01-01",
+      "files": {
+        "key": [
+          "Steam:388750",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 388750"
+        ]
+      }
+    },
+    "ConveniDream": {
+      "name": "Conveni Dream",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2014-01-01"
+    },
+    "FantasyHeroUnsignedLegacy": {
+      "name": "Fantasy Hero: Unsigned Legacy",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2014-01-01"
+    },
+    "SliceIt": {
+      "name": "Slice It!",
+      "url": "https://en.wikipedia.org/wiki/Slice_It!",
+      "date": "2014-01-01"
+    },
+    "DowntownNekketsuKoushinkyokuSoreyukeDaiundoukaiAllStarSpecial": {
+      "name": "Downtown Nekketsu Koushinkyoku: Soreyuke Daiundoukai All-Star Special",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2015-01-01"
+    },
+    "FamilyTennisSP": {
+      "name": "Family Tennis SP",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2015-01-01"
+    },
+    "BlazblueCentralFiction": {
+      "name": "BlazBlue: Central Fiction",
+      "url": "https://en.wikipedia.org/wiki/BlazBlue:_Central_Fiction",
+      "date": "2015-01-01"
+    },
+    "XblazeLostMemories": {
+      "name": "Xblaze Lost: Memories",
+      "url": "https://en.wikipedia.org/wiki/Xblaze_Lost:_Memories",
+      "date": "2015-01-01",
+      "files": {
+        "key": [
+          "Steam:438940",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 438940"
+        ]
+      }
+    },
+    "DragonBallZExtremeButoden": {
+      "name": "Dragon Ball Z: Extreme Butōden",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z:_Extreme_But%C5%8Dden",
+      "date": "2015-01-01"
+    },
+    "GuiltyGearXrdRevelator": {
+      "name": "Guilty Gear Xrd -REVELATOR",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_Xrd",
+      "date": "2016-01-01"
+    },
+    "ChaseColdCaseInvestigationsDistantMemories": {
+      "name": "Chase: Cold Case Investigations - Distant Memories",
+      "url": "https://en.wikipedia.org/wiki/Chase:_Cold_Case_Investigations_-_Distant_Memories",
+      "date": "2016-01-01"
+    },
+    "InfernoClimber": {
+      "name": "Inferno Climber",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:433450",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 433450"
+        ]
+      }
+    },
+    "OnePieceGreatPirateColosseum": {
+      "name": "One Piece: Great Pirate Colosseum",
+      "url": "https://en.wikipedia.org/wiki/One_Piece:_Great_Pirate_Colosseum",
+      "date": "2016-01-01"
+    },
+    "RiverCityMeleeBattleRoyaleSP": {
+      "name": "River City Melee: Battle Royale SP",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2016-01-01"
+    },
+    "DoubleDragonIV": {
+      "name": "Double Dragon IV",
+      "url": "https://en.wikipedia.org/wiki/Double_Dragon_IV",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:528610",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 528610"
+        ]
+      }
+    },
+    "SimpleMahjongOnline": {
+      "name": "Simple Mahjong Online",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2017-01-01"
+    },
+    "BirthdaysTheBeginning": {
+      "name": "Birthdays the Beginning",
+      "url": "https://en.wikipedia.org/wiki/Birthdays_the_Beginning",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:525700",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 525700"
+        ]
+      }
+    },
+    "JakeHunterDetectiveStoryGhostOfTheDusk": {
+      "name": "Jake Hunter Detective Story: Ghost of the Dusk",
+      "url": "https://en.wikipedia.org/wiki/Jake_Hunter_Detective_Story:_Ghost_of_the_Dusk",
+      "date": "2017-01-01"
+    },
+    "Shephy": {
+      "name": "Shephy",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2017-01-01",
+      "files": {
+        "key": [
+          "Steam:651340",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 651340"
+        ]
+      }
+    },
+    "DragonBallFighterz": {
+      "name": "Dragon Ball FighterZ",
+      "url": "https://en.wikipedia.org/wiki/Dragon_Ball_FighterZ",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:678950",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 678950"
+        ]
+      }
+    },
+    "HappyBirthdays": {
+      "name": "Happy Birthdays",
+      "url": "https://en.wikipedia.org/wiki/Birthdays_the_Beginning",
+      "date": "2018-01-01"
+    },
+    "BlazblueCrossTagBattle": {
+      "name": "BlazBlue: Cross Tag Battle",
+      "url": "https://en.wikipedia.org/wiki/BlazBlue:_Cross_Tag_Battle",
+      "date": "2018-01-01",
+      "files": {
+        "key": [
+          "Steam:702890",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 702890"
+        ]
+      }
+    },
+    "WizardsSymphony": {
+      "name": "Wizard's Symphony",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2019-01-01"
+    },
+    "RiverCityMeleeMach": {
+      "name": "River City Melee Mach",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:763710",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 763710"
+        ]
+      }
+    },
+    "StayCoolKobayashiSanARiverCityRansomStory": {
+      "name": "Stay Cool, Kobayashi-San!: A River City Ransom Story",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2019-01-01",
+      "files": {
+        "key": [
+          "Steam:836590",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 836590"
+        ]
+      }
+    },
+    "CodeShifter": {
+      "name": "Code Shifter",
+      "url": "https://en.wikipedia.org/wiki/Code_Shifter",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:976570",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 976570"
+        ]
+      }
+    },
+    "GranblueFantasyVersus": {
+      "name": "Granblue Fantasy Versus",
+      "url": "https://en.wikipedia.org/wiki/Granblue_Fantasy_Versus",
+      "date": "2020-01-01",
+      "files": {
+        "key": [
+          "Steam:1090630",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1090630"
+        ]
+      }
+    },
+    "GuiltyGearStrive": {
+      "name": "Guilty Gear Strive",
+      "url": "https://en.wikipedia.org/wiki/Guilty_Gear_Strive",
+      "date": "2021-01-01",
+      "files": {
+        "key": [
+          "Steam:1384160",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1384160"
+        ]
+      }
+    },
+    "DNFDuel": {
+      "name": "DNF Duel",
+      "url": "https://en.wikipedia.org/wiki/DNF_Duel",
+      "date": "2022-01-01",
+      "files": {
+        "key": [
+          "Steam:1216060",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1216060"
+        ]
+      }
+    },
+    "GranblueFantasyVersusRising": {
+      "name": "Granblue Fantasy Versus: Rising",
+      "url": "https://en.wikipedia.org/wiki/Granblue_Fantasy_Versus:_Rising",
+      "date": "2023-01-01",
+      "files": {
+        "key": [
+          "Steam:2157560",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2157560"
+        ]
+      }
+    },
+    "AnotherCodeRecollection": {
+      "name": "Another Code: Recollection",
+      "url": "https://en.wikipedia.org/wiki/Another_Code:_Recollection",
+      "date": "2024-01-01"
+    },
+    "UmamusumePrettyDerbyPartyDash": {
+      "name": "Umamusume: Pretty Derby - Party Dash",
+      "url": "https://en.wikipedia.org/wiki/Umamusume:_Pretty_Derby",
+      "date": "2024-01-01",
+      "files": {
+        "key": [
+          "Steam:2313020",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 2313020"
+        ]
+      }
+    },
+    "DearMeIWas": {
+      "name": "Dear me, I was",
+      "url": "https://en.wikipedia.org/wiki/Dear_me%2C_I_was...",
+      "date": "2025-01-01",
+      "files": {
+        "key": [
+          "Steam:3891510",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3891510"
+        ]
+      }
+    },
+    "Goritaire": {
+      "name": "Goritaire",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3882520",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3882520"
+        ]
+      }
+    },
+    "DamonAndBaby": {
+      "name": "Damon and Baby",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3557460",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3557460"
+        ]
+      }
+    },
+    "MarvelTokonFightingSouls": {
+      "name": "Marvel Tōkon: Fighting Souls",
+      "url": "https://en.wikipedia.org/wiki/Marvel_T%C5%8Dkon:_Fighting_Souls",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3787240",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3787240"
+        ]
+      }
+    },
+    "Donutal": {
+      "name": "Donutal",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2026-01-01",
+      "files": {
+        "key": [
+          "Steam:3971730",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3971730"
+        ]
+      }
+    },
+    "RiverCitySurvivorsDowntownOfTheDead": {
+      "name": "River City Survivors: Downtown of the Dead",
+      "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
+      "date": "2026-01-01"
+    }
+  }
+}

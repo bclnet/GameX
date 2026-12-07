@@ -287,6 +287,19 @@
       "name": "Quiz Tonosama no Yabou 2",
       "date": "1995-01-01"
     },
+    "RDR2": {
+      "name": "Red Dead Redemption 2",
+      "dnl": "https://store.steampowered.com/app/1174180",
+      "date": "Dec 5, 2019",
+      "files": {
+        "key": [
+          "Steam:1174180",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1174180",
+          "Local:Red Dead Redemption 2"
+        ],
+        "path": "main"
+      }
+    },
     "RDR": {
       "name": "Red Dead Revolver",
       "url": "https://en.wikipedia.org/wiki/Red_Dead_Revolver",

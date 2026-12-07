@@ -99,6 +99,10 @@
     "name": "Phoenix Wright: Ace Attorney - Trials and Tribulations",
     "files": []
   },
+  "PWAA:T": {
+    "name": "Phoenix Wright: Ace Attorney Trilogy",
+    "files": []
+  },
   "Pinball:M": {
     "name": "Pinball Magic",
     "files": []
@@ -203,6 +207,10 @@
     "name": "Quiz Tonosama no Yabou 2",
     "files": []
   },
+  "RDR2": {
+    "name": "Red Dead Redemption 2",
+    "files": []
+  },
   "RDR": {
     "name": "Red Dead Revolver",
     "files": []
@@ -289,6 +297,14 @@
   },
   "REC:VXHD": {
     "name": "Resident Evil - Code: Veronica X HD",
+    "files": []
+  },
+  "RE:RV": {
+    "name": "Resident Evil Re:Verse",
+    "files": []
+  },
+  "RER": {
+    "name": "Resident Evil Resistance",
     "files": []
   },
   "RE:DA": {

@@ -1036,7 +1036,7 @@ enum ArchiveValue {
     Archives(Vec<Arc<dyn Archive>>),
 }
 
-/// C# `DateTime.Parse` for the specs' forms: `yyyy-MM-dd`, `MMMM d, yyyy`, `MMM d, yyyy` and `d MMMM yyyy`.
+/// C# `DateTime.Parse` for the specs' forms: `yyyy-MM-dd`, `yyyy-MM` (day 1), `MMMM d, yyyy`, `MMM d, yyyy` and `d MMMM yyyy`.
 fn parseDate(s: &str) -> io::Result<SystemTime> {
     const MONTHS: [&str; 12] = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
     let bad = || Error::new(ErrorKind::InvalidData, format!("String '{s}' was not recognized as a valid DateTime."));
@@ -1045,6 +1045,7 @@ fn parseDate(s: &str) -> io::Result<SystemTime> {
     let p: Vec<&str> = s.split(['-', ' ', ',']).filter(|z| !z.is_empty()).collect();
     let (y, m, d) = match p[..] {
         [y, m, d] if y.len() == 4 && y.bytes().all(|c| c.is_ascii_digit()) => (num(y)?, num(m)?, num(d)?),
+        [y, m] if y.len() == 4 && y.bytes().all(|c| c.is_ascii_digit()) && m.bytes().all(|c| c.is_ascii_digit()) => (num(y)?, num(m)?, 1),
         [m, d, y] if m.starts_with(|c: char| c.is_alphabetic()) => (num(y)?, month(m)?, num(d)?),
         [d, m, y] => (num(y)?, month(m)?, num(d)?),
         _ => return Err(bad()),
@@ -1203,6 +1204,7 @@ mod tests {
         assert_eq!(parseDate("June 21, 2001").unwrap(), parseDate("2001-06-21").unwrap());
         assert_eq!(parseDate("1970-01-02").unwrap(), UNIX_EPOCH + Duration::from_secs(86400));
         assert_eq!(parseDate("2000-03-01").unwrap(), UNIX_EPOCH + Duration::from_secs(951868800));
+        assert_eq!(parseDate("2008-09").unwrap(), parseDate("2008-09-01").unwrap());
     }
 
     #[test]

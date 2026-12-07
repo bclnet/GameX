@@ -191,6 +191,14 @@
     "name": "Mega Man IV",
     "files": []
   },
+  "MM:LC": {
+    "name": "Mega Man Legacy Collection",
+    "files": []
+  },
+  "MM:LC2": {
+    "name": "Mega Man Legacy Collection 2",
+    "files": []
+  },
   "MML": {
     "name": "Mega Man Legends",
     "files": []
@@ -245,6 +253,10 @@
   },
   "MMX:C": {
     "name": "Mega Man X Collection",
+    "files": []
+  },
+  "MM:XD": {
+    "name": "Mega Man X DiVE",
     "files": []
   },
   "MMX:CM": {
@@ -313,6 +325,10 @@
   },
   "MMZ:C": {
     "name": "Mega Man Zero Collection",
+    "files": []
+  },
+  "MMZX:LC": {
+    "name": "Mega Man Zero/ZX Legacy Collection",
     "files": []
   },
   "MMZX": {
@@ -443,8 +459,16 @@
     "name": "Monster Hunter Portable 3rd HD ver.",
     "files": []
   },
+  "MHR": {
+    "name": "Monster Hunter Rise",
+    "files": []
+  },
   "MH:S": {
     "name": "Monster Hunter Stories",
+    "files": []
+  },
+  "MH:S2": {
+    "name": "Monster Hunter Stories 2: Wings of Ruin",
     "files": []
   },
   "MH:T": {

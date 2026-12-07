@@ -1,6 +1,4 @@
-﻿//#define Arkane
-//#define Bethesda
-//#define Blizzard
+﻿//#define Activision
 //#define Bohemia
 //#define Capcom
 //#define Cig
@@ -14,13 +12,10 @@
 //#define Gamebryo
 //#define GoldenArc
 //#define HoYoverse
-//#define ID
 //#define Interplay
 //#define IO
-//#define IW
 //#define Kadokawa
 //#define Larian
-//#define Monolith
 //#define Nacon
 //#define Nintendo
 //#define Paradox
@@ -37,6 +32,7 @@
 //#define Valve
 //#define WB
 //#define Xbox
+//#define ZeniMax
 
 namespace GameX;
 
@@ -54,49 +50,14 @@ public partial class FamilyManager {
         public bool ForceOpen;
     }
 
-#if Arkane
-    public static GlobalOption Option = new() {
-        Engine = "VK",
-        ForceOpen = true,
-        ForcePath = "sample:1",
-        Family = "ZeniMax",
-        Game = "AF", // Arx Fatalis
-        //Game = "DOM", // Dark Messiah of Might and Magic [source]
-        //Game = "DH", // Dishonored [unreal]
-        //Game = "DH2", // Dishonored 2
-        //Game = "P", // Prey [cryengine]
-        //Game = "D:DOTO", // Dishonored: Death of the Outsider
-        //Game = "W:YB", // Wolfenstein: Youngblood [idTech:6]
-        //Game = "W:CP", // Wolfenstein: Cyberpilot [idTech:6]
-        //Game = "DL", // Deathloop
-        //Missing: Game = "RF", // Redfall (future)
-    };
-#elif Bethesda
-    public static GlobalOption Option = new() {
-        Engine = "GL",
-        ForceOpen = true,
-        ForcePath = "sample:2",
-        Family = "ZeniMax",
-        Game = "Morrowind", // The Elder Scrolls III: Morrowind
-        //Game = "Oblivion", // The Elder Scrolls IV: Oblivion
-        //Game = "Fallout3", // Fallout 3
-        //Game = "FalloutNV", // Fallout New Vegas
-        //Game = "Skyrim", // The Elder Scrolls V: Skyrim
-        //Game = "Fallout4", // Fallout 4
-        //Game = "SkyrimSE", // The Elder Scrolls V: Skyrim – Special Edition
-        //Game = "Fallout:S", // Fallout Shelter
-        //Game = "Fallout4VR", // Fallout 4 VR
-        //Game = "SkyrimVR", // The Elder Scrolls V: Skyrim VR
-        //Game = "Fallout76", // Fallout 76
-        //Game = "Starfield", // Starfield
-        //Game = "Oblivion:R", // The Elder Scrolls IV: Oblivion Remastered
-    };
-#elif Blizzard
+#if Activision
     public static GlobalOption Option = new() {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "Activision",
+
+        // Activision+Blizzard
         //Game = "SC", // StarCraft
         //Game = "D2R", // Diablo II: Resurrected
         //Missing: Game = "W3", // Warcraft III: Reign of Chaos
@@ -109,6 +70,25 @@ public partial class FamilyManager {
         //Game = "DI", // Diablo Immortal
         //Game = "OW2", // Overwatch 2
         //Game = "D4", // Diablo IV
+
+        // Activision+IW
+        //Game = "COD", // Call of Duty - IWD
+        //Game = "COD2", // Call of Duty 2 - IWD
+        //Game = "COD4", // Call of Duty 4: Modern Warfare - IWD, FF
+        Game = "WaW", // Call of Duty: World at War - IWD, FF
+        //Game = "MW2", // Call of Duty: Modern Warfare 2
+        //Game = "MW3", // Call of Duty: Call of Duty: Modern Warfare 3
+        //Game = "MW3", // Call of Duty: Modern Warfare 3
+        //Game = "WWII", // Call of Duty: WWII
+        //Game = "BO4", // Call of Duty Black Ops 4
+        //Game = "BOCW", // Call of Duty Black Ops Cold War
+        //Game = "Vanguard", // Call of Duty Vanguard
+
+        // Activision
+        //Game = "COD:BO", // Call of Duty: Black Ops - IWD, FF
+        //Game = "COD:BO2", // Call of Duty: Black Ops 2 - FF
+        //Game = "COD:AW", // Call of Duty: Advanced Warfare
+        //Game = "COD:BO3", // Call of Duty: Black Ops III - XPAC,FF
     };
 #elif Bohemia
     public static GlobalOption Option = new() {
@@ -141,13 +121,13 @@ public partial class FamilyManager {
         //ForceOpen = true,
         ForcePath = "sample:*",
         Family = "Capcom",
-        // 0+D
+
+        // Capcom+0-D
         //Game = "AAI:ME", // Ace Attorney Investigations: Miles Edgeworth
         //Game = "AoB", // Age of Booty [console]
         //Game = "AJ:AA", // Apollo Justice: Ace Attorney
         //Game = "AYSTa5G", // Are You Smarter Than a 5th Grader? 2009 Edition [mobile]
         //Game = "RE7:BH", // Resident Evil 7: Biohazard
-        //Game = "RE7:CV", // Resident Evil - Code: Veronica [console]
         //Game = "BC", // Bionic Commando
         //Game = "BC:R", // Bionic Commando Rearmed
         //Game = "BC:R2", // Bionic Commando Rearmed 2
@@ -178,27 +158,34 @@ public partial class FamilyManager {
         //Game = "DD2", // Dragon's Dogma II
         //Game = "DT:R", // DuckTales: Remastered
         //Game = "DnD:CoM", // Dungeons & Dragons: Chronicles of Mystara
-
-        // 0+D
         //Game = "Fighting:C", // [] Capcom Fighting Collection
+
+        // Capcom+E-L
         //Game = "GNG:R", // Ghosts 'n Goblins Resurrection
+
+        // Capcom+M
         //Game = "MM:LC", // Mega Man Legacy Collection
         //Game = "MM:LC2", // Mega Man Legacy Collection 2
         //Game = "MM:XD", // Mega Man X DiVE [Unity]
         //Game = "MMZX:LC", // Mega Man Zero/ZX Legacy Collection
         //Game = "MHR", // Monster Hunter Rise
         //Game = "MH:S2", // Monster Hunter Stories 2: Wings of Ruin
+        //Game = "Mercs:PP", // MERCS
 
+        // Capcom+N-R
         //Game = "PWAA:T", // Phoenix Wright: Ace Attorney Trilogy
         //Game = "RDR2", // Red Dead Redemption 2
         //Game = "RER", // Resident Evil Resistance
         //Game = "RE:RV", // Resident Evil Re:Verse
 
+        // Capcom+T-Z
         //Game = "Disney:AC", // The Disney Afternoon Collection
         //Game = "TGAA:C", // The Great Ace Attorney Chronicles
         //Game = "USF4", // Ultra Street Fighter IV
-        //Game = "Mercs:PP", // MERCS
         //Game = "Turok:DH", // Turok
+
+        // Capcom
+        //Game = "RE7:CV", // Resident Evil - Code: Veronica [console]
     };
 #elif Cig
     public static GlobalOption Option = new() {
@@ -246,6 +233,8 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:0",
         Family = "Disney",
+
+        // Disney+Lucas
         //Game = "PP", // PHM Pegasus
         Game = "MM", // Maniac Mansion - Scumm
         //Game = "SF", // Strike Fleet
@@ -330,6 +319,61 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "EA",
+
+        // EA+Bioware
+        //Game = "SS", // Shattered Steel [BioWare]
+        //Game = "BG", // Baldur's Gate [BioWare]
+        //Game = "MDK2", // MDK2 [BioWare]
+        //Game = "BG2", // Baldur's Gate II: Shadows of Amn [BioWare]
+        //Game = "NWN", // Neverwinter Nights [BioWare]
+        //Game = "KotOR", // Star Wars: Knights of the Old Republic [BioWare]
+        //Game = "JE", // Jade Empire [BioWare]
+        //Game = "ME", // Mass Effect [BioWare]
+        //Game = "NWN2", // Neverwinter Nights 2 [BioWare]
+        //Game = "DA:O", // Dragon Age: Origins [BioWare]
+        //Game = "ME2", // Mass Effect 2 [BioWare]
+        //Game = "DA2", // Dragon Age II [BioWare]
+        //Game = "SWTOR", // Star Wars: The Old Republic [BioWare]
+        //Game = "ME3", // Mass Effect 3 [BioWare]
+        //Game = "DA:I", // Dragon Age: Inquisition [BioWare]
+        //Game = "ME:A", // Mass Effect: Andromeda [BioWare]
+        //Game = "A", // Anthem [BioWare]
+        //Game = "ME:LE", // Mass Effect: Legendary Edition [BioWare]
+
+        // EA+Bullfrog
+        //Game = "P", // Populous [Bullfrog]
+        //Game = "P2", // Populous II: Trials of the Olympian Gods [Bullfrog]
+        //Game = "S", // Syndicate [Bullfrog]
+        //Game = "MC", // Magic Carpet [Bullfrog]
+        //Game = "TP", // Theme Park [Bullfrog]
+        //Game = "MC2", // Magic Carpet 2 [Bullfrog]
+        //Game = "S2", // Syndicate Wars [Bullfrog]
+        //Game = "TH", // Theme Hospital [Bullfrog]
+        //Game = "DK", // Dungeon Keeper [Bullfrog]
+        //Game = "P3", // Populous: The Beginning [Bullfrog]
+        //Game = "DK2", // Dungeon Keeper 2 [Bullfrog]
+        //Game = "PS:SH", // Psycho Santa [Shadow Hand Games] [Bullfrog]
+        //Game = "GeneWars", // GeneWars [Bullfrog]
+
+        // EA+DICE
+        //Game = "Battlefield6", // Battlefield 6
+        //Game = "BattlefieldHardline", // Battlefield Hardline
+        //Game = "Motorhead", // Motorhead [DICE]
+        //Game = "BF2", // Battlefield 2 [DICE]
+        //Game = "MiE", // Mirror's Edge [DICE]
+        //Game = "BF:BC2", // Battlefield: Bad Company 2 [DICE]
+        //Game = "BF3", // Battlefield 3 [DICE]
+        //Game = "BF4", // Battlefield 4 [DICE]
+        //Game = "BattlefieldHardline", // Battlefield Hardline [DICE]
+        //Game = "SWB", // Star Wars Battlefront [DICE]
+        //Game = "MEC", // Mirror's Edge Catalyst [DICE]
+        //Game = "BF1", // Battlefield 1 [DICE]
+        //Game = "SWB2", // Star Wars Battlefront II [DICE]
+        //Game = "BFV", // Battlefield V [DICE]
+        //Game = "BF2042", // Battlefield 2042 [DICE]
+        //Game = "Battlefield6", // Battlefield 6 [DICE]
+
+        // EA+EA
         //Game = "MULE", // M.U.L.E.
         //Game = "TimothyLearySMindMirror", // Timothy Leary's Mind Mirror
         //Game = "TKO", // TKO
@@ -369,7 +413,6 @@ public partial class FamilyManager {
         //Game = "EASportsFC25", // EA Sports FC 25
         //Game = "SplitFiction", // Split Fiction
         //Game = "EASportsFC26", // EA Sports FC 26
-        //Game = "Battlefield6", // Battlefield 6
         //Game = "PlantsVsZombiesReplanted", // Plants vs. Zombies: Replanted
         //Game = "EASportsCollegeFootball27", // EA Sports College Football 27
         //Game = "DeadSpace2", // Dead Space 2
@@ -393,7 +436,6 @@ public partial class FamilyManager {
         //Game = "Bejeweled3", // Bejeweled 3
         //Game = "CommandConquerGeneralsZeroHour", // Command & Conquer: Generals – Zero Hour
         //Game = "FreedomFighters", // Freedom Fighters
-        //Game = "BattlefieldHardline", // Battlefield Hardline
         //Game = "NeedSpeed", // Need for Speed
         //Game = "Unravel", // Unravel
         //Game = "AloneDark2", // Alone in the Dark 2
@@ -428,57 +470,16 @@ public partial class FamilyManager {
         //Game = "JewelQuestMysteries", // Jewel Quest Mysteries
         //Game = "Auditorium", // Auditorium
         //Game = "Saboteur", // The Saboteur
-        //Game = "SS", // Shattered Steel [BioWare]
-        //Game = "BG", // Baldur's Gate [BioWare]
-        //Game = "MDK2", // MDK2 [BioWare]
-        //Game = "BG2", // Baldur's Gate II: Shadows of Amn [BioWare]
-        //Game = "NWN", // Neverwinter Nights [BioWare]
-        //Game = "KotOR", // Star Wars: Knights of the Old Republic [BioWare]
-        //Game = "JE", // Jade Empire [BioWare]
-        //Game = "ME", // Mass Effect [BioWare]
-        //Game = "NWN2", // Neverwinter Nights 2 [BioWare]
-        //Game = "DA:O", // Dragon Age: Origins [BioWare]
-        //Game = "ME2", // Mass Effect 2 [BioWare]
-        //Game = "DA2", // Dragon Age II [BioWare]
-        //Game = "SWTOR", // Star Wars: The Old Republic [BioWare]
-        //Game = "ME3", // Mass Effect 3 [BioWare]
-        //Game = "DA:I", // Dragon Age: Inquisition [BioWare]
-        //Game = "ME:A", // Mass Effect: Andromeda [BioWare]
-        //Game = "A", // Anthem [BioWare]
-        //Game = "ME:LE", // Mass Effect: Legendary Edition [BioWare]
-        //Game = "P", // Populous [Bullfrog]
-        //Game = "P2", // Populous II: Trials of the Olympian Gods [Bullfrog]
-        //Game = "S", // Syndicate [Bullfrog]
-        //Game = "MC", // Magic Carpet [Bullfrog]
-        //Game = "TP", // Theme Park [Bullfrog]
-        //Game = "MC2", // Magic Carpet 2 [Bullfrog]
-        //Game = "S2", // Syndicate Wars [Bullfrog]
-        //Game = "TH", // Theme Hospital [Bullfrog]
-        //Game = "DK", // Dungeon Keeper [Bullfrog]
-        //Game = "P3", // Populous: The Beginning [Bullfrog]
-        //Game = "DK2", // Dungeon Keeper 2 [Bullfrog]
-        //Game = "PS:SH", // Psycho Santa [Shadow Hand Games] [Bullfrog]
-        //Game = "GeneWars", // GeneWars [Bullfrog]
-        //Game = "Motorhead", // Motorhead [DICE]
-        //Game = "BF2", // Battlefield 2 [DICE]
-        //Game = "MiE", // Mirror's Edge [DICE]
-        //Game = "BF:BC2", // Battlefield: Bad Company 2 [DICE]
-        //Game = "BF3", // Battlefield 3 [DICE]
-        //Game = "BF4", // Battlefield 4 [DICE]
-        //Game = "BattlefieldHardline", // Battlefield Hardline [DICE]
-        //Game = "SWB", // Star Wars Battlefront [DICE]
-        //Game = "MEC", // Mirror's Edge Catalyst [DICE]
-        //Game = "BF1", // Battlefield 1 [DICE]
-        //Game = "SWB2", // Star Wars Battlefront II [DICE]
-        //Game = "BFV", // Battlefield V [DICE]
-        //Game = "BF2042", // Battlefield 2042 [DICE]
-        //Game = "Battlefield6", // Battlefield 6 [DICE]
+
+        // EA+Mythic
         //Game = "RM", // Rolemaster: Magestorm [Mythic]
         //Game = "AO", // Aliens Online [Mythic]
         //Game = "GO", // Godzilla Online [Mythic]
         //Game = "DAoC", // Dark Age of Camelot [Mythic]
         //Game = "WAR", // Warhammer Online: Age of Reckoning [Mythic]
         //Game = "UO:SA", // Ultima Online: Stygian Abyss [Mythic]
+
+        // EA+Origin
         //Game = "U8", // Ultima 8 [Origin]
         //Game = "UO", // Ultima Online [Origin]
         //Game = "U9", // Ultima IX [Origin]
@@ -490,6 +491,8 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "Embracer",
+
+        // Embracer+Beamdog
         //Game = "MDK2:HD", // MDK2 HD [Beamdog]
         //Game = "BG:EE", // Baldur's Gate: Enhanced Edition [Beamdog]
         //Game = "BG2:EE", // Baldur's Gate II: Enhanced Edition [Beamdog]
@@ -498,6 +501,8 @@ public partial class FamilyManager {
         //Game = "NWN:EE", // Neverwinter Nights: Enhanced Edition [Beamdog]
         //Game = "AA", // Neverwinter Nights: Enhanced Edition [Beamdog]
         //Game = "M", // Mythforce [Beamdog]
+
+        // Embracer+Crystal
         //Game = "CnB", // Crash 'n Burn [Crystal]
         //Game = "TE", // Total Eclipse [Crystal]
         //Game = "OWI", // Off-World Interceptor [Crystal]
@@ -537,6 +542,8 @@ public partial class FamilyManager {
         //Game = "Avengers", // Marvel's Avengers [Crystal]
         //Game = "TR:TBA", // Tomb Raider: Legacy of Atlantis [Crystal]
         //Game = "PDark", // Perfect Dark [Crystal]
+
+        // Embracer+Volition
         //Game = "D", // Descent [Volition]
         //Game = "D2", // Descent II [Volition]
         //Game = "FS", // Descent: FreeSpace - The Great War [Volition]
@@ -557,8 +564,12 @@ public partial class FamilyManager {
         //Game = "AoM", // Agents of Mayhem [Volition]
         //Game = "RF:GR", // Red Faction: Guerrilla Re-Mars-tered [Volition]
         //Game = "SR", // Saints Row [Volition]
+
+        // Embracer+Warhorse
         //Game = "KC:D", // Kingdom Come: Deliverance [Warhorse]
         //Game = "KC:D2", // Kingdom Come: Deliverance II [Warhorse]
+
+        // Embracer+X4A
         //Game = "M2033", // Metro 2033 [X4A]
         //Game = "M2033:R", // Metro 2033 Redux [X4A]
         //Game = "M:LL:R", // Metro: Last Light Redux [X4A]
@@ -615,6 +626,8 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:1",
         Family = "GoldenArc",
+
+        // GoldenArc+ArcGames
         //Game = "PW:I", // Perfect World International [Perfect World]
         //Game = "EtherSaga", // Ether Saga Online [Perfect World]
         //Game = "JD", // Jade Dynasty [Perfect World]
@@ -639,6 +652,8 @@ public partial class FamilyManager {
         //Game = "OotSS", // Order of the Sinking Star [Thekla, Inc.]
         //Game = "LoMA", // Legend of Martial Arts [Perfect World]
         //Game = "AoH", // Arena of Heroes [Perfect World]
+
+        // GoldenArc+Cryptic
         Game = "CO", // Champions Online [open, read]
         //Game = "STO", // Star Trek Online [open, read]
         //Game = "NVW", // Neverwinter [open, read]
@@ -651,30 +666,14 @@ public partial class FamilyManager {
         Family = "HoYoverse",
         //Game = "ZZZ", // Zenless Zone Zero
     };
-#elif ID
-    public static GlobalOption Option = new() {
-        Engine = "GL",
-        ForceOpen = true,
-        ForcePath = "sample:1",
-        Family = "ZeniMax",
-        Game = "Q", // Quake [2]
-        //Game = "Q2", // Quake II [25]
-        //Game = "Q3", // Quake III Arena [3]
-        //Game = "D3", // Doom 3 [4]
-        //Game = "Q:L", // Quake Live [3]
-        //Game = "R", // Rage [5]
-        //Game = "D", // Doom (2016) [6]
-        //Game = "D:VFR", // Doom VFR [6]
-        //Game = "R2", // Rage 2 [Apex]
-        //Game = "D:E", // Doom Eternal [7]
-        //Game = "Q:C", // Quake Champions [7]
-    };
 #elif Interplay
     public static GlobalOption Option = new() {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "Interplay",
+
+        // Interplay+Black
         //Game = "Fallout", // Fallout
         //Game = "Fallout2", // Fallout 2
     };
@@ -698,34 +697,14 @@ public partial class FamilyManager {
         //Game = "007:FL", // 007 First Light
         //Game = "H:CTR", // Hitman Classic Trilogy Remastered
     };
-#elif IW
-    public static GlobalOption Option = new() {
-        Engine = "GL",
-        ForceOpen = true,
-        ForcePath = "sample:0",
-        Family = "Activision",
-        //Game = "COD", // Call of Duty - IWD
-        //Game = "COD2", // Call of Duty 2 - IWD
-        //Game = "COD4", // Call of Duty 4: Modern Warfare - IWD, FF
-        Game = "WaW", // Call of Duty: World at War - IWD, FF
-        //Game = "MW2", // Call of Duty: Modern Warfare 2
-        //Game = "COD:BO", // Call of Duty: Black Ops - IWD, FF
-        //Game = "MW3", // Call of Duty: Call of Duty: Modern Warfare 3
-        //Game = "COD:BO2", // Call of Duty: Black Ops 2 - FF
-        //Game = "COD:AW", // Call of Duty: Advanced Warfare
-        //Game = "COD:BO3", // Call of Duty: Black Ops III - XPAC,FF
-        //Game = "MW3", // Call of Duty: Modern Warfare 3
-        //Game = "WWII", // Call of Duty: WWII
-        //Game = "BO4", // Call of Duty Black Ops 4
-        //Game = "BOCW", // Call of Duty Black Ops Cold War
-        //Game = "Vanguard", // Call of Duty Vanguard
-    };
 #elif Kadokawa
     public static GlobalOption Option = new() {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "Kadokawa",
+
+        // Kadokawa+FromSoftware
         //Game = "AC:LR", // Armored Core: Last Raven
         //Game = "CH", // Chromehounds
         //Game = "AC4", // Armored Core 4
@@ -751,26 +730,18 @@ public partial class FamilyManager {
         //Game = "DOS2", // Divinity: Original Sin II
         //Game = "BG3", // Baldur's Gate 3
     };
-#elif Monolith
-    public static GlobalOption Option = new() {
-        Engine = "GL",
-        ForceOpen = true,
-        ForcePath = "sample:*",
-        Family = "WB",
-        //Game = "FEAR", // F.E.A.R.
-        //Game = "FEAR:EP", // F.E.A.R.: Extraction Point
-        //Game = "FEAR:PM", // F.E.A.R.: Perseus Mandate
-        //Game = "FEAR2", // F.E.A.R. 2: Project Origin
-        //Game = "FEAR3", // F.E.A.R. 3
-    };
 #elif Nacon
     public static GlobalOption Option = new() {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "Nacon",
-        //Game = "Council", // Council
+
+        // Nacon+Cyanide
         //Game = "Werewolf:TA", // Werewolf: The Apocalypse - Earthblood
+
+        // Nacon
+        //Game = "Council", // Council
     };
 #elif Nintendo
     public static GlobalOption Option = new() {
@@ -778,6 +749,8 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:0",
         Family = "Nintendo",
+
+        // Nintendo+EPD
         Game = "Z:TFH", // The Legend of Zelda: Tri Force Heroes
         //Game = "AC:AF", // Animal Crossing: Amiibo Festival
         //Game = "SFZ", // Star Fox Zero
@@ -787,6 +760,8 @@ public partial class FamilyManager {
         //Game = "CaptainToad:TT", // Captain Toad: Treasure Tracker
         //Game = "NSMB:UD", // New Super Mario Bros. U Deluxe
         //Game = "Pikmin3D", // Pikmin 3 Deluxe
+
+        // Nintendo
         //Game = "XX", // XX
         //Game = "XX", // XX
         //Game = "XX", // XX
@@ -859,6 +834,8 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "Sega",
+
+        // Sega+CreativeAssembly
         //Game = "RomeTotalWar", // Rome: Total War [Creative Assembly]
         //Game = "RomeTotalWarAlexander", // Rome: Total War: Alexander [Creative Assembly]
         //Game = "VikingBattleForAsgard", // Viking: Battle for Asgard [Creative Assembly]
@@ -882,6 +859,8 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "Sony",
+
+        // Sony+Bungie
         //Game = "Destiny2", // Destiny 2 [Bungie]
         //Game = "Marathon:R", // Marathon [Bungie]
     };
@@ -891,12 +870,16 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:0",
         Family = "TakeTwo",
+
+        // TakeTwo+Firaxis
         //Game = "UE1", // Unreal [Firaxis]
         //Game = "BioShock", // BioShock [Firaxis]
         //Game = "BioShockR", // BioShock Remastered [Firaxis]
         //Game = "BioShock2", // BioShock 2 [Firaxis]
         //Game = "BioShock2R", // BioShock 2 Remastered [Firaxis]
         //Game = "BioShock:Inf", // BioShock Infinite [Firaxis]
+
+        // TakeTwo+Rockstar
         //Game = "GTA", // Grand Theft Auto [Rockstar]
         //Game = "MTM64", // Monster Truck Madness 64 [Rockstar]
         //Game = "GTA2", // Grand Theft Auto 2 [Rockstar]
@@ -945,6 +928,8 @@ public partial class FamilyManager {
         //Game = "LAN:VR", // L.A. Noire: The VR Case Files [Rockstar]
         //Game = "RDR2", // Red Dead Redemption 2 [Rockstar]
         //Game = "RDO", // Red Dead Online [Rockstar]
+
+        // TakeTwo+X2K
         Game = "XX", // XX [X2K]
     };
 #elif Tencent
@@ -960,9 +945,15 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "Ubisoft",
-        //Game = "XX", // xx
+
+        // Ubisoft+2010-2019
         //Game = "Intruder:S", // Intruder [Superboss Games]
+
+        // Ubisoft+2020-present
         //Game = "Fred:R", // Fred [Regen]
+
+        // Ubisoft
+        //Game = "XX", // xx
     };
 #elif Uncore
     public static GlobalOption Option = new() {
@@ -1037,7 +1028,16 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:0",
         Family = "WB",
+
+        // WB+Boston
         Game = "AC", // Asheron's Call [open, read, texture:GL]
+
+        // WB+Monolith
+        //Game = "FEAR", // F.E.A.R.
+        //Game = "FEAR:EP", // F.E.A.R.: Extraction Point
+        //Game = "FEAR:PM", // F.E.A.R.: Perseus Mandate
+        //Game = "FEAR2", // F.E.A.R. 2: Project Origin
+        //Game = "FEAR3", // F.E.A.R. 3
     };
 #elif Xbox
     public static GlobalOption Option = new() {
@@ -1169,6 +1169,53 @@ public partial class FamilyManager {
         //Game = "Fable:R", // Fable [Playground Games]
         //Game = "Whacked:R", // Whacked! [Backwards Lazy Studios]
         //Game = "HarborMaster:R", // Harbor Master [J1900 Games]
+    };
+#elif ZeniMax
+    public static GlobalOption Option = new() {
+        Engine = "VK",
+        ForceOpen = true,
+        ForcePath = "sample:1",
+        Family = "ZeniMax",
+
+        // ZeniMax+Arkane
+        Game = "AF", // Arx Fatalis
+        //Game = "DOM", // Dark Messiah of Might and Magic [source]
+        //Game = "DH", // Dishonored [unreal]
+        //Game = "DH2", // Dishonored 2
+        //Game = "P", // Prey [cryengine]
+        //Game = "D:DOTO", // Dishonored: Death of the Outsider
+        //Game = "W:YB", // Wolfenstein: Youngblood [idTech:6]
+        //Game = "W:CP", // Wolfenstein: Cyberpilot [idTech:6]
+        //Game = "DL", // Deathloop
+        //Missing: Game = "RF", // Redfall (future)
+
+        // ZeniMax+Bethesda
+        //Game = "Morrowind", // The Elder Scrolls III: Morrowind
+        //Game = "Oblivion", // The Elder Scrolls IV: Oblivion
+        //Game = "Fallout3", // Fallout 3
+        //Game = "FalloutNV", // Fallout New Vegas
+        //Game = "Skyrim", // The Elder Scrolls V: Skyrim
+        //Game = "Fallout4", // Fallout 4
+        //Game = "SkyrimSE", // The Elder Scrolls V: Skyrim – Special Edition
+        //Game = "Fallout:S", // Fallout Shelter
+        //Game = "Fallout4VR", // Fallout 4 VR
+        //Game = "SkyrimVR", // The Elder Scrolls V: Skyrim VR
+        //Game = "Fallout76", // Fallout 76
+        //Game = "Starfield", // Starfield
+        //Game = "Oblivion:R", // The Elder Scrolls IV: Oblivion Remastered
+
+        // ZeniMax+ID
+        //Game = "Q", // Quake [2]
+        //Game = "Q2", // Quake II [25]
+        //Game = "Q3", // Quake III Arena [3]
+        //Game = "D3", // Doom 3 [4]
+        //Game = "Q:L", // Quake Live [3]
+        //Game = "R", // Rage [5]
+        //Game = "D", // Doom (2016) [6]
+        //Game = "D:VFR", // Doom VFR [6]
+        //Game = "R2", // Rage 2 [Apex]
+        //Game = "D:E", // Doom Eternal [7]
+        //Game = "Q:C", // Quake Champions [7]
     };
 #else
     public static GlobalOption Option = new() { };

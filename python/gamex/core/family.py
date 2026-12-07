@@ -406,7 +406,7 @@ class FamilyGame:
             self.engine = _valueF(elem, 'engine', parseEngine, dgame.engine)
             self.resource = _value(elem, 'resource', dgame.resource)
             self.urls = _list(elem, 'url')
-            self.date = _valueF(elem, 'date', lambda s: datetime.strptime(s, '%Y-%m-%d' if s[0].isdigit() else '%b %d, %Y' if s.find(' ') == 3 else '%B %d, %Y').date() if s and s != 'XXX' else None)
+            self.date = _valueF(elem, 'date', lambda s: datetime.strptime(s, '%Y-%m' if s[0].isdigit() and s.count('-') == 1 else '%Y-%m-%d' if s[0].isdigit() else '%b %d, %Y' if s.find(' ') == 3 else '%B %d, %Y').date() if s and s != 'XXX' else None)
             #self.option = _list(elem, 'option', dgame.option)
             self.arcs = _list(elem, 'arc', dgame.arcs)
             self.paths = _list(elem, 'path', dgame.paths)
@@ -568,9 +568,7 @@ def getFamily(id: str, throwOnError: bool = True) -> Family:
         FamilyManager.Families[family.id] = family
         return family
     except ImportError as e: print(f'Import Error: {path}: {e}')
-    except Exception as e:
-        print(f'{path} - {type(e).__name__}')
-        print(e)
+    except Exception as e: print(f'{path} - {type(e).__name__}'); print(e)
     if throwOnError: raise Exception(f'Unknown family: {id}')
     return family
 

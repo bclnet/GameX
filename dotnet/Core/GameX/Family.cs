@@ -1003,7 +1003,7 @@ public class FamilyGame {
     /// <value>
     /// The name of the displayed.
     /// </value>
-    public string DisplayedName => $"{Name}{(Found != null ? " - found" : null)}";
+    public string DisplayedName => $"{(Family?.Id is string id && id.Contains('+') ? id[(id.IndexOf('+') + 1)..] + ": " : null)}{Name}{(Found != null ? " - found" : null)}";
 
     /// <summary>
     /// Determines if the game has been found.

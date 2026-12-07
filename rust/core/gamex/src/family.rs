@@ -893,7 +893,14 @@ impl FamilyGame {
     pub fn family(&self) -> Arc<Family> { self.family.get().cloned().unwrap_or_else(Family::empty) }
 
     /// Gets the displayed game name.
-    pub fn displayedName(&self) -> String { format!("{}{}", self.name.as_deref().unwrap_or_default(), if self.found.is_some() { " - found" } else { "" }) }
+    pub fn displayedName(&self) -> String {
+        let name = self.name.as_deref().unwrap_or_default();
+        let found = if self.found.is_some() { " - found" } else { "" };
+        match self.family().id.split_once('+') {
+            Some((_, studio)) if !studio.is_empty() => format!("{studio}: {name}{found}"),
+            _ => format!("{name}{found}"),
+        }
+    }
 
     /// Detect
     pub fn detect(&self, id: &str, key: &str, value: &mut dyn VfsRead, func: Option<fn(&Detector, Tag) -> Tag>) -> io::Result<Tag> {

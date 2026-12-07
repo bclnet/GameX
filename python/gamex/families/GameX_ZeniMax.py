@@ -112,7 +112,7 @@ from gamex import Family, FamilyGame, Archive, BinaryArchive, FileOption
 from gamex.families.Uncore.formats.binary import Binary_Dds
 _creation = importlib.import_module("gamex.families.ZeniMax.formats.bethesda+creation.binary")
 Binary_Ba2, Binary_Bsa, Binary_Esm = (_creation.Binary_Ba2, _creation.Binary_Bsa, _creation.Binary_Esm)
-from gamex.families.Gamebryo.formats.binary import Binary_Nif
+from gamex.families.Gamebryo.formats.nif.binary import Binary_Nif
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.ZeniMax.clients.Morrowind.client import MorrowindGameClient
 

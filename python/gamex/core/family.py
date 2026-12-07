@@ -442,6 +442,13 @@ class FamilyGame:
 #   - dlcs: {self.dlcs if self.dlcs else None}
 #   - locales: {self.locales if self.locales else None}'''
 
+    def displayedName(self) -> str:
+        familyId = self.family.id if self.family else None
+        studio = familyId.split('+', 1)[1] if familyId and '+' in familyId else None
+        name = self.name or ''
+        found = ' - found' if getattr(self, 'found', None) else ''
+        return f'{studio}: {name}{found}' if studio else f'{name}{found}'
+
     # detect
     def detect(self, id: str, key: str, value: object, func: callable) -> object: return self.detectors[id].get(key, value, func) if id in self.detectors else None
 
@@ -568,7 +575,7 @@ def getFamily(id: str, throwOnError: bool = True) -> Family:
         FamilyManager.Families[family.id] = family
         return family
     except ImportError as e: print(f'Import Error: {path}: {e}')
-    except Exception as e: print(f'{path} - {type(e).__name__}'); print(e)
+    except Exception as e: print(f'{path} - {type(e).__name__}'); print(e); exit(1)
     if throwOnError: raise Exception(f'Unknown family: {id}')
     return family
 

@@ -14,8 +14,7 @@
     "NintendoFamily+MonolithSoft.Sample.json",
     "NintendoFamily+NST.Sample.json",
     "NintendoFamily+NextLevel.Sample.json",
-    "NintendoFamily+Retro.Sample.json",
-    "NintendoFamily.Sample.json"
+    "NintendoFamily+Retro.Sample.json"
   ],
   "specs": [
     "NintendoFamily+1UP.json",

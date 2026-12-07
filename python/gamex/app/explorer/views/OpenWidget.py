@@ -96,7 +96,7 @@ class OpenWidget(QWidget):
         self.gameInput.clear()
         if selectedFamily and selectedFamily.games:
             self.gameValues = list(selectedFamily.games.values())
-            self.gameInput.addItems([None] + [x.name for x in self.gameValues])
+            self.gameInput.addItems([None] + [x.displayedName() for x in self.gameValues])
 
     def game_change(self, index):
         selectedGame = self.gameSelected = self.gameValues[index - 1] if index > 0 else None

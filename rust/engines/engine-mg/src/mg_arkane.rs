@@ -79,8 +79,8 @@ pub mod mg_fts_object_builder {
 pub mod mg_bsp_object_builder {
     use std::any::Any;
 
-    use gamex_id::engines::bsp_object_builder;
-    use gamex_id::formats::binary::Binary_BspX;
+    use gamex_zenimax::engines::bsp_object_builder;
+    use gamex_zenimax_idtech::formats::idtech::binary::Binary_BspX;
 
     use crate::mg_object_holder::MgObjectHolder;
 

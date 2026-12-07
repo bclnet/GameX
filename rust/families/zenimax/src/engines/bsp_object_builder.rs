@@ -1,10 +1,10 @@
-// PORT-SOURCE: Families/GameX.ID/Engines/BspObjectBuilder.cs
+// PORT-SOURCE: Families/GameX.ZeniMax/Engines/BspObjectBuilder.cs
 // PORT-SHA: d08ebbbdaa08d173
 // PORT-STATUS: done
 //
 // Shared Quake BSP mesh. Quake is Z-up: a point is (x, z, y) * WorldScale,
 // a direction is (x, z, y).
-// Python twin: python/gamex/families/ID/engines/bspObjectBuilder.py.
+// Python twin: python/gamex/families/ZeniMax/engines/bspObjectBuilder.py.
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -12,7 +12,7 @@ use std::sync::Arc;
 use glam::{Vec2, Vec3};
 use openx_gfx::gfx::{AnyArc, MaterialStd2Prop};
 
-use crate::formats::idtech::binary::{Binary_BspX, BspLevel, BspTexture, Vector4};
+use gamex_zenimax_idtech::formats::idtech::binary::{Binary_BspX, BspLevel, BspTexture, Vector4};
 
 /// C# `BspObjectBuilder.BspSubmesh`.
 #[derive(Debug, Clone)]
@@ -108,7 +108,7 @@ fn geometry(level: &BspLevel) -> BspMesh {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::formats::idtech::binary::{BspFace, BspModel, BspPlane, BspTexinfo};
+    use gamex_zenimax_idtech::formats::idtech::binary::{BspFace, BspModel, BspPlane, BspTexinfo};
 
     fn v4(x: f32, y: f32, z: f32, w: f32) -> Vector4 { Vector4 { X: x, Y: y, Z: z, W: w } }
 

@@ -13,7 +13,8 @@ gamex = { path = "../../core/gamex" }
 gamex-arkane = { path = "../../families/arkane" }
 gamex-beamdog = { path = "../../families/beamdog" }
 gamex-black = { path = "../../families/black" }
-gamex-id = { path = "../../families/id" }
+gamex-zenimax = { path = "../../families/zenimax" }
+gamex-zenimax-idtech = { path = "../../families/zenimax-idtech" }
 gamex-bioware = { path = "../../families/bioware" }
 gamex-gamebryo = { path = "../../families/gamebryo" }
 openx-engine-unity = { path = "../../../OpenX/rust/engines/unity" }

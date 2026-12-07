@@ -27,7 +27,7 @@ use gamex_crytek::crytek::CrytekArchive;
 use gamex_crytek::formats::binary::Binary_Cry3;
 use gamex_epic::epic::EpicArchive;
 use gamex_epic::formats::binary::Binary_Pck;
-use crate::formats::idtech::binary::Binary_Pak;
+use gamex_zenimax_idtech::formats::idtech::binary::Binary_Pak;
 use crate::id::IDArchive;
 use gamex_uncore::formats::binary::Binary_Txt;
 use gamex_uncore::uncore::UncoreArchive;

@@ -1,5 +1,5 @@
 [package]
-name = "gamex-id"
+name = "gamex-zenimax-idtech"
 version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true
@@ -10,7 +10,7 @@ workspace = true
 
 [dependencies]
 gamex = { path = "../../core/gamex" }
-gamex-uncore = { path = "../../families/uncore" }
+gamex-uncore = { path = "../uncore" }
 openx-gfx = { path = "../../../OpenX/rust/gfx/gfx" }
 openx-poly = { path = "../../../OpenX/rust/core/poly" }
 openx-vfx = { path = "../../../OpenX/rust/vfx/vfx" }

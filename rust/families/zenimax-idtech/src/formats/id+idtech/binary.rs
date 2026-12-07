@@ -1,4 +1,4 @@
-// PORT-SOURCE: Families/GameX.ID/Formats/Binary.cs
+// PORT-SOURCE: Families/GameX.ZeniMax.IDTech/Formats/ID+IdTech/Binary.cs
 // PORT-SHA: 5b2385459988b196
 // PORT-STATUS: done
 //

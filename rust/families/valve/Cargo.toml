@@ -10,7 +10,7 @@ workspace = true
 
 [dependencies]
 gamex = { path = "../../core/gamex" }
-gamex-id = { path = "../../families/id" }
+gamex-zenimax-idtech = { path = "../zenimax-idtech" }
 glam = { workspace = true }
 gamex-uncore = { path = "../../families/uncore" }
 gamex-unity = { path = "../../families/unity" }

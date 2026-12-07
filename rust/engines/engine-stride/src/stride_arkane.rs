@@ -81,8 +81,8 @@ pub mod stride_fts_object_builder {
 pub mod stride_bsp_object_builder {
     use std::any::Any;
 
-    use gamex_id::engines::bsp_object_builder;
-    use gamex_id::formats::binary::Binary_BspX;
+    use gamex_zenimax::engines::bsp_object_builder;
+    use gamex_zenimax_idtech::formats::idtech::binary::Binary_BspX;
 
     use crate::stride_object_holder::StrideObjectHolder;
 

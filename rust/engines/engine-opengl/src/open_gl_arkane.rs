@@ -108,8 +108,8 @@ pub mod open_gl_bsp_object_builder {
     use openx_gfx::gfx::{AnyArc, MaterialStd2Prop};
     use openx_poly::core::{BoxFuture, SourcePath, SourceRef};
 
-    use gamex_id::engines::bsp_object_builder::{self, BspMesh};
-    use gamex_id::formats::binary::Binary_BspX;
+    use gamex_zenimax::engines::bsp_object_builder::{self, BspMesh};
+    use gamex_zenimax_idtech::formats::idtech::binary::Binary_BspX;
 
     /// Quake BSP kept as the shared mesh. Z-up is swapped in `toGeometry`.
     #[derive(Clone)]

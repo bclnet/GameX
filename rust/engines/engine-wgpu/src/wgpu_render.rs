@@ -35,8 +35,8 @@ use openx_gfx::gfx::MaterialStd2Prop;
 use gamex_arkane::engines::ftl_object_builder::{self, FtlMesh};
 use gamex_arkane::engines::fts_object_builder::{self, FtsMesh};
 use gamex_arkane::formats::danae::binary::{Binary_Ftl, Binary_Fts};
-use gamex_id::engines::bsp_object_builder::{self, BspMesh};
-use gamex_id::formats::binary::Binary_BspX;
+use gamex_zenimax::engines::bsp_object_builder::{self, BspMesh};
+use gamex_zenimax_idtech::formats::idtech::binary::Binary_BspX;
 use gamex_bioware::formats::wed::binary::Binary_Wed;
 use openx_engine_wgpu::gfx::wgpu::{Builder, WgpuX};
 fn mapLock() -> std::sync::MutexGuard<'static, std::collections::HashMap<TypeId, Builder>> {

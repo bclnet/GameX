@@ -34,7 +34,8 @@ gamex-fromsoftware = { path = "../../families/fromsoftware" }
 gamex-frontier = { path = "../../families/frontier" }
 gamex-gamebryo = { path = "../../families/gamebryo" }
 gamex-hoyoverse = { path = "../../families/hoyoverse" }
-gamex-id = { path = "../../families/id" }
+gamex-zenimax = { path = "../../families/zenimax" }
+gamex-zenimax-idtech = { path = "../../families/zenimax-idtech" }
 gamex-io = { path = "../../families/io" }
 gamex-iw = { path = "../../families/iw" }
 gamex-larian = { path = "../../families/larian" }

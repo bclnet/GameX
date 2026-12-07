@@ -15,6 +15,7 @@ gamex-epic = { path = "../../families/epic" }
 gamex-gamebryo = { path = "../../families/gamebryo" }
 gamex-uncore = { path = "../../families/uncore" }
 gamex-valve = { path = "../../families/valve" }
+gamex-zenimax-idtech = { path = "../zenimax-idtech" }
 openx = { path = "../../../OpenX/rust/core/openx" }
 openx-gfx = { path = "../../../OpenX/rust/gfx/gfx" }
 openx-poly = { path = "../../../OpenX/rust/core/poly" }

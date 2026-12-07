@@ -21,7 +21,7 @@ use std::sync::{Arc, LazyLock, Mutex, Once};
 
 use gamex::meta::Tag;
 use gamex_arkane::formats::danae::binary::{Binary_Ftl, Binary_Fts};
-use gamex_id::formats::binary::Binary_BspX;
+use gamex_zenimax_idtech::formats::idtech::binary::Binary_BspX;
 use gamex_bioware::formats::wed::binary::Binary_Wed;
 
 /// Stand-in for a Godot `Node3D` tree. Mesh children repeat the shared vertex count.

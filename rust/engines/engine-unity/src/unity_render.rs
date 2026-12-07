@@ -21,7 +21,7 @@ use gamex::meta::Tag;
 use gamex_arkane::formats::danae::binary::{Binary_Ftl, Binary_Fts};
 use gamex_beamdog::formats::binary::Binary_Mod;
 use gamex_black::formats::binary::Binary_Map;
-use gamex_id::formats::binary::Binary_BspX;
+use gamex_zenimax_idtech::formats::idtech::binary::Binary_BspX;
 use gamex_bioware::formats::wed::binary::Binary_Wed;
 
 /// Stand-in for the mesh a Unity `GameObject` would carry.

@@ -12,7 +12,7 @@
 use gamex::binary::AssetFactory;
 use gamex::family::FamilyGame;
 use gamex::meta::{extension, FileSource, Tag};
-use gamex_id::formats::binary::{Binary_BspX, Binary_Spr};
+use gamex_zenimax_idtech::formats::idtech::binary::{Binary_BspX, Binary_Spr};
 use gamex_uncore::uncore::UncoreArchive;
 use crate::formats::goldsrc::binary::{Binary_Mdl10, Binary_Wad3X};
 use crate::formats::source::binary::Binary_Mdl40;

@@ -1,4 +1,4 @@
-// PORT-SOURCE: Families/GameX.ID/ID.cs
+// PORT-SOURCE: Families/GameX.ZeniMax/ID.cs
 // PORT-SHA: c3dec055c01efbc2
 // PORT-STATUS: partial
 //
@@ -20,7 +20,7 @@ use gamex::family::{registerGameLoaded, registerType, ArchiveFactory, FamilyGame
 use gamex::meta::{extension, FileSource, Tag};
 use gamex_uncore::formats::binary::Binary_Zip;
 use gamex_uncore::uncore::UncoreArchive;
-use crate::formats::idtech::binary::{Binary_BspX, Binary_Lmp, Binary_Mdl, Binary_Pak, Binary_Spr, Binary_Wad};
+use gamex_zenimax_idtech::formats::idtech::binary::{Binary_BspX, Binary_Lmp, Binary_Mdl, Binary_Pak, Binary_Spr, Binary_Wad};
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.ZeniMax.IDArchive, GameX.ZeniMax", |parent, state| Ok(IDArchive::new(parent, state)? as Arc<dyn Archive>));

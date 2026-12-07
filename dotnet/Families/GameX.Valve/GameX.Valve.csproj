@@ -17,9 +17,9 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\OpenX\dotnet\Gfx\OpenX.Gfx.Egin\OpenX.Gfx.Egin.csproj" />
     <ProjectReference Include="..\..\Core\GameX\GameX.csproj" />
-    <ProjectReference Include="..\GameX.ZeniMax\GameX.ZeniMax.csproj" />
     <ProjectReference Include="..\GameX.Uncore\GameX.Uncore.csproj" />
     <ProjectReference Include="..\GameX.Unity\GameX.Unity.csproj" />
+    <ProjectReference Include="..\GameX.ZeniMax.IDTech\GameX.ZeniMax.IDTech.csproj" />
   </ItemGroup>
 
 </Project>

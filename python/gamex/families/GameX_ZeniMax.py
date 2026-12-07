@@ -6,7 +6,7 @@ from openx.core import _pathExtension
 from gamex import Family, FamilyGame, Archive, BinaryArchive
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Uncore.formats.binary import Binary_Zip
-_idtech = importlib.import_module("gamex.families.ZeniMax.formats.id+idtech.binary")
+_idtech = importlib.import_module("gamex.families.ZeniMax_IDTech.formats.id+idtech.binary")
 Binary_BspX, Binary_Lmp, Binary_Mdl, Binary_Pak, Binary_Spr, Binary_Wad = (_idtech.Binary_BspX, _idtech.Binary_Lmp, _idtech.Binary_Mdl, _idtech.Binary_Pak, _idtech.Binary_Spr, _idtech.Binary_Wad)
 from gamex.families.ZeniMax.games.Q.database import Database as Q_Database
 

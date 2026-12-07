@@ -1,7 +1,7 @@
 from __future__ import annotations
 import importlib
 from openx.core import runSync
-_idtech = importlib.import_module("gamex.families.ZeniMax.formats.id+idtech.binary")
+_idtech = importlib.import_module("gamex.families.ZeniMax_IDTech.formats.id+idtech.binary")
 Binary_Lmp = _idtech.Binary_Lmp
 
 # Database

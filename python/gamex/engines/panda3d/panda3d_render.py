@@ -9,7 +9,7 @@ _danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.bi
 Binary_Ftl, Binary_Fts = _danae.Binary_Ftl, _danae.Binary_Fts
 from gamex.families.Gamebryo.formats.nif.binary import Binary_Nif
 Binary_Wed = importlib.import_module("gamex.families.EA.formats.bioware+wed.binary").Binary_Wed
-Binary_BspX = importlib.import_module("gamex.families.ZeniMax.formats.id+idtech.binary").Binary_BspX
+Binary_BspX = importlib.import_module("gamex.families.ZeniMax_IDTech.formats.id+idtech.binary").Binary_BspX
 from gamex.engines.panda3d.panda3d_bioware import Panda3dWedObjectBuilder
 from gamex.engines.panda3d.panda3d_id import Panda3dBspObjectBuilder
 

@@ -5,7 +5,7 @@ from openx.core import ISource, IHaveSource
 from openx.engines.mirage.gfx.mirage import MirageX
 _danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.binary")
 Binary_Ftl, Binary_Fts = _danae.Binary_Ftl, _danae.Binary_Fts
-Binary_BspX = importlib.import_module("gamex.families.ZeniMax.formats.id+idtech.binary").Binary_BspX
+Binary_BspX = importlib.import_module("gamex.families.ZeniMax_IDTech.formats.id+idtech.binary").Binary_BspX
 Binary_Wed = importlib.import_module("gamex.families.EA.formats.bioware+wed.binary").Binary_Wed
 from gamex.engines.mirage.mirage_arkane import MirageFtlObjectBuilder, MirageFtsObjectBuilder
 from gamex.engines.mirage.mirage_id import MirageBspObjectBuilder

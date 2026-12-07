@@ -15,20 +15,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Formats\ID+IdTech\Binary.old.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Include="Formats\ID+IdTech\Binary.old.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\..\Core\GameX\GameX.csproj" />
     <ProjectReference Include="..\GameX.Crytek\GameX.Crytek.csproj" />
     <ProjectReference Include="..\GameX.Epic\GameX.Epic.csproj" />
     <ProjectReference Include="..\GameX.Gamebryo\GameX.Gamebryo.csproj" />
     <ProjectReference Include="..\GameX.Uncore\GameX.Uncore.csproj" />
     <ProjectReference Include="..\GameX.Valve\GameX.Valve.csproj" />
+    <ProjectReference Include="..\GameX.ZeniMax.IDTech\GameX.ZeniMax.IDTech.csproj" />
   </ItemGroup>
 
 </Project>

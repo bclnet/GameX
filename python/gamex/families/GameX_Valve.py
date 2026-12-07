@@ -3,7 +3,7 @@ import importlib
 import os
 from openx.core import _pathExtension
 from gamex import Archive, BinaryArchive
-Binary_Spr = importlib.import_module("gamex.families.ZeniMax.formats.id+idtech.binary").Binary_Spr
+Binary_Spr = importlib.import_module("gamex.families.ZeniMax_IDTech.formats.id+idtech.binary").Binary_Spr
 from gamex.families.Valve.formats.goldsrc.binary import Binary_Bsp30, Binary_Mdl10, Binary_Wad3, Binary_Wad3X
 from gamex.families.Valve.formats.source.binary import Binary_Mdl40
 from gamex.families.Valve.formats.source2.binary import Binary_Src

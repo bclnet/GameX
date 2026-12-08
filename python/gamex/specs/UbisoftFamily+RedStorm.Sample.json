@@ -1,0 +1,54 @@
+﻿{
+  "TCP": {
+    "name": "Tom Clancy's Politika",
+    "files": []
+  },
+  "DominantSpecies": {
+    "name": "Dominant Species",
+    "files": []
+  },
+  "Ruthless": {
+    "name": "Tom Clancy's ruthless.com",
+    "files": []
+  },
+  "TCRS": {
+    "name": "Tom Clancy's Rainbow Six",
+    "files": []
+  },
+  "Aironauts": {
+    "name": "Aironauts",
+    "files": []
+  },
+  "TCRS:EW": {
+    "name": "Rainbow Six: Eagle Watch",
+    "files": []
+  },
+  "Force21": {
+    "name": "Force 21",
+    "files": []
+  },
+  "Bang": {
+    "name": "Bang! Gunship Elite",
+    "files": []
+  },
+  "TCRS:UO": {
+    "name": "Rainbow Six: Rogue Spear: Urban Operations",
+    "files": []
+  },
+  "TCRS:CO": {
+    "name": "Rainbow Six: Rogue Spear: Covert Ops",
+    "files": []
+  },
+  "ShadowWatch": {
+    "name": "Shadow Watch",
+    "files": []
+  },
+  "Freedom": {
+    "name": "Freedom: First Resistance",
+    "files": []
+  },
+  "TCRS3:IW": {
+    "name": "Tom Clancy's Rainbow Six 3: Raven Shield: Iron Wrath",
+    "files": []
+  }
+}

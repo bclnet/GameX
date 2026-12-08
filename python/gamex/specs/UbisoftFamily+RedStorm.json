@@ -1,0 +1,100 @@
+﻿{
+  "id": "Ubisoft+RedStorm",
+  "name": "Red Storm Entertainment",
+  "studio": "Red Storm Entertainment",
+  "description": "Red Storm Entertainment games from the Wikipedia developed list. A game already on a Ubisoft year list stays there. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1996-11-13",
+      "event": "Founded by Tom Clancy, Doug Littlejohns, and Virtus Corporation"
+    },
+    {
+      "date": "2000-08",
+      "event": "Ubisoft acquires Red Storm Entertainment. The sale is accepted. The games stay Ubisoft+RedStorm"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Red_Storm_Entertainment",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Ubisoft.RedStormArchive, GameX.Ubisoft"
+    },
+    "TCP": {
+      "name": "Tom Clancy's Politika",
+      "url": "https://en.wikipedia.org/wiki/Tom_Clancy's_Politika",
+      "date": "1997-01-01"
+    },
+    "DominantSpecies": {
+      "name": "Dominant Species",
+      "url": "https://en.wikipedia.org/wiki/Dominant_Species_(video_game)",
+      "date": "1998-01-01"
+    },
+    "Ruthless": {
+      "name": "Tom Clancy's ruthless.com",
+      "url": "https://en.wikipedia.org/wiki/Tom_Clancy's_ruthless.com",
+      "date": "1998-01-01"
+    },
+    "TCRS": {
+      "name": "Tom Clancy's Rainbow Six",
+      "url": "https://en.wikipedia.org/wiki/Tom_Clancy's_Rainbow_Six_(video_game)",
+      "date": "1998-01-01",
+      "files": {
+        "key": [
+          "Steam:13650",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 13650",
+          "Gog:1207658752",
+          "WinReg:GOG.com/Games/1207658752"
+        ]
+      }
+    },
+    "Aironauts": {
+      "name": "Aironauts",
+      "date": "1999-01-01"
+    },
+    "TCRS:EW": {
+      "name": "Rainbow Six: Eagle Watch",
+      "url": "https://en.wikipedia.org/wiki/Tom_Clancy's_Rainbow_Six_(video_game)",
+      "date": "1999-01-01"
+    },
+    "Force21": {
+      "name": "Force 21",
+      "url": "https://en.wikipedia.org/wiki/Force_21_(video_game)",
+      "date": "1999-01-01"
+    },
+    "Bang": {
+      "name": "Bang! Gunship Elite",
+      "url": "https://en.wikipedia.org/wiki/Bang!_Gunship_Elite",
+      "date": "2000-01-01"
+    },
+    "TCRS:UO": {
+      "name": "Rainbow Six: Rogue Spear: Urban Operations",
+      "url": "https://en.wikipedia.org/wiki/Rainbow_Six:_Rogue_Spear",
+      "date": "2000-01-01"
+    },
+    "TCRS:CO": {
+      "name": "Rainbow Six: Rogue Spear: Covert Ops",
+      "url": "https://en.wikipedia.org/wiki/Rainbow_Six:_Rogue_Spear",
+      "date": "2000-01-01"
+    },
+    "ShadowWatch": {
+      "name": "Shadow Watch",
+      "url": "https://en.wikipedia.org/wiki/Shadow_Watch",
+      "date": "2000-01-01",
+      "files": {
+        "key": [
+          "Gog:1438597383",
+          "WinReg:GOG.com/Games/1438597383"
+        ]
+      }
+    },
+    "Freedom": {
+      "name": "Freedom: First Resistance",
+      "url": "https://en.wikipedia.org/wiki/Freedom:_First_Resistance",
+      "date": "2000-01-01"
+    },
+    "TCRS3:IW": {
+      "name": "Tom Clancy's Rainbow Six 3: Raven Shield: Iron Wrath",
+      "url": "https://en.wikipedia.org/wiki/Tom_Clancy's_Rainbow_Six_3:_Raven_Shield",
+      "date": "2008-01-01"
+    }
+  }
+}

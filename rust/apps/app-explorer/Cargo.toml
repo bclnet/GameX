@@ -26,6 +26,7 @@ gamex-bioware = { path = "../../families/bioware" }
 gamex-black = { path = "../../families/black" }
 gamex-crystal = { path = "../../families/crystal" }
 gamex-frictional = { path = "../../families/frictional" }
+gamex-renderware = { path = "../../families/renderware" }
 gamex-zenimax = { path = "../../families/zenimax" }
 gamex-uncore = { path = "../../families/uncore" }
 openx = { path = "../../../OpenX/rust/core/openx" }

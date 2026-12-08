@@ -5,6 +5,10 @@
   "description": "MonolithTech is a game engine developed by Monolith Productions and comparable with the Quake and Unreal engines",
   "history": [
     { "date": "1986", "event": "Founded" },
+    { "date": "2000-08", "event": "Ubisoft acquires Red Storm Entertainment. The sale is accepted. The games stay Ubisoft+RedStorm" },
+    { "date": "2001-02", "event": "Ubisoft acquires Blue Byte. The sale is accepted. The games stay Ubisoft+BlueByte" },
+    { "date": "2006-07", "event": "Ubisoft acquires Reflections from Atari. The sale is accepted. The games stay Ubisoft+Reflections" },
+    { "date": "2008-11-10", "event": "Ubisoft acquires Massive Entertainment. The sale is accepted. The games stay Ubisoft+Massive" },
     { "date": "", "event": "No controlling sale. Tencent holds a minority stake" }
   ],
   "url": [
@@ -15,12 +19,20 @@
     "UbisoftFamily+1986-1999.Sample.json",
     "UbisoftFamily+2000-2009.Sample.json",
     "UbisoftFamily+2010-2019.Sample.json",
-    "UbisoftFamily+2020-present.Sample.json"
+    "UbisoftFamily+2020-present.Sample.json",
+    "UbisoftFamily+BlueByte.Sample.json",
+    "UbisoftFamily+Massive.Sample.json",
+    "UbisoftFamily+RedStorm.Sample.json",
+    "UbisoftFamily+Reflections.Sample.json"
   ],
   "specs": [
     "UbisoftFamily+1986-1999.json",
     "UbisoftFamily+2000-2009.json",
     "UbisoftFamily+2010-2019.json",
-    "UbisoftFamily+2020-present.json"
+    "UbisoftFamily+2020-present.json",
+    "UbisoftFamily+BlueByte.json",
+    "UbisoftFamily+Massive.json",
+    "UbisoftFamily+RedStorm.json",
+    "UbisoftFamily+Reflections.json"
   ]
 }

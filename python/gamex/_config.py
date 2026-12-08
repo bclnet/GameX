@@ -14,7 +14,7 @@ __version__ = "0.0.1"
 # __current__ = "Crytek"
 # __current__ = "Disney"
 # __current__ = "EA"
-# __current__ = "Embracer"
+__current__ = "Embracer"
 # __current__ = "Epic"
 # __current__ = "Falcom"
 # __current__ = "Frictional"
@@ -157,12 +157,9 @@ match __current__:
             ForcePath = "sample:*",
             Family = "Bohemia",
             #Game = "FTaFFIaN", # Fairy Tale about Father Frost, Ivan and Nastya
-            #Game = "OF", # Operation Flashpoint: Cold War Crisis
-            #Game = "A", # Arma: Armed Assault
             #Game = "A2", # Arma 2
             #Game = "A2:OA", # Arma 2: Operation Arrowhead
             #Game = "TOH", # Take On Helicopters
-            #Game = "MM2", # Memento Mori 2: Guardians of Immortality
             #Game = "CC:GM", # Carrier Command: Gaea Mission
             #Game = "AT", # Arma Tactics [unity]
             #Game = "A3", # Arma 3
@@ -171,7 +168,6 @@ match __current__:
             #Game = "V", # Vigor
             #Game = "YL", # Ylands [unity]
             #Game = "AR", # Arma Reforger
-            #Game = "SYR", # Someday You'll Return [unreal]
             #Game = "SL", # Silica
             #Game = "AG:R", # Argo [RocRac]
         )
@@ -185,7 +181,6 @@ match __current__:
             # Capcom+0-D
             Game = "CAS", # [Kpka] Capcom Arcade Stadium
             # Game = "Fighting:C", # [] Capcom Fighting Collection
-            # Game = "DV", # Dark Void
             # Game = "DV:Z", # Dark Void Zero
             # Game = "DR", # Dead Rising
             # Game = "DR2", # Dead Rising 2
@@ -199,7 +194,7 @@ match __current__:
             # Game = "DT:R", # XX
 
             # Capcom+E-L
-            # Game = "GNG:R", # Ghosts 'n Goblins Resurrection
+            # Game = "GnG:R", # Ghosts 'n Goblins Resurrection
 
             # Capcom+M
             # Game = "MM:LC", # Mega Man Legacy Collection
@@ -299,7 +294,6 @@ match __current__:
             # Game = "SWotL", # Secret Weapons of the Luftwaffe
             # Game = "MI2:LR", # Monkey Island 2: LeChuck's Revenge
             # Game = "IJatFoA", # Indiana Jones and the Fate of Atlantis
-            # Game = "SW:XW", # Star Wars: X-Wing
             # Game = "DotT", # Day of the Tentacle - Missing
             # Game = "ZAMN", # Zombies Ate My Neighbors
             # Game = "SaMHtR", # Sam & Max Hit the Road
@@ -552,39 +546,24 @@ match __current__:
             #Game = "MDK2:HD", # MDK2 HD [Beamdog]
             #Game = "BG:EE", # Baldur's Gate: Enhanced Edition [Beamdog]
             #Game = "BG2:EE", # Baldur's Gate II: Enhanced Edition [Beamdog]
-            Game = "ID:EE", # Icewind Dale: Enhanced Edition [Beamdog]
+            # Game = "ID:EE", # Icewind Dale: Enhanced Edition [Beamdog]
             #Game = "P:TEE", # Planescape: Torment Enhanced Edition [Beamdog]
             #Game = "NWN:EE", # Neverwinter Nights: Enhanced Edition [Beamdog]
             #Game = "AA", # Neverwinter Nights: Enhanced Edition [Beamdog]
             #Game = "M", # Mythforce [Beamdog]
 
             # Embracer+Crystal
-            # Game = "CnB", # Crash 'n Burn [Crystal]
-            # Game = "TE", # Total Eclipse [Crystal]
-            # Game = "OWI", # Off-World Interceptor [Crystal]
-            # Game = "SS", # Samurai Shodown [Crystal]
-            # Game = "Horde", # The Horde [Crystal]
             # Game = "SC2", # Star Control II [Crystal]
-            # Game = "SE", # Solar Eclipse [Crystal]
-            # Game = "SNJ95", # Slam 'N Jam '95 [Crystal]
-            # Game = "Gex", # Gex [Crystal]
-            # Game = "SNJ96", # Slam 'N Jam '96 Featuring Magic & Kareem [Crystal]
-            # Game = "3DBB", # 3D Baseball [Crystal]
-            # Game = "BD", # Blazing Dragons [Crystal]
+            Game = "Gex", # Gex [Crystal]
             # Game = "P1", # Pandemonium [Crystal]
             # Game = "LoK:BO", # Blood Omen: Legacy of Kain [Crystal]
             # Game = "P2", # Pandemonium 2 [Crystal]
             # Game = "Gex:2", # Gex: Enter the Gecko [Crystal]
-            # Game = "Akuji", # Akuji the Heartless [Crystal]
             # Game = "Gex:3", # Gex 3: Deep Cover Gecko [Crystal]
             # Game = "LoK:SR", # Legacy of Kain: Soul Reaver [Crystal]
-            # Game = "WDW", # Walt Disney World Quest: Magical Racing Tour [Crystal]
-            # Game = "102D", # 102 Dalmatians: Puppies to the Rescue [Crystal]
             # Game = "LoK:SR2", # Soul Reaver 2 [Crystal]
-            # Game = "MDR", # Mad Dash Racing [Crystal]
             # Game = "LoK:BO2", # Blood Omen 2 [Crystal]
             # Game = "LoK:D", # Legacy of Kain: Defiance [Crystal]
-            # Game = "Whip", # Whiplash [Crystal]
             # Game = "PSB", # Project: Snowblind [Crystal]
             # Game = "TR:L", # Tomb Raider: Legend [Crystal]
             # Game = "TR:A", # Tomb Raider: Anniversary [Crystal]
@@ -592,12 +571,10 @@ match __current__:
             # Game = "LC:GoL", # Lara Croft and the Guardian of Light [Crystal]
             # Game = "TR:2013", # Tomb Raider [Crystal]
             # Game = "LC:ToO", # Lara Croft and the Temple of Osiris [Crystal]
-            # Game = "LC:RR", # Lara Croft: Relic Run [Crystal]
             # Game = "TR:R", # Rise of the Tomb Raider [Crystal]
             # Game = "TR:S", # Shadow of the Tomb Raider [Crystal]
             # Game = "Avengers", # Marvel's Avengers [Crystal]
             # Game = "TR:TBA", # Tomb Raider: Legacy of Atlantis [Crystal]
-            # Game = "PDark", # Perfect Dark [Crystal]
 
             # Embracer+EidosMontreal
 
@@ -689,7 +666,6 @@ match __current__:
             ForceOpen = True,
             ForcePath = "sample:*",
             Family = "Gamebryo",
-            Game = "XX"
         )
     case 'GoldenArc':
         option = GlobalOption(
@@ -699,30 +675,6 @@ match __current__:
             Family = "GoldenArc",
 
             # GoldenArc+ArcGames
-            # Game = "PW:I", # Perfect World International [Perfect World]
-            # Game = "EtherSaga", # Ether Saga Online [Perfect World]
-            # Game = "JD", # Jade Dynasty [Perfect World]
-            # Game = "BotI", # Battle of the Immortals [Perfect World]
-            # Game = "ChiBi", # Heroes of Three Kingdoms [Perfect World]
-            # Game = "FSW", # Forsaken World [Perfect World]
-            # Game = "RH", # Rusty Hearts [Stairway Games]
-            # Game = "WotI", # War of the Immortals [Perfect World]
-            # Game = "BL:R", # Blacklight: Retribution [Zombie Studios]
-            # Game = "EK", # Elemental Kingdoms [Perfect World]
-            # Game = "Fortuna", # Fortuna [Perfect World]
-            # Game = "SWO", # Swordsman Online [Perfect World]
-            # Game = "Gigantic", # Gigantic [Motiga]
-            # Game = "LL", # Livelock [Tuque Games]
-            # Game = "Hob", # Hob [Runic Games]
-            # Game = "HAND", # Have a Nice Death [Magic Design Studios]
-            # Game = "UFO", # UFO: Unidentified Falling Objects [Andrew Morrish]
-            # Game = "Gigantic:RE", # Gigantic: Rampage Edition [Abstraction Games]
-            # Game = "HLB", # Hyper Light Breaker [Heart Machine]
-            # Game = "CnC", # Chip 'N Clawz vs. The Brainioids [Snapshot Games]
-            # Game = "Frosthaven", # Frosthaven [Snapshot Games]
-            # Game = "OotSS", # Order of the Sinking Star [Thekla, Inc.]
-            # Game = "LoMA", # Legend of Martial Arts [Perfect World]
-            # Game = "AoH", # Arena of Heroes [Perfect World]
 
             # GoldenArc+Cryptic
             Game = "CO", # Champions Online [open, read]
@@ -869,7 +821,7 @@ match __current__:
             # Game = "Werewolf:TA", # Werewolf: The Apocalypse - Earthblood
 
             # Nacon
-            # Game = "Council", # Council
+            # Game = "TC", # Council
         )
     case 'NCSoft':
         option = GlobalOption(
@@ -898,7 +850,6 @@ match __current__:
             ForceOpen = True,
             ForcePath = "sample:*",
             Family = "Nintendo",
-            # Game = "XX", # XX
         )
     case 'NipponIchi':
         option = GlobalOption(
@@ -954,7 +905,6 @@ match __current__:
             # Game = "Witcher2", # The Witcher 2
             # Game = "Witcher3", # The Witcher 3: Wild Hunt
             # Game = "CP77", # Cyberpunk 2077
-            # Game = "Witcher4", # The Witcher 4 Polaris (future)
         )
     case 'Remedy':
         option = GlobalOption(
@@ -976,7 +926,6 @@ match __current__:
             ForceOpen = True,
             ForcePath = "sample:*",
             Family = "RenderWare",
-            Game = "xx"
         )
     case 'Saber':
         option = GlobalOption(
@@ -1066,12 +1015,11 @@ match __current__:
             Family = "TakeTwo",
 
             # TakeTwo+Firaxis
-            # Game = "UE1", # Unreal [Firaxis]
-            # Game = "BioShock", # BioShock [Firaxis]
-            # Game = "BioShockR", # BioShock Remastered [Firaxis]
-            # Game = "BioShock2", # BioShock 2 [Firaxis]
-            # Game = "BioShock2R", # BioShock 2 Remastered [Firaxis]
-            # Game = "BioShock:Inf", # BioShock Infinite [Firaxis]
+            # Game = "BS", # BioShock [Firaxis]
+            # Game = "BS:R", # BioShock Remastered [Firaxis]
+            # Game = "BS2", # BioShock 2 [Firaxis]
+            # Game = "BS2:R", # BioShock 2 Remastered [Firaxis]
+            # Game = "BSI", # BioShock Infinite [Firaxis]
 
             # TakeTwo+Gearbox
             # TakeTwo+Hangar13
@@ -1080,13 +1028,12 @@ match __current__:
             # Game = "GTA", # Grand Theft Auto [Rockstar]
             # Game = "MTM64", # Monster Truck Madness 64 [Rockstar]
             # Game = "GTA2", # Grand Theft Auto 2 [Rockstar]
-            # Game = "CP77", # Cyberpunk 2077 [Rockstar]
             # Game = "EWJ3D", # Earthworm Jim 3D [Rockstar]
-            # Game = "TSaD", # Thrasher: Skate and Destroy [Rockstar]
+            # Game = "T:SaD", # Thrasher: Skate and Destroy [Rockstar]
             # Game = "EK", # Evel Knievel [Rockstar]
             # Game = "AP:OB", # Austin Powers: Oh, Behave! [Rockstar]
             # Game = "AP:WtMUL", # Austin Powers: Welcome to My Underground Lair! [Rockstar]
-            # Game = "MC:SR", # Midnight Club: Street Racing [Rockstar]
+            # Game = "MC", # Midnight Club: Street Racing [Rockstar]
             # Game = "SR", # Smuggler's Run [Rockstar]
             # Game = "SH", # Surfing H3O [Rockstar]
             # Game = "ON", # Oni [Rockstar]
@@ -1116,7 +1063,6 @@ match __current__:
             # Game = "GTA4", # Grand Theft Auto IV [Rockstar]
             # Game = "MC:LA", # Midnight Club: Los Angeles [Rockstar]
             # Game = "GTA:CW", # Grand Theft Auto: Chinatown Wars [Rockstar]
-            # Game = "BTR", # Beaterator [Rockstar]
             # Game = "RDR", # Red Dead Redemption [Rockstar]
             # Game = "LAN", # L.A. Noire [Rockstar]
             # Game = "MP3", # Max Payne 3 [Rockstar]
@@ -1129,7 +1075,6 @@ match __current__:
             # TakeTwo+VisualConcepts
 
             # TakeTwo+X2K
-            Game = "XX", # XX [X2K]
         )
     case 'Team17':
         option = GlobalOption(
@@ -1168,8 +1113,22 @@ match __current__:
             # Ubisoft+2020-present
             # Game = "Fred:R", # Fred [Regen]
 
+            # Ubisoft+BlueByte
+            # Game = "Albion", # Albion
+            # Game = "TS:HoK", # The Settlers: Heritage of Kings
+
+            # Ubisoft+Massive
+            # Game = "GroundControl", # Ground Control
+            # Game = "WiC", # World in Conflict
+
+            # Ubisoft+RedStorm
+            # Game = "TCRS", # Tom Clancy's Rainbow Six
+            # Game = "ShadowWatch", # Shadow Watch
+
+            # Ubisoft+Reflections
+            # Game = "GrowUp", # Grow Up
+
             # Ubisoft
-            # Game = "XX", # xx
         )
     case 'Uncore':
         option = GlobalOption(
@@ -1411,7 +1370,6 @@ match __current__:
             # Game = "W:YB", # Wolfenstein: Youngblood [idTech:6]
             # Game = "W:CP", # Wolfenstein: Cyberpilot [idTech:6]
             # Game = "DL", # Deathloop
-            # Missing: Game = "RF", # Redfall (future)
 
             # ZeniMax+Bethesda
             # Game = "Morrowind", # The Elder Scrolls III: Morrowind

@@ -4,3 +4,8 @@
 //! can be diffed and updated in parallel. See PORT_MAP.tsv and PORTING.md.
 
 pub mod ubisoft;
+
+pub mod bluebyte;
+pub mod massive;
+pub mod redstorm;
+pub mod reflections;

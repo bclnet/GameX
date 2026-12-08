@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.Uncore/Formats/Binary.cs
-// PORT-SHA: 26b9cbb734746358
+// PORT-SHA: 31b6fd24e76a58dc
 // PORT-STATUS: done
 //
 // Ported: Binary_Bik, Binary_Dds, Binary_Fsb, Binary_Iif, Binary_Img, Binary_Msg, Binary_Pal, Binary_Pcx,
@@ -26,12 +26,13 @@
 // (null key) and SharpZipLib `ZipFile` (any other key). The bytes are copied out of the borrowed
 // reader. C# `new ZipArchive(stream, Read)` takes that stream (`leaveOpen` is false) and disposes
 // it with the archive. A string key is `ZipFile.Password`, passed as UTF-8 to `by_index_decrypt`.
+// A `Tag::Map` key is one password per archive path: `BinPath` with `\` turned into `/`, and a leading `/` dropped.
 // A `byte[]` key is SharpZipLib's private `Key` (the traditional cipher key, not a password). The
 // crate cannot set that, so an encrypted entry then returns `NotSupportedException: ZipFile.Key`
 // instead of decrypting. `!CanRead` is not reachable: an opened `zip` reader implements `Read`.
 // The commented `catch` and the commented `Write` / `WriteData` stay out. Uncore does not register
-// `.zip`. Python's `Binary_Zip` is a smaller `zipfile` reader: no UseSystem split, no flags, a
-// `bytes` key raises `NotImplementedError`, and the `match` tests the name `key` rather than `self.key`.
+// `.zip`. Python's `Binary_Zip` resolves a dict key the same way, then `setpassword` for a string.
+// A `bytes` key still raises `NotSupportedException: ZipFile.Key`.
 //
 // Binary_Plist reads `PlistReader` (`formats/apple/plist_reader.rs`). Uncore does not register a
 // `.plist` extension, so this type is not wired into `UncoreArchive`. Python has no Uncore twin;
@@ -1770,6 +1771,14 @@ impl Binary_Zip {
         r.read_to_end(&mut bytes)?;
         Ok(bytes)
     }
+
+    /// C# `ResolveKey`. A map is one password per archive path. Anything else is the key itself.
+    fn resolveKey(&self, source: &BinaryArchive) -> Tag {
+        let Tag::Map(map) = &self.key else { return self.key.clone(); };
+        let mut path = source.base.binPath.replace('\\', "/");
+        if path.starts_with('/') { path = path[1..].to_string(); }
+        map.get(&path).cloned().unwrap_or(Tag::None)
+    }
 }
 
 impl ArcBinary for Binary_Zip {
@@ -1780,10 +1789,11 @@ impl ArcBinary for Binary_Zip {
             let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
             let bytes = Self::owned(r)?;
             let mut arc = ZipArchive::new(Cursor::new(bytes)).map_err(zipError)?;
+            let key = self.resolveKey(source);
             let useSystem = self.key.isNone();
             // C# `if (Key == null) { }` sits in the SharpZipLib branch and never runs: `UseSystem` already returned.
             let (password, rawKey) = if useSystem { (None, false) }
-                else { match &self.key {
+                else { match &key {
                     Tag::Str(s) => (Some(s.clone()), false),
                     Tag::Bytes(_) => (None, true),
                     _ => (None, false),
@@ -2254,6 +2264,30 @@ mod tests {
         assert_eq!(got, b"z");
         let err = getResult(binary.readData(&archive, None, &files[2], &Tag::None)).err().unwrap();
         assert!(!err.to_string().contains("ZipFile.Key"), "{err}");
+    }
+
+    #[test]
+    fn zipMapKeyUsesTheArchivePath() {
+        use gamex::binary::getResult;
+        use indexmap::IndexMap;
+        use openx_vfx::vfx::VfsRead;
+        let mut map = IndexMap::new();
+        map.insert("assets/buttons.pak".into(), Tag::Str("btv".into()));
+        map.insert("assets/tex.pak".into(), Tag::Str("tdz".into()));
+        let binary = Binary_Zip { key: Tag::Map(map) };
+        let mut archive = zipArchive(Arc::new(Binary_Zip { key: binary.key.clone() }));
+        archive.base.binPath = "assets\\buttons.pak".into();
+        let mut cursor = Cursor::new(sampleZip());
+        getResult(binary.read(&archive, Some(&mut cursor as &mut dyn VfsRead), &Tag::None)).unwrap();
+        {
+            let tag = archive.base.tag.lock().unwrap();
+            let held = tag.asAny().unwrap().as_ref().downcast_ref::<ZipHeld>().unwrap();
+            assert_eq!(held.password.as_deref(), Some("btv"));
+            assert!(!held.rawKey);
+        }
+        let files = archive.files().unwrap();
+        let paths: Vec<&str> = files.iter().map(|s| s.path.as_str()).collect();
+        assert_eq!(paths, vec!["a/b.txt", "c.txt", "secret.txt"]);
     }
 
     #[test]

@@ -13,6 +13,18 @@
       {
         "path": "anim/cuts.img",
         "type": "Unknown"
+      },
+      {
+        "path": "models/generic/wheels.TXD",
+        "type": "Texture"
+      },
+      {
+        "path": "models/hud.txd",
+        "type": "Texture"
+      },
+      {
+        "path": "txd/intro1.txd",
+        "type": "Texture"
       }
     ]
   },

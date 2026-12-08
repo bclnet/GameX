@@ -84,6 +84,13 @@
         ".pak",
         ".car"
       ],
+      "key": {
+        "assets/buttons.pak": "btvwooq-p`ihaq,pnnvwuc",
+        "assets/tex.pak": "tdz-p`ihaq,{eu",
+        "assets/sounds/sounds.pak": "potlgs/rbkjcs.rfmunq",
+        "assets/museum/museum.pak": "nurgvm/rbkjcs.lwfsto",
+        "assets/musicplayer/musicplayer.pak": "mtqjcqnbydp-p`ihaq,qexcopbkpul"
+      },
       "files": {
         "key": [
           "Steam:3183970",
@@ -92,7 +99,8 @@
           "WinReg:GOG.com/Games/1417675066",
           "Local:Gex Trilogy"
         ]
-      }
+      },
+      "path": "assets"
     },
     "SNJ96": {
       "name": "Slam 'N Jam '96 Featuring Magic & Kareem",

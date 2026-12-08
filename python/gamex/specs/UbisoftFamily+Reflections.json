@@ -1,0 +1,118 @@
+﻿{
+  "id": "Ubisoft+Reflections",
+  "name": "Reflections",
+  "studio": "Reflections",
+  "description": "Reflections games from the Wikipedia developed list. A game already on a Ubisoft year list stays there. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1984",
+      "event": "Founded by Martin Edmondson and Nicholas Chamberlain"
+    },
+    {
+      "date": "1998",
+      "event": "GT Interactive acquires Reflections"
+    },
+    {
+      "date": "2006-07",
+      "event": "Ubisoft acquires Reflections from Atari. The sale is accepted. The games stay Ubisoft+Reflections"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Ubisoft_Reflections",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Ubisoft.ReflectionsArchive, GameX.Ubisoft"
+    },
+    "Ravenskull": {
+      "name": "Ravenskull",
+      "url": "https://en.wikipedia.org/wiki/Ravenskull_(video_game)",
+      "date": "1986-01-01"
+    },
+    "CodenameDroid": {
+      "name": "Codename: Droid",
+      "date": "1987-01-01"
+    },
+    "StrykersRun": {
+      "name": "Stryker's Run",
+      "url": "https://en.wikipedia.org/wiki/Stryker's_Run",
+      "date": "1987-01-01"
+    },
+    "Ballistix": {
+      "name": "Ballistix",
+      "url": "https://en.wikipedia.org/wiki/Ballistix",
+      "date": "1989-01-01"
+    },
+    "SotB": {
+      "name": "Shadow of the Beast",
+      "url": "https://en.wikipedia.org/wiki/Shadow_of_the_Beast_(1989_video_game)",
+      "date": "1989-01-01"
+    },
+    "SotB2": {
+      "name": "Shadow of the Beast II",
+      "url": "https://en.wikipedia.org/wiki/Shadow_of_the_Beast_II",
+      "date": "1990-01-01"
+    },
+    "Awesome": {
+      "name": "Awesome",
+      "url": "https://en.wikipedia.org/wiki/Awesome_(video_game)",
+      "date": "1990-01-01"
+    },
+    "SotB3": {
+      "name": "Shadow of the Beast III",
+      "url": "https://en.wikipedia.org/wiki/Shadow_of_the_Beast_III",
+      "date": "1992-01-01"
+    },
+    "BrianTheLion": {
+      "name": "Brian the Lion",
+      "url": "https://en.wikipedia.org/wiki/Brian_the_Lion",
+      "date": "1994-01-01"
+    },
+    "DestructionDerby": {
+      "name": "Destruction Derby",
+      "url": "https://en.wikipedia.org/wiki/Destruction_Derby",
+      "date": "1995-01-01"
+    },
+    "DestructionDerby2": {
+      "name": "Destruction Derby 2",
+      "url": "https://en.wikipedia.org/wiki/Destruction_Derby_2",
+      "date": "1996-01-01"
+    },
+    "ThunderTruck": {
+      "name": "Thunder Truck Rally",
+      "url": "https://en.wikipedia.org/wiki/Thunder_Truck_Rally",
+      "date": "1997-01-01"
+    },
+    "Driver": {
+      "name": "Driver",
+      "url": "https://en.wikipedia.org/wiki/Driver_(video_game)",
+      "date": "1999-01-01"
+    },
+    "Driver2": {
+      "name": "Driver 2",
+      "url": "https://en.wikipedia.org/wiki/Driver_2",
+      "date": "2000-01-01"
+    },
+    "Stuntman": {
+      "name": "Stuntman",
+      "url": "https://en.wikipedia.org/wiki/Stuntman_(video_game)",
+      "date": "2002-01-01"
+    },
+    "Driv3r": {
+      "name": "Driv3r",
+      "url": "https://en.wikipedia.org/wiki/Driv3r",
+      "date": "2004-01-01"
+    },
+    "GrowUp": {
+      "name": "Grow Up",
+      "url": "https://en.wikipedia.org/wiki/Grow_Up_(video_game)",
+      "date": "2016-01-01",
+      "files": {
+        "key": [
+          "Steam:426790",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 426790",
+          "Gog:2032258750",
+          "WinReg:GOG.com/Games/2032258750"
+        ]
+      }
+    }
+  }
+}

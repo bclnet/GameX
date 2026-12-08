@@ -179,6 +179,14 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+2010-2019.Sample.json" Link="Specs\UbisoftFamily+2010-2019.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+2020-present.json" Link="Specs\UbisoftFamily+2020-present.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+2020-present.Sample.json" Link="Specs\UbisoftFamily+2020-present.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+BlueByte.json" Link="Specs\UbisoftFamily+BlueByte.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+BlueByte.Sample.json" Link="Specs\UbisoftFamily+BlueByte.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+Massive.json" Link="Specs\UbisoftFamily+Massive.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+Massive.Sample.json" Link="Specs\UbisoftFamily+Massive.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+RedStorm.json" Link="Specs\UbisoftFamily+RedStorm.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+RedStorm.Sample.json" Link="Specs\UbisoftFamily+RedStorm.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+Reflections.json" Link="Specs\UbisoftFamily+Reflections.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+Reflections.Sample.json" Link="Specs\UbisoftFamily+Reflections.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UnityFamily.json" Link="Specs\UnityFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UnityFamily.Sample.json" Link="Specs\UnityFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UncoreFamily.json" Link="Specs\UncoreFamily.json" />

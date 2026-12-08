@@ -58,6 +58,11 @@ public partial class FamilyManager {
     /// <returns></returns>
     /// <exception cref="ArgumentOutOfRangeException"></exception>
     internal static object ParseKey(JsonElement elem) {
+        if (elem.ValueKind == JsonValueKind.Object) {
+            var map = new Dictionary<string, object>();
+            foreach (var p in elem.EnumerateObject()) map.Add(p.Name, ParseKey(p.Value));
+            return map;
+        }
         var str = elem.ToString();
         if (string.IsNullOrEmpty(str)) return null;
         else if (str.StartsWith("b64:", StringComparison.Ordinal)) return Convert.FromBase64String(str[4..]);

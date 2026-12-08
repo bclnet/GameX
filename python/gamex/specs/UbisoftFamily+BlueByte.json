@@ -1,0 +1,142 @@
+﻿{
+  "id": "Ubisoft+BlueByte",
+  "name": "Blue Byte",
+  "studio": "Blue Byte",
+  "description": "Blue Byte games from the Wikipedia developed list. A game already on a Ubisoft year list stays there. Games Blue Byte only published stay off this list. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1988-10",
+      "event": "Founded by Thomas Hertzler and Lothar Schmitt"
+    },
+    {
+      "date": "2001-02",
+      "event": "Ubisoft acquires Blue Byte. The sale is accepted. The games stay Ubisoft+BlueByte"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Ubisoft_Blue_Byte",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Ubisoft.BlueByteArchive, GameX.Ubisoft"
+    },
+    "Twinworld": {
+      "name": "Twinworld",
+      "url": "https://en.wikipedia.org/wiki/Twinworld",
+      "date": "1989-01-01"
+    },
+    "Atomino": {
+      "name": "Atomino",
+      "url": "https://en.wikipedia.org/wiki/Atomino",
+      "date": "1990-01-01"
+    },
+    "BI:DD1": {
+      "name": "Battle Isle Data Disk I",
+      "url": "https://en.wikipedia.org/wiki/Battle_Isle_Data_Disk_I",
+      "date": "1992-01-01"
+    },
+    "HistoryLine": {
+      "name": "History Line: 1914-1918",
+      "url": "https://en.wikipedia.org/wiki/History_Line:_1914-1918",
+      "date": "1992-01-01"
+    },
+    "BI:DD2": {
+      "name": "Battle Isle Data Disk II",
+      "url": "https://en.wikipedia.org/wiki/Battle_Isle_Data_Disk_II",
+      "date": "1993-01-01"
+    },
+    "BI2": {
+      "name": "Battle Isle II",
+      "url": "https://en.wikipedia.org/wiki/Battle_Isle_II",
+      "date": "1994-01-01"
+    },
+    "BI2:DD": {
+      "name": "Battle Isle II Data Disk I",
+      "url": "https://en.wikipedia.org/wiki/Battle_Isle_II_Data_Disk_I",
+      "date": "1994-01-01"
+    },
+    "BI3": {
+      "name": "Battle Isle III",
+      "url": "https://en.wikipedia.org/wiki/Battle_Isle_III",
+      "date": "1995-01-01"
+    },
+    "Albion": {
+      "name": "Albion",
+      "url": "https://en.wikipedia.org/wiki/Albion_(video_game)",
+      "date": "1995-01-01",
+      "files": {
+        "key": [
+          "Gog:1436955815",
+          "WinReg:GOG.com/Games/1436955815"
+        ]
+      }
+    },
+    "DrDrago": {
+      "name": "Dr. Drago's Madcap Chase",
+      "url": "https://en.wikipedia.org/wiki/Dr._Drago's_Madcap_Chase",
+      "date": "1995-01-01"
+    },
+    "TS2": {
+      "name": "The Settlers II",
+      "url": "https://en.wikipedia.org/wiki/The_Settlers_II",
+      "date": "1996-01-01"
+    },
+    "Incubation": {
+      "name": "Incubation: Time Is Running Out",
+      "url": "https://en.wikipedia.org/wiki/Incubation:_Time_Is_Running_Out",
+      "date": "1997-01-01"
+    },
+    "Incubation:WM": {
+      "name": "Incubation: The Wilderness Missions",
+      "date": "1997-01-01"
+    },
+    "ExtremeAssault": {
+      "name": "Extreme Assault",
+      "url": "https://en.wikipedia.org/wiki/Extreme_Assault",
+      "date": "1997-01-01"
+    },
+    "Incubation:HW": {
+      "name": "Incubation: Hidden Worlds",
+      "date": "1998-01-01"
+    },
+    "TS3": {
+      "name": "The Settlers III",
+      "url": "https://en.wikipedia.org/wiki/The_Settlers_III",
+      "date": "1998-01-01"
+    },
+    "GNM": {
+      "name": "Game, Net & Match!",
+      "url": "https://en.wikipedia.org/wiki/Game,_Net_&_Match!",
+      "date": "1998-01-01"
+    },
+    "SKF13": {
+      "name": "Stephen King's F13",
+      "url": "https://en.wikipedia.org/wiki/Stephen_King's_F13",
+      "date": "2000-01-01"
+    },
+    "TS:HoK": {
+      "name": "The Settlers: Heritage of Kings",
+      "url": "https://en.wikipedia.org/wiki/The_Settlers:_Heritage_of_Kings",
+      "date": "2004-01-01",
+      "files": {
+        "key": [
+          "Steam:15310",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 15310"
+        ]
+      }
+    },
+    "TS:MC": {
+      "name": "The Settlers – My City",
+      "url": "https://en.wikipedia.org/wiki/The_Settlers_–_My_City",
+      "date": "2010-01-01"
+    },
+    "SHO": {
+      "name": "Silent Hunter Online",
+      "url": "https://en.wikipedia.org/wiki/Silent_Hunter_Online",
+      "date": "2013-01-01"
+    },
+    "Anno117": {
+      "name": "Anno 117",
+      "url": "https://en.wikipedia.org/wiki/Anno_117",
+      "date": "2025-01-01"
+    }
+  }
+}

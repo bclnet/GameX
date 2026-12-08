@@ -1,5 +1,5 @@
 // PORT-SOURCE: Core/GameX/Family.cs
-// PORT-SHA: efdc9e92dc086d9d
+// PORT-SHA: 633a7c1d6f656cdd
 // PORT-STATUS: done
 //
 // Families are shared as `Arc`s and live for the process, as C#'s static
@@ -104,8 +104,13 @@ pub type ClientFactory = fn(ClientState) -> io::Result<Box<dyn Any + Send>>;
 /// An `explorerAppType`: C# `Application_Startup` on a new instance.
 pub type AppStartup = fn(&FamilyApp, Option<&dyn MetaManager>) -> io::Result<()>;
 
-/// Parse Key.
+/// Parse Key. A JSON object is `Dictionary<string, object>` (`Tag::Map`); each value is parsed the same way.
 pub fn parseKey(elem: &Value) -> io::Result<Tag> {
+    if let Value::Object(map) = elem {
+        let mut out = IndexMap::new();
+        for (k, v) in map { out.insert(k.clone(), parseKey(v)?); }
+        return Ok(Tag::Map(out));
+    }
     let str = match elem { Value::String(z) => z.clone(), Value::Null => String::new(), z => z.to_string() };
     let hex = |s: &str, i: usize| s.get(i..i + 2).and_then(|z| u8::from_str_radix(z, 16).ok()).ok_or_else(|| Error::new(ErrorKind::InvalidData, format!("bad hex key: {str}")));
     if str.is_empty() { Ok(Tag::None) }
@@ -1176,6 +1181,10 @@ mod tests {
         assert_eq!(parseKey(&"hex:/x01/x02".into()).unwrap(), Tag::Bytes(vec![0x01, 0x02]));
         assert_eq!(parseKey(&"asc:A\u{e9}B".into()).unwrap(), Tag::Bytes(vec![b'A', b'?', b'B']));
         assert!(parseKey(&"hex:ZZ".into()).is_err());
+        let tag = parseKey(&serde_json::json!({"pak": "plain", "hex": "hex:00FF"})).unwrap();
+        let Tag::Map(map) = tag else { panic!("map"); };
+        assert_eq!(map.get("pak"), Some(&Tag::Str("plain".into())));
+        assert_eq!(map.get("hex"), Some(&Tag::Bytes(vec![0x00, 0xFF])));
     }
 
     #[test]

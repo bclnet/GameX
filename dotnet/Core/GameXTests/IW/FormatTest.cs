@@ -14,12 +14,12 @@ public class FormatsTest {
     [DataRow(true, "game:/code_post_gfx.ff#COD4")]          // 2007 - Call of Duty 4: Modern Warfare
     [DataRow(true, "game:/code_post_gfx.ff#WaW")]           // 2008 - Call of Duty: World at War
     [DataRow(true, "game:/code_post_gfx.ff#MW2")]           // 2009 - Call of Duty: Modern Warfare 2
-    [DataRow(true, "game:/code_post_gfx.ff#BO")]            // 2010 - Call of Duty: Black Ops
+    [DataRow(true, "game:/code_post_gfx.ff#COD:BO")]            // 2010 - Call of Duty: Black Ops
     [DataRow(true, "game:/code_post_gfx.ff#MW3")]           // 2011 - Call of Duty: Modern Warfare 3
-    [DataRow(true, "game:/code_post_gfx.ff#BO2")]           // 2012 - Call of Duty: Black Ops II
+    [DataRow(true, "game:/code_post_gfx.ff#COD:BO2")]           // 2012 - Call of Duty: Black Ops II
     [DataRow(true, "game:/code_post_gfx.ff#Ghosts")]        // 2013 - Call of Duty: Ghosts
-    [DataRow(true, "game:/code_post_gfx.ff#AW")]            // 2014 - Call of Duty: Advanced Warfare
-    [DataRow(true, "game:/core_post_gfx.ff#BO3")]           // 2015 - Call of Duty: Black Ops III
+    [DataRow(true, "game:/code_post_gfx.ff#COD:AW")]            // 2014 - Call of Duty: Advanced Warfare
+    [DataRow(true, "game:/core_post_gfx.ff#COD:BO3")]           // 2015 - Call of Duty: Black Ops III
     [DataRow(true, "game:/code_post_gfx.ff#IW")]            // 2016 - Call of Duty: Infinite Warfare
     [DataRow(true, "game:/code_post_gfx.ff#WWII")]          // 2017 - Call of Duty: WWII
     [DataRow(false, "game:/code_post_gfx.ff#BO4")]          // 2018 - Call of Duty: Black Ops 4
@@ -38,7 +38,7 @@ public class FormatsTest {
             var text = new StreamReader(stream, Encoding.ASCII).ReadToEnd();
             StringAssert.StartsWith(text, "1\tend\n2\ttag_origin\n");
         }
-        else if (sampleFile == "game:/core_post_gfx.ff#BO3") {
+        else if (sampleFile == "game:/core_post_gfx.ff#COD:BO3") {
             var zone = IwZone(dat);
             Assert.IsTrue(zone.Files.Any(f => f.Path == "language.cfg"));
         }
@@ -48,9 +48,9 @@ public class FormatsTest {
             Assert.AreEqual("options_graphics.cfg", zone.Files[0].Path);
             Assert.AreEqual("code_post_gfx", zone.Files[100].Path);
         }
-        else if (sampleFile is "game:/code_post_gfx.ff#WaW" or "game:/code_post_gfx.ff#MW2" or "game:/code_post_gfx.ff#BO" or "game:/code_post_gfx.ff#MW3")
+        else if (sampleFile is "game:/code_post_gfx.ff#WaW" or "game:/code_post_gfx.ff#MW2" or "game:/code_post_gfx.ff#COD:BO" or "game:/code_post_gfx.ff#MW3")
             Assert.AreEqual(0, IwZone(dat).Files.Count);
-        else if (sampleFile is "game:/code_post_gfx.ff#AW" or "game:/code_post_gfx.ff#IW" or "game:/code_post_gfx.ff#WWII" or "game:/code_post_gfx.ff#MW")
+        else if (sampleFile is "game:/code_post_gfx.ff#COD:AW" or "game:/code_post_gfx.ff#IW" or "game:/code_post_gfx.ff#WWII" or "game:/code_post_gfx.ff#MW")
             Assert.AreEqual(0, IwZone(dat).Files.Count);
     }
 
@@ -58,12 +58,12 @@ public class FormatsTest {
     [DataRow(true, "game:/mp_backlot_load.ff#COD4")]        // 2007 - Call of Duty 4: Modern Warfare
     [DataRow(true, "game:/mp_makin_day_load.ff#WaW")]       // 2008 - Call of Duty: World at War
     [DataRow(true, "game:/mp_underpass_load.ff#MW2")]       // 2009 - Call of Duty: Modern Warfare 2
-    [DataRow(true, "game:/ui_mp.ff#BO")]                    // 2010 - Call of Duty: Black Ops
+    [DataRow(true, "game:/ui_mp.ff#COD:BO")]                    // 2010 - Call of Duty: Black Ops
     [DataRow(true, "game:/mp_alpha_load.ff#MW3")]           // 2011 - Call of Duty: Modern Warfare 3
-    [DataRow(true, "game:/yemen_gump_outro.ff#BO2")]        // 2012 - Call of Duty: Black Ops II
+    [DataRow(true, "game:/yemen_gump_outro.ff#COD:BO2")]        // 2012 - Call of Duty: Black Ops II
     [DataRow(true, "game:/ui_install.ff#Ghosts")]           // 2013 - Call of Duty: Ghosts
-    [DataRow(true, "game:/patch_sanfran.ff#AW")]            // 2014 - Call of Duty: Advanced Warfare
-    [DataRow(true, "game:/core_post_gfx.ff#BO3")]           // 2015 - Call of Duty: Black Ops III
+    [DataRow(true, "game:/patch_sanfran.ff#COD:AW")]            // 2014 - Call of Duty: Advanced Warfare
+    [DataRow(true, "game:/core_post_gfx.ff#COD:BO3")]           // 2015 - Call of Duty: Black Ops III
     [DataRow(true, "game:/code_pre_gfx.ff#IW")]             // 2016 - Call of Duty: Infinite Warfare
     [DataRow(true, "game:/code_post_gfx.ff#WWII")]          // 2017 - Call of Duty: WWII
     //[DataRow(true, "game:/karma_gump_checkin.ff#BO4")]    // 2018 - Call of Duty: Black Ops 4
@@ -114,11 +114,11 @@ public class FormatsTest {
             using var csv = pre.ReadData(pre.Files[1]).Result;
             Assert.IsTrue(csv.Length > 100);
         }
-        else if (sampleFile == "game:/ui_mp.ff#BO") {
+        else if (sampleFile == "game:/ui_mp.ff#COD:BO") {
             var zone = IwZone(dat);
             Assert.AreEqual(376, zone.Files.Count);
             Assert.AreEqual("VertexShader/0000.vsh", zone.Files[0].Path);
-            var pre = IwZone(family.GetArchive(new Uri("game:/code_pre_gfx.ff#BO")));
+            var pre = IwZone(family.GetArchive(new Uri("game:/code_pre_gfx.ff#COD:BO")));
             Assert.AreEqual(37, pre.Files.Count);
             Assert.AreEqual("StringTable/0000.tbl", pre.Files[0].Path);
             Assert.AreEqual("RawFile/0001.raw", pre.Files[1].Path);
@@ -138,8 +138,8 @@ public class FormatsTest {
             using var csv = pre.ReadData(pre.Files[1]).Result;
             Assert.IsTrue(csv.Length > 100);
         }
-        else if (sampleFile == "game:/yemen_gump_outro.ff#BO2") {
-            var pre = IwZone(family.GetArchive(new Uri("game:/code_pre_gfx.ff#BO2")));
+        else if (sampleFile == "game:/yemen_gump_outro.ff#COD:BO2") {
+            var pre = IwZone(family.GetArchive(new Uri("game:/code_pre_gfx.ff#COD:BO2")));
             Assert.IsTrue(pre.Files.Any(f => f.Path == "configure.cfg"));
         }
         else if (sampleFile == "game:/ui_install.ff#Ghosts") {
@@ -155,7 +155,7 @@ public class FormatsTest {
             using var csv = pre.ReadData(pre.Files[1]).Result;
             Assert.IsTrue(csv.Length > 100);
         }
-        else if (sampleFile is "game:/patch_sanfran.ff#AW" or "game:/code_pre_gfx.ff#IW" or "game:/code_post_gfx.ff#WWII")
+        else if (sampleFile is "game:/patch_sanfran.ff#COD:AW" or "game:/code_pre_gfx.ff#IW" or "game:/code_post_gfx.ff#WWII")
             Assert.AreEqual(0, IwZone(dat).Files.Count);
     }
 

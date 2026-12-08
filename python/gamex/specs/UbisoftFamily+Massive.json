@@ -1,0 +1,57 @@
+﻿{
+  "id": "Ubisoft+Massive",
+  "name": "Massive Entertainment",
+  "studio": "Massive Entertainment",
+  "description": "Massive Entertainment games from the Wikipedia developed list. A game already on a Ubisoft year list stays there. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "1997",
+      "event": "Founded by Martin Walfisz"
+    },
+    {
+      "date": "2002",
+      "event": "Vivendi Universal Games acquires Massive Entertainment"
+    },
+    {
+      "date": "2008-11-10",
+      "event": "Ubisoft acquires Massive Entertainment. The sale is accepted. The games stay Ubisoft+Massive"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Massive_Entertainment",
+  "games": {
+    "*": {
+      "archiveType": "GameX.Ubisoft.MassiveArchive, GameX.Ubisoft"
+    },
+    "GroundControl": {
+      "name": "Ground Control",
+      "url": "https://en.wikipedia.org/wiki/Ground_Control_(video_game)",
+      "date": "2000-01-01",
+      "files": {
+        "key": [
+          "Steam:3790",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 3790"
+        ]
+      }
+    },
+    "Rosemond": {
+      "name": "Drömjobbet i Rosemond Valley",
+      "date": "2002-01-01"
+    },
+    "GC2": {
+      "name": "Ground Control II: Operation Exodus",
+      "url": "https://en.wikipedia.org/wiki/Ground_Control_II:_Operation_Exodus",
+      "date": "2004-01-01"
+    },
+    "WiC": {
+      "name": "World in Conflict",
+      "url": "https://en.wikipedia.org/wiki/World_in_Conflict",
+      "date": "2007-01-01",
+      "files": {
+        "key": [
+          "Steam:21760",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 21760"
+        ]
+      }
+    }
+  }
+}

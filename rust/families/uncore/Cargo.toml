@@ -21,3 +21,6 @@ flate2 = "1"
 # 4.2.0 is the last 4.x that builds on rustc 1.75. Later 4.x needs 1.82.
 # Default features pull C libraries (bzip2, lzma, zstd). Store needs none of them.
 zip = { version = "=4.2.0", default-features = false, features = ["deflate-flate2", "deflate64", "aes-crypto"] }
+
+[dev-dependencies]
+indexmap = "2"

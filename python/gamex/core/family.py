@@ -37,6 +37,7 @@ class SystemPath:
 # parse key
 @staticmethod
 def parseKey(value: str) -> object:
+    if isinstance(value, dict): return { k: parseKey(v) for k, v in value.items() }
     if not value: return None
     elif value.startswith('b64:'): return base64.b64decode(value[4:].encode('ascii'))
     elif value.startswith('hex:'): return bytes.fromhex(value[4:].replace('/x', ''))

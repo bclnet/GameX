@@ -158,12 +158,9 @@ public partial class FamilyManager {
         ForcePath = "sample:*",
         Family = "Bohemia",
         //Game = "FTaFFIaN", // Fairy Tale about Father Frost, Ivan and Nastya
-        //Game = "OF", // Operation Flashpoint: Cold War Crisis
-        //Game = "A", // Arma: Armed Assault
         //Game = "A2", // Arma 2
         //Game = "A2:OA", // Arma 2: Operation Arrowhead
         //Game = "TOH", // Take On Helicopters
-        //Game = "MM2", // Memento Mori 2: Guardians of Immortality
         //Game = "CC:GM", // Carrier Command: Gaea Mission
         //Game = "AT", // Arma Tactics [unity]
         //Game = "A3", // Arma 3
@@ -172,7 +169,6 @@ public partial class FamilyManager {
         //Game = "V", // Vigor
         //Game = "YL", // Ylands [unity]
         //Game = "AR", // Arma Reforger
-        //Game = "SYR", // Someday You'll Return [unreal]
         //Game = "SL", // Silica
         //Game = "AG:R", // Argo [RocRac]
     };
@@ -198,7 +194,6 @@ public partial class FamilyManager {
         //Game = "CAS", // Capcom Arcade Stadium
         //Game = "CAC", // Capcom Arcade Cabinet [console]
         //Game = "BEUB", // Capcom Beat 'Em Up Bundle
-        //Game = "DV", // Dark Void
         //Game = "DV:Z", // Dark Void Zero
         //Game = "DR", // Dead Rising
         //Game = "DR2", // Dead Rising 2
@@ -206,9 +201,6 @@ public partial class FamilyManager {
         //Game = "DR3", // Dead Rising 3
         //Game = "DR4", // Dead Rising 4
         //Game = "DR4:FBP", // Dead Rising 4: Frank's Big Package [console]
-        //Game = "DmC", // Devil May Cry [missing]
-        //Game = "DmC2", // Devil May Cry 2 [missing]
-        //Game = "DmC3:DA", // Devil May Cry 3: Dante's Awakening [missing]
         //Game = "DmC3:S", // Devil May Cry 3: Special Edition
         //Game = "DmC4:S", // Devil May Cry 4: Special Edition
         //Game = "DmC5", // Devil May Cry 5
@@ -222,7 +214,7 @@ public partial class FamilyManager {
         //Game = "Fighting:C", // [] Capcom Fighting Collection
 
         // Capcom+E-L
-        //Game = "GNG:R", // Ghosts 'n Goblins Resurrection
+        //Game = "GnG:R", // Ghosts 'n Goblins Resurrection
 
         // Capcom+M
         //Game = "MM:LC", // Mega Man Legacy Collection
@@ -246,7 +238,7 @@ public partial class FamilyManager {
         //Game = "Turok:DH", // Turok
 
         // Capcom
-        //Game = "RE7:CV", // Resident Evil - Code: Veronica [console]
+        //Game = "RE:CV", // Resident Evil - Code: Veronica [console]
     };
 #elif Cig
     public static GlobalOption Option = new() {
@@ -318,7 +310,6 @@ public partial class FamilyManager {
         //Game = "SWotL", // Secret Weapons of the Luftwaffe
         //Game = "MI2:LR", // Monkey Island 2: LeChuck's Revenge
         //Game = "IJatFoA", // Indiana Jones and the Fate of Atlantis
-        //Game = "SW:XW", // Star Wars: X-Wing
         //Game = "DotT", // Day of the Tentacle - Missing
         //Game = "ZAMN", // Zombies Ate My Neighbors
         //Game = "SaMHtR", // Sam & Max Hit the Road
@@ -578,32 +569,17 @@ public partial class FamilyManager {
         //Game = "M", // Mythforce [Beamdog]
 
         // Embracer+Crystal
-        //Game = "CnB", // Crash 'n Burn [Crystal]
-        //Game = "TE", // Total Eclipse [Crystal]
-        //Game = "OWI", // Off-World Interceptor [Crystal]
-        //Game = "SS", // Samurai Shodown [Crystal]
-        //Game = "Horde", // The Horde [Crystal]
         //Game = "SC2", // Star Control II [Crystal]
-        //Game = "SE", // Solar Eclipse [Crystal]
-        //Game = "SNJ95", // Slam 'N Jam '95 [Crystal]
         Game = "Gex", // Gex [Crystal]
-        //Game = "SNJ96", // Slam 'N Jam '96 Featuring Magic & Kareem [Crystal]
-        //Game = "3DBB", // 3D Baseball [Crystal]
-        //Game = "BD", // Blazing Dragons [Crystal]
         //Game = "P1", // Pandemonium [Crystal]
         //Game = "LoK:BO", // Blood Omen: Legacy of Kain [Crystal]
         //Game = "P2", // Pandemonium 2 [Crystal]
         //Game = "Gex:2", // Gex: Enter the Gecko [Crystal]
-        //Game = "Akuji", // Akuji the Heartless [Crystal]
         //Game = "Gex:3", // Gex 3: Deep Cover Gecko [Crystal]
         //Game = "LoK:SR", // Legacy of Kain: Soul Reaver [Crystal]
-        //Game = "WDW", // Walt Disney World Quest: Magical Racing Tour [Crystal]
-        //Game = "102D", // 102 Dalmatians: Puppies to the Rescue [Crystal]
         //Game = "LoK:SR2", // Soul Reaver 2 [Crystal]
-        //Game = "MDR", // Mad Dash Racing [Crystal]
         //Game = "LoK:BO2", // Blood Omen 2 [Crystal]
         //Game = "LoK:D", // Legacy of Kain: Defiance [Crystal]
-        //Game = "Whip", // Whiplash [Crystal]
         //Game = "PSB", // Project: Snowblind [Crystal]
         //Game = "TR:L", // Tomb Raider: Legend [Crystal]
         //Game = "TR:A", // Tomb Raider: Anniversary [Crystal]
@@ -611,12 +587,10 @@ public partial class FamilyManager {
         //Game = "LC:GoL", // Lara Croft and the Guardian of Light [Crystal]
         //Game = "TR:2013", // Tomb Raider [Crystal]
         //Game = "LC:ToO", // Lara Croft and the Temple of Osiris [Crystal]
-        //Game = "LC:RR", // Lara Croft: Relic Run [Crystal]
         //Game = "TR:R", // Rise of the Tomb Raider [Crystal]
         //Game = "TR:S", // Shadow of the Tomb Raider [Crystal]
         //Game = "Avengers", // Marvel's Avengers [Crystal]
         //Game = "TR:TBA", // Tomb Raider: Legacy of Atlantis [Crystal]
-        //Game = "PDark", // Perfect Dark [Crystal]
 
         // Embracer+EidosMontreal
 
@@ -708,7 +682,6 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "Gamebryo",
-        Game = "XX"
     };
 #elif GoldenArc
     public static GlobalOption Option = new() {
@@ -718,30 +691,6 @@ public partial class FamilyManager {
         Family = "GoldenArc",
 
         // GoldenArc+ArcGames
-        //Game = "PW:I", // Perfect World International [Perfect World]
-        //Game = "EtherSaga", // Ether Saga Online [Perfect World]
-        //Game = "JD", // Jade Dynasty [Perfect World]
-        //Game = "BotI", // Battle of the Immortals [Perfect World]
-        //Game = "ChiBi", // Heroes of Three Kingdoms [Perfect World]
-        //Game = "FSW", // Forsaken World [Perfect World]
-        //Game = "RH", // Rusty Hearts [Stairway Games]
-        //Game = "WotI", // War of the Immortals [Perfect World]
-        //Game = "BL:R", // Blacklight: Retribution [Zombie Studios]
-        //Game = "EK", // Elemental Kingdoms [Perfect World]
-        //Game = "Fortuna", // Fortuna [Perfect World]
-        //Game = "SWO", // Swordsman Online [Perfect World]
-        //Game = "Gigantic", // Gigantic [Motiga]
-        //Game = "LL", // Livelock [Tuque Games]
-        //Game = "Hob", // Hob [Runic Games]
-        //Game = "HAND", // Have a Nice Death [Magic Design Studios]
-        //Game = "UFO", // UFO: Unidentified Falling Objects [Andrew Morrish]
-        //Game = "Gigantic:RE", // Gigantic: Rampage Edition [Abstraction Games]
-        //Game = "HLB", // Hyper Light Breaker [Heart Machine]
-        //Game = "CnC", // Chip 'N Clawz vs. The Brainioids [Snapshot Games]
-        //Game = "Frosthaven", // Frosthaven [Snapshot Games]
-        //Game = "OotSS", // Order of the Sinking Star [Thekla, Inc.]
-        //Game = "LoMA", // Legend of Martial Arts [Perfect World]
-        //Game = "AoH", // Arena of Heroes [Perfect World]
 
         // GoldenArc+Cryptic
         Game = "CO", // Champions Online [open, read]
@@ -888,7 +837,7 @@ public partial class FamilyManager {
         //Game = "Werewolf:TA", // Werewolf: The Apocalypse - Earthblood
 
         // Nacon
-        //Game = "Council", // Council
+        //Game = "TC", // Council
     };
 #elif NCSoft
     public static GlobalOption Option = new() {
@@ -930,14 +879,6 @@ public partial class FamilyManager {
         //Game = "Pikmin3D", // Pikmin 3 Deluxe
 
         // Nintendo
-        //Game = "XX", // XX
-        //Game = "XX", // XX
-        //Game = "XX", // XX
-        //Game = "XX", // XX
-        //Game = "XX", // XX
-        //Game = "XX", // XX
-        //Game = "XX", // XX
-        //Game = "XX", // XX
     };
 #elif NipponIchi
     public static GlobalOption Option = new() {
@@ -993,7 +934,6 @@ public partial class FamilyManager {
         //Game = "Witcher2", // The Witcher 2
         //Game = "Witcher3", // The Witcher 3: Wild Hunt
         //Game = "CP77", // Cyberpunk 2077
-        //Game = "Witcher4", // The Witcher 4 Polaris (future)
     };
 #elif Remedy
     public static GlobalOption Option = new() {
@@ -1015,7 +955,6 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "RenderWare",
-        Game = "xx"
     };
 #elif Saber
     public static GlobalOption Option = new() {
@@ -1105,12 +1044,11 @@ public partial class FamilyManager {
         Family = "TakeTwo",
 
         // TakeTwo+Firaxis
-        //Game = "UE1", // Unreal [Firaxis]
-        //Game = "BioShock", // BioShock [Firaxis]
-        //Game = "BioShockR", // BioShock Remastered [Firaxis]
-        //Game = "BioShock2", // BioShock 2 [Firaxis]
-        //Game = "BioShock2R", // BioShock 2 Remastered [Firaxis]
-        //Game = "BioShock:Inf", // BioShock Infinite [Firaxis]
+        //Game = "BS", // BioShock [Firaxis]
+        //Game = "BS:R", // BioShock Remastered [Firaxis]
+        //Game = "BS2", // BioShock 2 [Firaxis]
+        //Game = "BS2:R", // BioShock 2 Remastered [Firaxis]
+        //Game = "BSI", // BioShock Infinite [Firaxis]
 
         // TakeTwo+Gearbox
         // TakeTwo+Hangar13
@@ -1119,13 +1057,12 @@ public partial class FamilyManager {
         //Game = "GTA", // Grand Theft Auto [Rockstar]
         //Game = "MTM64", // Monster Truck Madness 64 [Rockstar]
         //Game = "GTA2", // Grand Theft Auto 2 [Rockstar]
-        //Game = "CP77", // Cyberpunk 2077 [Rockstar]
         //Game = "EWJ3D", // Earthworm Jim 3D [Rockstar]
-        //Game = "TSaD", // Thrasher: Skate and Destroy [Rockstar]
+        //Game = "T:SaD", // Thrasher: Skate and Destroy [Rockstar]
         //Game = "EK", // Evel Knievel [Rockstar]
         //Game = "AP:OB", // Austin Powers: Oh, Behave! [Rockstar]
         //Game = "AP:WtMUL", // Austin Powers: Welcome to My Underground Lair! [Rockstar]
-        //Game = "MC:SR", // Midnight Club: Street Racing [Rockstar]
+        //Game = "MC", // Midnight Club: Street Racing [Rockstar]
         //Game = "SR", // Smuggler's Run [Rockstar]
         //Game = "SH", // Surfing H3O [Rockstar]
         //Game = "ON", // Oni [Rockstar]
@@ -1155,7 +1092,6 @@ public partial class FamilyManager {
         //Game = "GTA4", // Grand Theft Auto IV [Rockstar]
         //Game = "MC:LA", // Midnight Club: Los Angeles [Rockstar]
         //Game = "GTA:CW", // Grand Theft Auto: Chinatown Wars [Rockstar]
-        //Game = "BTR", // Beaterator [Rockstar]
         //Game = "RDR", // Red Dead Redemption [Rockstar]
         //Game = "LAN", // L.A. Noire [Rockstar]
         //Game = "MP3", // Max Payne 3 [Rockstar]
@@ -1168,7 +1104,6 @@ public partial class FamilyManager {
         // TakeTwo+VisualConcepts
 
         // TakeTwo+X2K
-        Game = "XX", // XX [X2K]
     };
 #elif Team17
     public static GlobalOption Option = new() {
@@ -1207,8 +1142,22 @@ public partial class FamilyManager {
         // Ubisoft+2020-present
         //Game = "Fred:R", // Fred [Regen]
 
+        // Ubisoft+BlueByte
+        //Game = "Albion", // Albion
+        //Game = "TS:HoK", // The Settlers: Heritage of Kings
+
+        // Ubisoft+Massive
+        //Game = "GroundControl", // Ground Control
+        //Game = "WiC", // World in Conflict
+
+        // Ubisoft+RedStorm
+        //Game = "TCRS", // Tom Clancy's Rainbow Six
+        //Game = "ShadowWatch", // Shadow Watch
+
+        // Ubisoft+Reflections
+        //Game = "GrowUp", // Grow Up
+
         // Ubisoft
-        //Game = "XX", // xx
     };
 #elif Uncore
     public static GlobalOption Option = new() {
@@ -1449,7 +1398,6 @@ public partial class FamilyManager {
         //Game = "W:YB", // Wolfenstein: Youngblood [idTech:6]
         //Game = "W:CP", // Wolfenstein: Cyberpilot [idTech:6]
         //Game = "DL", // Deathloop
-        //Missing: Game = "RF", // Redfall (future)
 
         // ZeniMax+Bethesda
         //Game = "Morrowind", // The Elder Scrolls III: Morrowind

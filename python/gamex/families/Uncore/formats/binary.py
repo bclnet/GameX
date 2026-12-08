@@ -1085,8 +1085,17 @@ class Binary_Xga(IHaveMetaInfo, ITexture):
 
 # Binary_Zip
 class Binary_Zip(ArcBinaryT):
-    def __init__(self, key: str | bytes = None):
+    def __init__(self, key: str | bytes | dict = None):
         self.key = key
+
+    # A dictionary key is one password per archive path. Anything else is the key itself.
+    def resolveKey(self, source: BinaryArchive) -> object:
+        key = self.key
+        if isinstance(key, dict):
+            path = (source.binPath or '').replace('\\', '/')
+            if path.startswith('/'): path = path[1:]
+            key = key.get(path)
+        return key
 
     # read
     def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
@@ -1096,9 +1105,10 @@ class Binary_Zip(ArcBinaryT):
         arc = source.tag = ZipFile(r.f)
         # A null key is ZipArchive: keep a name that does not end in '/'.
         # Any other key is SharpZipLib: skip '/' and '\', and flag an encrypted entry.
+        key = self.resolveKey(source)
         useSystem = self.key is None
         if not useSystem:
-            match self.key:
+            match key:
                 case str() as s: arc.setpassword(s.encode('utf-8'))
                 case bytes() | bytearray(): pass
                 case _: pass
@@ -1114,7 +1124,7 @@ class Binary_Zip(ArcBinaryT):
     def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None) -> BytesIO:
         arc: ZipFile = source.tag
         # zipfile cannot set SharpZipLib's ZipFile.Key, so an encrypted entry fails closed.
-        if isinstance(self.key, (bytes, bytearray)) and file.flags: raise Exception('NotSupportedException: ZipFile.Key')
+        if isinstance(self.resolveKey(source), (bytes, bytearray)) and file.flags: raise Exception('NotSupportedException: ZipFile.Key')
         return BytesIO(arc.read(file.tag))
 
 #endregion

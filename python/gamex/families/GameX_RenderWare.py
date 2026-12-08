@@ -1,7 +1,7 @@
 from __future__ import annotations
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
-from gamex.families.RenderWare.formats.renderware.binary import Binary_RenderWare
+from gamex.families.RenderWare.formats.renderware.binary import Binary_RenderWare, Binary_Txd
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # RenderWareArchive
@@ -22,6 +22,7 @@ class RenderWareArchive(BinaryArchive):
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
+            case '.txd': return (0, Binary_Txd.factory)
             case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

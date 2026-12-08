@@ -1449,7 +1449,18 @@ public class Binary_Zip(object key = null) : ArcBinary {
     readonly object Key = key;
     bool UseSystem => Key == null;
 
+    /// <summary>
+    /// A dictionary key is one password per archive path. Anything else is the key itself.
+    /// </summary>
+    static object ResolveKey(object key, string path) {
+        if (key is not Dictionary<string, object> map) return key;
+        path = (path ?? "").Replace('\\', '/');
+        if (path.StartsWith('/')) path = path[1..];
+        return map.TryGetValue(path, out var found) ? found : null;
+    }
+
     public override Task Read(BinaryArchive source, BinaryReader r, object tag) {
+        var key = ResolveKey(Key, source.BinPath);
         source.UseReader = false;
         if (UseSystem) {
             ZipArchive arc;
@@ -1464,9 +1475,9 @@ public class Binary_Zip(object key = null) : ArcBinary {
         else {
             ZipFile arc;
             source.Tag = arc = new ZipFile(r.BaseStream);
-            if (Key == null) { }
-            else if (Key is string s) arc.Password = s;
-            else if (Key is byte[] z) ZipFile_KeyProperty.SetValue(arc, z);
+            if (key == null) { }
+            else if (key is string s) arc.Password = s;
+            else if (key is byte[] z) ZipFile_KeyProperty.SetValue(arc, z);
             source.Files = [.. arc.Cast<ZipEntry>().Where(s => s.IsFile).Select(s => new FileSource {
                 Path = s.Name.Replace('\\', '/'),
                 Flags = s.IsCrypted ? 1 : 0,

@@ -1,5 +1,5 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: e3986d4af8b1d7b2
+// PORT-SHA: 9732f5f4ab707025
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
@@ -512,7 +512,7 @@ pub static Options: &[(&str, GlobalOption)] = &[
         engine: Some("GL"),
         findKey: None,
         family: Some("TakeTwo"),
-        game: Some("XX"),
+        game: None,
         edition: None,
         forcePath: Some("sample:0"),
         forceOpen: true,
@@ -646,12 +646,9 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Activision", "Vanguard", "Call of Duty Vanguard"),
 
     ("Bohemia", "FTaFFIaN", "Fairy Tale about Father Frost, Ivan and Nastya"),
-    ("Bohemia", "OF", "Operation Flashpoint: Cold War Crisis"),
-    ("Bohemia", "A", "Arma: Armed Assault"),
     ("Bohemia", "A2", "Arma 2"),
     ("Bohemia", "A2:OA", "Arma 2: Operation Arrowhead"),
     ("Bohemia", "TOH", "Take On Helicopters"),
-    ("Bohemia", "MM2", "Memento Mori 2: Guardians of Immortality"),
     ("Bohemia", "CC:GM", "Carrier Command: Gaea Mission"),
     ("Bohemia", "AT", "Arma Tactics [unity]"),
     ("Bohemia", "A3", "Arma 3"),
@@ -660,7 +657,6 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Bohemia", "V", "Vigor"),
     ("Bohemia", "YL", "Ylands [unity]"),
     ("Bohemia", "AR", "Arma Reforger"),
-    ("Bohemia", "SYR", "Someday You'll Return [unreal]"),
     ("Bohemia", "SL", "Silica"),
     ("Bohemia", "AG:R", "Argo [RocRac]"),
 
@@ -679,7 +675,6 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Capcom", "CAS", "Capcom Arcade Stadium"),
     ("Capcom", "CAC", "Capcom Arcade Cabinet [console]"),
     ("Capcom", "BEUB", "Capcom Beat 'Em Up Bundle"),
-    ("Capcom", "DV", "Dark Void"),
     ("Capcom", "DV:Z", "Dark Void Zero"),
     ("Capcom", "DR", "Dead Rising"),
     ("Capcom", "DR2", "Dead Rising 2"),
@@ -687,9 +682,6 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Capcom", "DR3", "Dead Rising 3"),
     ("Capcom", "DR4", "Dead Rising 4"),
     ("Capcom", "DR4:FBP", "Dead Rising 4: Frank's Big Package [console]"),
-    ("Capcom", "DmC", "Devil May Cry [missing]"),
-    ("Capcom", "DmC2", "Devil May Cry 2 [missing]"),
-    ("Capcom", "DmC3:DA", "Devil May Cry 3: Dante's Awakening [missing]"),
     ("Capcom", "DmC3:S", "Devil May Cry 3: Special Edition"),
     ("Capcom", "DmC4:S", "Devil May Cry 4: Special Edition"),
     ("Capcom", "DmC5", "Devil May Cry 5"),
@@ -703,7 +695,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Capcom", "Fighting:C", "[] Capcom Fighting Collection"),
 
     // Capcom+E-L
-    ("Capcom", "GNG:R", "Ghosts 'n Goblins Resurrection"),
+    ("Capcom", "GnG:R", "Ghosts 'n Goblins Resurrection"),
 
     // Capcom+M
     ("Capcom", "MM:LC", "Mega Man Legacy Collection"),
@@ -727,7 +719,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Capcom", "Turok:DH", "Turok"),
 
     // Capcom
-    ("Capcom", "RE7:CV", "Resident Evil - Code: Veronica [console]"),
+    ("Capcom", "RE:CV", "Resident Evil - Code: Veronica [console]"),
 
     ("Crytek", "FarCry", "Far Cry"),
     ("Crytek", "CrysisWarhead", "Crysis Warhead"),
@@ -765,7 +757,6 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Disney", "SWotL", "Secret Weapons of the Luftwaffe"),
     ("Disney", "MI2:LR", "Monkey Island 2: LeChuck's Revenge"),
     ("Disney", "IJatFoA", "Indiana Jones and the Fate of Atlantis"),
-    ("Disney", "SW:XW", "Star Wars: X-Wing"),
     ("Disney", "DotT", "Day of the Tentacle - Missing"),
     ("Disney", "ZAMN", "Zombies Ate My Neighbors"),
     ("Disney", "SaMHtR", "Sam & Max Hit the Road"),
@@ -990,31 +981,16 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("EA", "Windwalker:R", "Windwalker [Rev Dev Studios]"),
 
     // Embracer+Crystal
-    ("Embracer", "CnB", "Crash 'n Burn"),
-    ("Embracer", "TE", "Total Eclipse"),
-    ("Embracer", "OWI", "Off-World Interceptor"),
-    ("Embracer", "SS", "Samurai Shodown"),
-    ("Embracer", "Horde", "The Horde"),
     ("Embracer", "SC2", "Star Control II"),
-    ("Embracer", "SE", "Solar Eclipse"),
-    ("Embracer", "SNJ95", "Slam 'N Jam '95"),
-    ("Embracer", "SNJ96", "Slam 'N Jam '96 Featuring Magic & Kareem"),
-    ("Embracer", "3DBB", "3D Baseball"),
-    ("Embracer", "BD", "Blazing Dragons"),
     ("Embracer", "P1", "Pandemonium"),
     ("Embracer", "LoK:BO", "Blood Omen: Legacy of Kain"),
     ("Embracer", "P2", "Pandemonium 2"),
     ("Embracer", "Gex:2", "Gex: Enter the Gecko"),
-    ("Embracer", "Akuji", "Akuji the Heartless"),
     ("Embracer", "Gex:3", "Gex 3: Deep Cover Gecko"),
     ("Embracer", "LoK:SR", "Legacy of Kain: Soul Reaver"),
-    ("Embracer", "WDW", "Walt Disney World Quest: Magical Racing Tour"),
-    ("Embracer", "102D", "102 Dalmatians: Puppies to the Rescue"),
     ("Embracer", "LoK:SR2", "Soul Reaver 2"),
-    ("Embracer", "MDR", "Mad Dash Racing"),
     ("Embracer", "LoK:BO2", "Blood Omen 2"),
     ("Embracer", "LoK:D", "Legacy of Kain: Defiance"),
-    ("Embracer", "Whip", "Whiplash"),
     ("Embracer", "PSB", "Project: Snowblind"),
     ("Embracer", "TR:L", "Tomb Raider: Legend"),
     ("Embracer", "TR:A", "Tomb Raider: Anniversary"),
@@ -1022,12 +998,10 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Embracer", "LC:GoL", "Lara Croft and the Guardian of Light"),
     ("Embracer", "TR:2013", "Tomb Raider"),
     ("Embracer", "LC:ToO", "Lara Croft and the Temple of Osiris"),
-    ("Embracer", "LC:RR", "Lara Croft: Relic Run"),
     ("Embracer", "TR:R", "Rise of the Tomb Raider"),
     ("Embracer", "TR:S", "Shadow of the Tomb Raider"),
     ("Embracer", "Avengers", "Marvel's Avengers"),
     ("Embracer", "TR:TBA", "Tomb Raider: Legacy of Atlantis"),
-    ("Embracer", "PDark", "Perfect Dark"),
 
     // Embracer+Volition
     ("Embracer", "D", "Descent"),
@@ -1084,30 +1058,6 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Frictional", "A:R", "Amnesia: Rebirth"),
 
     // GoldenArc+ArcGames
-    ("GoldenArc", "PW:I", "Perfect World International [Perfect World]"),
-    ("GoldenArc", "EtherSaga", "Ether Saga Online [Perfect World]"),
-    ("GoldenArc", "JD", "Jade Dynasty [Perfect World]"),
-    ("GoldenArc", "BotI", "Battle of the Immortals [Perfect World]"),
-    ("GoldenArc", "ChiBi", "Heroes of Three Kingdoms [Perfect World]"),
-    ("GoldenArc", "FSW", "Forsaken World [Perfect World]"),
-    ("GoldenArc", "RH", "Rusty Hearts [Stairway Games]"),
-    ("GoldenArc", "WotI", "War of the Immortals [Perfect World]"),
-    ("GoldenArc", "BL:R", "Blacklight: Retribution [Zombie Studios]"),
-    ("GoldenArc", "EK", "Elemental Kingdoms [Perfect World]"),
-    ("GoldenArc", "Fortuna", "Fortuna [Perfect World]"),
-    ("GoldenArc", "SWO", "Swordsman Online [Perfect World]"),
-    ("GoldenArc", "Gigantic", "Gigantic [Motiga]"),
-    ("GoldenArc", "LL", "Livelock [Tuque Games]"),
-    ("GoldenArc", "Hob", "Hob [Runic Games]"),
-    ("GoldenArc", "HAND", "Have a Nice Death [Magic Design Studios]"),
-    ("GoldenArc", "UFO", "UFO: Unidentified Falling Objects [Andrew Morrish]"),
-    ("GoldenArc", "Gigantic:RE", "Gigantic: Rampage Edition [Abstraction Games]"),
-    ("GoldenArc", "HLB", "Hyper Light Breaker [Heart Machine]"),
-    ("GoldenArc", "CnC", "Chip 'N Clawz vs. The Brainioids [Snapshot Games]"),
-    ("GoldenArc", "Frosthaven", "Frosthaven [Snapshot Games]"),
-    ("GoldenArc", "OotSS", "Order of the Sinking Star [Thekla, Inc.]"),
-    ("GoldenArc", "LoMA", "Legend of Martial Arts [Perfect World]"),
-    ("GoldenArc", "AoH", "Arena of Heroes [Perfect World]"),
 
     // GoldenArc+Cryptic
     ("GoldenArc", "STO", "Star Trek Online [open, read]"),
@@ -1157,7 +1107,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Nacon", "Werewolf:TA", "Werewolf: The Apocalypse - Earthblood"),
 
     // Nacon
-    ("Nacon", "Council", "Council"),
+    ("Nacon", "TC", "Council"),
 
     // Nintendo+EPD
     ("Nintendo", "AC:AF", "Animal Crossing: Amiibo Festival"),
@@ -1170,14 +1120,6 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Nintendo", "Pikmin3D", "Pikmin 3 Deluxe"),
 
     // Nintendo
-    ("Nintendo", "XX", "XX"),
-    ("Nintendo", "XX", "XX"),
-    ("Nintendo", "XX", "XX"),
-    ("Nintendo", "XX", "XX"),
-    ("Nintendo", "XX", "XX"),
-    ("Nintendo", "XX", "XX"),
-    ("Nintendo", "XX", "XX"),
-    ("Nintendo", "XX", "XX"),
 
     ("Paradox", "EuropaUniversalis", "Europa Universalis"),
     ("Paradox", "EuropaUniversalisII", "Europa Universalis II"),
@@ -1199,7 +1141,6 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Red", "Witcher2", "The Witcher 2"),
     ("Red", "Witcher3", "The Witcher 3: Wild Hunt"),
     ("Red", "CP77", "Cyberpunk 2077"),
-    ("Red", "Witcher4", "The Witcher 4 Polaris (future)"),
 
     ("Remedy", "MP", "Max Payne"),
     ("Remedy", "MP2", "Max Payne 2: The Fall of Max Payne"),
@@ -1267,7 +1208,6 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("TakeTwo", "GTA4", "Grand Theft Auto IV"),
     ("TakeTwo", "MC:LA", "Midnight Club: Los Angeles"),
     ("TakeTwo", "GTA:CW", "Grand Theft Auto: Chinatown Wars"),
-    ("TakeTwo", "BTR", "Beaterator"),
     ("TakeTwo", "RDR", "Red Dead Redemption"),
     ("TakeTwo", "LAN", "L.A. Noire"),
     ("TakeTwo", "MP3", "Max Payne 3"),
@@ -1278,14 +1218,13 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("TakeTwo", "RDO", "Red Dead Online"),
 
     // TakeTwo
-    ("TakeTwo", "BioShock", "BioShock"),
-    ("TakeTwo", "BioShockR", "BioShock Remastered"),
-    ("TakeTwo", "BioShock2", "BioShock 2"),
-    ("TakeTwo", "BioShock2R", "BioShock 2 Remastered"),
-    ("TakeTwo", "BioShock:Inf", "BioShock Infinite"),
-    ("TakeTwo", "CP77", "Cyberpunk 2077"),
-    ("TakeTwo", "TSaD", "Thrasher: Skate and Destroy"),
-    ("TakeTwo", "MC:SR", "Midnight Club: Street Racing"),
+    ("TakeTwo", "BS", "BioShock"),
+    ("TakeTwo", "BS:R", "BioShock Remastered"),
+    ("TakeTwo", "BS2", "BioShock 2"),
+    ("TakeTwo", "BS2:R", "BioShock 2 Remastered"),
+    ("TakeTwo", "BSI", "BioShock Infinite"),
+    ("TakeTwo", "T:SaD", "Thrasher: Skate and Destroy"),
+    ("TakeTwo", "MC", "Midnight Club: Street Racing"),
 
     // Ubisoft+2010-2019
     ("Ubisoft", "Intruder:S", "Intruder [Superboss Games]"),
@@ -1293,8 +1232,22 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     // Ubisoft+2020-present
     ("Ubisoft", "Fred:R", "Fred [Regen]"),
 
+    // Ubisoft+BlueByte
+    ("Ubisoft", "Albion", "Albion"),
+    ("Ubisoft", "TS:HoK", "The Settlers: Heritage of Kings"),
+
+    // Ubisoft+Massive
+    ("Ubisoft", "GroundControl", "Ground Control"),
+    ("Ubisoft", "WiC", "World in Conflict"),
+
+    // Ubisoft+RedStorm
+    ("Ubisoft", "TCRS", "Tom Clancy's Rainbow Six"),
+    ("Ubisoft", "ShadowWatch", "Shadow Watch"),
+
+    // Ubisoft+Reflections
+    ("Ubisoft", "GrowUp", "Grow Up"),
+
     // Ubisoft
-    ("Ubisoft", "XX", "xx"),
 
     ("Unity", "AmongUs", "Among Us"),
     ("Unity", "Cities", "Cities: Skylines"),
@@ -1480,7 +1433,6 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("ZeniMax", "W:YB", "Wolfenstein: Youngblood [idTech:6]"),
     ("ZeniMax", "W:CP", "Wolfenstein: Cyberpilot [idTech:6]"),
     ("ZeniMax", "DL", "Deathloop"),
-    ("ZeniMax", "RF", "Redfall (future)"),
 
     // ZeniMax+Bethesda
     ("ZeniMax", "Oblivion", "The Elder Scrolls IV: Oblivion"),
@@ -1592,7 +1544,7 @@ mod tests {
 
     #[test]
     fn theAlternativesRegistrySurvivedExtraction() {
-        assert_eq!(Alternatives.len(), 804);
+        assert_eq!(Alternatives.len(), 748);
         // The ids that resolved the rename question elsewhere.
         let arkane: Vec<&str> = Alternatives.iter()
             .filter(|(f, _, _)| *f == "ZeniMax").map(|(_, g, _)| *g).collect();

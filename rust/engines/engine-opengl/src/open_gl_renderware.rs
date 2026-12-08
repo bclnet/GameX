@@ -1,0 +1,45 @@
+// PORT-SOURCE: Engines/GameX.Engine.OpenGL/OpenGL_RenderWare.cs
+// PORT-SHA: 61c93d83d49f8582
+// PORT-STATUS: partial
+//
+// A RenderWare clump kept as the shared mesh. Positions are in world space.
+// Cargo is not on this machine, so this file was not compiled.
+
+use std::io::{Error, ErrorKind};
+use std::sync::Arc;
+
+use openx_engine_opengl::engine_open_gl::OpenGLMaterialManager;
+use openx_gfx::gfx::{AnyArc, MaterialStd2Prop};
+use openx_poly::core::{BoxFuture, SourcePath, SourceRef};
+
+use gamex_renderware::engines::dff_object_builder::{self, DffMesh};
+use gamex_renderware::formats::renderware::binary::Binary_Dff;
+
+/// C# `OpenGLDffObject`.
+pub struct OpenGLDffObject {
+    pub Name: String,
+    pub IsStatic: bool,
+    pub Data: DffMesh,
+    pub Materials: Vec<MaterialStd2Prop>,
+}
+
+pub mod open_gl_dff_object_builder {
+    use super::*;
+
+    /// Builds a model the same way `open_gl_mod_object_builder::buildObject` builds an MDK2 mesh.
+    pub fn buildObject<'a>(source: &'a SourceRef, path: &'a (dyn std::any::Any + Send + Sync), isStatic: bool, materialManager: &'a mut OpenGLMaterialManager) -> BoxFuture<'a, Result<AnyArc, Error>> {
+        Box::pin(async move {
+            let dff = path.downcast_ref::<Binary_Dff>().ok_or_else(|| Error::new(ErrorKind::InvalidInput, "InvalidCastException: Binary_Dff"))?;
+            for texturePath in dff_object_builder::getTexturePaths(dff) {
+                materialManager.textureManager.preload(source, &SourcePath::from(texturePath));
+            }
+            let data = dff_object_builder::toGeometry(dff);
+            let mut materials = Vec::with_capacity(data.Submeshes.len());
+            for sub in &data.Submeshes {
+                materials.push(dff_object_builder::toMaterialProp(&data, sub.MatId));
+            }
+            let built = OpenGLDffObject { Name: "dff".to_string(), IsStatic: isStatic, Data: data, Materials: materials };
+            Ok(Arc::new(built) as AnyArc)
+        })
+    }
+}

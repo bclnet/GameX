@@ -1,4 +1,4 @@
-using GameX.RenderWare.Formats.RenderWare;
+﻿using GameX.RenderWare.Formats.RenderWare;
 using OpenX.Gfx;
 using System.Collections.Generic;
 using System.Numerics;

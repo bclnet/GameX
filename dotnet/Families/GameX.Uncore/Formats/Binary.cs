@@ -2,6 +2,7 @@ using GameX.Uncore.Formats.Apple;
 using ICSharpCode.SharpZipLib.Zip;
 using OpenX;
 using OpenX.Gfx;
+using OpenX.Vfx.Disc;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
@@ -1532,6 +1533,127 @@ public class Binary_Zip(object key = null) : ArcBinary {
     //    catch (Exception e) { exception?.Invoke(file, $"Exception: {e.Message}"); }
     //    return Task.CompletedTask;
     //}
+}
+
+#endregion
+
+#region Binary_Iso
+
+/// <summary>
+/// ISO9660. Mode2 is a raw 2352-byte image and the 2048 user bytes come from OpenX.
+/// Cooked is a 2048-byte image. Names drop the ;version. Offset is the logical block.
+/// </summary>
+public class Binary_Iso : ArcBinary {
+    public static readonly Binary_Iso Mode2 = new Binary_Iso(2352);
+    public static readonly Binary_Iso Cooked = new Binary_Iso(2048);
+    const int User = 2048;
+    readonly int Sector;
+
+    Binary_Iso(int sector) { Sector = sector; }
+
+    public override Task Read(BinaryArchive source, BinaryReader r, object tag) {
+        var length = r.BaseStream.Length;
+        if (Sector == 2352) {
+            if (length < 16L * Sector + 24 + User) throw new FormatException("Binary_Iso: no sample");
+            r.BaseStream.Position = 0;
+            var head = r.ReadBytes(16);
+            if (head.Length != 16 || head[0] != 0 || head[1] != 0xFF || head[15] != 2) throw new FormatException($"Binary_Iso: unknown magic {BitConverter.ToUInt32(head, 0):X8}");
+        }
+        else if (length < 16L * Sector + User) throw new FormatException("Binary_Iso: no sample");
+        var pvd = UserOf(r, length, 16);
+        if (pvd[1] != (byte)'C' || pvd[2] != (byte)'D' || pvd[3] != (byte)'0' || pvd[4] != (byte)'0' || pvd[5] != (byte)'1') throw new FormatException($"Binary_Iso: unknown magic {BitConverter.ToUInt32(pvd, 1):X8}");
+        if (BitConverter.ToUInt16(pvd, 128) != User) throw new FormatException($"Binary_Iso: unknown magic {BitConverter.ToUInt32(pvd, 128):X8}");
+        var files = new List<FileSource>();
+        Walk(r, length, BitConverter.ToUInt32(pvd, 158), BitConverter.ToUInt32(pvd, 166), "", files);
+        source.Files = files;
+        return Task.CompletedTask;
+    }
+
+    public override Task<Stream> ReadData(BinaryArchive source, BinaryReader r, FileSource file, object option = default) {
+        var length = r.BaseStream.Length;
+        var lba = file.Offset;
+        var left = file.FileSize;
+        var s = new MemoryStream();
+        while (left > 0) {
+            var user = UserOf(r, length, lba);
+            var n = (int)Math.Min((long)User, left);
+            s.Write(user, 0, n);
+            left -= n;
+            lba++;
+        }
+        s.Position = 0;
+        return Task.FromResult<Stream>(s);
+    }
+
+    void Walk(BinaryReader r, long length, uint lba, uint size, string prefix, List<FileSource> files) {
+        if (size == 0) return;
+        if (size > int.MaxValue) throw new FormatException("Binary_Iso: no sample");
+        var data = Extent(r, length, lba, (int)size);
+        var i = 0;
+        while (i < data.Length) {
+            var len = data[i];
+            if (len == 0) {
+                var aligned = (i + 2047) & ~2047;
+                i = aligned == i ? i + 2048 : aligned;
+                continue;
+            }
+            if (i + len > data.Length || len < 33) break;
+            var nameLen = data[i + 32];
+            if (i + 33 + nameLen > data.Length) break;
+            var flags = data[i + 25];
+            var extent = BitConverter.ToUInt32(data, i + 2);
+            var child = BitConverter.ToUInt32(data, i + 10);
+            if (nameLen == 1 && (data[i + 33] == 0 || data[i + 33] == 1)) { i += len; continue; }
+            var name = NameOf(data, i + 33, nameLen);
+            if (name.Length != 0) {
+                var path = prefix + name;
+                if ((flags & 2) != 0) Walk(r, length, extent, child, path + "/", files);
+                else files.Add(new FileSource { Path = path, Offset = extent, FileSize = child });
+            }
+            i += len;
+        }
+    }
+
+    byte[] Extent(BinaryReader r, long length, uint lba, int size) {
+        var data = new byte[size];
+        var filled = 0;
+        var at = (long)lba;
+        while (filled < size) {
+            var user = UserOf(r, length, at);
+            var n = Math.Min(User, size - filled);
+            Buffer.BlockCopy(user, 0, data, filled, n);
+            filled += n;
+            at++;
+        }
+        return data;
+    }
+
+    byte[] UserOf(BinaryReader r, long length, long lba) {
+        if (Sector == 2352) {
+            var pos = lba * Sector;
+            if (lba < 0 || pos + Sector > length) throw new FormatException("Binary_Iso: no sample");
+            r.BaseStream.Position = pos;
+            var raw = r.ReadBytes(Sector);
+            if (raw.Length != Sector) throw new FormatException("Binary_Iso: no sample");
+            var user = new byte[User];
+            // A data sector's byte 15 is the submode. Mode 2 user bytes start at 24.
+            DiscUser.User2048(raw, 2, user, 0);
+            return user;
+        }
+        var at = lba * Sector;
+        if (lba < 0 || at + User > length) throw new FormatException("Binary_Iso: no sample");
+        r.BaseStream.Position = at;
+        var buf = r.ReadBytes(User);
+        if (buf.Length != User) throw new FormatException("Binary_Iso: no sample");
+        return buf;
+    }
+
+    static string NameOf(byte[] rec, int at, int nameLen) {
+        var n = 0;
+        while (n < nameLen && rec[at + n] != (byte)';') n++;
+        while (n > 0 && rec[at + n - 1] == (byte)' ') n--;
+        return Encoding.ASCII.GetString(rec, at, n);
+    }
 }
 
 #endregion

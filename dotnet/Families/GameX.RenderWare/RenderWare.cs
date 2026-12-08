@@ -35,6 +35,7 @@ public class RenderWareArchive : BinaryArchive, ITransformAsset<IUnknownFileMode
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".txd" => (0, Binary_Txd.Factory),
             ".dff" => (0, Binary_Dff.Factory),
+            ".col" => (0, Binary_Col.Factory),
             _ => UncoreArchive.AssetFactory(source, game, null),
         };
 

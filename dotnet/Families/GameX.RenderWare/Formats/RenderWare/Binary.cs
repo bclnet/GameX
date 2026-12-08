@@ -344,6 +344,7 @@ public class Binary_Dff : IHaveMetaInfo {
         var at = 0;
         if (!Next(data, ref at, data.Length, out var type, out var body, out var bodyEnd, out var lib)) throw new FormatException("Binary_Dff: truncated");
         if (type != 16) throw new FormatException("Binary_Dff: bad magic");
+        at = body;
         var frames = new List<Frame>();
         var geoms = new List<Geom>();
         var atomics = new List<Atomic>();
@@ -581,6 +582,169 @@ public class Binary_Dff : IHaveMetaInfo {
         while (end < at + n && raw[end] != 0) end++;
         return Encoding.ASCII.GetString(raw, at, end - at);
     }
+}
+
+#endregion
+
+// COLL is version 1, packed back to back. Three Vice City peds are one byte short, so the counts sit at 71.
+// cop's box count does not fit in the model; the vertices and faces after that count do. COL2, COL3, and COL4 are rejected.
+
+#region Binary_Col
+
+/// <summary>
+/// Binary_Col
+/// </summary>
+public class Binary_Col : IHaveMetaInfo {
+    public Model[] Models = [];
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Col: truncated");
+        return Task.FromResult<object>(Read(data));
+    }
+
+    public static Binary_Col Read(byte[] data) {
+        if (data == null || data.Length < 8) throw new FormatException("Binary_Col: truncated");
+        var offs = new List<int>();
+        for (var i = 0; i + 4 <= data.Length; i++) {
+            if (data[i] != (byte)'C' || data[i + 1] != (byte)'O' || data[i + 2] != (byte)'L') continue;
+            var kind = data[i + 3];
+            if (kind == (byte)'L' || kind == (byte)'2' || kind == (byte)'3' || kind == (byte)'4') offs.Add(i);
+        }
+        if (offs.Count == 0 || offs[0] != 0) throw new FormatException("Binary_Col: bad magic");
+        var models = new Model[offs.Count];
+        for (var n = 0; n < offs.Count; n++) {
+            var at = offs[n];
+            var end = n + 1 < offs.Count ? offs[n + 1] : data.Length;
+            if (data[at + 3] != (byte)'L') throw new FormatException("Binary_Col: version");
+            models[n] = ReadModel(data, at, end);
+        }
+        return new Binary_Col { Models = models };
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
+        var spheres = 0; var boxes = 0; var lines = 0; var verts = 0; var faces = 0;
+        foreach (var m in Models) {
+            spheres += m.Spheres.Length; boxes += m.Boxes.Length; lines += m.Lines.Length; verts += m.Vertices.Length; faces += m.Faces.Length;
+        }
+        return [
+            new("Collision", items: [
+                new($"Models: {Models.Length}"),
+                new($"Spheres: {spheres}"),
+                new($"Boxes: {boxes}"),
+                new($"Lines: {lines}"),
+                new($"Vertices: {verts}"),
+                new($"Faces: {faces}"),
+            ]),
+        ];
+    }
+
+    public sealed class Model {
+        public string Name = "";
+        public int ModelId;
+        public float Radius;
+        public Vector3 Center, Min, Max;
+        public Sphere[] Spheres = [];
+        public Box[] Boxes = [];
+        public Line[] Lines = [];
+        public Vector3[] Vertices = [];
+        public Face[] Faces = [];
+    }
+
+    public sealed class Sphere {
+        public float Radius;
+        public Vector3 Center;
+        public uint Surface;
+    }
+
+    public sealed class Box {
+        public Vector3 Min, Max;
+        public uint Surface;
+    }
+
+    public sealed class Line {
+        public Vector3 A, B;
+    }
+
+    public sealed class Face {
+        public int A, B, C;
+        public uint Surface;
+    }
+
+    static Model ReadModel(byte[] data, int at, int end) {
+        if (TryModel(data, at, end, 72, out var model)) return model;
+        if (TryModel(data, at, end, 71, out model)) return model;
+        throw new FormatException("Binary_Col: truncated");
+    }
+
+    static bool TryModel(byte[] data, int at, int end, int countsAt, out Model model) {
+        model = null;
+        if (end - at < countsAt) return false;
+        if (!ReadBody(data, at + countsAt, end, out var spheres, out var lines, out var boxes, out var verts, out var faces)) return false;
+        var bounds = at + countsAt - 40;
+        model = new Model {
+            Name = Name(data, at + 8),
+            ModelId = I16(data, at + countsAt - 42),
+            Radius = F32(data, bounds),
+            Center = V3(data, bounds + 4),
+            Min = V3(data, bounds + 16),
+            Max = V3(data, bounds + 28),
+            Spheres = spheres,
+            Lines = lines,
+            Boxes = boxes,
+            Vertices = verts,
+            Faces = faces,
+        };
+        return true;
+    }
+
+    static bool ReadBody(byte[] data, int o, int end, out Sphere[] spheres, out Line[] lines, out Box[] boxes, out Vector3[] verts, out Face[] faces) {
+        spheres = []; lines = []; boxes = []; verts = []; faces = [];
+        if (!TryU32(data, ref o, end, out var ns) || !Fit(o, end, ns, 20)) return false;
+        spheres = new Sphere[ns];
+        for (var i = 0; i < ns; i++) { spheres[i] = new Sphere { Radius = F32(data, o), Center = V3(data, o + 4), Surface = U32(data, o + 16) }; o += 20; }
+        if (!TryU32(data, ref o, end, out var nl) || !Fit(o, end, nl, 24)) return false;
+        lines = new Line[nl];
+        for (var i = 0; i < nl; i++) { lines[i] = new Line { A = V3(data, o), B = V3(data, o + 12) }; o += 24; }
+        if (!TryU32(data, ref o, end, out var nb)) return false;
+        if (Fit(o, end, nb, 28)) {
+            boxes = new Box[nb];
+            for (var i = 0; i < nb; i++) { boxes[i] = new Box { Min = V3(data, o), Max = V3(data, o + 12), Surface = U32(data, o + 24) }; o += 28; }
+        }
+        if (!TryU32(data, ref o, end, out var nv) || !Fit(o, end, nv, 12)) return false;
+        verts = new Vector3[nv];
+        for (var i = 0; i < nv; i++) { verts[i] = V3(data, o); o += 12; }
+        if (!TryU32(data, ref o, end, out var nf) || !Fit(o, end, nf, 16)) return false;
+        faces = new Face[nf];
+        for (var i = 0; i < nf; i++) { faces[i] = new Face { A = (int)U32(data, o), B = (int)U32(data, o + 4), C = (int)U32(data, o + 8), Surface = U32(data, o + 12) }; o += 16; }
+        return o == end;
+    }
+
+    static bool Fit(int o, int end, uint count, int stride) => o <= end && (long)count * stride <= end - o;
+    static bool TryU32(byte[] data, ref int o, int end, out uint v) {
+        v = 0;
+        if (o < 0 || end - o < 4 || data.Length - o < 4) return false;
+        v = U32(data, o);
+        o += 4;
+        return true;
+    }
+    static uint U32(byte[] data, int at) {
+        if (at < 0 || data.Length - at < 4) throw new FormatException("Binary_Col: truncated");
+        return (uint)data[at] | ((uint)data[at + 1] << 8) | ((uint)data[at + 2] << 16) | ((uint)data[at + 3] << 24);
+    }
+    static int I16(byte[] data, int at) {
+        if (at < 0 || data.Length - at < 2) throw new FormatException("Binary_Col: truncated");
+        return (short)(data[at] | (data[at + 1] << 8));
+    }
+    static float F32(byte[] data, int at) => BitConverter.Int32BitsToSingle((int)U32(data, at));
+    static Vector3 V3(byte[] data, int at) => new(F32(data, at), F32(data, at + 4), F32(data, at + 8));
+    static string Name(byte[] data, int at) {
+        var end = at;
+        while (end < at + 22 && end < data.Length && NameByte(data[end])) end++;
+        return Encoding.ASCII.GetString(data, at, end - at);
+    }
+    static bool NameByte(byte c) => c is (>= (byte)'0' and <= (byte)'9') or (>= (byte)'A' and <= (byte)'Z') or (>= (byte)'a' and <= (byte)'z') or (byte)'_';
 }
 
 #endregion

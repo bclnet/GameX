@@ -1,4 +1,4 @@
-using GameX.RenderWare.Engines;
+﻿using GameX.RenderWare.Engines;
 using GameX.RenderWare.Formats.RenderWare;
 using Mirage;
 using OpenX;

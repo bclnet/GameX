@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Core\GameX\GameX.csproj" />
+    <ProjectReference Include="..\..\..\OpenX\dotnet\Vfx\OpenX.Vfx\OpenX.Vfx.csproj" />
   </ItemGroup>
 
 </Project>

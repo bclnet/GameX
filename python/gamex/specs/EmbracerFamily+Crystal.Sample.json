@@ -19,64 +19,80 @@
     "name": "Gex",
     "files": [
       {
-        "path": "assets/Button_A.png",
+        "path": "Button_A.png",
         "type": "Image"
       },
       {
-        "path": "assets/disclaimer/Disc_EN.png",
-        "type": "Image"
-      },
-      {
-        "path": "assets/loc/loc_en.txt",
+        "path": "loc/loc_en.txt",
         "type": "Text"
       },
       {
-        "path": "gamedef.xml",
+        "path": "museum/meta.xml",
         "type": "Text"
       },
       {
-        "path": "assets/shaders/sprite.fs",
+        "path": "shaders/sprite.fs",
         "type": "Text"
       },
       {
-        "path": "assets/shaders/sprite.vs",
+        "path": "shaders/sprite.vs",
         "type": "Text"
       },
       {
-        "path": "assets/fonts/AveriaLibre-Light.ttf",
+        "path": "fonts/AveriaLibre-Light.ttf",
         "type": "Unknown"
       },
       {
-        "path": "assets/videos/gex1.ogv",
+        "path": "videos/gex1.ogv",
         "type": "Video"
       },
       {
-        "path": "assets/buttons.pak",
+        "path": "buttons.pak",
         "type": "Unknown"
       },
       {
-        "path": "assets/tex.pak",
+        "path": "tex.pak",
         "type": "Unknown"
       },
       {
-        "path": "assets/sounds/sounds.pak",
+        "path": "sounds/sounds.pak",
         "type": "Unknown"
       },
       {
-        "path": "assets/musicplayer/musicplayer.pak",
+        "path": "musicplayer/musicplayer.pak",
         "type": "Unknown"
       },
       {
-        "path": "assets/museum/museum.pak",
+        "path": "museum/museum.pak",
         "type": "Unknown"
       },
       {
-        "path": "assets/data/g_data_1.car",
+        "path": "buttons.pak:buttons/Button_A.png",
+        "type": "Image"
+      },
+      {
+        "path": "sounds/sounds.pak:cancel.ogg",
+        "type": "Sound"
+      },
+      {
+        "path": "data/g_data_1.car",
         "type": "Unknown"
       },
       {
-        "path": "assets/data/g_data_1.car:SYSTEM.CNF",
+        "path": "data/g_data_1.car:SYSTEM.CNF",
         "type": "Text"
+      },
+      {
+        "path": "data/g_data_1.car:LOGOTHIN.FMV",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_1.car:GXDATA/BIGFILE.BIG",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_1.car:SLUS_000.42",
+        "type": "Unknown"
       }
     ]
   },
@@ -110,6 +126,10 @@
       {
         "path": "AUDIO/Track02.ogg",
         "type": "Sound"
+      },
+      {
+        "path": "SJESTERS.PKG:0000/0001",
+        "type": "Unknown"
       }
     ]
   },
@@ -117,28 +137,40 @@
     "name": "Gex: Enter the Gecko",
     "files": [
       {
-        "path": "assets/videos/gex2.ogv",
+        "path": "videos/gex2.ogv",
         "type": "Video"
       },
       {
-        "path": "assets/data/gex2_start_eu.stt",
+        "path": "data/gex2_start_eu.stt",
         "type": "Unknown"
       },
       {
-        "path": "assets/data/g_data_2.car",
+        "path": "data/g_data_2.car",
         "type": "Unknown"
       },
       {
-        "path": "assets/data/g_data_2.car:SYSTEM.CNF",
+        "path": "data/g_data_2.car:SYSTEM.CNF",
         "type": "Text"
       },
       {
-        "path": "assets/data/g_data_2_eu.car",
+        "path": "data/g_data_2.car:DUMMY.DAT",
         "type": "Unknown"
       },
       {
-        "path": "assets/data/g_data_2_eu.car:SYSTEM.CNF",
-        "type": "Text"
+        "path": "data/g_data_2.car:LOGO.STR",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_2.car:SLUS_005.98",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_2_eu.car",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_2_eu.car:SLES_005.96",
+        "type": "Unknown"
       }
     ]
   },
@@ -150,38 +182,155 @@
     "name": "Gex 3: Deep Cover Gecko",
     "files": [
       {
-        "path": "assets/videos/gex3.ogv",
+        "path": "videos/gex3.ogv",
         "type": "Video"
       },
       {
-        "path": "assets/data/gex3_start_us.stt",
+        "path": "data/gex3_start_us.stt",
         "type": "Unknown"
       },
       {
-        "path": "assets/data/gex3_start_eu.stt",
+        "path": "data/gex3_start_eu.stt",
         "type": "Unknown"
       },
       {
-        "path": "assets/data/g_data_3.car",
+        "path": "data/g_data_3.car",
         "type": "Unknown"
       },
       {
-        "path": "assets/data/g_data_3.car:SYSTEM.CNF",
+        "path": "data/g_data_3.car:SYSTEM.CNF",
         "type": "Text"
       },
       {
-        "path": "assets/data/g_data_3_eu.car",
+        "path": "data/g_data_3.car:AKUJI/BIGFILE.DAT",
         "type": "Unknown"
       },
       {
-        "path": "assets/data/g_data_3_eu.car:SYSTEM.CNF",
-        "type": "Text"
+        "path": "data/g_data_3.car:AKUJI/AKUJI.EXE",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_3.car:WARZONE/END.STR",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_3.car:WARZONE/WARZONE.WDG",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_3.car:WARZONE/MUSIC.XA",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_3.car:SLUS_008.06",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_3_eu.car",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_3_eu.car:SLES_012.99",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_3_eu.car:FLAGS/FLAGS2.IMG",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/g_data_3_eu.car:FLAGS/DEUTSCH_.TIM",
+        "type": "Unknown"
       }
     ]
   },
   "LoK:SR": {
     "name": "Legacy of Kain: Soul Reaver",
-    "files": []
+    "files": [
+      {
+        "path": "1/PIX/BIG_BKGDMENU_HD.DDS",
+        "type": "Texture"
+      },
+      {
+        "path": "achi.txt",
+        "type": "Text"
+      },
+      {
+        "path": "GalaxyConfig.json",
+        "type": "Text"
+      },
+      {
+        "path": "1/EXTRA/MUSIC/01.OGG",
+        "type": "Sound"
+      },
+      {
+        "path": "1/EXTRA/FMV/CREDITS_1.OGV",
+        "type": "Video"
+      },
+      {
+        "path": "1/AREA/ALUKA/BIN/ALUKA13.PCM",
+        "type": "Unknown"
+      },
+      {
+        "path": "1/AREA/ALUKA/BIN/ALUKA13.PMF",
+        "type": "Unknown"
+      },
+      {
+        "path": "1/AREA/ALUKA/BIN/ALUKA13.PNF",
+        "type": "Unknown"
+      },
+      {
+        "path": "1/AREA/NOISE.RAW",
+        "type": "Unknown"
+      },
+      {
+        "path": "1/AREA/TEX_HD.MAP",
+        "type": "Unknown"
+      },
+      {
+        "path": "1/BIGFILE.DAT",
+        "type": "Unknown"
+      },
+      {
+        "path": "1/BONUS.BIG",
+        "type": "Unknown"
+      },
+      {
+        "path": "1/MUSIC/ALMA/ALMA.SMP",
+        "type": "Unknown"
+      },
+      {
+        "path": "1/MUSIC/ALMA/ALMA.SND",
+        "type": "Unknown"
+      },
+      {
+        "path": "1/OBJECT/ACLALU01.SRL",
+        "type": "Unknown"
+      },
+      {
+        "path": "1/OBJECT/ALKLENS_1.SRM",
+        "type": "Unknown"
+      },
+      {
+        "path": "1/OBJECT/ALUKA.SRA",
+        "type": "Unknown"
+      },
+      {
+        "path": "1/SFX.WAS",
+        "type": "Unknown"
+      },
+      {
+        "path": "2/INFO.STR",
+        "type": "Unknown"
+      },
+      {
+        "path": "2/MUSIC/DARK.MUS",
+        "type": "Unknown"
+      },
+      {
+        "path": "2/MUSIC/DARK.SAM",
+        "type": "Unknown"
+      }
+    ]
   },
   "WDW": {
     "name": "Walt Disney World Quest: Magical Racing Tour",
@@ -193,7 +342,24 @@
   },
   "LoK:SR2": {
     "name": "Soul Reaver 2",
-    "files": []
+    "files": [
+      {
+        "path": "readme.rtf",
+        "type": "Text"
+      },
+      {
+        "path": "bigfile.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "defaults.cfg",
+        "type": "Unknown"
+      },
+      {
+        "path": "bigfile.dat:0004C120",
+        "type": "Unknown"
+      }
+    ]
   },
   "MDR": {
     "name": "Mad Dash Racing",
@@ -201,11 +367,69 @@
   },
   "LoK:BO2": {
     "name": "Blood Omen 2",
-    "files": []
+    "files": [
+      {
+        "path": "data/fontdbg.dds",
+        "type": "Texture"
+      },
+      {
+        "path": "data/list.txt",
+        "type": "Text"
+      },
+      {
+        "path": "data/after_iq.big",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/after_iq.san",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/arrowdown.raw",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/awakens.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/debug.fnt",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/dsstdfx.bin",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/game.erg",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/kain.react",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/pc.rkv",
+        "type": "Unknown"
+      }
+    ]
   },
   "LoK:D": {
     "name": "Legacy of Kain: Defiance",
-    "files": []
+    "files": [
+      {
+        "path": "movies/credits.bik",
+        "type": "Video"
+      },
+      {
+        "path": "bigfile.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "bigfile.dat:00181E3F",
+        "type": "Unknown"
+      }
+    ]
   },
   "Whip": {
     "name": "Whiplash",
@@ -217,19 +441,99 @@
   },
   "TR:L": {
     "name": "Tomb Raider: Legend",
-    "files": []
+    "files": [
+      {
+        "path": "readme.rtf",
+        "type": "Text"
+      },
+      {
+        "path": "death.bik",
+        "type": "Video"
+      },
+      {
+        "path": "bigfile.000",
+        "type": "Unknown"
+      },
+      {
+        "path": "bigfile.000:000052EC.FFFFFFE1",
+        "type": "Unknown"
+      }
+    ]
   },
   "TR:A": {
     "name": "Tomb Raider: Anniversary",
-    "files": []
+    "files": [
+      {
+        "path": "TraMCE.png",
+        "type": "Image"
+      },
+      {
+        "path": "Leggimi.rtf",
+        "type": "Text"
+      },
+      {
+        "path": "intro.bik",
+        "type": "Video"
+      },
+      {
+        "path": "bigfile.000",
+        "type": "Unknown"
+      },
+      {
+        "path": "tra.mcl",
+        "type": "Unknown"
+      },
+      {
+        "path": "bigfile.000:0005CFBD.FFFFF808",
+        "type": "Unknown"
+      }
+    ]
   },
   "TR:U": {
     "name": "Tomb Raider: Underworld",
-    "files": []
+    "files": [
+      {
+        "path": "Leesmij.rtf",
+        "type": "Text"
+      },
+      {
+        "path": "Movies/credits.bik",
+        "type": "Video"
+      },
+      {
+        "path": "bigfile.000",
+        "type": "Unknown"
+      },
+      {
+        "path": "bigfile.000:0031BD9B.FFFFFFFF",
+        "type": "Unknown"
+      }
+    ]
   },
   "LC:GoL": {
     "name": "Lara Croft and the Guardian of Light",
-    "files": []
+    "files": [
+      {
+        "path": "Logo.png",
+        "type": "Image"
+      },
+      {
+        "path": "appxmanifest.xml",
+        "type": "Text"
+      },
+      {
+        "path": "movies/intro.bik",
+        "type": "Video"
+      },
+      {
+        "path": "BIGFILE.000",
+        "type": "Unknown"
+      },
+      {
+        "path": "BIGFILE.000:0042CBE9.FFFFFFFF",
+        "type": "Unknown"
+      }
+    ]
   },
   "TR:2013": {
     "name": "Tomb Raider",
@@ -237,7 +541,24 @@
   },
   "LC:ToO": {
     "name": "Lara Croft and the Temple of Osiris",
-    "files": []
+    "files": [
+      {
+        "path": "bigfile.000.nfo",
+        "type": "Text"
+      },
+      {
+        "path": "Movies/PC/LC2AttractMode.bik",
+        "type": "Video"
+      },
+      {
+        "path": "bigfile.000.tiger",
+        "type": "Unknown"
+      },
+      {
+        "path": "bigfile.000.tiger:001E080F.FFFFFFFF",
+        "type": "Unknown"
+      }
+    ]
   },
   "LC:RR": {
     "name": "Lara Croft: Relic Run",
@@ -245,11 +566,73 @@
   },
   "TR:R": {
     "name": "Rise of the Tomb Raider",
-    "files": []
+    "files": [
+      {
+        "path": "ActiveStoreEventDB.json",
+        "type": "Text"
+      },
+      {
+        "path": "bigfile.000.nfo",
+        "type": "Text"
+      },
+      {
+        "path": "movies/pc/avalanche_01.bik",
+        "type": "Video"
+      },
+      {
+        "path": "bigfile.000.tiger",
+        "type": "Unknown"
+      },
+      {
+        "path": "lastauto.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "bigfile.000.tiger:00044FEC.FFFFFFFF",
+        "type": "Unknown"
+      }
+    ]
   },
   "TR:S": {
     "name": "Shadow of the Tomb Raider",
-    "files": []
+    "files": [
+      {
+        "path": "content/Wallpaper/SOTTR_Wallpaper_1024x768.jpg",
+        "type": "Image"
+      },
+      {
+        "path": "bigfile.000.nfo",
+        "type": "Text"
+      },
+      {
+        "path": "dlc.outfit.10.specmasks.toc",
+        "type": "Text"
+      },
+      {
+        "path": "GalaxyConfig.json",
+        "type": "Text"
+      },
+      {
+        "path": "shaders.hlsl",
+        "type": "Text"
+      },
+      {
+        "path": "content/OST/01 Overture (Obsession - Path of the Stars - Lara's Theme).mp3",
+        "type": "Sound"
+      },
+      {
+        "path": "movies/pc/000_000_000_Logos.bik",
+        "type": "Video"
+      },
+      {
+        "path": "bigfile.000.tiger",
+        "type": "Unknown"
+      },
+      {
+        "path": "bigfile.000.tiger:0000B69EB299E400.FFFFFFFFFFFFFFFF",
+        "type": "Unknown"
+      }
+    ]
   },
   "Avengers": {
     "name": "Marvel's Avengers",
@@ -305,6 +688,14 @@
       {
         "path": "LEVEL96.PKG",
         "type": "Unknown"
+      },
+      {
+        "path": "LEVEL96.PKG:0000/0001",
+        "type": "Unknown"
+      },
+      {
+        "path": "JESTERS.PKG:0094.wav",
+        "type": "Sound"
       }
     ]
   },

@@ -12,6 +12,7 @@ workspace = true
 gamex = { path = "../../core/gamex" }
 gamex-arkane = { path = "../../families/arkane" }
 gamex-beamdog = { path = "../../families/beamdog" }
+gamex-renderware = { path = "../../families/renderware" }
 gamex-black = { path = "../../families/black" }
 gamex-zenimax = { path = "../../families/zenimax" }
 gamex-zenimax-idtech = { path = "../../families/zenimax-idtech" }

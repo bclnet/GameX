@@ -2,8 +2,8 @@
 // PORT-SHA: 52508e8605c9a549
 // PORT-STATUS: partial
 //
-// PARTIAL PORT: `Binary_Ftl`, `Binary_Fts`, `Binary_BspX`, and `Binary_Mod` are registered on the first
-// `createRenderer` (`open_gl_arkane::open_gl_ftl_object_builder`, `open_gl_arkane::open_gl_fts_object_builder`, `open_gl_arkane::open_gl_bsp_object_builder`, `open_gl_beamdog::open_gl_mod_object_builder`).
+// PARTIAL PORT: `Binary_Ftl`, `Binary_Fts`, `Binary_BspX`, `Binary_Mod`, and `Binary_Dff` are registered on the first
+// `createRenderer` (`open_gl_arkane::open_gl_ftl_object_builder`, `open_gl_arkane::open_gl_fts_object_builder`, `open_gl_arkane::open_gl_bsp_object_builder`, `open_gl_beamdog::open_gl_mod_object_builder`, `open_gl_renderware::open_gl_dff_object_builder`).
 // FTS is registered. `Binary_Nif` stays unregistered: Gamebryo's Nif is
 // unported (`OpenGL_Gamebryo.cs`), so an "Object" view of a NIF still
 // has no builder. The file is not `done` while NIF is unregistered.
@@ -22,6 +22,7 @@ use std::sync::{Arc, Once};
 use gamex::meta::Tag;
 use gamex_arkane::formats::danae::binary::{Binary_Ftl, Binary_Fts};
 use gamex_beamdog::formats::binary::Binary_Mod;
+use gamex_renderware::formats::renderware::binary::Binary_Dff;
 use gamex_zenimax_idtech::formats::idtech::binary::Binary_BspX;
 use gamex_bioware::formats::wed::binary::Binary_Wed;
 use openx_engine_opengl::gfx::open_gl::{setObjectDraw, OpenGLX};
@@ -42,6 +43,7 @@ impl OpenGLRenderer {
             OpenGLX::BuildersByType().lock().unwrap().insert(TypeId::of::<Binary_BspX>(), crate::open_gl_arkane::open_gl_bsp_object_builder::buildObject);
             OpenGLX::BuildersByType().lock().unwrap().insert(TypeId::of::<Binary_Wed>(), crate::open_gl_bioware::open_gl_wed_object_builder::buildObject);
             OpenGLX::BuildersByType().lock().unwrap().insert(TypeId::of::<Binary_Mod>(), crate::open_gl_beamdog::open_gl_mod_object_builder::buildObject);
+            OpenGLX::BuildersByType().lock().unwrap().insert(TypeId::of::<Binary_Dff>(), crate::open_gl_renderware::open_gl_dff_object_builder::buildObject);
             setObjectDraw(drawBuilt);
         });
     }
@@ -92,6 +94,9 @@ fn drawBuilt(obj: &(dyn std::any::Any + Send + Sync)) {
         let (positions, indices) = pack(&o.Data.Vertices, o.Data.Submeshes.iter().map(|s| s.Triangles.as_slice()));
         drawPositions(key, &positions, &indices);
     } else if let Some(o) = obj.downcast_ref::<crate::open_gl_beamdog::OpenGLModObject>() {
+        let (positions, indices) = pack(&o.Data.Vertices, o.Data.Submeshes.iter().map(|s| s.Triangles.as_slice()));
+        drawPositions(key, &positions, &indices);
+    } else if let Some(o) = obj.downcast_ref::<crate::open_gl_renderware::OpenGLDffObject>() {
         let (positions, indices) = pack(&o.Data.Vertices, o.Data.Submeshes.iter().map(|s| s.Triangles.as_slice()));
         drawPositions(key, &positions, &indices);
     } else if let Some(o) = obj.downcast_ref::<crate::open_gl_bioware::open_gl_wed_object_builder::OpenGLWedObject>() {

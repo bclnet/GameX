@@ -1,9 +1,9 @@
 // PORT-SOURCE: Families/GameX.Uncore/Formats/Binary.cs
-// PORT-SHA: 31b6fd24e76a58dc
+// PORT-SHA: 8a9ce345af3a22e5
 // PORT-STATUS: done
 //
 // Ported: Binary_Bik, Binary_Dds, Binary_Fsb, Binary_Iif, Binary_Img, Binary_Msg, Binary_Pal, Binary_Pcx,
-// Binary_Plist, Binary_Raw, Binary_Snd, Binary_Tga, Binary_Txt, Binary_Xga, Binary_Zip, Binary_TestTri,
+// Binary_Plist, Binary_Raw, Binary_Snd, Binary_Tga, Binary_Txt, Binary_Xga, Binary_Zip, Binary_Iso, Binary_TestTri,
 // Binary_Engine.
 //
 // Binary_Engine reads six ASCII fields (`archive:query:cell:interior:position:rotation`).
@@ -33,6 +33,14 @@
 // The commented `catch` and the commented `Write` / `WriteData` stay out. Uncore does not register
 // `.zip`. Python's `Binary_Zip` resolves a dict key the same way, then `setpassword` for a string.
 // A `bytes` key still raises `NotSupportedException: ZipFile.Key`.
+//
+// Binary_Iso lists an ISO9660 image. Mode2 is a raw 2352-byte sector and the 2048 user bytes
+// come from `read_user_2048` with mode 2 (offset 24). A data sector's byte 15 is the submode,
+// so the reader does not inspect it. Sector 0 still requires byte 15 to be 2. Cooked reads
+// 2048 bytes at the logical block. Python extends `ArcBinary`, not `ArcBinaryT`: that base
+// returns one instance, and `Cooked` would overwrite `Mode2`. A directory size above the file
+// length throws `Binary_Iso: no sample`, the same check the old Rust `Binary_Car` used. C# throws
+// that only when the directory size does not fit in an int. Python does not have that check.
 //
 // Binary_Plist reads `PlistReader` (`formats/apple/plist_reader.rs`). Uncore does not register a
 // `.plist` extension, so this type is not wired into `UncoreArchive`. Python has no Uncore twin;
@@ -82,6 +90,7 @@ use std::sync::{Arc, LazyLock, Mutex, Weak};
 use bytemuck::{Pod, Zeroable};
 use gamex::binary::{ArcBinary, Archive, ArchiveExt, BinaryArchive, Stream, Task};
 use openx_vfx::vfx::VfsRead;
+use openx_vfx::disc_sector::{read_user_2048, SectorError, SectorReaderPolicy, UserData2048Mode};
 use crate::formats::apple::plist_reader::{PlistObject, PlistReader};
 use gamex::family::FamilyGame;
 use gamex::meta::{fileName, extension, FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager, Tag};
@@ -1843,6 +1852,163 @@ impl ArcBinary for Binary_Zip {
             Ok(Some(Box::new(Cursor::new(body)) as Stream))
         })
     }
+}
+
+// #endregion
+
+// #region Binary_Iso
+
+/// ISO9660. Mode2 is a raw 2352-byte image and the 2048 user bytes come from OpenX.
+/// Cooked is a 2048-byte image. Names drop the ;version. Offset is the logical block.
+pub struct Binary_Iso {
+    sector: u64,
+}
+
+impl Binary_Iso {
+    /// C# `Mode2`.
+    pub fn mode2() -> Arc<dyn ArcBinary> {
+        static MODE2: LazyLock<Arc<dyn ArcBinary>> = LazyLock::new(|| Arc::new(Binary_Iso { sector: 2352 }));
+        MODE2.clone()
+    }
+
+    /// C# `Cooked`.
+    pub fn cooked() -> Arc<dyn ArcBinary> {
+        static COOKED: LazyLock<Arc<dyn ArcBinary>> = LazyLock::new(|| Arc::new(Binary_Iso { sector: 2048 }));
+        COOKED.clone()
+    }
+}
+
+impl ArcBinary for Binary_Iso {
+    fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            let length = isoLen(r)?;
+            if self.sector == 2352 {
+                if length < 16 * self.sector + 24 + 2048 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Iso: no sample")); }
+                let head = isoRead(r, 0, 16)?;
+                if head[0] != 0 || head[1] != 0xFF || head[15] != 2 {
+                    let magic = u32::from_le_bytes(head[0..4].try_into().unwrap());
+                    return Err(Error::new(ErrorKind::InvalidData, format!("Binary_Iso: unknown magic {magic:08X}")));
+                }
+            }
+            else if length < 16 * self.sector + 2048 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Iso: no sample")); }
+            let pvd = isoUser(r, length, self.sector, 16)?;
+            if &pvd[1..6] != b"CD001" {
+                let magic = u32::from_le_bytes(pvd[1..5].try_into().unwrap());
+                return Err(Error::new(ErrorKind::InvalidData, format!("Binary_Iso: unknown magic {magic:08X}")));
+            }
+            if u16::from_le_bytes(pvd[128..130].try_into().unwrap()) != 2048 {
+                let magic = u32::from_le_bytes(pvd[128..132].try_into().unwrap());
+                return Err(Error::new(ErrorKind::InvalidData, format!("Binary_Iso: unknown magic {magic:08X}")));
+            }
+            let extent = u32::from_le_bytes(pvd[158..162].try_into().unwrap());
+            let size = u32::from_le_bytes(pvd[166..170].try_into().unwrap());
+            let mut files = Vec::new();
+            isoWalk(r, length, self.sector, extent, size, "", &mut files)?;
+            source.setFiles(Some(files));
+            Ok(())
+        })
+    }
+
+    fn readData<'a>(&'a self, _source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, _option: &'a Tag) -> Task<'a, Option<Stream>> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            let length = isoLen(r)?;
+            let mut lba = file.offset as u64;
+            let mut left = file.fileSize as u64;
+            let mut body = Vec::new();
+            while left > 0 {
+                let user = isoUser(r, length, self.sector, lba)?;
+                let n = std::cmp::min(2048, left as usize);
+                body.extend_from_slice(&user[..n]);
+                left -= n as u64;
+                lba += 1;
+            }
+            Ok(Some(Box::new(Cursor::new(body)) as Stream))
+        })
+    }
+}
+
+fn isoWalk(r: &mut dyn VfsRead, length: u64, sector: u64, lba: u32, size: u32, prefix: &str, files: &mut Vec<Arc<FileSource>>) -> io::Result<()> {
+    if size == 0 { return Ok(()); }
+    if size as u64 > length { return Err(Error::new(ErrorKind::InvalidData, "Binary_Iso: no sample")); }
+    let data = isoExtent(r, length, sector, lba, size)?;
+    let mut i = 0usize;
+    while i < data.len() {
+        let len = data[i] as usize;
+        if len == 0 {
+            let aligned = (i + 2047) & !2047;
+            i = if aligned == i { i + 2048 } else { aligned };
+            continue;
+        }
+        if i + len > data.len() || len < 33 { break; }
+        let nameLen = data[i + 32] as usize;
+        if i + 33 + nameLen > data.len() { break; }
+        let flags = data[i + 25];
+        let childExtent = u32::from_le_bytes(data[i + 2..i + 6].try_into().unwrap());
+        let child = u32::from_le_bytes(data[i + 10..i + 14].try_into().unwrap());
+        if nameLen == 1 && (data[i + 33] == 0 || data[i + 33] == 1) { i += len; continue; }
+        let name = isoName(&data[i + 33..i + 33 + nameLen]);
+        if !name.is_empty() {
+            let path = format!("{prefix}{name}");
+            if flags & 2 != 0 { isoWalk(r, length, sector, childExtent, child, &format!("{path}/"), files)?; }
+            else { files.push(Arc::new(FileSource { path, offset: childExtent as i64, fileSize: child as i64, ..Default::default() })); }
+        }
+        i += len;
+    }
+    Ok(())
+}
+
+fn isoExtent(r: &mut dyn VfsRead, length: u64, sector: u64, lba: u32, size: u32) -> io::Result<Vec<u8>> {
+    let mut data = Vec::with_capacity(size as usize);
+    let mut at = lba as u64;
+    while data.len() < size as usize {
+        let user = isoUser(r, length, sector, at)?;
+        let n = std::cmp::min(2048, size as usize - data.len());
+        data.extend_from_slice(&user[..n]);
+        at += 1;
+    }
+    Ok(data)
+}
+
+fn isoUser(r: &mut dyn VfsRead, length: u64, sector: u64, lba: u64) -> io::Result<Vec<u8>> {
+    if sector == 2352 {
+        let pos = lba * sector;
+        if pos + sector > length { return Err(Error::new(ErrorKind::InvalidData, "Binary_Iso: no sample")); }
+        let raw = isoRead(r, pos, sector as usize)?;
+        let mut user = vec![0u8; 2048];
+        let policy = SectorReaderPolicy { user_data_2048_mode: UserData2048Mode::AssumeMode2Form1, ..SectorReaderPolicy::default() };
+        match read_user_2048(&raw, &policy, &mut user) {
+            Ok(_) => Ok(user),
+            Err(SectorError::UnknownMode(_)) => Err(Error::new(ErrorKind::InvalidData, "Unsupported scenario: reading 2048 bytes from an unhandled sector type")),
+            Err(err) => Err(Error::new(ErrorKind::InvalidData, format!("Binary_Iso: {err}"))),
+        }
+    }
+    else {
+        let pos = lba * sector;
+        if pos + 2048 > length { return Err(Error::new(ErrorKind::InvalidData, "Binary_Iso: no sample")); }
+        isoRead(r, pos, 2048)
+    }
+}
+
+fn isoName(raw: &[u8]) -> String {
+    let mut n = raw.iter().position(|b| *b == b';').unwrap_or(raw.len());
+    while n > 0 && raw[n - 1] == b' ' { n -= 1; }
+    raw[..n].iter().map(|c| if *c < 128 { *c as char } else { '?' }).collect()
+}
+
+fn isoLen(r: &mut dyn VfsRead) -> io::Result<u64> {
+    let pos = r.stream_position()?;
+    let end = r.seek(SeekFrom::End(0))?;
+    r.seek(SeekFrom::Start(pos))?;
+    Ok(end)
+}
+
+fn isoRead(r: &mut dyn VfsRead, pos: u64, n: usize) -> io::Result<Vec<u8>> {
+    r.seek(SeekFrom::Start(pos))?;
+    let mut buf = vec![0u8; n];
+    r.read_exact(&mut buf)?;
+    Ok(buf)
 }
 
 // #endregion

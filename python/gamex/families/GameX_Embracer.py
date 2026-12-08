@@ -6,7 +6,7 @@ from gamex import Archive, BinaryArchive, ITransformAsset, ArcBinary, Family, Fa
 from gamex.families.Embracer.formats.binary_beamdog import Binary_Asar, Binary_Dat, Binary_Mod, Binary_Tar
 _infinity = importlib.import_module("gamex.families.Embracer.formats.beamdog+infinity.binary")
 Binary_Bam, Binary_Mos, Binary_Pvrz = _infinity.Binary_Bam, _infinity.Binary_Mos, _infinity.Binary_Pvrz
-from gamex.families.Uncore.formats.binary import Binary_Txt, Binary_Zip
+from gamex.families.Uncore.formats.binary import Binary_Iso, Binary_Txt, Binary_Zip
 _aurora = importlib.import_module("gamex.families.EA.formats.bioware+aurora.binary")
 Binary_Aurora = _aurora.Binary_Aurora
 Binary_Key = importlib.import_module("gamex.families.EA.formats.bioware+infinity.binary").Binary_Key
@@ -15,7 +15,9 @@ Binary_Wed = _wed.Binary_Wed
 from gamex.families.Epic.formats.binary import Binary_Pck
 from gamex.families.GameX_Epic import EpicArchive
 from gamex.families.GameX_Uncore import UncoreArchive
-from gamex.families.Embracer.formats.binary_crystal import Binary_Car, Binary_Jam, Binary_Pkg, Binary_Sag
+from gamex.families.Embracer.formats.binary_crystal import Binary_Jam, Binary_Pkg, Binary_Sag
+_cdc = importlib.import_module("gamex.families.Embracer.formats.crystal+cdc.binary")
+Binary_Bigfile, Binary_Tiger = _cdc.Binary_Bigfile, _cdc.Binary_Tiger
 from gamex.families.Crytek.formats.binary import Binary_Cry3
 from gamex.families.GameX_Crytek import CrytekArchive
 _foura = importlib.import_module("gamex.families.Embracer.formats.x4a+4a.binary")
@@ -75,11 +77,14 @@ class CrystalArchive(BinaryArchive):
 
     @staticmethod
     def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
-        match extension:
-            case '': return None
-            case '.pak': return Binary_Zip() if game.key is None else Binary_Zip(game.key)
-            case '.car': return Binary_Car()
-            case '.pkg': return Binary_Pkg()
+        match game.engine[0], extension:
+            case 'Unreal', '.pak': return Binary_Pck()
+            case _, '': return None
+            case _, '.pak': return Binary_Zip() if game.key is None else Binary_Zip(game.key)
+            case _, '.car': return Binary_Iso.Mode2
+            case _, '.pkg': return Binary_Pkg()
+            case 'Cdc', '.tiger': return Binary_Tiger()
+            case 'Cdc', '.000' | '.dat': return Binary_Bigfile()
             case _: raise ValueError(extension)
 
     @staticmethod
@@ -88,6 +93,7 @@ class CrystalArchive(BinaryArchive):
             case '.cnf': return (0, Binary_Txt.factory)
             case '.jam': return (0, Binary_Jam.factory)
             case '.sag': return (0, Binary_Sag.factory)
+            case '.nfo' | '.json' | '.hlsl' | '.toc' | '.rtf': return (0, Binary_Txt.factory)
             case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

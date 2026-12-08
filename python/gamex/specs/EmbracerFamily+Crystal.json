@@ -2,7 +2,7 @@
   "id": "Embracer+Crystal",
   "name": "Crystal Dynamics",
   "studio": "Crystal Dynamics",
-  "description": "Crystal Dynamics games. Gex .pak is a zip and .car is a Mode 2 disc.",
+  "description": "Crystal Dynamics games. Gex .pak is a zip and .car is a Mode 2 disc. Cdc is the Tomb Raider bigfile and tiger engine. Legacy of Atlantis uses Unreal.",
   "history": [
     { "date": "1992", "event": "Founded" },
     { "date": "1998", "event": "Eidos acquires Crystal Dynamics" },
@@ -14,6 +14,10 @@
     "https://en.wikipedia.org/wiki/Crystal_Dynamics",
     "https://en.wikipedia.org/wiki/List_of_Crystal_Dynamics_games"
   ],
+  "engines": {
+    "Cdc": {},
+    "Unreal": {}
+  },
   "games": {
     "*": {
       "archiveType": "GameX.Embracer.CrystalArchive, GameX.Embracer"
@@ -232,6 +236,7 @@
       "url": "https://en.wikipedia.org/wiki/Legacy_of_Kain:_Soul_Reaver",
       "date": "1999-08-16",
       "tag": "Action",
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:224920",
@@ -262,6 +267,11 @@
       "url": "https://en.wikipedia.org/wiki/Soul_Reaver_2",
       "date": "2001-10-31",
       "tag": "Action",
+      "engine": "Cdc",
+      "arcExt": [
+        "bigfile.dat"
+      ],
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:224940",
@@ -288,6 +298,7 @@
       "url": "https://en.wikipedia.org/wiki/Blood_Omen_2",
       "date": "2002-03-21",
       "tag": "Action",
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:242960",
@@ -303,6 +314,11 @@
       "url": "https://en.wikipedia.org/wiki/Legacy_of_Kain:_Defiance",
       "date": "2003-11-11",
       "tag": "Action",
+      "engine": "Cdc",
+      "arcExt": [
+        "bigfile.dat"
+      ],
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:224300",
@@ -342,6 +358,11 @@
       "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Legend",
       "date": "2006-04-07",
       "tag": "Action",
+      "engine": "Cdc",
+      "arcExt": [
+        "bigfile.000"
+      ],
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:7000",
@@ -357,6 +378,11 @@
       "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Anniversary",
       "date": "2007-06-05",
       "tag": "Action",
+      "engine": "Cdc",
+      "arcExt": [
+        "bigfile.000"
+      ],
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:8000",
@@ -372,6 +398,12 @@
       "url": "https://en.wikipedia.org/wiki/Tomb_Raider:_Underworld",
       "date": "2008-11-18",
       "tag": "Action",
+      "engine": "Cdc",
+      "arcExt": [
+        "bigfile.000",
+        "patch.000"
+      ],
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:8140",
@@ -387,6 +419,11 @@
       "url": "https://en.wikipedia.org/wiki/Lara_Croft_and_the_Guardian_of_Light",
       "date": "2010-08-18",
       "tag": "Action",
+      "engine": "Cdc",
+      "arcExt": [
+        "bigfile.000"
+      ],
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:35130",
@@ -402,6 +439,11 @@
       "url": "https://en.wikipedia.org/wiki/Tomb_Raider_(2013_video_game)",
       "date": "2013-03-05",
       "tag": "Action-adventure",
+      "engine": "Cdc",
+      "arcExt": [
+        ".tiger"
+      ],
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:203160",
@@ -417,6 +459,11 @@
       "url": "https://en.wikipedia.org/wiki/Lara_Croft_and_the_Temple_of_Osiris",
       "date": "2014-12-09",
       "tag": "Action",
+      "engine": "Cdc",
+      "arcExt": [
+        ".tiger"
+      ],
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:289690",
@@ -438,6 +485,11 @@
       "url": "https://en.wikipedia.org/wiki/Rise_of_the_Tomb_Raider",
       "date": "2015-11-10",
       "tag": "Action-adventure",
+      "engine": "Cdc",
+      "arcExt": [
+        ".tiger"
+      ],
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:391220",
@@ -453,6 +505,11 @@
       "url": "https://en.wikipedia.org/wiki/Shadow_of_the_Tomb_Raider",
       "date": "2018-09-14",
       "tag": "Action-adventure",
+      "engine": "Cdc",
+      "arcExt": [
+        ".tiger"
+      ],
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:750920",
@@ -468,6 +525,7 @@
       "url": "https://en.wikipedia.org/wiki/Avengers_(2020_video_game)",
       "date": "2020-09-04",
       "tag": "Action",
+      "engine": "Cdc",
       "files": {
         "key": [
           "Steam:997070",
@@ -482,6 +540,10 @@
       "dnl": "https://store.steampowered.com/app/3558670",
       "tag": "TBA",
       "date": "2027-02-12",
+      "engine": "Unreal:5",
+      "arcExt": [
+        ".pak"
+      ],
       "files": {
         "key": [
           "Steam:3558670",

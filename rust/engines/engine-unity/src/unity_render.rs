@@ -3,7 +3,7 @@
 // PORT-STATUS: partial
 //
 // Ported: `createRenderer` for "Object" and C#'s default arm. That returns
-// `UnityObjectHolder`. `Binary_Ftl`, `Binary_Fts`, `Binary_BspX`, `Binary_Mod`, and
+// `UnityObjectHolder`. `Binary_Ftl`, `Binary_Fts`, `Binary_BspX`, `Binary_Mod`, `Binary_Dff`, and
 // `Binary_Map` are registered on `BuildersByType` (`TypeId`) and build a
 // summary (name, vertex count, submesh count, group names), not a Unity `GameObject`.
 //
@@ -20,6 +20,7 @@ use std::sync::{Arc, LazyLock, Mutex, Once};
 use gamex::meta::Tag;
 use gamex_arkane::formats::danae::binary::{Binary_Ftl, Binary_Fts};
 use gamex_beamdog::formats::binary::Binary_Mod;
+use gamex_renderware::formats::renderware::binary::Binary_Dff;
 use gamex_black::formats::binary::Binary_Map;
 use gamex_zenimax_idtech::formats::idtech::binary::Binary_BspX;
 use gamex_bioware::formats::wed::binary::Binary_Wed;
@@ -67,6 +68,7 @@ fn register() {
         map.insert(TypeId::of::<Binary_BspX>(), crate::unity_arkane::unity_bsp_object_builder::buildObject);
         map.insert(TypeId::of::<Binary_Wed>(), crate::unity_bioware::unity_wed_object_builder::buildObject);
         map.insert(TypeId::of::<Binary_Mod>(), crate::unity_beamdog::buildObject);
+        map.insert(TypeId::of::<Binary_Dff>(), crate::unity_renderware::buildObject);
         map.insert(TypeId::of::<Binary_Map>(), crate::unity_black::buildObject);
     });
 }
@@ -92,6 +94,7 @@ fn objectHolder(obj: &Tag) -> Result<UnityObjectHolder, Error> {
         else if id == TypeId::of::<Binary_Fts>() { "Binary_Fts" }
         else if id == TypeId::of::<Binary_BspX>() { "Binary_BspX" }
         else if id == TypeId::of::<Binary_Mod>() { "Binary_Mod" }
+        else if id == TypeId::of::<Binary_Dff>() { "Binary_Dff" }
         else if id == TypeId::of::<Binary_Map>() { "Binary_Map" }
         else if id == TypeId::of::<Binary_Wed>() { "Binary_Wed" }
         else { "unknown" };
@@ -154,9 +157,10 @@ mod tests {
         assert!(map.contains_key(&TypeId::of::<Binary_Fts>()));
         assert!(map.contains_key(&TypeId::of::<Binary_BspX>()));
         assert!(map.contains_key(&TypeId::of::<Binary_Mod>()));
+        assert!(map.contains_key(&TypeId::of::<Binary_Dff>()));
         assert!(map.contains_key(&TypeId::of::<Binary_Map>()));
         assert!(map.contains_key(&TypeId::of::<Binary_Wed>()));
-        assert_eq!(map.len(), 6);
+        assert_eq!(map.len(), 7);
     }
 
     #[test]

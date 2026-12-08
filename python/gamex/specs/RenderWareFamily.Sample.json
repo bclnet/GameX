@@ -25,6 +25,18 @@
       {
         "path": "txd/intro1.txd",
         "type": "Texture"
+      },
+      {
+        "path": "models/generic/arrow.DFF",
+        "type": "Model"
+      },
+      {
+        "path": "models/generic/wheels.DFF",
+        "type": "Model"
+      },
+      {
+        "path": "models/coll/weapons.col",
+        "type": "Unknown"
       }
     ]
   },

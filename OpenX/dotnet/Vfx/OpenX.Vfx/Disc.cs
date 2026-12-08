@@ -1322,6 +1322,22 @@ public class DiscSectorReaderPolicy {
 }
 
 
+
+/// <summary>
+/// The 2048 user bytes of a raw 2352-byte sector. Mode 1 starts at 16. Mode 2 Form 1 starts at 24.
+/// </summary>
+public static class DiscUser {
+    public static int User2048(byte[] sector, byte mode, byte[] buffer, int offset) {
+        var at = mode switch {
+            1 => 16,
+            2 => 24,
+            _ => throw new InvalidOperationException("Unsupported scenario: reading 2048 bytes from an unhandled sector type"),
+        };
+        Buffer.BlockCopy(sector, at, buffer, offset, 2048);
+        return 2048;
+    }
+}
+
 /// <summary>
 /// Main entry point for reading sectors from a disc.
 /// This is not a multi-thread capable interface.
@@ -1389,8 +1405,7 @@ class DiscSectorReader(Disc disc) {
         job.DestOffset = 0;
         job.Parts = ESectorSynthPart.User2048;
         sector.Synth(job);
-        Buffer.BlockCopy(buf2448, 16, buffer, offset, 2048);
-        return 2048;
+        return DiscUser.User2048(buf2448, 1, buffer, offset);
     }
 
     public int ReadLBA_2048_Mode2_Form1(int lba, byte[] buffer, int offset) {
@@ -1403,8 +1418,7 @@ class DiscSectorReader(Disc disc) {
         job.DestOffset = 0;
         job.Parts = ESectorSynthPart.User2336;
         sector.Synth(job);
-        Buffer.BlockCopy(buf2448, 24, buffer, offset, 2048);
-        return 2048;
+        return DiscUser.User2048(buf2448, 2, buffer, offset);
     }
 
     /// <summary>
@@ -1444,10 +1458,7 @@ class DiscSectorReader(Disc disc) {
             sector.Synth(job);
             // now the inspection, based on the mode
             byte mode = buf2448[15];
-            if (mode == 1) {
-                Buffer.BlockCopy(buf2448, 16, buffer, offset, 2048);
-                return 2048;
-            }
+            if (mode == 1) return DiscUser.User2048(buf2448, mode, buffer, offset);
             else if (mode == 2) {
                 // greenbook pg II-22
                 if (Policy.UserData2048Mode != DiscSectorReaderPolicy.EUserData2048Mode.InspectSector_AssumeForm1) {
@@ -1459,8 +1470,7 @@ class DiscSectorReader(Disc disc) {
                     }
                 }
                 // otherwise it's OK
-                Buffer.BlockCopy(buf2448, 24, buffer, offset, 2048);
-                return 2048;
+                return DiscUser.User2048(buf2448, mode, buffer, offset);
             }
             else {
                 if (Policy.ThrowExceptions2048) throw new InvalidOperationException("Unsupported scenario: reading 2048 bytes from an unhandled sector type");

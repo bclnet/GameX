@@ -1,4 +1,5 @@
 ﻿using GameX.Embracer.Formats;
+using GameX.Embracer.Formats.Cdc;
 using GameX.Formats.IUnknown;
 using GameX.Transforms;
 using GameX.Uncore;
@@ -26,11 +27,14 @@ public class CrystalArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
     #region Factories
 
     static ArcBinary GetArcBinary(FamilyGame game, string extension)
-        => extension switch {
-            "" => null,
-            ".pak" => Binary_Zip.GetArcBinary(game),
-            ".car" => Binary_Car.Current,
-            ".pkg" => Binary_Pkg.Current,
+        => (game.Engine.n, extension) switch {
+            ("Unreal", ".pak") => Epic.Formats.Binary_Pck.Current,
+            (_, "") => null,
+            (_, ".pak") => Binary_Zip.GetArcBinary(game),
+            (_, ".car") => Binary_Iso.Mode2,
+            (_, ".pkg") => Binary_Pkg.Current,
+            ("Cdc", ".tiger") => Binary_Tiger.Current,
+            ("Cdc", ".000" or ".dat") => Binary_Bigfile.Current,
             _ => throw new ArgumentOutOfRangeException(nameof(extension)),
         };
 
@@ -39,6 +43,7 @@ public class CrystalArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
             ".cnf" => (0, Binary_Txt.Factory),
             ".jam" => (0, Binary_Jam.Factory),
             ".sag" => (0, Binary_Sag.Factory),
+            ".nfo" or ".json" or ".hlsl" or ".toc" or ".rtf" => (0, Binary_Txt.Factory),
             _ => UncoreArchive.AssetFactory(source, game, null),
         };
 

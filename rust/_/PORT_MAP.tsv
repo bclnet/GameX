@@ -140,7 +140,8 @@ partial	47	fa35799fec817fdb	Families/GameX.CreativeAssembly/CreativeAssembly.cs	
 done	157	e303dda3de69330e	Families/GameX.CreativeAssembly/Formats/Binary.cs	families/creativeassembly/src/formats/binary.rs	gamex-creativeassembly
 todo	31	712494b4aa548ef6	Families/GameX.Cryptic/Cryptic.cs	families/cryptic/src/cryptic.rs	gamex-cryptic
 partial	35	b53dccb3560fc2f8	Families/GameX.Embracer/Crystal.cs	families/embracer/src/crystal/crystal.rs	gamex-embracer
-done	345	b47ae290a01afaed	Families/GameX.Embracer/Formats/Binary.Crystal.cs	families/embracer/src/crystal/formats/binary.rs	gamex-embracer
+done	254	54f214bdfe74958e	Families/GameX.Embracer/Formats/Binary.Crystal.cs	families/embracer/src/crystal/formats/binary.rs	gamex-embracer
+done	248	0b58f742feb3fa43	Families/GameX.Embracer/Formats/Crystal+Cdc/Binary.cs	families/embracer/src/crystal/formats/crystal+cdc/binary.rs	gamex-embracer
 todo	45	abde3611233d078b	Families/GameX.Crytek/Crytek.cs	families/crytek/src/crytek.rs	gamex-crytek
 todo	726	d2ed882b020ae856	Families/GameX.Crytek/Formats/Binary.cs	families/crytek/src/formats/binary.rs	gamex-crytek
 todo	2306	98476f7e63154ec6	Families/GameX.Crytek/Formats/Core/Chunks.cs	families/crytek/src/formats/core/chunks.rs	gamex-crytek
@@ -394,7 +395,7 @@ partial	45	c8a7d70bb9c61c1d	Families/GameX.Ubisoft/RedStorm.cs	families/ubisoft/
 partial	45	1a004208a6d254f4	Families/GameX.Ubisoft/Reflections.cs	families/ubisoft/src/reflections.rs	gamex-ubisoft
 todo	28	7d65a9529c828775	Families/GameX.Ubisoft/Ubisoft.cs	families/ubisoft/src/ubisoft.rs	gamex-ubisoft
 done	333	88b27724927ec82e	Families/GameX.Uncore/Formats/Apple/PlistReader.cs	families/uncore/src/formats/apple/plist_reader.rs	gamex-uncore
-done	1152	31b6fd24e76a58dc	Families/GameX.Uncore/Formats/Binary.cs	families/uncore/src/formats/binary.rs	gamex-uncore
+done	1259	8a9ce345af3a22e5	Families/GameX.Uncore/Formats/Binary.cs	families/uncore/src/formats/binary.rs	gamex-uncore
 todo	140	fad0e282e0bbae19	Families/GameX.Uncore/Formats/Collada/ColladaFileWriter+CreateNode.cs	families/uncore/src/formats/collada/collada_file_writer_create_node.rs	gamex-uncore
 todo	5	9c501afca6f015c6	Families/GameX.Uncore/Formats/Collada/ColladaFileWriter+OutputTest.cs	families/uncore/src/formats/collada/collada_file_writer_output_test.rs	gamex-uncore
 todo	28	526620f78e92cd90	Families/GameX.Uncore/Formats/Collada/ColladaFileWriter+SetAsset.cs	families/uncore/src/formats/collada/collada_file_writer_set_asset.rs	gamex-uncore

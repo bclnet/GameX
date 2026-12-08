@@ -5,8 +5,12 @@
 // Ported: `AABB`, `Camera` (verified against the C# test suite, see the tests at
 // the bottom), `RenderMaterial` and `EginRenderer`. Not ported: `IPickingTexture`,
 // `IVBIB`, `IEginModel`, `Frustum`, `IMesh`, `DrawCall`, `RenderableMesh`,
-// `MeshBatchRequest`, `IMeshCollection`, `Octree`, `Scene` and `SceneNode`,
-// which the model renderers need. `IParticleSystem` is the data a particle
+// `MeshBatchRequest`, `IMeshCollection`, `Octree`, `Scene`, `SceneNode`, and
+// `Scene2D`, which the model and canvas renderers need. `EginX.around` and
+// `viewId` are in. `Bind`, `CreateScene`, and `CreateScene2D` are not.
+// `CreateScene` needs `Scene` and `MeshBatchRequest`, and OpenGL's
+// `MeshBatchRenderer` is not ported. `Scene2D` is the canvas C# picks for
+// Texture and VideoTexture. `IParticleSystem` is the data a particle
 // child renderer reads; nothing in the tree implements it yet.
 //
 // ===================== MATRIX CONVENTION ==================================
@@ -360,6 +364,22 @@ pub trait IParticleSystem: Send + Sync {
 // `RenderSlotType`), `IVBIB`, `IEginModel`. All are interfaces or plain
 // descriptors for GPU buffer uploads; they need a real backend to be shaped
 // against, and none exists in the ported tree yet.
+
+/// View half of C# `EginX`. The tech is its id. `Bind`, `CreateScene`, and
+/// `CreateScene2D` stay out until `Scene` and `Scene2D` exist. `Scene2D` is
+/// the canvas. C# picks it for Texture and VideoTexture, the same rule Unity
+/// uses for Scene2D. SDL is that 2D tech and has no Rust window control.
+pub struct EginX<'a> {
+    pub techId: &'a str,
+}
+
+impl<'a> EginX<'a> {
+    pub fn around(id: Option<&'a str>) -> Option<Self> {
+        id.map(|techId| Self { techId })
+    }
+
+    pub fn viewId(&self) -> &'a str { self.techId }
+}
 
 #[cfg(test)]
 mod tests {

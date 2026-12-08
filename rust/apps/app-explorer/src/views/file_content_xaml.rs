@@ -64,7 +64,7 @@ impl FileContent {
     pub fn setEngine(&mut self, engine: Option<&Engine>) {
         let plat = engine.map_or("UK", |s| s.id);
         self.viewGfx = match plat {
-            "GD" | "O3" | "OG" | "GL" | "SD" | "ST" | "UN" | "UR" => format!("TViewGfx:{plat}"),
+            "GD" | "O3" | "OG" | "GL" | "VK" | "RL" | "BX" | "WG" | "DN" | "SD" | "ST" | "UN" | "UR" => format!("TViewGfx:{plat}"),
             _ => "TText".into(),
         };
     }

@@ -16,6 +16,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Core\OpenX.Poly\OpenX.Poly.csproj" />
     <ProjectReference Include="..\OpenX.Gfx\OpenX.Gfx.csproj" />
+    <ProjectReference Include="..\..\Core\OpenX\OpenX.csproj" />
   </ItemGroup>
 
 </Project>

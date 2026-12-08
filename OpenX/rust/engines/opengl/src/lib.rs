@@ -5,5 +5,6 @@
 //! See each file's header for what is and isn't ported.
 
 pub mod egin;
+pub use openx_gfx_egin::egin_render::EginX;
 pub mod engine_open_gl;
 pub mod gfx;

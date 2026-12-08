@@ -57,7 +57,7 @@
     <rect x="12" y="16" width="36" height="22" rx="3" fill="#f8f0e4"/>
     <text x="30" y="32" text-anchor="middle" font-weight="600">EX</text>
     <text x="58" y="28" font-weight="600">EginX</text>
-    <text x="58" y="48" fill="#444">Our engine. Mesh holder.</text>
+    <text x="58" y="48" fill="#444">2D canvas and 3D meshes.</text>
     <rect y="74" width="340" height="64" fill="#fff" stroke="#8a5a12"/>
     <rect x="12" y="90" width="36" height="22" rx="3" fill="#f8f0e4"/>
     <text x="30" y="106" text-anchor="middle" font-weight="600">MR</text>
@@ -77,37 +77,37 @@
     <rect x="12" y="16" width="36" height="22" rx="3" fill="#e8f1f8"/>
     <text x="30" y="32" text-anchor="middle" font-weight="600">BX</text>
     <text x="58" y="28" font-weight="600">Bgfx</text>
-    <text x="58" y="48" fill="#444">Registration stub.</text>
+    <text x="58" y="48" fill="#444">Listed. Holds EginX.</text>
     <rect y="74" width="340" height="64" fill="#fff" stroke="#1a5276"/>
     <rect x="12" y="90" width="36" height="22" rx="3" fill="#e8f1f8"/>
     <text x="30" y="106" text-anchor="middle" font-weight="600">DN</text>
     <text x="58" y="102" font-weight="600">Diligent</text>
-    <text x="58" y="122" fill="#444">Shim. Not linked.</text>
+    <text x="58" y="122" fill="#444">Holds EginX. Not linked.</text>
     <rect y="148" width="340" height="64" fill="#fff" stroke="#1a5276"/>
     <rect x="12" y="164" width="36" height="22" rx="3" fill="#e8f1f8"/>
     <text x="30" y="180" text-anchor="middle" font-weight="600">GL</text>
     <text x="58" y="176" font-weight="600">OpenGL</text>
-    <text x="58" y="196" fill="#444">Draws.</text>
+    <text x="58" y="196" fill="#444">Draws. Holds EginX.</text>
     <rect y="222" width="340" height="64" fill="#fff" stroke="#1a5276"/>
     <rect x="12" y="238" width="36" height="22" rx="3" fill="#e8f1f8"/>
     <text x="30" y="254" text-anchor="middle" font-weight="600">RL</text>
     <text x="58" y="250" font-weight="600">Raylib</text>
-    <text x="58" y="270" fill="#444">Window check. Stub.</text>
+    <text x="58" y="270" fill="#444">Listed. Holds EginX.</text>
     <rect y="296" width="340" height="64" fill="#fff" stroke="#1a5276"/>
     <rect x="12" y="312" width="36" height="22" rx="3" fill="#e8f1f8"/>
     <text x="30" y="328" text-anchor="middle" font-weight="600">SD</text>
     <text x="58" y="324" font-weight="600">SDL 3</text>
-    <text x="58" y="344" fill="#444">Window and draw.</text>
+    <text x="58" y="344" fill="#444">2D games. Holds EginX.</text>
     <rect y="370" width="340" height="64" fill="#fff" stroke="#1a5276"/>
     <rect x="12" y="386" width="36" height="22" rx="3" fill="#e8f1f8"/>
     <text x="30" y="402" text-anchor="middle" font-weight="600">VK</text>
     <text x="58" y="398" font-weight="600">Vulkan</text>
-    <text x="58" y="418" fill="#444">Clear color.</text>
+    <text x="58" y="418" fill="#444">Clear color. Holds EginX.</text>
     <rect y="444" width="340" height="64" fill="#fff" stroke="#1a5276"/>
     <rect x="12" y="460" width="36" height="22" rx="3" fill="#e8f1f8"/>
     <text x="30" y="476" text-anchor="middle" font-weight="600">WG</text>
     <text x="58" y="472" font-weight="600">Wgpu</text>
-    <text x="58" y="492" fill="#444">Registration stub.</text>
+    <text x="58" y="492" fill="#444">Listed. Holds EginX.</text>
   </g>
 
   <g transform="translate(24,684)">

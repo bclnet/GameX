@@ -1,5 +1,6 @@
 ﻿using OpenX.Client;
 using OpenX.Gfx;
+using OpenX.Gfx.Egin;
 using OpenX.Gfx.OpenGL;
 using OpenTK.Graphics.OpenGL;
 using System;
@@ -454,6 +455,7 @@ public class OpenGLGfxTerrain : IOpenGfxTerrain<object, GLRenderMaterial, int> {
 /// </summary>
 public class OpenGLEngine : Engine {
     public static readonly Engine This = new OpenGLEngine();
+    static OpenGLEngine() => EginX.Bind("GL", MeshBatchRenderer.Render);
     OpenGLEngine() : base("GL", "OpenGL") {
         Caps = EngineX.Caps.Drawing;
         GfxFactory = () => [new OpenGLGfxApi(), null, new OpenGLGfxSpriteAlt(), new OpenGLGfxModel(), null, new OpenGLGfxTerrain()];

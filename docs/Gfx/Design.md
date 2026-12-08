@@ -62,6 +62,10 @@ What each engine does with that call:
 
 EginX is our engine. Its `Frame` is the texture-and-rect form, same as MonoGame.
 
+### EginX has a canvas scene
+
+`Scene2D` is the canvas. Sprites sit on the Sprite slot (`GfX.XSprite`). `Scene` stays the mesh batch. `EginX.SceneFor` uses the same rule as `ShellState.SceneFor`: `Texture` and `VideoTexture` are `Scene2D`, and every other type is `Scene3D`. `CreateScene2D` does not need a bound mesh batch. `CreateScene` still does. The explorer calls neither. SDL is the 2D graphics API. Its explorer control holds `EginX` and still calls `SdlRenderer.CreateRenderer`. It does not open a window. Python has `Scene2D` and no SDL module. Rust has no `Scene` or `Scene2D`.
+
 Python has no Unity, Godot, Mirage, SDL, MonoGame, Stride, Ogre, O3DE, or Unreal engine module. The Python sprite classes that exist (OpenGL, EginX, Vulkan, bgfx, wgpu, Diligent, Raylib, Test) have the same `frame` method. Rust's `IOpenGfxSprite::frame` is on the trait. No Rust engine implements that trait yet.
 
 ## Existing Gfx objects
@@ -123,11 +127,11 @@ Rank is how much of GameX actually runs on that host. A lower number is a host s
 | 6 | EginX | EX | Ours. `App.Client -e EX`. The Python Explorer registers it. Not in the WPF Explorer list. | texture + rect |
 | 7 | Godot | GD | Explorer control. The renderer call is commented out. Shell pipe code is in the engine project. Sprite managers are not constructed. | `AtlasTexture` |
 | 8 | Stride | ST | Explorer control calls `StrideRenderer` for NIF, FTL, FTS, and BSP. Sprite manager is not constructed. `StrideClientHost.Run` throws. Nothing else opens it. | texture + rect |
-| 9 | SDL | SD | Explorer control. Sprite manager is not constructed. The Rust backend is still a comment. | texture + rect |
+| 9 | SDL | SD | Explorer control holds `EginX` for the 2D canvas. Sprite manager is not constructed. It does not open a window. The Rust backend is still a comment, and there is no Rust window control. | texture + rect |
 | 10 | Ogre | OG | Explorer control calls `OgreRenderer`. Sprite manager is not constructed. | texture + rect |
 | 11 | O3DE | O3 | Explorer control calls `O3deRenderer`. Sprite manager is not constructed. | texture + rect |
 | 12 | Unreal | UR | Explorer control. The renderer call is commented out. The Rust shim reports `unreal-shim-stub`. | texture + rect |
-| 13 | bgfx, wgpu, Diligent, Raylib | BX, WG, DN, RL | Registration stubs. The C# Explorer does not list them. | texture + rect |
+| 13 | bgfx, wgpu, Diligent, Raylib | BX, WG, DN, RL | The C# Explorer lists them. Each control holds `EginX` and does not open a window. Python lists the widgets. Rust lists the engines and has no window control. | texture + rect |
 | 14 | Bevy | BV | Rust only. No `GfxFactory`, no C# project, no Python module. The crate does not depend on Bevy. | no `Frame` |
 | 15 | Test, Unknown | TT, UK | Test throws. Unknown is six empty slots. | Test throws |
 

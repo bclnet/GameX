@@ -781,6 +781,74 @@ public abstract class SceneNode(Scene scene) {
 
 #endregion
 
+#region Scene2D
+
+/// <summary>
+/// Canvas scene. Unity loads Scene2D for a texture. Sprites sit on the Sprite slot.
+/// </summary>
+public sealed class Scene2D(IOpenGfx[] gfx) {
+    public readonly IOpenGfx[] Gfx = gfx ?? throw new ArgumentNullException(nameof(gfx));
+    readonly List<Scene2DSprite> sprites = [];
+    public IReadOnlyList<Scene2DSprite> Sprites => sprites;
+
+    public IOpenGfx Canvas => Gfx.Length > GfX.XSprite ? Gfx[GfX.XSprite] : null;
+
+    public Scene2DSprite Add(object texture, float x, float y, float width, float height) {
+        var sprite = new Scene2DSprite(texture, x, y, width, height, sprites.Count);
+        sprites.Add(sprite);
+        return sprite;
+    }
+
+    public void Render() => sprites.Sort((a, b) => a.Order != b.Order ? a.Order.CompareTo(b.Order) : a.Index.CompareTo(b.Index));
+}
+
+/// <summary>
+/// One sprite on a Scene2D canvas. Order is painter order: a lower order draws first.
+/// </summary>
+public sealed class Scene2DSprite(object texture, float x, float y, float width, float height, int index) {
+    public object Texture = texture;
+    public float X = x;
+    public float Y = y;
+    public float Width = width;
+    public float Height = height;
+    public int Order;
+    public readonly int Index = index;
+}
+
+#endregion
+
+#region Host
+
+/// <summary>
+/// EginX
+/// </summary>
+public sealed class EginX {
+    static readonly Dictionary<string, Action<List<MeshBatchRequest>, Scene.RenderContext>> Batches = [];
+    public readonly Engine Tech;
+    readonly Action<List<MeshBatchRequest>, Scene.RenderContext> Batch;
+
+    public static void Bind(string id, Action<List<MeshBatchRequest>, Scene.RenderContext> batch) => Batches[id] = batch;
+
+    public EginX(Engine tech) {
+        Tech = tech ?? throw new ArgumentNullException(nameof(tech));
+        Batches.TryGetValue(tech.Id, out var batch);
+        Batch = batch;
+    }
+
+    public string ViewId => Tech.Id;
+
+    public static EginX Around(Engine engine) => engine != null ? new EginX(engine) : null;
+
+    /// <summary>Same rule as ShellState.SceneFor. OpenX does not reference GameX.</summary>
+    public static string SceneFor(string type) => type is "Texture" or "VideoTexture" ? "Scene2D" : "Scene3D";
+
+    public Scene CreateScene() => new(Tech.GfxFactory(), Batch ?? throw new InvalidOperationException(Tech.Id));
+
+    public Scene2D CreateScene2D() => new(Tech.GfxFactory());
+}
+
+#endregion
+
 #region Particle
 
 /// <summary>

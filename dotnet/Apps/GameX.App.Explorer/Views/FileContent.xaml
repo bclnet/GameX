@@ -66,6 +66,30 @@
                     Path="{Binding RelativeSource={RelativeSource AncestorType={x:Type views:FileContent}}, Path=Path}"
                     Margin="3,3,3,3" />
             </DataTemplate>
+            <DataTemplate x:Key="TViewGfx:RL" DataType="{x:Type model:MetaContent}">
+                <controls:AppRaylibControl Source2="{Binding}" Value="{Binding Value}" Type="{Binding Type}"
+                    Source="{Binding RelativeSource={RelativeSource AncestorType={x:Type views:FileContent}}, Path=Source}"
+                    Path="{Binding RelativeSource={RelativeSource AncestorType={x:Type views:FileContent}}, Path=Path}"
+                    Margin="3,3,3,3" />
+            </DataTemplate>
+            <DataTemplate x:Key="TViewGfx:BX" DataType="{x:Type model:MetaContent}">
+                <controls:AppBgfxControl Source2="{Binding}" Value="{Binding Value}" Type="{Binding Type}"
+                    Source="{Binding RelativeSource={RelativeSource AncestorType={x:Type views:FileContent}}, Path=Source}"
+                    Path="{Binding RelativeSource={RelativeSource AncestorType={x:Type views:FileContent}}, Path=Path}"
+                    Margin="3,3,3,3" />
+            </DataTemplate>
+            <DataTemplate x:Key="TViewGfx:WG" DataType="{x:Type model:MetaContent}">
+                <controls:AppWgpuControl Source2="{Binding}" Value="{Binding Value}" Type="{Binding Type}"
+                    Source="{Binding RelativeSource={RelativeSource AncestorType={x:Type views:FileContent}}, Path=Source}"
+                    Path="{Binding RelativeSource={RelativeSource AncestorType={x:Type views:FileContent}}, Path=Path}"
+                    Margin="3,3,3,3" />
+            </DataTemplate>
+            <DataTemplate x:Key="TViewGfx:DN" DataType="{x:Type model:MetaContent}">
+                <controls:AppDiligentControl Source2="{Binding}" Value="{Binding Value}" Type="{Binding Type}"
+                    Source="{Binding RelativeSource={RelativeSource AncestorType={x:Type views:FileContent}}, Path=Source}"
+                    Path="{Binding RelativeSource={RelativeSource AncestorType={x:Type views:FileContent}}, Path=Path}"
+                    Margin="3,3,3,3" />
+            </DataTemplate>
             <DataTemplate x:Key="TViewGfx:SD" DataType="{x:Type model:MetaContent}">
                 <controls:AppSdlControl Source2="{Binding}" Value="{Binding Value}" Type="{Binding Type}"
                     Source="{Binding RelativeSource={RelativeSource AncestorType={x:Type views:FileContent}}, Path=Source}"

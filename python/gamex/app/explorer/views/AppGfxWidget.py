@@ -1,5 +1,12 @@
 from PyQt6.QtWidgets import QWidget, QLabel, QVBoxLayout
 from openx.core import EngineX
+from openx.gfx.egin.egin_render import EginX
+from openx.engines.opengl import OpenGLEngine
+from openx.engines.vulkan import VulkanEngine
+from openx.engines.raylib import RaylibEngine
+from openx.engines.bgfx import BgfxEngine
+from openx.engines.wgpu import WgpuEngine
+from openx.engines.diligent import DiligentEngine
 from openx.engines.eginx.gfx.qt_widget import EginXWidget
 from openx.engines.opengl.gfx.qt_widget import OpenGLWidget
 from openx.engines.vulkan.gfx.qt_widget import VulkanWidget
@@ -29,7 +36,9 @@ class AppEginXWidget(EginXWidget):
 
 # AppOpenGLWidget
 class AppOpenGLWidget(OpenGLWidget):
-    def __init__(self, parent: object, tab: object): super().__init__(parent, tab)
+    def __init__(self, parent: object, tab: object):
+        super().__init__(parent, tab)
+        self.host = EginX(OpenGLEngine.this)
     def createRenderer(self) -> Renderer: return OpenGLRenderer.createRenderer(self, EngineX.gfx, self.source, self.value, self.type)
 
 # AppPanda3dWidget
@@ -100,16 +109,24 @@ class AppBuiltWidget(QWidget):
             self.label.setText(f'{type(e).__name__}: {e}')
 
 class AppRaylibWidget(AppBuiltWidget):
-    def createRenderer(self) -> Renderer: return RaylibRenderer.createRenderer(self, EngineX.gfx, self.source, self.value, self.type)
+    def createRenderer(self) -> Renderer:
+        self.host = EginX(RaylibEngine.this)
+        return RaylibRenderer.createRenderer(self, EngineX.gfx, self.source, self.value, self.type)
 
 class AppBgfxWidget(AppBuiltWidget):
-    def createRenderer(self) -> Renderer: return BgfxRenderer.createRenderer(self, EngineX.gfx, self.source, self.value, self.type)
+    def createRenderer(self) -> Renderer:
+        self.host = EginX(BgfxEngine.this)
+        return BgfxRenderer.createRenderer(self, EngineX.gfx, self.source, self.value, self.type)
 
 class AppWgpuWidget(AppBuiltWidget):
-    def createRenderer(self) -> Renderer: return WgpuRenderer.createRenderer(self, EngineX.gfx, self.source, self.value, self.type)
+    def createRenderer(self) -> Renderer:
+        self.host = EginX(WgpuEngine.this)
+        return WgpuRenderer.createRenderer(self, EngineX.gfx, self.source, self.value, self.type)
 
 class AppDiligentWidget(AppBuiltWidget):
-    def createRenderer(self) -> Renderer: return DiligentRenderer.createRenderer(self, EngineX.gfx, self.source, self.value, self.type)
+    def createRenderer(self) -> Renderer:
+        self.host = EginX(DiligentEngine.this)
+        return DiligentRenderer.createRenderer(self, EngineX.gfx, self.source, self.value, self.type)
 
 class AppGodotWidget(QWidget):
     def __init__(self, parent: object, tab: object):
@@ -121,6 +138,7 @@ class AppGodotWidget(QWidget):
 class AppVulkanWidget(VulkanWidget):
     def __init__(self, parent: object, tab: object):
         super().__init__(parent, tab)
+        self.host = EginX(VulkanEngine.this)
         self.label = QLabel(self)
         self.label.setWordWrap(True)
         layout = QVBoxLayout(self)

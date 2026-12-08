@@ -1,5 +1,5 @@
 // PORT-SOURCE: Apps/GameX.App.Explorer/App.xaml.cs
-// PORT-SHA: b38c85989607c81b
+// PORT-SHA: 500f7afdd610419f
 // PORT-STATUS: done
 //
 // CommandLineParser's verbs are parsed by hand: `default`, `test` and
@@ -8,14 +8,19 @@
 // LoadFamilies and GetFamily errors, which the C# throws, go to RunError.
 
 use openx::engine::EngineX;
+use openx_engine_bgfx::engine_bgfx::BgfxEngine;
+use openx_engine_diligent::engine_diligent::DiligentEngine;
 use openx_engine_godot::engine_godot::GodotShellEngine;
 use openx_engine_o3de::engine_o3de::O3deShellEngine;
 use openx_engine_ogre::engine_ogre::OgreEngine;
 use openx_engine_opengl::engine_open_gl::OpenGLEngine;
+use openx_engine_raylib::engine_raylib::RaylibEngine;
 use openx_engine_sdl::engine_sdl::SdlEngine;
 use openx_engine_stride::engine_stride::StrideEngine;
 use openx_engine_unity::engine_unity::UnityShellEngine;
 use openx_engine_unreal::engine_unreal::UnrealShellEngine;
+use openx_engine_vulkan::engine_vulkan::VulkanEngine;
+use openx_engine_wgpu::engine_wgpu::WgpuEngine;
 use gamex::{config::option, family::{getFamily, loadFamilies}};
 use crate::app_shell_xaml::AppShell;
 
@@ -30,6 +35,11 @@ impl App {
             O3deShellEngine::This(),
             OgreEngine::This(),
             OpenGLEngine::This(),
+            VulkanEngine::This(),
+            RaylibEngine::This(),
+            BgfxEngine::This(),
+            WgpuEngine::This(),
+            DiligentEngine::This(),
             SdlEngine::This(),
             StrideEngine::This(),
             UnityShellEngine::This(),

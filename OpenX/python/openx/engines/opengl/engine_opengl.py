@@ -6,7 +6,8 @@ from OpenGL.GL import *
 from OpenGL.GL.EXT import texture_compression_s3tc as s3tc
 from openx.core import ISource, Engine
 from openx.gfx import IOpenGfxSprite, IOpenGfxModel, IOpenGfxLight, IOpenGfxTerrain, TextureAsBytes, TextureFlags, TextureFormat, TexturePixel, GfxModelBuilder, GfxModelManager, MaterialBuilder, MaterialManager, GfxShader, ShaderBuilder, ShaderManager, TextureBuilder, TextureManager
-from openx.engines.opengl.egin import QuadIndexBuffer, GLMeshBufferCache, GLRenderMaterial
+from openx.engines.opengl.egin import QuadIndexBuffer, GLMeshBufferCache, GLRenderMaterial, MeshBatchRenderer
+from openx.gfx.egin.egin_render import EginX
 from openx.engines.opengl.gfx.opengl import OpenGLX
 from openx.engines.system import SystemSfx
 from openx.client import IClientHost
@@ -414,5 +415,6 @@ class OpenGLEngine(Engine):
         self.gfxFactory = staticmethod(lambda: [OpenGLGfxApi(), None, OpenGLGfxSpriteAlt(), OpenGLGfxModel(), OpenGLGfxLight(), OpenGLGfxTerrain()])
         self.sfxFactory = staticmethod(lambda: [SystemSfx()])
 OpenGLEngine.this = OpenGLEngine()
+EginX.bind('GL', MeshBatchRenderer.render)
 
 #endregion

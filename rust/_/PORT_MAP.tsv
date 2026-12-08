@@ -39,7 +39,7 @@ todo	27	fa7429d01b226064	GameX.Cli/Program+Set.cs	cli/src/program_set.rs	gamex-c
 todo	14	e296078d4f9af0dd	GameX.Cli/Program+Test.cs	cli/src/program_test.rs	gamex-cli
 todo	55	2d5c5a09cfb32b0d	GameX.Cli/Program.cs	cli/src/program.rs	gamex-cli
 todo	36	0e372ac67c576262	Apps/GameX.App.Client/Program.cs	apps/app-client/src/program.rs	gamex-app-client
-done	47	b38c85989607c81b	Apps/GameX.App.Explorer/App.xaml.cs	apps/app-explorer/src/app_xaml.rs	gamex-app-explorer
+done	52	500f7afdd610419f	Apps/GameX.App.Explorer/App.xaml.cs	apps/app-explorer/src/app_xaml.rs	gamex-app-explorer
 done	36	c33c24d6f4c85012	Apps/GameX.App.Explorer/AppShell.xaml.cs	apps/app-explorer/src/app_shell_xaml.rs	gamex-app-explorer
 done	36	8cdb9ab75bc3c650	Apps/GameX.App.Explorer/Controls/AppGfxControl.cs	apps/app-explorer/src/controls/app_gfx_control.rs	gamex-app-explorer
 done	40	ba917bf90dd15e91	Apps/GameX.App.Explorer/Resources/ResourceManager.cs	apps/app-explorer/src/resources/resource_manager.rs	gamex-app-explorer

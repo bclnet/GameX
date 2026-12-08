@@ -1,7 +1,7 @@
 from __future__ import annotations
 import math, numpy as np
 from enum import Enum, Flag
-from openx.gfx import Renderer #, GfxShader
+from openx.gfx import GfX, Renderer #, GfxShader
 from openx.gfx.util import _throw, _np_normalize, _np_getTranslation4x4, _np_createScale4x4, _np_createLookAt4x4, _np_createPerspectiveFieldOfView4x4
 
 # typedefs
@@ -670,6 +670,72 @@ class SceneNode:
     def render(self, context: Scene.RenderContext) -> None: pass
     def getSupportedRenderModes(self) -> list[str]: return []
     def setRenderMode(self, mode: str) -> None: pass
+
+#endregion
+
+#region Scene2D
+
+# Canvas scene. Unity loads Scene2D for a texture. Sprites sit on the Sprite slot.
+class Scene2D:
+    gfx: list
+    sprites: list
+
+    def __init__(self, gfx):
+        self.gfx = gfx if gfx is not None else _throw('Null')
+        self.sprites = []
+
+    @property
+    def canvas(self): return self.gfx[GfX.XSprite] if len(self.gfx) > GfX.XSprite else None
+
+    def add(self, texture, x, y, width, height) -> Scene2DSprite:
+        sprite = Scene2DSprite(texture, x, y, width, height, len(self.sprites))
+        self.sprites.append(sprite)
+        return sprite
+
+    def render(self) -> None: self.sprites.sort(key=lambda s: (s.order, s.index))
+
+# One sprite on a Scene2D canvas. order is painter order: a lower order draws first.
+class Scene2DSprite:
+    def __init__(self, texture, x, y, width, height, index):
+        self.texture = texture
+        self.x = x
+        self.y = y
+        self.width = width
+        self.height = height
+        self.order = 0
+        self.index = index
+
+#endregion
+
+#region Host
+
+# EginX
+class EginX:
+    batches = {}
+    tech: object
+    batch: object
+
+    def __init__(self, tech):
+        self.tech = tech or _throw('Null')
+        self.batch = EginX.batches.get(self.tech.id)
+
+    @property
+    def viewId(self) -> str: return self.tech.id
+
+    @staticmethod
+    def bind(id: str, batch) -> None: EginX.batches[id] = batch
+
+    @staticmethod
+    def around(engine):
+        return EginX(engine) if engine is not None else None
+
+    @staticmethod
+    def sceneFor(type: str) -> str: return 'Scene2D' if type in ('Texture', 'VideoTexture') else 'Scene3D'
+
+    def createScene(self) -> Scene:
+        return Scene(self.tech.gfxFactory(), self.batch or _throw(self.tech.id))
+
+    def createScene2D(self) -> Scene2D: return Scene2D(self.tech.gfxFactory())
 
 #endregion
 

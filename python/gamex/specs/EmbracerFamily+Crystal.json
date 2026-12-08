@@ -125,6 +125,10 @@
       "url": "https://en.wikipedia.org/wiki/Pandemonium_(video_game)",
       "date": "1996-10-31",
       "tag": "Published, Toys for Bob",
+      "arcExt": [
+        ".pkg"
+      ],
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Steam:243020",
@@ -152,6 +156,10 @@
       "url": "https://en.wikipedia.org/wiki/Pandemonium_2",
       "date": "1997-09-30",
       "tag": "Platform",
+      "arcExt": [
+        ".pkg"
+      ],
+      "searchBy": "AllDir",
       "files": {
         "key": [
           "Gog:1207659238",
@@ -159,7 +167,7 @@
         ]
       }
     },
-    "Gex:2": {
+    "Gex2": {
       "name": "Gex: Enter the Gecko",
       "url": "https://en.wikipedia.org/wiki/Gex:_Enter_the_Gecko",
       "date": "1998-01-01",
@@ -168,6 +176,13 @@
         ".pak",
         ".car"
       ],
+      "key": {
+        "assets/buttons.pak": "btvwooq-p`ihaq,pnnvwuc",
+        "assets/tex.pak": "tdz-p`ihaq,{eu",
+        "assets/sounds/sounds.pak": "potlgs/rbkjcs.rfmunq",
+        "assets/museum/museum.pak": "nurgvm/rbkjcs.lwfsto",
+        "assets/musicplayer/musicplayer.pak": "mtqjcqnbydp-p`ihaq,qexcopbkpul"
+      },
       "files": {
         "key": [
           "Steam:3183970",
@@ -176,7 +191,8 @@
           "WinReg:GOG.com/Games/1417675066",
           "Local:Gex Trilogy"
         ]
-      }
+      },
+      "path": "assets"
     },
     "Akuji": {
       "name": "Akuji the Heartless",
@@ -184,7 +200,7 @@
       "date": "1998-12-31",
       "tag": "Action"
     },
-    "Gex:3": {
+    "Gex3": {
       "name": "Gex 3: Deep Cover Gecko",
       "url": "https://en.wikipedia.org/wiki/Gex_3:_Deep_Cover_Gecko",
       "date": "1999-03-01",
@@ -193,6 +209,13 @@
         ".pak",
         ".car"
       ],
+      "key": {
+        "assets/buttons.pak": "btvwooq-p`ihaq,pnnvwuc",
+        "assets/tex.pak": "tdz-p`ihaq,{eu",
+        "assets/sounds/sounds.pak": "potlgs/rbkjcs.rfmunq",
+        "assets/museum/museum.pak": "nurgvm/rbkjcs.lwfsto",
+        "assets/musicplayer/musicplayer.pak": "mtqjcqnbydp-p`ihaq,qexcopbkpul"
+      },
       "files": {
         "key": [
           "Steam:3183970",
@@ -201,7 +224,8 @@
           "WinReg:GOG.com/Games/1417675066",
           "Local:Gex Trilogy"
         ]
-      }
+      },
+      "path": "assets"
     },
     "LoK:SR": {
       "name": "Legacy of Kain: Soul Reaver",

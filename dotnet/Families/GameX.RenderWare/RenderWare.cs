@@ -34,6 +34,7 @@ public class RenderWareArchive : BinaryArchive, ITransformAsset<IUnknownFileMode
     static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game)
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".txd" => (0, Binary_Txd.Factory),
+            ".dff" => (0, Binary_Dff.Factory),
             _ => UncoreArchive.AssetFactory(source, game, null),
         };
 

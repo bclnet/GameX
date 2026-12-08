@@ -7,6 +7,7 @@ using OpenX.Gfx;
 using OpenX.Gfx.OpenGL;
 
 using GameX.EA.Formats.Wed;
+using GameX.RenderWare.Formats.RenderWare;
 
 namespace GameX.Engines.OpenGL;
 
@@ -18,6 +19,7 @@ public static class OpenGLRenderer {
         OpenGLX.BuildersByType[typeof(Binary_BspX)] = OpenGLBspObjectBuilder.BuildObject;
         OpenGLX.BuildersByType[typeof(Binary_Wed)] = OpenGLWedObjectBuilder.BuildObject;
         OpenGLX.BuildersByType[typeof(Binary_Mod)] = OpenGLModObjectBuilder.BuildObject;
+        OpenGLX.BuildersByType[typeof(Binary_Dff)] = OpenGLDffObjectBuilder.BuildObject;
     }
     public static Renderer CreateRenderer(object parent, IOpenGfx[] gfx, ISource source, object obj, string type) {
         if (obj is IHaveSource z) source = z.Source;

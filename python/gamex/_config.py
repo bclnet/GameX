@@ -554,12 +554,12 @@ match __current__:
 
             # Embracer+Crystal
             # Game = "SC2", # Star Control II [Crystal]
-            Game = "Gex", # Gex [Crystal]
-            # Game = "P1", # Pandemonium [Crystal]
+            # Game = "Gex", # Gex [Crystal]
+            Game = "P1", # Pandemonium [Crystal]
             # Game = "LoK:BO", # Blood Omen: Legacy of Kain [Crystal]
             # Game = "P2", # Pandemonium 2 [Crystal]
-            # Game = "Gex:2", # Gex: Enter the Gecko [Crystal]
-            # Game = "Gex:3", # Gex 3: Deep Cover Gecko [Crystal]
+            # Game = "Gex2", # Gex: Enter the Gecko [Crystal]
+            # Game = "Gex3", # Gex 3: Deep Cover Gecko [Crystal]
             # Game = "LoK:SR", # Legacy of Kain: Soul Reaver [Crystal]
             # Game = "LoK:SR2", # Soul Reaver 2 [Crystal]
             # Game = "LoK:BO2", # Blood Omen 2 [Crystal]

@@ -12,6 +12,7 @@ using System;
 #pragma warning disable CS9113
 
 using GameX.EA.Formats.Wed;
+using GameX.RenderWare.Formats.RenderWare;
 
 namespace GameX.Engines.Unity;
 
@@ -25,6 +26,7 @@ public static class UnityRenderer {
         UnityX.BuildersByType[typeof(Binary_BspX)] = UnityBspObjectBuilder.BuildObject;
         UnityX.BuildersByType[typeof(Binary_Wed)] = UnityWedObjectBuilder.BuildObject;
         UnityX.BuildersByType[typeof(Binary_Mod)] = UnityModObjectBuilder.BuildObject;
+        UnityX.BuildersByType[typeof(Binary_Dff)] = UnityDffObjectBuilder.BuildObject;
         UnityX.BuildersByType[typeof(Binary_Map)] = UnityMapObjectBuilder.BuildObject;
     }
     public static Renderer CreateRenderer(object parent, IOpenGfx[] gfx, ISource source, object obj, string type) {

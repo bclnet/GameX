@@ -15,7 +15,7 @@ Binary_Wed = _wed.Binary_Wed
 from gamex.families.Epic.formats.binary import Binary_Pck
 from gamex.families.GameX_Epic import EpicArchive
 from gamex.families.GameX_Uncore import UncoreArchive
-from gamex.families.Embracer.formats.binary_crystal import Binary_Car
+from gamex.families.Embracer.formats.binary_crystal import Binary_Car, Binary_Jam, Binary_Pkg, Binary_Sag
 from gamex.families.Crytek.formats.binary import Binary_Cry3
 from gamex.families.GameX_Crytek import CrytekArchive
 _foura = importlib.import_module("gamex.families.Embracer.formats.x4a+4a.binary")
@@ -79,12 +79,15 @@ class CrystalArchive(BinaryArchive):
             case '': return None
             case '.pak': return Binary_Zip() if game.key is None else Binary_Zip(game.key)
             case '.car': return Binary_Car()
+            case '.pkg': return Binary_Pkg()
             case _: raise ValueError(extension)
 
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case '.cnf': return (0, Binary_Txt.factory)
+            case '.jam': return (0, Binary_Jam.factory)
+            case '.sag': return (0, Binary_Sag.factory)
             case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

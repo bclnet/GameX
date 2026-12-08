@@ -16,7 +16,7 @@ done	183	6f4c4365263f54a7	Core/GameX/Meta.cs	core/gamex/src/meta.rs	gamex
 done	400	1e064917bedaf2cd	Core/GameX/Store.cs	core/gamex/src/store.rs	gamex
 todo	9	e6a95fbe28938834	Core/GameX/Transforms/UnknownTransform.cs	core/gamex/src/transforms/unknown_transform.rs	gamex
 done	173	8f7ab9954542a057	Core/GameX/Util.cs	core/gamex/src/util.rs	gamex
-done	1436	9732f5f4ab707025	Core/GameX/_Config.cs	core/gamex/src/config.rs	gamex
+done	1436	c322cc14a82b4d96	Core/GameX/_Config.cs	core/gamex/src/config.rs	gamex
 todo	364	4f53d8c43cff889d	Core/GameX/_LIB/Collada/Collada.cs	core/gamex/src/vendor/collada/collada.rs	gamex
 todo	206	7af2a6ee064461b0	Core/GameX/_LIB/Collada/Collada_B_Rep.cs	core/gamex/src/vendor/collada/collada_b_rep.rs	gamex
 todo	686	5e81dc547ad94b50	Core/GameX/_LIB/Collada/Collada_Core.cs	core/gamex/src/vendor/collada/collada_core.rs	gamex
@@ -139,8 +139,8 @@ partial	43	d7f5ba020667057b	Families/GameX.CoffeeStain/CoffeeStain.cs	families/c
 partial	47	fa35799fec817fdb	Families/GameX.CreativeAssembly/CreativeAssembly.cs	families/creativeassembly/src/creativeassembly.rs	gamex-creativeassembly
 done	157	e303dda3de69330e	Families/GameX.CreativeAssembly/Formats/Binary.cs	families/creativeassembly/src/formats/binary.rs	gamex-creativeassembly
 todo	31	712494b4aa548ef6	Families/GameX.Cryptic/Cryptic.cs	families/cryptic/src/cryptic.rs	gamex-cryptic
-partial	32	b53dccb3560fc2f8	Families/GameX.Crystal/Crystal.cs	families/crystal/src/crystal.rs	gamex-crystal
-done	97	475f5402fd8f6094	Families/GameX.Crystal/Formats/Binary.cs	families/crystal/src/formats/binary.rs	gamex-crystal
+partial	35	b53dccb3560fc2f8	Families/GameX.Embracer/Crystal.cs	families/embracer/src/crystal/crystal.rs	gamex-embracer
+done	345	b47ae290a01afaed	Families/GameX.Embracer/Formats/Binary.Crystal.cs	families/embracer/src/crystal/formats/binary.rs	gamex-embracer
 todo	45	abde3611233d078b	Families/GameX.Crytek/Crytek.cs	families/crytek/src/crytek.rs	gamex-crytek
 todo	726	d2ed882b020ae856	Families/GameX.Crytek/Formats/Binary.cs	families/crytek/src/formats/binary.rs	gamex-crytek
 todo	2306	98476f7e63154ec6	Families/GameX.Crytek/Formats/Core/Chunks.cs	families/crytek/src/formats/core/chunks.rs	gamex-crytek

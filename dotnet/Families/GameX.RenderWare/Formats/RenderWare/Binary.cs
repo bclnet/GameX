@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Numerics;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -310,6 +311,275 @@ public class Binary_Txd : IHaveMetaInfo, ITextureSelect {
     static int U16(byte[] data, int at) {
         if (at < 0 || data.Length - at < 2) throw new FormatException("Binary_Txd: truncated");
         return data[at] | (data[at + 1] << 8);
+    }
+}
+
+#endregion
+
+// A clump is type 16. A frame is 56 bytes: right, up, at, pos, parent, flags.
+// Geometry below 0x34000 stores 12 bytes of surface color, then prelit colors, uvs, and triangles.
+// Every morph, including 3.1 and 3.3, then stores a sphere and hasVertices, hasNormals.
+// Triangles are uint16 v2, v1, material, v3. A native geometry is left empty.
+
+#region Binary_Dff
+
+/// <summary>
+/// Binary_Dff
+/// </summary>
+public class Binary_Dff : IHaveMetaInfo {
+    public int Version;
+    public Frame[] Frames = [];
+    public Geom[] Geoms = [];
+    public Atomic[] Atomics = [];
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Dff: truncated");
+        return Task.FromResult<object>(Read(data));
+    }
+
+    public static Binary_Dff Read(byte[] data) {
+        if (data == null || data.Length < 12) throw new FormatException("Binary_Dff: truncated");
+        var at = 0;
+        if (!Next(data, ref at, data.Length, out var type, out var body, out var bodyEnd, out var lib)) throw new FormatException("Binary_Dff: truncated");
+        if (type != 16) throw new FormatException("Binary_Dff: bad magic");
+        var frames = new List<Frame>();
+        var geoms = new List<Geom>();
+        var atomics = new List<Atomic>();
+        while (Next(data, ref at, bodyEnd, out var child, out var childBody, out var childEnd, out _)) {
+            if (child == 14) frames.AddRange(ReadFrames(data, childBody, childEnd));
+            else if (child == 26) geoms.AddRange(ReadGeomList(data, childBody, childEnd));
+            else if (child == 20) atomics.Add(ReadAtomic(data, childBody, childEnd));
+        }
+        return new Binary_Dff { Version = VersionOf(lib), Frames = [.. frames], Geoms = [.. geoms], Atomics = [.. atomics] };
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
+        var verts = 0;
+        var tris = 0;
+        foreach (var g in Geoms) { verts += g.Positions.Length; tris += g.Indices.Length / 3; }
+        return [
+            new(null, new MetaContent { Type = "Object", Name = file != null ? Path.GetFileName(file.Path) : "dff", Value = this }),
+            new("Model", items: [
+                new($"Geometries: {Geoms.Length}"),
+                new($"Frames: {Frames.Length}"),
+                new($"Atomics: {Atomics.Length}"),
+                new($"Vertices: {verts}"),
+                new($"Triangles: {tris}"),
+            ]),
+        ];
+    }
+
+    public sealed class Frame {
+        public Vector3 Right, Up, At, Pos;
+        public int Parent;
+        public uint Flags;
+    }
+
+    public sealed class Material {
+        public string Texture = "";
+        public uint Color;
+    }
+
+    public sealed class Geom {
+        public uint Flags;
+        public int Version;
+        public Vector3[] Positions = [];
+        public Vector3[] Normals = [];
+        public Vector2[] UVs = [];
+        public int[] Indices = [];
+        public int[] MatIds = [];
+        public Material[] Materials = [];
+    }
+
+    public sealed class Atomic {
+        public int Frame;
+        public int Geom;
+        public uint Flags;
+    }
+
+    static Frame[] ReadFrames(byte[] data, int body, int end) {
+        var at = body;
+        if (!Next(data, ref at, end, out var type, out var st, out var stEnd, out _) || type != 1) throw new FormatException("Binary_Dff: truncated");
+        var count = (int)U32(data, st);
+        if (count < 0 || (long)count * 56 + 4 > stEnd - st) throw new FormatException("Binary_Dff: truncated");
+        var frames = new Frame[count];
+        for (var i = 0; i < count; i++) {
+            var o = st + 4 + i * 56;
+            frames[i] = new Frame {
+                Right = V3(data, o), Up = V3(data, o + 12), At = V3(data, o + 24), Pos = V3(data, o + 36),
+                Parent = I32(data, o + 48), Flags = U32(data, o + 52),
+            };
+        }
+        return frames;
+    }
+
+    static Geom[] ReadGeomList(byte[] data, int body, int end) {
+        var list = new List<Geom>();
+        var at = body;
+        while (Next(data, ref at, end, out var type, out var child, out var childEnd, out var lib))
+            if (type == 15) list.Add(ReadGeom(data, child, childEnd, VersionOf(lib)));
+        return [.. list];
+    }
+
+    static Geom ReadGeom(byte[] data, int body, int end, int version) {
+        byte[] structured = null;
+        var structVer = version;
+        var mats = new List<Material>();
+        var at = body;
+        while (Next(data, ref at, end, out var type, out var child, out var childEnd, out var lib)) {
+            if (type == 1 && structured == null) { structured = Slice(data, child, childEnd - child); structVer = VersionOf(lib); }
+            else if (type == 8) mats.AddRange(ReadMaterials(data, child, childEnd));
+        }
+        if (structured == null) throw new FormatException("Binary_Dff: truncated");
+        var geom = ReadGeomStruct(structured, structVer);
+        geom.Materials = [.. mats];
+        return geom;
+    }
+
+    static Geom ReadGeomStruct(byte[] st, int version) {
+        if (st.Length < 16) throw new FormatException("Binary_Dff: geometry");
+        var flags = U32(st, 0);
+        var numTri = (int)U32(st, 4);
+        var numVert = (int)U32(st, 8);
+        var numMorph = (int)U32(st, 12);
+        var geom = new Geom { Flags = flags, Version = version };
+        if ((flags & 0x01000000) != 0 || numTri < 0 || numVert < 0 || numMorph < 0) {
+            if ((flags & 0x01000000) != 0) return geom;
+            throw new FormatException("Binary_Dff: geometry");
+        }
+        var o = 16;
+        if (version < 0x34000) o = Skip(st, o, 12);
+        if ((flags & 8) != 0) o = Skip(st, o, (long)numVert * 4);
+        if ((flags & 4) != 0) {
+            o = Skip(st, o, (long)numVert * 8);
+            var uvs = new Vector2[numVert];
+            var u = o - numVert * 8;
+            for (var i = 0; i < numVert; i++) uvs[i] = new Vector2(F32(st, u + i * 8), F32(st, u + i * 8 + 4));
+            geom.UVs = uvs;
+        }
+        if ((flags & 0x80) != 0) o = Skip(st, o, (long)numVert * 8);
+        o = Skip(st, o, (long)numTri * 8);
+        var indices = new int[numTri * 3];
+        var mats = new int[numTri];
+        var tri = o - numTri * 8;
+        for (var i = 0; i < numTri; i++) {
+            var v2 = U16(st, tri); var v1 = U16(st, tri + 2); var mat = U16(st, tri + 4); var v3 = U16(st, tri + 6);
+            tri += 8;
+            if (v1 >= numVert || v2 >= numVert || v3 >= numVert) throw new FormatException("Binary_Dff: geometry");
+            indices[i * 3] = v2; indices[i * 3 + 1] = v1; indices[i * 3 + 2] = v3;
+            mats[i] = mat;
+        }
+        geom.Indices = indices;
+        geom.MatIds = mats;
+        Vector3[] pos = [], nrm = [];
+        for (var m = 0; m < numMorph; m++) {
+            o = Skip(st, o, 16);
+            o = Skip(st, o, 8);
+            var hasV = I32(st, o - 8);
+            var hasN = I32(st, o - 4);
+            if (hasV is not (0 or 1) || hasN is not (0 or 1)) throw new FormatException("Binary_Dff: geometry");
+            if (hasV != 0) {
+                o = Skip(st, o, (long)numVert * 12);
+                if (m == 0) {
+                    pos = new Vector3[numVert];
+                    var p = o - numVert * 12;
+                    for (var i = 0; i < numVert; i++) pos[i] = V3(st, p + i * 12);
+                }
+            }
+            if (hasN != 0) {
+                o = Skip(st, o, (long)numVert * 12);
+                if (m == 0) {
+                    nrm = new Vector3[numVert];
+                    var p = o - numVert * 12;
+                    for (var i = 0; i < numVert; i++) nrm[i] = V3(st, p + i * 12);
+                }
+            }
+        }
+        if (o != st.Length) throw new FormatException("Binary_Dff: geometry");
+        geom.Positions = pos;
+        geom.Normals = nrm;
+        return geom;
+    }
+
+    static List<Material> ReadMaterials(byte[] data, int body, int end) {
+        var list = new List<Material>();
+        var at = body;
+        while (Next(data, ref at, end, out var type, out var child, out var childEnd, out var lib))
+            if (type == 7) list.Add(ReadMaterial(data, child, childEnd, VersionOf(lib)));
+        return list;
+    }
+
+    static Material ReadMaterial(byte[] data, int body, int end, int version) {
+        byte[] st = null;
+        var texBody = -1;
+        var texEnd = 0;
+        var at = body;
+        while (Next(data, ref at, end, out var type, out var child, out var childEnd, out _)) {
+            if (type == 1 && st == null) st = Slice(data, child, childEnd - child);
+            else if (type == 6 && texBody < 0) { texBody = child; texEnd = childEnd; }
+        }
+        if (st == null || st.Length < 16 || (version >= 0x30400 && st.Length < 28)) throw new FormatException("Binary_Dff: truncated");
+        var name = "";
+        if ((int)U32(st, 12) != 0 && texBody >= 0) name = FirstString(data, texBody, texEnd);
+        return new Material { Texture = name, Color = U32(st, 4) };
+    }
+
+    static string FirstString(byte[] data, int body, int end) {
+        var at = body;
+        while (Next(data, ref at, end, out var type, out var child, out var childEnd, out _))
+            if (type == 2) return CString(data, child, childEnd - child);
+        return "";
+    }
+
+    static Atomic ReadAtomic(byte[] data, int body, int end) {
+        var at = body;
+        if (!Next(data, ref at, end, out var type, out var st, out var stEnd, out _) || type != 1 || stEnd - st < 16) throw new FormatException("Binary_Dff: truncated");
+        return new Atomic { Frame = (int)U32(data, st), Geom = (int)U32(data, st + 4), Flags = U32(data, st + 8) };
+    }
+
+    static int VersionOf(uint lib) => (lib & 0xFFFF0000) != 0
+        ? (int)((((lib >> 14) & 0x3FF00) + 0x30000) | ((lib >> 16) & 0x3F))
+        : (int)(lib << 8);
+
+    static int Skip(byte[] st, int o, long n) {
+        if (n < 0 || o < 0 || n > st.Length - o) throw new FormatException("Binary_Dff: geometry");
+        return o + (int)n;
+    }
+    static byte[] Slice(byte[] data, int at, int n) {
+        if (n < 0 || at < 0 || data.Length - at < n) throw new FormatException("Binary_Dff: truncated");
+        var bytes = new byte[n];
+        Buffer.BlockCopy(data, at, bytes, 0, n);
+        return bytes;
+    }
+    static bool Next(byte[] data, ref int at, int end, out uint type, out int body, out int bodyEnd, out uint lib) {
+        type = 0; body = at; bodyEnd = at; lib = 0;
+        if (end - at < 12) return false;
+        type = U32(data, at);
+        var size = U32(data, at + 4);
+        lib = U32(data, at + 8);
+        if (size > int.MaxValue || (long)at + 12 + size > end) throw new FormatException("Binary_Dff: truncated");
+        body = at + 12;
+        bodyEnd = body + (int)size;
+        at = bodyEnd;
+        return true;
+    }
+    static uint U32(byte[] data, int at) {
+        if (at < 0 || data.Length - at < 4) throw new FormatException("Binary_Dff: truncated");
+        return (uint)data[at] | ((uint)data[at + 1] << 8) | ((uint)data[at + 2] << 16) | ((uint)data[at + 3] << 24);
+    }
+    static int I32(byte[] data, int at) => (int)U32(data, at);
+    static int U16(byte[] data, int at) {
+        if (at < 0 || data.Length - at < 2) throw new FormatException("Binary_Dff: truncated");
+        return data[at] | (data[at + 1] << 8);
+    }
+    static float F32(byte[] data, int at) => BitConverter.Int32BitsToSingle(I32(data, at));
+    static Vector3 V3(byte[] data, int at) => new(F32(data, at), F32(data, at + 4), F32(data, at + 8));
+    static string CString(byte[] raw, int at, int n) {
+        var end = at;
+        while (end < at + n && raw[end] != 0) end++;
+        return Encoding.ASCII.GetString(raw, at, end - at);
     }
 }
 

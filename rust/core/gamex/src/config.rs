@@ -1,5 +1,5 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: 9732f5f4ab707025
+// PORT-SHA: c322cc14a82b4d96
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
@@ -985,8 +985,8 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
     ("Embracer", "P1", "Pandemonium"),
     ("Embracer", "LoK:BO", "Blood Omen: Legacy of Kain"),
     ("Embracer", "P2", "Pandemonium 2"),
-    ("Embracer", "Gex:2", "Gex: Enter the Gecko"),
-    ("Embracer", "Gex:3", "Gex 3: Deep Cover Gecko"),
+    ("Embracer", "Gex2", "Gex: Enter the Gecko"),
+    ("Embracer", "Gex3", "Gex 3: Deep Cover Gecko"),
     ("Embracer", "LoK:SR", "Legacy of Kain: Soul Reaver"),
     ("Embracer", "LoK:SR2", "Soul Reaver 2"),
     ("Embracer", "LoK:BO2", "Blood Omen 2"),

@@ -7,6 +7,7 @@ using OpenX.Gfx;
 using OpenX.Gfx.Mirage;
 
 using GameX.EA.Formats.Wed;
+using GameX.RenderWare.Formats.RenderWare;
 
 namespace GameX.Engines.Mirage;
 
@@ -21,6 +22,7 @@ public static class MirageRenderer {
         MirageX.BuildersByType[typeof(Binary_BspX)] = MirageBspObjectBuilder.BuildObject;
         MirageX.BuildersByType[typeof(Binary_Wed)] = MirageWedObjectBuilder.BuildObject;
         MirageX.BuildersByType[typeof(Binary_Mod)] = MirageModObjectBuilder.BuildObject;
+        MirageX.BuildersByType[typeof(Binary_Dff)] = MirageDffObjectBuilder.BuildObject;
     }
 
     /// <summary>

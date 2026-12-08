@@ -30,12 +30,15 @@ public class CrystalArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
             "" => null,
             ".pak" => Binary_Zip.GetArcBinary(game),
             ".car" => Binary_Car.Current,
+            ".pkg" => Binary_Pkg.Current,
             _ => throw new ArgumentOutOfRangeException(nameof(extension)),
         };
 
     static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game)
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".cnf" => (0, Binary_Txt.Factory),
+            ".jam" => (0, Binary_Jam.Factory),
+            ".sag" => (0, Binary_Sag.Factory),
             _ => UncoreArchive.AssetFactory(source, game, null),
         };
 

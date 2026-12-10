@@ -924,8 +924,9 @@ match __current__:
         option = GlobalOption(
             Engine = "GL",
             ForceOpen = True,
-            ForcePath = "sample:*",
+            ForcePath = "data/maps/littleha/littleha.ipl",
             Family = "RenderWare",
+            Game = "GTA:VC", # Grand Theft Auto: Vice City
         )
     case 'Saber':
         option = GlobalOption(

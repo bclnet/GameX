@@ -7,7 +7,7 @@
 // .dat outside Cdc is Binary_SrDat, .big is Binary_Goe, .rkv is Binary_Rkv),
 // assetFactory (.cnf, .nfo, .json, .hlsl, .toc, .rtf, .erg, .react, and .fnt are Binary_Txt, .jam is Binary_Jam,
 // .sag is Binary_Sag, .tfb is Binary_Tfb, .srm is Binary_Srm, LoK:BO2 .raw is Binary_War and .san is Binary_San,
-// .ogg goes to Uncore, TR:L, TR:A, TR:U, and LC:GoL hash names are Binary_Drm), and register().
+// .ogg goes to Uncore, TR:L, TR:A, TR:U, LC:GoL, and LC:ToO hash names are Binary_Drm), and register().
 // ITransformAsset is not wired: UnknownTransform is a stub, the same choice as ID.
 // The Explorer must call register(), or opening Crystal fails with "unknown ArchiveType".
 
@@ -60,7 +60,7 @@ impl CrystalArchive {
         let extension = extension(&source.path).to_lowercase();
         if game.id == "LoK:BO2" && extension == ".raw" { return (Tag::Int(0), Some(Binary_War::factory)); }
         if game.id == "LoK:BO2" && extension == ".san" { return (Tag::Int(0), Some(Binary_San::factory)); }
-        if (game.id == "TR:L" || game.id == "TR:A" || game.id == "TR:U" || game.id == "LC:GoL") && Self::cdcHash(&source.path) { return (Tag::Int(0), Some(Binary_Drm::factory)); }
+        if (game.id == "TR:L" || game.id == "TR:A" || game.id == "TR:U" || game.id == "LC:GoL" || game.id == "LC:ToO") && Self::cdcHash(&source.path) { return (Tag::Int(0), Some(Binary_Drm::factory)); }
         match extension.as_str() {
             ".cnf" | ".nfo" | ".json" | ".hlsl" | ".toc" | ".rtf" | ".erg" | ".react" | ".fnt" => (Tag::Int(0), Some(Binary_Txt::factory)),
             ".jam" => (Tag::Int(0), Some(Binary_Jam::factory)),

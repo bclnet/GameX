@@ -16,7 +16,7 @@ done	183	6f4c4365263f54a7	Core/GameX/Meta.cs	core/gamex/src/meta.rs	gamex
 done	400	1e064917bedaf2cd	Core/GameX/Store.cs	core/gamex/src/store.rs	gamex
 todo	9	e6a95fbe28938834	Core/GameX/Transforms/UnknownTransform.cs	core/gamex/src/transforms/unknown_transform.rs	gamex
 done	173	8f7ab9954542a057	Core/GameX/Util.cs	core/gamex/src/util.rs	gamex
-done	1436	c322cc14a82b4d96	Core/GameX/_Config.cs	core/gamex/src/config.rs	gamex
+done	1437	4e1e816425a2b44e	Core/GameX/_Config.cs	core/gamex/src/config.rs	gamex
 todo	364	4f53d8c43cff889d	Core/GameX/_LIB/Collada/Collada.cs	core/gamex/src/vendor/collada/collada.rs	gamex
 todo	206	7af2a6ee064461b0	Core/GameX/_LIB/Collada/Collada_B_Rep.cs	core/gamex/src/vendor/collada/collada_b_rep.rs	gamex
 todo	686	5e81dc547ad94b50	Core/GameX/_LIB/Collada/Collada_Core.cs	core/gamex/src/vendor/collada/collada_core.rs	gamex
@@ -143,7 +143,7 @@ todo	31	712494b4aa548ef6	Families/GameX.Cryptic/Cryptic.cs	families/cryptic/src/
 partial	35	b53dccb3560fc2f8	Families/GameX.Embracer/Crystal.cs	families/embracer/src/crystal/crystal.rs	gamex-embracer
 done	60	be5a2d8a5be8e6f1	Families/GameX.Embracer/Engines/SrmObjectBuilder.cs	families/embracer/src/crystal/engines/srm_object_builder.rs	gamex-embracer
 done	709	1170881cd156e0cf	Families/GameX.Embracer/Formats/Binary.Crystal.cs	families/embracer/src/crystal/formats/binary.rs	gamex-embracer
-done	453	bb1712d6b32b9a4a	Families/GameX.Embracer/Formats/Crystal+Cdc/Binary.cs	families/embracer/src/crystal/formats/crystal+cdc/binary.rs	gamex-embracer
+done	483	a9ca1f84c403d621	Families/GameX.Embracer/Formats/Crystal+Cdc/Binary.cs	families/embracer/src/crystal/formats/crystal+cdc/binary.rs	gamex-embracer
 todo	45	abde3611233d078b	Families/GameX.Crytek/Crytek.cs	families/crytek/src/crytek.rs	gamex-crytek
 todo	726	d2ed882b020ae856	Families/GameX.Crytek/Formats/Binary.cs	families/crytek/src/formats/binary.rs	gamex-crytek
 todo	2306	98476f7e63154ec6	Families/GameX.Crytek/Formats/Core/Chunks.cs	families/crytek/src/formats/core/chunks.rs	gamex-crytek
@@ -316,7 +316,8 @@ todo	25	7c93fb5fce0df415	Families/GameX.Red/Red.cs	families/red/src/red.rs	gamex
 partial	45	808762ab7c6748d0	Families/GameX.Remedy/Remedy.cs	families/remedy/src/remedy.rs	gamex-remedy
 partial	47	eda12ffa06f4e1ea	Families/GameX.RenderWare/RenderWare.cs	families/renderware/src/renderware.rs	gamex-renderware
 done	100	e6c6a16abf4d2426	Families/GameX.RenderWare/Formats/Binary.cs	families/renderware/src/formats/binary.rs	gamex-renderware
-partial	83	48d9763c7297f430	Families/GameX.RenderWare/Engines/IplObjectBuilder.cs	families/renderware/src/engines/ipl_object_builder.rs	gamex-renderware
+partial	87	d6943add453020d3	Families/GameX.RenderWare/Engines/IplObjectBuilder.cs	families/renderware/src/engines/ipl_object_builder.rs	gamex-renderware
+partial	77	9b72f36ffd094108	Families/GameX.RenderWare/Engines/TxdLookup.cs	families/renderware/src/engines/txd_lookup.rs	gamex-renderware
 partial	43	28dedf24e0577dfe	Families/GameX.Smilegate/Smilegate.cs	families/smilegate/src/smilegate.rs	gamex-smilegate
 partial	43	fdf079d643e05650	Families/GameX.SNK/SNK.cs	families/snk/src/snk.rs	gamex-snk
 partial	45	aa98d76e2fbd846d	Families/GameX.Sony/Bend.cs	families/sony/src/bend.rs	gamex-sony

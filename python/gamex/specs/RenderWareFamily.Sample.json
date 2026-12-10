@@ -28,11 +28,11 @@
       },
       {
         "path": "models/generic/arrow.DFF",
-        "type": "Model"
+        "type": "Object"
       },
       {
         "path": "models/generic/wheels.DFF",
-        "type": "Model"
+        "type": "Object"
       },
       {
         "path": "models/coll/weapons.col",
@@ -48,7 +48,7 @@
       },
       {
         "path": "data/maps/littleha/littleha.ipl",
-        "type": "Unknown"
+        "type": "Level"
       },
       {
         "path": "TEXT/american.gxt",

@@ -39,7 +39,11 @@
         "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City"
       ],
       "dev": "Rockstar North",
-      "date": "2002-10-29"
+      "date": "2002-10-29",
+      "searchBy": "AllDir",
+      "files": {
+        "key": "Local:Grand Theft Auto Vice City"
+      }
     },
     "MH": {
       "name": "Manhunt",

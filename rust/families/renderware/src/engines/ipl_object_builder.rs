@@ -1,10 +1,10 @@
 // PORT-SOURCE: Families/GameX.RenderWare/Engines/IplObjectBuilder.cs
-// PORT-SHA: 48d9763c7297f430
+// PORT-SHA: d6943add453020d3
 // PORT-STATUS: partial
 //
 // Places model meshes at IPL instances. Scale is on the model axes, then the quaternion, then the position.
 // v' = right * v.x + up * v.y + at * v.z + pos. Normals use the same rotation without the scale.
-// Cargo is not on this machine, so this file was not compiled. Status stays partial. C# live_loc is 83.
+// Cargo is not on this machine, so this file was not compiled. Status stays partial. C# live_loc is 87.
 
 use std::collections::{HashMap, HashSet};
 

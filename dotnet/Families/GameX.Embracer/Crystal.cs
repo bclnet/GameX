@@ -45,7 +45,7 @@ public class CrystalArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> 
         var extension = Path.GetExtension(source.Path).ToLowerInvariant();
         if (game.Id == "LoK:BO2" && extension == ".raw") return (0, Binary_War.Factory);
         if (game.Id == "LoK:BO2" && extension == ".san") return (0, Binary_San.Factory);
-        if ((game.Id is "TR:L" or "TR:A" or "TR:U" or "LC:GoL") && CdcHash(source.Path)) return (0, Binary_Drm.Factory);
+        if ((game.Id is "TR:L" or "TR:A" or "TR:U" or "LC:GoL" or "LC:ToO") && CdcHash(source.Path)) return (0, Binary_Drm.Factory);
         return extension switch {
             ".cnf" => (0, Binary_Txt.Factory),
             ".jam" => (0, Binary_Jam.Factory),

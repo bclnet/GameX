@@ -18,7 +18,7 @@ public static class TxdLookup {
     /// <summary>Model name to dictionary name. The first IDE row wins. A source that is not an archive is empty.</summary>
     public static async Task<Dictionary<string, string>> Models(ISource source) {
         var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        if (source is not Archive arc || arc.Files == null) return map;
+        if (source is not BinaryArchive arc || arc.Files == null) return map;
         foreach (var file in arc.Files) {
             var path = file?.Path;
             if (string.IsNullOrEmpty(path) || !path.EndsWith(".ide", StringComparison.OrdinalIgnoreCase)) continue;

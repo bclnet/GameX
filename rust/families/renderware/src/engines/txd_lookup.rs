@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.RenderWare/Engines/TxdLookup.cs
-// PORT-SHA: PLACEHOLDER
+// PORT-SHA: 9b72f36ffd094108
 // PORT-STATUS: partial
 //
 // Names the texture dictionary for a model. IDE column 2 is the dictionary.

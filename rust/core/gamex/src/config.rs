@@ -1,5 +1,5 @@
 // PORT-SOURCE: Core/GameX/_Config.cs
-// PORT-SHA: c322cc14a82b4d96
+// PORT-SHA: 4e1e816425a2b44e
 // PORT-STATUS: done
 //
 // The developer's startup selection: which family, game and platform the app
@@ -449,9 +449,9 @@ pub static Options: &[(&str, GlobalOption)] = &[
         engine: Some("GL"),
         findKey: None,
         family: Some("RenderWare"),
-        game: None,
+        game: Some("GTA:VC"),
         edition: None,
-        forcePath: Some("sample:*"),
+        forcePath: Some("data/maps/littleha/littleha.ipl"),
         forceOpen: true,
     }),
     ("Saber", GlobalOption {

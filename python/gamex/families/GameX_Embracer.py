@@ -107,7 +107,7 @@ class CrystalArchive(BinaryArchive):
         extension = _pathExtension(source.path).lower()
         if game.id == 'LoK:BO2' and extension == '.raw': return (0, Binary_War.factory)
         if game.id == 'LoK:BO2' and extension == '.san': return (0, Binary_San.factory)
-        if game.id in ('TR:L', 'TR:A', 'TR:U', 'LC:GoL') and _cdcHash(source.path): return (0, Binary_Drm.factory)
+        if game.id in ('TR:L', 'TR:A', 'TR:U', 'LC:GoL', 'LC:ToO') and _cdcHash(source.path): return (0, Binary_Drm.factory)
         match extension:
             case '.cnf': return (0, Binary_Txt.factory)
             case '.jam': return (0, Binary_Jam.factory)

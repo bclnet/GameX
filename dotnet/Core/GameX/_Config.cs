@@ -953,8 +953,9 @@ public partial class FamilyManager {
     public static GlobalOption Option = new() {
         Engine = "GL",
         ForceOpen = true,
-        ForcePath = "sample:*",
+        ForcePath = "data/maps/littleha/littleha.ipl",
         Family = "RenderWare",
+        Game = "GTA:VC", // Grand Theft Auto: Vice City
     };
 #elif Saber
     public static GlobalOption Option = new() {

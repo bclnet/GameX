@@ -14,6 +14,7 @@ public static class DffObjectBuilder {
         public int MatId;
         public int[] Triangles;
         public string Texture = "";
+        public string Txd = "";
     }
 
     public class DffMesh {

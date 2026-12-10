@@ -48,7 +48,7 @@ public static class IplObjectBuilder {
                     if (sub?.Triangles == null) continue;
                     var tris = new int[sub.Triangles.Length];
                     for (var t = 0; t < tris.Length; t++) tris[t] = sub.Triangles[t] + baseV;
-                    subs.Add(new DffSubmesh { MatId = subs.Count, Triangles = tris, Texture = sub.Texture ?? "" });
+                    subs.Add(new DffSubmesh { MatId = subs.Count, Triangles = tris, Texture = sub.Texture ?? "", Txd = sub.Txd ?? "" });
                 }
             }
         }
@@ -65,16 +65,20 @@ public static class IplObjectBuilder {
             if (seen.Add(inst.Model)) names.Add(inst.Model);
         }
         var loaded = new Dictionary<string, DffMesh>(StringComparer.OrdinalIgnoreCase);
-        foreach (var name in names) loaded[name] = await Model(source, name);
+        var map = await TxdLookup.Models(source);
+        foreach (var name in names) loaded[name] = await Model(source, name, map);
         return Place(ipl, n => loaded.TryGetValue(n, out var m) ? m : null);
     }
 
-    static async Task<DffMesh> Model(ISource source, string name) {
+    static async Task<DffMesh> Model(ISource source, string name, Dictionary<string, string> map) {
         var path = "models/gta3.img:" + name + ".dff";
         try {
             if (source is Archive arc && !arc.Contains(path)) return null;
             var obj = await source.GetAsset<Binary_Dff>(path, throwOnError: false);
-            return obj == null ? null : ToGeometry(obj);
+            if (obj == null) return null;
+            var mesh = ToGeometry(obj);
+            TxdLookup.Stamp(mesh, TxdLookup.ForModel(map, name));
+            return mesh;
         }
         catch { return null; }
     }

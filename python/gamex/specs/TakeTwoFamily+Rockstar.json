@@ -374,7 +374,8 @@
         "key": [
           "Steam:1546990",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1546990",
-          "Archive:Grand Theft Auto - Vice City (USA) (v4.00).zip#iso.ps2"
+          "Archive:Grand Theft Auto - Vice City (USA) (v4.00).zip#iso.ps2",
+          "Local:Grand Theft Auto Vice City"
         ]
       }
     },

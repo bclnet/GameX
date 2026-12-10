@@ -20,6 +20,7 @@ pub struct DffSubmesh {
     pub MatId: i32,
     pub Triangles: Vec<i32>,
     pub Texture: String,
+    pub Txd: String,
 }
 
 /// C# `DffObjectBuilder.DffMesh`.
@@ -95,7 +96,7 @@ pub fn toGeometry(dff: &Binary_Dff) -> DffMesh {
         }
         for mat in order {
             let tex = geom.Materials.get(mat as usize).map(|m| m.Texture.clone()).unwrap_or_default();
-            subs.push(DffSubmesh { MatId: subs.len() as i32, Triangles: buckets.remove(&mat).unwrap_or_default(), Texture: tex });
+            subs.push(DffSubmesh { MatId: subs.len() as i32, Triangles: buckets.remove(&mat).unwrap_or_default(), Texture: tex, Txd: String::new() });
         }
     }
     DffMesh { Vertices: verts, Normals: norms, UVs: uvs, Submeshes: subs }

@@ -5,10 +5,11 @@ from gamex.families.RenderWare.formats.renderware.binary import Binary_Dff
 # v' = right * v.x + up * v.y + at * v.z + pos. Each atomic copies its geometry.
 
 class DffSubmesh:
-    def __init__(self, matId: int, triangles: list[int], texture: str):
+    def __init__(self, matId: int, triangles: list[int], texture: str, txd: str = ''):
         self.matId = matId
         self.triangles = triangles
         self.texture = texture
+        self.txd = txd
 
 class DffMesh:
     def __init__(self):

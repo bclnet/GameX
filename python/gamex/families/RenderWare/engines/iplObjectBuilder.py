@@ -1,5 +1,6 @@
 from gamex.families.RenderWare.formats.renderware.binary import Binary_Dff
 from gamex.families.RenderWare.engines.dffObjectBuilder import DffMesh, DffSubmesh, Frame, _mulDir, _mulPoint, _unit, toGeometry
+from gamex.families.RenderWare.engines.txdLookup import forModel, models as ideModels, stamp
 
 # Places model meshes at IPL instances. Scale is applied on the model axes, then the quaternion, then the position.
 # v' = right * v.x + up * v.y + at * v.z + pos. Normals use the same rotation without the scale.
@@ -32,15 +33,19 @@ async def load(source, ipl) -> DffMesh:
         seen.add(key)
         names.append(inst.model)
     loaded = {}
-    for name in names: loaded[name.lower()] = await model(source, name)
+    table = await ideModels(source)
+    for name in names: loaded[name.lower()] = await model(source, name, table)
     return place(ipl, lambda n: loaded.get(n.lower()))
 
-async def model(source, name):
+async def model(source, name, table=None):
     path = 'models/gta3.img:' + name + '.dff'
     try:
         if not hasattr(source, 'contains') or not source.contains(path): return None
         obj = await source.getAsset(Binary_Dff, path, throwOnError=False)
-        return toGeometry(obj) if isinstance(obj, Binary_Dff) else None
+        if not isinstance(obj, Binary_Dff): return None
+        mesh = toGeometry(obj)
+        stamp(mesh, forModel(table, name))
+        return mesh
     except Exception:
         return None
 
@@ -66,5 +71,5 @@ def placeAll(ipls, model) -> DffMesh:
                 mesh.uvs.append(src.uvs[i] if src.uvs is not None and i < len(src.uvs) else (0.0, 0.0))
             for sub in src.submeshes or []:
                 if sub is None or sub.triangles is None: continue
-                mesh.submeshes.append(DffSubmesh(len(mesh.submeshes), [t + base for t in sub.triangles], sub.texture or ''))
+                mesh.submeshes.append(DffSubmesh(len(mesh.submeshes), [t + base for t in sub.triangles], sub.texture or '', sub.txd or ''))
     return mesh

@@ -335,6 +335,15 @@ public class Binary_Txd : IHaveMetaInfo, ITextureSelect {
     public int MaxId => Faces.Count;
     public void Select(int id) { if ((uint)id < (uint)Faces.Count) Index = id; }
 
+    /// <summary>The face whose name matches, ignoring case. An empty name misses.</summary>
+    public bool TryFace(string name, out int index) {
+        index = -1;
+        if (string.IsNullOrEmpty(name)) return false;
+        for (var i = 0; i < Faces.Count; i++)
+            if (string.Equals(Faces[i].Name, name, StringComparison.OrdinalIgnoreCase)) { index = i; return true; }
+        return false;
+    }
+
     Binary_Txd(List<Face> faces) {
         Faces = faces;
         SelectNames = faces.ConvertAll(f => f.Name);
@@ -516,12 +525,15 @@ public class Binary_Dff : IHaveMetaInfo {
     public Frame[] Frames = [];
     public Geom[] Geoms = [];
     public Atomic[] Atomics = [];
+    public string BinPath = "";
 
     public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
         var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
         var data = r.ReadBytes(n);
         if (data.Length != n) throw new FormatException("Binary_Dff: truncated");
-        return Task.FromResult<object>(Read(data));
+        var dff = Read(data);
+        dff.BinPath = f?.Path ?? "";
+        return Task.FromResult<object>(dff);
     }
 
     public static Binary_Dff Read(byte[] data) {

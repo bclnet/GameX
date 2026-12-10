@@ -16,6 +16,7 @@ use gamex::meta::{IHaveMetaInfo, Tag};
 use crate::formats::renderware::binary::{Binary_Dff, Binary_Ipl};
 
 use super::dff_object_builder::{mulDir, mulPoint, toGeometry, DffMesh, DffSubmesh, Frame};
+use super::txd_lookup::{self, forModel, stamp};
 
 /// C# `InstanceFrame`. Right, up, and at are the scaled quaternion axes. w is the real part.
 pub fn instanceFrame(q: Vec4, scale: Vec3, pos: Vec3) -> Frame {
@@ -41,18 +42,21 @@ pub fn load(source: &dyn Archive, ipl: &Binary_Ipl) -> DffMesh {
         if inst.Model.is_empty() { continue; }
         if seen.insert(inst.Model.to_lowercase()) { names.push(inst.Model.clone()); }
     }
+    let map = txd_lookup::models(source);
     let mut loaded: HashMap<String, Option<DffMesh>> = HashMap::new();
-    for name in &names { loaded.insert(name.to_lowercase(), model(source, name)); }
+    for name in &names { loaded.insert(name.to_lowercase(), model(source, name, &map)); }
     place(ipl, |n| loaded.get(&n.to_lowercase()).and_then(|m| m.clone()))
 }
 
-fn model(source: &dyn Archive, name: &str) -> Option<DffMesh> {
+fn model(source: &dyn Archive, name: &str, map: &HashMap<String, String>) -> Option<DffMesh> {
     let path = Tag::Str(format!("models/gta3.img:{name}.dff"));
     if !source.contains(&path).unwrap_or(false) { return None; }
     let Ok(asset) = getResult(source.getAsset(&path, &Tag::None, false)) else { return None };
     let Tag::Info(info) = asset else { return None };
     let dff = info.asAny().downcast_ref::<Binary_Dff>()?;
-    Some(toGeometry(dff))
+    let mut mesh = toGeometry(dff);
+    stamp(&mut mesh, &forModel(map, name));
+    Some(mesh)
 }
 
 /// C# `Place`. A missing model, or a model with no vertices, is skipped. The name match ignores case.
@@ -88,7 +92,7 @@ pub fn placeAll<'a>(ipls: impl IntoIterator<Item = &'a Binary_Ipl>, mut model: i
             }
             for sub in &src.Submeshes {
                 let tris = sub.Triangles.iter().map(|t| t + baseV).collect();
-                subs.push(DffSubmesh { MatId: subs.len() as i32, Triangles: tris, Texture: sub.Texture.clone() });
+                subs.push(DffSubmesh { MatId: subs.len() as i32, Triangles: tris, Texture: sub.Texture.clone(), Txd: sub.Txd.clone() });
             }
         }
     }
@@ -134,7 +138,7 @@ mod tests {
             Vertices: vec![Vec3::X],
             Normals: vec![Vec3::Z],
             UVs: vec![Vec2::ZERO],
-            Submeshes: vec![DffSubmesh { MatId: 0, Triangles: vec![0], Texture: "t".into() }],
+            Submeshes: vec![DffSubmesh { MatId: 0, Triangles: vec![0], Texture: "t".into(), Txd: "tx".into() }],
         };
         let mesh = place(&ipl, |_| Some(src.clone()));
         assert!(near(mesh.Vertices[0], 12.0, 20.0, 30.0));
@@ -159,7 +163,7 @@ mod tests {
             Vertices: vec![Vec3::X],
             Normals: vec![Vec3::Z],
             UVs: vec![Vec2::ZERO],
-            Submeshes: vec![DffSubmesh { MatId: 0, Triangles: vec![0], Texture: "t".into() }],
+            Submeshes: vec![DffSubmesh { MatId: 0, Triangles: vec![0], Texture: "t".into(), Txd: "tx".into() }],
         };
         let mesh = placeAll([&a, &b], |_| { calls += 1; Some(src.clone()) });
         assert_eq!(calls, 1);

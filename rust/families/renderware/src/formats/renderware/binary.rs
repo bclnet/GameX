@@ -436,6 +436,12 @@ impl Binary_Txd {
         Ok(Self { faces, selectNames, index: Mutex::new(0), me: Weak::new() })
     }
 
+    /// The face whose name matches, ignoring case. An empty name misses.
+    pub fn tryFace(&self, name: &str) -> Option<usize> {
+        if name.is_empty() { return None; }
+        self.faces.iter().position(|face| face.name.eq_ignore_ascii_case(name))
+    }
+
     pub fn create<T>(&self, _platform: &str, func: impl FnOnce(Box<dyn Any>) -> T) -> io::Result<T> {
         let face = &self.faces[*self.index.lock().unwrap()];
         let packed = TextureAsBytes { bytes: face.bytes.clone(), format: Arc::new(face.format) as AnyArc, spans: vec![0..face.bytes.len()] };
@@ -620,6 +626,7 @@ pub struct Binary_Dff {
     pub Frames: Vec<DffFrame>,
     pub Geoms: Vec<DffGeom>,
     pub Atomics: Vec<DffAtomic>,
+    pub BinPath: String,
 }
 
 #[derive(Clone, Debug)]
@@ -658,11 +665,13 @@ pub struct DffAtomic {
 }
 
 impl Binary_Dff {
-    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+    pub fn factory<'a>(r: &'a mut Stream, f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
         Box::pin(async move {
             let mut data = Vec::new();
             r.read_to_end(&mut data)?;
-            Ok(Tag::Info(Arc::new(Self::read(&data)?)))
+            let mut dff = Self::read(&data)?;
+            dff.BinPath = f.path.clone();
+            Ok(Tag::Info(Arc::new(dff)))
         })
     }
 
@@ -680,7 +689,7 @@ impl Binary_Dff {
             else if child == 26 { geoms.extend(dffReadGeomList(data, childBody, childEnd)?); }
             else if child == 20 { atomics.push(dffReadAtomic(data, childBody, childEnd)?); }
         }
-        Ok(Self { Version: dffVersion(lib), Frames: frames, Geoms: geoms, Atomics: atomics })
+        Ok(Self { Version: dffVersion(lib), Frames: frames, Geoms: geoms, Atomics: atomics, BinPath: String::new() })
     }
 }
 

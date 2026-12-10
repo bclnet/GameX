@@ -1011,7 +1011,7 @@ match __current__:
         option = GlobalOption(
             Engine = "GL",
             ForceOpen = True,
-            ForcePath = "sample:*",
+            ForcePath = "sample:0",
             Family = "TakeTwo",
 
             # TakeTwo+Firaxis

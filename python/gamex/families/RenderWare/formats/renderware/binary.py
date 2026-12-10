@@ -325,6 +325,13 @@ class Binary_Txd(ITextureSelect, IHaveMetaInfo):
     def select(self, id: int) -> None:
         if 0 <= id < len(self.faces): self.index = id
 
+    def tryFace(self, name: str) -> int:
+        if not name: return -1
+        key = name.lower()
+        for i, face in enumerate(self.faces):
+            if face.name.lower() == key: return i
+        return -1
+
     def create(self, platform: str, func):
         face = self.faces[self.index]
         return func(TextureAsBytes(face.bytes, face.format, [range(len(face.bytes))]))
@@ -521,13 +528,16 @@ class Binary_Dff(IHaveMetaInfo):
         self.frames = []
         self.geoms = []
         self.atomics = []
+        self.binPath = ''
 
     @staticmethod
     async def factory(r: BinaryReader, f: FileSource, s: Archive):
         n = r.length - r.tell()
         data = bytes(r.readBytes(n))
         if len(data) != n: raise Exception('Binary_Dff: truncated')
-        return Binary_Dff.read(data)
+        dff = Binary_Dff.read(data)
+        dff.binPath = f.path if f is not None and f.path else ''
+        return dff
 
     @staticmethod
     def read(data: bytes) -> 'Binary_Dff':

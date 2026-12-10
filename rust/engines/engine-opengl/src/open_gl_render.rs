@@ -22,7 +22,8 @@ use std::sync::{Arc, Once};
 use gamex::meta::Tag;
 use gamex_arkane::formats::danae::binary::{Binary_Ftl, Binary_Fts};
 use gamex_beamdog::formats::binary::Binary_Mod;
-use gamex_renderware::formats::renderware::binary::Binary_Dff;
+use gamex_crystal::formats::binary::Binary_Srm;
+use gamex_renderware::formats::renderware::binary::{Binary_Dff, Binary_Ipl};
 use gamex_zenimax_idtech::formats::idtech::binary::Binary_BspX;
 use gamex_bioware::formats::wed::binary::Binary_Wed;
 use openx_engine_opengl::gfx::open_gl::{setObjectDraw, OpenGLX};
@@ -43,7 +44,9 @@ impl OpenGLRenderer {
             OpenGLX::BuildersByType().lock().unwrap().insert(TypeId::of::<Binary_BspX>(), crate::open_gl_arkane::open_gl_bsp_object_builder::buildObject);
             OpenGLX::BuildersByType().lock().unwrap().insert(TypeId::of::<Binary_Wed>(), crate::open_gl_bioware::open_gl_wed_object_builder::buildObject);
             OpenGLX::BuildersByType().lock().unwrap().insert(TypeId::of::<Binary_Mod>(), crate::open_gl_beamdog::open_gl_mod_object_builder::buildObject);
+            OpenGLX::BuildersByType().lock().unwrap().insert(TypeId::of::<Binary_Srm>(), crate::open_gl_crystal::open_gl_srm_object_builder::buildObject);
             OpenGLX::BuildersByType().lock().unwrap().insert(TypeId::of::<Binary_Dff>(), crate::open_gl_renderware::open_gl_dff_object_builder::buildObject);
+            OpenGLX::BuildersByType().lock().unwrap().insert(TypeId::of::<Binary_Ipl>(), crate::open_gl_renderware::open_gl_ipl_object_builder::buildObject);
             setObjectDraw(drawBuilt);
         });
     }
@@ -94,6 +97,9 @@ fn drawBuilt(obj: &(dyn std::any::Any + Send + Sync)) {
         let (positions, indices) = pack(&o.Data.Vertices, o.Data.Submeshes.iter().map(|s| s.Triangles.as_slice()));
         drawPositions(key, &positions, &indices);
     } else if let Some(o) = obj.downcast_ref::<crate::open_gl_beamdog::OpenGLModObject>() {
+        let (positions, indices) = pack(&o.Data.Vertices, o.Data.Submeshes.iter().map(|s| s.Triangles.as_slice()));
+        drawPositions(key, &positions, &indices);
+    } else if let Some(o) = obj.downcast_ref::<crate::open_gl_crystal::OpenGLSrmObject>() {
         let (positions, indices) = pack(&o.Data.Vertices, o.Data.Submeshes.iter().map(|s| s.Triangles.as_slice()));
         drawPositions(key, &positions, &indices);
     } else if let Some(o) = obj.downcast_ref::<crate::open_gl_renderware::OpenGLDffObject>() {

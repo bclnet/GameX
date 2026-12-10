@@ -8,6 +8,7 @@ from PyQt6 import QtCore, QtMultimedia
 from openx.core import ISource
 from gamex.core.meta import MetaItem, MetaContent, MetaInfo
 from .AppHexWidget import AppHexWidget
+from .VideoRenderer import VideoRenderer
 from .AppGfxWidget import AppEginXWidget, AppOpenGLWidget, AppPanda3dWidget, AppPyEngine3dWidget, AppPygameWidget, AppVulkanWidget, AppMirageWidget, AppGodotWidget, AppRaylibWidget, AppBgfxWidget, AppWgpuWidget, AppDiligentWidget
 
 # AppTextWidget
@@ -82,6 +83,7 @@ class FileContent(QTabWidget):
                 'TText' if tab.type == 'Text' else \
                 'TDataGrid' if tab.type == 'DataGrid' else \
                 'TAudioPlayer' if tab.type == 'AudioPlayer' else \
+                'TVideo' if tab.type == 'Video' else \
                 'TViewGfx' if tab.type == 'TestTri' else \
                 'TViewGfx' if tab.type == 'Material' else \
                 'TViewGfx' if tab.type == 'Particle' else \
@@ -97,6 +99,7 @@ class FileContent(QTabWidget):
                 AppTextWidget(self, tab) if key == 'TText' else \
                 AppTextWidget(self, tab) if key == 'TDataGrid' else \
                 AppTextWidget(self, tab) if key == 'TAudioPlayer' else \
+                VideoRenderer(self, tab) if key == 'TVideo' else \
                 (self.gfxWidget(self, tab) if self.gfxWidget else AppTextWidget(self, tab)) if key == 'TViewGfx' else \
                 AppNullWidget(self, tab) if key == 'TNull' else \
                 None

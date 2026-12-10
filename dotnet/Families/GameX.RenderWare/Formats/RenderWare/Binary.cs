@@ -1,6 +1,7 @@
 ﻿using OpenX.Gfx;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Numerics;
 using System.Text;
@@ -97,6 +98,190 @@ public class Binary_RenderWare : ArcBinary<Binary_RenderWare> {
     }
 
     static string DirOf(string path) => string.IsNullOrEmpty(path) ? null : Path.ChangeExtension(path, ".dir");
+}
+
+#endregion
+
+// Vice City sound bank. sfx.SDT is 20-byte records and the PCM is the sibling .RAW.
+// A record is offset, size, sample rate, loop start, and loop end. Loop end 0xFFFFFFFF is no loop.
+// A loop end past the sample is stored. Each sound is named 0000.wav and returned as 16-bit mono PCM.
+
+#region Binary_Sdt
+
+/// <summary>
+/// Binary_Sdt
+/// </summary>
+public class Binary_Sdt : ArcBinary<Binary_Sdt> {
+    public override Task Read(BinaryArchive source, BinaryReader r, object tag) {
+        var stream = r.BaseStream;
+        if (stream.Position != 0) stream.Position = 0;
+        var length = stream.Length;
+        if (length <= 0 || length > int.MaxValue || length % 20 != 0) throw new FormatException("Binary_Sdt: truncated");
+        var data = r.ReadBytes((int)length);
+        if (data.Length != length) throw new FormatException("Binary_Sdt: truncated");
+        source.Files = Files(data, RawLength(source));
+        return Task.CompletedTask;
+    }
+
+    public override Task<Stream> ReadData(BinaryArchive source, BinaryReader r, FileSource file, object option = default) {
+        var tagBytes = file.Tag as byte[];
+        if (tagBytes == null || tagBytes.Length < 12) throw new FormatException("Binary_Sdt: truncated");
+        var rate = U32(tagBytes, 0);
+        var size = file.PackedSize;
+        if (file.Offset < 0 || size <= 0 || size > int.MaxValue) throw new FormatException("Binary_Sdt: truncated");
+        using var raw = OpenRaw(source);
+        if (file.Offset > raw.Length || size > raw.Length - file.Offset) throw new FormatException("Binary_Sdt: truncated");
+        raw.Position = file.Offset;
+        var pcm = new byte[(int)size];
+        var got = 0;
+        while (got < pcm.Length) {
+            var n = raw.Read(pcm, got, pcm.Length - got);
+            if (n == 0) throw new FormatException("Binary_Sdt: truncated");
+            got += n;
+        }
+        return Task.FromResult<Stream>(new MemoryStream(Wav(pcm, rate)));
+    }
+
+    public static List<FileSource> Files(byte[] sdt, long rawLength) {
+        if (sdt == null || sdt.Length == 0 || sdt.Length % 20 != 0 || sdt.Length / 20 > int.MaxValue) throw new FormatException("Binary_Sdt: truncated");
+        var count = sdt.Length / 20;
+        var files = new List<FileSource>(count);
+        for (var i = 0; i < count; i++) {
+            var o = i * 20;
+            var offset = U32(sdt, o);
+            var size = U32(sdt, o + 4);
+            var rate = U32(sdt, o + 8);
+            var loopStart = U32(sdt, o + 12);
+            var loopEnd = U32(sdt, o + 16);
+            if (size == 0 || (size & 1) != 0 || rate == 0 || size > int.MaxValue) throw new FormatException("Binary_Sdt: truncated");
+            if (rawLength < 0 || offset > rawLength || size > rawLength - offset) throw new FormatException("Binary_Sdt: truncated");
+            files.Add(new FileSource {
+                Id = i,
+                Path = i.ToString("D4", CultureInfo.InvariantCulture) + ".wav",
+                Offset = offset,
+                FileSize = 44L + size,
+                PackedSize = size,
+                Tag = TagOf(rate, loopStart, loopEnd),
+            });
+        }
+        return files;
+    }
+
+    public static byte[] Wav(byte[] pcm, uint rate) {
+        if (pcm == null || rate == 0 || rate > 0x7FFFFFFFu || pcm.Length > int.MaxValue - 44) throw new FormatException("Binary_Sdt: truncated");
+        var wav = new byte[44 + pcm.Length];
+        Put(wav, 0, (byte)'R', (byte)'I', (byte)'F', (byte)'F');
+        PutU32(wav, 4, (uint)(36 + pcm.Length));
+        Put(wav, 8, (byte)'W', (byte)'A', (byte)'V', (byte)'E');
+        Put(wav, 12, (byte)'f', (byte)'m', (byte)'t', (byte)' ');
+        PutU32(wav, 16, 16);
+        PutU16(wav, 20, 1);
+        PutU16(wav, 22, 1);
+        PutU32(wav, 24, rate);
+        PutU32(wav, 28, rate * 2);
+        PutU16(wav, 32, 2);
+        PutU16(wav, 34, 16);
+        Put(wav, 36, (byte)'d', (byte)'a', (byte)'t', (byte)'a');
+        PutU32(wav, 40, (uint)pcm.Length);
+        Buffer.BlockCopy(pcm, 0, wav, 44, pcm.Length);
+        return wav;
+    }
+
+    static long RawLength(BinaryArchive source) {
+        using var raw = OpenRaw(source);
+        return raw.Length;
+    }
+
+    static Stream OpenRaw(BinaryArchive source) {
+        var path = RawOf(source.BinPath);
+        if (string.IsNullOrEmpty(path)) throw new FormatException("Binary_Sdt: truncated");
+        if (File.Exists(path)) return File.OpenRead(path);
+        if (source.Vfx != null && source.Vfx.FileExists(path)) {
+            var opened = source.Vfx.Open(path);
+            if (opened != null) return opened;
+        }
+        throw new FormatException("Binary_Sdt: truncated");
+    }
+
+    static string RawOf(string path) => string.IsNullOrEmpty(path) ? null : Path.ChangeExtension(path, ".RAW");
+
+    static uint U32(byte[] b, int i) => (uint)b[i] | ((uint)b[i + 1] << 8) | ((uint)b[i + 2] << 16) | ((uint)b[i + 3] << 24);
+
+    static byte[] TagOf(uint rate, uint loopStart, uint loopEnd) {
+        var tag = new byte[12];
+        PutU32(tag, 0, rate);
+        PutU32(tag, 4, loopStart);
+        PutU32(tag, 8, loopEnd);
+        return tag;
+    }
+
+    static void Put(byte[] b, int i, byte a, byte c, byte d, byte e) { b[i] = a; b[i + 1] = c; b[i + 2] = d; b[i + 3] = e; }
+    static void PutU16(byte[] b, int i, ushort v) { b[i] = (byte)v; b[i + 1] = (byte)(v >> 8); }
+    static void PutU32(byte[] b, int i, uint v) { b[i] = (byte)v; b[i + 1] = (byte)(v >> 8); b[i + 2] = (byte)(v >> 16); b[i + 3] = (byte)(v >> 24); }
+}
+
+#endregion
+
+// Vice City radio. Each byte is XOR 0x22. The result is an MP3. A short file is truncated.
+// A header that is not an MPEG frame is bad magic. KCHAT and VCPR keep a 128-byte ID3v1 tag.
+
+#region Binary_Adf
+
+/// <summary>
+/// Binary_Adf
+/// </summary>
+public class Binary_Adf : IHaveMetaInfo {
+    public byte[] Data = [];
+    public int Version, Layer, BitRate, SampleRate, Channels;
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Adf: truncated");
+        return Task.FromResult<object>(Read(data));
+    }
+
+    public static Binary_Adf Read(byte[] data) {
+        if (data == null || data.Length < 4) throw new FormatException("Binary_Adf: truncated");
+        for (var i = 0; i < data.Length; i++) data[i] ^= 0x22;
+        var adf = Header(data);
+        adf.Data = data;
+        return adf;
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) => [
+        new(null, new MetaContent { Type = "AudioPlayer", Name = Path.GetFileName(file.Path), Value = new MemoryStream(Data), Tag = ".mp3" }),
+        new("Mpeg", items: [
+            new($"Version: {Version.ToString(CultureInfo.InvariantCulture)}"),
+            new($"Layer: {Layer.ToString(CultureInfo.InvariantCulture)}"),
+            new($"BitRate: {BitRate.ToString(CultureInfo.InvariantCulture)}"),
+            new($"SampleRate: {SampleRate.ToString(CultureInfo.InvariantCulture)}"),
+            new($"Channels: {Channels.ToString(CultureInfo.InvariantCulture)}"),
+        ]),
+    ];
+
+    static readonly int[] Rate1L1 = [0, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448, 0];
+    static readonly int[] Rate1L2 = [0, 32, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 0];
+    static readonly int[] Rate1L3 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0];
+    static readonly int[] Rate2L1 = [0, 32, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176, 192, 224, 256, 0];
+    static readonly int[] Rate2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0];
+    static readonly int[] Sr1 = [44100, 48000, 32000];
+    static readonly int[] Sr2 = [22050, 24000, 16000];
+    static readonly int[] Sr25 = [11025, 12000, 8000];
+
+    static Binary_Adf Header(byte[] data) {
+        var verBits = (data[1] >> 3) & 3;
+        var layerBits = (data[1] >> 1) & 3;
+        if (data[0] != 0xFF || (data[1] & 0xE0) != 0xE0 || verBits == 1 || layerBits == 0) throw new FormatException("Binary_Adf: bad magic");
+        var version = verBits == 3 ? 1 : verBits == 2 ? 2 : 25;
+        var layer = layerBits == 3 ? 1 : layerBits == 2 ? 2 : 3;
+        var index = (data[2] >> 4) & 15;
+        var sr = (data[2] >> 2) & 3;
+        if (index == 0 || index == 15 || sr == 3) throw new FormatException("Binary_Adf: bad magic");
+        var table = version == 1 ? layer == 1 ? Rate1L1 : layer == 2 ? Rate1L2 : Rate1L3 : layer == 1 ? Rate2L1 : Rate2;
+        var rates = version == 1 ? Sr1 : version == 2 ? Sr2 : Sr25;
+        return new Binary_Adf { Version = version, Layer = layer, BitRate = table[index], SampleRate = rates[sr], Channels = ((data[3] >> 6) & 3) == 3 ? 1 : 2 };
+    }
 }
 
 #endregion
@@ -745,6 +930,772 @@ public class Binary_Col : IHaveMetaInfo {
         return Encoding.ASCII.GetString(data, at, end - at);
     }
     static bool NameByte(byte c) => c is (>= (byte)'0' and <= (byte)'9') or (>= (byte)'A' and <= (byte)'Z') or (>= (byte)'a' and <= (byte)'z') or (byte)'_';
+}
+
+#endregion
+
+// ANPK is version 1. A NAME chunk is padded to 4 bytes. Each keyframe ends with its time.
+// KR00 is rotation, KRT0 adds position, and KRTS adds scale. ANP3 is rejected.
+
+#region Binary_Ifp
+
+/// <summary>
+/// Binary_Ifp
+/// </summary>
+public class Binary_Ifp : IHaveMetaInfo {
+    public string Name = "";
+    public Anim[] Anims = [];
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Ifp: truncated");
+        return Task.FromResult<object>(Read(data));
+    }
+
+    public static Binary_Ifp Read(byte[] data) {
+        if (data == null || data.Length < 8) throw new FormatException("Binary_Ifp: truncated");
+        var magic = Encoding.ASCII.GetString(data, 0, 4);
+        if (magic == "ANP3") throw new FormatException("Binary_Ifp: version");
+        if (magic != "ANPK") throw new FormatException("Binary_Ifp: bad magic");
+        var size = U32(data, 4);
+        if (size > int.MaxValue - 8 || 8 + size != (uint)data.Length) throw new FormatException("Binary_Ifp: truncated");
+        var o = 8;
+        var info = Chunk(data, ref o, data.Length, "INFO");
+        if (info.Length < 4) throw new FormatException("Binary_Ifp: truncated");
+        var count = (int)U32(info, 0);
+        if (count < 0) throw new FormatException("Binary_Ifp: truncated");
+        var anims = new Anim[count];
+        for (var i = 0; i < count; i++) {
+            var named = Chunk(data, ref o, data.Length, "NAME");
+            anims[i] = ReadAnim(Chunk(data, ref o, data.Length, "DGAN"), CString(named, 0));
+        }
+        if (o != data.Length) throw new FormatException("Binary_Ifp: truncated");
+        return new Binary_Ifp { Name = CString(info, 4), Anims = anims };
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
+        var bones = 0; var frames = 0;
+        foreach (var anim in Anims) {
+            bones += anim.Bones.Length;
+            foreach (var bone in anim.Bones) frames += bone.Frames.Length;
+        }
+        return [
+            new("Animation", items: [
+                new($"Name: {Name}"),
+                new($"Anims: {Anims.Length}"),
+                new($"Bones: {bones}"),
+                new($"Frames: {frames}"),
+            ]),
+        ];
+    }
+
+    static Anim ReadAnim(byte[] data, string name) {
+        var o = 0;
+        var info = Chunk(data, ref o, data.Length, "INFO");
+        if (info.Length < 8) throw new FormatException("Binary_Ifp: truncated");
+        var bones = (int)U32(info, 0);
+        if (bones < 0) throw new FormatException("Binary_Ifp: truncated");
+        var list = new Bone[bones];
+        for (var i = 0; i < bones; i++) list[i] = ReadBone(Chunk(data, ref o, data.Length, "CPAN"));
+        if (o != data.Length) throw new FormatException("Binary_Ifp: truncated");
+        return new Anim { Name = name, Unknown = (int)U32(info, 4), Bones = list };
+    }
+
+    static Bone ReadBone(byte[] data) {
+        var o = 0;
+        var anim = Chunk(data, ref o, data.Length, "ANIM");
+        if (anim.Length < 44) throw new FormatException("Binary_Ifp: truncated");
+        var (kind, raw) = Take(data, ref o, data.Length);
+        var stride = kind == "KR00" ? 20 : kind == "KRT0" ? 32 : kind == "KRTS" ? 44 : 0;
+        var frames = (int)U32(anim, 28);
+        if (stride == 0 || frames < 0 || (long)frames * stride != raw.Length || o != data.Length) throw new FormatException("Binary_Ifp: frame");
+        var list = new Frame[frames];
+        for (var i = 0; i < frames; i++) {
+            var at = i * stride;
+            list[i] = new Frame {
+                Rot = new Vector4(F32(raw, at), F32(raw, at + 4), F32(raw, at + 8), F32(raw, at + 12)),
+                Pos = stride >= 32 ? V3(raw, at + 16) : default,
+                Scale = stride >= 44 ? V3(raw, at + 28) : Vector3.One,
+                Time = F32(raw, at + stride - 4),
+            };
+        }
+        return new Bone { Name = CString(anim, 0), Frames = list, Unknown = (int)U32(anim, 32), Next = (int)U32(anim, 36), Prev = (int)U32(anim, 40), Kind = kind };
+    }
+
+    public sealed class Anim {
+        public string Name = "";
+        public int Unknown;
+        public Bone[] Bones = [];
+    }
+
+    public sealed class Bone {
+        public string Name = "";
+        public int Unknown, Next, Prev;
+        public string Kind = "";
+        public Frame[] Frames = [];
+    }
+
+    public sealed class Frame {
+        public Vector4 Rot;
+        public Vector3 Pos, Scale;
+        public float Time;
+    }
+
+    static byte[] Chunk(byte[] data, ref int o, int end, string expect) {
+        var (id, payload) = Take(data, ref o, end);
+        if (id != expect) throw new FormatException("Binary_Ifp: bad magic");
+        return payload;
+    }
+
+    static (string Id, byte[] Payload) Take(byte[] data, ref int o, int end) {
+        if (o < 0 || end - o < 8 || data.Length - o < 8) throw new FormatException("Binary_Ifp: truncated");
+        var id = Encoding.ASCII.GetString(data, o, 4);
+        var size = U32(data, o + 4);
+        if ((long)o + 8 + size > end) throw new FormatException("Binary_Ifp: truncated");
+        var payload = new byte[size];
+        Buffer.BlockCopy(data, o + 8, payload, 0, (int)size);
+        o += 8 + (int)size;
+        if ((o & 3) != 0) {
+            var aligned = (o + 3) & ~3;
+            if (aligned > end) { if (o != end) throw new FormatException("Binary_Ifp: truncated"); }
+            else o = aligned;
+        }
+        return (id, payload);
+    }
+
+    static uint U32(byte[] data, int at) {
+        if (at < 0 || data.Length - at < 4) throw new FormatException("Binary_Ifp: truncated");
+        return (uint)data[at] | ((uint)data[at + 1] << 8) | ((uint)data[at + 2] << 16) | ((uint)data[at + 3] << 24);
+    }
+    static float F32(byte[] data, int at) => BitConverter.Int32BitsToSingle((int)U32(data, at));
+    static Vector3 V3(byte[] data, int at) => new(F32(data, at), F32(data, at + 4), F32(data, at + 8));
+    static string CString(byte[] data, int at) {
+        var end = at;
+        while (end < data.Length && data[end] != 0) end++;
+        return Encoding.ASCII.GetString(data, at, end - at);
+    }
+}
+
+#endregion
+
+// A TABL file is Vice City. MAIN points at TKEY. Every other table is an 8-byte name, then TKEY. Strings are UTF-16.
+
+#region Binary_Gxt
+
+/// <summary>
+/// Binary_Gxt
+/// </summary>
+public class Binary_Gxt : IHaveMetaInfo {
+    public Table[] Tables = [];
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Gxt: truncated");
+        return Task.FromResult<object>(Read(data));
+    }
+
+    public static Binary_Gxt Read(byte[] data) {
+        if (data == null || data.Length < 8 || Encoding.ASCII.GetString(data, 0, 4) != "TABL") throw new FormatException("Binary_Gxt: bad magic");
+        var size = U32(data, 4);
+        if (size % 12 != 0 || 8L + size > data.Length) throw new FormatException("Binary_Gxt: truncated");
+        var count = (int)(size / 12);
+        var tables = new Table[count];
+        for (var i = 0; i < count; i++) {
+            var at = 8 + i * 12;
+            var name = Name8(data, at);
+            var offset = (int)U32(data, at + 8);
+            if (offset < 0 || offset > data.Length) throw new FormatException("Binary_Gxt: truncated");
+            var pos = offset;
+            if (name != "MAIN") {
+                if (pos > data.Length - 8 || Name8(data, pos) != name) throw new FormatException("Binary_Gxt: table");
+                pos += 8;
+            }
+            if (pos > data.Length - 8 || Encoding.ASCII.GetString(data, pos, 4) != "TKEY") throw new FormatException("Binary_Gxt: bad magic");
+            var keySize = U32(data, pos + 4);
+            if (keySize % 12 != 0 || (long)pos + 8 + keySize > data.Length) throw new FormatException("Binary_Gxt: truncated");
+            var keys = (int)(keySize / 12);
+            var entries = new Entry[keys];
+            for (var k = 0; k < keys; k++) {
+                var row = pos + 8 + k * 12;
+                entries[k] = new Entry { Key = Name8(data, row + 4), Offset = (int)U32(data, row) };
+            }
+            var dataAt = pos + 8 + (int)keySize;
+            if (dataAt > data.Length - 8 || Encoding.ASCII.GetString(data, dataAt, 4) != "TDAT") throw new FormatException("Binary_Gxt: bad magic");
+            var dataSize = (int)U32(data, dataAt + 4);
+            var textAt = dataAt + 8;
+            if (dataSize < 0 || (long)textAt + dataSize > data.Length) throw new FormatException("Binary_Gxt: truncated");
+            foreach (var entry in entries) entry.Text = Utf16(data, textAt, textAt + dataSize, entry.Offset);
+            var end = textAt + dataSize;
+            if (i + 1 < count) {
+                var next = (int)U32(data, 8 + (i + 1) * 12 + 8);
+                if (next < end || next - end > 3) throw new FormatException("Binary_Gxt: truncated");
+            } else if (end != data.Length) throw new FormatException("Binary_Gxt: truncated");
+            tables[i] = new Table { Name = name, Entries = entries };
+        }
+        return new Binary_Gxt { Tables = tables };
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
+        var entries = 0;
+        foreach (var table in Tables) entries += table.Entries.Length;
+        return [
+            new("Text", items: [
+                new($"Tables: {Tables.Length}"),
+                new($"Entries: {entries}"),
+            ]),
+        ];
+    }
+
+    public sealed class Table {
+        public string Name = "";
+        public Entry[] Entries = [];
+    }
+
+    public sealed class Entry {
+        public string Key = "";
+        public string Text = "";
+        public int Offset;
+    }
+
+    static string Utf16(byte[] data, int start, int end, int offset) {
+        var o = start + offset;
+        if (offset < 0 || o > end) throw new FormatException("Binary_Gxt: truncated");
+        var chars = new char[end - o];
+        var n = 0;
+        while (o + 1 < end) {
+            var c = (char)(data[o] | (data[o + 1] << 8));
+            o += 2;
+            if (c == '\0') return new string(chars, 0, n);
+            chars[n++] = c;
+        }
+        throw new FormatException("Binary_Gxt: truncated");
+    }
+
+    static string Name8(byte[] data, int at) {
+        var n = 0;
+        while (n < 8 && data[at + n] != 0) n++;
+        return Encoding.ASCII.GetString(data, at, n);
+    }
+
+    static uint U32(byte[] data, int at) {
+        if (at < 0 || data.Length - at < 4) throw new FormatException("Binary_Gxt: truncated");
+        return (uint)data[at] | ((uint)data[at + 1] << 8) | ((uint)data[at + 2] << 16) | ((uint)data[at + 3] << 24);
+    }
+}
+
+#endregion
+
+// IDE and IPL are the text sections of a level. A line that starts a block is the section name, and end closes it.
+
+#region Binary_Ide
+
+/// <summary>
+/// Binary_Ide
+/// </summary>
+public class Binary_Ide : IHaveMetaInfo {
+    public Section[] Sections = [];
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Ide: truncated");
+        return Task.FromResult<object>(Read(data));
+    }
+
+    public static Binary_Ide Read(byte[] data) => new() { Sections = SectionsOf(data, "Binary_Ide: truncated") };
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
+        var items = new List<MetaInfo>();
+        foreach (var section in Sections) items.Add(new($"{section.Name}: {section.Rows.Length}"));
+        return [new("Definitions", items: items)];
+    }
+
+    public sealed class Section {
+        public string Name = "";
+        public string[][] Rows = [];
+    }
+
+    internal static Section[] SectionsOf(byte[] data, string error) {
+        if (data == null) throw new FormatException(error);
+        var chars = new char[data.Length];
+        for (var i = 0; i < data.Length; i++) chars[i] = (char)data[i];
+        var list = new List<Section>();
+        Section cur = null;
+        var rows = new List<string[]>();
+        foreach (var raw in new string(chars).Split('\n')) {
+            var line = raw.Trim();
+            if (line.Length == 0 || line[0] == '#') continue;
+            if (cur == null) { cur = new Section { Name = line }; rows.Clear(); }
+            else if (line.Equals("end", StringComparison.OrdinalIgnoreCase)) {
+                cur.Rows = rows.ToArray();
+                list.Add(cur);
+                cur = null;
+                rows = new List<string[]>();
+            } else {
+                var parts = line.Split(',');
+                for (var i = 0; i < parts.Length; i++) parts[i] = parts[i].Trim();
+                rows.Add(parts);
+            }
+        }
+        if (cur != null) throw new FormatException(error);
+        return list.ToArray();
+    }
+}
+
+#endregion
+
+#region Binary_Ipl
+
+/// <summary>
+/// Binary_Ipl
+/// </summary>
+public class Binary_Ipl : IHaveMetaInfo {
+    public Binary_Ide.Section[] Sections = [];
+    public Inst[] Instances = [];
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Ipl: truncated");
+        return Task.FromResult<object>(Read(data));
+    }
+
+    public static Binary_Ipl Read(byte[] data) {
+        var sections = Binary_Ide.SectionsOf(data, "Binary_Ipl: truncated");
+        var insts = new List<Inst>();
+        foreach (var section in sections) {
+            if (!section.Name.Equals("inst", StringComparison.OrdinalIgnoreCase)) continue;
+            foreach (var row in section.Rows)
+                if (TryInst(row, out var inst)) insts.Add(inst);
+        }
+        return new Binary_Ipl { Sections = sections, Instances = insts.ToArray() };
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
+        var items = new List<MetaInfo> { new($"Instances: {Instances.Length}") };
+        foreach (var section in Sections) items.Add(new($"{section.Name}: {section.Rows.Length}"));
+        var name = file?.Path != null ? Path.GetFileName(file.Path) : "ipl";
+        return [
+            new(null, new MetaContent { Type = "Level", Name = name, Value = this }),
+            new("Level", items: items),
+        ];
+    }
+
+    public sealed class Inst {
+        public int Id, Interior;
+        public string Model = "";
+        public Vector3 Position, Scale;
+        public Vector4 Rotation;
+    }
+
+    static bool TryInst(string[] row, out Inst inst) {
+        inst = null;
+        if (row.Length < 13) return false;
+        if (!int.TryParse(row[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out var id)) return false;
+        if (!int.TryParse(row[2], NumberStyles.Integer, CultureInfo.InvariantCulture, out var interior)) return false;
+        if (!TryF(row[3], out var x) || !TryF(row[4], out var y) || !TryF(row[5], out var z)) return false;
+        if (!TryF(row[6], out var sx) || !TryF(row[7], out var sy) || !TryF(row[8], out var sz)) return false;
+        if (!TryF(row[9], out var rx) || !TryF(row[10], out var ry) || !TryF(row[11], out var rz) || !TryF(row[12], out var rw)) return false;
+        inst = new Inst { Id = id, Model = row[1], Interior = interior, Position = new Vector3(x, y, z), Scale = new Vector3(sx, sy, sz), Rotation = new Vector4(rx, ry, rz, rw) };
+        return true;
+    }
+
+    static bool TryF(string s, out float v) => float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out v);
+}
+
+#endregion
+
+#region Binary_Scm
+
+/// <summary>
+/// Binary_Scm
+/// </summary>
+public class Binary_Scm : IHaveMetaInfo {
+    public byte Game;
+    public int Globals;
+    public string[] Models = [];
+    public int Main, Largest, Exclusive;
+    public int[] Offsets = [];
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Scm: truncated");
+        return Task.FromResult<object>(Read(data));
+    }
+
+    public static Binary_Scm Read(byte[] data) {
+        if (data == null || data.Length < 8 || data[0] != 0x02 || data[1] != 0x00 || data[2] != 0x01) throw new FormatException("Binary_Scm: bad magic");
+        var target1 = (long)U32(data, 3);
+        if (target1 < 8 || target1 > data.Length) throw new FormatException("Binary_Scm: truncated");
+        var game = data[7];
+        var globals = (int)target1 - 8;
+        if (!IsGoto(data, target1)) throw new FormatException(target1 + 7 > data.Length ? "Binary_Scm: truncated" : "Binary_Scm: bad magic");
+        if (target1 > data.Length - 12) throw new FormatException("Binary_Scm: truncated");
+        var target2 = (long)U32(data, target1 + 3);
+        if (data[(int)target1 + 7] != 0) throw new FormatException("Binary_Scm: version");
+        var modelCount = U32(data, target1 + 8);
+        if (modelCount > (uint)int.MaxValue) throw new FormatException("Binary_Scm: truncated");
+        var namesAt = target1 + 12;
+        var namesEnd = namesAt + (long)modelCount * 24;
+        if (namesEnd > data.Length) throw new FormatException("Binary_Scm: truncated");
+        if (namesEnd != target2) throw new FormatException("Binary_Scm: version");
+        var models = new string[(int)modelCount];
+        for (var i = 0; i < models.Length; i++) models[i] = Name24(data, namesAt + (long)i * 24);
+        if (!IsGoto(data, target2)) throw new FormatException(target2 + 7 > data.Length ? "Binary_Scm: truncated" : "Binary_Scm: bad magic");
+        if (target2 > data.Length - 20) throw new FormatException("Binary_Scm: truncated");
+        var target3 = (long)U32(data, target2 + 3);
+        if (data[(int)target2 + 7] != 0) throw new FormatException("Binary_Scm: version");
+        var main = U32(data, target2 + 8);
+        var largest = U32(data, target2 + 12);
+        var missionCount = U16(data, target2 + 16);
+        var exclusive = U16(data, target2 + 18);
+        var tableEnd = target2 + 20 + (long)missionCount * 4;
+        if (tableEnd > data.Length) throw new FormatException("Binary_Scm: truncated");
+        if (tableEnd != target3) throw new FormatException("Binary_Scm: version");
+        if (main > (uint)int.MaxValue || largest > (uint)int.MaxValue || target3 + main > data.Length) throw new FormatException("Binary_Scm: truncated");
+        var offsets = new int[missionCount];
+        for (var i = 0; i < offsets.Length; i++) {
+            var off = U32(data, target2 + 20 + (long)i * 4);
+            if (off >= (uint)data.Length) throw new FormatException("Binary_Scm: truncated");
+            offsets[i] = (int)off;
+        }
+        return new Binary_Scm { Game = game, Globals = globals, Models = models, Main = (int)main, Largest = (int)largest, Exclusive = exclusive, Offsets = offsets };
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
+        var items = new List<MetaInfo> {
+            new($"Game: {GameText(Game)}"),
+            new($"Globals: {Globals}"),
+            new($"Models: {Models.Length}"),
+        };
+        foreach (var name in Models) if (name.Length != 0) { items.Add(new($"Model: {name}")); break; }
+        items.Add(new($"Missions: {Offsets.Length}"));
+        items.Add(new($"Exclusive: {Exclusive}"));
+        items.Add(new($"Main: {Main}"));
+        items.Add(new($"Largest: {Largest}"));
+        return [new("Script", items: items)];
+    }
+
+    static bool IsGoto(byte[] data, long at) {
+        if (at < 0 || at + 7 > data.Length) return false;
+        var i = (int)at;
+        return data[i] == 0x02 && data[i + 1] == 0x00 && data[i + 2] == 0x01;
+    }
+
+    static string Name24(byte[] data, long at) {
+        var i = (int)at;
+        var n = 0;
+        while (n < 24 && data[i + n] != 0) n++;
+        var chars = new char[n];
+        for (var c = 0; c < n; c++) chars[c] = (char)data[i + c];
+        return new string(chars);
+    }
+
+    static string GameText(byte b) => b >= 32 && b < 127 ? ((char)b).ToString() : b.ToString();
+
+    static uint U32(byte[] data, long at) {
+        if (at < 0 || at > data.Length - 4) throw new FormatException("Binary_Scm: truncated");
+        var i = (int)at;
+        return (uint)data[i] | ((uint)data[i + 1] << 8) | ((uint)data[i + 2] << 16) | ((uint)data[i + 3] << 24);
+    }
+
+    static ushort U16(byte[] data, long at) {
+        if (at < 0 || at > data.Length - 2) throw new FormatException("Binary_Scm: truncated");
+        var i = (int)at;
+        return (ushort)(data[i] | (data[i + 1] << 8));
+    }
+}
+
+#endregion
+
+// handling.cfg is space-separated text. A line whose first character is ; is a comment. ;the end stops the file.
+
+#region Binary_Handling
+
+/// <summary>
+/// Binary_Handling
+/// </summary>
+public class Binary_Handling : IHaveMetaInfo {
+    public Vehicle[] Vehicles = [];
+    public Boat[] Boats = [];
+    public Bike[] Bikes = [];
+    public Flying[] Aircraft = [];
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Handling: truncated");
+        return Task.FromResult<object>(Read(data));
+    }
+
+    public static Binary_Handling Read(byte[] data) {
+        if (data == null) throw new FormatException("Binary_Handling: truncated");
+        var vehicles = new List<Vehicle>();
+        var boats = new List<Boat>();
+        var bikes = new List<Bike>();
+        var aircraft = new List<Flying>();
+        var ended = false;
+        var chars = new char[data.Length];
+        for (var i = 0; i < data.Length; i++) chars[i] = (char)data[i];
+        foreach (var raw in new string(chars).Split('\n')) {
+            var line = raw.EndsWith('\r') ? raw[..^1] : raw;
+            if (line == ";the end") { ended = true; break; }
+            if (line.Length == 0 || line[0] == ';') continue;
+            var parts = line.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 0) continue;
+            var mark = parts[0];
+            if (mark == "%" || mark == "!" || mark == "$") {
+                if (mark == "%" && parts.Length == 16) boats.Add(BoatOf(parts));
+                else if (mark == "!" && parts.Length == 17) bikes.Add(BikeOf(parts));
+                else if (mark == "$" && parts.Length == 20) aircraft.Add(AircraftOf(parts));
+                else throw new FormatException("Binary_Handling: line");
+            } else if (parts.Length == 33) vehicles.Add(VehicleOf(parts));
+            else throw new FormatException("Binary_Handling: line");
+        }
+        if (!ended) throw new FormatException("Binary_Handling: truncated");
+        return new Binary_Handling { Vehicles = vehicles.ToArray(), Boats = boats.ToArray(), Bikes = bikes.ToArray(), Aircraft = aircraft.ToArray() };
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
+        var items = new List<MetaInfo> {
+            new($"Vehicles: {Vehicles.Length}"),
+            new($"Boats: {Boats.Length}"),
+            new($"Bikes: {Bikes.Length}"),
+            new($"Aircraft: {Aircraft.Length}"),
+        };
+        if (Vehicles.Length != 0) {
+            items.Add(new($"Vehicle: {Vehicles[0].Id}"));
+            items.Add(new($"Mass: {Vehicles[0].Mass.ToString(CultureInfo.InvariantCulture)}"));
+        }
+        return [new("Handling", items: items)];
+    }
+
+    public sealed class Vehicle {
+        public string Id = "";
+        public float Mass;
+        public Vector3 Dimensions, CentreOfMass;
+        public int PercentSubmerged;
+        public float TractionMultiplier, TractionLoss, TractionBias;
+        public int Gears;
+        public float MaxVelocity, EngineAcceleration;
+        public string Drive = "", Engine = "";
+        public float BrakeDeceleration, BrakeBias;
+        public int Abs;
+        public float SteeringLock, SuspensionForce, SuspensionDamping, SeatOffset, CollisionDamage;
+        public int Monetary;
+        public float SuspensionUpper, SuspensionLower, SuspensionBias, AntiDive;
+        public int Flags, FrontLights, RearLights;
+    }
+
+    public sealed class Boat {
+        public string Id = "";
+        public float ThrustY, ThrustZ, ThrustAppZ, AqPlaneForce, AqPlaneLimit, AqPlaneOffset, WaveAudioMult;
+        public Vector3 MoveRes, TurnRes;
+        public float LookLRBehindCamHeight;
+    }
+
+    public sealed class Bike {
+        public string Id = "";
+        public float LeanFwdCOM, LeanFwdForce, LeanBakCOM, LeanBackForce, MaxLean, FullAnimLean, DesLean, SpeedSteer, SlipSteer, NoPlayerCOMz;
+        public float WheelieAng, StoppieAng, WheelieSteer, WheelieStabMult, StoppieStabMult;
+    }
+
+    public sealed class Flying {
+        public string Id = "";
+        public float Thrust, ThrustFallOff, Yaw, YawStab, SideSlip, Roll, RollStab, Pitch, PitchStab, FormLift, AttackLift, MoveRes;
+        public Vector3 TurnRes, SpeedRes;
+    }
+
+    static Vehicle VehicleOf(string[] p) => new() {
+        Id = p[0], Mass = F(p[1]), Dimensions = V(p[2], p[3], p[4]), CentreOfMass = V(p[5], p[6], p[7]),
+        PercentSubmerged = I(p[8]), TractionMultiplier = F(p[9]), TractionLoss = F(p[10]), TractionBias = F(p[11]),
+        Gears = I(p[12]), MaxVelocity = F(p[13]), EngineAcceleration = F(p[14]), Drive = p[15], Engine = p[16],
+        BrakeDeceleration = F(p[17]), BrakeBias = F(p[18]), Abs = I(p[19]), SteeringLock = F(p[20]),
+        SuspensionForce = F(p[21]), SuspensionDamping = F(p[22]), SeatOffset = F(p[23]), CollisionDamage = F(p[24]),
+        Monetary = I(p[25]), SuspensionUpper = F(p[26]), SuspensionLower = F(p[27]), SuspensionBias = F(p[28]),
+        AntiDive = F(p[29]), Flags = H(p[30]), FrontLights = I(p[31]), RearLights = I(p[32]),
+    };
+
+    static Boat BoatOf(string[] p) => new() {
+        Id = p[1], ThrustY = F(p[2]), ThrustZ = F(p[3]), ThrustAppZ = F(p[4]), AqPlaneForce = F(p[5]),
+        AqPlaneLimit = F(p[6]), AqPlaneOffset = F(p[7]), WaveAudioMult = F(p[8]), MoveRes = V(p[9], p[10], p[11]),
+        TurnRes = V(p[12], p[13], p[14]), LookLRBehindCamHeight = F(p[15]),
+    };
+
+    static Bike BikeOf(string[] p) => new() {
+        Id = p[1], LeanFwdCOM = F(p[2]), LeanFwdForce = F(p[3]), LeanBakCOM = F(p[4]), LeanBackForce = F(p[5]),
+        MaxLean = F(p[6]), FullAnimLean = F(p[7]), DesLean = F(p[8]), SpeedSteer = F(p[9]), SlipSteer = F(p[10]),
+        NoPlayerCOMz = F(p[11]), WheelieAng = F(p[12]), StoppieAng = F(p[13]), WheelieSteer = F(p[14]),
+        WheelieStabMult = F(p[15]), StoppieStabMult = F(p[16]),
+    };
+
+    static Flying AircraftOf(string[] p) => new() {
+        Id = p[1], Thrust = F(p[2]), ThrustFallOff = F(p[3]), Yaw = F(p[4]), YawStab = F(p[5]), SideSlip = F(p[6]),
+        Roll = F(p[7]), RollStab = F(p[8]), Pitch = F(p[9]), PitchStab = F(p[10]), FormLift = F(p[11]), AttackLift = F(p[12]),
+        MoveRes = F(p[13]), TurnRes = V(p[14], p[15], p[16]), SpeedRes = V(p[17], p[18], p[19]),
+    };
+
+    static float F(string s) {
+        if (!float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var v)) throw new FormatException("Binary_Handling: line");
+        return v;
+    }
+
+    static int I(string s) {
+        if (!int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out var v)) throw new FormatException("Binary_Handling: line");
+        return v;
+    }
+
+    static int H(string s) {
+        if (s.Length == 0 || s.Length > 8) throw new FormatException("Binary_Handling: line");
+        var v = 0;
+        foreach (var c in s) {
+            var d = c is >= '0' and <= '9' ? c - '0' : c is >= 'A' and <= 'F' ? c - 'A' + 10 : c is >= 'a' and <= 'f' ? c - 'a' + 10 : -1;
+            if (d < 0 || v > 0x07FFFFFF) throw new FormatException("Binary_Handling: line");
+            v = (v << 4) + d;
+        }
+        return v;
+    }
+
+    static Vector3 V(string a, string b, string c) => new(F(a), F(b), F(c));
+}
+
+#endregion
+
+// water.dat is comma-separated text. A line whose first character is ; is a comment. A line whose first character is * stops the file.
+
+#region Binary_Water
+
+/// <summary>
+/// Binary_Water
+/// </summary>
+public class Binary_Water : IHaveMetaInfo {
+    public WaterPlane[] Planes = [];
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Water: truncated");
+        return Task.FromResult<object>(Read(data));
+    }
+
+    public static Binary_Water Read(byte[] data) {
+        if (data == null) throw new FormatException("Binary_Water: truncated");
+        var planes = new List<WaterPlane>();
+        var ended = false;
+        var chars = new char[data.Length];
+        for (var i = 0; i < data.Length; i++) chars[i] = (char)data[i];
+        foreach (var raw in new string(chars).Split('\n')) {
+            var line = raw.EndsWith('\r') ? raw[..^1] : raw;
+            if (line.Length == 0 || line[0] == ';') continue;
+            if (line[0] == '*') { ended = true; break; }
+            var tokens = new List<string>();
+            foreach (var part in line.Split(',')) {
+                var token = part.Trim();
+                if (token.Length != 0) tokens.Add(token);
+            }
+            if (tokens.Count == 0) continue;
+            if (tokens.Count != 5) throw new FormatException("Binary_Water: line");
+            planes.Add(new WaterPlane { Level = F(tokens[0]), XLeft = F(tokens[1]), YBottom = F(tokens[2]), XRight = F(tokens[3]), YTop = F(tokens[4]) });
+        }
+        if (!ended) throw new FormatException("Binary_Water: truncated");
+        return new Binary_Water { Planes = planes.ToArray() };
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
+        var items = new List<MetaInfo> { new($"Rects: {Planes.Length}") };
+        if (Planes.Length != 0) items.Add(new($"Level: {Planes[0].Level.ToString(CultureInfo.InvariantCulture)}"));
+        return [new("Water", items: items)];
+    }
+
+    public sealed class WaterPlane {
+        public float Level, XLeft, YBottom, XRight, YTop;
+    }
+
+    static float F(string s) {
+        if (!float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var v)) throw new FormatException("Binary_Water: line");
+        return v;
+    }
+}
+
+#endregion
+
+// A .zon file is one zone section. A row is a name, a type, two corners, and a level. end closes it.
+
+#region Binary_Zone
+
+/// <summary>
+/// Binary_Zone
+/// </summary>
+public class Binary_Zone : IHaveMetaInfo {
+    public Zone[] Zones = [];
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Zone: truncated");
+        return Task.FromResult<object>(Read(data));
+    }
+
+    public static Binary_Zone Read(byte[] data) {
+        if (data == null) throw new FormatException("Binary_Zone: truncated");
+        var zones = new List<Zone>();
+        var opened = false;
+        var ended = false;
+        var chars = new char[data.Length];
+        for (var i = 0; i < data.Length; i++) chars[i] = (char)data[i];
+        foreach (var raw in new string(chars).Split('\n')) {
+            var line = raw.EndsWith('\r') ? raw[..^1] : raw;
+            if (line.Length == 0 || line[0] == '#' || line[0] == ';') continue;
+            var word = line.Trim();
+            if (word.Length == 0) continue;
+            if (!opened) {
+                if (word.Equals("zone", StringComparison.OrdinalIgnoreCase)) { opened = true; continue; }
+                throw new FormatException("Binary_Zone: bad magic");
+            }
+            if (word.Equals("end", StringComparison.OrdinalIgnoreCase)) { ended = true; break; }
+            var parts = word.Split(',');
+            if (parts.Length != 9) throw new FormatException("Binary_Zone: line");
+            for (var i = 0; i < parts.Length; i++) {
+                parts[i] = parts[i].Trim();
+                if (parts[i].Length == 0) throw new FormatException("Binary_Zone: line");
+            }
+            zones.Add(new Zone { Name = parts[0], Type = I(parts[1]), Min = V(parts[2], parts[3], parts[4]), Max = V(parts[5], parts[6], parts[7]), Level = I(parts[8]) });
+        }
+        if (!opened) throw new FormatException("Binary_Zone: bad magic");
+        if (!ended) throw new FormatException("Binary_Zone: truncated");
+        return new Binary_Zone { Zones = zones.ToArray() };
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
+        var items = new List<MetaInfo> { new($"Zones: {Zones.Length}") };
+        if (Zones.Length != 0) {
+            items.Add(new($"Zone: {Zones[0].Name}"));
+            items.Add(new($"Type: {Zones[0].Type.ToString(CultureInfo.InvariantCulture)}"));
+        }
+        return [new("Zones", items: items)];
+    }
+
+    public sealed class Zone {
+        public string Name = "";
+        public int Type;
+        public Vector3 Min, Max;
+        public int Level;
+    }
+
+    static float F(string s) {
+        if (!float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var v)) throw new FormatException("Binary_Zone: line");
+        return v;
+    }
+
+    static int I(string s) {
+        if (!int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out var v)) throw new FormatException("Binary_Zone: line");
+        return v;
+    }
+
+    static Vector3 V(string a, string b, string c) => new(F(a), F(b), F(c));
 }
 
 #endregion

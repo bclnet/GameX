@@ -37,6 +37,86 @@
       {
         "path": "models/coll/weapons.col",
         "type": "Unknown"
+      },
+      {
+        "path": "anim/ped.ifp",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/maps/littleha/littleha.ide",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/maps/littleha/littleha.ipl",
+        "type": "Unknown"
+      },
+      {
+        "path": "TEXT/american.gxt",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/main.scm",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/handling.cfg",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/water.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/map.zon",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/navig.zon",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/info.zon",
+        "type": "Unknown"
+      },
+      {
+        "path": "Audio/sfx.SDT",
+        "type": "Unknown"
+      },
+      {
+        "path": "Audio/EMOTION.adf",
+        "type": "Unknown"
+      },
+      {
+        "path": "Audio/ESPANT.adf",
+        "type": "Unknown"
+      },
+      {
+        "path": "Audio/FEVER.adf",
+        "type": "Unknown"
+      },
+      {
+        "path": "Audio/FLASH.adf",
+        "type": "Unknown"
+      },
+      {
+        "path": "Audio/KCHAT.adf",
+        "type": "Unknown"
+      },
+      {
+        "path": "Audio/VCPR.adf",
+        "type": "Unknown"
+      },
+      {
+        "path": "Audio/VROCK.adf",
+        "type": "Unknown"
+      },
+      {
+        "path": "Audio/WAVE.adf",
+        "type": "Unknown"
+      },
+      {
+        "path": "Audio/WILD.adf",
+        "type": "Unknown"
       }
     ]
   },

@@ -1,13 +1,15 @@
 from __future__ import annotations
 import os
+import zlib
 from io import BytesIO
 from openx.core import BinaryReader
-from gamex import ArcBinaryT, BinaryArchive, FileSource
+from gamex import ArcBinaryT, BinaryArchive, FileSource, IHaveMetaInfo, MetaInfo
 
 # https://cdcengine.re/docs/files/bigfile and https://cdcengine.re/docs/files/tiger
 # Legend and later store a sector, position = offset << 11. Legend and Anniversary split on 0x9600000.
 # Underworld and later split on 0x7FF00000. A 0 alignment in the Deus Ex header uses that later value.
 # Soul Reaver 2 and Defiance store a byte position in the one file. The uint16 pad may be nonzero.
+# The 2024 Defiance remaster stores sorted hashes, then 24-byte records: size, byte offset, and a zero field.
 # Tiger magic is TAFS. This Temple of Osiris install is version 4, so the version field picks the entry.
 # Names are hashes. A repeated hash is another specialisation. compressedLength > 0 is zlib and is not decoded.
 
@@ -96,7 +98,8 @@ class Binary_Bigfile(ArcBinaryT):
                 self.readDeus(source, r, length, u32(head, 0))
                 return
             r.seek(0)
-        if ext == '.dat': self.readSr2(source, r, length)
+        if ext == '.dat':
+            if not self.readRemaster(source, r, length): self.readSr2(source, r, length)
         else: self.readLegend(source, r, length)
 
     def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None) -> BytesIO:
@@ -133,6 +136,49 @@ class Binary_Bigfile(ArcBinaryT):
             compressed = i32(raw, o + 12)
             add(source, files, seen, i, f'{u32(hashes, i * 4):08X}.{u32(raw, o + 8):08X}', u32(hashes, i * 4), u32(raw, o), u32(raw, o + 4) << 11, align, compressed if compressed > 0 else 0)
         source.files = files
+
+    def readRemaster(self, source: BinaryArchive, r: BinaryReader, length: int) -> bool:
+        r.seek(0)
+        count = r.readUInt32()
+        if count == 0 or count > 500_000:
+            r.seek(0)
+            return False
+        index = 4 + count * 28
+        if index > length or count * 24 > 0x7FFFFFFF:
+            r.seek(0)
+            return False
+        hashes = readExact(r, count * 4, 'Binary_Bigfile')
+        for i in range(1, count):
+            if u32(hashes, i * 4) < u32(hashes, (i - 1) * 4):
+                r.seek(0)
+                return False
+        raw = readExact(r, count * 24, 'Binary_Bigfile')
+        anyBody = False
+        for i in range(count):
+            size = u64(raw, i * 24)
+            pos = u64(raw, i * 24 + 8)
+            reserved = u64(raw, i * 24 + 16)
+            if reserved != 0 or pos > length or size > length or pos + size > length or (size > 0 and pos < index):
+                r.seek(0)
+                return False
+            if size > 0: anyBody = True
+        if not anyBody:
+            r.seek(0)
+            return False
+        part = os.path.basename(source.binPath or '')
+        files = []
+        seen = set()
+        for i in range(count):
+            name = f'{u32(hashes, i * 4):08X}'
+            if name in seen: name = f'{name}~{i}'
+            else: seen.add(name)
+            size = u64(raw, i * 24)
+            files.append(FileSource(
+                id=i, path=name, offset=u64(raw, i * 24 + 8), fileSize=size, packedSize=size,
+                compressed=0, hash=u32(hashes, i * 4), tag=part,
+            ))
+        source.files = files
+        return True
 
     def readSr2(self, source: BinaryArchive, r: BinaryReader, length: int) -> None:
         num = r.readUInt16()
@@ -215,5 +261,127 @@ class Binary_Tiger(ArcBinaryT):
 
     def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None) -> BytesIO:
         return readData(source, file, 'Binary_Tiger')
+
+#endregion
+
+# Tomb Raider Legend and Anniversary DRM is version 14. Relocations sit in front of
+# each section and are not applied. Underworld is version 19, bare or inside CDRM.
+# A CDRM block flag of 2 is zlib. The section bytes are not decoded.
+# https://cdcengine.re/docs/files/drm/
+
+_CDRM = 0x4D524443
+_MAX_BLOCK = 262144
+_TYPES = ['General', 'Empty', 'Animation', 'PushbufferWc', 'Pushbuffer', 'Texture', 'Wave', 'DTPData', 'Script', 'ShaderLib']
+_LATER = _TYPES + ['Material', 'Obj', 'Mesh', 'UNK13']
+
+def _typeName(type: int, version: int) -> str:
+    names = _LATER if version >= 19 else _TYPES
+    return names[type] if type < len(names) else str(type)
+
+def _align16(pos: int) -> int:
+    return (pos + 15) & ~15
+
+def _unwrapCdrm(data: bytes) -> bytes:
+    if len(data) < 16: raise Exception('Binary_Drm: unknown magic')
+    blocks = i32(data, 8)
+    if u32(data, 0) != _CDRM or blocks < 1 or blocks > 100000 or 16 + blocks * 8 > len(data): raise Exception('Binary_Drm: unknown magic')
+    pos = _align16(16 + blocks * 8)
+    if pos > len(data): raise Exception('Binary_Drm: truncated')
+    out = bytearray()
+    for i in range(blocks):
+        at = 16 + i * 8
+        usize, csize = u32(data, at), i32(data, at + 4)
+        flag, rawSize = usize & 0xFF, usize >> 8
+        if csize < 0 or rawSize > _MAX_BLOCK or pos + csize > len(data): raise Exception('Binary_Drm: unknown magic')
+        blob = data[pos:pos + csize]
+        if flag == 1:
+            if csize != rawSize: raise Exception('Binary_Drm: unknown magic')
+            piece = blob
+        elif flag == 2:
+            try: piece = zlib.decompress(blob)
+            except Exception: raise Exception('Binary_Drm: unknown magic')
+            if len(piece) != rawSize: raise Exception('Binary_Drm: unknown magic')
+        else: raise Exception('Binary_Drm: unknown magic')
+        out += piece
+        end = pos + csize
+        pos = _align16(end)
+        if i + 1 < blocks and pos > len(data): raise Exception('Binary_Drm: truncated')
+        if i + 1 == blocks and end != len(data): raise Exception('Binary_Drm: unknown magic')
+    return bytes(out)
+
+def _read19(data: bytes):
+    if len(data) < 24: raise Exception('Binary_Drm: unknown magic')
+    version, nameSize, padSize, count = i32(data, 0), u32(data, 4), u32(data, 8), i32(data, 20)
+    if version != 19 or count < 1 or count > 100000: raise Exception('Binary_Drm: unknown magic')
+    table = 24 + count * 20
+    if table > len(data): raise Exception('Binary_Drm: unknown magic')
+    cursor = table + nameSize + padSize
+    if cursor > len(data): raise Exception('Binary_Drm: truncated')
+    sections = []
+    for i in range(count):
+        at = 24 + i * 20
+        size, skip = u32(data, at), u32(data, at + 8) >> 8
+        if size > 0x7FFFFFFF: raise Exception('Binary_Drm: unknown magic')
+        span = skip + size
+        if cursor + span > len(data): raise Exception('Binary_Drm: truncated')
+        cursor += span
+        sections.append((data[at + 4], size, u32(data, at + 12), u32(data, at + 16)))
+    if cursor != len(data): raise Exception('Binary_Drm: unknown magic')
+    return version, sections
+
+#region Binary_Drm
+
+# Binary_Drm
+class Binary_Drm(IHaveMetaInfo):
+    def __init__(self, r: BinaryReader, fileSize: int):
+        if fileSize < 8 or fileSize > 0x7FFFFFFF: raise Exception('Binary_Drm: unknown magic')
+        version = r.readInt32()
+        count = r.readInt32()
+        if version != 14 or count < 1 or count > 100000 or 8 + count * 20 > fileSize: raise Exception('Binary_Drm: unknown magic')
+        raw = readExact(r, count * 20, 'Binary_Drm')
+        sections = []
+        cursor = 8 + count * 20
+        for i in range(count):
+            at = i * 20
+            size = i32(raw, at)
+            typ = raw[at + 4]
+            rel = u32(raw, at + 8) >> 8
+            if size < 0 or rel > 1_000_000: raise Exception('Binary_Drm: unknown magic')
+            span = rel * 8 + size
+            if cursor + span > fileSize: raise Exception('Binary_Drm: truncated')
+            cursor += span
+            sections.append((typ, size, u32(raw, at + 12), u32(raw, at + 16)))
+        if cursor != fileSize: raise Exception('Binary_Drm: unknown magic')
+        self.version = version
+        self.sections = sections
+
+    @classmethod
+    def fromParts(cls, version: int, sections):
+        drm = cls.__new__(cls)
+        drm.version = version
+        drm.sections = sections
+        return drm
+
+    @staticmethod
+    async def factory(r: BinaryReader, f: FileSource, s):
+        if r.length >= 4:
+            ver = r.readUInt32()
+            r.seek(0)
+            if ver == 14: return Binary_Drm(r, f.fileSize)
+            if ver == 19 or ver == _CDRM:
+                raw = readExact(r, f.fileSize, 'Binary_Drm')
+                version, sections = _read19(raw if ver == 19 else _unwrapCdrm(raw))
+                return Binary_Drm.fromParts(version, sections)
+        r.seek(0)
+        return r.f
+
+    def getInfoNodes(self, resource=None, file: FileSource = None, tag: object = None) -> list[MetaInfo]:
+        counts = [0] * 256
+        for section in self.sections: counts[section[0]] += 1
+        items = [MetaInfo(f'Version: {self.version}'), MetaInfo(f'Sections: {len(self.sections)}')]
+        for i, n in enumerate(counts):
+            if n: items.append(MetaInfo(f'{_typeName(i, self.version)}: {n}'))
+        if self.sections: items.append(MetaInfo(f'First: {_typeName(self.sections[0][0], self.version)} {self.sections[0][2]:08X}'))
+        return [MetaInfo('Binary_Drm', items=items)]
 
 #endregion

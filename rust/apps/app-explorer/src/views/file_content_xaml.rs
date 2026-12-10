@@ -33,6 +33,7 @@ use openx_wpf_control::open_gl_control::OpenGLControl;
 use crate::controls::app_gfx_control::AppOpenGLControl;
 use super::app_hex_widget::AppHexWidget;
 use super::audio_player_xaml::AudioPlayer;
+use super::video_renderer_xaml::VideoRenderer;
 use super::custom_xaml::Custom;
 
 enum Template {
@@ -41,6 +42,7 @@ enum Template {
     TImage(String, egui::load::Bytes, f32, f32),
     THex(AppHexWidget),
     TAudioPlayer(AudioPlayer),
+    TVideo(VideoRenderer),
     /// `<DataGrid ItemsSource="{Binding Value}" />`. Columns come from `dataGrid`.
     TDataGrid,
     TViewGfx(String),
@@ -86,6 +88,7 @@ impl FileContent {
             "Hex" => "THex",
             "DataGrid" => "TDataGrid",
             "AudioPlayer" => "TAudioPlayer",
+            "Video" => "TVideo",
             "Image" => "TImage",
             "Material" | "Particle" | "TestTri" | "Texture" | "VideoTexture" | "Object" | "Level" | "World" | "Engine" => &self.viewGfx,
             _ => "TText",
@@ -103,6 +106,7 @@ impl FileContent {
                 _ => Template::TText(text()),
             },
             "TAudioPlayer" => Template::TAudioPlayer(AudioPlayer::new(self.source.clone(), self.path.as_ref(), &s.value, &s.tag)),
+            "TVideo" => Template::TVideo(VideoRenderer::new(&s.value, &s.tag)),
             "TDataGrid" => Template::TDataGrid,
             "TCustom" => Template::TCustom(Custom::default()),
             "TViewGfx:GL" => match &self.source {
@@ -142,6 +146,7 @@ impl FileContent {
             }
             Template::THex(z) => z.ui(ui),
             Template::TAudioPlayer(z) => z.ui(ui),
+            Template::TVideo(z) => z.ui(ui),
             Template::TDataGrid => dataGridUi(ui, &s.value),
             Template::TViewGfx(z) => { ui.label(format!("{z}: engine view not ported to Rust yet.")); }
             Template::TViewGfxGL(z) => OpenGLControl::ui(z, ui),

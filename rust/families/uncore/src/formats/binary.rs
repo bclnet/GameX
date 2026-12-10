@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.Uncore/Formats/Binary.cs
-// PORT-SHA: 8a9ce345af3a22e5
+// PORT-SHA: 64a745a51815c084
 // PORT-STATUS: done
 //
 // Ported: Binary_Bik, Binary_Dds, Binary_Fsb, Binary_Iif, Binary_Img, Binary_Msg, Binary_Pal, Binary_Pcx,
@@ -142,7 +142,10 @@ impl Binary_Bik {
 
 impl IHaveMetaInfo for Binary_Bik {
     fn getInfoNodes(&self, resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, tag: &Tag) -> Vec<MetaInfo> { vec![
-        content("Text", file, Tag::Str("BIK Video".into())),
+        MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent {
+            type_: "Video".into(), name: name(file), value: Tag::stream(Box::new(Cursor::new(self.data.clone()))),
+            tag: Tag::Str(file.map_or(".bik".into(), |s| extension(&s.path))),
+            ..Default::default() })), vec![], false),
     ] }
 }
 

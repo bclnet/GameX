@@ -50,3 +50,16 @@ public static class OpenGLDffObjectBuilder {
         return Task.FromResult<object>(new OpenGLDffObject { Name = "dff", IsStatic = isStatic, Data = data, Materials = materials });
     }
 }
+
+/// <summary>
+/// One opened IPL placed from models/gta3.img. The draw is the same gray mesh as a clump.
+/// </summary>
+public static class OpenGLIplObjectBuilder {
+    public static async Task<object> BuildObject(ISource source, object path, bool isStatic, MaterialManager<GLRenderMaterial, int> materialManager) {
+        var ipl = (Binary_Ipl)path;
+        var data = await IplObjectBuilder.Load(source, ipl);
+        var materials = new MaterialStd2Prop[data.Submeshes.Length];
+        for (var i = 0; i < data.Submeshes.Length; i++) materials[i] = ToMaterialProp(data, data.Submeshes[i].MatId);
+        return new OpenGLDffObject { Name = "ipl", IsStatic = isStatic, Data = data, Materials = materials };
+    }
+}

@@ -23,7 +23,7 @@ class Binary_Bik(IHaveMetaInfo):
         self.data = r.readBytes(fileSize)
 
     def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]: return [
-        MetaInfo(None, MetaContent(type = 'Text', name = os.path.basename(file.path), value = 'BIK Video'))
+        MetaInfo(None, MetaContent(type = 'Video', name = os.path.basename(file.path), value = self.data, tag = os.path.splitext(file.path)[1]))
         ]
 
 #endregion

@@ -6,6 +6,13 @@
 // San Andreas version 2 starts with VER2, then the count, then the entries. A sector is 2048 bytes.
 // Bad magic or a short directory throws. readData returns one entry and does not read the rest of the img.
 // Binary_Txd reads a platform-8 texture dictionary. Binary_Dff reads a clump. Binary_Col reads COLL version 1.
+// Binary_Ifp reads ANPK. Binary_Ide and Binary_Ipl read the text sections. Binary_Gxt reads a TABL file.
+// Binary_Scm reads a Vice City main.scm header. Offsets are file offsets. Opcodes are not decoded.
+// Binary_Handling reads handling.cfg. A line whose first character is ; is a comment, and ;the end stops the file.
+// Binary_Water reads water.dat. A line whose first character is ; is a comment, and a line whose first character is * stops the file.
+// Binary_Zone reads a .zon section. A row is a name, a type, two corners, and a level. end closes it.
+// Binary_Sdt reads sfx.SDT. The PCM is the sibling .RAW, and each sound is returned as 0000.wav.
+// Binary_Adf reads a .adf radio file. Each byte is XOR 0x22 and the result is an MP3.
 // The hash stays until those readers match C# and cargo has compiled this file.
 
 use std::any::Any;
@@ -14,7 +21,7 @@ use std::path::Path;
 use std::sync::{Arc, LazyLock, Mutex, Weak};
 use gamex::binary::{ArcBinary, Archive, BinaryArchive, Stream, Task};
 use gamex::meta::{FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager, Tag};
-use glam::{Vec2, Vec3};
+use glam::{Vec2, Vec3, Vec4};
 use openx_gfx::gfx::{AnyArc, ITexture, TextureAsBytes};
 use openx_gfx::gfx_texture::{TextureFlags, TextureFormat, TexturePixel};
 use openx_vfx::vfx::VfsRead;
@@ -155,6 +162,220 @@ fn streamLen(r: &mut dyn VfsRead) -> io::Result<u64> {
 
 fn badMagic() -> Error { Error::new(ErrorKind::InvalidData, "Binary_RenderWare: bad magic") }
 fn shortDirectory() -> Error { Error::new(ErrorKind::InvalidData, "Binary_RenderWare: short directory") }
+
+// #endregion
+
+// Vice City sound bank. sfx.SDT is 20-byte records and the PCM is the sibling .RAW.
+// A record is offset, size, sample rate, loop start, and loop end. Loop end 0xFFFFFFFF is no loop.
+// A loop end past the sample is stored. Each sound is named 0000.wav and returned as 16-bit mono PCM.
+
+// #region Binary_Sdt
+
+pub struct Binary_Sdt;
+
+impl Binary_Sdt {
+    pub fn current() -> Arc<dyn ArcBinary> {
+        static CURRENT: LazyLock<Arc<dyn ArcBinary>> = LazyLock::new(|| Arc::new(Binary_Sdt));
+        CURRENT.clone()
+    }
+}
+
+impl ArcBinary for Binary_Sdt {
+    fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            let length = streamLen(r)?;
+            if length == 0 || length % 20 != 0 || length > i32::MAX as u64 { return Err(sdtTruncated()); }
+            r.seek(SeekFrom::Start(0))?;
+            let mut data = vec![0u8; length as usize];
+            r.read_exact(&mut data).map_err(|_| sdtTruncated())?;
+            source.setFiles(Some(sdtFiles(&data, rawLength(source)?)?));
+            Ok(())
+        })
+    }
+
+    fn readData<'a>(&'a self, source: &'a BinaryArchive, _r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, _option: &'a Tag) -> Task<'a, Option<Stream>> {
+        Box::pin(async move {
+            let tag = file.tag.asBytes().ok_or_else(sdtTruncated)?;
+            if tag.len() < 12 { return Err(sdtTruncated()); }
+            let rate = u32::from_le_bytes(tag[0..4].try_into().unwrap());
+            let size = file.packedSize;
+            if file.offset < 0 || size <= 0 || size > i32::MAX as i64 { return Err(sdtTruncated()); }
+            let pcm = readRawAt(source, file.offset as u64, size as usize)?;
+            Ok(Some(Box::new(Cursor::new(sdtWav(&pcm, rate)?)) as Stream))
+        })
+    }
+}
+
+fn sdtFiles(sdt: &[u8], rawLength: u64) -> io::Result<Vec<Arc<FileSource>>> {
+    if sdt.is_empty() || sdt.len() % 20 != 0 || sdt.len() / 20 > i32::MAX as usize { return Err(sdtTruncated()); }
+    let count = sdt.len() / 20;
+    let mut files = Vec::with_capacity(count);
+    for i in 0..count {
+        let o = i * 20;
+        let offset = u32::from_le_bytes(sdt[o..o + 4].try_into().unwrap());
+        let size = u32::from_le_bytes(sdt[o + 4..o + 8].try_into().unwrap());
+        let rate = u32::from_le_bytes(sdt[o + 8..o + 12].try_into().unwrap());
+        let loopStart = u32::from_le_bytes(sdt[o + 12..o + 16].try_into().unwrap());
+        let loopEnd = u32::from_le_bytes(sdt[o + 16..o + 20].try_into().unwrap());
+        if size == 0 || size % 2 != 0 || rate == 0 || size > i32::MAX as u32 { return Err(sdtTruncated()); }
+        if offset as u64 > rawLength || size as u64 > rawLength - offset as u64 { return Err(sdtTruncated()); }
+        let mut tag = Vec::with_capacity(12);
+        tag.extend(rate.to_le_bytes());
+        tag.extend(loopStart.to_le_bytes());
+        tag.extend(loopEnd.to_le_bytes());
+        files.push(Arc::new(FileSource {
+            id: i as i32,
+            path: format!("{:04}.wav", i),
+            offset: offset as i64,
+            fileSize: 44 + size as i64,
+            packedSize: size as i64,
+            tag: Tag::Bytes(tag),
+            ..Default::default()
+        }));
+    }
+    Ok(files)
+}
+
+fn sdtWav(pcm: &[u8], rate: u32) -> io::Result<Vec<u8>> {
+    if rate == 0 || rate > 0x7FFFFFFF || pcm.len() > i32::MAX as usize - 44 { return Err(sdtTruncated()); }
+    let mut wav = Vec::with_capacity(44 + pcm.len());
+    wav.extend(b"RIFF");
+    wav.extend((36 + pcm.len() as u32).to_le_bytes());
+    wav.extend(b"WAVE");
+    wav.extend(b"fmt ");
+    wav.extend(16u32.to_le_bytes());
+    wav.extend(1u16.to_le_bytes());
+    wav.extend(1u16.to_le_bytes());
+    wav.extend(rate.to_le_bytes());
+    wav.extend((rate * 2).to_le_bytes());
+    wav.extend(2u16.to_le_bytes());
+    wav.extend(16u16.to_le_bytes());
+    wav.extend(b"data");
+    wav.extend((pcm.len() as u32).to_le_bytes());
+    wav.extend(pcm);
+    Ok(wav)
+}
+
+fn rawLength(source: &BinaryArchive) -> io::Result<u64> {
+    let path = rawOf(&source.base.binPath).ok_or_else(sdtTruncated)?;
+    if Path::new(&path).is_file() { return std::fs::metadata(&path).map(|m| m.len()).map_err(|_| sdtTruncated()); }
+    if source.base.vfx.fileExists(&path) {
+        let mut opened = source.base.vfx.open(&path).ok_or_else(sdtTruncated)?;
+        return opened.seek(SeekFrom::End(0)).map_err(|_| sdtTruncated());
+    }
+    Err(sdtTruncated())
+}
+
+fn readRawAt(source: &BinaryArchive, offset: u64, size: usize) -> io::Result<Vec<u8>> {
+    let path = rawOf(&source.base.binPath).ok_or_else(sdtTruncated)?;
+    let mut buf = vec![0u8; size];
+    if Path::new(&path).is_file() {
+        let mut file = std::fs::File::open(&path).map_err(|_| sdtTruncated())?;
+        file.seek(SeekFrom::Start(offset)).map_err(|_| sdtTruncated())?;
+        file.read_exact(&mut buf).map_err(|_| sdtTruncated())?;
+        return Ok(buf);
+    }
+    if source.base.vfx.fileExists(&path) {
+        let mut opened = source.base.vfx.open(&path).ok_or_else(sdtTruncated)?;
+        opened.seek(SeekFrom::Start(offset)).map_err(|_| sdtTruncated())?;
+        opened.read_exact(&mut buf).map_err(|_| sdtTruncated())?;
+        return Ok(buf);
+    }
+    Err(sdtTruncated())
+}
+
+fn rawOf(path: &str) -> Option<String> {
+    if path.is_empty() { return None; }
+    let sep = path.rfind(['/', '\\']).map(|i| i + 1).unwrap_or(0);
+    let name = &path[sep..];
+    let stem = match name.rfind('.') { Some(dot) => &name[..dot], None => name };
+    Some(format!("{}{stem}.RAW", &path[..sep]))
+}
+
+fn sdtTruncated() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Sdt: truncated") }
+
+// #endregion
+
+// Vice City radio. Each byte is XOR 0x22. The result is an MP3. A short file is truncated.
+// A header that is not an MPEG frame is bad magic. KCHAT and VCPR keep a 128-byte ID3v1 tag.
+
+// #region Binary_Adf
+
+#[derive(Clone, Debug)]
+pub struct Binary_Adf {
+    pub Data: Vec<u8>,
+    pub Version: i32,
+    pub Layer: i32,
+    pub BitRate: i32,
+    pub SampleRate: i32,
+    pub Channels: i32,
+}
+
+impl Binary_Adf {
+    const Rate1L1: [i32; 16] = [0, 32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448, 0];
+    const Rate1L2: [i32; 16] = [0, 32, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 384, 0];
+    const Rate1L3: [i32; 16] = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0];
+    const Rate2L1: [i32; 16] = [0, 32, 48, 56, 64, 80, 96, 112, 128, 144, 160, 176, 192, 224, 256, 0];
+    const Rate2: [i32; 16] = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0];
+    const Sr1: [i32; 3] = [44100, 48000, 32000];
+    const Sr2: [i32; 3] = [22050, 24000, 16000];
+    const Sr25: [i32; 3] = [11025, 12000, 8000];
+
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let mut data = Vec::new();
+            r.read_to_end(&mut data)?;
+            Ok(Tag::Info(Arc::new(Self::read(data)?)))
+        })
+    }
+
+    pub fn read(mut data: Vec<u8>) -> io::Result<Self> {
+        if data.len() < 4 { return Err(adfTrunc()); }
+        for b in &mut data { *b ^= 0x22; }
+        let mut adf = Self::header(&data)?;
+        adf.Data = data;
+        Ok(adf)
+    }
+
+    fn header(data: &[u8]) -> io::Result<Self> {
+        let verBits = (data[1] >> 3) & 3;
+        let layerBits = (data[1] >> 1) & 3;
+        if data[0] != 0xFF || (data[1] & 0xE0) != 0xE0 || verBits == 1 || layerBits == 0 { return Err(adfMagic()); }
+        let version = if verBits == 3 { 1 } else if verBits == 2 { 2 } else { 25 };
+        let layer = if layerBits == 3 { 1 } else if layerBits == 2 { 2 } else { 3 };
+        let index = ((data[2] >> 4) & 15) as usize;
+        let sr = ((data[2] >> 2) & 3) as usize;
+        if index == 0 || index == 15 || sr == 3 { return Err(adfMagic()); }
+        let table = if version == 1 { if layer == 1 { &Self::Rate1L1 } else if layer == 2 { &Self::Rate1L2 } else { &Self::Rate1L3 } } else if layer == 1 { &Self::Rate2L1 } else { &Self::Rate2 };
+        let rates = if version == 1 { &Self::Sr1 } else if version == 2 { &Self::Sr2 } else { &Self::Sr25 };
+        Ok(Self { Data: Vec::new(), Version: version, Layer: layer, BitRate: table[index], SampleRate: rates[sr], Channels: if ((data[3] >> 6) & 3) == 3 { 1 } else { 2 } })
+    }
+}
+
+impl IHaveMetaInfo for Binary_Adf {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let name = match file {
+            Some(f) => f.path.rsplit(['\\', '/']).next().unwrap_or("").to_string(),
+            None => String::new(),
+        };
+        vec![
+            MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent {
+                type_: "AudioPlayer".into(), name, value: Tag::stream(Box::new(Cursor::new(self.Data.clone()))), tag: Tag::Str(".mp3".into()), ..Default::default()
+            })), vec![], false),
+            MetaInfo::new(Some("Mpeg".into()), Tag::None, vec![
+                metaLine(format!("Version: {}", self.Version)),
+                metaLine(format!("Layer: {}", self.Layer)),
+                metaLine(format!("BitRate: {}", self.BitRate)),
+                metaLine(format!("SampleRate: {}", self.SampleRate)),
+                metaLine(format!("Channels: {}", self.Channels)),
+            ], false),
+        ]
+    }
+}
+
+fn adfMagic() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Adf: bad magic") }
+fn adfTrunc() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Adf: truncated") }
 
 // #endregion
 
@@ -883,6 +1104,916 @@ fn colVersion() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Col: versi
 
 // #endregion
 
+// ANPK is version 1. A NAME chunk is padded to 4 bytes. Each keyframe ends with its time.
+// KR00 is rotation, KRT0 adds position, and KRTS adds scale. ANP3 is rejected.
+
+// #region Binary_Ifp
+
+#[derive(Clone, Debug)]
+pub struct Binary_Ifp {
+    pub Name: String,
+    pub Anims: Vec<IfpAnim>,
+}
+
+#[derive(Clone, Debug)]
+pub struct IfpAnim {
+    pub Name: String,
+    pub Unknown: i32,
+    pub Bones: Vec<IfpBone>,
+}
+
+#[derive(Clone, Debug)]
+pub struct IfpBone {
+    pub Name: String,
+    pub Unknown: i32,
+    pub Next: i32,
+    pub Prev: i32,
+    pub Kind: String,
+    pub Frames: Vec<IfpFrame>,
+}
+
+#[derive(Clone, Debug)]
+pub struct IfpFrame {
+    pub Rot: Vec4,
+    pub Pos: Vec3,
+    pub Scale: Vec3,
+    pub Time: f32,
+}
+
+impl Binary_Ifp {
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let mut data = Vec::new();
+            r.read_to_end(&mut data)?;
+            Ok(Tag::Info(Arc::new(Self::read(&data)?)))
+        })
+    }
+
+    pub fn read(data: &[u8]) -> io::Result<Self> {
+        if data.len() < 8 { return Err(ifpTrunc()); }
+        let magic = ifpFour(data, 0);
+        if magic == "ANP3" { return Err(ifpVersion()); }
+        if magic != "ANPK" { return Err(ifpMagic()); }
+        let size = ifpU32(data, 4)?;
+        if size > i32::MAX as u32 - 8 || 8 + size as u64 != data.len() as u64 { return Err(ifpTrunc()); }
+        let mut o = 8usize;
+        let info = ifpChunk(data, &mut o, data.len(), "INFO")?;
+        if info.len() < 4 { return Err(ifpTrunc()); }
+        let count = ifpU32(&info, 0)? as i32;
+        if count < 0 { return Err(ifpTrunc()); }
+        let mut anims = Vec::with_capacity(count as usize);
+        for _ in 0..count {
+            let named = ifpChunk(data, &mut o, data.len(), "NAME")?;
+            let dgan = ifpChunk(data, &mut o, data.len(), "DGAN")?;
+            anims.push(ifpReadAnim(&dgan, &ifpCString(&named, 0))?);
+        }
+        if o != data.len() { return Err(ifpTrunc()); }
+        Ok(Self { Name: ifpCString(&info, 4), Anims: anims })
+    }
+}
+
+impl IHaveMetaInfo for Binary_Ifp {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let mut bones = 0usize;
+        let mut frames = 0usize;
+        for anim in &self.Anims {
+            bones += anim.Bones.len();
+            for bone in &anim.Bones { frames += bone.Frames.len(); }
+        }
+        vec![MetaInfo::new(Some("Animation".into()), Tag::None, vec![
+            metaLine(format!("Name: {}", self.Name)),
+            metaLine(format!("Anims: {}", self.Anims.len())),
+            metaLine(format!("Bones: {bones}")),
+            metaLine(format!("Frames: {frames}")),
+        ], false)]
+    }
+}
+
+fn ifpReadAnim(data: &[u8], name: &str) -> io::Result<IfpAnim> {
+    let mut o = 0usize;
+    let info = ifpChunk(data, &mut o, data.len(), "INFO")?;
+    if info.len() < 8 { return Err(ifpTrunc()); }
+    let bones = ifpU32(&info, 0)? as i32;
+    if bones < 0 { return Err(ifpTrunc()); }
+    let mut list = Vec::with_capacity(bones as usize);
+    for _ in 0..bones {
+        let cpan = ifpChunk(data, &mut o, data.len(), "CPAN")?;
+        list.push(ifpReadBone(&cpan)?);
+    }
+    if o != data.len() { return Err(ifpTrunc()); }
+    Ok(IfpAnim { Name: name.to_string(), Unknown: ifpU32(&info, 4)? as i32, Bones: list })
+}
+
+fn ifpReadBone(data: &[u8]) -> io::Result<IfpBone> {
+    let mut o = 0usize;
+    let anim = ifpChunk(data, &mut o, data.len(), "ANIM")?;
+    if anim.len() < 44 { return Err(ifpTrunc()); }
+    let (kind, raw) = ifpTake(data, &mut o, data.len())?;
+    let stride = if kind == "KR00" { 20 } else if kind == "KRT0" { 32 } else if kind == "KRTS" { 44 } else { 0 };
+    let frames = ifpU32(&anim, 28)? as i32;
+    if stride == 0 || frames < 0 || frames as i64 * stride as i64 != raw.len() as i64 || o != data.len() { return Err(ifpFrame()); }
+    let mut list = Vec::with_capacity(frames as usize);
+    for i in 0..frames {
+        let at = i as usize * stride;
+        list.push(IfpFrame {
+            Rot: Vec4::new(ifpF32(&raw, at)?, ifpF32(&raw, at + 4)?, ifpF32(&raw, at + 8)?, ifpF32(&raw, at + 12)?),
+            Pos: if stride >= 32 { ifpV3(&raw, at + 16)? } else { Vec3::ZERO },
+            Scale: if stride >= 44 { ifpV3(&raw, at + 28)? } else { Vec3::ONE },
+            Time: ifpF32(&raw, at + stride - 4)?,
+        });
+    }
+    Ok(IfpBone {
+        Name: ifpCString(&anim, 0),
+        Unknown: ifpU32(&anim, 32)? as i32,
+        Next: ifpU32(&anim, 36)? as i32,
+        Prev: ifpU32(&anim, 40)? as i32,
+        Kind: kind,
+        Frames: list,
+    })
+}
+
+fn ifpChunk(data: &[u8], o: &mut usize, end: usize, expect: &str) -> io::Result<Vec<u8>> {
+    let (kind, payload) = ifpTake(data, o, end)?;
+    if kind != expect { return Err(ifpMagic()); }
+    Ok(payload)
+}
+
+fn ifpTake(data: &[u8], o: &mut usize, end: usize) -> io::Result<(String, Vec<u8>)> {
+    if *o > end || end - *o < 8 || *o > data.len() || data.len() - *o < 8 { return Err(ifpTrunc()); }
+    let kind = ifpFour(data, *o);
+    let size = ifpU32(data, *o + 4)? as usize;
+    if (*o as u64) + 8 + size as u64 > end as u64 { return Err(ifpTrunc()); }
+    let payload = data[*o + 8..*o + 8 + size].to_vec();
+    *o += 8 + size;
+    if *o & 3 != 0 {
+        let aligned = (*o + 3) & !3;
+        if aligned > end {
+            if *o != end { return Err(ifpTrunc()); }
+        } else { *o = aligned; }
+    }
+    Ok((kind, payload))
+}
+
+fn ifpU32(data: &[u8], at: usize) -> io::Result<u32> {
+    if at > data.len() || data.len() - at < 4 { return Err(ifpTrunc()); }
+    Ok(u32::from_le_bytes([data[at], data[at + 1], data[at + 2], data[at + 3]]))
+}
+fn ifpF32(data: &[u8], at: usize) -> io::Result<f32> { Ok(f32::from_bits(ifpU32(data, at)?)) }
+fn ifpV3(data: &[u8], at: usize) -> io::Result<Vec3> { Ok(Vec3::new(ifpF32(data, at)?, ifpF32(data, at + 4)?, ifpF32(data, at + 8)?)) }
+fn ifpCString(data: &[u8], at: usize) -> String {
+    let mut end = at;
+    while end < data.len() && data[end] != 0 { end += 1; }
+    ifpAscii(&data[at..end])
+}
+fn ifpFour(data: &[u8], at: usize) -> String { ifpAscii(&data[at..at + 4]) }
+fn ifpAscii(data: &[u8]) -> String { data.iter().map(|b| if *b < 128 { *b as char } else { '?' }).collect() }
+fn ifpTrunc() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Ifp: truncated") }
+fn ifpMagic() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Ifp: bad magic") }
+fn ifpVersion() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Ifp: version") }
+fn ifpFrame() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Ifp: frame") }
+
+// #endregion
+
+// A TABL file is Vice City. MAIN points at TKEY. Every other table is an 8-byte name, then TKEY. Strings are UTF-16.
+
+// #region Binary_Gxt
+
+#[derive(Clone, Debug)]
+pub struct Binary_Gxt {
+    pub Tables: Vec<GxtTable>,
+}
+
+#[derive(Clone, Debug)]
+pub struct GxtTable {
+    pub Name: String,
+    pub Entries: Vec<GxtEntry>,
+}
+
+#[derive(Clone, Debug)]
+pub struct GxtEntry {
+    pub Key: String,
+    pub Text: String,
+    pub Offset: i32,
+}
+
+impl Binary_Gxt {
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let mut data = Vec::new();
+            r.read_to_end(&mut data)?;
+            Ok(Tag::Info(Arc::new(Self::read(&data)?)))
+        })
+    }
+
+    pub fn read(data: &[u8]) -> io::Result<Self> {
+        if data.len() < 8 || &data[..4] != b"TABL" { return Err(gxtMagic()); }
+        let size = gxtU32(data, 4)?;
+        if size % 12 != 0 || 8 + size as u64 > data.len() as u64 { return Err(gxtTrunc()); }
+        let count = (size / 12) as usize;
+        let mut tables = Vec::with_capacity(count);
+        for i in 0..count {
+            let at = 8 + i * 12;
+            let name = gxtName8(data, at)?;
+            let offset = gxtU32(data, at + 8)? as i32;
+            if offset < 0 || offset as usize > data.len() { return Err(gxtTrunc()); }
+            let mut pos = offset as usize;
+            if name != "MAIN" {
+                if pos > data.len() - 8 || gxtName8(data, pos)? != name { return Err(gxtTable()); }
+                pos += 8;
+            }
+            if pos > data.len() - 8 || &data[pos..pos + 4] != b"TKEY" { return Err(gxtMagic()); }
+            let keySize = gxtU32(data, pos + 4)?;
+            if keySize % 12 != 0 || pos as u64 + 8 + keySize as u64 > data.len() as u64 { return Err(gxtTrunc()); }
+            let keys = (keySize / 12) as usize;
+            let mut entries = Vec::with_capacity(keys);
+            for k in 0..keys {
+                let row = pos + 8 + k * 12;
+                entries.push(GxtEntry { Key: gxtName8(data, row + 4)?, Text: String::new(), Offset: gxtU32(data, row)? as i32 });
+            }
+            let dataAt = pos + 8 + keySize as usize;
+            if dataAt > data.len() - 8 || &data[dataAt..dataAt + 4] != b"TDAT" { return Err(gxtMagic()); }
+            let dataSize = gxtU32(data, dataAt + 4)? as i32;
+            let textAt = dataAt + 8;
+            if dataSize < 0 || textAt as u64 + dataSize as u64 > data.len() as u64 { return Err(gxtTrunc()); }
+            let textEnd = textAt + dataSize as usize;
+            for entry in &mut entries { entry.Text = gxtUtf16(data, textAt, textEnd, entry.Offset)?; }
+            if i + 1 < count {
+                let next = gxtU32(data, 8 + (i + 1) * 12 + 8)? as i32;
+                if next < textEnd as i32 || next as i64 - textEnd as i64 > 3 { return Err(gxtTrunc()); }
+            } else if textEnd != data.len() { return Err(gxtTrunc()); }
+            tables.push(GxtTable { Name: name, Entries: entries });
+        }
+        Ok(Self { Tables: tables })
+    }
+}
+
+impl IHaveMetaInfo for Binary_Gxt {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let entries: usize = self.Tables.iter().map(|t| t.Entries.len()).sum();
+        vec![MetaInfo::new(Some("Text".into()), Tag::None, vec![
+            metaLine(format!("Tables: {}", self.Tables.len())),
+            metaLine(format!("Entries: {entries}")),
+        ], false)]
+    }
+}
+
+fn gxtUtf16(data: &[u8], start: usize, end: usize, offset: i32) -> io::Result<String> {
+    if offset < 0 { return Err(gxtTrunc()); }
+    let mut o = start + offset as usize;
+    if o > end { return Err(gxtTrunc()); }
+    let mut chars = Vec::new();
+    while o + 1 < end {
+        let c = u16::from_le_bytes([data[o], data[o + 1]]);
+        o += 2;
+        if c == 0 { return Ok(gxtString(&chars)); }
+        chars.push(c);
+    }
+    Err(gxtTrunc())
+}
+
+fn gxtString(chars: &[u16]) -> String {
+    match String::from_utf16(chars) {
+        Ok(s) => s,
+        Err(_) => chars.iter().map(|c| char::from_u32(*c as u32).unwrap_or('\u{FFFD}')).collect(),
+    }
+}
+
+fn gxtName8(data: &[u8], at: usize) -> io::Result<String> {
+    if at > data.len() || data.len() - at < 8 { return Err(gxtTrunc()); }
+    let mut n = 0;
+    while n < 8 && data[at + n] != 0 { n += 1; }
+    Ok(ifpAscii(&data[at..at + n]))
+}
+
+fn gxtU32(data: &[u8], at: usize) -> io::Result<u32> {
+    if at > data.len() || data.len() - at < 4 { return Err(gxtTrunc()); }
+    Ok(u32::from_le_bytes([data[at], data[at + 1], data[at + 2], data[at + 3]]))
+}
+fn gxtTrunc() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Gxt: truncated") }
+fn gxtMagic() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Gxt: bad magic") }
+fn gxtTable() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Gxt: table") }
+
+// #endregion
+
+// IDE and IPL are the text sections of a level. A line that starts a block is the section name, and end closes it.
+
+// #region Binary_Ide
+
+#[derive(Clone, Debug)]
+pub struct Binary_Ide {
+    pub Sections: Vec<IdeSection>,
+}
+
+#[derive(Clone, Debug)]
+pub struct IdeSection {
+    pub Name: String,
+    pub Rows: Vec<Vec<String>>,
+}
+
+impl Binary_Ide {
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let mut data = Vec::new();
+            r.read_to_end(&mut data)?;
+            Ok(Tag::Info(Arc::new(Self::read(&data)?)))
+        })
+    }
+
+    pub fn read(data: &[u8]) -> io::Result<Self> {
+        Ok(Self { Sections: Self::sectionsOf(data, "Binary_Ide: truncated")? })
+    }
+
+    pub fn sectionsOf(data: &[u8], error: &str) -> io::Result<Vec<IdeSection>> {
+        let text: String = data.iter().map(|b| *b as char).collect();
+        let mut sections = Vec::new();
+        let mut cur: Option<String> = None;
+        let mut rows: Vec<Vec<String>> = Vec::new();
+        for raw in text.split('\n') {
+            let line = raw.trim();
+            if line.is_empty() || line.starts_with('#') { continue; }
+            if cur.is_none() {
+                cur = Some(line.to_string());
+                rows.clear();
+            } else if line.eq_ignore_ascii_case("end") {
+                sections.push(IdeSection { Name: cur.take().unwrap(), Rows: std::mem::take(&mut rows) });
+            } else {
+                rows.push(line.split(',').map(|part| part.trim().to_string()).collect());
+            }
+        }
+        if cur.is_some() { return Err(Error::new(ErrorKind::InvalidData, error.to_string())); }
+        Ok(sections)
+    }
+}
+
+impl IHaveMetaInfo for Binary_Ide {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let items = self.Sections.iter().map(|section| metaLine(format!("{}: {}", section.Name, section.Rows.len()))).collect();
+        vec![MetaInfo::new(Some("Definitions".into()), Tag::None, items, false)]
+    }
+}
+
+// #endregion
+
+// #region Binary_Ipl
+
+#[derive(Clone, Debug)]
+pub struct Binary_Ipl {
+    pub Sections: Vec<IdeSection>,
+    pub Instances: Vec<IplInst>,
+}
+
+#[derive(Clone, Debug)]
+pub struct IplInst {
+    pub Id: i32,
+    pub Interior: i32,
+    pub Model: String,
+    pub Position: Vec3,
+    pub Scale: Vec3,
+    pub Rotation: Vec4,
+}
+
+impl Binary_Ipl {
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let mut data = Vec::new();
+            r.read_to_end(&mut data)?;
+            Ok(Tag::Info(Arc::new(Self::read(&data)?)))
+        })
+    }
+
+    pub fn read(data: &[u8]) -> io::Result<Self> {
+        let sections = Binary_Ide::sectionsOf(data, "Binary_Ipl: truncated")?;
+        let mut insts = Vec::new();
+        for section in &sections {
+            if !section.Name.eq_ignore_ascii_case("inst") { continue; }
+            for row in &section.Rows {
+                if let Some(inst) = iplTryInst(row) { insts.push(inst); }
+            }
+        }
+        Ok(Self { Sections: sections, Instances: insts })
+    }
+}
+
+impl IHaveMetaInfo for Binary_Ipl {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let mut items = vec![metaLine(format!("Instances: {}", self.Instances.len()))];
+        for section in &self.Sections { items.push(metaLine(format!("{}: {}", section.Name, section.Rows.len()))); }
+        let name = match file {
+            Some(f) => f.path.rsplit(['\\', '/']).next().unwrap_or("ipl").to_string(),
+            None => "ipl".into(),
+        };
+        vec![
+            MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent { type_: "Level".into(), name, value: Tag::Info(Arc::new(self.clone())), ..Default::default() })), vec![], false),
+            MetaInfo::new(Some("Level".into()), Tag::None, items, false),
+        ]
+    }
+}
+
+fn iplTryInst(row: &[String]) -> Option<IplInst> {
+    if row.len() < 13 { return None; }
+    let id = row[0].parse::<i32>().ok()?;
+    let interior = row[2].parse::<i32>().ok()?;
+    let x = row[3].parse::<f32>().ok()?;
+    let y = row[4].parse::<f32>().ok()?;
+    let z = row[5].parse::<f32>().ok()?;
+    let sx = row[6].parse::<f32>().ok()?;
+    let sy = row[7].parse::<f32>().ok()?;
+    let sz = row[8].parse::<f32>().ok()?;
+    let rx = row[9].parse::<f32>().ok()?;
+    let ry = row[10].parse::<f32>().ok()?;
+    let rz = row[11].parse::<f32>().ok()?;
+    let rw = row[12].parse::<f32>().ok()?;
+    Some(IplInst {
+        Id: id,
+        Interior: interior,
+        Model: row[1].clone(),
+        Position: Vec3::new(x, y, z),
+        Scale: Vec3::new(sx, sy, sz),
+        Rotation: Vec4::new(rx, ry, rz, rw),
+    })
+}
+
+// #endregion
+
+// A Vice City main.scm is three GOTO chunks. Offsets in the third chunk are file offsets. Opcodes stay unread.
+
+// #region Binary_Scm
+
+#[derive(Clone, Debug)]
+pub struct Binary_Scm {
+    pub Game: u8,
+    pub Globals: i32,
+    pub Models: Vec<String>,
+    pub Main: i32,
+    pub Largest: i32,
+    pub Exclusive: i32,
+    pub Offsets: Vec<i32>,
+}
+
+impl Binary_Scm {
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let mut data = Vec::new();
+            r.read_to_end(&mut data)?;
+            Ok(Tag::Info(Arc::new(Self::read(&data)?)))
+        })
+    }
+
+    pub fn read(data: &[u8]) -> io::Result<Self> {
+        if data.len() < 8 || data[0] != 0x02 || data[1] != 0x00 || data[2] != 0x01 { return Err(scmMagic()); }
+        let target1 = scmU32(data, 3)?;
+        if target1 < 8 || target1 as usize > data.len() { return Err(scmTrunc()); }
+        let target1 = target1 as usize;
+        if !scmGoto(data, target1) { return Err(if target1 + 7 > data.len() { scmTrunc() } else { scmMagic() }); }
+        if target1 > data.len() - 12 { return Err(scmTrunc()); }
+        let target2 = scmU32(data, target1 + 3)?;
+        if data[target1 + 7] != 0 { return Err(scmVersion()); }
+        let modelCount = scmU32(data, target1 + 8)?;
+        if modelCount > i32::MAX as u32 { return Err(scmTrunc()); }
+        let namesAt = target1 + 12;
+        let namesEnd = namesAt as u64 + modelCount as u64 * 24;
+        if namesEnd > data.len() as u64 { return Err(scmTrunc()); }
+        if namesEnd != target2 as u64 { return Err(scmVersion()); }
+        let mut models = Vec::with_capacity(modelCount as usize);
+        for i in 0..modelCount as usize { models.push(scmName24(data, namesAt + i * 24)); }
+        let target2 = target2 as usize;
+        if !scmGoto(data, target2) { return Err(if target2 + 7 > data.len() { scmTrunc() } else { scmMagic() }); }
+        if target2 > data.len() - 20 { return Err(scmTrunc()); }
+        let target3 = scmU32(data, target2 + 3)?;
+        if data[target2 + 7] != 0 { return Err(scmVersion()); }
+        let main = scmU32(data, target2 + 8)?;
+        let largest = scmU32(data, target2 + 12)?;
+        let missionCount = scmU16(data, target2 + 16)?;
+        let exclusive = scmU16(data, target2 + 18)?;
+        let tableEnd = target2 as u64 + 20 + missionCount as u64 * 4;
+        if tableEnd > data.len() as u64 { return Err(scmTrunc()); }
+        if tableEnd != target3 as u64 { return Err(scmVersion()); }
+        if main > i32::MAX as u32 || largest > i32::MAX as u32 || target3 as u64 + main as u64 > data.len() as u64 { return Err(scmTrunc()); }
+        let mut offsets = Vec::with_capacity(missionCount as usize);
+        for i in 0..missionCount as usize {
+            let off = scmU32(data, target2 + 20 + i * 4)?;
+            if off as usize >= data.len() { return Err(scmTrunc()); }
+            offsets.push(off as i32);
+        }
+        Ok(Self {
+            Game: data[7],
+            Globals: (target1 - 8) as i32,
+            Models: models,
+            Main: main as i32,
+            Largest: largest as i32,
+            Exclusive: exclusive as i32,
+            Offsets: offsets,
+        })
+    }
+}
+
+impl IHaveMetaInfo for Binary_Scm {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let mut items = vec![
+            metaLine(format!("Game: {}", scmGame(self.Game))),
+            metaLine(format!("Globals: {}", self.Globals)),
+            metaLine(format!("Models: {}", self.Models.len())),
+        ];
+        if let Some(name) = self.Models.iter().find(|name| !name.is_empty()) { items.push(metaLine(format!("Model: {name}"))); }
+        items.push(metaLine(format!("Missions: {}", self.Offsets.len())));
+        items.push(metaLine(format!("Exclusive: {}", self.Exclusive)));
+        items.push(metaLine(format!("Main: {}", self.Main)));
+        items.push(metaLine(format!("Largest: {}", self.Largest)));
+        vec![MetaInfo::new(Some("Script".into()), Tag::None, items, false)]
+    }
+}
+
+fn scmGoto(data: &[u8], at: usize) -> bool {
+    at + 7 <= data.len() && data[at] == 0x02 && data[at + 1] == 0x00 && data[at + 2] == 0x01
+}
+
+fn scmName24(data: &[u8], at: usize) -> String {
+    let mut n = 0;
+    while n < 24 && data[at + n] != 0 { n += 1; }
+    data[at..at + n].iter().map(|b| char::from_u32(*b as u32).unwrap()).collect()
+}
+
+fn scmGame(b: u8) -> String {
+    if (32..127).contains(&b) { (b as char).to_string() } else { b.to_string() }
+}
+
+fn scmU32(data: &[u8], at: usize) -> io::Result<u32> {
+    if at > data.len() || data.len() - at < 4 { return Err(scmTrunc()); }
+    Ok(u32::from_le_bytes([data[at], data[at + 1], data[at + 2], data[at + 3]]))
+}
+
+fn scmU16(data: &[u8], at: usize) -> io::Result<u16> {
+    if at > data.len() || data.len() - at < 2 { return Err(scmTrunc()); }
+    Ok(u16::from_le_bytes([data[at], data[at + 1]]))
+}
+
+fn scmTrunc() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Scm: truncated") }
+fn scmMagic() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Scm: bad magic") }
+fn scmVersion() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Scm: version") }
+
+// #endregion
+
+// handling.cfg is space-separated text. A line whose first character is ; is a comment. ;the end stops the file.
+
+// #region Binary_Handling
+
+#[derive(Clone, Debug)]
+pub struct HandlingVehicle {
+    pub Id: String,
+    pub Mass: f32,
+    pub Dimensions: Vec3,
+    pub CentreOfMass: Vec3,
+    pub PercentSubmerged: i32,
+    pub TractionMultiplier: f32,
+    pub TractionLoss: f32,
+    pub TractionBias: f32,
+    pub Gears: i32,
+    pub MaxVelocity: f32,
+    pub EngineAcceleration: f32,
+    pub Drive: String,
+    pub Engine: String,
+    pub BrakeDeceleration: f32,
+    pub BrakeBias: f32,
+    pub Abs: i32,
+    pub SteeringLock: f32,
+    pub SuspensionForce: f32,
+    pub SuspensionDamping: f32,
+    pub SeatOffset: f32,
+    pub CollisionDamage: f32,
+    pub Monetary: i32,
+    pub SuspensionUpper: f32,
+    pub SuspensionLower: f32,
+    pub SuspensionBias: f32,
+    pub AntiDive: f32,
+    pub Flags: i32,
+    pub FrontLights: i32,
+    pub RearLights: i32,
+}
+
+#[derive(Clone, Debug)]
+pub struct HandlingBoat {
+    pub Id: String,
+    pub ThrustY: f32,
+    pub ThrustZ: f32,
+    pub ThrustAppZ: f32,
+    pub AqPlaneForce: f32,
+    pub AqPlaneLimit: f32,
+    pub AqPlaneOffset: f32,
+    pub WaveAudioMult: f32,
+    pub MoveRes: Vec3,
+    pub TurnRes: Vec3,
+    pub LookLRBehindCamHeight: f32,
+}
+
+#[derive(Clone, Debug)]
+pub struct HandlingBike {
+    pub Id: String,
+    pub LeanFwdCOM: f32,
+    pub LeanFwdForce: f32,
+    pub LeanBakCOM: f32,
+    pub LeanBackForce: f32,
+    pub MaxLean: f32,
+    pub FullAnimLean: f32,
+    pub DesLean: f32,
+    pub SpeedSteer: f32,
+    pub SlipSteer: f32,
+    pub NoPlayerCOMz: f32,
+    pub WheelieAng: f32,
+    pub StoppieAng: f32,
+    pub WheelieSteer: f32,
+    pub WheelieStabMult: f32,
+    pub StoppieStabMult: f32,
+}
+
+#[derive(Clone, Debug)]
+pub struct HandlingFlying {
+    pub Id: String,
+    pub Thrust: f32,
+    pub ThrustFallOff: f32,
+    pub Yaw: f32,
+    pub YawStab: f32,
+    pub SideSlip: f32,
+    pub Roll: f32,
+    pub RollStab: f32,
+    pub Pitch: f32,
+    pub PitchStab: f32,
+    pub FormLift: f32,
+    pub AttackLift: f32,
+    pub MoveRes: f32,
+    pub TurnRes: Vec3,
+    pub SpeedRes: Vec3,
+}
+
+#[derive(Clone, Debug)]
+pub struct Binary_Handling {
+    pub Vehicles: Vec<HandlingVehicle>,
+    pub Boats: Vec<HandlingBoat>,
+    pub Bikes: Vec<HandlingBike>,
+    pub Aircraft: Vec<HandlingFlying>,
+}
+
+impl Binary_Handling {
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let mut data = Vec::new();
+            r.read_to_end(&mut data)?;
+            Ok(Tag::Info(Arc::new(Self::read(&data)?)))
+        })
+    }
+
+    pub fn read(data: &[u8]) -> io::Result<Self> {
+        let text: String = data.iter().map(|b| *b as char).collect();
+        let mut vehicles = Vec::new();
+        let mut boats = Vec::new();
+        let mut bikes = Vec::new();
+        let mut aircraft = Vec::new();
+        let mut ended = false;
+        for raw in text.split('\n') {
+            let line = raw.strip_suffix('\r').unwrap_or(raw);
+            if line == ";the end" { ended = true; break; }
+            if line.is_empty() || line.starts_with(';') { continue; }
+            let parts: Vec<&str> = line.split(|c| c == ' ' || c == '\t').filter(|s| !s.is_empty()).collect();
+            if parts.is_empty() { continue; }
+            let mark = parts[0];
+            if mark == "%" || mark == "!" || mark == "$" {
+                if mark == "%" && parts.len() == 16 { boats.push(handlingBoat(&parts)?); }
+                else if mark == "!" && parts.len() == 17 { bikes.push(handlingBike(&parts)?); }
+                else if mark == "$" && parts.len() == 20 { aircraft.push(handlingAircraft(&parts)?); }
+                else { return Err(handlingLine()); }
+            } else if parts.len() == 33 { vehicles.push(handlingVehicle(&parts)?); }
+            else { return Err(handlingLine()); }
+        }
+        if !ended { return Err(handlingTrunc()); }
+        Ok(Self { Vehicles: vehicles, Boats: boats, Bikes: bikes, Aircraft: aircraft })
+    }
+}
+
+impl IHaveMetaInfo for Binary_Handling {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let mut items = vec![
+            metaLine(format!("Vehicles: {}", self.Vehicles.len())),
+            metaLine(format!("Boats: {}", self.Boats.len())),
+            metaLine(format!("Bikes: {}", self.Bikes.len())),
+            metaLine(format!("Aircraft: {}", self.Aircraft.len())),
+        ];
+        if let Some(vehicle) = self.Vehicles.first() {
+            items.push(metaLine(format!("Vehicle: {}", vehicle.Id)));
+            items.push(metaLine(format!("Mass: {}", vehicle.Mass)));
+        }
+        vec![MetaInfo::new(Some("Handling".into()), Tag::None, items, false)]
+    }
+}
+
+fn handlingVehicle(p: &[&str]) -> io::Result<HandlingVehicle> {
+    Ok(HandlingVehicle {
+        Id: p[0].to_string(), Mass: handlingF(p[1])?, Dimensions: handlingV(p[2], p[3], p[4])?, CentreOfMass: handlingV(p[5], p[6], p[7])?,
+        PercentSubmerged: handlingI(p[8])?, TractionMultiplier: handlingF(p[9])?, TractionLoss: handlingF(p[10])?, TractionBias: handlingF(p[11])?,
+        Gears: handlingI(p[12])?, MaxVelocity: handlingF(p[13])?, EngineAcceleration: handlingF(p[14])?, Drive: p[15].to_string(), Engine: p[16].to_string(),
+        BrakeDeceleration: handlingF(p[17])?, BrakeBias: handlingF(p[18])?, Abs: handlingI(p[19])?, SteeringLock: handlingF(p[20])?,
+        SuspensionForce: handlingF(p[21])?, SuspensionDamping: handlingF(p[22])?, SeatOffset: handlingF(p[23])?, CollisionDamage: handlingF(p[24])?,
+        Monetary: handlingI(p[25])?, SuspensionUpper: handlingF(p[26])?, SuspensionLower: handlingF(p[27])?, SuspensionBias: handlingF(p[28])?,
+        AntiDive: handlingF(p[29])?, Flags: handlingH(p[30])?, FrontLights: handlingI(p[31])?, RearLights: handlingI(p[32])?,
+    })
+}
+
+fn handlingBoat(p: &[&str]) -> io::Result<HandlingBoat> {
+    Ok(HandlingBoat {
+        Id: p[1].to_string(), ThrustY: handlingF(p[2])?, ThrustZ: handlingF(p[3])?, ThrustAppZ: handlingF(p[4])?, AqPlaneForce: handlingF(p[5])?,
+        AqPlaneLimit: handlingF(p[6])?, AqPlaneOffset: handlingF(p[7])?, WaveAudioMult: handlingF(p[8])?, MoveRes: handlingV(p[9], p[10], p[11])?,
+        TurnRes: handlingV(p[12], p[13], p[14])?, LookLRBehindCamHeight: handlingF(p[15])?,
+    })
+}
+
+fn handlingBike(p: &[&str]) -> io::Result<HandlingBike> {
+    Ok(HandlingBike {
+        Id: p[1].to_string(), LeanFwdCOM: handlingF(p[2])?, LeanFwdForce: handlingF(p[3])?, LeanBakCOM: handlingF(p[4])?, LeanBackForce: handlingF(p[5])?,
+        MaxLean: handlingF(p[6])?, FullAnimLean: handlingF(p[7])?, DesLean: handlingF(p[8])?, SpeedSteer: handlingF(p[9])?, SlipSteer: handlingF(p[10])?,
+        NoPlayerCOMz: handlingF(p[11])?, WheelieAng: handlingF(p[12])?, StoppieAng: handlingF(p[13])?, WheelieSteer: handlingF(p[14])?,
+        WheelieStabMult: handlingF(p[15])?, StoppieStabMult: handlingF(p[16])?,
+    })
+}
+
+fn handlingAircraft(p: &[&str]) -> io::Result<HandlingFlying> {
+    Ok(HandlingFlying {
+        Id: p[1].to_string(), Thrust: handlingF(p[2])?, ThrustFallOff: handlingF(p[3])?, Yaw: handlingF(p[4])?, YawStab: handlingF(p[5])?, SideSlip: handlingF(p[6])?,
+        Roll: handlingF(p[7])?, RollStab: handlingF(p[8])?, Pitch: handlingF(p[9])?, PitchStab: handlingF(p[10])?, FormLift: handlingF(p[11])?, AttackLift: handlingF(p[12])?,
+        MoveRes: handlingF(p[13])?, TurnRes: handlingV(p[14], p[15], p[16])?, SpeedRes: handlingV(p[17], p[18], p[19])?,
+    })
+}
+
+fn handlingF(s: &str) -> io::Result<f32> {
+    s.parse::<f32>().map_err(|_| handlingLine())
+}
+
+fn handlingI(s: &str) -> io::Result<i32> {
+    s.parse::<i32>().map_err(|_| handlingLine())
+}
+
+fn handlingH(s: &str) -> io::Result<i32> {
+    if s.is_empty() || s.len() > 8 || !s.bytes().all(|c| c.is_ascii_hexdigit()) { return Err(handlingLine()); }
+    let v = i64::from_str_radix(s, 16).map_err(|_| handlingLine())?;
+    if v > i32::MAX as i64 { return Err(handlingLine()); }
+    Ok(v as i32)
+}
+
+fn handlingV(a: &str, b: &str, c: &str) -> io::Result<Vec3> {
+    Ok(Vec3::new(handlingF(a)?, handlingF(b)?, handlingF(c)?))
+}
+
+fn handlingTrunc() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Handling: truncated") }
+fn handlingLine() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Handling: line") }
+
+// #endregion
+
+// water.dat is comma-separated text. A line whose first character is ; is a comment. A line whose first character is * stops the file.
+
+// #region Binary_Water
+
+#[derive(Clone, Debug)]
+pub struct WaterPlane {
+    pub Level: f32,
+    pub XLeft: f32,
+    pub YBottom: f32,
+    pub XRight: f32,
+    pub YTop: f32,
+}
+
+#[derive(Clone, Debug)]
+pub struct Binary_Water {
+    pub Planes: Vec<WaterPlane>,
+}
+
+impl Binary_Water {
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let mut data = Vec::new();
+            r.read_to_end(&mut data)?;
+            Ok(Tag::Info(Arc::new(Self::read(&data)?)))
+        })
+    }
+
+    pub fn read(data: &[u8]) -> io::Result<Self> {
+        let text: String = data.iter().map(|b| *b as char).collect();
+        let mut planes = Vec::new();
+        let mut ended = false;
+        for raw in text.split('\n') {
+            let line = raw.strip_suffix('\r').unwrap_or(raw);
+            if line.is_empty() || line.starts_with(';') { continue; }
+            if line.starts_with('*') { ended = true; break; }
+            let tokens: Vec<&str> = line.split(',').map(|s| s.trim()).filter(|s| !s.is_empty()).collect();
+            if tokens.is_empty() { continue; }
+            if tokens.len() != 5 { return Err(waterLine()); }
+            planes.push(WaterPlane {
+                Level: waterF(tokens[0])?, XLeft: waterF(tokens[1])?, YBottom: waterF(tokens[2])?, XRight: waterF(tokens[3])?, YTop: waterF(tokens[4])?,
+            });
+        }
+        if !ended { return Err(waterTrunc()); }
+        Ok(Self { Planes: planes })
+    }
+}
+
+impl IHaveMetaInfo for Binary_Water {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let mut items = vec![metaLine(format!("Rects: {}", self.Planes.len()))];
+        if let Some(plane) = self.Planes.first() {
+            items.push(metaLine(format!("Level: {}", plane.Level)));
+        }
+        vec![MetaInfo::new(Some("Water".into()), Tag::None, items, false)]
+    }
+}
+
+fn waterF(s: &str) -> io::Result<f32> {
+    s.parse::<f32>().map_err(|_| waterLine())
+}
+
+fn waterTrunc() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Water: truncated") }
+fn waterLine() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Water: line") }
+
+// #endregion
+
+// A .zon file is one zone section. A row is a name, a type, two corners, and a level. end closes it.
+
+// #region Binary_Zone
+
+#[derive(Clone, Debug)]
+pub struct Zone {
+    pub Name: String,
+    pub Type: i32,
+    pub Min: Vec3,
+    pub Max: Vec3,
+    pub Level: i32,
+}
+
+#[derive(Clone, Debug)]
+pub struct Binary_Zone {
+    pub Zones: Vec<Zone>,
+}
+
+impl Binary_Zone {
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let mut data = Vec::new();
+            r.read_to_end(&mut data)?;
+            Ok(Tag::Info(Arc::new(Self::read(&data)?)))
+        })
+    }
+
+    pub fn read(data: &[u8]) -> io::Result<Self> {
+        let text: String = data.iter().map(|b| *b as char).collect();
+        let mut zones = Vec::new();
+        let mut opened = false;
+        let mut ended = false;
+        for raw in text.split('\n') {
+            let line = raw.strip_suffix('\r').unwrap_or(raw);
+            if line.is_empty() || line.starts_with('#') || line.starts_with(';') { continue; }
+            let word = line.trim();
+            if word.is_empty() { continue; }
+            if !opened {
+                if word.eq_ignore_ascii_case("zone") { opened = true; continue; }
+                return Err(zoneMagic());
+            }
+            if word.eq_ignore_ascii_case("end") { ended = true; break; }
+            let parts: Vec<&str> = word.split(',').map(|s| s.trim()).collect();
+            if parts.len() != 9 || parts.iter().any(|s| s.is_empty()) { return Err(zoneLine()); }
+            zones.push(Zone {
+                Name: parts[0].to_string(), Type: zoneI(parts[1])?, Min: zoneV(parts[2], parts[3], parts[4])?, Max: zoneV(parts[5], parts[6], parts[7])?, Level: zoneI(parts[8])?,
+            });
+        }
+        if !opened { return Err(zoneMagic()); }
+        if !ended { return Err(zoneTrunc()); }
+        Ok(Self { Zones: zones })
+    }
+}
+
+impl IHaveMetaInfo for Binary_Zone {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let mut items = vec![metaLine(format!("Zones: {}", self.Zones.len()))];
+        if let Some(zone) = self.Zones.first() {
+            items.push(metaLine(format!("Zone: {}", zone.Name)));
+            items.push(metaLine(format!("Type: {}", zone.Type)));
+        }
+        vec![MetaInfo::new(Some("Zones".into()), Tag::None, items, false)]
+    }
+}
+
+fn zoneF(s: &str) -> io::Result<f32> {
+    s.parse::<f32>().map_err(|_| zoneLine())
+}
+
+fn zoneI(s: &str) -> io::Result<i32> {
+    s.parse::<i32>().map_err(|_| zoneLine())
+}
+
+fn zoneV(a: &str, b: &str, c: &str) -> io::Result<Vec3> {
+    Ok(Vec3::new(zoneF(a)?, zoneF(b)?, zoneF(c)?))
+}
+
+fn zoneMagic() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Zone: bad magic") }
+fn zoneTrunc() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Zone: truncated") }
+fn zoneLine() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Zone: line") }
+
+// #endregion
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -893,6 +2024,7 @@ mod tests {
     use gamex::binary::{getResult, BinaryState};
     use gamex::family::FamilyGame;
     use gamex::meta::Tag;
+    use super::{sdtFiles, sdtWav};
     use openx_vfx::vfx::{DirectoryFileSystem, FileSystem, VirtualFileSystem};
 
     fn archive(path: &str) -> BinaryArchive {
@@ -1063,11 +2195,146 @@ mod tests {
 
     #[test]
     fn viceCityRoot() -> Option<std::path::PathBuf> {
-        for root in [r"C:\_GITHUB\Grand Theft Auto Vice City", r"C:\Program Files\Rockstar Games\Grand Theft Auto Vice City"] {
+        for root in [r"C:\Users\smorey01\Games\Grand Theft Auto Vice City", r"C:\_GITHUB\Grand Theft Auto Vice City", r"C:\Program Files\Rockstar Games\Grand Theft Auto Vice City"] {
             let path = Path::new(root);
             if path.join(r"models\gta3.img").is_file() { return Some(path.to_path_buf()); }
         }
         None
+    }
+
+    #[test]
+    fn scmHeaderReadsTheRetailScript() {
+        let Some(root) = viceCityRoot() else { return; };
+        let path = root.join(r"data\main.scm");
+        let data = std::fs::read(&path).unwrap();
+        let scm = Binary_Scm::read(&data).unwrap();
+        assert_eq!(scm.Game, b'm');
+        assert_eq!(scm.Globals, 34328);
+        assert_eq!(scm.Models.len(), 204);
+        assert_eq!(scm.Models[0], "");
+        assert_eq!(scm.Models[1], "DTN_STADDOORA");
+        assert_eq!(scm.Main, 204596);
+        assert_eq!(scm.Largest, 32408);
+        assert_eq!(scm.Exclusive, 0);
+        assert_eq!(scm.Offsets.len(), 97);
+        assert_eq!(scm.Offsets[0], 0x31F34);
+        assert_eq!(scm.Offsets[96], 0x134087);
+        let err = Binary_Scm::read(&[0x02, 0x00, 0x06]).unwrap_err();
+        assert!(err.to_string().contains("bad magic"), "{err}");
+    }
+
+    #[test]
+    fn handlingStopsAtTheEndAndKeepsTheFourRows() {
+        let text = b"LANDSTAL 1700.0 2.0 5.0 2.0 0.0 0.0 0.0 85 0.85 0.85 0.51 5 160.0 20.0 4 D 6.2 0.60 0 35.0 1.7 0.08 0.27 0.23 25000 0.25 -0.15 0.5 0.25 C00B 0 1\n% PREDATOR 0.79 0.5 0.6 7.0 0.60 -1.9 4.0 0.8 0.998 0.998 0.85 0.98 0.97 4.0\n;skip\n! BIKE 0.33 0.15 0.28 0.15 45.0 38.0 0.93 0.70 0.5 0.1 35.0 -40.0 -0.009 0.7 0.6\n$ SEAPLANE 0.0032 0.97 -0.00018 0.006 0.10 0.002 -0.007 0.0002 0.0080 0.012 0.19 1.0 0.998 0.997 0.990 0.0 200.0 0.0\n;the end\n";
+        let h = Binary_Handling::read(text).unwrap();
+        assert_eq!(h.Vehicles.len(), 1);
+        assert_eq!(h.Vehicles[0].Id, "LANDSTAL");
+        assert_eq!(h.Vehicles[0].Mass, 1700.0);
+        assert_eq!(h.Vehicles[0].Flags, 0xC00B);
+        assert_eq!(h.Vehicles[0].Drive, "4");
+        assert_eq!(h.Vehicles[0].Engine, "D");
+        assert_eq!(h.Boats[0].ThrustY, "0.79".parse::<f32>().unwrap());
+        assert_eq!(h.Bikes[0].LeanFwdCOM, "0.33".parse::<f32>().unwrap());
+        assert_eq!(h.Aircraft[0].Thrust, "0.0032".parse::<f32>().unwrap());
+        assert!(Binary_Handling::read(b"; comment\n").unwrap_err().to_string().contains("truncated"));
+        assert!(Binary_Handling::read(b"% ONLY\n;the end\n").unwrap_err().to_string().contains("line"));
+    }
+
+    #[test]
+    fn handlingCfgReadsTheRetailFile() {
+        let Some(root) = viceCityRoot() else { return; };
+        let path = root.join(r"data\handling.cfg");
+        let data = std::fs::read(&path).unwrap();
+        let h = Binary_Handling::read(&data).unwrap();
+        assert_eq!(h.Vehicles.len(), 106);
+        assert_eq!(h.Boats.len(), 11);
+        assert_eq!(h.Bikes.len(), 5);
+        assert_eq!(h.Aircraft.len(), 10);
+        assert_eq!(h.Vehicles[0].Id, "LANDSTAL");
+        assert_eq!(h.Vehicles[0].Mass, 1700.0);
+        assert_eq!(h.Vehicles[0].Flags, 0xC00B);
+        assert_eq!(h.Vehicles[0].Drive, "4");
+        assert_eq!(h.Vehicles[0].Engine, "D");
+        assert_eq!(h.Vehicles[0].FrontLights, 0);
+        assert_eq!(h.Vehicles[0].RearLights, 1);
+        assert_eq!(h.Boats[0].Id, "PREDATOR");
+        assert_eq!(h.Boats[0].ThrustY, "0.79".parse::<f32>().unwrap());
+        assert_eq!(h.Bikes[0].Id, "BIKE");
+        assert_eq!(h.Bikes[0].LeanFwdCOM, "0.33".parse::<f32>().unwrap());
+        assert_eq!(h.Aircraft[0].Id, "SEAPLANE");
+        assert_eq!(h.Aircraft[0].Thrust, "0.0032".parse::<f32>().unwrap());
+        assert_eq!(h.Vehicles.iter().find(|v| v.Id == "RCCOPTER").unwrap().Engine, "p");
+    }
+
+    #[test]
+    fn waterStopsAtTheStarAndKeepsOneRect() {
+        let text = b"; comment\n6.0,\t-3000.0,\t\t-3000.0,\t\t3000.0,\t\t3000.0,\t\t\n;0.0, -4479.0, -4479.0, 4479.0, 4479.0,\n* ;end of file\n";
+        let w = Binary_Water::read(text).unwrap();
+        assert_eq!(w.Planes.len(), 1);
+        assert_eq!(w.Planes[0].Level, "6.0".parse::<f32>().unwrap());
+        assert_eq!(w.Planes[0].XLeft, "-3000.0".parse::<f32>().unwrap());
+        assert_eq!(w.Planes[0].YBottom, "-3000.0".parse::<f32>().unwrap());
+        assert_eq!(w.Planes[0].XRight, "3000.0".parse::<f32>().unwrap());
+        assert_eq!(w.Planes[0].YTop, "3000.0".parse::<f32>().unwrap());
+        assert!(Binary_Water::read(b"; comment\n").unwrap_err().to_string().contains("truncated"));
+        assert!(Binary_Water::read(b"6.0, 1.0\n* ;end\n").unwrap_err().to_string().contains("line"));
+    }
+
+    #[test]
+    fn waterDatReadsTheRetailFile() {
+        let Some(root) = viceCityRoot() else { return; };
+        let path = root.join(r"data\water.dat");
+        let data = std::fs::read(&path).unwrap();
+        let w = Binary_Water::read(&data).unwrap();
+        assert_eq!(w.Planes.len(), 1);
+        assert_eq!(w.Planes[0].Level, "6.0".parse::<f32>().unwrap());
+        assert_eq!(w.Planes[0].XLeft, "-3000.0".parse::<f32>().unwrap());
+        assert_eq!(w.Planes[0].YBottom, "-3000.0".parse::<f32>().unwrap());
+        assert_eq!(w.Planes[0].XRight, "3000.0".parse::<f32>().unwrap());
+        assert_eq!(w.Planes[0].YTop, "3000.0".parse::<f32>().unwrap());
+    }
+
+    #[test]
+    fn zoneStopsAtEndAndKeepsTheRow() {
+        let text = b"# note\nzone\nRich2, 2, -41.223, -1696.02, 0.0, 158.777, -1476.02, 100.0, 1\nend\n";
+        let z = Binary_Zone::read(text).unwrap();
+        assert_eq!(z.Zones.len(), 1);
+        assert_eq!(z.Zones[0].Name, "Rich2");
+        assert_eq!(z.Zones[0].Type, 2);
+        assert_eq!(z.Zones[0].Level, 1);
+        assert_eq!(z.Zones[0].Min.x, "-41.223".parse::<f32>().unwrap());
+        assert_eq!(z.Zones[0].Min.y, "-1696.02".parse::<f32>().unwrap());
+        assert!(Binary_Zone::read(b"Rich2, 2, 0, 0, 0, 1, 1, 1, 1\n").unwrap_err().to_string().contains("bad magic"));
+        assert!(Binary_Zone::read(b"zone\n").unwrap_err().to_string().contains("truncated"));
+        assert!(Binary_Zone::read(b"zone\nRich2, 2, 0, 0, 0, 1, 1, 1\nend\n").unwrap_err().to_string().contains("line"));
+    }
+
+    #[test]
+    fn zoneFilesReadTheRetailBoxes() {
+        let Some(root) = viceCityRoot() else { return; };
+        let root = root.join("data");
+        let info = root.join("info.zon");
+        let info = Binary_Zone::read(&std::fs::read(&info).unwrap()).unwrap();
+        assert_eq!(info.Zones.len(), 165);
+        assert_eq!(info.Zones[0].Name, "Rich2");
+        assert_eq!(info.Zones[0].Type, 2);
+        assert_eq!(info.Zones[0].Level, 1);
+        assert_eq!(info.Zones[0].Min.x, "-41.223".parse::<f32>().unwrap());
+        assert_eq!(info.Zones[164].Name, "Airport");
+        let map = Binary_Zone::read(&std::fs::read(root.join("map.zon")).unwrap()).unwrap();
+        assert_eq!(map.Zones.len(), 33);
+        assert_eq!(map.Zones[0].Name, "Box01");
+        assert_eq!(map.Zones[0].Type, 3);
+        assert_eq!(map.Zones[0].Level, 2);
+        assert_eq!(map.Zones[0].Min.z, "-400.0".parse::<f32>().unwrap());
+        assert_eq!(map.Zones[32].Name, "Box06");
+        let navig = Binary_Zone::read(&std::fs::read(root.join("navig.zon")).unwrap()).unwrap();
+        assert_eq!(navig.Zones.len(), 12);
+        assert_eq!(navig.Zones[0].Name, "DTOWN");
+        assert_eq!(navig.Zones[0].Type, 0);
+        assert_eq!(navig.Zones[8].Name, "JUNKY");
+        assert_eq!(navig.Zones[8].Type, 1);
+        assert_eq!(navig.Zones[11].Name, "HAITI");
     }
 
     #[test]
@@ -1307,5 +2574,111 @@ mod tests {
         assert_eq!(pre.Geoms[0].Flags & 0x01000000, 0);
         assert_eq!(pre.Geoms[0].Version, 0x34003);
         assert!(pre.Geoms[0].Positions.len() > 0);
+    }
+
+    #[test]
+    fn sdtListsOneRecordAndRejectsAnOddSize() {
+        let mut rec = [0u8; 20];
+        rec[4] = 2;
+        rec[8..12].copy_from_slice(&8000u32.to_le_bytes());
+        rec[16..20].copy_from_slice(&0xFFFFFFFFu32.to_le_bytes());
+        let files = sdtFiles(&rec, 2).unwrap();
+        assert_eq!(files.len(), 1);
+        assert_eq!(files[0].path, "0000.wav");
+        assert_eq!(files[0].offset, 0);
+        assert_eq!(files[0].packedSize, 2);
+        assert_eq!(files[0].fileSize, 46);
+        let tag = files[0].tag.asBytes().unwrap();
+        assert_eq!(u32::from_le_bytes(tag[0..4].try_into().unwrap()), 8000);
+        assert_eq!(u32::from_le_bytes(tag[8..12].try_into().unwrap()), 0xFFFFFFFF);
+        let wav = sdtWav(&[0x11, 0x22], 8000).unwrap();
+        assert_eq!(&wav[..4], b"RIFF");
+        assert_eq!(wav.len(), 46);
+        rec[4] = 1;
+        assert!(sdtFiles(&rec, 2).unwrap_err().to_string().contains("truncated"));
+        assert!(sdtFiles(&[], 0).unwrap_err().to_string().contains("truncated"));
+        assert!(sdtFiles(&[0u8; 19], 0).unwrap_err().to_string().contains("truncated"));
+    }
+
+    #[test]
+    fn sdtReadsTheRetailBank() {
+        let Some(root) = viceCityRoot() else { return; };
+        let sdtPath = root.join(r"Audio\sfx.SDT");
+        let rawPath = root.join(r"Audio\sfx.RAW");
+        let sdt = std::fs::read(&sdtPath).unwrap();
+        let rawLen = std::fs::metadata(&rawPath).unwrap().len();
+        let files = sdtFiles(&sdt, rawLen).unwrap();
+        assert_eq!(files.len(), 9941);
+        assert_eq!(files[0].path, "0000.wav");
+        assert_eq!(files[0].offset, 0);
+        assert_eq!(files[0].packedSize, 1400);
+        assert_eq!(files[0].fileSize, 1444);
+        let tag = files[0].tag.asBytes().unwrap();
+        assert_eq!(u32::from_le_bytes(tag[0..4].try_into().unwrap()), 26513);
+        assert_eq!(u32::from_le_bytes(tag[4..8].try_into().unwrap()), 1232);
+        assert_eq!(u32::from_le_bytes(tag[8..12].try_into().unwrap()), 1398);
+        let tag100 = files[100].tag.asBytes().unwrap();
+        assert_eq!(u32::from_le_bytes(tag100[0..4].try_into().unwrap()), 12000);
+        assert_eq!(u32::from_le_bytes(tag100[8..12].try_into().unwrap()), 0xFFFFFFFF);
+        let last = &files[9940];
+        assert_eq!(last.offset + last.packedSize, rawLen as i64);
+        let tag439 = files[439].tag.asBytes().unwrap();
+        assert_eq!(u32::from_le_bytes(tag439[8..12].try_into().unwrap()), 134678);
+        let mut file = std::fs::File::open(&rawPath).unwrap();
+        file.seek(SeekFrom::Start(0)).unwrap();
+        let mut pcm = vec![0u8; 1400];
+        file.read_exact(&mut pcm).unwrap();
+        let wav = sdtWav(&pcm, 26513).unwrap();
+        assert_eq!(&wav[..4], b"RIFF");
+        assert_eq!(u32::from_le_bytes(wav[24..28].try_into().unwrap()), 26513);
+        assert_eq!(wav.len(), 1444);
+        let arc = archive(&sdtPath.to_string_lossy());
+        let mut index = std::fs::File::open(&sdtPath).unwrap();
+        getResult(Binary_Sdt.read(&arc, Some(&mut index), &Tag::None)).unwrap();
+        let listed = arc.files().unwrap();
+        assert_eq!(listed.len(), 9941);
+        let mut body = getResult(Binary_Sdt.readData(&arc, None, &listed[0], &Tag::None)).unwrap().unwrap();
+        let mut got = Vec::new();
+        body.read_to_end(&mut got).unwrap();
+        assert_eq!(got.len(), 1444);
+        assert_eq!(&got[..4], b"RIFF");
+        assert_eq!(u32::from_le_bytes(got[24..28].try_into().unwrap()), 26513);
+    }
+
+    #[test]
+    fn adfReadsOneFrameAndRejectsAShortFile() {
+        let adf = Binary_Adf::read(vec![0xDD, 0xD9, 0xBA, 0x26]).unwrap();
+        assert_eq!(&adf.Data[..], &[0xFF, 0xFB, 0x98, 0x04]);
+        assert_eq!((adf.Version, adf.Layer, adf.BitRate, adf.SampleRate, adf.Channels), (1, 3, 128, 32000, 2));
+        let chat = Binary_Adf::read(vec![0xDD, 0xD0, 0xAA, 0x42]).unwrap();
+        assert_eq!((chat.Version, chat.Layer, chat.BitRate, chat.SampleRate, chat.Channels), (2, 3, 64, 16000, 2));
+        assert!(Binary_Adf::read(vec![0, 0, 0]).unwrap_err().to_string().contains("truncated"));
+        assert!(Binary_Adf::read(vec![0, 0, 0, 0]).unwrap_err().to_string().contains("bad magic"));
+    }
+
+    #[test]
+    fn adfReadsTheRetailStations() {
+        let Some(root) = viceCityRoot() else { return; };
+        let cases = [
+            ("EMOTION.adf", 52853184u64, 1, 128, 32000, false),
+            ("ESPANT.adf", 53224128, 1, 128, 32000, false),
+            ("FEVER.adf", 54946944, 1, 128, 32000, false),
+            ("FLASH.adf", 53359488, 1, 128, 32000, false),
+            ("VROCK.adf", 69740352, 1, 128, 32000, false),
+            ("WAVE.adf", 63460224, 1, 128, 32000, false),
+            ("WILD.adf", 52418880, 1, 128, 32000, false),
+            ("KCHAT.adf", 49886336, 2, 64, 16000, true),
+            ("VCPR.adf", 41475296, 2, 64, 16000, true),
+        ];
+        for (name, len, ver, rate, hz, tag) in cases {
+            let data = std::fs::read(root.join("Audio").join(name)).unwrap();
+            assert_eq!(data.len() as u64, len);
+            let adf = Binary_Adf::read(data).unwrap();
+            assert_eq!(adf.Data.len() as u64, len);
+            assert_eq!((adf.Version, adf.Layer, adf.BitRate, adf.SampleRate, adf.Channels), (ver, 3, rate, hz, 2));
+            assert_eq!(adf.Data[0], 0xFF);
+            assert_eq!(adf.Data[1], if ver == 1 { 0xFB } else { 0xF2 });
+            if tag { assert_eq!(&adf.Data[adf.Data.len() - 128..adf.Data.len() - 125], b"TAG"); }
+        }
     }
 }

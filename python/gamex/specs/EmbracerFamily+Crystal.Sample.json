@@ -1,20 +1,4 @@
 ﻿{
-  "CnB": {
-    "name": "Crash 'n Burn",
-    "files": []
-  },
-  "TE": {
-    "name": "Total Eclipse",
-    "files": []
-  },
-  "OWI": {
-    "name": "Off-World Interceptor",
-    "files": []
-  },
-  "SS": {
-    "name": "Samurai Shodown",
-    "files": []
-  },
   "Gex": {
     "name": "Gex",
     "files": [
@@ -96,14 +80,6 @@
       }
     ]
   },
-  "SE": {
-    "name": "Solar Eclipse",
-    "files": []
-  },
-  "3DBB": {
-    "name": "3D Baseball",
-    "files": []
-  },
   "P2": {
     "name": "Pandemonium 2",
     "files": [
@@ -173,10 +149,6 @@
         "type": "Unknown"
       }
     ]
-  },
-  "Akuji": {
-    "name": "Akuji the Heartless",
-    "files": []
   },
   "Gex3": {
     "name": "Gex 3: Deep Cover Gecko",
@@ -308,7 +280,7 @@
       },
       {
         "path": "1/OBJECT/ALKLENS_1.SRM",
-        "type": "Unknown"
+        "type": "Model"
       },
       {
         "path": "1/OBJECT/ALUKA.SRA",
@@ -332,14 +304,6 @@
       }
     ]
   },
-  "WDW": {
-    "name": "Walt Disney World Quest: Magical Racing Tour",
-    "files": []
-  },
-  "102D": {
-    "name": "102 Dalmatians: Puppies to the Rescue",
-    "files": []
-  },
   "LoK:SR2": {
     "name": "Soul Reaver 2",
     "files": [
@@ -361,10 +325,6 @@
       }
     ]
   },
-  "MDR": {
-    "name": "Mad Dash Racing",
-    "files": []
-  },
   "LoK:BO2": {
     "name": "Blood Omen 2",
     "files": [
@@ -381,12 +341,16 @@
         "type": "Unknown"
       },
       {
+        "path": "data/after_iq.big:0000.symlist",
+        "type": "Unknown"
+      },
+      {
         "path": "data/after_iq.san",
         "type": "Unknown"
       },
       {
         "path": "data/arrowdown.raw",
-        "type": "Unknown"
+        "type": "Texture"
       },
       {
         "path": "data/awakens.dat",
@@ -394,7 +358,7 @@
       },
       {
         "path": "data/debug.fnt",
-        "type": "Unknown"
+        "type": "Text"
       },
       {
         "path": "data/dsstdfx.bin",
@@ -402,11 +366,11 @@
       },
       {
         "path": "data/game.erg",
-        "type": "Unknown"
+        "type": "Text"
       },
       {
         "path": "data/kain.react",
-        "type": "Unknown"
+        "type": "Text"
       },
       {
         "path": "data/pc.rkv",
@@ -430,10 +394,6 @@
         "type": "Unknown"
       }
     ]
-  },
-  "Whip": {
-    "name": "Whiplash",
-    "files": []
   },
   "PSB": {
     "name": "Project: Snowblind",
@@ -560,10 +520,6 @@
       }
     ]
   },
-  "LC:RR": {
-    "name": "Lara Croft: Relic Run",
-    "files": []
-  },
   "TR:R": {
     "name": "Rise of the Tomb Raider",
     "files": [
@@ -638,32 +594,12 @@
     "name": "Marvel's Avengers",
     "files": []
   },
-  "PDark": {
-    "name": "Perfect Dark",
-    "files": []
-  },
   "TR:TBA": {
     "name": "Tomb Raider: Legacy of Atlantis",
     "files": []
   },
-  "Horde": {
-    "name": "The Horde",
-    "files": []
-  },
   "SC2": {
     "name": "Star Control II",
-    "files": []
-  },
-  "SNJ95": {
-    "name": "Slam 'N Jam '95",
-    "files": []
-  },
-  "SNJ96": {
-    "name": "Slam 'N Jam '96 Featuring Magic & Kareem",
-    "files": []
-  },
-  "BD": {
-    "name": "Blazing Dragons",
     "files": []
   },
   "P1": {

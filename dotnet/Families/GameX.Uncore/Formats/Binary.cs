@@ -1,4 +1,4 @@
-using GameX.Uncore.Formats.Apple;
+﻿using GameX.Uncore.Formats.Apple;
 using ICSharpCode.SharpZipLib.Zip;
 using OpenX;
 using OpenX.Gfx;
@@ -36,7 +36,7 @@ public class Binary_Bik(BinaryReader r, int fileSize) : IHaveMetaInfo {
     public readonly byte[] Data = r.ReadBytes(fileSize);
 
     List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) => [
-        new(null, new MetaContent { Type = "Text", Name = Path.GetFileName(file.Path), Value = "BIK Video" }),
+        new(null, new MetaContent { Type = "Video", Name = Path.GetFileName(file.Path), Value = new MemoryStream(Data), Tag = Path.GetExtension(file.Path) }),
     ];
 }
 

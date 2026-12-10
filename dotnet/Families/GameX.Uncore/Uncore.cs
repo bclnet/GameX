@@ -54,6 +54,7 @@ public class UncoreArchive : Archive {
             ".pcx" => (0, Binary_Pcx.Factory),
             ".tga" => (0, Binary_Tga.Factory),
             ".dds" => (0, Binary_Dds.Factory),
+            ".bik" or ".ogv" or ".avi" or ".wmv" or ".mp4" or ".mpg" or ".mpeg" or ".webm" or ".mov" or ".m4v" or ".mkv" => (0, Binary_Bik.Factory),
             ".start" => (0, Binary_Engine.Factory),
             _ => source.Path switch {
                 "testtri.gfx" => (0, Binary_TestTri.Factory),

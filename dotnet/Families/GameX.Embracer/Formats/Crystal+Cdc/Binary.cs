@@ -1,4 +1,5 @@
-﻿using System;
+﻿using GameX.Uncore.Formats;
+using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 using System.IO;
@@ -10,6 +11,7 @@ namespace GameX.Embracer.Formats.Cdc;
 // Legend and later store a sector, position = offset << 11. Legend and Anniversary split on 0x9600000.
 // Underworld and later split on 0x7FF00000. A 0 alignment in the Deus Ex header uses that later value.
 // Soul Reaver 2 and Defiance store a byte position in the one file. The uint16 pad may be nonzero.
+// The 2024 Defiance remaster stores sorted hashes, then 24-byte records: size, byte offset, and a zero field.
 // Tiger magic is TAFS. This Temple of Osiris install is version 4, so the version field picks the entry.
 // Names are hashes. A repeated hash is another specialisation. compressedLength > 0 is zlib and is not decoded.
 
@@ -35,7 +37,7 @@ public class Binary_Bigfile : ArcBinary<Binary_Bigfile> {
             }
             r.BaseStream.Position = 0;
         }
-        if (ext == ".dat") ReadSr2(source, r, length);
+        if (ext == ".dat") { if (!ReadRemaster(source, r, length)) ReadSr2(source, r, length); }
         else ReadLegend(source, r, length);
         return Task.CompletedTask;
     }
@@ -79,6 +81,49 @@ public class Binary_Bigfile : ArcBinary<Binary_Bigfile> {
             Add(source, files, seen, i, $"{hashes[i]:X8}.{U32(raw, o + 8):X8}", hashes[i], U32(raw, o), (long)U32(raw, o + 4) << 11, align, I32(raw, o + 12) > 0 ? I32(raw, o + 12) : 0);
         }
         source.Files = files;
+    }
+
+    static bool ReadRemaster(BinaryArchive source, BinaryReader r, long length) {
+        r.BaseStream.Position = 0;
+        var count = r.ReadUInt32();
+        if (count == 0 || count > 500_000) { r.BaseStream.Position = 0; return false; }
+        var index = 4L + count * 28L;
+        if (index > length || count * 24L > int.MaxValue) { r.BaseStream.Position = 0; return false; }
+        var hashes = ReadU32(r, (int)count);
+        for (var i = 1; i < count; i++) if (hashes[i] < hashes[i - 1]) { r.BaseStream.Position = 0; return false; }
+        var raw = ReadExact(r, (int)count * 24);
+        var any = false;
+        for (var i = 0; i < count; i++) {
+            var size = U64(raw, i * 24);
+            var pos = U64(raw, i * 24 + 8);
+            var reserved = U64(raw, i * 24 + 16);
+            if (reserved != 0 || pos > (ulong)length || size > (ulong)length || pos + size > (ulong)length || (size > 0 && pos < (ulong)index)) {
+                r.BaseStream.Position = 0;
+                return false;
+            }
+            if (size > 0) any = true;
+        }
+        if (!any) { r.BaseStream.Position = 0; return false; }
+        var part = Path.GetFileName(source.BinPath);
+        var files = new List<FileSource>((int)count);
+        var seen = new HashSet<string>();
+        for (var i = 0; i < count; i++) {
+            var name = $"{hashes[i]:X8}";
+            if (!seen.Add(name)) name = $"{name}~{i}";
+            var size = U64(raw, i * 24);
+            files.Add(new FileSource {
+                Id = (int)i,
+                Path = name,
+                Offset = (long)U64(raw, i * 24 + 8),
+                FileSize = (long)size,
+                PackedSize = (long)size,
+                Compressed = 0,
+                Hash = hashes[i],
+                Tag = part,
+            });
+        }
+        source.Files = files;
+        return true;
     }
 
     static void ReadSr2(BinaryArchive source, BinaryReader r, long length) {
@@ -165,6 +210,7 @@ public class Binary_Bigfile : ArcBinary<Binary_Bigfile> {
 
     static uint U32(byte[] b, int o) => BinaryPrimitives.ReadUInt32LittleEndian(b.AsSpan(o));
     static int I32(byte[] b, int o) => BinaryPrimitives.ReadInt32LittleEndian(b.AsSpan(o));
+    static ulong U64(byte[] b, int o) => BinaryPrimitives.ReadUInt64LittleEndian(b.AsSpan(o));
 }
 
 #endregion
@@ -282,3 +328,151 @@ static class CdcParts {
         throw new FileNotFoundException(part);
     }
 }
+
+// Tomb Raider Legend and Anniversary DRM is version 14. Relocations sit in front of
+// each section and are not applied. Underworld is version 19, bare or inside CDRM.
+// A CDRM block flag of 2 is zlib. The section bytes are not decoded.
+// https://cdcengine.re/docs/files/drm/
+
+#region Binary_Drm
+
+/// <summary>
+/// Binary_Drm
+/// </summary>
+public class Binary_Drm : IHaveMetaInfo {
+    const uint CdrmMagic = 0x4D524443;
+    const int MaxBlock = 262144;
+    static readonly string[] Types = ["General", "Empty", "Animation", "PushbufferWc", "Pushbuffer", "Texture", "Wave", "DTPData", "Script", "ShaderLib"];
+    static readonly string[] Later = ["General", "Empty", "Animation", "PushbufferWc", "Pushbuffer", "Texture", "Wave", "DTPData", "Script", "ShaderLib", "Material", "Obj", "Mesh", "UNK13"];
+
+    public readonly int Version;
+    public readonly (byte Type, int Size, uint Id, uint Spec)[] Sections;
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        if (r.BaseStream.Length >= 4) {
+            var ver = r.ReadUInt32();
+            r.BaseStream.Position = 0;
+            if (ver == 14) return Task.FromResult<object>(new Binary_Drm(r, f.FileSize));
+            if (ver == 19 || ver == CdrmMagic) {
+                if (f.FileSize < 4 || f.FileSize > int.MaxValue) throw new FormatException("Binary_Drm: unknown magic");
+                var raw = r.ReadBytes((int)f.FileSize);
+                if (raw.Length != f.FileSize) throw new FormatException("Binary_Drm: truncated");
+                return Task.FromResult<object>(ver == 19 ? Read19(raw) : ReadCdrm(raw));
+            }
+        }
+        r.BaseStream.Position = 0;
+        return Task.FromResult<object>(r.BaseStream);
+    }
+
+    public Binary_Drm(BinaryReader r, long fileSize) {
+        if (fileSize < 8 || fileSize > int.MaxValue) throw new FormatException("Binary_Drm: unknown magic");
+        var version = r.ReadInt32();
+        var count = r.ReadInt32();
+        if (version != 14 || count < 1 || count > 100000 || 8L + (long)count * 20 > fileSize) throw new FormatException("Binary_Drm: unknown magic");
+        var raw = r.ReadBytes(count * 20);
+        if (raw.Length != count * 20) throw new FormatException("Binary_Drm: truncated");
+        var sections = new (byte Type, int Size, uint Id, uint Spec)[count];
+        var cursor = 8L + (long)count * 20;
+        for (var i = 0; i < count; i++) {
+            var at = i * 20;
+            var size = BinaryPrimitives.ReadInt32LittleEndian(raw.AsSpan(at));
+            var type = raw[at + 4];
+            var rel = BinaryPrimitives.ReadUInt32LittleEndian(raw.AsSpan(at + 8)) >> 8;
+            if (size < 0 || rel > 1_000_000) throw new FormatException("Binary_Drm: unknown magic");
+            var span = (long)rel * 8 + size;
+            if (cursor + span > fileSize) throw new FormatException("Binary_Drm: truncated");
+            cursor += span;
+            sections[i] = (type, size, BinaryPrimitives.ReadUInt32LittleEndian(raw.AsSpan(at + 12)), BinaryPrimitives.ReadUInt32LittleEndian(raw.AsSpan(at + 16)));
+        }
+        if (cursor != fileSize) throw new FormatException("Binary_Drm: unknown magic");
+        Version = version;
+        Sections = sections;
+    }
+
+    Binary_Drm(int version, (byte Type, int Size, uint Id, uint Spec)[] sections) {
+        Version = version;
+        Sections = sections;
+    }
+
+    static Binary_Drm ReadCdrm(byte[] data) {
+        if (data.Length < 16) throw new FormatException("Binary_Drm: unknown magic");
+        var blocks = BinaryPrimitives.ReadInt32LittleEndian(data.AsSpan(8));
+        if (BinaryPrimitives.ReadUInt32LittleEndian(data) != CdrmMagic || blocks < 1 || blocks > 100000 || 16L + (long)blocks * 8 > data.Length) throw new FormatException("Binary_Drm: unknown magic");
+        var pos = Align16(16 + blocks * 8);
+        if (pos > data.Length) throw new FormatException("Binary_Drm: truncated");
+        using var inflated = new MemoryStream();
+        for (var i = 0; i < blocks; i++) {
+            var at = 16 + i * 8;
+            var usize = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(at));
+            var csize = BinaryPrimitives.ReadInt32LittleEndian(data.AsSpan(at + 4));
+            var flag = usize & 0xFF;
+            var rawSize = (int)(usize >> 8);
+            if (csize < 0 || rawSize < 0 || rawSize > MaxBlock || (long)pos + csize > data.Length) throw new FormatException("Binary_Drm: unknown magic");
+            byte[] piece;
+            if (flag == 1) {
+                if (csize != rawSize) throw new FormatException("Binary_Drm: unknown magic");
+                piece = data.AsSpan(pos, csize).ToArray();
+            }
+            else if (flag == 2) {
+                try { piece = new BinaryReader(new MemoryStream(data, pos, csize, false)).DecompressZlib(csize, rawSize); }
+                catch (Exception) { throw new FormatException("Binary_Drm: unknown magic"); }
+                if (piece.Length != rawSize) throw new FormatException("Binary_Drm: unknown magic");
+            }
+            else throw new FormatException("Binary_Drm: unknown magic");
+            inflated.Write(piece);
+            var end = pos + csize;
+            pos = Align16(end);
+            if (i + 1 < blocks && pos > data.Length) throw new FormatException("Binary_Drm: truncated");
+            if (i + 1 == blocks && end != data.Length) throw new FormatException("Binary_Drm: unknown magic");
+        }
+        return Read19(inflated.ToArray());
+    }
+
+    static Binary_Drm Read19(byte[] data) {
+        if (data.Length < 24) throw new FormatException("Binary_Drm: unknown magic");
+        var version = BinaryPrimitives.ReadInt32LittleEndian(data);
+        var nameSize = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(4));
+        var padSize = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(8));
+        var count = BinaryPrimitives.ReadInt32LittleEndian(data.AsSpan(20));
+        if (version != 19 || count < 1 || count > 100000) throw new FormatException("Binary_Drm: unknown magic");
+        var table = 24L + (long)count * 20;
+        if (table > data.Length) throw new FormatException("Binary_Drm: unknown magic");
+        var cursor = table + nameSize + padSize;
+        if (cursor > data.Length) throw new FormatException("Binary_Drm: truncated");
+        var sections = new (byte Type, int Size, uint Id, uint Spec)[count];
+        for (var i = 0; i < count; i++) {
+            var at = 24 + i * 20;
+            var size = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(at));
+            var type = data[at + 4];
+            var skip = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(at + 8)) >> 8;
+            if (size > int.MaxValue) throw new FormatException("Binary_Drm: unknown magic");
+            var span = (long)skip + size;
+            if (cursor + span > data.Length) throw new FormatException("Binary_Drm: truncated");
+            cursor += span;
+            sections[i] = (type, (int)size, BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(at + 12)), BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(at + 16)));
+        }
+        if (cursor != data.Length) throw new FormatException("Binary_Drm: unknown magic");
+        return new Binary_Drm(version, sections);
+    }
+
+    static int Align16(int pos) => (pos + 15) & ~15;
+
+    static string TypeName(byte type, int version) {
+        var names = version >= 19 ? Later : Types;
+        return type < names.Length ? names[type] : type.ToString();
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
+        var counts = new int[256];
+        foreach (var s in Sections) counts[s.Type]++;
+        var items = new List<MetaInfo> {
+            new($"Version: {Version}"),
+            new($"Sections: {Sections.Length}"),
+        };
+        for (var i = 0; i < counts.Length; i++) if (counts[i] != 0) items.Add(new($"{TypeName((byte)i, Version)}: {counts[i]}"));
+        if (Sections.Length > 0) items.Add(new($"First: {TypeName(Sections[0].Type, Version)} {Sections[0].Id:X8}"));
+        return [new("Binary_Drm", items: items)];
+    }
+}
+
+#endregion

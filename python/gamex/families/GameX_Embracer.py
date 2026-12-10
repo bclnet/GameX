@@ -15,9 +15,9 @@ Binary_Wed = _wed.Binary_Wed
 from gamex.families.Epic.formats.binary import Binary_Pck
 from gamex.families.GameX_Epic import EpicArchive
 from gamex.families.GameX_Uncore import UncoreArchive
-from gamex.families.Embracer.formats.binary_crystal import Binary_Jam, Binary_Pkg, Binary_Sag
+from gamex.families.Embracer.formats.binary_crystal import Binary_Goe, Binary_Jam, Binary_Pkg, Binary_Rkv, Binary_Sag, Binary_San, Binary_Srm, Binary_SrDat, Binary_Tfb, Binary_War
 _cdc = importlib.import_module("gamex.families.Embracer.formats.crystal+cdc.binary")
-Binary_Bigfile, Binary_Tiger = _cdc.Binary_Bigfile, _cdc.Binary_Tiger
+Binary_Bigfile, Binary_Drm, Binary_Tiger = _cdc.Binary_Bigfile, _cdc.Binary_Drm, _cdc.Binary_Tiger
 from gamex.families.Crytek.formats.binary import Binary_Cry3
 from gamex.families.GameX_Crytek import CrytekArchive
 _foura = importlib.import_module("gamex.families.Embracer.formats.x4a+4a.binary")
@@ -67,6 +67,18 @@ class BeamdogArchive(BinaryArchive, ITransformAsset):
 
     #endregion
 
+def _cdcHash(path: str) -> bool:
+    name = os.path.basename(path or '')
+    tilde = name.find('~')
+    if tilde >= 0:
+        if tilde + 1 >= len(name) or not name[tilde + 1:].isdigit(): return False
+        name = name[:tilde]
+    if len(name) != 17 or name[8] != '.': return False
+    for i, c in enumerate(name):
+        if i == 8: continue
+        if not (c.isdigit() or ('A' <= c <= 'F') or ('a' <= c <= 'f')): return False
+    return True
+
 # CrystalArchive
 class CrystalArchive(BinaryArchive):
     def __init__(self, parent: Archive, state: BinaryState):
@@ -85,15 +97,24 @@ class CrystalArchive(BinaryArchive):
             case _, '.pkg': return Binary_Pkg()
             case 'Cdc', '.tiger': return Binary_Tiger()
             case 'Cdc', '.000' | '.dat': return Binary_Bigfile()
+            case _, '.dat': return Binary_SrDat()
+            case _, '.big': return Binary_Goe()
+            case _, '.rkv': return Binary_Rkv()
             case _: raise ValueError(extension)
 
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
-        match _pathExtension(source.path).lower():
+        extension = _pathExtension(source.path).lower()
+        if game.id == 'LoK:BO2' and extension == '.raw': return (0, Binary_War.factory)
+        if game.id == 'LoK:BO2' and extension == '.san': return (0, Binary_San.factory)
+        if game.id in ('TR:L', 'TR:A', 'TR:U') and _cdcHash(source.path): return (0, Binary_Drm.factory)
+        match extension:
             case '.cnf': return (0, Binary_Txt.factory)
             case '.jam': return (0, Binary_Jam.factory)
             case '.sag': return (0, Binary_Sag.factory)
-            case '.nfo' | '.json' | '.hlsl' | '.toc' | '.rtf': return (0, Binary_Txt.factory)
+            case '.tfb': return (0, Binary_Tfb.factory)
+            case '.srm': return (0, Binary_Srm.factory)
+            case '.nfo' | '.json' | '.hlsl' | '.toc' | '.rtf' | '.erg' | '.react' | '.fnt': return (0, Binary_Txt.factory)
             case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

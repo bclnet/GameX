@@ -1,15 +1,20 @@
 // PORT-SOURCE: Families/GameX.Embracer/Crystal/Formats/Binary.cs
-// PORT-SHA: 54f214bdfe74958e
+// PORT-SHA: 1170881cd156e0cf
 // PORT-STATUS: done
 //
-// Binary_Pkg, Binary_Sag, and Binary_Jam. The Mode 2 list is Uncore Binary_Iso.
+// Binary_Pkg, Binary_Sag, Binary_Jam, Binary_Tfb, Binary_SrDat, Binary_Srm, Binary_Goe, Binary_Rkv, Binary_War, and Binary_San. The Mode 2 list is Uncore Binary_Iso.
 
+use std::any::Any;
+use std::collections::HashSet;
 use std::io::{self, Cursor, Error, ErrorKind, Read, Seek, SeekFrom};
-use std::sync::{Arc, LazyLock};
+use std::sync::{Arc, LazyLock, Weak};
 use gamex::binary::{ArcBinary, Archive, BinaryArchive, Stream, Task};
 use gamex::meta::{fileName, FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager, Tag};
+use openx_gfx::gfx::{AnyArc, ITexture, TextureAsBytes};
+use openx_gfx::gfx_texture::{TextureFlags, TextureFormat, TexturePixel};
 use openx_poly::prelude::BinaryReaderExt;
 use openx_vfx::vfx::VfsRead;
+use glam::{Vec2, Vec3};
 
 fn streamLen(r: &mut dyn VfsRead) -> io::Result<u64> {
     let pos = r.stream_position()?;
@@ -169,6 +174,7 @@ fn pkgExt(r: &mut dyn VfsRead, length: u64, offset: u64, size: u64) -> io::Resul
     else if b.len() >= 4 && &b[0..4] == b"OggS" { ".ogg".into() }
     else if b.len() >= 4 && &b[0..4] == b"JAM\x00" { ".jam".into() }
     else if b.len() >= 4 && &b[0..4] == b"SLAG" { ".sag".into() }
+    else if b.len() >= 3 && &b[0..3] == b"TFB" { ".tfb".into() }
     else { String::new() })
 }
 
@@ -341,6 +347,691 @@ impl IHaveMetaInfo for Binary_Jam {
             MetaInfo::new(Some(format!("C: {}", self.c)), Tag::None, vec![], false),
         ], false),
     ] }
+}
+
+// #endregion
+
+// Pandemonium TFB TILER 1.01. The index chunk is skipped. The picture is 256-wide RGB after the 10 00 marker.
+
+// #region Binary_Tfb
+
+const PictureWidth: i32 = 256;
+
+pub struct Binary_Tfb {
+    pixels: Vec<u8>,
+    pub width: i32,
+    pub height: i32,
+    me: Weak<Binary_Tfb>,
+}
+
+impl Binary_Tfb {
+    const FORMAT: (TextureFormat, TexturePixel) = (TextureFormat::RGBA32, TexturePixel::Unknown);
+
+    pub fn factory<'a>(r: &'a mut Stream, f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        fromResult(Self::decode(r, f.fileSize).map(|mut s| Tag::Info(Arc::new_cyclic(|w| { s.me = w.clone(); s }))))
+    }
+
+    pub fn decode(r: &mut Stream, fileSize: i64) -> io::Result<Self> {
+        if fileSize < 31 || fileSize > i32::MAX as i64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Tfb: unknown magic")); }
+        let raw = r.readBytes(fileSize as usize)?;
+        if raw.len() != fileSize as usize { return Err(Error::new(ErrorKind::InvalidData, "Binary_Tfb: unknown magic")); }
+        let (height, pixels) = imageAt(&raw)?;
+        Ok(Self { pixels, width: PictureWidth, height, me: Weak::new() })
+    }
+
+    pub fn create<T>(&self, _platform: &str, func: impl FnOnce(Box<dyn Any>) -> T) -> io::Result<T> {
+        Ok(func(Box::new(TextureAsBytes { bytes: self.pixels.clone(), format: Arc::new(Self::FORMAT) as AnyArc, spans: vec![] })))
+    }
+}
+
+impl ITexture for Binary_Tfb {
+    fn width(&self) -> i32 { self.width }
+    fn height(&self) -> i32 { self.height }
+    fn depth(&self) -> i32 { 0 }
+    fn mipMaps(&self) -> i32 { 1 }
+    fn texFlags(&self) -> TextureFlags { TextureFlags::empty() }
+    fn create(&self, platform: &str, func: &mut dyn FnMut(&dyn Any)) -> io::Result<()> { Self::create(self, platform, |x| func(&*x)) }
+}
+
+impl IHaveMetaInfo for Binary_Tfb {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let value = self.me.upgrade().map_or(Tag::None, |s| Tag::Texture(s));
+        vec![
+            MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent {
+                type_: "Texture".into(), name: file.map_or(String::new(), |s| fileName(&s.path)), value, ..Default::default()
+            })), vec![], false),
+            MetaInfo::new(Some("Binary_Tfb".into()), Tag::None, vec![
+                MetaInfo::new(Some(format!("Width: {}", self.width)), Tag::None, vec![], false),
+                MetaInfo::new(Some(format!("Height: {}", self.height)), Tag::None, vec![], false),
+            ], false),
+        ]
+    }
+}
+
+fn imageAt(raw: &[u8]) -> io::Result<(i32, Vec<u8>)> {
+    if raw.len() < 23 || &raw[0..14] != b"TFB TILER 1.01" { return Err(Error::new(ErrorKind::InvalidData, "Binary_Tfb: unknown magic")); }
+    let chunk = u32::from_le_bytes(raw[19..23].try_into().unwrap()) as usize;
+    if chunk < 4 || raw.len() < 4 || chunk > raw.len() - 4 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Tfb: unknown magic")); }
+    let mut found = None;
+    let mut limit = raw.len() - chunk - 4;
+    if limit > 23 + 4096 { limit = 23 + 4096; }
+    let mut p = 23usize;
+    while p <= limit {
+        let mark = p + chunk;
+        if raw[mark] == 0x10 && raw[mark + 1] == 0x00 {
+            let h = u16::from_le_bytes([raw[mark + 2], raw[mark + 3]]) as usize;
+            let pix = h * 256 * 3;
+            if h > 0 && mark + 4 + pix == raw.len() {
+                if found.is_some() { return Err(Error::new(ErrorKind::InvalidData, "Binary_Tfb: unknown magic")); }
+                found = Some(mark);
+            }
+        }
+        p += 1;
+    }
+    let found = found.ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Tfb: unknown magic"))?;
+    let height = u16::from_le_bytes([raw[found + 2], raw[found + 3]]) as i32;
+    let n = height as usize * 256 * 3;
+    let mut pixels = vec![0u8; height as usize * 256 * 4];
+    let mut d = 0usize;
+    let mut i = 0usize;
+    while i < n {
+        pixels[d] = raw[found + 4 + i];
+        pixels[d + 1] = raw[found + 4 + i + 1];
+        pixels[d + 2] = raw[found + 4 + i + 2];
+        pixels[d + 3] = 255;
+        d += 4;
+        i += 3;
+    }
+    Ok((height, pixels))
+}
+
+// #endregion
+
+// Soul Reaver BIGFILE.DAT. A count, then 16-byte records (hash, size, offset, name[4]).
+// An offset inside the directory is not this table.
+
+// #region Binary_SrDat
+
+pub struct Binary_SrDat;
+
+impl Binary_SrDat {
+    pub fn current() -> Arc<dyn ArcBinary> {
+        static CURRENT: LazyLock<Arc<dyn ArcBinary>> = LazyLock::new(|| Arc::new(Binary_SrDat));
+        CURRENT.clone()
+    }
+}
+
+impl ArcBinary for Binary_SrDat {
+    fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            let length = streamLen(r)?;
+            if length < 20 { return Err(Error::new(ErrorKind::InvalidData, "Binary_SrDat: unknown magic")); }
+            let head = readAt(r, 0, 4)?;
+            let count = u32::from_le_bytes(head[0..4].try_into().unwrap());
+            if count < 1 || count > 100000 {
+                return Err(Error::new(ErrorKind::InvalidData, format!("Binary_SrDat: unknown magic {count:08X}")));
+            }
+            let dir = 4u64 + count as u64 * 16;
+            if dir > length { return Err(Error::new(ErrorKind::InvalidData, "Binary_SrDat: unknown magic")); }
+            let raw = readAt(r, 0, dir as usize)?;
+            let mut files = Vec::with_capacity(count as usize);
+            let mut p = 4usize;
+            for i in 0..count {
+                let hash = u32::from_le_bytes(raw[p..p + 4].try_into().unwrap());
+                let size = u32::from_le_bytes(raw[p + 4..p + 8].try_into().unwrap());
+                let offset = u32::from_le_bytes(raw[p + 8..p + 12].try_into().unwrap());
+                let name = recordName(&raw[p + 12..p + 16]);
+                p += 16;
+                let end = (offset as u64).saturating_add(size as u64);
+                if (offset as u64) < dir || end > length {
+                    return Err(Error::new(ErrorKind::InvalidData, "Binary_SrDat: unknown magic"));
+                }
+                let label = if name.is_empty() { format!("{hash:08X}") } else { name };
+                files.push(Arc::new(FileSource { path: format!("{i:04}.{label}"), offset: offset as i64, fileSize: size as i64, ..Default::default() }));
+            }
+            source.setFiles(Some(files));
+            Ok(())
+        })
+    }
+
+    fn readData<'a>(&'a self, _source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, _option: &'a Tag) -> Task<'a, Option<Stream>> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            let length = streamLen(r)?;
+            let size = file.fileSize;
+            let end = if file.offset < 0 { None } else { (file.offset as u64).checked_add(size as u64) };
+            if size < 0 || size > i32::MAX as i64 || end.map(|e| e > length).unwrap_or(true) {
+                return Err(Error::new(ErrorKind::InvalidData, "Binary_SrDat: truncated"));
+            }
+            let buf = readAt(r, file.offset as u64, size as usize).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_SrDat: truncated"))?;
+            if buf.len() as i64 != size { return Err(Error::new(ErrorKind::InvalidData, "Binary_SrDat: truncated")); }
+            Ok(Some(Box::new(Cursor::new(buf)) as Stream))
+        })
+    }
+}
+
+fn recordName(b: &[u8]) -> String {
+    let mut n = 0usize;
+    while n < b.len() && b[n] != 0 {
+        if b[n] < 32 || b[n] > 126 { return String::new(); }
+        n += 1;
+    }
+    String::from_utf8(b[..n].to_vec()).unwrap_or_default()
+}
+
+// #endregion
+
+// Blood Omen 2 goefile. Magic goefile and version 1. A block size includes its 12-byte header.
+// The name is 8 bytes, stopped at the first 0. Blocks tile the file from offset 16.
+
+// #region Binary_Goe
+
+pub struct Binary_Goe;
+
+impl Binary_Goe {
+    pub fn current() -> Arc<dyn ArcBinary> {
+        static CURRENT: LazyLock<Arc<dyn ArcBinary>> = LazyLock::new(|| Arc::new(Binary_Goe));
+        CURRENT.clone()
+    }
+}
+
+impl ArcBinary for Binary_Goe {
+    fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            let length = streamLen(r)?;
+            if length < 16 || length > u32::MAX as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Goe: unknown magic")); }
+            let head = readAt(r, 0, 16).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Goe: unknown magic"))?;
+            if &head[0..8] != b"goefile\0" { return Err(Error::new(ErrorKind::InvalidData, "Binary_Goe: unknown magic")); }
+            let declared = u32::from_le_bytes(head[8..12].try_into().unwrap());
+            let version = u32::from_le_bytes(head[12..16].try_into().unwrap());
+            if declared as u64 != length || version != 1 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Goe: unknown magic")); }
+            let mut files = Vec::new();
+            let mut pos = 16u64;
+            while pos < length {
+                if files.len() >= 1_000_000 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Goe: unknown magic")); }
+                if pos + 12 > length { return Err(Error::new(ErrorKind::InvalidData, "Binary_Goe: unknown magic")); }
+                let blockHead = readAt(r, pos, 12).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Goe: unknown magic"))?;
+                let name = goeName(&blockHead[..8])?;
+                let block = u32::from_le_bytes(blockHead[8..12].try_into().unwrap());
+                if block < 12 || pos + block as u64 > length { return Err(Error::new(ErrorKind::InvalidData, "Binary_Goe: unknown magic")); }
+                let path = if name.is_empty() { format!("{:04}", files.len()) } else { format!("{:04}.{}", files.len(), name) };
+                files.push(Arc::new(FileSource { path, offset: pos as i64, fileSize: block as i64, ..Default::default() }));
+                pos += block as u64;
+            }
+            if pos != length { return Err(Error::new(ErrorKind::InvalidData, "Binary_Goe: unknown magic")); }
+            source.setFiles(Some(files));
+            Ok(())
+        })
+    }
+
+    fn readData<'a>(&'a self, _source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, _option: &'a Tag) -> Task<'a, Option<Stream>> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            let length = streamLen(r)?;
+            let size = file.fileSize;
+            let end = if file.offset < 0 { None } else { (file.offset as u64).checked_add(size as u64) };
+            if size < 0 || size > i32::MAX as i64 || end.map(|e| e > length).unwrap_or(true) {
+                return Err(Error::new(ErrorKind::InvalidData, "Binary_Goe: truncated"));
+            }
+            let buf = readAt(r, file.offset as u64, size as usize).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Goe: truncated"))?;
+            if buf.len() as i64 != size { return Err(Error::new(ErrorKind::InvalidData, "Binary_Goe: truncated")); }
+            Ok(Some(Box::new(Cursor::new(buf)) as Stream))
+        })
+    }
+}
+
+fn goeName(b: &[u8]) -> io::Result<String> {
+    let mut n = 0usize;
+    while n < b.len() && b[n] != 0 {
+        if b[n] < 32 || b[n] > 126 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Goe: unknown magic")); }
+        n += 1;
+    }
+    String::from_utf8(b[..n].to_vec()).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Goe: unknown magic"))
+}
+
+// #endregion
+
+// Blood Omen 2 rkv. Version 1. A language name, then group names, then the file table.
+// A payload starts at dataOffset plus sector*2048.
+// The next sector is the previous sector plus the 2048-byte span of the previous size.
+
+// #region Binary_Rkv
+
+pub struct Binary_Rkv;
+
+impl Binary_Rkv {
+    pub fn current() -> Arc<dyn ArcBinary> {
+        static CURRENT: LazyLock<Arc<dyn ArcBinary>> = LazyLock::new(|| Arc::new(Binary_Rkv));
+        CURRENT.clone()
+    }
+}
+
+impl ArcBinary for Binary_Rkv {
+    fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            let length = streamLen(r)?;
+            if length < 12 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+            let head = readAt(r, 0, 12).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic"))?;
+            let version = u32::from_le_bytes(head[0..4].try_into().unwrap());
+            let dataOffset = u32::from_le_bytes(head[4..8].try_into().unwrap());
+            let langCount = u32::from_le_bytes(head[8..12].try_into().unwrap());
+            if version != 1 || dataOffset as u64 > length || (dataOffset as u64) < 12 || langCount < 1 || langCount > 32 {
+                return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic"));
+            }
+            let mut pos = 12u64;
+            for _ in 0..langCount {
+                let nlen = rkvU32(r, &mut pos, dataOffset as u64)?;
+                if nlen < 1 || nlen > 64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+                let raw = rkvTake(r, &mut pos, dataOffset as u64, nlen as usize)?;
+                rkvName(&raw)?;
+                let groupCount = rkvU32(r, &mut pos, dataOffset as u64)?;
+                if groupCount < 1 || groupCount > 32 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+                for _ in 0..groupCount {
+                    let nlen = rkvU32(r, &mut pos, dataOffset as u64)?;
+                    if nlen < 1 || nlen > 64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+                    let raw = rkvTake(r, &mut pos, dataOffset as u64, nlen as usize)?;
+                    rkvName(&raw)?;
+                }
+            }
+            let fileCount = rkvU32(r, &mut pos, dataOffset as u64)?;
+            let _pad = rkvU32(r, &mut pos, dataOffset as u64)?;
+            if fileCount < 1 || fileCount > 1_000_000 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+            let mut files = Vec::with_capacity(fileCount as usize);
+            let mut seen = HashSet::new();
+            let mut prevSector = 0u32;
+            let mut prevSize = 0u32;
+            let mut havePrev = false;
+            for _ in 0..fileCount {
+                let nlen = rkvU32(r, &mut pos, dataOffset as u64)?;
+                if nlen < 1 || nlen > 1024 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+                let raw = rkvTake(r, &mut pos, dataOffset as u64, nlen as usize)?;
+                let name = rkvName(&raw)?;
+                let flags = rkvU32(r, &mut pos, dataOffset as u64)?;
+                let sector = rkvU32(r, &mut pos, dataOffset as u64)?;
+                let size = rkvU32(r, &mut pos, dataOffset as u64)?;
+                let tail = rkvU32(r, &mut pos, dataOffset as u64)?;
+                if flags != 1 || size < 1 || tail != 0 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+                if havePrev {
+                    let expect = prevSector as u64 + (prevSize as u64 + 2047) / 2048;
+                    if sector as u64 != expect { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+                }
+                let span = (sector as u64).checked_mul(2048).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic"))?;
+                let offset = (dataOffset as u64).checked_add(span).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic"))?;
+                let end = offset.checked_add(size as u64).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic"))?;
+                if end > length || offset > i64::MAX as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+                let mut path = if name.is_empty() { sector.to_string() } else { name };
+                if !seen.insert(path.clone()) {
+                    path = format!("{path}~{sector}");
+                    if !seen.insert(path.clone()) { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+                }
+                files.push(Arc::new(FileSource { path, offset: offset as i64, fileSize: size as i64, ..Default::default() }));
+                prevSector = sector;
+                prevSize = size;
+                havePrev = true;
+            }
+            if pos > dataOffset as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+            source.setFiles(Some(files));
+            Ok(())
+        })
+    }
+
+    fn readData<'a>(&'a self, _source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, _option: &'a Tag) -> Task<'a, Option<Stream>> {
+        Box::pin(async move {
+            let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
+            let length = streamLen(r)?;
+            let size = file.fileSize;
+            let end = if file.offset < 0 { None } else { (file.offset as u64).checked_add(size as u64) };
+            if size < 0 || size > i32::MAX as i64 || end.map(|e| e > length).unwrap_or(true) {
+                return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: truncated"));
+            }
+            let buf = readAt(r, file.offset as u64, size as usize).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Rkv: truncated"))?;
+            if buf.len() as i64 != size { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: truncated")); }
+            Ok(Some(Box::new(Cursor::new(buf)) as Stream))
+        })
+    }
+}
+
+fn rkvTake(r: &mut dyn VfsRead, pos: &mut u64, dataOffset: u64, n: usize) -> io::Result<Vec<u8>> {
+    let end = pos.checked_add(n as u64).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic"))?;
+    if end > dataOffset { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+    let buf = readAt(r, *pos, n).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic"))?;
+    *pos = end;
+    Ok(buf)
+}
+
+fn rkvU32(r: &mut dyn VfsRead, pos: &mut u64, dataOffset: u64) -> io::Result<u32> {
+    let b = rkvTake(r, pos, dataOffset, 4)?;
+    Ok(u32::from_le_bytes(b[0..4].try_into().unwrap()))
+}
+
+fn rkvName(b: &[u8]) -> io::Result<String> {
+    for c in b {
+        if *c < 32 || *c > 126 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic")); }
+    }
+    String::from_utf8(b.to_vec()).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_Rkv: unknown magic"))
+}
+
+// #endregion
+
+// Blood Omen 2 !WAR. A 128-byte header, version 3, then width*height tightly packed
+// 32-bit pixels. The masks are R, G, B, A. LoK:BO2 .raw only.
+
+// #region Binary_War
+
+const ZeroAt: [usize; 11] = [68, 72, 84, 88, 92, 96, 100, 104, 108, 120, 124];
+
+pub struct Binary_War {
+    pixels: Vec<u8>,
+    pub width: i32,
+    pub height: i32,
+    me: Weak<Binary_War>,
+}
+
+impl Binary_War {
+    const FORMAT: (TextureFormat, TexturePixel) = (TextureFormat::RGBA32, TexturePixel::Unknown);
+
+    pub fn factory<'a>(r: &'a mut Stream, f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        fromResult(Self::decode(r, f.fileSize).map(|mut s| Tag::Info(Arc::new_cyclic(|w| { s.me = w.clone(); s }))))
+    }
+
+    pub fn decode(r: &mut Stream, fileSize: i64) -> io::Result<Self> {
+        if fileSize < 128 || fileSize > i32::MAX as i64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_War: unknown magic")); }
+        let raw = r.readBytes(fileSize as usize).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_War: unknown magic"))?;
+        if raw.len() != fileSize as usize || &raw[0..4] != b"!WAR" { return Err(Error::new(ErrorKind::InvalidData, "Binary_War: unknown magic")); }
+        let header = warU32(&raw, 4);
+        let pixels = warU32(&raw, 8);
+        let version = warU32(&raw, 12);
+        let flags = warU32(&raw, 16);
+        let width = warU32(&raw, 20);
+        let height = warU32(&raw, 24);
+        let stride = warU32(&raw, 28);
+        let bpp = warU32(&raw, 32);
+        let Some(count) = (width as u64).checked_mul(height as u64).and_then(|n| n.checked_mul(4)) else { return Err(Error::new(ErrorKind::InvalidData, "Binary_War: unknown magic")); };
+        if header != 128 || version != 3 || flags != 0x20000 || bpp != 32
+            || warU32(&raw, 36) != 8 || warU32(&raw, 40) != 8 || warU32(&raw, 44) != 8 || warU32(&raw, 48) != 8
+            || warU32(&raw, 52) != 0xFF000000 || warU32(&raw, 56) != 0xFF || warU32(&raw, 60) != 0xFF00 || warU32(&raw, 64) != 0xFF0000
+            || warU32(&raw, 112) != 1 || warU32(&raw, 116) != 1
+            || width < 1 || height < 1 || stride as u64 != (width as u64) * 4
+            || pixels as u64 != count || fileSize as u64 != 128 + count { return Err(Error::new(ErrorKind::InvalidData, "Binary_War: unknown magic")); }
+        for at in ZeroAt {
+            if warU32(&raw, at) != 0 { return Err(Error::new(ErrorKind::InvalidData, "Binary_War: unknown magic")); }
+        }
+        Ok(Self { pixels: raw[128..].to_vec(), width: width as i32, height: height as i32, me: Weak::new() })
+    }
+
+    pub fn create<T>(&self, _platform: &str, func: impl FnOnce(Box<dyn Any>) -> T) -> io::Result<T> {
+        Ok(func(Box::new(TextureAsBytes { bytes: self.pixels.clone(), format: Arc::new(Self::FORMAT) as AnyArc, spans: vec![] })))
+    }
+}
+
+impl ITexture for Binary_War {
+    fn width(&self) -> i32 { self.width }
+    fn height(&self) -> i32 { self.height }
+    fn depth(&self) -> i32 { 0 }
+    fn mipMaps(&self) -> i32 { 1 }
+    fn texFlags(&self) -> TextureFlags { TextureFlags::empty() }
+    fn create(&self, platform: &str, func: &mut dyn FnMut(&dyn Any)) -> io::Result<()> { Self::create(self, platform, |x| func(&*x)) }
+}
+
+impl IHaveMetaInfo for Binary_War {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let value = self.me.upgrade().map_or(Tag::None, |s| Tag::Texture(s));
+        vec![
+            MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent {
+                type_: "Texture".into(), name: file.map_or(String::new(), |s| fileName(&s.path)), value, ..Default::default()
+            })), vec![], false),
+            MetaInfo::new(Some("Binary_War".into()), Tag::None, vec![
+                MetaInfo::new(Some(format!("Width: {}", self.width)), Tag::None, vec![], false),
+                MetaInfo::new(Some(format!("Height: {}", self.height)), Tag::None, vec![], false),
+            ], false),
+        ]
+    }
+}
+
+fn warU32(raw: &[u8], at: usize) -> u32 { u32::from_le_bytes(raw[at..at + 4].try_into().unwrap()) }
+
+// #endregion
+
+// Blood Omen 2 san. Version 1. A slice count, a track count, and a stride.
+// (tracks - 1) 16-byte records follow the 32-byte header. Each record offset
+// is inside that stride. The rest of the file is slices of the stride, and those bytes are not decoded.
+
+// #region Binary_San
+
+pub struct Binary_San {
+    pub frames: u32,
+    pub tracks: u32,
+    pub stride: u32,
+}
+
+impl Binary_San {
+    pub fn factory<'a>(r: &'a mut Stream, f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        fromResult(Binary_San::new(r, f.fileSize).map(|s| Tag::Info(Arc::new(s))))
+    }
+
+    pub fn new(r: &mut Stream, fileSize: i64) -> io::Result<Self> {
+        if fileSize < 32 { return Err(Error::new(ErrorKind::InvalidData, "Binary_San: unknown magic")); }
+        let head = r.readBytes(32).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_San: unknown magic"))?;
+        if head.len() != 32 { return Err(Error::new(ErrorKind::InvalidData, "Binary_San: unknown magic")); }
+        let version = warU32(&head, 0);
+        let frames = warU32(&head, 4);
+        let tracks = warU32(&head, 8);
+        let stride = warU32(&head, 12);
+        if version != 1 || frames < 1 || frames > 1000000 || tracks < 1 || tracks > 1000000 || stride < 1 || stride > 1000000
+            || warU32(&head, 16) != 0 || warU32(&head, 20) != 0 || warU32(&head, 24) != 0 { return Err(Error::new(ErrorKind::InvalidData, "Binary_San: unknown magic")); }
+        let recs = tracks - 1;
+        let body = 32u64 + (recs as u64) * 16 + (frames as u64) * (stride as u64);
+        if body != fileSize as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_San: unknown magic")); }
+        let raw = r.readBytes((recs as usize) * 16).map_err(|_| Error::new(ErrorKind::InvalidData, "Binary_San: unknown magic"))?;
+        if raw.len() != (recs as usize) * 16 { return Err(Error::new(ErrorKind::InvalidData, "Binary_San: unknown magic")); }
+        let mut prev = -1i64;
+        let mut i = 0u32;
+        while i < recs {
+            let at = (i as usize) * 16;
+            let offset = warU32(&raw, at);
+            let flag = warU32(&raw, at + 4);
+            let zero = warU32(&raw, at + 8);
+            if offset >= stride || (offset as i64) <= prev || (flag != 0 && flag != 0x800000) || zero != 0 { return Err(Error::new(ErrorKind::InvalidData, "Binary_San: unknown magic")); }
+            prev = offset as i64;
+            i += 1;
+        }
+        Ok(Self { frames, tracks, stride })
+    }
+}
+
+impl IHaveMetaInfo for Binary_San {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> { vec![
+        MetaInfo::new(Some("Binary_San".into()), Tag::None, vec![
+            MetaInfo::new(Some(format!("Frames: {}", self.frames)), Tag::None, vec![], false),
+            MetaInfo::new(Some(format!("Tracks: {}", self.tracks)), Tag::None, vec![], false),
+            MetaInfo::new(Some(format!("Stride: {}", self.stride)), Tag::None, vec![], false),
+        ], false),
+    ] }
+}
+
+// #endregion
+
+// Soul Reaver remaster SRM. Magic SRM and version 1. A material byte is 1-based.
+// UV is u/255 and 1-(v/255). Faces are stored reversed. Positions stay as stored.
+
+// #region Binary_Srm
+
+#[derive(Clone)]
+pub struct Binary_Srm {
+    pub Materials: Vec<String>,
+    pub Textures: Vec<String>,
+    pub Positions: Vec<Vec3>,
+    pub UVs: Vec<Vec2>,
+    pub Indices: Vec<i32>,
+    pub Ranges: Vec<(i32, i32)>,
+}
+
+impl Binary_Srm {
+    pub fn factory<'a>(r: &'a mut Stream, f: Arc<FileSource>, s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let path = f.path.clone();
+            let mut bin = Self::new(r, f.fileSize)?;
+            bin.fixTexturePaths(s, &path)?;
+            Ok(Tag::Info(Arc::new(bin)))
+        })
+    }
+
+    pub fn new(r: &mut Stream, fileSize: i64) -> io::Result<Self> {
+        if fileSize < 8 || fileSize > i32::MAX as i64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Srm: unknown magic")); }
+        let raw = r.readBytes(fileSize as usize)?;
+        if raw.len() != fileSize as usize { return Err(Error::new(ErrorKind::InvalidData, "Binary_Srm: unknown magic")); }
+        if &raw[0..3] != b"SRM" { return Err(Error::new(ErrorKind::InvalidData, "Binary_Srm: unknown magic")); }
+        if raw[3] != 1 { return Err(Error::new(ErrorKind::InvalidData, format!("Binary_Srm: version {}", raw[3]))); }
+        let mut p = 4usize;
+        let shaders = srmU32(&raw, &mut p)?;
+        let skip = (shaders as u64).checked_mul(44).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Srm: truncated"))?;
+        srmNeed(&raw, p, skip)?;
+        p += skip as usize;
+        let nTex = srmU32(&raw, &mut p)?;
+        if nTex > 100000 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Srm: truncated")); }
+        let mut materials = Vec::with_capacity(nTex as usize);
+        let mut textures = Vec::with_capacity(nTex as usize);
+        for _ in 0..nTex {
+            srmNeed(&raw, p, 32)?;
+            materials.push(texName(&raw, p));
+            textures.push(String::new());
+            p += 32;
+        }
+        let extra = srmU32(&raw, &mut p)?;
+        let bones = 32u64 + extra as u64;
+        let boneBytes = bones.checked_mul(48).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Srm: truncated"))?;
+        srmNeed(&raw, p, boneBytes)?;
+        p += boneBytes as usize;
+        srmNeed(&raw, p, 4)?;
+        if u32::from_le_bytes(raw[p..p + 4].try_into().unwrap()) == 0x80000000 { p += 4; }
+        srmNeed(&raw, p, 128)?;
+        p += 128;
+        let nVert = srmU32(&raw, &mut p)?;
+        let faceCount = srmU32(&raw, &mut p)?;
+        if faceCount % 3 != 0 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Srm: truncated")); }
+        let body = (nVert as u64).checked_mul(32).and_then(|n| n.checked_add((faceCount as u64).checked_mul(2)?))
+            .ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Srm: truncated"))?;
+        if p as u64 + body != raw.len() as u64 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Srm: truncated")); }
+        let mut positions = Vec::with_capacity(nVert as usize);
+        let mut uvs = Vec::with_capacity(nVert as usize);
+        let mut mats = Vec::with_capacity(nVert as usize);
+        for _ in 0..nVert {
+            let x = f32::from_le_bytes(raw[p..p + 4].try_into().unwrap());
+            let y = f32::from_le_bytes(raw[p + 4..p + 8].try_into().unwrap());
+            let z = f32::from_le_bytes(raw[p + 8..p + 12].try_into().unwrap());
+            positions.push(Vec3::new(x, y, z));
+            mats.push(raw[p + 19]);
+            uvs.push(Vec2::new(raw[p + 23] as f32 / 255.0, 1.0 - raw[p + 27] as f32 / 255.0));
+            p += 32;
+        }
+        let mut groups = vec![Vec::new(); nTex as usize];
+        let faces = faceCount / 3;
+        for _ in 0..faces {
+            let a = u16::from_le_bytes(raw[p..p + 2].try_into().unwrap());
+            let b = u16::from_le_bytes(raw[p + 2..p + 4].try_into().unwrap());
+            let c = u16::from_le_bytes(raw[p + 4..p + 6].try_into().unwrap());
+            p += 6;
+            if u32::from(a) >= nVert || u32::from(b) >= nVert || u32::from(c) >= nVert {
+                return Err(Error::new(ErrorKind::InvalidData, "Binary_Srm: index"));
+            }
+            let mat = mats[a as usize];
+            if mat < 1 || u32::from(mat) > nTex { return Err(Error::new(ErrorKind::InvalidData, "Binary_Srm: material")); }
+            let g = &mut groups[(mat - 1) as usize];
+            g.push(c as i32);
+            g.push(b as i32);
+            g.push(a as i32);
+        }
+        let mut indices = Vec::new();
+        let mut ranges = Vec::with_capacity(nTex as usize);
+        for g in &groups {
+            ranges.push((indices.len() as i32, g.len() as i32));
+            indices.extend_from_slice(g);
+        }
+        Ok(Self { Materials: materials, Textures: textures, Positions: positions, UVs: uvs, Indices: indices, Ranges: ranges })
+    }
+
+    pub fn fixTexturePaths(&mut self, source: &dyn Archive, modelPath: &str) -> io::Result<()> {
+        let disc = srmDisc(modelPath);
+        let arcName = source.base().name.clone();
+        for i in 0..self.Materials.len() {
+            let stem = self.Materials[i].clone();
+            let mut hit = None;
+            if !stem.is_empty() && !srmDigits(&stem) {
+                for candidate in srmCandidates(&disc, &stem) {
+                    if source.contains(&Tag::Str(candidate.clone()))? { hit = Some(candidate); break; }
+                }
+            }
+            let fallback = if !stem.is_empty() && !srmDigits(&stem) { srmTex(&disc, &stem, "_D.DDS") } else { String::new() };
+            self.Textures[i] = match hit {
+                Some(h) if !arcName.is_empty() => format!("{arcName}:{h}"),
+                Some(h) => h,
+                None => fallback,
+            };
+        }
+        Ok(())
+    }
+}
+
+fn srmNeed(raw: &[u8], p: usize, n: u64) -> io::Result<()> {
+    match (p as u64).checked_add(n) {
+        Some(end) if end <= raw.len() as u64 => Ok(()),
+        _ => Err(Error::new(ErrorKind::InvalidData, "Binary_Srm: truncated")),
+    }
+}
+
+fn srmU32(raw: &[u8], p: &mut usize) -> io::Result<u32> {
+    srmNeed(raw, *p, 4)?;
+    let v = u32::from_le_bytes(raw[*p..*p + 4].try_into().unwrap());
+    *p += 4;
+    Ok(v)
+}
+
+fn srmDisc(path: &str) -> String {
+    if path.is_empty() { return String::new(); }
+    let norm = path.replace('\\', "/");
+    let dir = match norm.rfind('/') { Some(slash) => &norm[..slash], None => "" };
+    match dir.rfind('/') { Some(up) => dir[..up].to_string(), None => String::new() }
+}
+
+fn srmTex(disc: &str, stem: &str, suffix: &str) -> String {
+    let name = format!("TEX/{stem}{suffix}");
+    if disc.is_empty() { name } else { format!("{disc}/{name}") }
+}
+
+fn srmCandidates(disc: &str, stem: &str) -> [String; 4] {
+    [srmTex(disc, stem, "_D.DDS"), srmTex(disc, stem, "_D.dds"), srmTex(disc, stem, ".DDS"), srmTex(disc, stem, ".dds")]
+}
+
+fn srmDigits(s: &str) -> bool {
+    s.bytes().all(|c| (b'0'..=b'9').contains(&c))
+}
+
+fn texName(raw: &[u8], p: usize) -> String {
+    let mut n = 0usize;
+    while n < 31 && raw[p + n] != 0 && raw[p + n] < 128 { n += 1; }
+    String::from_utf8(raw[p..p + n].to_vec()).unwrap_or_default()
+}
+
+fn srmStem(path: &str) -> String {
+    let name = path.rsplit(['\\', '/']).next().unwrap_or("");
+    name.rsplit_once('.').map(|(s, _)| s.to_string()).unwrap_or_else(|| name.to_string())
+}
+
+impl IHaveMetaInfo for Binary_Srm {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let name = match file { Some(f) => srmStem(&f.path), None => "srm".into() };
+        vec![
+            MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent { type_: "Object".into(), name, value: Tag::Info(Arc::new(self.clone())), ..Default::default() })), vec![], false),
+            MetaInfo::new(Some("Binary_Srm".into()), Tag::None, vec![
+                MetaInfo::new(Some(format!("Vertices: {}", self.Positions.len())), Tag::None, vec![], false),
+                MetaInfo::new(Some(format!("Triangles: {}", self.Indices.len() / 3)), Tag::None, vec![], false),
+                MetaInfo::new(Some(format!("Textures: {}", self.Materials.len())), Tag::None, vec![], false),
+            ], false),
+        ]
+    }
 }
 
 // #endregion

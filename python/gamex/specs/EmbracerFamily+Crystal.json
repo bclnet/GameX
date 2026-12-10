@@ -236,6 +236,7 @@
       "url": "https://en.wikipedia.org/wiki/Legacy_of_Kain:_Soul_Reaver",
       "date": "1999-08-16",
       "tag": "Action",
+      "arcExt": [ "BIGFILE.DAT" ],
       "searchBy": "AllDir",
       "files": {
         "key": [
@@ -298,6 +299,7 @@
       "url": "https://en.wikipedia.org/wiki/Blood_Omen_2",
       "date": "2002-03-21",
       "tag": "Action",
+      "arcExt": [".big", ".rkv"],
       "searchBy": "AllDir",
       "files": {
         "key": [

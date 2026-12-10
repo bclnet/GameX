@@ -43,3 +43,29 @@ pub mod open_gl_dff_object_builder {
         })
     }
 }
+
+/// One opened IPL placed from models/gta3.img. The draw is the same gray mesh as a clump.
+pub mod open_gl_ipl_object_builder {
+    use super::*;
+    use gamex::binary::BinaryArchive;
+    use gamex_renderware::engines::ipl_object_builder;
+    use gamex_renderware::formats::renderware::binary::Binary_Ipl;
+    use openx_poly::core::ISource;
+
+    /// C# `OpenGLIplObjectBuilder.BuildObject`. A source that is not the archive returns an empty mesh.
+    pub fn buildObject<'a>(source: &'a SourceRef, path: &'a (dyn std::any::Any + Send + Sync), isStatic: bool, _materialManager: &'a mut OpenGLMaterialManager) -> BoxFuture<'a, Result<AnyArc, Error>> {
+        Box::pin(async move {
+            let ipl = path.downcast_ref::<Binary_Ipl>().ok_or_else(|| Error::new(ErrorKind::InvalidInput, "InvalidCastException: Binary_Ipl"))?;
+            let data = match source.asAny().downcast_ref::<BinaryArchive>() {
+                Some(arc) => ipl_object_builder::load(arc, ipl),
+                None => DffMesh::default(),
+            };
+            let mut materials = Vec::with_capacity(data.Submeshes.len());
+            for sub in &data.Submeshes {
+                materials.push(dff_object_builder::toMaterialProp(&data, sub.MatId));
+            }
+            let built = OpenGLDffObject { Name: "ipl".to_string(), IsStatic: isStatic, Data: data, Materials: materials };
+            Ok(Arc::new(built) as AnyArc)
+        })
+    }
+}

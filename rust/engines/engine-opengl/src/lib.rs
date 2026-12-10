@@ -6,6 +6,7 @@
 pub mod open_gl_arkane;
 pub mod open_gl_bioware;
 pub mod open_gl_beamdog;
+pub mod open_gl_crystal;
 pub mod open_gl_renderware;
 pub mod open_gl_gamebryo;
 pub mod open_gl_render;

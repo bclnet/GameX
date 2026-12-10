@@ -37,3 +37,30 @@ public static class MirageDffObjectBuilder {
         return gobj;
     }
 }
+
+/// <summary>
+/// One opened IPL becomes a Node named ipl. One child mesh per material.
+/// </summary>
+public static class MirageIplObjectBuilder {
+    public static async Task<Node> BuildObject(ISource source, object path, bool isStatic, MaterialManager<Material, Texture> materialManager) {
+        var ipl = (Binary_Ipl)path;
+        var name = "ipl";
+        var data = await IplObjectBuilder.Load(source, ipl);
+        var gobj = new Node(name) { IsStatic = isStatic };
+        for (var i = 0; i < data.Submeshes.Length; i++) {
+            var sub = data.Submeshes[i];
+            var mesh = MirageEngine.Tree.Resources.Add(new Mesh {
+                Name = $"{name}#{sub.MatId}",
+                Vertices = data.Vertices,
+                Normals = data.Normals,
+                UVs = data.UVs,
+                Triangles = sub.Triangles,
+            });
+            mesh.RecalculateBounds();
+            var (material, _) = await materialManager.Create(source, ToMaterialProp(data, sub.MatId));
+            var child = gobj.AddChild($"mat{sub.MatId}");
+            child.AddComponent(new MeshRenderer { Mesh = mesh, Material = material });
+        }
+        return gobj;
+    }
+}

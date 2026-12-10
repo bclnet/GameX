@@ -32,6 +32,9 @@
             <DataTemplate x:Key="TAudioPlayer" DataType="{x:Type model:MetaContent}">
                 <views:AudioPlayer Source="{Binding}" Value="{Binding Value}" Format="{Binding Tag}" Margin="5,5,5,5" />
             </DataTemplate>
+            <DataTemplate x:Key="TVideo" DataType="{x:Type model:MetaContent}">
+                <views:VideoRenderer Value="{Binding Value}" Format="{Binding Tag}" Margin="5,5,5,5" />
+            </DataTemplate>
             <DataTemplate x:Key="TViewGfx" DataType="{x:Type model:MetaContent}" />
             <DataTemplate x:Key="TCustom" DataType="{x:Type model:MetaContent}">
                 <views:Custom Source="{Binding}" Value="{Binding Value}" Margin="3,3,3,3" />
@@ -140,6 +143,9 @@
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding Type}" Value="AudioPlayer">
                                         <Setter Property="ContentTemplate" Value="{StaticResource TAudioPlayer}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding Type}" Value="Video">
+                                        <Setter Property="ContentTemplate" Value="{StaticResource TVideo}" />
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding Type}" Value="Image">
                                         <Setter Property="ContentTemplate" Value="{StaticResource TImage}" />

@@ -22,7 +22,9 @@ public static class MirageRenderer {
         MirageX.BuildersByType[typeof(Binary_BspX)] = MirageBspObjectBuilder.BuildObject;
         MirageX.BuildersByType[typeof(Binary_Wed)] = MirageWedObjectBuilder.BuildObject;
         MirageX.BuildersByType[typeof(Binary_Mod)] = MirageModObjectBuilder.BuildObject;
+        MirageX.BuildersByType[typeof(Binary_Srm)] = MirageSrmObjectBuilder.BuildObject;
         MirageX.BuildersByType[typeof(Binary_Dff)] = MirageDffObjectBuilder.BuildObject;
+        MirageX.BuildersByType[typeof(Binary_Ipl)] = MirageIplObjectBuilder.BuildObject;
     }
 
     /// <summary>

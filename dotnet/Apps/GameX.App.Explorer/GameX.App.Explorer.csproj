@@ -5,6 +5,7 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <LangVersion>latest</LangVersion>
     <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <PlatformTarget>AnyCPU</PlatformTarget>
   </PropertyGroup>
@@ -24,6 +25,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="CommandLineParser" Version="2.9.1" />
     <PackageReference Include="NLayer.NAudioSupport" Version="1.1.0" />
     <PackageReference Include="WPFHexaEditor" Version="2.1.7" />
@@ -40,6 +46,7 @@
     <ProjectReference Include="..\..\Engines\GameX.Engine.Diligent\GameX.Engine.Diligent.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Cig.Explorer\GameX.Cig.Explorer.csproj" />
     <ProjectReference Include="..\..\Core\GameX.All\GameX.All.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Uncore\GameX.Uncore.csproj" />
     <ProjectReference Include="..\..\Engines\GameX.Engine.Godot\GameX.Engine.Godot.csproj" />
     <ProjectReference Include="..\..\Engines\GameX.Engine.O3de\GameX.Engine.O3de.csproj" />
     <ProjectReference Include="..\..\Engines\GameX.Engine.Ogre\GameX.Engine.Ogre.csproj" />

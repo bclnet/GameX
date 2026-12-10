@@ -2,6 +2,7 @@
 pub mod about_page_xaml;
 pub mod app_hex_widget;
 pub mod audio_player_xaml;
+pub mod video_renderer_xaml;
 pub mod custom_xaml;
 pub mod file_content_xaml;
 pub mod file_explorer_xaml;

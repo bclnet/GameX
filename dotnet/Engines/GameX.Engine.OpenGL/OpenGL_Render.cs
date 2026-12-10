@@ -19,7 +19,9 @@ public static class OpenGLRenderer {
         OpenGLX.BuildersByType[typeof(Binary_BspX)] = OpenGLBspObjectBuilder.BuildObject;
         OpenGLX.BuildersByType[typeof(Binary_Wed)] = OpenGLWedObjectBuilder.BuildObject;
         OpenGLX.BuildersByType[typeof(Binary_Mod)] = OpenGLModObjectBuilder.BuildObject;
+        OpenGLX.BuildersByType[typeof(Binary_Srm)] = OpenGLSrmObjectBuilder.BuildObject;
         OpenGLX.BuildersByType[typeof(Binary_Dff)] = OpenGLDffObjectBuilder.BuildObject;
+        OpenGLX.BuildersByType[typeof(Binary_Ipl)] = OpenGLIplObjectBuilder.BuildObject;
     }
     public static Renderer CreateRenderer(object parent, IOpenGfx[] gfx, ISource source, object obj, string type) {
         if (obj is IHaveSource z) source = z.Source;

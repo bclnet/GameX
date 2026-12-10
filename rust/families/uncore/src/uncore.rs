@@ -1,8 +1,9 @@
 // PORT-SOURCE: Families/GameX.Uncore/Uncore.cs
-// PORT-SHA: 00c0f2c56f92c2b0
+// PORT-SHA: 71cf8ed5340a4084
 // PORT-STATUS: done
 //
-// `.start` is `Binary_Engine`. `.dds` is `Binary_Dds`. `.zip` and `.plist` are
+// `.start` is `Binary_Engine`. `.dds` is `Binary_Dds`. `.bik` and the other
+// video extensions are `Binary_Bik`. `.zip` and `.plist` are
 // not registered: C# does not list them here. `.ogg` is on the `.wav` / `.mp3`
 // arm (`Binary_Snd`). `add` maps an extra extension onto an existing type.
 // None adds nothing. The stored delegate is two arguments and passes None.
@@ -17,7 +18,7 @@ use gamex::archiveSource;
 use gamex::binary::{newArchive, AssetFactory, Archive, Binary, BinaryState, Stream, Task};
 use gamex::family::{registerType, ArchiveFactory, FamilyGame};
 use gamex::meta::{extension, FileSource, Tag};
-use crate::formats::binary::{Binary_Dds, Binary_Engine, Binary_Img, Binary_Pcx, Binary_Snd, Binary_Tga, Binary_TestTri, Binary_Txt};
+use crate::formats::binary::{Binary_Bik, Binary_Dds, Binary_Engine, Binary_Img, Binary_Pcx, Binary_Snd, Binary_Tga, Binary_TestTri, Binary_Txt};
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.Uncore.UncoreArchive, GameX.Uncore", |parent, state| Ok(UncoreArchive::new(parent, state)));
@@ -58,6 +59,7 @@ impl UncoreArchive {
             ".pcx" => (Tag::Int(0), Some(Binary_Pcx::factory)),
             ".tga" => (Tag::Int(0), Some(Binary_Tga::factory)),
             ".dds" => (Tag::Int(0), Some(Binary_Dds::factory)),
+            ".bik" | ".ogv" | ".avi" | ".wmv" | ".mp4" | ".mpg" | ".mpeg" | ".webm" | ".mov" | ".m4v" | ".mkv" => (Tag::Int(0), Some(Binary_Bik::factory)),
             ".start" => (Tag::Int(0), Some(Binary_Engine::factory)),
             _ => match source.path.as_str() {
                 "testtri.gfx" => (Tag::Int(0), Some(Binary_TestTri::factory)),
@@ -73,7 +75,7 @@ mod tests {
     use std::collections::HashMap;
     use gamex::family::FamilyGame;
     use gamex::meta::FileSource;
-    use crate::formats::binary::{Binary_Snd, Binary_Txt};
+    use crate::formats::binary::{Binary_Bik, Binary_Snd, Binary_Txt};
 
     #[test]
     fn oggUsesTheSoundFactoryAndADictionaryJoinsAType() {
@@ -84,6 +86,9 @@ mod tests {
         let id = |path: &str, add: Option<&HashMap<String, String>>| {
             UncoreArchive::assetFactory(&file(path), &game, add).1.map(|f| f as usize)
         };
+        let bik: Option<AssetFactory> = Some(Binary_Bik::factory);
+        assert_eq!(id("a.bik", None), bik.map(|f| f as usize));
+        assert_eq!(id("a.mp4", None), bik.map(|f| f as usize));
         assert_eq!(id("a.ogg", None), snd.map(|f| f as usize));
         assert_eq!(id("a.wav", None), snd.map(|f| f as usize));
         assert_eq!(id("a.mp3", None), snd.map(|f| f as usize));

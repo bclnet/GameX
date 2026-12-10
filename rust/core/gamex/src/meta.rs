@@ -168,6 +168,8 @@ pub struct MetaContent {
 
 pub trait IHaveMetaInfo: Any + Send + Sync {
     fn getInfoNodes(&self, resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, tag: &Tag) -> Vec<MetaInfo>;
+    /// C# casts the object. The default is this concrete value.
+    fn asAny(&self) -> &dyn Any { self }
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]

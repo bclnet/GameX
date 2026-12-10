@@ -1,21 +1,25 @@
 // PORT-SOURCE: Families/GameX.Embracer/Formats/Crystal+Cdc/Binary.cs
-// PORT-SHA: 0b58f742feb3fa43
+// PORT-SHA: 033fd22f537ff8ef
 // PORT-STATUS: done
 //
 // https://cdcengine.re/docs/files/bigfile and https://cdcengine.re/docs/files/tiger
 // Legend and later store a sector, position = offset << 11. Legend and Anniversary split on 0x9600000.
 // Underworld and later split on 0x7FF00000. A 0 alignment in the Deus Ex header uses that later value.
 // Soul Reaver 2 and Defiance store a byte position in the one file. The uint16 pad may be nonzero.
+// The 2024 Defiance remaster stores sorted hashes, then 24-byte records: size, byte offset, and a zero field.
 // Tiger magic is TAFS. This Temple of Osiris install is version 4, so the version field picks the entry.
 // Names are hashes. A repeated hash is another specialisation. compressedLength > 0 is zlib and is not decoded.
+// Legend and Anniversary DRM is version 14. Relocations sit in front of each section and are not applied.
+// Underworld is version 19, bare or inside CDRM. A CDRM block flag of 2 is zlib. Section bytes are not decoded.
 
 use std::collections::HashSet;
 use std::fs::File;
 use std::io::{self, Cursor, Error, ErrorKind, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, LazyLock};
-use gamex::binary::{ArcBinary, BinaryArchive, Stream, Task};
-use gamex::meta::{directoryName, extension, fileName, FileSource, Tag};
+use gamex::binary::{ArcBinary, Archive, BinaryArchive, Stream, Task};
+use gamex::meta::{directoryName, extension, fileName, FileSource, IHaveMetaInfo, MetaInfo, MetaManager, Tag};
+use gamex_uncore::formats::compression::Compression;
 use openx_vfx::vfx::VfsRead;
 
 const LEGEND_ALIGN: i64 = 0x9600000;
@@ -152,7 +156,10 @@ fn listBigfile(source: &BinaryArchive, r: &mut dyn VfsRead) -> io::Result<Vec<Ar
         if deus(&head) { return readDeus(source, r, length, u32At(&head, 0)); }
         r.seek(SeekFrom::Start(0)).map_err(|_| bad("Binary_Bigfile: truncated"))?;
     }
-    if ext == ".dat" { readSr2(source, r, length) } else { readLegend(source, r, length) }
+    if ext == ".dat" {
+        if let Some(files) = readRemaster(source, r, length)? { return Ok(files); }
+        readSr2(source, r, length)
+    } else { readLegend(source, r, length) }
 }
 
 fn readLegend(source: &BinaryArchive, r: &mut dyn VfsRead, length: u64) -> io::Result<Vec<Arc<FileSource>>> {
@@ -195,6 +202,55 @@ fn readDeus(source: &BinaryArchive, r: &mut dyn VfsRead, length: u64, headerAlig
         add(source, &mut files, &mut seen, i as i32, format!("{hash:08X}.{spec:08X}"), hash as u64, u32At(&raw, o), (u32At(&raw, o + 4) as i64) << 11, align, if compressed > 0 { compressed } else { 0 })?;
     }
     Ok(files)
+}
+
+fn readRemaster(source: &BinaryArchive, r: &mut dyn VfsRead, length: u64) -> io::Result<Option<Vec<Arc<FileSource>>>> {
+    r.seek(SeekFrom::Start(0)).map_err(|_| bad("Binary_Bigfile: truncated"))?;
+    let count = u32(r, "Binary_Bigfile")?;
+    if count == 0 || count > 500_000 {
+        r.seek(SeekFrom::Start(0)).map_err(|_| bad("Binary_Bigfile: truncated"))?;
+        return Ok(None);
+    }
+    let index = 4u64 + count as u64 * 28;
+    if index > length || count as u64 * 24 > i32::MAX as u64 {
+        r.seek(SeekFrom::Start(0)).map_err(|_| bad("Binary_Bigfile: truncated"))?;
+        return Ok(None);
+    }
+    let hashes = readExact(r, count as usize * 4, "Binary_Bigfile")?;
+    for i in 1..count {
+        if u32At(&hashes, i as usize * 4) < u32At(&hashes, (i as usize - 1) * 4) {
+            r.seek(SeekFrom::Start(0)).map_err(|_| bad("Binary_Bigfile: truncated"))?;
+            return Ok(None);
+        }
+    }
+    let raw = readExact(r, count as usize * 24, "Binary_Bigfile")?;
+    let mut any = false;
+    for i in 0..count {
+        let o = i as usize * 24;
+        let size = u64At(&raw, o);
+        let pos = u64At(&raw, o + 8);
+        let reserved = u64At(&raw, o + 16);
+        if reserved != 0 || pos > length || size > length || pos + size > length || (size > 0 && pos < index) {
+            r.seek(SeekFrom::Start(0)).map_err(|_| bad("Binary_Bigfile: truncated"))?;
+            return Ok(None);
+        }
+        if size > 0 { any = true; }
+    }
+    if !any {
+        r.seek(SeekFrom::Start(0)).map_err(|_| bad("Binary_Bigfile: truncated"))?;
+        return Ok(None);
+    }
+    let part = fileName(&source.base.binPath);
+    let mut files = Vec::with_capacity(count as usize);
+    let mut seen = HashSet::new();
+    for i in 0..count {
+        let hash = u32At(&hashes, i as usize * 4);
+        let size = u64At(&raw, i as usize * 24);
+        let pos = u64At(&raw, i as usize * 24 + 8);
+        let name = remember(&mut seen, i as i32, format!("{hash:08X}"));
+        push(&mut files, i as i32, name, hash as u64, size as i64, pos as i64, size as i64, 0, part.clone());
+    }
+    Ok(Some(files))
 }
 
 fn readSr2(source: &BinaryArchive, r: &mut dyn VfsRead, length: u64) -> io::Result<Vec<Arc<FileSource>>> {
@@ -300,6 +356,159 @@ fn listTiger(source: &BinaryArchive, r: &mut dyn VfsRead) -> io::Result<Vec<Arc<
         push(&mut files, i as i32, name, hash, size as i64, off, size as i64, 0, partFile(&source.base.binPath, big));
     }
     Ok(files)
+}
+
+// #endregion
+
+// Tomb Raider Legend and Anniversary DRM is version 14. Relocations sit in front of
+// each section and are not applied. Underworld is version 19, bare or inside CDRM.
+// A CDRM block flag of 2 is zlib. The section bytes are not decoded.
+// https://cdcengine.re/docs/files/drm/
+
+fn fromResult<'a>(value: io::Result<Tag>) -> Task<'a, Tag> { Box::pin(std::future::ready(value)) }
+
+const CDRM_MAGIC: u32 = 0x4D524443;
+const DRM_MAX_BLOCK: u32 = 262144;
+const DRM_TYPES: [&str; 10] = ["General", "Empty", "Animation", "PushbufferWc", "Pushbuffer", "Texture", "Wave", "DTPData", "Script", "ShaderLib"];
+const DRM_LATER: [&str; 14] = ["General", "Empty", "Animation", "PushbufferWc", "Pushbuffer", "Texture", "Wave", "DTPData", "Script", "ShaderLib", "Material", "Obj", "Mesh", "UNK13"];
+
+fn drmTypeName(kind: u8, version: i32) -> String {
+    let names: &[&str] = if version >= 19 { &DRM_LATER } else { &DRM_TYPES };
+    if (kind as usize) < names.len() { names[kind as usize].to_string() } else { kind.to_string() }
+}
+
+fn align16(pos: usize) -> usize { (pos + 15) & !15 }
+
+fn unwrapCdrm(data: &[u8]) -> io::Result<Vec<u8>> {
+    if data.len() < 16 { return Err(bad("Binary_Drm: unknown magic")); }
+    let blocks = i32At(data, 8);
+    if u32At(data, 0) != CDRM_MAGIC || blocks < 1 || blocks > 100000 || 16 + (blocks as usize) * 8 > data.len() { return Err(bad("Binary_Drm: unknown magic")); }
+    let mut pos = align16(16 + blocks as usize * 8);
+    if pos > data.len() { return Err(bad("Binary_Drm: truncated")); }
+    let mut out = Vec::new();
+    for i in 0..blocks as usize {
+        let at = 16 + i * 8;
+        let usize_ = u32At(data, at);
+        let csize = i32At(data, at + 4);
+        let flag = usize_ & 0xFF;
+        let rawSize = usize_ >> 8;
+        if csize < 0 || rawSize > DRM_MAX_BLOCK || pos + csize as usize > data.len() { return Err(bad("Binary_Drm: unknown magic")); }
+        let blob = &data[pos..pos + csize as usize];
+        let piece = if flag == 1 {
+            if csize as u32 != rawSize { return Err(bad("Binary_Drm: unknown magic")); }
+            blob.to_vec()
+        } else if flag == 2 {
+            let mut c = Cursor::new(blob.to_vec());
+            let got = c.decompressZlib(csize, rawSize as i32, false).map_err(|_| bad("Binary_Drm: unknown magic"))?;
+            if got.len() != rawSize as usize { return Err(bad("Binary_Drm: unknown magic")); }
+            got
+        } else { return Err(bad("Binary_Drm: unknown magic")); };
+        out.extend_from_slice(&piece);
+        let end = pos + csize as usize;
+        pos = align16(end);
+        if i + 1 < blocks as usize && pos > data.len() { return Err(bad("Binary_Drm: truncated")); }
+        if i + 1 == blocks as usize && end != data.len() { return Err(bad("Binary_Drm: unknown magic")); }
+    }
+    Ok(out)
+}
+
+fn read19(data: &[u8]) -> io::Result<Binary_Drm> {
+    if data.len() < 24 { return Err(bad("Binary_Drm: unknown magic")); }
+    let version = i32At(data, 0);
+    let nameSize = u32At(data, 4) as u64;
+    let padSize = u32At(data, 8) as u64;
+    let count = i32At(data, 20);
+    if version != 19 || count < 1 || count > 100000 { return Err(bad("Binary_Drm: unknown magic")); }
+    let table = 24u64 + (count as u64) * 20;
+    if table > data.len() as u64 { return Err(bad("Binary_Drm: unknown magic")); }
+    let mut cursor = table + nameSize + padSize;
+    if cursor > data.len() as u64 { return Err(bad("Binary_Drm: truncated")); }
+    let mut sections = Vec::with_capacity(count as usize);
+    for i in 0..count as usize {
+        let at = 24 + i * 20;
+        let size = u32At(data, at);
+        let skip = (u32At(data, at + 8) >> 8) as u64;
+        if size > i32::MAX as u32 { return Err(bad("Binary_Drm: unknown magic")); }
+        let span = skip + size as u64;
+        if cursor + span > data.len() as u64 { return Err(bad("Binary_Drm: truncated")); }
+        cursor += span;
+        sections.push((data[at + 4], size as i32, u32At(data, at + 12), u32At(data, at + 16)));
+    }
+    if cursor != data.len() as u64 { return Err(bad("Binary_Drm: unknown magic")); }
+    Ok(Binary_Drm { version, sections })
+}
+
+// #region Binary_Drm
+
+pub struct Binary_Drm {
+    pub version: i32,
+    pub sections: Vec<(u8, i32, u32, u32)>,
+}
+
+impl Binary_Drm {
+    pub fn factory<'a>(r: &'a mut Stream, f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        fromResult(Self::open(r, f.fileSize))
+    }
+
+    fn open(r: &mut Stream, fileSize: i64) -> io::Result<Tag> {
+        let len = streamLen(r.as_mut())?;
+        if len >= 4 {
+            let ver = u32(r.as_mut(), "Binary_Drm")?;
+            r.seek(SeekFrom::Start(0)).map_err(|_| bad("Binary_Drm: truncated"))?;
+            if ver == 14 { return Self::new(r, fileSize).map(|d| Tag::Info(Arc::new(d))); }
+            if ver == 19 || ver == CDRM_MAGIC {
+                if fileSize < 4 || fileSize > i32::MAX as i64 { return Err(bad("Binary_Drm: unknown magic")); }
+                let raw = readExact(r, fileSize as usize, "Binary_Drm")?;
+                let drm = if ver == 19 { read19(&raw)? } else { read19(&unwrapCdrm(&raw)?)? };
+                return Ok(Tag::Info(Arc::new(drm)));
+            }
+        }
+        r.seek(SeekFrom::Start(0)).map_err(|_| bad("Binary_Drm: truncated"))?;
+        let mut buf = Vec::new();
+        r.read_to_end(&mut buf).map_err(|_| bad("Binary_Drm: truncated"))?;
+        Ok(Tag::Bytes(buf))
+    }
+
+    pub fn new(r: &mut Stream, fileSize: i64) -> io::Result<Self> {
+        if fileSize < 8 || fileSize > i32::MAX as i64 { return Err(bad("Binary_Drm: unknown magic")); }
+        let version = i32At(&readExact(r, 4, "Binary_Drm")?, 0);
+        let count = i32At(&readExact(r, 4, "Binary_Drm")?, 0);
+        if version != 14 || count < 1 || count > 100000 || 8 + (count as i64) * 20 > fileSize { return Err(bad("Binary_Drm: unknown magic")); }
+        let raw = readExact(r, count as usize * 20, "Binary_Drm")?;
+        let mut sections = Vec::with_capacity(count as usize);
+        let mut cursor = 8i64 + (count as i64) * 20;
+        for i in 0..count as usize {
+            let at = i * 20;
+            let size = i32At(&raw, at);
+            let kind = raw[at + 4];
+            let rel = (u32At(&raw, at + 8) >> 8) as i64;
+            if size < 0 || rel > 1_000_000 { return Err(bad("Binary_Drm: unknown magic")); }
+            let span = rel * 8 + size as i64;
+            if cursor + span > fileSize { return Err(bad("Binary_Drm: truncated")); }
+            cursor += span;
+            sections.push((kind, size, u32At(&raw, at + 12), u32At(&raw, at + 16)));
+        }
+        if cursor != fileSize { return Err(bad("Binary_Drm: unknown magic")); }
+        Ok(Self { version, sections })
+    }
+}
+
+impl IHaveMetaInfo for Binary_Drm {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let mut counts = [0u32; 256];
+        for section in &self.sections { counts[section.0 as usize] += 1; }
+        let mut items = vec![
+            MetaInfo::new(Some(format!("Version: {}", self.version)), Tag::None, vec![], false),
+            MetaInfo::new(Some(format!("Sections: {}", self.sections.len())), Tag::None, vec![], false),
+        ];
+        for (i, n) in counts.iter().enumerate() {
+            if *n != 0 { items.push(MetaInfo::new(Some(format!("{}: {}", drmTypeName(i as u8, self.version), n)), Tag::None, vec![], false)); }
+        }
+        if let Some(first) = self.sections.first() {
+            items.push(MetaInfo::new(Some(format!("First: {} {:08X}", drmTypeName(first.0, self.version), first.2)), Tag::None, vec![], false));
+        }
+        vec![MetaInfo::new(Some("Binary_Drm".into()), Tag::None, items, false)]
+    }
 }
 
 // #endregion

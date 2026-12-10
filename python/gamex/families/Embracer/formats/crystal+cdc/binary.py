@@ -266,7 +266,7 @@ class Binary_Tiger(ArcBinaryT):
 
 # Tomb Raider Legend and Anniversary DRM is version 14. Relocations sit in front of
 # each section and are not applied. Underworld is version 19, bare or inside CDRM.
-# A CDRM block flag of 2 is zlib. The section bytes are not decoded.
+# A CDRM block flag of 2 is zlib. Guardian of Light is version 21. The section bytes are not decoded.
 # https://cdcengine.re/docs/files/drm/
 
 _CDRM = 0x4D524443
@@ -329,6 +329,26 @@ def _read19(data: bytes):
     if cursor != len(data): raise Exception('Binary_Drm: unknown magic')
     return version, sections
 
+def _read21(data: bytes):
+    if len(data) < 32: raise Exception('Binary_Drm: unknown magic')
+    version, nameSize, padSize, third, count = i32(data, 0), u32(data, 4), u32(data, 8), u32(data, 12), i32(data, 24)
+    if version != 21 or count < 1 or count > 100000: raise Exception('Binary_Drm: unknown magic')
+    table = 32 + count * 20
+    if table > len(data): raise Exception('Binary_Drm: unknown magic')
+    cursor = table + nameSize + padSize + third
+    if cursor > len(data): raise Exception('Binary_Drm: truncated')
+    sections = []
+    for i in range(count):
+        at = 32 + i * 20
+        size, skip = u32(data, at), u32(data, at + 8) >> 8
+        if size > 0x7FFFFFFF: raise Exception('Binary_Drm: unknown magic')
+        span = skip + size
+        if cursor + span > len(data): raise Exception('Binary_Drm: truncated')
+        cursor += span
+        sections.append((data[at + 4], size, u32(data, at + 12), u32(data, at + 16)))
+    if cursor != len(data): raise Exception('Binary_Drm: unknown magic')
+    return version, sections
+
 #region Binary_Drm
 
 # Binary_Drm
@@ -371,6 +391,10 @@ class Binary_Drm(IHaveMetaInfo):
             if ver == 19 or ver == _CDRM:
                 raw = readExact(r, f.fileSize, 'Binary_Drm')
                 version, sections = _read19(raw if ver == 19 else _unwrapCdrm(raw))
+                return Binary_Drm.fromParts(version, sections)
+            if ver == 21:
+                raw = readExact(r, f.fileSize, 'Binary_Drm')
+                version, sections = _read21(raw)
                 return Binary_Drm.fromParts(version, sections)
         r.seek(0)
         return r.f

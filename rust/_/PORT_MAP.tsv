@@ -143,7 +143,7 @@ todo	31	712494b4aa548ef6	Families/GameX.Cryptic/Cryptic.cs	families/cryptic/src/
 partial	35	b53dccb3560fc2f8	Families/GameX.Embracer/Crystal.cs	families/embracer/src/crystal/crystal.rs	gamex-embracer
 done	60	be5a2d8a5be8e6f1	Families/GameX.Embracer/Engines/SrmObjectBuilder.cs	families/embracer/src/crystal/engines/srm_object_builder.rs	gamex-embracer
 done	709	1170881cd156e0cf	Families/GameX.Embracer/Formats/Binary.Crystal.cs	families/embracer/src/crystal/formats/binary.rs	gamex-embracer
-done	420	033fd22f537ff8ef	Families/GameX.Embracer/Formats/Crystal+Cdc/Binary.cs	families/embracer/src/crystal/formats/crystal+cdc/binary.rs	gamex-embracer
+done	453	bb1712d6b32b9a4a	Families/GameX.Embracer/Formats/Crystal+Cdc/Binary.cs	families/embracer/src/crystal/formats/crystal+cdc/binary.rs	gamex-embracer
 todo	45	abde3611233d078b	Families/GameX.Crytek/Crytek.cs	families/crytek/src/crytek.rs	gamex-crytek
 todo	726	d2ed882b020ae856	Families/GameX.Crytek/Formats/Binary.cs	families/crytek/src/formats/binary.rs	gamex-crytek
 todo	2306	98476f7e63154ec6	Families/GameX.Crytek/Formats/Core/Chunks.cs	families/crytek/src/formats/core/chunks.rs	gamex-crytek

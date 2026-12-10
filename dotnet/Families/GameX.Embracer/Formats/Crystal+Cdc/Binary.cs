@@ -331,7 +331,7 @@ static class CdcParts {
 
 // Tomb Raider Legend and Anniversary DRM is version 14. Relocations sit in front of
 // each section and are not applied. Underworld is version 19, bare or inside CDRM.
-// A CDRM block flag of 2 is zlib. The section bytes are not decoded.
+// A CDRM block flag of 2 is zlib. Guardian of Light is version 21. The section bytes are not decoded.
 // https://cdcengine.re/docs/files/drm/
 
 #region Binary_Drm
@@ -358,6 +358,12 @@ public class Binary_Drm : IHaveMetaInfo {
                 var raw = r.ReadBytes((int)f.FileSize);
                 if (raw.Length != f.FileSize) throw new FormatException("Binary_Drm: truncated");
                 return Task.FromResult<object>(ver == 19 ? Read19(raw) : ReadCdrm(raw));
+            }
+            if (ver == 21) {
+                if (f.FileSize < 4 || f.FileSize > int.MaxValue) throw new FormatException("Binary_Drm: unknown magic");
+                var raw = r.ReadBytes((int)f.FileSize);
+                if (raw.Length != f.FileSize) throw new FormatException("Binary_Drm: truncated");
+                return Task.FromResult<object>(Read21(raw));
             }
         }
         r.BaseStream.Position = 0;
@@ -442,6 +448,34 @@ public class Binary_Drm : IHaveMetaInfo {
         var sections = new (byte Type, int Size, uint Id, uint Spec)[count];
         for (var i = 0; i < count; i++) {
             var at = 24 + i * 20;
+            var size = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(at));
+            var type = data[at + 4];
+            var skip = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(at + 8)) >> 8;
+            if (size > int.MaxValue) throw new FormatException("Binary_Drm: unknown magic");
+            var span = (long)skip + size;
+            if (cursor + span > data.Length) throw new FormatException("Binary_Drm: truncated");
+            cursor += span;
+            sections[i] = (type, (int)size, BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(at + 12)), BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(at + 16)));
+        }
+        if (cursor != data.Length) throw new FormatException("Binary_Drm: unknown magic");
+        return new Binary_Drm(version, sections);
+    }
+
+    static Binary_Drm Read21(byte[] data) {
+        if (data.Length < 32) throw new FormatException("Binary_Drm: unknown magic");
+        var version = BinaryPrimitives.ReadInt32LittleEndian(data);
+        var nameSize = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(4));
+        var padSize = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(8));
+        var third = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(12));
+        var count = BinaryPrimitives.ReadInt32LittleEndian(data.AsSpan(24));
+        if (version != 21 || count < 1 || count > 100000) throw new FormatException("Binary_Drm: unknown magic");
+        var table = 32L + (long)count * 20;
+        if (table > data.Length) throw new FormatException("Binary_Drm: unknown magic");
+        var cursor = table + nameSize + padSize + third;
+        if (cursor > data.Length) throw new FormatException("Binary_Drm: truncated");
+        var sections = new (byte Type, int Size, uint Id, uint Spec)[count];
+        for (var i = 0; i < count; i++) {
+            var at = 32 + i * 20;
             var size = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(at));
             var type = data[at + 4];
             var skip = BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(at + 8)) >> 8;

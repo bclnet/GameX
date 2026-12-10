@@ -1,6 +1,5 @@
 from __future__ import annotations
 from PyQt6.QtWidgets import QWidget, QHBoxLayout, QLabel
-from PyQt6.QAxContainer import QAxWidget
 from gamex.families.Uncore.formats.media_player import MediaPlayer
 
 # Hosts MediaPlayer in the Windows Media Player control.
@@ -12,6 +11,7 @@ class VideoRenderer(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         ext = tab.tag if isinstance(tab.tag, str) else ''
         try:
+            from PyQt6.QAxContainer import QAxWidget
             ax = QAxWidget(MediaPlayer.ProgId)
             self.player = MediaPlayer(ax)
             self.player.open(tab.value, ext)

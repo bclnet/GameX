@@ -233,8 +233,8 @@ public partial class FObjectExport {
     public int ClassIndex;              // object reference
     public int PackageIndex;            // object reference
     public FName ObjectName;
-    public int SerialSize;
-    public int SerialOffset;
+    public long SerialSize;
+    public long SerialOffset;
     //UObject Object;                     // not serialized, filled by object loader
 #if !USE_COMPACT_PACKAGE_STRUCTS
     int SuperIndex;                     // object reference

@@ -370,6 +370,7 @@
       "dev": "Rockstar North;TransGaming;War Drum Studios",
       "date": "2002-10-29",
       "form": "Mobile;Console;Windows",
+      "arcExt": ".pak",
       "files": {
         "key": [
           "Steam:1546990",
@@ -377,7 +378,8 @@
           "Archive:Grand Theft Auto - Vice City (USA) (v4.00).zip#iso.ps2",
           "Local:Grand Theft Auto Vice City"
         ]
-      }
+      },
+      "path": "Gameface/Content"
     },
     "MC2": {
       "name": "Midnight Club II",

@@ -320,7 +320,7 @@ public class WorldGump : Gump {
             frame = (byte)(frame % count);
         }
         if (!assets.TryBodyFrame(body, action, dir, frame, out var pix, out var w, out var h, out var cx, out var cy)) return;
-        UOLoginNet.StepAnim(serial, count);
+        if (UOLoginNet.StepAnim(serial, count)) World.CorpseManager.Remove(0, serial);
         ViewCenter(out var vx, out var vy);
         var sx = vx + (dx - dy) * 22 + sox;
         var sy = vy + (dx + dy) * 22 - (z - UOLoginNet.PlayerZ) * 4 + soy;

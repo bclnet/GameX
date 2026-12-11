@@ -10,7 +10,6 @@ use aes::Aes256;
 use aes::cipher::{BlockDecrypt, KeyInit, generic_array::GenericArray};
 use gamex::family::FamilyGame;
 use openx_poly::io::reader::BinaryReaderExt;
-use openx_poly::system::math_x;
 use openx_vfx::vfx::VfsRead;
 use sha1::{Digest, Sha1};
 
@@ -18,8 +17,8 @@ use sha1::{Digest, Sha1};
 #[derive(Clone, Debug)]
 pub struct FObjectExport {
     pub objectName: String,
-    pub serialOffset: i32,
-    pub serialSize: i32,
+    pub serialOffset: i64,
+    pub serialSize: i64,
     pub packedSize: i64,
     pub compressed: i32,
     pub flags: i32,
@@ -137,8 +136,8 @@ pub fn tryReadPak(game: &FamilyGame, r: &mut dyn VfsRead) -> std::io::Result<Opt
             let method = if e.cmi > 0 { methods.get(e.cmi as usize - 1).filter(|s| !s.is_empty()).cloned() } else { None };
             list.push(FObjectExport {
                 objectName: path,
-                serialOffset: math_x::fit(e.offset + header)?,
-                serialSize: math_x::fit(e.uSize)?,
+                serialOffset: e.offset + header,
+                serialSize: e.uSize,
                 packedSize: e.size,
                 compressed: e.cmi,
                 flags: if e.enc { 1 } else { 0 },

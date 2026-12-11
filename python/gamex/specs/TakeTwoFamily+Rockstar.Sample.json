@@ -81,7 +81,60 @@
   },
   "GTA:VC": {
     "name": "Grand Theft Auto: Vice City",
-    "files": []
+    "files": [
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Textures/Vehicle/T_infernus868bit128_BC.uasset",
+        "type": "Texture"
+      },
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Textures/Vehicle/T_Wheel_ClassicRim_BC.uasset",
+        "type": "Texture"
+      },
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Characters/Peds/Textures/T_Male01_Skin_BC.uasset",
+        "type": "Texture"
+      },
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Characters/Tommy/export_01/T_CSplaySkin_BC.uasset",
+        "type": "Texture"
+      },
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Textures/Misc/T_colt_all_BC.uasset",
+        "type": "Texture"
+      },
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Textures/Buildings/T_corporate3_BC.uasset",
+        "type": "Texture"
+      },
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Vehicles/SKR_infernus.uasset",
+        "type": "Model"
+      },
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Vehicles/SM_Wheel_Classic.uasset",
+        "type": "Model"
+      },
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Characters/Peds/SK_player.uasset",
+        "type": "Model"
+      },
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Characters/Peds/SK_male01.uasset",
+        "type": "Model"
+      },
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Weapons/SM_python.uasset",
+        "type": "Model"
+      },
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Environment/Downtown/SM_recordingstudio.uasset",
+        "type": "Model"
+      },
+      {
+        "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Maps/VCWorld/Exteriors/downtown.umap",
+        "type": "Level"
+      }
+    ]
   },
   "MC2": {
     "name": "Midnight Club II",

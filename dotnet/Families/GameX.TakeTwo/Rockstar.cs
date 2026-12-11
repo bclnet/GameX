@@ -1,4 +1,5 @@
-﻿using GameX.Formats.IUnknown;
+﻿using GameX.Epic.Formats;
+using GameX.Formats.IUnknown;
 using GameX.Rockstar.Formats;
 using GameX.Transforms;
 using GameX.Uncore;
@@ -27,6 +28,7 @@ public class RockstarArchive : BinaryArchive, ITransformAsset<IUnknownFileModel>
     static ArcBinary GetArcBinary(FamilyGame game, string extension)
         => extension switch {
             "" => null,
+            ".pak" => Binary_Pck.Current,
             ".xxx" => Binary_XXX.Current,
             _ => throw new ArgumentOutOfRangeException(nameof(extension)),
         };

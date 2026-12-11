@@ -8,7 +8,7 @@
 
 	<ItemGroup>
 	  <PackageReference Include="Stride" Version="4.3.0.2507" />
-	  <PackageReference Include="Stride.Engine" Version="4.3.0.2507" />
+	  <PackageReference Include="Stride.Engine" Version="4.4.3" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -11,7 +11,7 @@
 //#define Crytek
 //#define Disney
 //#define EA
-#define Embracer
+//#define Embracer
 //#define Epic
 //#define Falcom
 //#define Frictional
@@ -48,7 +48,7 @@
 //#define SNK
 //#define Sony
 //#define SquareEnix
-//#define TakeTwo
+#define TakeTwo
 //#define Team17
 //#define Tencent
 //#define Ubisoft

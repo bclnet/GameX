@@ -3,9 +3,9 @@
 // PORT-STATUS: partial
 //
 // UnrealPak v11 is read by `UPackage::createLoader` when `Game.Key` is set.
-// `decrypt` and `tryReadPak` live in `UPackage+r`. A file with no key, or a
-// key and no pak footer, assigns the empty file list and fails with
-// "UPackage isn't ported". `WriteData` throws `NotImplementedException`.
+// `decrypt` and `tryReadPak` live in `UPackage+r`. A file with no
+// pak footer assigns the empty file list and fails with "UPackage isn't ported".
+// `WriteData` throws `NotImplementedException`.
 // Oodle payloads throw; Zlib uses `Compression::decompressZlib`.
 // PORT_MAP stays `todo` until `UPackage` is ported.
 
@@ -36,8 +36,8 @@ impl ArcBinary for Binary_Pck {
             let exports = UPackage::createLoader(r, &source.base.game)?;
             let files = exports.into_iter().map(|item| Arc::new(FileSource {
                 path: item.objectName,
-                offset: item.serialOffset as i64,
-                fileSize: item.serialSize as i64,
+                offset: item.serialOffset,
+                fileSize: item.serialSize,
                 packedSize: item.packedSize,
                 compressed: item.compressed,
                 flags: item.flags,

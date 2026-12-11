@@ -134,7 +134,7 @@ class BnSStream : Stream {
     public override void SetLength(long value) => B.SetLength(value);
     public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
 
-    static void DecodeBnSPointer(ref int Value, uint Code1, uint Code2, int Index)
+    static void DecodeBnSPointer(ref long Value, uint Code1, uint Code2, int Index)
         => Value = (int)(ROR32((uint)Value, (int)((Index + Code2) & 0x1F)) ^ ROR32(Code1, Index % 32));
 
     void PatchBnSExports(FObjectExport[] Exps, FPackageFileSummary Summary) {
@@ -152,7 +152,7 @@ class DunDefStream {
     static void PatchDunDefExports(FObjectExport[] Exps, FPackageFileSummary Summary) {
         // Dungeon Defenders has nullified ExportOffset entries starting from some version.
         // Let's recover them.
-        var CurrentOffset = Summary.HeadersSize;
+        long CurrentOffset = Summary.HeadersSize;
         for (var i = 0; i < Summary.ExportCount; i++) {
             var Exp = Exps[i];
             if (Exp.SerialOffset == 0) Exp.SerialOffset = CurrentOffset;
@@ -637,8 +637,8 @@ partial class UPackage {
                 if (e.Cmi > 0 && e.Cmi <= methods.Length && methods[e.Cmi - 1].Length > 0) method = methods[e.Cmi - 1];
                 list.Add(new FObjectExport {
                     ObjectName = new FName(path),
-                    SerialOffset = MathX.Fit(e.Offset + headerSize),
-                    SerialSize = MathX.Fit(e.USize),
+                    SerialOffset = e.Offset + headerSize,
+                    SerialSize = e.USize,
                     PackedSize = e.Size,
                     Compressed = e.Cmi,
                     Flags = e.Enc ? 1 : 0,

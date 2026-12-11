@@ -33,7 +33,40 @@ def decompressLzf(r: BinaryReader, length: int, buffer: bytearray = None): raise
 
 #region Oodle
 
-def decompressOodle(r: BinaryReader, length: int, newLength: int = None): raise NotImplementedError('Oodle')
+# C# OodleLZ.Decompress: oo2ext_7_win64.dll, FuzzSafe.No, CheckCRC.No, Verbosity.None, Decode.Unthreaded.
+_oodleFn = None
+
+def _oodleDecompress():
+    global _oodleFn
+    if _oodleFn is None:
+        import os, ctypes
+        path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..', '..', 'third_party', 'oodle', 'oo2ext_7_win64.dll'))
+        dll = ctypes.CDLL(path)
+        fn = dll.OodleLZ_Decompress
+        ub = ctypes.POINTER(ctypes.c_ubyte)
+        fn.argtypes = [ub, ctypes.c_longlong, ub, ctypes.c_longlong, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_uint, ctypes.c_uint, ctypes.c_uint, ctypes.c_uint, ctypes.c_uint, ctypes.c_uint, ctypes.c_int]
+        fn.restype = ctypes.c_int
+        fn._dll = dll
+        _oodleFn = fn
+    return _oodleFn
+
+def _decompressOodleInto(source, target) -> int:
+    import ctypes
+    src = (ctypes.c_ubyte * len(source)).from_buffer_copy(bytes(source))
+    dst = (ctypes.c_ubyte * len(target)).from_buffer(target)
+    return _oodleDecompress()(src, len(source), dst, len(target), 0, 0, 0, 0, 0, 0, 0, 0, 0, 3)
+
+# Reader form expects the KARK header. (source, target) -> int writes into target, same as C#'s byte[] overload.
+def decompressOodle(r: BinaryReader, length: int, newLength: int = None):
+    if _buf(r) and _buf(length): return _decompressOodleInto(r, length)
+    if bytes(r.readBytes(4)) != b'KARK': raise NotImplementedError()
+    size = r.readUInt32()
+    if size != newLength: raise Exception('FormatException')
+    data = bytes(r.readBytes(length - 8))
+    res = bytearray(newLength)
+    unpacked = _decompressOodleInto(data, res)
+    if unpacked != newLength: raise Exception(f'Unpacked size does not match real size. {unpacked} vs {newLength}')
+    return bytes(res)
 
 #endregion
 

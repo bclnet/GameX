@@ -2,7 +2,6 @@ from __future__ import annotations
 import hashlib
 from io import BytesIO
 from openx.core import BinaryReader
-from openx.core.poly.system import MathX
 
 class FObjectExport:
     def __init__(self, objectName, serialOffset, serialSize, packedSize, compressed, flags, method):
@@ -111,7 +110,7 @@ def tryReadPak(game, r: BinaryReader):
             offset, uSize, size, cmi, blocks, enc = decode(encoded, loc)
             headerSize = 53 + (4 + 16 * blocks if cmi != 0 else 0)
             method = methods[cmi - 1] if 0 < cmi <= len(methods) and methods[cmi - 1] else None
-            found.append(FObjectExport(path, MathX.fit(offset + headerSize), MathX.fit(uSize), size, cmi, 1 if enc else 0, method))
+            found.append(FObjectExport(path, offset + headerSize, uSize, size, cmi, 1 if enc else 0, method))
     if len(found) != numEntries: raise Exception('pak index')
     return found
 

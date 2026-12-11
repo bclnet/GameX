@@ -100,9 +100,10 @@ public sealed class World {
         }
     }
 
-    /// <summary>Rebuilds the actor snapshot, drops rows past the view range, then ticks effects, world text, static animation, and stale world-map rows.</summary>
+    /// <summary>Rebuilds the actor snapshot, drops a death body whose group has no frames, drops rows past the view range, then ticks effects, world text, static animation, and stale world-map rows.</summary>
     public void Update() {
         RefreshActors();
+        DropEmptyDeaths();
         if (UOLoginNet.PlayerSerial != 0 && _timeToDelete < Time.Ticks) {
             _timeToDelete = Time.Ticks + 50;
             var px = UOLoginNet.PlayerX;
@@ -134,5 +135,25 @@ public sealed class World {
             _staticsReady = true;
         }
         _animatedStatics.Process();
+    }
+
+    /// <summary>ClassicUO ProcessAnimation when the death group has no frames. A body whose direct group is still playing stays until StepAnim wraps.</summary>
+    void DropEmptyDeaths() {
+        var assets = UltimaOnline.Current?.Assets;
+        if (assets == null) return;
+        _far.Clear();
+        foreach (var kv in Mobiles) {
+            if (kv.Value is not Mobile m || (m.Serial & 0x80000000) == 0) continue;
+            if (!UOLoginNet.TryDirectAnim(m.Serial, out var group, out _)) continue;
+            if (assets.TryFrameCount(m.Body, group, m.Direction & 7, out var count) && count > 0) continue;
+            _far.Add(m.Serial);
+        }
+        for (var i = 0; i < _far.Count; i++) {
+            var serial = _far[i];
+            if (!UOLoginNet.DropDeathBody(serial)) continue;
+            CorpseManager.Remove(0, serial);
+            Mobiles.Remove(serial);
+        }
+        _far.Clear();
     }
 }

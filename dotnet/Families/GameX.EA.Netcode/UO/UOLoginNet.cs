@@ -501,17 +501,17 @@ public static class UOLoginNet {
         return false;
     }
 
-    /// <summary>ClassicUO Mobile.ProcessAnimation. The first call holds frame 0 for one interval.</summary>
-    public static void StepAnim(uint serial, int fileFrames) {
-        if (fileFrames <= 0) return;
+    /// <summary>ClassicUO Mobile.ProcessAnimation. The first call holds frame 0 for one interval. A death serial (bit 0x80000000) that wraps with FromServer clear is removed. No packet is sent.</summary>
+    public static bool StepAnim(uint serial, int fileFrames) {
+        if (fileFrames <= 0) return false;
         var now = Environment.TickCount;
         lock (Gate) {
             if (!_anims.TryGetValue(serial, out var anim)) {
                 _anims[serial] = new Anim { Next = unchecked(now + 80) };
-                return;
+                return false;
             }
-            if (anim.Hold) return;
-            if (unchecked(now - anim.Next) < 0) return;
+            if (anim.Hold) return false;
+            if (unchecked(now - anim.Next) < 0) return false;
             var delay = anim.FromServer ? 80 + 80 * (anim.Delay + 1) : 80;
             if (anim.FromServer) {
                 var idx = anim.Frame + (anim.Forward ? 1 : -1);
@@ -533,12 +533,33 @@ public static class UOLoginNet {
                 if (idx >= fileFrames) {
                     idx = 0;
                     anim.Direct = false;
+                    if ((serial & 0x80000000) != 0 && DropDeathBodyLocked(serial)) return true;
                 }
                 anim.Frame = (byte)idx;
             }
             anim.Next = unchecked(now + delay);
         }
+        return false;
     }
+
+    /// <summary>ClassicUO RemoveMobile for a death body. The corpse item stays. Worn rows parented to this serial are dropped. No packet is sent.</summary>
+    public static bool DropDeathBody(uint serial) {
+        if ((serial & 0x80000000) == 0) return false;
+        lock (Gate) return DropDeathBodyLocked(serial);
+    }
+
+    static bool DropDeathBodyLocked(uint serial) {
+        if ((serial & 0x80000000) == 0 || !_mobiles.Remove(serial)) return false;
+        List<uint> worn = null;
+        foreach (var kv in _equip)
+            if (kv.Value.Parent == serial) (worn ??= new List<uint>()).Add(kv.Key);
+        if (worn != null)
+            foreach (var key in worn) _equip.Remove(key);
+        _anims.Remove(serial);
+        _revision++;
+        return true;
+    }
+
     public static int WorldRevision { get { lock (Gate) return _revision; } }
 
     public static void CopyActors(List<UOMobileState> mobiles, List<UOItemState> items) {

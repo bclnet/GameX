@@ -31,7 +31,8 @@ class MediaPlayer:
             settings = self.com.querySubObject('settings')
             if settings is not None: settings.setProperty('autoStart', False)
         except Exception: pass
-        self.com.setProperty('URL', path)
+        # setProperty('URL') returns false and does not reach the control. The slot is SetURL.
+        self.com.dynamicCall('SetURL(QString)', path)
 
     def play(self):
         if self.com is None: raise Exception(self.ProgId)
@@ -48,7 +49,7 @@ class MediaPlayer:
 
     def dispose(self):
         if self.com is not None:
-            try: self.com.setProperty('URL', '')
+            try: self.com.dynamicCall('SetURL(QString)', '')
             except Exception: pass
         if self.filePath and os.path.isfile(self.filePath):
             try: os.remove(self.filePath)

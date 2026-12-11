@@ -2,6 +2,7 @@ from __future__ import annotations
 import os
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive, FamilyGame
+from gamex.families.Epic.formats.binary import Binary_Pck
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # RockstarArchive
@@ -14,7 +15,9 @@ class RockstarArchive(BinaryArchive):
 
     @staticmethod
     def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
-        pass
+        match extension:
+            case '.pak': return Binary_Pck()
+            case _: pass
 
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:

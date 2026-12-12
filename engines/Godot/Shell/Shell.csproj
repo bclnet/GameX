@@ -34,8 +34,8 @@
     <Reference Include="OpenX.Engine.Godot">
       <HintPath>..\..\Plugins\GameX.Engine.Godot\Debug\OpenX.Engine.Godot.dll</HintPath>
     </Reference>
-    <Reference Include="GameX.Gamebryo">
-      <HintPath>..\..\Plugins\GameX\Debug\GameX.Gamebryo.dll</HintPath>
+    <Reference Include="GameX.Gamebase">
+      <HintPath>..\..\Plugins\GameX\Debug\GameX.Gamebase.dll</HintPath>
     </Reference>
     <Reference Include="GameX.Uncore">
       <HintPath>..\..\Plugins\GameX\Debug\GameX.Uncore.dll</HintPath>

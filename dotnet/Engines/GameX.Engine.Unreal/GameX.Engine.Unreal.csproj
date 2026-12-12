@@ -21,7 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\OpenX\dotnet\Engines\OpenX.Engine.Unreal\OpenX.Engine.Unreal.csproj" />
     <ProjectReference Include="..\..\Core\GameX\GameX.csproj" />
-    <ProjectReference Include="..\..\Families\GameX.Gamebryo\GameX.Gamebryo.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Gamebase\GameX.Gamebase.csproj" />
     <ProjectReference Include="..\..\Families\GameX.ZeniMax\GameX.ZeniMax.csproj" />
     <ProjectReference Include="..\..\Families\GameX.EA\GameX.EA.csproj" />
   </ItemGroup>

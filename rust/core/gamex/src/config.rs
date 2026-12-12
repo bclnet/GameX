@@ -220,10 +220,10 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
-    ("Gamebryo", GlobalOption {
+    ("Gamebase", GlobalOption {
         engine: Some("GL"),
         findKey: None,
-        family: Some("Gamebryo"),
+        family: Some("Gamebase"),
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
@@ -445,10 +445,10 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
-    ("RenderWare", GlobalOption {
+    ("Criterion", GlobalOption {
         engine: Some("GL"),
         findKey: None,
-        family: Some("RenderWare"),
+        family: Some("EA"),
         game: Some("GTA:VC"),
         edition: None,
         forcePath: Some("data/maps/littleha/littleha.ipl"),
@@ -1464,7 +1464,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
 ];
 
 /// C# `FamilyManager.FamilyIds`.
-pub static FamilyIds: &[&str] = &["Activision", "ArcSystemWorks", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebryo", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "PlatinumGames", "Red", "Remedy", "RenderWare", "Saber", "Sega", "Smilegate", "SNK", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax"];
+pub static FamilyIds: &[&str] = &["Activision", "ArcSystemWorks", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "PlatinumGames", "Red", "Remedy", "Saber", "Sega", "Smilegate", "SNK", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax"];
 
 /// C# `FamilyManager.Option` — the selected option.
 pub fn option() -> GlobalOption {

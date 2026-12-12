@@ -2,15 +2,15 @@
 // PORT-SHA: 39626e5ce4f1eef4
 // PORT-STATUS: partial
 //
-// `buildObject` returns a summary from `gamex_renderware::engines::dff_object_builder`.
+// `buildObject` returns a summary from `gamex_ea::criterion::engines::dff_object_builder`.
 // There is no UnityEngine, so this does not build a `GameObject`.
 // Cargo is not on this machine, so this file was not compiled.
 
 use std::any::Any;
 use std::io::{Error, ErrorKind};
 
-use gamex_renderware::engines::dff_object_builder;
-use gamex_renderware::formats::renderware::binary::Binary_Dff;
+use gamex_ea::criterion::engines::dff_object_builder;
+use gamex_ea::criterion::formats::renderware::binary::Binary_Dff;
 
 use crate::unity_render::UnityObjectSummary;
 

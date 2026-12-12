@@ -1,6 +1,6 @@
 ﻿using GameX.ZeniMax.Formats.Creation;
 using GameX.Formats.IUnknown;
-using GameX.Gamebryo.Formats.Nif;
+using GameX.Gamebase.Formats.Gamebryo;
 using GameX.Transforms;
 using GameX.Uncore;
 using OpenX;

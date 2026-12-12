@@ -1,4 +1,4 @@
-﻿using GameX.Gamebryo.Formats.Nif;
+﻿using GameX.Gamebase.Formats.Gamebryo;
 using GameX.Uncore.Formats;
 using OpenX;
 using System;

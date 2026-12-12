@@ -102,8 +102,8 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\KoeiTecmoFamily.json" Link="Specs\KoeiTecmoFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FrontierFamily.json" Link="Specs\FrontierFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\FrontierFamily.Sample.json" Link="Specs\FrontierFamily.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\GamebryoFamily.json" Link="Specs\GamebryoFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\GamebryoFamily.Sample.json" Link="Specs\GamebryoFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\GamebaseFamily.json" Link="Specs\GamebaseFamily.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\GamebaseFamily.Sample.json" Link="Specs\GamebaseFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\HoYoverseFamily.json" Link="Specs\HoYoverseFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\HoYoverseFamily.Sample.json" Link="Specs\HoYoverseFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ZeniMaxFamily+ID.Sample.json" Link="Specs\ZeniMaxFamily+ID.Sample.json" />
@@ -166,10 +166,10 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\RedFamily.Sample.json" Link="Specs\RedFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\RemedyFamily.json" Link="Specs\RemedyFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\RemedyFamily.Sample.json" Link="Specs\RemedyFamily.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\RenderWareFamily.json" Link="Specs\RenderWareFamily.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EAFamily+Criterion.json" Link="Specs\EAFamily+Criterion.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\SaberFamily.Sample.json" Link="Specs\SaberFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\SaberFamily.json" Link="Specs\SaberFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\RenderWareFamily.Sample.json" Link="Specs\RenderWareFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\EAFamily+Criterion.Sample.json" Link="Specs\EAFamily+Criterion.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily.json" Link="Specs\UbisoftFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+1986-1999.json" Link="Specs\UbisoftFamily+1986-1999.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\UbisoftFamily+1986-1999.Sample.json" Link="Specs\UbisoftFamily+1986-1999.Sample.json" />

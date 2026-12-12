@@ -1,6 +1,6 @@
 ﻿using GameX.ZeniMax.Formats.Danae;
 using GameX.ZeniMax.Formats.IdTech;
-using GameX.Gamebryo.Formats.Nif;
+using GameX.Gamebase.Formats.Gamebryo;
 using Godot;
 using OpenX;
 using OpenX.Gfx;

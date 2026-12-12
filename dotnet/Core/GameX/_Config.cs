@@ -16,7 +16,7 @@
 //#define Falcom
 //#define Frictional
 //#define Frontier
-//#define Gamebryo
+//#define Gamebase
 //#define GoldenArc
 //#define HoYoverse
 //#define Indie
@@ -41,7 +41,7 @@
 //#define PlatinumGames
 //#define Red
 //#define Remedy
-//#define RenderWare
+//#define Criterion
 //#define Saber
 //#define Sega
 //#define Smilegate
@@ -676,12 +676,12 @@ public partial class FamilyManager {
         Family = "Frontier",
         Game = "ED"
     };
-#elif Gamebryo
+#elif Gamebase
     public static GlobalOption Option = new() {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:*",
-        Family = "Gamebryo",
+        Family = "Gamebase",
     };
 #elif GoldenArc
     public static GlobalOption Option = new() {
@@ -949,12 +949,12 @@ public partial class FamilyManager {
         //Game = "FBC", // FBC: Firebreak
         //Game = "ControlResonant", // Control Resonant
     };
-#elif RenderWare
+#elif Criterion
     public static GlobalOption Option = new() {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "data/maps/littleha/littleha.ipl",
-        Family = "RenderWare",
+        Family = "EA",
         Game = "GTA:VC", // Grand Theft Auto: Vice City
     };
 #elif Saber
@@ -1433,5 +1433,5 @@ public partial class FamilyManager {
 #else
     public static GlobalOption Option = new() { };
 #endif
-    static readonly string[] FamilyIds = ["Activision", "ArcSystemWorks", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebryo", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "PlatinumGames", "Red", "Remedy", "RenderWare", "Saber", "Sega", "Smilegate", "SNK", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax"];
+    static readonly string[] FamilyIds = ["Activision", "ArcSystemWorks", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "PlatinumGames", "Red", "Remedy", "Saber", "Sega", "Smilegate", "SNK", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax"];
 }

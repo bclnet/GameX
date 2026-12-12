@@ -39,7 +39,7 @@ gamex-firaxis = { path = "../../families/firaxis" }
 gamex-frictional = { path = "../../families/frictional" }
 gamex-fromsoftware = { path = "../../families/fromsoftware" }
 gamex-frontier = { path = "../../families/frontier" }
-gamex-gamebryo = { path = "../../families/gamebryo" }
+gamex-gamebase = { path = "../../families/gamebase" }
 gamex-hoyoverse = { path = "../../families/hoyoverse" }
 gamex-indie = { path = "../../families/indie" }
 gamex-inticreates = { path = "../../families/inticreates" }
@@ -67,7 +67,6 @@ gamex-pearlabyss = { path = "../../families/pearlabyss" }
 gamex-platinumgames = { path = "../../families/platinumgames" }
 gamex-red = { path = "../../families/red" }
 gamex-remedy = { path = "../../families/remedy" }
-gamex-renderware = { path = "../../families/renderware" }
 gamex-resource = { path = "../../core/resource" }
 gamex-rockstar = { path = "../../families/rockstar" }
 gamex-saber = { path = "../../families/saber" }

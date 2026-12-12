@@ -1,6 +1,21 @@
 from __future__ import annotations
 import os
 import importlib
+_rw = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary")
+Binary_RenderWare = _rw.Binary_RenderWare
+Binary_Sdt = _rw.Binary_Sdt
+Binary_Adf = _rw.Binary_Adf
+Binary_Txd = _rw.Binary_Txd
+Binary_Dff = _rw.Binary_Dff
+Binary_Col = _rw.Binary_Col
+Binary_Ifp = _rw.Binary_Ifp
+Binary_Ide = _rw.Binary_Ide
+Binary_Ipl = _rw.Binary_Ipl
+Binary_Gxt = _rw.Binary_Gxt
+Binary_Scm = _rw.Binary_Scm
+Binary_Handling = _rw.Binary_Handling
+Binary_Water = _rw.Binary_Water
+Binary_Zone = _rw.Binary_Zone
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
 from gamex.families.GameX_Uncore import UncoreArchive
@@ -19,7 +34,7 @@ from gamex.families.EA.games.P2.database import Database as P2_Database
 from gamex.families.EA.games.S.database import Database as S_Database
 Binary_DICE = importlib.import_module("gamex.families.EA.formats.dice+frostbite.binary").Binary_DICE
 from gamex.families.EA.formats.binary_mythic import Binary_Mpk, Binary_Crf
-from gamex.families.Gamebryo.formats.nif.binary import Binary_Nif
+from gamex.families.Gamebase.formats.gamebryo.binary import Binary_Nif
 from openx.core import log, _pathExtension
 from gamex import FamilyGame, ArcBinary, Archive, BinaryArchive
 _uo_binary = importlib.import_module("gamex.families.EA.formats.origin+uo.binary")
@@ -353,6 +368,42 @@ class PopCapArchive(BinaryArchive):
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
+            case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+# CriterionArchive
+class CriterionArchive(BinaryArchive):
+    def __init__(self, parent: Archive, state: BinaryState):
+        super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
+        self.assetFactoryFunc = self.assetFactory
+
+    #region Factories
+
+    @staticmethod
+    def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
+        match extension:
+            case '': return None
+            case '.img': return Binary_RenderWare()
+            case '.sdt': return Binary_Sdt()
+            case _: raise ValueError(extension)
+
+    @staticmethod
+    def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
+        name = source.path.replace('\\', '/').rsplit('/', 1)[-1].lower()
+        if name == 'handling.cfg': return (0, Binary_Handling.factory)
+        if name == 'water.dat': return (0, Binary_Water.factory)
+        match _pathExtension(source.path).lower():
+            case '.txd': return (0, Binary_Txd.factory)
+            case '.dff': return (0, Binary_Dff.factory)
+            case '.col': return (0, Binary_Col.factory)
+            case '.ifp': return (0, Binary_Ifp.factory)
+            case '.ide': return (0, Binary_Ide.factory)
+            case '.ipl': return (0, Binary_Ipl.factory)
+            case '.gxt': return (0, Binary_Gxt.factory)
+            case '.scm': return (0, Binary_Scm.factory)
+            case '.zon': return (0, Binary_Zone.factory)
+            case '.adf': return (0, Binary_Adf.factory)
             case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

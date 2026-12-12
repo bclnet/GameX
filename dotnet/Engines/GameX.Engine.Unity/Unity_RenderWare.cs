@@ -1,10 +1,10 @@
-﻿using GameX.RenderWare.Engines;
-using GameX.RenderWare.Formats.RenderWare;
+﻿using GameX.EA.Engines;
+using GameX.EA.Formats.RenderWare;
 using OpenX;
 using OpenX.Gfx;
 using System.Threading.Tasks;
 using UnityEngine;
-using static GameX.RenderWare.Engines.DffObjectBuilder;
+using static GameX.EA.Engines.DffObjectBuilder;
 using Object = UnityEngine.GameObject;
 
 namespace GameX.Engines.Unity;

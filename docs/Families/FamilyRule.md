@@ -2,7 +2,7 @@
 
 A family is a format lineage. The games in it share one archive format, or a later version that only modifies that format. A new format is a different family.
 
-The studio that made the format is the usual family id. An engine family (`Epic` for Unreal, `Gamebryo`, `Unity`, `RenderWare`) is the same idea when the format belongs to the engine rather than to one studio. `Uncore` holds formats that have no family of their own.
+The studio that made the format is the usual family id. The company that owns an engine is the family, and the engine is a `Formats` folder. Epic owns Unreal (`Formats/Unreal`). Gamebase owns Gamebryo (`Formats/Gamebryo`). EA owns Criterion, and Criterion owns RenderWare (`Formats/Criterion+RenderWare`, studio `EA+Criterion`). `Uncore` holds formats that have no family of their own.
 
 A studio name that starts with a digit is not a legal code id. Prefix `X`. 2K is `X2K`. 4A Games is `X4A`.
 
@@ -12,7 +12,7 @@ A sale moves the studio into the buyer's family. Bring that sale to the owner. A
 
 A holding company is asked the same way. The yes is recorded. The children are Embracer+Beamdog, Embracer+Crystal, Embracer+Volition, Embracer+Warhorse, and Embracer+X4A. Record the sale in `history`.
 
-Criterion Software made RenderWare. EA bought Criterion on 2004-10-19. Criterion stays `RenderWare`. The format family is `RenderWare`, not Criterion.
+Criterion Software made RenderWare. EA bought Criterion on 2004-10-19. The family is EA, studio `EA+Criterion`. The readers live in `Formats/Criterion+RenderWare`, namespace `GameX.EA.Formats.RenderWare`.
 
 `history` on the family spec is the record of those sales. The C#, Python, and Rust loaders do not read it. It is there so the next session can see the buyer before asking.
 
@@ -26,19 +26,19 @@ Take the games from that studio's Wikipedia list. Keep `*` first. Then sort by `
 
 A game that is built in another family's format goes in that format's family. Set `dev` to the studio that made it. Deus Ex and BioShock sit in `Epic` because they are Unreal packages. That filing is the format, not a sale.
 
-The same id may also stay in a second family. One row is the publisher. The other is the developer, or the engine, when that format has its own family. Morrowind is in `Bethesda` and in `Gamebryo`. Grand Theft Auto III, Vice City, San Andreas, Manhunt, The Warriors, Bully, and Manhunt 2 stay in `Rockstar`, and the same ids are in `RenderWare`. `dev` on the engine row names the studio that built the game. GTA IV and later stay in `Rockstar` only, because they use RAGE. Liberty City Stories and Vice City Stories are not in Wikipedia's RenderWare category, so they stay in `Rockstar` only.
+The same id may also stay in a second family. One row is the publisher. The other is the developer, or the company that owns the engine. Morrowind is in `Bethesda` and in `Gamebase`. Grand Theft Auto III, Vice City, San Andreas, Manhunt, The Warriors, Bully, and Manhunt 2 stay in `TakeTwo+Rockstar`, and the same ids are in `EA+Criterion`. `dev` on the Criterion row names the studio that built the game. GTA IV and later stay in `Rockstar` only, because they use RAGE. That engine folder is `Formats/Rockstar+Rage`. Liberty City Stories and Vice City Stories are not in Wikipedia's RenderWare category, so they stay in `Rockstar` only.
 
-`files.key` stays on the row whose library holds that install. An `Archive` key looks under `E:\ArchiveLibrary\{family}`, so the same file name on the second family is a different folder. A store id for a remaster that uses another engine stays on the publisher row. The Definitive Edition Steam ids for GTA III, Vice City, and San Andreas stay on `Rockstar`. The RenderWare row for GTA III names the developer DMA Design. The Rockstar row still names War Drum Studios, the studio on the Definitive Edition.
+`files.key` stays on the row whose library holds that install. An `Archive` key looks under `E:\ArchiveLibrary\{family}`, so the same file name on the second family is a different folder. A store id for a remaster that uses another engine stays on the publisher row. The Definitive Edition Steam ids for GTA III, Vice City, and San Andreas stay on `Rockstar`. The `EA+Criterion` row for GTA III names the developer DMA Design. The Rockstar row still names War Drum Studios, the studio on the Definitive Edition.
 
 Do not invent a family that only dumps a publisher's whole catalog. EA and Xbox keep their own lists. A studio they own moves into that buyer only after a yes. A holding company is asked the same way.
 
 ## How the tree already does this
 
-These sales are accepted as splits of the buyer. Activision+ is IW, Blizzard, Treyarch, Sledgehammer, Raven, and Beenox. ZeniMax+ is ID, Arkane, and Bethesda. WB+ includes Monolith. Sega+ includes Creative Assembly. EA+ is BioWare, Bullfrog, Origin, Mythic, DICE, Maxis, Respawn, and Codemasters. Sony+ is Insomniac, Naughty Dog, Guerrilla, Sucker Punch, Santa Monica, and Bungie. TakeTwo+ is X2K, Rockstar, and Firaxis. One-studio parents are Interplay+Black, Disney+Lucas, Kadokawa+FromSoftware, Nacon+Cyanide, and Tencent+Techland. Embracer+ is Beamdog, Crystal, Volition, Warhorse, and X4A. GoldenArc+ is ArcGames and Cryptic. Ubisoft+ is Red Storm, Massive, Blue Byte, and Reflections. Bohemia, Frictional, Frontier, HoYoverse, IO, Larian, Paradox, and Remedy have not been moved. The forward rule is still: ask, then wait for a yes. A holding company is included in that ask.
+These sales are accepted as splits of the buyer. Activision+ is IW, Blizzard, Treyarch, Sledgehammer, Raven, and Beenox. ZeniMax+ is ID, Arkane, and Bethesda. WB+ includes Monolith. Sega+ includes Creative Assembly. EA+ is BioWare, Bullfrog, Origin, Mythic, DICE, Maxis, Respawn, Codemasters, and Criterion. Sony+ is Insomniac, Naughty Dog, Guerrilla, Sucker Punch, Santa Monica, and Bungie. TakeTwo+ is X2K, Rockstar, and Firaxis. One-studio parents are Interplay+Black, Disney+Lucas, Kadokawa+FromSoftware, Nacon+Cyanide, and Tencent+Techland. Embracer+ is Beamdog, Crystal, Volition, Warhorse, and X4A. GoldenArc+ is ArcGames and Cryptic. Ubisoft+ is Red Storm, Massive, Blue Byte, and Reflections. Bohemia, Frictional, Frontier, HoYoverse, IO, Larian, Paradox, and Remedy have not been moved. The forward rule is still: ask, then wait for a yes. A holding company is included in that ask.
 
 `Xbox` is Xbox Game Studios. Its list includes that division's games and the studios Microsoft bought that do not already have a family. The MonoGame games stay in that list. `WB` is Turbine. It is not every Warner game.
 
-`RenderWare` lists the seven Rockstar titles that Wikipedia's RenderWare category also lists. The category has 179 pages. The rest are not filed yet. The readers for `.dff`, `.txd`, `.col`, `.ifp`, `.img`, `.dir`, `.ide`, `.ipl`, `.scm`, and `.gxt` are still to do, in `GameX.RenderWare`. `GameX.Rockstar` stays the empty stub.
+`EA+Criterion` lists the seven Rockstar titles that Wikipedia's RenderWare category also lists. The category has 179 pages. The rest are not filed yet. The readers live in `GameX.EA` `Formats/Criterion+RenderWare`. `GameX.Rockstar` stays the empty stub.
 
 `Paradox`, `IO`, `Remedy`, and `HoYoverse` have not moved. `X4A` is still 4A Games under the digit rule, now the child id `Embracer+X4A`. Kingdom Come: Deliverance and Kingdom Come: Deliverance II are also in `Crytek`, with `dev` set, because they use CryEngine. Their store keys stay on the Warhorse rows.
 

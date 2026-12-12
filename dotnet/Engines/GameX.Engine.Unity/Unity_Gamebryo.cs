@@ -1,12 +1,12 @@
-﻿using GameX.Gamebryo.Formats;
-using GameX.Gamebryo.Formats.Nif;
+﻿using GameX.Gamebase.Formats;
+using GameX.Gamebase.Formats.Gamebryo;
 using OpenX;
 using OpenX.Gfx;
 using OpenX.Gfx.Unity;
 using System;
 using System.Threading.Tasks;
 using UnityEngine;
-using static GameX.Gamebryo.Engines.NifObjectBuilder;
+using static GameX.Gamebase.Engines.NifObjectBuilder;
 using Object = UnityEngine.GameObject;
 
 namespace GameX.Engines.Unity;

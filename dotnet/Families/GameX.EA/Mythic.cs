@@ -1,7 +1,7 @@
 ﻿using GameX.EA.Formats;
 using GameX.EA.Formats.Hero;
 using GameX.Formats.IUnknown;
-using GameX.Gamebryo.Formats.Nif;
+using GameX.Gamebase.Formats.Gamebryo;
 using GameX.Transforms;
 using GameX.Uncore;
 using System;

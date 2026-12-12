@@ -142,7 +142,7 @@ struct FCustomVersionContainer {
 partial class FPackageFileSummary {
     UPackage Ar;
     uint Tag;
-    uint LegacyVersion;
+    internal uint LegacyVersion;
     public bool IsUnversioned;
     FCustomVersionContainer CustomVersionContainer;
     ushort FileVersion;

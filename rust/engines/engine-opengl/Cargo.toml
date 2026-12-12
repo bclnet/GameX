@@ -15,11 +15,11 @@ gamex = { path = "../../core/gamex" }
 gamex-arkane = { path = "../../families/arkane" }
 gamex-beamdog = { path = "../../families/beamdog" }
 gamex-crystal = { path = "../../families/crystal" }
-gamex-renderware = { path = "../../families/renderware" }
 gamex-zenimax = { path = "../../families/zenimax" }
 gamex-zenimax-idtech = { path = "../../families/zenimax-idtech" }
 gamex-bioware = { path = "../../families/bioware" }
-gamex-gamebryo = { path = "../../families/gamebryo" }
+gamex-ea = { path = "../../families/ea" }
+gamex-gamebase = { path = "../../families/gamebase" }
 openx-engine-opengl = { path = "../../../OpenX/rust/engines/opengl" }
 openx-gfx = { path = "../../../OpenX/rust/gfx/gfx" }
 openx-gfx-egin = { path = "../../../OpenX/rust/gfx/gfx-egin" }

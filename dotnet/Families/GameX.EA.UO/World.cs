@@ -74,11 +74,11 @@ public sealed class World {
         Items.Clear();
         for (var i = 0; i < _actors.Count; i++) {
             var m = _actors[i];
-            Mobiles[m.Serial] = new Mobile(m.Serial, m.Body, m.X, m.Y, m.Z, m.Direction, m.Notoriety, m.Flags);
+            Mobiles[m.Serial] = new Mobile(m.Serial, m.Body, m.X, m.Y, m.Z, m.Direction, m.Notoriety, m.Flags, m.Hue);
         }
         for (var i = 0; i < _actorItems.Count; i++) {
             var it = _actorItems[i];
-            Items[it.Serial] = new Item(it.Serial, it.Graphic, it.X, it.Y, it.Z);
+            Items[it.Serial] = new Item(it.Serial, it.Graphic, it.X, it.Y, it.Z, it.Hue, it.Count, 0, it.Direction);
         }
         for (var i = 0; i < _actors.Count; i++) {
             var m = _actors[i];
@@ -100,7 +100,7 @@ public sealed class World {
         }
     }
 
-    /// <summary>Rebuilds the actor snapshot, drops a death body whose group has no frames, drops rows past the view range, then ticks effects, world text, static animation, and stale world-map rows.</summary>
+    /// <summary>Rebuilds the actor snapshot, drops a death body whose group has no frames, drops rows past the view range, updates ally and party rows on the world map, then ticks effects, world text, static animation, and stale world-map rows.</summary>
     public void Update() {
         RefreshActors();
         DropEmptyDeaths();
@@ -126,6 +126,15 @@ public sealed class World {
                 _far.Add(it.Serial);
             }
             for (var i = 0; i < _far.Count; i++) Items.Remove(_far[i]);
+        }
+        foreach (var kv in Mobiles) {
+            if (kv.Value is not Mobile m) continue;
+            var ally = m.Notoriety == (byte)NotorietyFlag.Ally;
+            if (!ally && (Party.Leader == 0 || !Party.Contains(m.Serial))) continue;
+            var hp = 0;
+            if (UOLoginNet.TryStatus(m.Serial, out var status) && status.Hits > 0 && status.HitsMax > 0)
+                hp = status.Hits * 100 / status.HitsMax;
+            WMapManager.AddOrUpdate(m.Serial, m.X, m.Y, hp, UOLoginNet.MapIndex, ally, UOLoginNet.NameOf(m.Serial));
         }
         _effectManager.Update();
         WorldTextManager.Update();

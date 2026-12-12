@@ -1,11 +1,11 @@
-﻿using GameX.RenderWare.Engines;
-using GameX.RenderWare.Formats.RenderWare;
+﻿using GameX.EA.Engines;
+using GameX.EA.Formats.RenderWare;
 using Mirage;
 using OpenX;
 using OpenX.Gfx;
 using OpenX.Gfx.Mirage;
 using System.Threading.Tasks;
-using static GameX.RenderWare.Engines.DffObjectBuilder;
+using static GameX.EA.Engines.DffObjectBuilder;
 
 namespace GameX.Engines.Mirage;
 

@@ -42,6 +42,15 @@ class UPackage:
         self.processEventDrivenFile(r)
         self.R = r
 
+    def describe(self) -> str:
+        if self.summary is None:
+            n = 0 if self.exports is None else len(self.exports)
+            return f'Unreal pak\nexports: {n}'
+        legacy = int(self.summary.legacyVersion) & 0xFFFFFFFF
+        if legacy >= 0x80000000: legacy -= 0x100000000
+        game = self.game.name if isinstance(self.game, Game) else self.game
+        return f'Unreal package\ngame: {game}\nlegacy: {legacy}\nnames: {self.summary.nameCount}\nexports: {self.summary.exportCount}\nimports: {self.summary.importCount}'
+
     def setGame(self, value) -> None:
         self.game = value
         self.gameSetCount += 1

@@ -1,22 +1,43 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using GameX.EA.Netcode.UO;
 using OpenX.Client;
 
 namespace GameX.EA.UO;
 
 /// <summary>
-/// ClassicUO GameController mouse and text path. Not a second Game. MgClientHost stays the host.
+/// ClassicUO GameController mouse, text, and audio path. Not a second Game. MgClientHost stays the host.
 /// LoginScene.Update calls this before UIManager.Update. No plugin calls.
 /// </summary>
 public static class GameController {
     static int _x, _y, _scroll;
     static bool _seen, _scrollReady, _ignoreNextText;
+    static AudioManager Audio;
 
     /// <summary>SDL shift bits. LoginScene uses this same mask for the run bit.</summary>
     public static bool Shift { get; private set; }
 
     public static void Update(SceneBase scene) {
+        if (scene != null && Audio == null) {
+            Audio = new AudioManager();
+            Audio.Initialize();
+        }
         if (scene == null || !scene.IsLoaded || scene.IsDestroyed) return;
+        // ClassicUO ticks Audio every frame. A missing mouse sample does not skip it.
+        Audio.Update();
+        while (UOLoginNet.TakeSound(out ushort index, out ushort sx, out ushort sy, out bool positioned)) {
+            if (positioned) {
+                var world = (scene as LoginScene)?.World;
+                if (world != null) Audio.PlaySoundWithDistance(world, index, sx, sy);
+                else Audio.PlaySound(index);
+            }
+            else Audio.PlaySound(index);
+        }
+        while (UOLoginNet.TakeMusic(out byte music, out bool stop)) {
+            if (stop) Audio.StopMusic();
+            else Audio.PlayMusic(music);
+        }
+        if (UOLoginNet.TakeDeathMusic()) Audio.PlayMusic(Audio.DeathMusicIndex, true);
         Mouse.Update();
         if (!Mouse.HasSample) return;
 

@@ -19,7 +19,7 @@ __version__ = "0.0.1"
 # __current__ = "Falcom"
 # __current__ = "Frictional"
 # __current__ = "Frontier"
-# __current__ = "Gamebryo"
+# __current__ = "Gamebase"
 # __current__ = "GoldenArc"
 # __current__ = "HoYoverse"
 # __current__ = "Indie"
@@ -44,7 +44,7 @@ __version__ = "0.0.1"
 # __current__ = "PlatinumGames"
 # __current__ = "Red"
 # __current__ = "Remedy"
-# __current__ = "RenderWare"
+# __current__ = "Criterion"
 # __current__ = "Saber"
 # __current__ = "Sega"
 # __current__ = "Smilegate"
@@ -660,12 +660,12 @@ match __current__:
             Family = "Frontier",
             Game = "ED"
         )
-    case 'Gamebryo':
+    case 'Gamebase':
         option = GlobalOption(
             Engine = "GL",
             ForceOpen = True,
             ForcePath = "sample:*",
-            Family = "Gamebryo",
+            Family = "Gamebase",
         )
     case 'GoldenArc':
         option = GlobalOption(
@@ -920,12 +920,12 @@ match __current__:
             # Game = "FBC", # FBC: Firebreak
             # Game = "ControlResonant", # Control Resonant
         )
-    case 'RenderWare':
+    case 'Criterion':
         option = GlobalOption(
             Engine = "GL",
             ForceOpen = True,
             ForcePath = "data/maps/littleha/littleha.ipl",
-            Family = "RenderWare",
+            Family = "EA",
             Game = "GTA:VC", # Grand Theft Auto: Vice City
         )
     case 'Saber':
@@ -1406,4 +1406,4 @@ match __current__:
     case _:
         option = GlobalOption()
 
-familyIds = [ "Activision", "ArcSystemWorks", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebryo", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "PlatinumGames", "Red", "Remedy", "RenderWare", "Saber", "Sega", "Smilegate", "SNK", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax" ]
+familyIds = [ "Activision", "ArcSystemWorks", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "PlatinumGames", "Red", "Remedy", "Saber", "Sega", "Smilegate", "SNK", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax" ]

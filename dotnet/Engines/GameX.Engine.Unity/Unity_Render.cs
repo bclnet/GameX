@@ -3,7 +3,7 @@ using GameX.ZeniMax.Formats.Danae;
 #endif
 using GameX.Embracer.Formats;
 using GameX.Interplay.Formats;
-using GameX.Gamebryo.Formats.Nif;
+using GameX.Gamebase.Formats.Gamebryo;
 using GameX.ZeniMax.Formats.IdTech;
 using OpenX;
 using OpenX.Gfx;
@@ -12,7 +12,7 @@ using System;
 #pragma warning disable CS9113
 
 using GameX.EA.Formats.Wed;
-using GameX.RenderWare.Formats.RenderWare;
+using GameX.EA.Formats.RenderWare;
 
 namespace GameX.Engines.Unity;
 

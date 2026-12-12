@@ -15,6 +15,7 @@ namespace GameX.EA.UO;
 /// Overhead view after 0x1B. The player is a body frame plus the center label. Arrows are handled by LoginScene.
 /// Felucca land and static art are drawn through GumpArt.Sink when the map is open.
 /// A body uses ClassicUO's group: people stand on 4, walk on 0 or 1, run on 2 or 3. 0x6E replaces that group.
+/// A corpse is graphic 0x2006 and is not a static stamp. Amount is the body. Layer is the direction.
 /// Worn art is MobileArt. The mount paints under that frame. The other layers use it.
 /// While a step is in flight the body and its name sit back on the previous tile. Run is 200 ms, walk is 400.
 /// Enter sends 0xAD, or answers a prompt. Double-click sends 0x06, or 0x05 on another mobile while at war.
@@ -126,6 +127,8 @@ public class WorldGump : Gump {
             if (assets == null) continue;
             UOLoginNet.SetDirectAnim(dserial, assets.DeathGroup(dbody, drunning));
         }
+        while (UOLoginNet.TakeCorpse(out var corpse, out var mobile, out var direction, out var running))
+            World.CorpseManager.Add(corpse, mobile, (Direction)direction, running);
         while (UOLoginNet.TakeSpellbook(out var book)) {
             if (UIManager.GetGump<SpellbookGump>(book) == null) UIManager.Add(new SpellbookGump(book));
         }
@@ -261,13 +264,13 @@ public class WorldGump : Gump {
                     _stamps.Add(new Stamp { Key = 0x20000 | id, X = ox + sx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, Px = ap, Ord = (dx + dy + 32) * 1000 + z + 1 });
                 }
             }
-        AddBody(assets, ox, oy, UOLoginNet.PlayerSerial, UOLoginNet.PlayerBody, UOLoginNet.PlayerDirection, 0, 0, pz);
+        AddBody(assets, ox, oy, UOLoginNet.PlayerSerial, UOLoginNet.PlayerBody, UOLoginNet.PlayerDirection, 0, 0, pz, UOLoginNet.MobileHue(UOLoginNet.PlayerSerial));
         foreach (var entry in World.Mobiles) {
             if (entry.Value is not Mobile m || m.Serial == UOLoginNet.PlayerSerial) continue;
             var dx = m.X - px;
             var dy = m.Y - py;
             if (dx > Radius || dx < -Radius || dy > Radius || dy < -Radius) continue;
-            AddBody(assets, ox, oy, m.Serial, m.Body, m.Direction, dx, dy, m.Z);
+            AddBody(assets, ox, oy, m.Serial, m.Body, m.Direction, dx, dy, m.Z, m.Hue);
         }
         NoteHeld();
         foreach (var entry in World.Items) {
@@ -275,6 +278,10 @@ public class WorldGump : Gump {
             var dx = it.X - px;
             var dy = it.Y - py;
             if (dx > Radius || dx < -Radius || dy > Radius || dy < -Radius) continue;
+            if (it.IsCorpse) {
+                AddCorpse(assets, ox, oy, it, dx, dy, cx, cy, pz);
+                continue;
+            }
             var id = (it.Graphic & 0x7FFF) + 0x4000;
             if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah)) continue;
             var sx = cx + (dx - dy) * 22;
@@ -295,11 +302,10 @@ public class WorldGump : Gump {
         DrawWeather(sink, ox, oy, scale);
     }
 
-    void AddBody(Assets assets, int ox, int oy, uint serial, int body, int direction, int dx, int dy, int z) {
+    void AddBody(Assets assets, int ox, int oy, uint serial, int body, int direction, int dx, int dy, int z, ushort storedHue) {
         if (body <= 0 || assets == null) return;
         var dir = direction & 7;
         var moving = StepSlide(serial, dir, UOLoginNet.PlayerX + dx, UOLoginNet.PlayerY + dy, out var run, out var sox, out var soy);
-        // ClassicUO MobileView still draws Hidden (0x80). That body is not skipped and hue 0x038E is not applied.
         var war = serial == UOLoginNet.PlayerSerial ? UOLoginNet.InWarMode : (UOLoginNet.MobileFlags(serial) & 0x40) != 0;
         var two = TwoHanded(serial);
         int action;
@@ -324,14 +330,93 @@ public class WorldGump : Gump {
         ViewCenter(out var vx, out var vy);
         var sx = vx + (dx - dy) * 22 + sox;
         var sy = vy + (dx + dy) * 22 - (z - UOLoginNet.PlayerZ) * 4 + soy;
-        var key = 0x30000 + (body << 16) + ((action & 0x7F) << 9) + ((dir & 7) << 6) + (frame & 0x3F);
+        var overrided = OverrideHue(serial, body);
+        // Body passes a null entity, so tile partial stays false.
+        MobileArt.ResolveHue(overrided, storedHue, false, out var hue, out var partial);
+        var frameKey = MobileArt.FrameKey(body, action, dir, frame);
+        var key = HueKey(frameKey, hue, partial);
+        var shown = TintOf(key, pix, w, h, hue, partial);
         var ord = (dx + dy + 32) * 1000 + z + 2;
-        _stamps.Add(new Stamp { Key = key, X = ox + sx - cx, Y = oy + sy - cy - h, W = w, H = h, Px = pix, Ord = ord });
+        _stamps.Add(new Stamp { Key = key, X = ox + sx - cx, Y = oy + sy - cy - h, W = w, H = h, Px = shown, Ord = ord });
         UOLoginNet.CopyEquip(serial, _worn);
         _art.Clear();
-        MobileArt.Draw(assets, _worn, body, action, dir, frame, moving, run, war, two, ox + sx, oy + sy, ord, _art);
-        foreach (var s in _art)
-            _stamps.Add(new Stamp { Key = s.Key, X = s.X, Y = s.Y, W = s.W, H = s.H, Px = s.Px, Ord = s.Ord, Seq = s.Seq });
+        MobileArt.Draw(assets, _worn, body, action, dir, frame, moving, run, war, two, ox + sx, oy + sy, ord, _art, overrided);
+        foreach (var s in _art) {
+            var k = HueKey(s.Key, s.Hue, s.Partial);
+            var p = TintOf(k, s.Px, s.W, s.H, s.Hue, s.Partial);
+            _stamps.Add(new Stamp { Key = k, X = s.X, Y = s.Y, W = s.W, H = s.H, Px = p, Ord = s.Ord, Seq = s.Seq });
+        }
+    }
+
+    /// <summary>
+    /// ClassicUO ItemView.DrawCorpse. Amount is the body. Direction is the low three bits of Layer after the 0x7F mask.
+    /// CheckGraphicChange sets UsedLayer from Direction.Running (0x80) and AnimIndex to 99, so the draw stays on the last frame.
+    /// Hue is the item hue. The body has no tiledata partial. Equipment is MobileArt.Draw when CopyEquip returns rows for this serial.
+    /// </summary>
+    void AddCorpse(Assets assets, int ox, int oy, Item it, int dx, int dy, int cx, int cy, int pz) {
+        if (World.CorpseManager.Exists(it.Serial, 0)) return;
+        var body = it.Amount;
+        if (body == 0) return;
+        var dir = (it.Layer & 0x7F) & 7;
+        var action = assets.DeathGroup(body, (it.Layer & 0x80) != 0);
+        if (!assets.TryFrameCount(body, action, dir, out var count) || count <= 0) return;
+        var frame = count - 1;
+        if (!assets.TryBodyFrame(body, action, dir, frame, out var pix, out var w, out var h, out var bx, out var by)) return;
+        var sx = cx + (dx - dy) * 22;
+        var sy = cy + (dx + dy) * 22 - (it.Z - pz) * 4;
+        // ItemView.Draw passes posY - 3. DrawCorpse's +22 is this tile center.
+        var anchorX = ox + sx;
+        var anchorY = oy + sy - 3;
+        MobileArt.ResolveHue(0, it.Hue, false, out var hue, out var partial);
+        var key = HueKey(MobileArt.FrameKey(body, action, dir, frame), hue, partial);
+        var shown = TintOf(key, pix, w, h, hue, partial);
+        var ord = (dx + dy + 32) * 1000 + it.Z + 2;
+        _stamps.Add(new Stamp { Key = key, X = anchorX - bx, Y = anchorY - by - h, W = w, H = h, Px = shown, Ord = ord });
+        UOLoginNet.CopyEquip(it.Serial, _worn);
+        if (_worn.Count == 0) return;
+        _art.Clear();
+        MobileArt.Draw(assets, _worn, body, action, dir, frame, false, false, false, false, anchorX, anchorY, ord, _art, 0);
+        foreach (var s in _art) {
+            var k = HueKey(s.Key, s.Hue, s.Partial);
+            var p = TintOf(k, s.Px, s.W, s.H, s.Hue, s.Partial);
+            _stamps.Add(new Stamp { Key = k, X = s.X, Y = s.Y, W = s.W, H = s.H, Px = p, Ord = s.Ord, Seq = s.Seq });
+        }
+    }
+
+    ushort OverrideHue(uint serial, int body) {
+        ushort hue = 0;
+        if ((UOLoginNet.MobileFlags(serial) & 0x80) != 0) hue = 0x038E;
+        else if ((serial & 0x80000000) != 0) {
+            if (!MobileArt.IsHuman(body)) hue = 0x0386;
+        }
+        else {
+            // MobileView poison, paralysis, and invulnerable highlights. ProfileManager flags are absent.
+        }
+        // MobileView also tints SelectedObject while targeting. SelectedObject is absent.
+        if (serial != UOLoginNet.PlayerSerial && UOLoginNet.LastAttack == serial)
+            hue = Notoriety.GetHue((NotorietyFlag)UOLoginNet.MobileNotoriety(serial));
+        return hue;
+    }
+
+    // Hue 0 returns the frame key. The index and partial share the shade-key cache.
+    int HueKey(int frameKey, ushort hue, bool partial) {
+        var index = hue & 0x3FFF;
+        if (index == 0) return frameKey;
+        long id = (1L << 48) | ((long)(uint)frameKey << 16) | (uint)index;
+        if (partial) id |= 0x8000;
+        if (_shadeId.TryGetValue(id, out var k)) return k;
+        k = 0x68000000 + _shadeSeq++;
+        _shadeId[id] = k;
+        return k;
+    }
+
+    byte[] TintOf(int key, byte[] src, int w, int h, ushort hue, bool partial) {
+        if ((hue & 0x3FFF) == 0 || src == null) return src;
+        var id = (1L << 49) | (uint)key;
+        if (_shadePx.TryGetValue(id, out var buf)) return buf;
+        buf = MobileArt.Tint(src, w, h, hue, partial);
+        _shadePx[id] = buf;
+        return buf;
     }
 
     bool TwoHanded(uint serial) {
@@ -341,12 +426,14 @@ public class WorldGump : Gump {
         return false;
     }
 
-    /// <summary>A serial in CopyEquip is worn, so the ground-item loop must not stamp it again.</summary>
+    /// <summary>A serial in CopyEquip is worn, so the ground-item loop must not stamp it again. Corpse rows are included.</summary>
     void NoteHeld() {
         _held.Clear();
         foreach (var entry in World.Mobiles) Hold(entry.Key);
         var you = UOLoginNet.PlayerSerial;
         if (you != 0 && !World.Mobiles.ContainsKey(you)) Hold(you);
+        foreach (var entry in World.Items)
+            if (entry.Value is Item it && it.IsCorpse) Hold(it.Serial);
     }
 
     void Hold(uint serial) {

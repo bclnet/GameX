@@ -234,7 +234,7 @@ static class Review {
         }
         if (asset is GfxSpriteSheet) return "SpriteSheet";
         if (asset is ITexture) return "Texture";
-        if (asset is GameX.ZeniMax.Formats.Danae.Binary_Ftl or GameX.Gamebryo.Formats.Nif.Binary_Nif or GameX.Embracer.Formats.Binary_Mod or GameX.Embracer.Formats.Binary_Srm) return "Model";
+        if (asset is GameX.ZeniMax.Formats.Danae.Binary_Ftl or GameX.Gamebase.Formats.Gamebryo.Binary_Nif or GameX.Embracer.Formats.Binary_Mod or GameX.Embracer.Formats.Binary_Srm) return "Model";
         if (asset is GameX.ZeniMax.Formats.Danae.Binary_Fts or GameX.ZeniMax.Formats.IdTech.Binary_BspX or GameX.EA.Formats.Wed.Binary_Wed) return "Level";
         return null;
     }
@@ -244,7 +244,7 @@ static class Review {
         null => null,
         "SpriteSheet" => asset is GfxSpriteSheet ? renderer : null,
         "Texture" => asset is ITexture ? renderer : null,
-        "Model" => asset is GameX.ZeniMax.Formats.Danae.Binary_Ftl or GameX.Gamebryo.Formats.Nif.Binary_Nif or GameX.Embracer.Formats.Binary_Mod or GameX.Embracer.Formats.Binary_Srm ? renderer : null,
+        "Model" => asset is GameX.ZeniMax.Formats.Danae.Binary_Ftl or GameX.Gamebase.Formats.Gamebryo.Binary_Nif or GameX.Embracer.Formats.Binary_Mod or GameX.Embracer.Formats.Binary_Srm ? renderer : null,
         "Level" => asset is GameX.ZeniMax.Formats.Danae.Binary_Fts or GameX.ZeniMax.Formats.IdTech.Binary_BspX or GameX.EA.Formats.Wed.Binary_Wed ? renderer : null,
         "Object" => asset != null && OpenX.Gfx.Mirage.MirageX.BuildersByType.ContainsKey(asset.GetType()) ? renderer : null,
         _ => renderer,

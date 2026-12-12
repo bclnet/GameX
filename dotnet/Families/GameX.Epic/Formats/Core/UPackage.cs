@@ -60,6 +60,11 @@ public partial class UPackage {
         R = r;
     }
 
+    public string Describe() {
+        if (Summary == null) return $"Unreal pak\nexports: {Exports?.Length ?? 0}";
+        return $"Unreal package\ngame: {Game}\nlegacy: {(int)Summary.LegacyVersion}\nnames: {Summary.NameCount}\nexports: {Summary.ExportCount}\nimports: {Summary.ImportCount}";
+    }
+
     bool VerifyName(ref string nameStr, int nameIndex) {
         // Verify name, some Korean games (B&S) has garbage in FName (unicode?)
         var goodName = true;

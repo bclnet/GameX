@@ -14,9 +14,9 @@ use openx_gfx::gfx::{AnyArc, MaterialStd2Prop};
 use openx_poly::core::{BoxFuture, SourcePath, SourceRef};
 
 use gamex::binary::BinaryArchive;
-use gamex_renderware::engines::dff_object_builder::{self, DffMesh};
-use gamex_renderware::engines::txd_lookup;
-use gamex_renderware::formats::renderware::binary::Binary_Dff;
+use gamex_ea::criterion::engines::dff_object_builder::{self, DffMesh};
+use gamex_ea::criterion::engines::txd_lookup;
+use gamex_ea::criterion::formats::renderware::binary::Binary_Dff;
 use openx_poly::core::ISource;
 
 /// C# `OpenGLDffObject`.
@@ -58,8 +58,8 @@ pub mod open_gl_dff_object_builder {
 pub mod open_gl_ipl_object_builder {
     use super::*;
     use gamex::binary::BinaryArchive;
-    use gamex_renderware::engines::ipl_object_builder;
-    use gamex_renderware::formats::renderware::binary::Binary_Ipl;
+    use gamex_ea::criterion::engines::ipl_object_builder;
+    use gamex_ea::criterion::formats::renderware::binary::Binary_Ipl;
     use openx_poly::core::ISource;
 
     /// C# `OpenGLIplObjectBuilder.BuildObject`. A source that is not the archive returns an empty mesh.

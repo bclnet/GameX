@@ -10,7 +10,7 @@ using System.Text;
 namespace GameX.EA.Netcode.UO;
 
 public readonly struct UOMobileState {
-    public UOMobileState(uint serial, ushort body, int x, int y, int z, byte direction, byte notoriety = 0, byte flags = 0) {
+    public UOMobileState(uint serial, ushort body, int x, int y, int z, byte direction, byte notoriety = 0, byte flags = 0, ushort hue = 0) {
         Serial = serial;
         Body = body;
         X = x;
@@ -19,6 +19,24 @@ public readonly struct UOMobileState {
         Direction = direction;
         Notoriety = notoriety;
         Flags = flags;
+        Hue = hue;
+    }
+
+    public static ushort FixHue(ushort hue) {
+        ushort fixedColor = (ushort)(hue & 0x3FFF);
+
+        if (fixedColor != 0) {
+            if (fixedColor >= 0x0BB8) {
+                fixedColor = 1;
+            }
+
+            fixedColor |= (ushort)(hue & 0xC000);
+        }
+        else {
+            fixedColor = (ushort)(hue & 0x8000);
+        }
+
+        return fixedColor;
     }
 
     public uint Serial { get; }
@@ -29,15 +47,19 @@ public readonly struct UOMobileState {
     public byte Direction { get; }
     public byte Notoriety { get; }
     public byte Flags { get; }
+    public ushort Hue { get; }
 }
 
 public readonly struct UOItemState {
-    public UOItemState(uint serial, ushort graphic, int x, int y, int z) {
+    public UOItemState(uint serial, ushort graphic, int x, int y, int z, ushort count = 1, byte direction = 0, ushort hue = 0) {
         Serial = serial;
         Graphic = graphic;
         X = x;
         Y = y;
         Z = z;
+        Count = count;
+        Direction = direction;
+        Hue = hue;
     }
 
     public uint Serial { get; }
@@ -45,6 +67,9 @@ public readonly struct UOItemState {
     public int X { get; }
     public int Y { get; }
     public int Z { get; }
+    public ushort Count { get; }
+    public byte Direction { get; }
+    public ushort Hue { get; }
 }
 
 /// <summary>One worn item from 0x78 or 0x2E. Layer 0x15 is the backpack.</summary>
@@ -448,13 +473,17 @@ public static class UOGamePackets {
         return true;
     }
 
-    public static bool UpdatePlayer(byte[] p, int o, int len, out uint serial, out ushort body, out int x, out int y, out int z, out byte dir) {
+    public static bool UpdatePlayer(byte[] p, int o, int len, out uint serial, out ushort body, out int x, out int y, out int z, out byte dir, out ushort hue, out byte flags) {
         serial = body = 0;
         x = y = z = 0;
         dir = 0;
+        hue = 0;
+        flags = 0;
         if (len < 19) return false;
         serial = ReadU32(p, o + 1);
         body = ReadU16(p, o + 5);
+        hue = ReadU16(p, o + 8);
+        flags = p[o + 10];
         x = ReadU16(p, o + 11);
         y = ReadU16(p, o + 13);
         dir = p[o + 17];
@@ -473,10 +502,11 @@ public static class UOGamePackets {
         return true;
     }
 
-    public static bool Moving(byte[] p, int o, int len, out uint serial, out ushort body, out int x, out int y, out int z, out byte dir) {
+    public static bool Moving(byte[] p, int o, int len, out uint serial, out ushort body, out int x, out int y, out int z, out byte dir, out int hue, out int flags, out int notoriety) {
         serial = body = 0;
         x = y = z = 0;
         dir = 0;
+        hue = flags = notoriety = -1;
         if (len < 13) return false;
         serial = ReadU32(p, o + 1);
         body = ReadU16(p, o + 5);
@@ -484,6 +514,11 @@ public static class UOGamePackets {
         y = ReadU16(p, o + 9);
         z = (sbyte)p[o + 11];
         dir = p[o + 12];
+        if (len >= 17) {
+            hue = ReadU16(p, o + 13);
+            flags = p[o + 15];
+            notoriety = p[o + 16];
+        }
         return true;
     }
 
@@ -492,11 +527,12 @@ public static class UOGamePackets {
     /// When the packet is at least 19 bytes, hue is the big-endian ushort at o+15, flags are o+17, and notoriety is o+18.
     /// From client 7.0.33.1 every item has a hue. Older clients send the hue only when the graphic has 0x8000.
     /// </summary>
-    public static bool Incoming(byte[] p, int o, int len, out uint serial, out ushort body, out int x, out int y, out int z, out byte dir, List<UOEquipState> equip, out byte notoriety, out byte flags) {
+    public static bool Incoming(byte[] p, int o, int len, out uint serial, out ushort body, out int x, out int y, out int z, out byte dir, List<UOEquipState> equip, out byte notoriety, out byte flags, out int hue) {
         serial = body = 0;
         x = y = z = 0;
         dir = 0;
         notoriety = flags = 0;
+        hue = -1;
         equip?.Clear();
         if (len < 15) return false;
         serial = ReadU32(p, o + 3);
@@ -506,7 +542,7 @@ public static class UOGamePackets {
         z = (sbyte)p[o + 13];
         dir = p[o + 14];
         if (len >= 19) {
-            _ = ReadU16(p, o + 15);
+            hue = ReadU16(p, o + 15);
             flags = p[o + 17];
             notoriety = p[o + 18];
         }
@@ -521,76 +557,120 @@ public static class UOGamePackets {
             var graphic = ReadU16(p, i);
             i += 2;
             var layer = p[i++];
-            ushort hue = 0;
+            ushort itemHue = 0;
             if (_version >= ClientVersion.CV_70331) {
                 if (i + 2 > end) break;
-                hue = ReadU16(p, i);
+                itemHue = ReadU16(p, i);
                 i += 2;
             }
             else if ((graphic & 0x8000) != 0) {
                 graphic = (ushort)(graphic & 0x7FFF);
                 if (i + 2 > end) break;
-                hue = ReadU16(p, i);
+                itemHue = ReadU16(p, i);
                 i += 2;
             }
-            equip.Add(new UOEquipState(item, graphic, layer, hue, serial));
+            equip.Add(new UOEquipState(item, graphic, layer, itemHue, serial));
         }
-        return true;
-    }
-
-    public static bool WorldItem(byte[] p, int o, int len, out uint serial, out ushort graphic, out int x, out int y, out int z) {
-        serial = 0;
-        graphic = 0;
-        x = y = z = 0;
-        if (len < 9) return false;
-        var i = o + 3;
-        var end = o + len;
-        serial = ReadU32(p, i);
-        i += 4;
-        if (i + 2 > end) return false;
-        graphic = ReadU16(p, i);
-        i += 2;
-        if ((serial & 0x80000000) != 0) {
-            if (i + 2 > end) return false;
-            i += 2;
-        }
-        serial &= 0x7FFFFFFF;
-        graphic = (ushort)(graphic & 0x7FFF);
-        if (i + 4 > end) return false;
-        var xu = ReadU16(p, i);
-        i += 2;
-        var yu = ReadU16(p, i);
-        i += 2;
-        if ((xu & 0x8000) != 0) {
-            if (i >= end) return false;
-            i++;
-        }
-        x = xu & 0x7FFF;
-        y = yu & 0x3FFF;
-        if (i >= end) return false;
-        z = (sbyte)p[i];
         return true;
     }
 
     /// <summary>
-    /// 0xF3, 26 bytes. ClassicUO UpdateItemSA reads past the opcode: ushort, type, serial, graphic, increment, then x at +15.
+    /// 0x1A. Starts at o+3, after the opcode and length. ClassicUO UpdateItem: count when serial has 0x80000000,
+    /// one graphic-increment byte when graphic has 0x8000 (not added), direction when x has 0x8000,
+    /// hue when y has 0x8000, flags when y has 0x4000. Order after y is direction, z, hue, flags.
+    /// </summary>
+    public static bool WorldItem(byte[] p, int o, int len, out uint serial, out ushort graphic, out int x, out int y, out int z, out ushort count, out byte direction, out ushort hue) {
+        serial = 0;
+        graphic = 0;
+        x = y = z = 0;
+        count = 0;
+        direction = 0;
+        hue = 0;
+        if (len < 9) return false;
+        var i = o + 3;
+        var end = o + len;
+        if (i + 4 > end) return false;
+        serial = ReadU32(p, i);
+        i += 4;
+        if ((serial & 0x80000000) != 0) {
+            serial &= 0x7FFFFFFF;
+            count = 1;
+        }
+        if (i + 2 > end) return false;
+        graphic = ReadU16(p, i);
+        i += 2;
+        if ((graphic & 0x8000) != 0) {
+            graphic = (ushort)(graphic & 0x7FFF);
+            if (i >= end) return false;
+            i++;
+        }
+        if (count > 0) {
+            if (i + 2 > end) return false;
+            count = ReadU16(p, i);
+            i += 2;
+        }
+        else count++;
+        if (i + 2 > end) return false;
+        var xu = ReadU16(p, i);
+        i += 2;
+        if ((xu & 0x8000) != 0) {
+            xu = (ushort)(xu & 0x7FFF);
+            direction = 1;
+        }
+        if (i + 2 > end) return false;
+        var yu = ReadU16(p, i);
+        i += 2;
+        var flags = false;
+        if ((yu & 0x8000) != 0) {
+            yu = (ushort)(yu & 0x7FFF);
+            hue = 1;
+        }
+        if ((yu & 0x4000) != 0) {
+            yu = (ushort)(yu & 0x3FFF);
+            flags = true;
+        }
+        x = xu;
+        y = yu;
+        if (direction != 0) {
+            if (i >= end) return false;
+            direction = p[i++];
+        }
+        if (i >= end) return false;
+        z = (sbyte)p[i++];
+        if (hue != 0) {
+            if (i + 2 > end) return false;
+            hue = ReadU16(p, i);
+            i += 2;
+        }
+        if (flags && i >= end) return false;
+        return true;
+    }
+
+    /// <summary>
+    /// 0xF3, 26 bytes. ClassicUO UpdateItemSA reads past the opcode: ushort, type, serial, graphic, increment, amount, then x at +15.
     /// Type 1 is a mobile and the graphic is the body. Any other type adds the increment and is an item.
     /// </summary>
-    public static bool WorldObject(byte[] p, int o, int len, out byte type, out uint serial, out ushort graphic, out int x, out int y, out int z, out byte dir) {
+    public static bool WorldObject(byte[] p, int o, int len, out byte type, out uint serial, out ushort graphic, out int x, out int y, out int z, out byte dir, out ushort hue, out byte flags, out ushort amount) {
         type = 0;
         serial = 0;
         graphic = 0;
         x = y = z = 0;
         dir = 0;
+        hue = 0;
+        flags = 0;
+        amount = 0;
         if (len < 26 || o + 26 > p.Length) return false;
         type = p[o + 3];
         serial = ReadU32(p, o + 4);
         graphic = ReadU16(p, o + 8);
         if (type != 1) graphic = (ushort)(graphic + p[o + 10]);
+        amount = ReadU16(p, o + 11);
         x = ReadU16(p, o + 15);
         y = ReadU16(p, o + 17);
         z = (sbyte)p[o + 19];
         dir = p[o + 20];
+        hue = ReadU16(p, o + 21);
+        flags = p[o + 23];
         return true;
     }
 
@@ -1494,11 +1574,19 @@ public static class UOGamePackets {
         return true;
     }
 
-    /// <summary>0x54. The index is the ushort after the mode byte.</summary>
-    public static bool Sound(byte[] p, int o, int len, out ushort index) {
+    /// <summary>0x54. The index is the ushort after the mode byte. X and Y are set when the frame is at least 12 bytes.</summary>
+    public static bool Sound(byte[] p, int o, int len, out ushort index, out ushort x, out ushort y, out bool positioned) {
         index = 0;
+        x = 0;
+        y = 0;
+        positioned = false;
         if (len < 5 || o + 4 > p.Length) return false;
         index = ReadU16(p, o + 2);
+        if (len >= 12 && o + 12 <= p.Length) {
+            positioned = true;
+            x = ReadU16(p, o + 6);
+            y = ReadU16(p, o + 8);
+        }
         return true;
     }
 

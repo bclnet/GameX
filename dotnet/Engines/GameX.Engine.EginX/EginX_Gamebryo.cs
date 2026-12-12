@@ -1,9 +1,9 @@
-﻿using GameX.Gamebryo.Formats;
-using GameX.Gamebryo.Formats.Nif;
+﻿using GameX.Gamebase.Formats;
+using GameX.Gamebase.Formats.Gamebryo;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using static GameX.Gamebryo.Engines.NifObjectBuilder;
+using static GameX.Gamebase.Engines.NifObjectBuilder;
 
 namespace GameX.Engines.EginX;
 

@@ -1,5 +1,5 @@
-﻿using GameX.RenderWare.Engines;
-using GameX.RenderWare.Formats.RenderWare;
+﻿using GameX.EA.Engines;
+using GameX.EA.Formats.RenderWare;
 using OpenTK.Graphics.OpenGL;
 using OpenX;
 using OpenX.Gfx;
@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Threading.Tasks;
-using static GameX.RenderWare.Engines.DffObjectBuilder;
+using static GameX.EA.Engines.DffObjectBuilder;
 
 namespace GameX.Engines.OpenGL;
 

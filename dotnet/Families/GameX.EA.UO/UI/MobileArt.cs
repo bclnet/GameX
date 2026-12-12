@@ -60,6 +60,8 @@ public static class MobileArt {
 
     public struct Sprite {
         public int Key, X, Y, W, H, Ord, Seq;
+        public ushort Hue;
+        public bool Partial;
         public byte[] Px;
     }
 
@@ -76,16 +78,17 @@ public static class MobileArt {
     /// <summary>
     /// Appends sprites for one mobile. ord is the body stamp. Mount is ord - 1 and seq 1, so it sits above a static and under the body.
     /// Worn pieces keep ord and take seq 1 and up, so they paint over the body.
+    /// A nonzero overridedHue tints the mount and every layer. Zero uses FixHue on that item.
     /// </summary>
-    public static void Draw(Assets assets, List<UOEquipState> worn, int body, int action, int direction, int frame, bool moving, bool run, bool war, bool twoHanded, int anchorX, int anchorY, int ord, List<Sprite> dest) {
+    public static void Draw(Assets assets, List<UOEquipState> worn, int body, int action, int direction, int frame, bool moving, bool run, bool war, bool twoHanded, int anchorX, int anchorY, int ord, List<Sprite> dest, ushort overridedHue) {
         if (assets == null || worn == null || dest == null || !Human(body)) return;
         var dir = direction & 7;
         var mount = Find(worn, 0x19);
         if (mount.Serial != 0 && mount.Graphic != 0x3E96) {
             var id = MountBody(mount.Graphic);
             var act = id > 0 && id <= 0xFFFF ? assets.GroupFor((ushort)id, moving, run, war, twoHanded, false, 0) : action;
-            if (!Put(assets, id, act, dir, frame, anchorX, anchorY - MountOff(mount.Graphic), ord - 1, 1, dest) && act != action)
-                Put(assets, id, action, dir, frame, anchorX, anchorY - MountOff(mount.Graphic), ord - 1, 1, dest);
+            if (!Put(assets, id, act, dir, frame, anchorX, anchorY - MountOff(mount.Graphic), ord - 1, 1, overridedHue, mount.Hue, mount.Graphic, true, dest) && act != action)
+                Put(assets, id, action, dir, frame, anchorX, anchorY - MountOff(mount.Graphic), ord - 1, 1, overridedHue, mount.Hue, mount.Graphic, true, dest);
         }
         var gfx = new ushort[N];
         for (var i = 0; i < worn.Count; i++) {
@@ -110,16 +113,77 @@ public static class MobileArt {
             if (anim == 0) continue;
             var graphic = Gargoyle(body) ? GargoyleFix(anim) : anim;
             graphic = Conv(body, anim, graphic);
-            if (Put(assets, graphic, action, dir, frame, anchorX, anchorY, ord, seq, dest)) seq++;
+            if (Put(assets, graphic, action, dir, frame, anchorX, anchorY, ord, seq, overridedHue, item.Hue, item.Graphic, false, dest)) seq++;
         }
     }
 
-    static bool Put(Assets assets, int id, int action, int dir, int frame, int anchorX, int anchorY, int ord, int seq, List<Sprite> dest) {
+    /// <summary>Unhued frame key. Hue 0 keeps this value.</summary>
+    public static int FrameKey(int id, int action, int dir, int frame) =>
+        0x30000 + (id << 16) + ((action & 0x7F) << 9) + ((dir & 7) << 6) + (frame & 0x3F);
+
+    public static bool IsHuman(int body) => Human(body);
+
+    /// <summary>ClassicUO MobileView.DrawInternal. A null entity keeps tile partial false. Hue 0 stays untinted.</summary>
+    public static void ResolveHue(ushort overridedHue, ushort entityHue, bool tilePartial, out ushort hue, out bool partial) {
+        hue = overridedHue;
+        partial = false;
+        if (hue != 0) return;
+        hue = entityHue;
+        partial = tilePartial;
+        if ((hue & 0x8000) != 0) {
+            partial = true;
+            hue &= 0x7FFF;
+        }
+        if (hue == 0) {
+            // ClassicUO DrawInternal's hueFromFile / equipconv-color branch is not in the anim reader.
+            partial = false;
+        }
+    }
+
+    /// <summary>StaticPic.Tint. Partial recolors a gray pixel only. Hue 0 returns the source.</summary>
+    public static byte[] Tint(byte[] src, int w, int h, ushort hue, bool partial) {
+        if (hue == 0 || src == null) return src;
+        var count = w * h;
+        if (w <= 0 || h <= 0 || src.Length < count * 2) return src;
+        var uo = UltimaOnline.Current;
+        ushort[] ramp = null;
+        var useRamp = uo != null && uo.TryHueRamp(hue & 0x3FFF, out ramp) && ramp != null && ramp.Length >= 32;
+        var scale = hue & 31;
+        var dest = new byte[count * 2];
+        for (var i = 0; i < count; i++) {
+            var c = (ushort)(src[i * 2] | (src[i * 2 + 1] << 8));
+            if (c != 0) {
+                var r = (c >> 10) & 31;
+                var g = (c >> 5) & 31;
+                var b = c & 31;
+                if (useRamp) {
+                    if (!partial || (r == g && g == b)) {
+                        var idx = r > g ? r : g;
+                        if (b > idx) idx = b;
+                        c = ramp[idx];
+                        if (c != 0) c |= 0x8000;
+                    }
+                }
+                else if (scale != 0 && (!partial || (r == g && g == b))) {
+                    r = r * scale / 31;
+                    g = g * scale / 31;
+                    b = b * scale / 31;
+                    c = (ushort)(((c & 0x8000) != 0 ? 0x8000 : 0) | (r << 10) | (g << 5) | b);
+                }
+            }
+            dest[i * 2] = (byte)c;
+            dest[i * 2 + 1] = (byte)(c >> 8);
+        }
+        return dest;
+    }
+
+    static bool Put(Assets assets, int id, int action, int dir, int frame, int anchorX, int anchorY, int ord, int seq, ushort overridedHue, ushort rawHue, ushort itemGraphic, bool mount, List<Sprite> dest) {
         if (id <= 0 || id > 0xFFFF) return false;
         if (assets.TryFrameCount(id, action, dir, out var count) && count > 0 && frame >= count) frame = count - 1;
         if (!assets.TryBodyFrame(id, action, dir, frame, out var px, out var w, out var h, out var cx, out var cy)) return false;
+        ResolveHue(overridedHue, UOMobileState.FixHue(rawHue), !mount && PartialGraphic(itemGraphic), out var hue, out var partial);
         dest.Add(new Sprite {
-            Key = 0x30000 + (id << 16) + ((action & 0x7F) << 9) + ((dir & 7) << 6) + (frame & 0x3F),
+            Key = FrameKey(id, action, dir, frame),
             X = anchorX - cx,
             Y = anchorY - cy - h,
             W = w,
@@ -127,8 +191,15 @@ public static class MobileArt {
             Px = px,
             Ord = ord,
             Seq = seq,
+            Hue = hue,
+            Partial = partial,
         });
         return true;
+    }
+
+    static bool PartialGraphic(ushort graphic) {
+        var items = Tiles();
+        return items != null && graphic < items.Length && items[graphic].IsPartialHue;
     }
 
     // Item.GetGraphicForAnimation for a mount. Ethereal ids return before the table. AnimID wins after it.

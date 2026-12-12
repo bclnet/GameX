@@ -16,7 +16,7 @@ GameX.Epic
 GameX.Firaxis
 GameX.Frictional
 GameX.Frontier
-GameX.Gamebryo
+GameX.Gamebase
 GameX.ID
 GameX.IW
 GameX.Lucas

@@ -3,7 +3,7 @@ using OpenX.Gfx;
 using OpenX.Gfx.Ogre;
 using GameX.ZeniMax.Formats.Danae;
 using GameX.ZeniMax.Formats.IdTech;
-using GameX.Gamebryo.Formats.Nif;
+using GameX.Gamebase.Formats.Gamebryo;
 #pragma warning disable CS9113, CS0169
 
 using GameX.EA.Formats.Wed;

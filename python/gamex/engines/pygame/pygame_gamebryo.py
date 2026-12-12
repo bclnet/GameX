@@ -1,7 +1,7 @@
 from openx.core import ISource
 from openx.gfx.gfx import MaterialManager
-from gamex.families.Gamebryo.formats.nif.binary import Binary_Nif
-from gamex.families.Gamebryo.engines.nifobjectbuilder import NifObjectBuilder
+from gamex.families.Gamebase.formats.gamebryo.binary import Binary_Nif
+from gamex.families.Gamebase.engines.nifobjectbuilder import NifObjectBuilder
 
 # Copied NiTriShape vertices and indices. Parsing stays in Binary_Nif.
 

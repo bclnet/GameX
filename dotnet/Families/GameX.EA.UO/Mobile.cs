@@ -4,7 +4,7 @@ namespace GameX.EA.UO;
 
 /// <summary>One mobile from the game socket.</summary>
 public sealed class Mobile {
-    public Mobile(uint serial, ushort body, int x, int y, int z, byte direction, byte notoriety = 0, byte flags = 0) {
+    public Mobile(uint serial, ushort body, int x, int y, int z, byte direction, byte notoriety = 0, byte flags = 0, ushort hue = 0) {
         Serial = serial;
         Body = body;
         X = x;
@@ -13,6 +13,7 @@ public sealed class Mobile {
         Direction = direction;
         Notoriety = notoriety;
         Flags = flags;
+        Hue = hue;
     }
 
     public uint Serial { get; }
@@ -23,6 +24,7 @@ public sealed class Mobile {
     public byte Direction { get; }
     public byte Notoriety { get; }
     public byte Flags { get; }
+    public ushort Hue { get; }
 }
 
 /// <summary>One world item from packet 0x1A.</summary>

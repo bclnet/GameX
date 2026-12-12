@@ -2,6 +2,7 @@
 
 using GameX.EA.Netcode.UO;
 using OpenX.Client;
+using System.Collections.Generic;
 
 namespace GameX.EA.UO;
 
@@ -31,11 +32,15 @@ public sealed class LoginScene : SceneBase {
     readonly World _world;
     readonly Pathfinder _path;
     readonly WalkerManager _walker = new WalkerManager();
+    UseItemQueue _useItems;
     Gump _currentGump;
     LoginSteps _lastLoginStep;
     bool _autoLogin;
     bool _rightWalk;
     bool _continueRun;
+    bool _boatRun, _boatIsMoving;
+    Direction _lastBoatDirection;
+    readonly List<UOEquipState> _boatEquip = new();
     bool _hasGoal;
     bool _kUp, _kDown, _kLeft, _kRight, _kRun;
     byte? _pad;
@@ -146,6 +151,8 @@ public sealed class LoginScene : SceneBase {
                     UIManager.Add(new LoginBackground(_world));
                     UIManager.Add(_currentGump = new LoginGump(_world, this));
                     _lastLoginStep = LoginSteps.Main;
+                    _useItems?.Clear();
+                    _useItems = null;
                     break;
             }
         }
@@ -175,6 +182,11 @@ public sealed class LoginScene : SceneBase {
             _world.DelayedObjectClickManager.Update();
         }
         _world.Update();
+        if (CurrentLoginStep == LoginSteps.InWorld && UOLoginNet.TakeLoginComplete()) {
+            _useItems = new UseItemQueue(_world);
+            if (UOLoginNet.PlayerSerial != 0) _useItems.Add(UOLoginNet.PlayerSerial);
+        }
+        if (CurrentLoginStep == LoginSteps.InWorld) _useItems?.Update();
     }
 
     /// <summary>
@@ -257,6 +269,7 @@ public sealed class LoginScene : SceneBase {
     /// <summary>
     /// ClassicUO right-button walk. Direction is GetMouseDirection minus one, and North wraps through 8.
     /// The run bit is set at 190 pixels from the window center. Left-up while right is held keeps walking.
+    /// A mount graphic 0x3E96 is IsDrivingBoat: MoveRequest(direction, run ? 2 : 1) instead of Walk. Right-up sends speed 0.
     /// A left-up on empty ground builds a path. Each update issues at most one Walk, after the last turn or step shows.
     /// </summary>
     void DriveMouse() {
@@ -305,11 +318,30 @@ public sealed class LoginScene : SceneBase {
         WorldGump.ViewCenter(out var cx, out var cy);
         var facing = GameCursor.GetMouseDirection(cx, cy, Mouse.Position.X, Mouse.Position.Y, 1);
         if (facing == 0) facing = 8;
-        var walk = (byte)((facing - 1) & 7);
+        var dir = (byte)((facing - 1) & 7);
         var dx = Mouse.Position.X - cx;
         var dy = Mouse.Position.Y - cy;
-        if ((long)dx * dx + (long)dy * dy >= 190L * 190L) walk |= 0x80;
+        var run = (long)dx * dx + (long)dy * dy >= 190L * 190L;
+        if (DrivingBoat()) {
+            if (!_boatIsMoving || _boatRun != run || _lastBoatDirection != (Direction)dir) {
+                _boatRun = run;
+                _lastBoatDirection = (Direction)dir;
+                _boatIsMoving = true;
+                _world.BoatMovingManager.MoveRequest((Direction)dir, (byte)(run ? 2 : 1));
+            }
+            return;
+        }
+        var walk = dir;
+        if (run) walk |= 0x80;
         IssueWalk(walk);
+    }
+
+    /// <summary>ClassicUO Mobile.IsDrivingBoat. The mount item graphic is 0x3E96, not the animation id.</summary>
+    bool DrivingBoat() {
+        UOLoginNet.CopyEquip(UOLoginNet.PlayerSerial, _boatEquip);
+        for (var i = 0; i < _boatEquip.Count; i++)
+            if (_boatEquip[i].Layer == 0x19 && _boatEquip[i].Graphic == 0x3E96) return true;
+        return false;
     }
 
     static bool OverWorld() {
@@ -342,6 +374,10 @@ public sealed class LoginScene : SceneBase {
     }
 
     public override bool OnMouseUp(int button, int x, int y) {
+        if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Right && _boatIsMoving) {
+            _boatIsMoving = false;
+            _world.BoatMovingManager.MoveRequest((Direction)(UOLoginNet.PlayerDirection & 7), 0);
+        }
         if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Left && Mouse.RButtonPressed && _rightWalk)
             _continueRun = true;
         var over = UIManager.MouseOverControl;

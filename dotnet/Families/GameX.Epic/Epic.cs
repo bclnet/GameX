@@ -1,4 +1,5 @@
 ﻿using GameX.Epic.Formats;
+using GameX.Epic.Formats.Unreal;
 using GameX.Formats.IUnknown;
 using GameX.Transforms;
 using GameX.Uncore;
@@ -26,7 +27,12 @@ public class EpicArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
 
     // object factory
     public static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game)
+        => UnrealAssetFactory(source, game);
+
+    public static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) UnrealAssetFactory(FileSource source, FamilyGame game)
         => Path.GetExtension(source.Path).ToLowerInvariant() switch {
+            ".uasset" or ".umap" => (0, Binary_UAsset.Factory),
+            ".uexp" or ".ubulk" or ".uptnl" or ".ufont" => (0, Binary_UBulk.Factory),
             _ => UncoreArchive.AssetFactory(source, game, null),
         };
 

@@ -1,5 +1,5 @@
-using GameX.Gamebryo.Formats;
-using GameX.Gamebryo.Formats.Nif;
+using GameX.Gamebase.Formats;
+using GameX.Gamebase.Formats.Gamebryo;
 using Mirage;
 using OpenX;
 using OpenX.Gfx;
@@ -8,7 +8,7 @@ using System;
 using System.Diagnostics;
 using System.Numerics;
 using System.Threading.Tasks;
-using static GameX.Gamebryo.Engines.NifObjectBuilder;
+using static GameX.Gamebase.Engines.NifObjectBuilder;
 
 namespace GameX.Engines.Mirage;
 

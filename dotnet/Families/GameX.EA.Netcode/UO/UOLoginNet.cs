@@ -113,6 +113,9 @@ public static class UOLoginNet {
     static readonly Queue<UOGraphicEffect> _effects = new();
     static readonly Queue<(uint serial, ushort body, ushort type, ushort action, byte mode)> _newAnims = new();
     static readonly Queue<(uint serial, ushort body, bool running)> _deathAnims = new();
+    static readonly Queue<(uint corpse, uint mobile, byte direction, bool running)> _corpseAdds = new();
+    static readonly Queue<(ushort index, ushort x, ushort y, bool positioned)> _sounds = new();
+    static readonly Queue<(byte index, bool stop)> _songs = new();
     static readonly Queue<uint> _spellbooks = new();
     static readonly Queue<uint> _vendors = new();
     static readonly Queue<byte[]> _out = new();
@@ -147,7 +150,7 @@ public static class UOLoginNet {
     static bool _inWorld;
     static bool _gameStream;
     static bool _sawCharacters;
-    static bool _postedWorld;
+    static bool _postedWorld, _chatSent, _loginComplete;
     static volatile bool _gameReady;
     static UOHuffman _huff = new();
     static int _mapIndex;
@@ -168,6 +171,7 @@ public static class UOLoginNet {
     static uint _targetId, _hold, _lastAttack;
     static ulong _promptId;
     static ushort _sound;
+    static bool _deathMusic;
     static int _nextPing, _targetedAt;
     static readonly string[] DenyText = {
         "You can not pick that up.",
@@ -239,6 +243,9 @@ public static class UOLoginNet {
             _effects.Clear();
             _newAnims.Clear();
             _deathAnims.Clear();
+            _corpseAdds.Clear();
+            _sounds.Clear();
+            _songs.Clear();
             _spellbooks.Clear();
             _vendors.Clear();
             _out.Clear();
@@ -248,6 +255,8 @@ public static class UOLoginNet {
             _targetId = _hold = _lastAttack = 0;
             _promptId = 0;
             _sound = 0;
+            _deathMusic = false;
+            _chatSent = _loginComplete = false;
             _nextPing = _targetedAt = 0;
             _skills.Clear();
             _skillNames.Clear();
@@ -423,7 +432,7 @@ public static class UOLoginNet {
                 _pz = z;
             }
             if (_player != 0 && _mobiles.TryGetValue(_player, out var m))
-                _mobiles[_player] = new UOMobileState(_player, m.Body, _px, _py, _pz, _pdir, m.Notoriety, m.Flags);
+                _mobiles[_player] = new UOMobileState(_player, m.Body, _px, _py, _pz, _pdir, m.Notoriety, m.Flags, m.Hue);
             _revision++;
         }
         return true;
@@ -769,6 +778,65 @@ public static class UOLoginNet {
         }
     }
 
+    public static bool TakeCorpse(out uint corpse, out uint mobile, out byte direction, out bool running) {
+        lock (Gate) {
+            if (_corpseAdds.Count == 0) {
+                corpse = mobile = 0;
+                direction = 0;
+                running = false;
+                return false;
+            }
+            (corpse, mobile, direction, running) = _corpseAdds.Dequeue();
+            return true;
+        }
+    }
+
+    /// <summary>0x54. One effect, its tile, and whether the frame carried a position.</summary>
+    public static bool TakeSound(out ushort index, out ushort x, out ushort y, out bool positioned) {
+        lock (Gate) {
+            if (_sounds.Count == 0) {
+                index = 0;
+                x = 0;
+                y = 0;
+                positioned = false;
+                return false;
+            }
+            (index, x, y, positioned) = _sounds.Dequeue();
+            return true;
+        }
+    }
+
+    /// <summary>0x6D. One song index, and true when the three-byte packet stops the song.</summary>
+    public static bool TakeMusic(out byte index, out bool stop) {
+        lock (Gate) {
+            if (_songs.Count == 0) {
+                index = 0;
+                stop = false;
+                return false;
+            }
+            (index, stop) = _songs.Dequeue();
+            return true;
+        }
+    }
+
+    /// <summary>0x2C. True once when the action byte was not 1.</summary>
+    public static bool TakeDeathMusic() {
+        lock (Gate) {
+            var play = _deathMusic;
+            _deathMusic = false;
+            return play;
+        }
+    }
+
+    /// <summary>0x55 once. LoginScene queues the player double-click from this.</summary>
+    public static bool TakeLoginComplete() {
+        lock (Gate) {
+            if (!_loginComplete) return false;
+            _loginComplete = false;
+            return true;
+        }
+    }
+
     /// <summary>0xE2 after the view has turned the packet into a group.</summary>
     public static void SetServerAnim(uint serial, ushort group, bool repeat) {
         NoteAnimation(serial, group, 0, 1, true, repeat, 0);
@@ -836,6 +904,11 @@ public static class UOLoginNet {
     /// <summary>Flags stored on that mobile. 0 when the serial is missing.</summary>
     public static byte MobileFlags(uint serial) {
         lock (Gate) return _mobiles.TryGetValue(serial, out var m) ? m.Flags : (byte)0;
+    }
+
+    /// <summary>Hue stored on that mobile. 0 when the serial is missing.</summary>
+    public static ushort MobileHue(uint serial) {
+        lock (Gate) return _mobiles.TryGetValue(serial, out var m) ? m.Hue : (ushort)0;
     }
 
     public static ushort SoundIndex { get { lock (Gate) return _sound; } }
@@ -1165,7 +1238,7 @@ public static class UOLoginNet {
         _gameReady = false;
         _gameStream = false;
         _sawCharacters = false;
-        _postedWorld = false;
+        _postedWorld = _chatSent = _loginComplete = false;
         _seq = 0;
         _huff = new UOHuffman();
         ResetWalker();
@@ -1544,7 +1617,7 @@ public static class UOLoginNet {
         lock (Gate) {
             _pdir = facing;
             if (_player != 0 && _mobiles.TryGetValue(_player, out var m))
-                _mobiles[_player] = new UOMobileState(_player, m.Body, _px, _py, _pz, _pdir, m.Notoriety, m.Flags);
+                _mobiles[_player] = new UOMobileState(_player, m.Body, _px, _py, _pz, _pdir, m.Notoriety, m.Flags, m.Hue);
             _revision++;
         }
     }
@@ -1609,7 +1682,6 @@ public static class UOLoginNet {
             _out.Enqueue(UOGamePackets.SkillsRequest(serial));
             if (version >= ClientVersion.CV_306E) _out.Enqueue(UOGamePackets.ClientType(version));
             if (version >= ClientVersion.CV_305D) _out.Enqueue(UOGamePackets.ViewRange(24));
-            _out.Enqueue(UOGamePackets.Use(serial));
         }
     }
 
@@ -1716,7 +1788,7 @@ public static class UOLoginNet {
             if (step != null) _pz = step(_px, _py, _pz);
             _pdir = (byte)(dir & 7);
             if (_player != 0 && _mobiles.TryGetValue(_player, out var m))
-                _mobiles[_player] = new UOMobileState(_player, m.Body, _px, _py, _pz, _pdir, m.Notoriety, m.Flags);
+                _mobiles[_player] = new UOMobileState(_player, m.Body, _px, _py, _pz, _pdir, m.Notoriety, m.Flags, m.Hue);
             _revision++;
         }
     }
@@ -1769,12 +1841,19 @@ public static class UOLoginNet {
                 return HandleResult.Continue;
             case 0x55:
                 PostWorld();
+                lock (Gate) {
+                    if (!_chatSent && _player != 0) {
+                        _chatSent = true;
+                        _loginComplete = true;
+                        _out.Enqueue(OutgoingPackets.Send_OpenChat(""));
+                    }
+                }
                 QueueEnter(_player);
                 return HandleResult.Continue;
             case 0x20:
-                if (UOGamePackets.UpdatePlayer(p, o, len, out serial, out body, out x, out y, out z, out dir)) {
+                if (UOGamePackets.UpdatePlayer(p, o, len, out serial, out body, out x, out y, out z, out dir, out var playerHue, out var playerFlags)) {
                     ResetWalker();
-                    SetPlayer(serial, body, x, y, z, dir, post: true);
+                    SetPlayer(serial, body, x, y, z, dir, post: true, flags: playerFlags, hue: playerHue);
                 }
                 return HandleResult.Continue;
             case 0x21:
@@ -1792,19 +1871,19 @@ public static class UOLoginNet {
                         _revision++;
                         ConfirmWalk(p[o + 1]);
                         if (_player != 0 && _mobiles.TryGetValue(_player, out var mob))
-                            _mobiles[_player] = new UOMobileState(mob.Serial, mob.Body, mob.X, mob.Y, mob.Z, mob.Direction, noto, mob.Flags);
+                            _mobiles[_player] = new UOMobileState(mob.Serial, mob.Body, mob.X, mob.Y, mob.Z, mob.Direction, noto, mob.Flags, mob.Hue);
                     }
                 }
                 return HandleResult.Continue;
             case 0xD2:
             case 0x77:
-                if (UOGamePackets.Moving(p, o, len, out serial, out body, out x, out y, out z, out dir))
-                    SetMobile(serial, body, x, y, z, dir);
+                if (UOGamePackets.Moving(p, o, len, out serial, out body, out x, out y, out z, out dir, out var moveHue, out var moveFlags, out var moveNoto))
+                    SetMobile(serial, body, x, y, z, dir, notoriety: moveNoto, flags: moveFlags, hue: moveHue);
                 return HandleResult.Continue;
             case 0x78: {
                 var equip = new List<UOEquipState>();
-                if (UOGamePackets.Incoming(p, o, len, out serial, out body, out x, out y, out z, out dir, equip, out var mobNoto, out var mobFlags))
-                    SetMobile(serial, body, x, y, z, dir, equip, mobNoto, mobFlags);
+                if (UOGamePackets.Incoming(p, o, len, out serial, out body, out x, out y, out z, out dir, equip, out var mobNoto, out var mobFlags, out var incHue))
+                    SetMobile(serial, body, x, y, z, dir, equip, mobNoto, mobFlags, incHue);
                 return HandleResult.Continue;
             }
             case 0x2E:
@@ -1859,17 +1938,17 @@ public static class UOLoginNet {
                 return HandleResult.Continue;
             }
             case 0x1A:
-                if (UOGamePackets.WorldItem(p, o, len, out var iserial, out var graphic, out x, out y, out z))
-                    SetItem(iserial, graphic, x, y, z);
+                if (UOGamePackets.WorldItem(p, o, len, out var iserial, out var graphic, out x, out y, out z, out var count, out var itemDir, out var itemHue))
+                    SetItem(iserial, graphic, x, y, z, count, itemDir, itemHue);
                 return HandleResult.Continue;
             case 0x1D:
                 if (UOGamePackets.DeleteObject(p, o, len, out var gone) && gone != _player)
                     RemoveActor(gone);
                 return HandleResult.Continue;
             case 0xF3:
-                if (UOGamePackets.WorldObject(p, o, len, out var kind, out iserial, out graphic, out x, out y, out z, out dir)) {
-                    if (kind == 1) SetMobile(iserial, graphic, x, y, z, dir);
-                    else if (iserial != _player) SetItem(iserial, graphic, x, y, z);
+                if (UOGamePackets.WorldObject(p, o, len, out var kind, out iserial, out graphic, out x, out y, out z, out dir, out var objHue, out var objFlags, out var amount)) {
+                    if (kind == 1) SetMobile(iserial, graphic, x, y, z, dir, flags: objFlags, hue: objHue);
+                    else if (iserial != _player) SetItem(iserial, graphic, x, y, z, amount, dir, objHue);
                 }
                 return HandleResult.Continue;
             case 0x3A: {
@@ -1993,12 +2072,18 @@ public static class UOLoginNet {
                     lock (Gate) { _names[named] = nm; _revision++; }
                 return HandleResult.Continue;
             case 0x54:
-                if (UOGamePackets.Sound(p, o, len, out var snd))
-                    lock (Gate) _sound = snd;
+                if (UOGamePackets.Sound(p, o, len, out var snd, out var sndX, out var sndY, out var sndAt))
+                    lock (Gate) {
+                        _sound = snd;
+                        _sounds.Enqueue((snd, sndX, sndY, sndAt));
+                    }
                 return HandleResult.Continue;
             case 0x6D:
                 if (UOGamePackets.Music(p, o, len, out var song, out var stop))
-                    lock (Gate) _song = stop ? (byte)0 : song;
+                    lock (Gate) {
+                        _song = stop ? (byte)0 : song;
+                        _songs.Enqueue((song, stop));
+                    }
                 return HandleResult.Continue;
             case 0x65:
                 if (UOGamePackets.Weather(p, o, len, out var wtype, out var wcount, out var wtemp))
@@ -2044,6 +2129,7 @@ public static class UOLoginNet {
                 if (len >= 2 && p[o + 1] != 1) {
                     lock (Gate) {
                         _weather = _wcount = _wtemp = 0;
+                        _deathMusic = true;
                         _out.Enqueue(UOGamePackets.WarMode(false));
                     }
                     Note("You are dead.");
@@ -2160,7 +2246,7 @@ public static class UOLoginNet {
                     var equip = new List<UOEquipState>();
                     foreach (var e in obj.Equipment)
                         equip.Add(new UOEquipState(e.Serial, e.Graphic, e.Layer, e.Hue, obj.Serial));
-                    SetMobile(obj.Serial, obj.Graphic, obj.X, obj.Y, obj.Z, obj.Direction, equip, obj.Notoriety, obj.Flags);
+                    SetMobile(obj.Serial, obj.Graphic, obj.X, obj.Y, obj.Z, obj.Direction, equip, obj.Notoriety, obj.Flags, obj.Hue);
                 }
                 return HandleResult.Continue;
             }
@@ -2168,9 +2254,9 @@ public static class UOLoginNet {
                 PacketHandlers.Incoming(p, o, len);
                 while (PacketHandlers.TakeSubPacket(out var sub)) {
                     if (sub == null || sub.Length == 0 || sub[0] != 0xF3) continue;
-                    if (UOGamePackets.WorldObject(sub, 0, sub.Length, out kind, out iserial, out graphic, out x, out y, out z, out dir)) {
-                        if (kind == 1) SetMobile(iserial, graphic, x, y, z, dir);
-                        else if (iserial != _player) SetItem(iserial, graphic, x, y, z);
+                    if (UOGamePackets.WorldObject(sub, 0, sub.Length, out kind, out iserial, out graphic, out x, out y, out z, out dir, out objHue, out objFlags, out amount)) {
+                        if (kind == 1) SetMobile(iserial, graphic, x, y, z, dir, flags: objFlags, hue: objHue);
+                        else if (iserial != _player) SetItem(iserial, graphic, x, y, z, amount, dir, objHue);
                     }
                 }
                 return HandleResult.Continue;
@@ -2183,22 +2269,22 @@ public static class UOLoginNet {
                         if (_items.TryGetValue(boat.Serial, out var multi)) {
                             var facing = (byte)(boat.Facing & 7);
                             var bz = (int)(sbyte)boat.Z;
-                            _items[boat.Serial] = new UOItemState(boat.Serial, multi.Graphic, boat.X, boat.Y, bz);
+                            _items[boat.Serial] = new UOItemState(boat.Serial, multi.Graphic, boat.X, boat.Y, bz, multi.Count, multi.Direction, multi.Hue);
                             changed = true;
                             if (_mobiles.TryGetValue(boat.Serial, out var boatMob)) {
-                                _mobiles[boat.Serial] = new UOMobileState(boat.Serial, boatMob.Body, boat.X, boat.Y, bz, facing, boatMob.Notoriety, boatMob.Flags);
+                                _mobiles[boat.Serial] = new UOMobileState(boat.Serial, boatMob.Body, boat.X, boat.Y, bz, facing, boatMob.Notoriety, boatMob.Flags, boatMob.Hue);
                                 if (boat.Serial == _player) { _px = boat.X; _py = boat.Y; _pz = bz; _pdir = facing; }
                                 changed = true;
                             }
                             foreach (var ent in boat.Entities) {
                                 var ez = (int)(sbyte)ent.Z;
                                 if (_mobiles.TryGetValue(ent.Serial, out var mob)) {
-                                    _mobiles[ent.Serial] = new UOMobileState(ent.Serial, mob.Body, ent.X, ent.Y, ez, facing, mob.Notoriety, mob.Flags);
+                                    _mobiles[ent.Serial] = new UOMobileState(ent.Serial, mob.Body, ent.X, ent.Y, ez, facing, mob.Notoriety, mob.Flags, mob.Hue);
                                     if (ent.Serial == _player) { _px = ent.X; _py = ent.Y; _pz = ez; _pdir = facing; }
                                     changed = true;
                                 }
                                 if (_items.TryGetValue(ent.Serial, out var item)) {
-                                    _items[ent.Serial] = new UOItemState(ent.Serial, item.Graphic, ent.X, ent.Y, ez);
+                                    _items[ent.Serial] = new UOItemState(ent.Serial, item.Graphic, ent.X, ent.Y, ez, item.Count, item.Direction, item.Hue);
                                     changed = true;
                                 }
                             }
@@ -2485,7 +2571,7 @@ public static class UOLoginNet {
             if (serial == _player || !_mobiles.TryGetValue(serial, out var mob)) return;
             var newSerial = serial | 0x80000000;
             _mobiles.Remove(serial);
-            _mobiles[newSerial] = new UOMobileState(newSerial, mob.Body, mob.X, mob.Y, mob.Z, mob.Direction, mob.Notoriety, mob.Flags);
+            _mobiles[newSerial] = new UOMobileState(newSerial, mob.Body, mob.X, mob.Y, mob.Z, mob.Direction, mob.Notoriety, mob.Flags, mob.Hue);
             List<uint> worn = null;
             foreach (var kv in _equip)
                 if (kv.Value.Parent == serial) (worn ??= new List<uint>()).Add(kv.Key);
@@ -2503,7 +2589,10 @@ public static class UOLoginNet {
                 var known = false;
                 for (var i = 0; i < _deaths.Count; i++)
                     if (_deaths[i].corpse == corpse) { known = true; break; }
-                if (!known) _deaths.Add((corpse, newSerial, mob.Direction, death.Running != 0));
+                if (!known) {
+                    _deaths.Add((corpse, newSerial, mob.Direction, death.Running != 0));
+                    _corpseAdds.Enqueue((corpse, newSerial, mob.Direction, death.Running != 0));
+                }
             }
             _deathAnims.Enqueue((newSerial, mob.Body, death.Running != 0));
             _revision++;
@@ -2555,7 +2644,7 @@ public static class UOLoginNet {
         public bool Hold;
     }
 
-    static void SetPlayer(uint serial, ushort body, int x, int y, int z, byte dir, bool post, int notoriety = -1, int flags = -1) {
+    static void SetPlayer(uint serial, ushort body, int x, int y, int z, byte dir, bool post, int notoriety = -1, int flags = -1, int hue = -1) {
         lock (Gate) {
             _player = serial;
             _pbody = body;
@@ -2564,26 +2653,32 @@ public static class UOLoginNet {
             _pz = z;
             _pdir = (byte)(dir & 7);
             byte noto = 0, fl = 0;
+            ushort hu = 0;
             if (_mobiles.TryGetValue(serial, out var old)) {
                 noto = old.Notoriety;
                 fl = old.Flags;
+                hu = old.Hue;
             }
             if (notoriety >= 0) noto = (byte)notoriety;
             if (flags >= 0) fl = (byte)flags;
-            _mobiles[serial] = new UOMobileState(serial, body, x, y, z, _pdir, noto, fl);
+            if (hue >= 0) hu = (ushort)UOMobileState.FixHue((ushort)hue);
+            _mobiles[serial] = new UOMobileState(serial, body, x, y, z, _pdir, noto, fl, hu);
             _revision++;
         }
         if (post) PostWorld();
     }
 
-    static void SetMobile(uint serial, ushort body, int x, int y, int z, byte dir, List<UOEquipState> equip = null, int notoriety = -1, int flags = -1) {
-        if (serial == _player) SetPlayer(serial, body, x, y, z, dir, false, notoriety, flags);
+    static void SetMobile(uint serial, ushort body, int x, int y, int z, byte dir, List<UOEquipState> equip = null, int notoriety = -1, int flags = -1, int hue = -1) {
+        if (serial == _player) SetPlayer(serial, body, x, y, z, dir, false, notoriety, flags, hue);
         else lock (Gate) {
             var added = !_mobiles.ContainsKey(serial);
             var moved = _mobiles.TryGetValue(serial, out var old) && (old.X != x || old.Y != y);
             var noto = (byte)(notoriety < 0 ? (added ? 0 : old.Notoriety) : notoriety);
             var fl = (byte)(flags < 0 ? (added ? 0 : old.Flags) : flags);
-            _mobiles[serial] = new UOMobileState(serial, body, x, y, z, (byte)(dir & 7), noto, fl);
+            ushort hu = 0;
+            if (hue >= 0) hu = (ushort)UOMobileState.FixHue((ushort)hue);
+            else if (!added) hu = old.Hue;
+            _mobiles[serial] = new UOMobileState(serial, body, x, y, z, (byte)(dir & 7), noto, fl, hu);
             if (moved) _moves[serial] = (unchecked(Environment.TickCount + ((dir & 0x80) != 0 ? 200 : 400)), (dir & 0x80) != 0);
             if (added && serial > 0 && serial < 0x80000000) _out.Enqueue(UOGamePackets.StatusRequest(serial));
             _revision++;
@@ -2761,17 +2856,18 @@ public static class UOLoginNet {
         }
     }
 
-    static void SetItem(uint serial, ushort graphic, int x, int y, int z) {
+    static void SetItem(uint serial, ushort graphic, int x, int y, int z, ushort count, byte direction, ushort hue) {
         lock (Gate) {
-            _items[serial] = new UOItemState(serial, graphic, x, y, z);
+            _items[serial] = new UOItemState(serial, graphic, x, y, z, count, direction, hue);
             _revision++;
         }
     }
 
-    static void PostWorld() {
-        if (_postedWorld) return;
+    static bool PostWorld() {
+        if (_postedWorld) return false;
         _postedWorld = true;
         Post(UOLoginPhase.WorldEntered);
+        return true;
     }
 
     static byte[] LoginSeed(uint seed, ClientVersion version) {

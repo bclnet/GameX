@@ -1,5 +1,5 @@
-from gamex.families.Gamebryo.formats.nif.nif import NiNode, NiTriShape, NiTriShapeData
-from gamex.families.Gamebryo.engines.nifobjectbuilder import NifObjectBuilder
+from gamex.families.Gamebase.formats.gamebryo.nif import NiNode, NiTriShape, NiTriShapeData
+from gamex.families.Gamebase.engines.nifobjectbuilder import NifObjectBuilder
 from gamex.engines.eginx.eginxObjectHolder import EginXObjectHolder
 
 # Copies NiTriShape positions and indices. No colliders, no skinning, no NIF reparse.

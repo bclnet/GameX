@@ -135,17 +135,26 @@ public readonly struct UOSkillState {
 
 /// <summary>One overhead line from 0x1C or 0xAE.</summary>
 public readonly struct UOSpeechState {
-    public UOSpeechState(uint serial, string name, string text, ushort hue) {
+    public UOSpeechState(uint serial, string name, string text, ushort hue, byte type = 0, ushort font = 0, bool unicode = false, byte kind = 0) {
         Serial = serial;
         Name = name ?? "";
         Text = text ?? "";
         Hue = hue;
+        Type = type;
+        Font = font;
+        Unicode = unicode;
+        Kind = kind;
     }
 
     public uint Serial { get; }
     public string Name { get; }
     public string Text { get; }
     public ushort Hue { get; }
+    public byte Type { get; }
+    public ushort Font { get; }
+    public bool Unicode { get; }
+    /// <summary>0 is 0x1C ascii, 1 is 0xAE unicode talk, 2 is 0xC1 or 0xCC cliloc.</summary>
+    public byte Kind { get; }
 }
 
 /// <summary>Hits from 0x11. The stat block is present only when the flag byte is nonzero.</summary>
@@ -742,7 +751,7 @@ public static class UOGamePackets {
         var name = ReadAscii(p, o + 14, 30);
         var text = len > 44 ? ReadAsciiZ(p, o + 44, o + len) : "";
         probe = serial == 0 && graphic == 0 && type == 0 && hue == 0xFFFF && font == 0xFFFF && name.StartsWith("SYSTEM");
-        line = new UOSpeechState(serial, name, text, hue);
+        line = new UOSpeechState(serial, name, text, hue, type, font, false, 0);
         return true;
     }
 
@@ -760,7 +769,7 @@ public static class UOGamePackets {
         var text = len > 48 ? ReadUtf16(p, o + 48, o + len) : "";
         probe = serial == 0 && graphic == 0 && type == 0 && hue == 0xFFFF && font == 0xFFFF
             && name.Equals("system", System.StringComparison.OrdinalIgnoreCase);
-        line = new UOSpeechState(serial, name, text, hue);
+        line = new UOSpeechState(serial, name, text, hue, type, font, true, 1);
         return true;
     }
 
@@ -1084,7 +1093,9 @@ public static class UOGamePackets {
         var cc = p[o] == 0xCC;
         if (cc && (len < 49 || o + 49 > p.Length)) return false;
         var serial = ReadU32(p, o + 3);
+        var type = p[o + 9];
         var hue = ReadU16(p, o + 10);
+        var font = ReadU16(p, o + 12);
         var cliloc = (int)ReadU32(p, o + 14);
         var flags = (byte)0;
         var nameAt = o + 18;
@@ -1110,7 +1121,8 @@ public static class UOGamePackets {
             text = text + " " + args.Replace('\t', ' ').Trim();
         if ((flags & 0x01) != 0) text = affix + text;
         else if (affix.Length > 0) text = text + affix;
-        line = new UOSpeechState(serial, name, text, hue);
+        if ((flags & 0x02) != 0) type = 1;
+        line = new UOSpeechState(serial, name, text, hue, type, font, true, 2);
         return true;
     }
 

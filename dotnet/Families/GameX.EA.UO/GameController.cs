@@ -59,6 +59,12 @@ public static class GameController {
         Wheel(scene, s.Wheel);
     }
 
+    /// <summary>ClassicUO GameScene.Unload stops the song and the sounds.</summary>
+    public static void StopAudio() {
+        Audio?.StopMusic();
+        Audio?.StopSounds();
+    }
+
     /// <summary>
     /// ClassicUO KEY_DOWN with no plugin. A handled key suppresses the text event that follows it.
     /// </summary>

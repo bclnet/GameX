@@ -28,6 +28,8 @@ public sealed class World {
         WorldTextManager = new WorldTextManager(this);
         _effectManager = new EffectManager(this);
         MessageManager = new MessageManager(this);
+        Journal = new JournalManager();
+        MessageManager.MessageReceived += OnJournal;
         ContainerManager = new ContainerManager(this);
         IgnoreManager = new IgnoreManager(this);
         SkillsGroupManager = new SkillsGroupManager(this);
@@ -54,6 +56,7 @@ public sealed class World {
     public HouseManager HouseManager { get; }
     public WorldTextManager WorldTextManager { get; }
     public MessageManager MessageManager { get; }
+    public JournalManager Journal { get; }
     public ContainerManager ContainerManager { get; }
     public IgnoreManager IgnoreManager { get; }
     public SkillsGroupManager SkillsGroupManager { get; }
@@ -144,6 +147,7 @@ public sealed class World {
             _staticsReady = true;
         }
         _animatedStatics.Process();
+        DrainSpeech();
     }
 
     /// <summary>ClassicUO ProcessAnimation when the death group has no frames. A body whose direct group is still playing stays until StepAnim wraps.</summary>
@@ -164,5 +168,109 @@ public sealed class World {
             Mobiles.Remove(serial);
         }
         _far.Clear();
+    }
+
+    /// <summary>ClassicUO ChatOnMessageReceived. Command returns. A line with text is added to the journal.</summary>
+    void OnJournal(object sender, MessageEventArgs e) {
+        if (e.Type == MessageType.Command) return;
+        var name = e.Name;
+        var text = e.Text;
+        var hue = e.Hue;
+        switch (e.Type) {
+            case MessageType.Regular:
+            case MessageType.Limit3Spell:
+                name = e.Parent == null || SerialOf(e.Parent) == 0 ? "System" : e.Name;
+                text = e.Text;
+                break;
+            case MessageType.System:
+            case MessageType.GmChat:
+                name = string.IsNullOrEmpty(e.Name) || string.Equals(e.Name, "system", StringComparison.OrdinalIgnoreCase) ? "System" : e.Name;
+                text = e.Text;
+                break;
+            case MessageType.Emote:
+                name = e.Name;
+                text = e.Text;
+                if (e.Hue == 0) hue = (ushort)UOSettings.GetInt("EmoteHue", 0x0021);
+                break;
+            case MessageType.Label:
+                if (e.Parent == null || SerialOf(e.Parent) == 0) name = "";
+                else if (string.IsNullOrEmpty(e.Name)) name = "You see";
+                else name = e.Name;
+                text = e.Text;
+                break;
+            case MessageType.Spell:
+                name = e.Name;
+                text = e.Text;
+                break;
+            case MessageType.Party:
+                text = e.Text;
+                name = string.Format("[Party][{0}]", e.Name);
+                hue = (ushort)UOSettings.GetInt("PartyMessageHue", 0x0044);
+                break;
+            case MessageType.Alliance:
+                text = e.Text;
+                name = string.Format("[Alliance][{0}]", e.Name);
+                hue = (ushort)UOSettings.GetInt("AllyMessageHue", 0x0057);
+                break;
+            case MessageType.Guild:
+                text = e.Text;
+                name = string.Format("[Guild][{0}]", e.Name);
+                hue = (ushort)UOSettings.GetInt("GuildMessageHue", 0x0044);
+                break;
+            default:
+                text = e.Text;
+                name = e.Name;
+                hue = e.Hue;
+                break;
+        }
+        if (string.IsNullOrEmpty(text)) return;
+        uint? serial = e.Parent is Mobile || e.Parent is Item ? SerialOf(e.Parent) : null;
+        Journal.Add(text, hue, name, serial, e.TextType, e.IsUnicode, e.Type);
+    }
+
+    /// <summary>Drains TakeSpeech into HandleMessage. Kind 1 is unicode talk, kind 2 is cliloc, kind 0 is the rest. OnJournal writes the journal.</summary>
+    void DrainSpeech() {
+        while (UOLoginNet.TakeSpeech(out var line)) {
+            object parent = null;
+            if (line.Serial != 0) {
+                if (Mobiles.TryGetValue(line.Serial, out var mobile)) parent = mobile;
+                else if (Items.TryGetValue(line.Serial, out var item)) parent = item;
+            }
+            var type = (MessageType)line.Type;
+            byte font;
+            bool unicode;
+            var guildCheck = false;
+            if (line.Kind == 1) {
+                font = (byte)UOSettings.GetInt("ChatFont", 1);
+                unicode = true;
+                guildCheck = true;
+            }
+            else if (line.Kind == 2) {
+                font = (byte)line.Font;
+                unicode = true;
+            }
+            else {
+                font = (byte)line.Font;
+                unicode = line.Unicode;
+            }
+            var textType = SpeechTextType(guildCheck, type, line.Serial, line.Name, parent);
+            MessageManager.HandleMessage(parent, line.Text, line.Name ?? "", line.Hue, type, font, textType, unicode, null);
+        }
+    }
+
+    /// <summary>ClassicUO text type. SYSTEM is 1, OBJECT is 2, GUILD_ALLY is 3. The guild check is unicode talk only.</summary>
+    static byte SpeechTextType(bool guildCheck, MessageType type, uint serial, string name, object parent) {
+        if (guildCheck && (type == MessageType.Alliance || type == MessageType.Guild)) return 3;
+        if (type == MessageType.System || serial == 0xFFFFFFFF || serial == 0
+            || (string.Equals(name, "system", StringComparison.OrdinalIgnoreCase) && parent == null))
+            return 1;
+        if (parent != null) return 2;
+        return 1;
+    }
+
+    static uint SerialOf(object parent) {
+        if (parent is Mobile m) return m.Serial;
+        if (parent is Item it) return it.Serial;
+        return 0;
     }
 }

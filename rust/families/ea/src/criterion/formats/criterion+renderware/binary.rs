@@ -2204,7 +2204,7 @@ mod tests {
 
     #[test]
     fn viceCityRoot() -> Option<std::path::PathBuf> {
-        for root in [r"C:\Users\smorey01\Games\Grand Theft Auto Vice City", r"C:\_GITHUB\Grand Theft Auto Vice City", r"C:\Program Files\Rockstar Games\Grand Theft Auto Vice City"] {
+        for root in [r"C:\Program Files\Rockstar Games\Grand Theft Auto Vice City", r"C:\Users\smorey01\Games\Grand Theft Auto Vice City", r"C:\_GITHUB\Grand Theft Auto Vice City"] {
             let path = Path::new(root);
             if path.join(r"models\gta3.img").is_file() { return Some(path.to_path_buf()); }
         }

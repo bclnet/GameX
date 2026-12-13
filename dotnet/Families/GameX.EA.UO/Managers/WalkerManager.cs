@@ -311,6 +311,16 @@ public sealed class WalkerManager {
         return true;
     }
 
+    /// <summary>ClassicUO Swing. Turn toward the enemy when the step deque is empty and the last step request is at least 2000 ms old.</summary>
+    public void TurnToEnemy(int enemyX, int enemyY) {
+        if (LastStepRequestTime + 2000 >= Time.Ticks || Steps.Count != 0) return;
+        var pdir = DirectionHelper.GetDirectionAB(X, Y, enemyX, enemyY);
+        int x = X, y = Y;
+        sbyte z = Z;
+        if (CanWalk(ref pdir, ref x, ref y, ref z) && Direction != pdir)
+            Walk(pdir, false);
+    }
+
     bool CanWalk(ref Direction direction, ref int x, ref int y, ref sbyte z) {
         int newX = x;
         int newY = y;

@@ -99,6 +99,7 @@ public static class UOLoginNet {
     static int _stepUntil;
     static bool _stepRun;
     static readonly List<UOSpeechState> _speech = new();
+    static readonly Queue<UOSpeechState> _speechEvents = new();
     static readonly Queue<string> _says = new();
     static readonly Queue<uint> _uses = new();
     static readonly Queue<(uint serial, string title, byte flags)> _paperdolls = new();
@@ -116,6 +117,7 @@ public static class UOLoginNet {
     static readonly Queue<(uint corpse, uint mobile, byte direction, bool running)> _corpseAdds = new();
     static readonly Queue<(ushort index, ushort x, ushort y, bool positioned)> _sounds = new();
     static readonly Queue<(byte index, bool stop)> _songs = new();
+    static readonly Queue<(uint attacker, uint defender)> _swings = new();
     static readonly Queue<uint> _spellbooks = new();
     static readonly Queue<uint> _vendors = new();
     static readonly Queue<byte[]> _out = new();
@@ -246,6 +248,8 @@ public static class UOLoginNet {
             _corpseAdds.Clear();
             _sounds.Clear();
             _songs.Clear();
+            _swings.Clear();
+            _speechEvents.Clear();
             _spellbooks.Clear();
             _vendors.Clear();
             _out.Clear();
@@ -587,6 +591,18 @@ public static class UOLoginNet {
         }
     }
 
+    /// <summary>One queued speech line. False when the queue is empty.</summary>
+    public static bool TakeSpeech(out UOSpeechState line) {
+        lock (Gate) {
+            if (_speechEvents.Count == 0) {
+                line = default;
+                return false;
+            }
+            line = _speechEvents.Dequeue();
+            return true;
+        }
+    }
+
     public static void CopySkills(List<UOSkillState> dest) {
         lock (Gate) {
             dest.Clear();
@@ -815,6 +831,18 @@ public static class UOLoginNet {
                 return false;
             }
             (index, stop) = _songs.Dequeue();
+            return true;
+        }
+    }
+
+    /// <summary>0x2F. One attacker and one defender.</summary>
+    public static bool TakeSwing(out uint attacker, out uint defender) {
+        lock (Gate) {
+            if (_swings.Count == 0) {
+                attacker = defender = 0;
+                return false;
+            }
+            (attacker, defender) = _swings.Dequeue();
             return true;
         }
     }
@@ -1730,10 +1758,8 @@ public static class UOLoginNet {
                 var name = _skillNames.TryGetValue(row.Id, out var known) && known.Length > 0 ? known : "skill " + row.Id;
                 note = $"{name} {row.Value / 10}.{row.Value % 10}";
             }
-            if (note != null) {
-                _speech.Add(new UOSpeechState(0, "", note, 0x03B2));
-                if (_speech.Count > 12) _speech.RemoveAt(0);
-            }
+            if (note != null)
+                NoteSpeech(new UOSpeechState(0, "", note, 0x03B2), false);
             _revision++;
         }
     }
@@ -2100,7 +2126,8 @@ public static class UOLoginNet {
                 NoteGraphic(p, o, len);
                 return HandleResult.Continue;
             case 0x2F:
-                _ = UOGamePackets.Swing(p, o, len, out _, out _);
+                if (UOGamePackets.Swing(p, o, len, out var swingAtk, out var swingDef))
+                    lock (Gate) { _swings.Enqueue((swingAtk, swingDef)); }
                 return HandleResult.Continue;
             case 0x6E:
                 if (UOGamePackets.CharacterAnimation(p, o, len, out var aser, out var aact, out var aframes, out var arep, out var afwd, out var aagain, out var adelay))
@@ -2795,11 +2822,7 @@ public static class UOLoginNet {
 
     static void Note(string text) {
         if (string.IsNullOrEmpty(text)) return;
-        lock (Gate) {
-            _speech.Add(new UOSpeechState(0, "", text, 0x03B2));
-            if (_speech.Count > 12) _speech.RemoveAt(0);
-            _revision++;
-        }
+        NoteSpeech(new UOSpeechState(0, "", text, 0x03B2), false);
     }
 
     static void NoteSpeech(UOSpeechState line, bool probe) {
@@ -2815,6 +2838,7 @@ public static class UOLoginNet {
         lock (Gate) {
             _speech.Add(line);
             if (_speech.Count > 12) _speech.RemoveAt(0);
+            _speechEvents.Enqueue(line);
             if (line.Serial != 0 && !string.IsNullOrEmpty(line.Name)) _names[line.Serial] = line.Name;
             _revision++;
         }

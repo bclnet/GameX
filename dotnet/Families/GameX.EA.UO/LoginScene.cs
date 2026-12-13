@@ -135,6 +135,11 @@ public sealed class LoginScene : SceneBase {
                     break;
                 case UOLoginPhase.WorldEntered:
                     CurrentLoginStep = LoginSteps.InWorld;
+                    _world.Macros.Clear();
+                    _world.Macros.Load();
+                    _world.InfoBars.Load();
+                    _world.SkillsGroupManager.Load();
+                    _world.CommandManager.Initialize();
                     break;
                 case UOLoginPhase.LoggedOut:
                     // Main does not autologin. Do not call Load or Begin.
@@ -147,6 +152,15 @@ public sealed class LoginScene : SceneBase {
                     _path.Stop();
                     _world.Items.Clear();
                     _world.Mobiles.Clear();
+                    _world.TargetManager.Reset();
+                    _world.Macros.Save();
+                    _world.Macros.Clear();
+                    _world.InfoBars.Save();
+                    _world.SkillsGroupManager.Save();
+                    _world.CommandManager.UnRegisterAll();
+                    _world.ChatManager.Clear();
+                    _world.DelayedObjectClickManager.Clear();
+                    GameController.StopAudio();
                     UIManager.Clear();
                     UIManager.Add(new LoginBackground(_world));
                     UIManager.Add(_currentGump = new LoginGump(_world, this));
@@ -187,6 +201,19 @@ public sealed class LoginScene : SceneBase {
             if (UOLoginNet.PlayerSerial != 0) _useItems.Add(UOLoginNet.PlayerSerial);
         }
         if (CurrentLoginStep == LoginSteps.InWorld) _useItems?.Update();
+        if (CurrentLoginStep == LoginSteps.InWorld) {
+            while (UOLoginNet.TakeSwing(out var attacker, out var defender)) {
+                if (attacker != UOLoginNet.PlayerSerial || UOLoginNet.LastAttack != defender || !UOLoginNet.InWarMode) continue;
+                if (_world.Mobiles.TryGetValue(defender, out var obj) && obj is Mobile enemy) {
+                    _walker.X = (ushort)UOLoginNet.PlayerX;
+                    _walker.Y = (ushort)UOLoginNet.PlayerY;
+                    _walker.Z = (sbyte)UOLoginNet.PlayerZ;
+                    _walker.Direction = (Direction)(UOLoginNet.PlayerDirection & 7);
+                    _walker.ServerDirection = _walker.Direction;
+                    _walker.TurnToEnemy(enemy.X, enemy.Y);
+                }
+            }
+        }
     }
 
     /// <summary>

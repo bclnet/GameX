@@ -1,5 +1,5 @@
 ﻿{
-  "id": "ArcSystemWorks",
+  "id": "ArcSystem",
   "name": "Arc System Works",
   "studio": "Arc System Works",
   "description": "Arc System Works games. No archive extension is set, and no reader exists yet.",
@@ -9,7 +9,7 @@
   ],
   "url": "https://en.wikipedia.org/wiki/Arc_System_Works",
   "samples": [
-    "ArcSystemWorksFamily.Sample.json"
+    "ArcSystemFamily.Sample.json"
   ],
   "games": {
     "*": {

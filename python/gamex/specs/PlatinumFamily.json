@@ -1,5 +1,5 @@
 ﻿{
-  "id": "PlatinumGames",
+  "id": "Platinum",
   "name": "PlatinumGames",
   "studio": "PlatinumGames",
   "description": "PlatinumGames games. No archive extension is set, and no reader exists yet.",
@@ -9,7 +9,7 @@
   ],
   "url": "https://en.wikipedia.org/wiki/PlatinumGames",
   "samples": [
-    "PlatinumGamesFamily.Sample.json"
+    "PlatinumFamily.Sample.json"
   ],
   "games": {
     "*": {

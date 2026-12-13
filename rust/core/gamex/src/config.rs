@@ -67,10 +67,10 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
-    ("ArcSystemWorks", GlobalOption {
+    ("ArcSystem", GlobalOption {
         engine: Some("GL"),
         findKey: None,
-        family: Some("ArcSystemWorks"),
+        family: Some("ArcSystem"),
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
@@ -418,10 +418,10 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
-    ("PlatinumGames", GlobalOption {
+    ("Platinum", GlobalOption {
         engine: Some("GL"),
         findKey: None,
-        family: Some("PlatinumGames"),
+        family: Some("Platinum"),
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
@@ -481,10 +481,10 @@ pub static Options: &[(&str, GlobalOption)] = &[
         forcePath: Some("sample:*"),
         forceOpen: true,
     }),
-    ("SNK", GlobalOption {
+    ("Snk", GlobalOption {
         engine: Some("GL"),
         findKey: None,
-        family: Some("SNK"),
+        family: Some("Snk"),
         game: None,
         edition: None,
         forcePath: Some("sample:*"),
@@ -1464,7 +1464,7 @@ pub static Alternatives: &[(&str, &str, &str)] = &[
 ];
 
 /// C# `FamilyManager.FamilyIds`.
-pub static FamilyIds: &[&str] = &["Activision", "ArcSystemWorks", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "PlatinumGames", "Red", "Remedy", "Saber", "Sega", "Smilegate", "SNK", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax"];
+pub static FamilyIds: &[&str] = &["Activision", "ArcSystem", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "Platinum", "Red", "Remedy", "Saber", "Sega", "Smilegate", "Snk", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax"];
 
 /// C# `FamilyManager.Option` — the selected option.
 pub fn option() -> GlobalOption {

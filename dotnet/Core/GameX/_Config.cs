@@ -1,5 +1,5 @@
 ﻿//#define Activision
-//#define ArcSystemWorks
+//#define ArcSystem
 //#define Asobo
 //#define BandaiNamco
 //#define Behaviour
@@ -38,14 +38,14 @@
 //#define NipponIchi
 //#define Paradox
 //#define PearlAbyss
-//#define PlatinumGames
+//#define Platinum
 //#define Red
 //#define Remedy
 //#define Criterion
 //#define Saber
 //#define Sega
 //#define Smilegate
-//#define SNK
+//#define Snk
 //#define Sony
 //#define SquareEnix
 #define TakeTwo
@@ -116,12 +116,12 @@ public partial class FamilyManager {
         //Game = "COD:AW", // Call of Duty: Advanced Warfare
         //Game = "COD:BO3", // Call of Duty: Black Ops III - XPAC,FF
     };
-#elif ArcSystemWorks
+#elif ArcSystem
     public static GlobalOption Option = new() {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:*",
-        Family = "ArcSystemWorks",
+        Family = "ArcSystem",
     };
 #elif Asobo
     public static GlobalOption Option = new() {
@@ -917,12 +917,12 @@ public partial class FamilyManager {
         ForcePath = "sample:*",
         Family = "PearlAbyss",
     };
-#elif PlatinumGames
+#elif Platinum
     public static GlobalOption Option = new() {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:*",
-        Family = "PlatinumGames",
+        Family = "Platinum",
     };
 #elif Red
     public static GlobalOption Option = new() {
@@ -996,12 +996,12 @@ public partial class FamilyManager {
         ForcePath = "sample:*",
         Family = "Smilegate",
     };
-#elif SNK
+#elif Snk
     public static GlobalOption Option = new() {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:*",
-        Family = "SNK",
+        Family = "Snk",
     };
 #elif Sony
     public static GlobalOption Option = new() {
@@ -1433,5 +1433,5 @@ public partial class FamilyManager {
 #else
     public static GlobalOption Option = new() { };
 #endif
-    static readonly string[] FamilyIds = ["Activision", "ArcSystemWorks", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "PlatinumGames", "Red", "Remedy", "Saber", "Sega", "Smilegate", "SNK", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax"];
+    static readonly string[] FamilyIds = ["Activision", "ArcSystem", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "Platinum", "Red", "Remedy", "Saber", "Sega", "Smilegate", "Snk", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax"];
 }

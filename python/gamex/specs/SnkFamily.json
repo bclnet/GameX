@@ -1,5 +1,5 @@
 ﻿{
-  "id": "SNK",
+  "id": "Snk",
   "name": "SNK",
   "studio": "SNK",
   "description": "SNK games. No archive extension is set, and no reader exists yet.",
@@ -17,7 +17,7 @@
   ],
   "url": "https://en.wikipedia.org/wiki/SNK",
   "samples": [
-    "SNKFamily.Sample.json"
+    "SnkFamily.Sample.json"
   ],
   "games": {
     "*": {

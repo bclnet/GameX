@@ -2,7 +2,7 @@ __current__ = None
 __title__ = "gamex"
 __version__ = "0.0.1"
 # __current__ = "Activision"
-# __current__ = "ArcSystemWorks"
+# __current__ = "ArcSystem"
 # __current__ = "Asobo"
 # __current__ = "BandaiNamco"
 # __current__ = "Behaviour"
@@ -41,14 +41,14 @@ __version__ = "0.0.1"
 # __current__ = "NipponIchi"
 # __current__ = "Paradox"
 # __current__ = "PearlAbyss"
-# __current__ = "PlatinumGames"
+# __current__ = "Platinum"
 # __current__ = "Red"
 # __current__ = "Remedy"
 # __current__ = "Criterion"
 # __current__ = "Saber"
 # __current__ = "Sega"
 # __current__ = "Smilegate"
-# __current__ = "SNK"
+# __current__ = "Snk"
 # __current__ = "Sony"
 # __current__ = "SquareEnix"
 __current__ = "TakeTwo"
@@ -115,12 +115,12 @@ match __current__:
             # Game = "COD:AW", # Call of Duty: Advanced Warfare
             # Game = "COD:BO3", # Call of Duty: Black Ops III - XPAC,FF
         )
-    case 'ArcSystemWorks':
+    case 'ArcSystem':
         option = GlobalOption(
             Engine = "GL",
             ForceOpen = True,
             ForcePath = "sample:*",
-            Family = "ArcSystemWorks",
+            Family = "ArcSystem",
         )
     case 'Asobo':
         option = GlobalOption(
@@ -888,12 +888,12 @@ match __current__:
             ForcePath = "sample:*",
             Family = "PearlAbyss",
         )
-    case 'PlatinumGames':
+    case 'Platinum':
         option = GlobalOption(
             Engine = "GL",
             ForceOpen = True,
             ForcePath = "sample:*",
-            Family = "PlatinumGames",
+            Family = "Platinum",
         )
     case 'Red':
         option = GlobalOption(
@@ -967,12 +967,12 @@ match __current__:
             ForcePath = "sample:*",
             Family = "Smilegate",
         )
-    case 'SNK':
+    case 'Snk':
         option = GlobalOption(
             Engine = "GL",
             ForceOpen = True,
             ForcePath = "sample:*",
-            Family = "SNK",
+            Family = "Snk",
         )
     case 'Sony':
         option = GlobalOption(
@@ -1406,4 +1406,4 @@ match __current__:
     case _:
         option = GlobalOption()
 
-familyIds = [ "Activision", "ArcSystemWorks", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "PlatinumGames", "Red", "Remedy", "Saber", "Sega", "Smilegate", "SNK", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax" ]
+familyIds = [ "Activision", "ArcSystem", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "Platinum", "Red", "Remedy", "Saber", "Sega", "Smilegate", "Snk", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax" ]

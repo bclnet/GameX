@@ -10,7 +10,7 @@ using System.Text;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using GameX.Uncore.Formats;
-using GameX.Xbox.Formats;
+using GameX.Microsoft.Formats;
 using static GameX.EA.Formats.UO.Binary_UO;
 
 namespace GameX.EA.Formats.UO;

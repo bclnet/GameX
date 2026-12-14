@@ -1,0 +1,242 @@
+﻿{
+  "id": "Activision+King",
+  "name": "King",
+  "studio": "King",
+  "description": "King games from the Wikipedia games table. Legend of Solgard was developed by Snowprint Studios. Minecraft Blast is co-developed with Mojang and is still unreleased. No archive extension is set until a reader exists.",
+  "url": "https://en.wikipedia.org/wiki/King_(company)",
+  "history": [
+    {
+      "date": "2003-08",
+      "event": "Founded as Midasplayer.com by Riccardo Zacconi, Toby Rowland, Melvyn Morris, Thomas Hartwig, Sebastian Knutsson, Lars Markgren, and Patrik Stymne"
+    },
+    {
+      "date": "2005-11",
+      "event": "Rebranded King.com"
+    },
+    {
+      "date": "2016-02-23",
+      "event": "Activision Blizzard completes the acquisition. The games stay Activision+King"
+    },
+    {
+      "date": "2023-10-13",
+      "event": "Microsoft completes the Activision acquisition. The games stay Activision+King"
+    },
+    {
+      "date": "2026-07",
+      "event": "King reports to the Xbox CEO. The games stay Activision+King"
+    },
+    {
+      "date": "2026-09",
+      "event": "Microsoft Casual Games moves to King. Those titles are not this list"
+    }
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Activision.ActivisionArchive, GameX.Activision"
+    },
+    "MiS": {
+      "name": "Miner Speed",
+      "url": "https://en.wikipedia.org/wiki/Miner_Speed",
+      "dev": "King",
+      "date": "2010-01-01"
+    },
+    "BuS": {
+      "name": "Bubble Saga",
+      "url": "https://en.wikipedia.org/wiki/Bubble_Saga",
+      "dev": "King",
+      "date": "2011-01-01"
+    },
+    "PuS": {
+      "name": "Puzzle Saga",
+      "url": "https://en.wikipedia.org/wiki/Puzzle_Saga",
+      "dev": "King",
+      "date": "2011-01-01"
+    },
+    "MaS": {
+      "name": "Mahjong Saga",
+      "url": "https://en.wikipedia.org/wiki/Mahjong_Saga",
+      "dev": "King",
+      "date": "2011-01-01"
+    },
+    "BWS": {
+      "name": "Bubble Witch Saga",
+      "url": "https://en.wikipedia.org/wiki/Bubble_Witch_Saga",
+      "dev": "King",
+      "date": "2011-01-01"
+    },
+    "HdLS": {
+      "name": "Hoop de Loop Saga",
+      "url": "https://en.wikipedia.org/wiki/Hoop_de_Loop_Saga",
+      "dev": "King",
+      "date": "2012-01-01"
+    },
+    "CCS": {
+      "name": "Candy Crush Saga",
+      "url": "https://en.wikipedia.org/wiki/Candy_Crush_Saga",
+      "dev": "King",
+      "date": "2012-01-01"
+    },
+    "PySS": {
+      "name": "Pyramid Solitaire Saga",
+      "url": "https://en.wikipedia.org/wiki/Pyramid_Solitaire_Saga",
+      "dev": "King",
+      "date": "2012-01-01"
+    },
+    "PRS": {
+      "name": "Pet Rescue Saga",
+      "url": "https://en.wikipedia.org/wiki/Pet_Rescue_Saga",
+      "dev": "King",
+      "date": "2012-01-01"
+    },
+    "PPS": {
+      "name": "Papa Pear Saga",
+      "url": "https://en.wikipedia.org/wiki/Papa_Pear_Saga",
+      "dev": "King",
+      "date": "2013-01-01"
+    },
+    "FHS": {
+      "name": "Farm Heroes Saga",
+      "url": "https://en.wikipedia.org/wiki/Farm_Heroes_Saga",
+      "dev": "King",
+      "date": "2013-01-01"
+    },
+    "PePS": {
+      "name": "Pepper Panic Saga",
+      "url": "https://en.wikipedia.org/wiki/Pepper_Panic_Saga",
+      "dev": "King",
+      "date": "2013-01-01"
+    },
+    "BW2S": {
+      "name": "Bubble Witch 2 Saga",
+      "url": "https://en.wikipedia.org/wiki/Bubble_Witch_2_Saga",
+      "dev": "King",
+      "date": "2014-01-01"
+    },
+    "DDS": {
+      "name": "Diamond Digger Saga",
+      "url": "https://en.wikipedia.org/wiki/Diamond_Digger_Saga",
+      "dev": "King",
+      "date": "2014-01-01"
+    },
+    "CCSS": {
+      "name": "Candy Crush Soda Saga",
+      "url": "https://en.wikipedia.org/wiki/Candy_Crush_Soda_Saga",
+      "dev": "King",
+      "date": "2014-01-01"
+    },
+    "ABS": {
+      "name": "AlphaBetty Saga",
+      "url": "https://en.wikipedia.org/wiki/AlphaBetty_Saga",
+      "dev": "King",
+      "date": "2015-01-01"
+    },
+    "SDS": {
+      "name": "Scrubby Dubby Saga",
+      "url": "https://en.wikipedia.org/wiki/Scrubby_Dubby_Saga",
+      "dev": "King",
+      "date": "2015-01-01"
+    },
+    "PaB": {
+      "name": "Paradise Bay",
+      "url": "https://en.wikipedia.org/wiki/Paradise_Bay",
+      "dev": "King",
+      "date": "2015-01-01"
+    },
+    "BBS": {
+      "name": "Blossom Blast Saga",
+      "url": "https://en.wikipedia.org/wiki/Blossom_Blast_Saga",
+      "dev": "King",
+      "date": "2015-01-01"
+    },
+    "CCJS": {
+      "name": "Candy Crush Jelly Saga",
+      "url": "https://en.wikipedia.org/wiki/Candy_Crush_Jelly_Saga",
+      "dev": "King",
+      "date": "2016-01-01"
+    },
+    "FHSS": {
+      "name": "Farm Heroes Super Saga",
+      "url": "https://en.wikipedia.org/wiki/Farm_Heroes_Super_Saga",
+      "dev": "King",
+      "date": "2016-01-01"
+    },
+    "ShC": {
+      "name": "Shuffle Cats",
+      "url": "https://en.wikipedia.org/wiki/Shuffle_Cats",
+      "dev": "King",
+      "date": "2016-01-01"
+    },
+    "BW3S": {
+      "name": "Bubble Witch 3 Saga",
+      "url": "https://en.wikipedia.org/wiki/Bubble_Witch_3_Saga",
+      "dev": "King",
+      "date": "2017-01-01"
+    },
+    "LoS": {
+      "name": "Legend of Solgard",
+      "url": "https://en.wikipedia.org/wiki/Legend_of_Solgard",
+      "dev": "Snowprint Studios",
+      "date": "2017-01-01"
+    },
+    "RCS": {
+      "name": "Royal Charm Slots",
+      "url": "https://en.wikipedia.org/wiki/Royal_Charm_Slots",
+      "dev": "King",
+      "date": "2018-01-01"
+    },
+    "DiDS": {
+      "name": "Diamond Diaries Saga",
+      "url": "https://en.wikipedia.org/wiki/Diamond_Diaries_Saga",
+      "dev": "King",
+      "date": "2018-01-01"
+    },
+    "CCFS": {
+      "name": "Candy Crush Friends Saga",
+      "url": "https://en.wikipedia.org/wiki/Candy_Crush_Friends_Saga",
+      "dev": "King",
+      "date": "2018-01-01"
+    },
+    "PRPS": {
+      "name": "Pet Rescue Puzzle Saga",
+      "url": "https://en.wikipedia.org/wiki/Pet_Rescue_Puzzle_Saga",
+      "dev": "King",
+      "date": "2019-01-01"
+    },
+    "KnH": {
+      "name": "Knighthood",
+      "url": "https://en.wikipedia.org/wiki/Knighthood",
+      "dev": "King",
+      "date": "2020-01-01"
+    },
+    "CB:OtR": {
+      "name": "Crash Bandicoot: On the Run!",
+      "url": "https://en.wikipedia.org/wiki/Crash_Bandicoot:_On_the_Run!",
+      "dev": "King",
+      "date": "2021-01-01"
+    },
+    "ReR": {
+      "name": "Rebel Riders",
+      "url": "https://en.wikipedia.org/wiki/Rebel_Riders",
+      "dev": "King",
+      "date": "2022-01-01"
+    },
+    "CCSol": {
+      "name": "Candy Crush Solitaire",
+      "url": "https://en.wikipedia.org/wiki/Candy_Crush_Solitaire",
+      "dev": "King",
+      "date": "2025-01-01"
+    },
+    "CCCr": {
+      "name": "Candy Crush Crushable",
+      "url": "https://en.wikipedia.org/wiki/Candy_Crush_Crushable",
+      "dev": "King",
+      "date": "2026-01-01"
+    },
+    "MiBl": {
+      "name": "Minecraft Blast",
+      "url": "https://en.wikipedia.org/wiki/Minecraft_Blast",
+      "dev": "King; Mojang Studios",
+      "date": ""
+    }
+  }
+}

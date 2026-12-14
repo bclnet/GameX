@@ -1,5 +1,7 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using System;
+
 namespace GameX.EA.UO;
 
 /// <summary>
@@ -100,14 +102,17 @@ public class NameOverHeadHandlerGump : Gump {
         }
     }
 
-    /// <summary>One manager. The profile default is All. A later change is kept.</summary>
+    /// <summary>One manager. The saved NameOverheadTypeAllowed is applied once. A later change is kept.</summary>
     public static NameOverHeadManager Manager(World world) {
+        var mgr = world.NameOverHeadManager;
         if (_manager == null) {
-            _manager = new NameOverHeadManager(world);
-            // Profile path is not ported.
-            _manager.TypeAllowed = NameOverheadTypeAllowed.All;
+            _manager = mgr;
+            var saved = UOSettings.GetInt("NameOverheadTypeAllowed", (int)NameOverheadTypeAllowed.All);
+            _manager.TypeAllowed = Enum.IsDefined(typeof(NameOverheadTypeAllowed), saved)
+                ? (NameOverheadTypeAllowed)saved
+                : NameOverheadTypeAllowed.All;
         }
-        return _manager;
+        return mgr;
     }
 
     /// <summary>True while Stay Active is on, or while this gump is on screen.</summary>

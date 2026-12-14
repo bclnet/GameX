@@ -10,6 +10,7 @@
 // Binary_Scm reads a Vice City main.scm header. Offsets are file offsets. Opcodes are not decoded.
 // Binary_Handling reads handling.cfg. A line whose first character is ; is a comment, and ;the end stops the file.
 // Binary_Water reads water.dat. A line whose first character is ; is a comment, and a line whose first character is * stops the file.
+// Binary_Weapon reads weapon.dat. A line whose first character is # is a comment, and ENDWEAPONDATA stops the file.
 // Binary_Zone reads a .zon section. A row is a name, a type, two corners, and a level. end closes it.
 // Binary_Sdt reads sfx.SDT. The PCM is the sibling .RAW, and each sound is returned as 0000.wav.
 // Binary_Adf reads a .adf radio file. Each byte is XOR 0x22 and the result is an MP3.
@@ -1940,6 +1941,101 @@ fn waterLine() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Water: line
 
 // #endregion
 
+// weapon.dat is whitespace-separated text. A line whose first character is # is a comment. ENDWEAPONDATA stops the file.
+// A row is a name, a fire type, twelve numbers, an animation, nine numbers, a hex flag, and a slot.
+
+// #region Binary_Weapon
+
+#[derive(Clone, Debug)]
+pub struct Weapon {
+    pub Name: String,
+    pub FireType: String,
+    pub Anim: String,
+    pub Range: f32,
+    pub Speed: f32,
+    pub Radius: f32,
+    pub LifeSpan: f32,
+    pub Spread: f32,
+    pub FiringRate: i32,
+    pub Reload: i32,
+    pub Ammo: i32,
+    pub Damage: i32,
+    pub FireOffset: Vec3,
+    pub AnimLoopStart: i32,
+    pub AnimLoopEnd: i32,
+    pub AnimFire: i32,
+    pub Anim2LoopStart: i32,
+    pub Anim2LoopEnd: i32,
+    pub Anim2Fire: i32,
+    pub Breakout: i32,
+    pub ModelId: i32,
+    pub Model2Id: i32,
+    pub Flags: i32,
+    pub Slot: i32,
+}
+
+#[derive(Clone, Debug)]
+pub struct Binary_Weapon {
+    pub Weapons: Vec<Weapon>,
+}
+
+impl Binary_Weapon {
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        Box::pin(async move {
+            let mut data = Vec::new();
+            r.read_to_end(&mut data)?;
+            Ok(Tag::Info(Arc::new(Self::read(&data)?)))
+        })
+    }
+
+    pub fn read(data: &[u8]) -> io::Result<Self> {
+        let text: String = data.iter().map(|b| *b as char).collect();
+        let mut weapons = Vec::new();
+        let mut ended = false;
+        for raw in text.split('\n') {
+            let line = raw.strip_suffix('\r').unwrap_or(raw);
+            if line.is_empty() || line.starts_with('#') { continue; }
+            let word = line.trim();
+            if word.is_empty() { continue; }
+            if word.eq_ignore_ascii_case("ENDWEAPONDATA") { ended = true; break; }
+            let tokens: Vec<&str> = word.split([' ', '\t']).filter(|s| !s.is_empty()).collect();
+            if tokens.len() != 26 { return Err(weaponLine()); }
+            weapons.push(weaponOf(&tokens)?);
+        }
+        if !ended { return Err(weaponTrunc()); }
+        Ok(Self { Weapons: weapons })
+    }
+}
+
+impl IHaveMetaInfo for Binary_Weapon {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        let mut items = vec![metaLine(format!("Weapons: {}", self.Weapons.len()))];
+        if let Some(weapon) = self.Weapons.first() {
+            items.push(metaLine(format!("Weapon: {}", weapon.Name)));
+            items.push(metaLine(format!("Fire: {}", weapon.FireType)));
+            items.push(metaLine(format!("Slot: {}", weapon.Slot)));
+        }
+        vec![MetaInfo::new(Some("Weapons".into()), Tag::None, items, false)]
+    }
+}
+
+fn weaponOf(p: &[&str]) -> io::Result<Weapon> {
+    Ok(Weapon {
+        Name: p[0].to_string(), FireType: p[1].to_string(), Range: weaponF(p[2])?, FiringRate: weaponI(p[3])?, Reload: weaponI(p[4])?, Ammo: weaponI(p[5])?, Damage: weaponI(p[6])?,
+        Speed: weaponF(p[7])?, Radius: weaponF(p[8])?, LifeSpan: weaponF(p[9])?, Spread: weaponF(p[10])?, FireOffset: Vec3::new(weaponF(p[11])?, weaponF(p[12])?, weaponF(p[13])?), Anim: p[14].to_string(),
+        AnimLoopStart: weaponI(p[15])?, AnimLoopEnd: weaponI(p[16])?, AnimFire: weaponI(p[17])?, Anim2LoopStart: weaponI(p[18])?, Anim2LoopEnd: weaponI(p[19])?,
+        Anim2Fire: weaponI(p[20])?, Breakout: weaponI(p[21])?, ModelId: weaponI(p[22])?, Model2Id: weaponI(p[23])?, Flags: weaponH(p[24])?, Slot: weaponI(p[25])?,
+    })
+}
+
+fn weaponF(s: &str) -> io::Result<f32> { s.parse::<f32>().map_err(|_| weaponLine()) }
+fn weaponI(s: &str) -> io::Result<i32> { s.parse::<i32>().map_err(|_| weaponLine()) }
+fn weaponH(s: &str) -> io::Result<i32> { i32::from_str_radix(s, 16).map_err(|_| weaponLine()) }
+fn weaponTrunc() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Weapon: truncated") }
+fn weaponLine() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Weapon: line") }
+
+// #endregion
+
 // A .zon file is one zone section. A row is a name, a type, two corners, and a level. end closes it.
 
 // #region Binary_Zone
@@ -2301,6 +2397,45 @@ mod tests {
         assert_eq!(w.Planes[0].YBottom, "-3000.0".parse::<f32>().unwrap());
         assert_eq!(w.Planes[0].XRight, "3000.0".parse::<f32>().unwrap());
         assert_eq!(w.Planes[0].YTop, "3000.0".parse::<f32>().unwrap());
+    }
+
+    #[test]
+    fn weaponStopsAtEndAndKeepsTheRow() {
+        let text = b"# comment\nUnarmed MELEE 2.4 250 100 1000 8 -1.0 0.6 -1.0 -1.0 0.1 0.65 0.30 unarmed 0 99 6 0 99 12 99 -1 -1 102000 0\nENDWEAPONDATA\n";
+        let w = Binary_Weapon::read(text).unwrap();
+        assert_eq!(w.Weapons.len(), 1);
+        assert_eq!(w.Weapons[0].Name, "Unarmed");
+        assert_eq!(w.Weapons[0].FireType, "MELEE");
+        assert_eq!(w.Weapons[0].Range, "2.4".parse::<f32>().unwrap());
+        assert_eq!(w.Weapons[0].Flags, 0x102000);
+        assert_eq!(w.Weapons[0].Slot, 0);
+        assert!(Binary_Weapon::read(b"# comment\n").unwrap_err().to_string().contains("truncated"));
+        assert!(Binary_Weapon::read(b"Unarmed MELEE\nENDWEAPONDATA\n").unwrap_err().to_string().contains("line"));
+    }
+
+    #[test]
+    fn weaponDatReadsTheRetailFile() {
+        let Some(root) = viceCityRoot() else { return; };
+        let path = root.join(r"data\weapon.dat");
+        let data = std::fs::read(&path).unwrap();
+        let w = Binary_Weapon::read(&data).unwrap();
+        assert_eq!(w.Weapons.len(), 37);
+        assert_eq!(w.Weapons[0].Name, "Unarmed");
+        assert_eq!(w.Weapons[0].FireType, "MELEE");
+        assert_eq!(w.Weapons[0].Range, "2.4".parse::<f32>().unwrap());
+        assert_eq!(w.Weapons[0].Flags, 0x102000);
+        assert_eq!(w.Weapons[0].Slot, 0);
+        let python = w.Weapons.iter().find(|v| v.Name == "Python").unwrap();
+        assert_eq!(python.FireType, "INSTANT_HIT");
+        assert_eq!(python.Damage, 135);
+        assert_eq!(python.Flags, 0x28040);
+        assert_eq!(python.ModelId, 275);
+        assert_eq!(python.Slot, 3);
+        let colt = w.Weapons.iter().find(|v| v.Name == "Colt45").unwrap();
+        assert_eq!(colt.Flags, 0x680C0);
+        let camera = w.Weapons.iter().find(|v| v.Name == "Camera").unwrap();
+        assert_eq!(camera.FireType, "CAMERA");
+        assert_eq!(camera.Slot, 9);
     }
 
     #[test]

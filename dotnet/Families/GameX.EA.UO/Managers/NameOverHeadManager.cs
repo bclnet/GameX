@@ -59,19 +59,33 @@ public sealed class NameOverHeadManager {
     }
 
     public void Open() {
-        // NameOverHeadHandlerGump does not exist
+        var gump = UIManager.GetGump<NameOverHeadHandlerGump>();
+        if (gump == null) {
+            gump = new NameOverHeadHandlerGump(_world);
+            UIManager.Add(gump);
+        }
         IsEnabled = true;
         IsVisible = true;
+        gump.IsVisible = true;
+        gump.IsEnabled = true;
     }
 
     public void SetMenuVisible(bool visible) {
         IsVisible = visible;
+        var gump = UIManager.GetGump<NameOverHeadHandlerGump>();
+        if (gump != null) gump.IsVisible = visible;
     }
 
     public void Close() {
-        // NameOverHeadHandlerGump does not exist
         IsEnabled = false;
         IsVisible = false;
+        var gump = UIManager.GetGump<NameOverHeadHandlerGump>();
+        if (gump == null) {
+            gump = new NameOverHeadHandlerGump(_world);
+            UIManager.Add(gump);
+        }
+        gump.IsEnabled = false;
+        gump.IsVisible = false;
     }
 
     public void ToggleOverheads() {

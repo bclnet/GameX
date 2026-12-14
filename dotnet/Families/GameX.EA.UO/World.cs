@@ -39,6 +39,7 @@ public sealed class World {
         DelayedObjectClickManager = new DelayedObjectClickManager(this);
         BoatMovingManager = new BoatMovingManager(this);
         NameOverHeadManager = new NameOverHeadManager(this);
+        HealthLines = new HealthLinesManager(this);
         Macros = new MacroManager(this);
         CommandManager = new CommandManager(this);
         InfoBars = new InfoBarManager(this);
@@ -66,9 +67,15 @@ public sealed class World {
     public DelayedObjectClickManager DelayedObjectClickManager { get; }
     public BoatMovingManager BoatMovingManager { get; }
     public NameOverHeadManager NameOverHeadManager { get; }
+    public HealthLinesManager HealthLines { get; }
     public MacroManager Macros { get; }
     public CommandManager CommandManager { get; }
     public InfoBarManager InfoBars { get; }
+
+    /// <summary>This login only. Profile values stay in UOSettings. Logout clears these.</summary>
+    public readonly HashSet<uint> OpenedCorpses = new();
+    public bool Following;
+    public uint FollowTarget;
 
     /// <summary>Copies the socket actors into Mobiles and Items. Ground rows stay container 0. Worn rows and one backpack level are added after that.</summary>
     public void RefreshActors() {
@@ -101,6 +108,53 @@ public sealed class World {
                 Items[row.Serial] = new Item(row.Serial, row.Graphic, row.X, row.Y, 0, row.Hue, row.Amount, pack, 0);
             }
         }
+    }
+
+    /// <summary>Drops follow and the corpses this login already opened.</summary>
+    public void ClearSession() {
+        OpenedCorpses.Clear();
+        Following = false;
+        FollowTarget = 0;
+    }
+
+    public void StartFollowing(uint serial) {
+        Following = true;
+        FollowTarget = serial;
+        object parent = null;
+        if (Mobiles.TryGetValue(UOLoginNet.PlayerSerial, out var player)) parent = player;
+        MessageManager.HandleMessage(parent, "Now following.", "", 0, MessageType.Regular, 3, 0);
+    }
+
+    public void StopFollowing() {
+        if (!Following) return;
+        Following = false;
+        FollowTarget = 0;
+        object parent = null;
+        if (Mobiles.TryGetValue(UOLoginNet.PlayerSerial, out var player)) parent = player;
+        MessageManager.HandleMessage(parent, "Stopped following.", "", 0, MessageType.Regular, 3, 0);
+    }
+
+    /// <summary>ClassicUO TryOpenCorpses. The queue is the session UseItemQueue. A corpse already opened is skipped.</summary>
+    public void TryOpenCorpses(UseItemQueue queue, bool hidden) {
+        if (queue == null || !UOSettings.GetBool("AutoOpenCorpses", false)) return;
+        if (CorpseOpenBlocked(hidden)) return;
+        var range = UOSettings.GetInt("AutoOpenCorpseRange", 2);
+        var px = UOLoginNet.PlayerX;
+        var py = UOLoginNet.PlayerY;
+        foreach (var entry in Items) {
+            if (entry.Value is not Item item || !item.IsCorpse) continue;
+            if (Math.Max(Math.Abs(item.X - px), Math.Abs(item.Y - py)) > range) continue;
+            if (!OpenedCorpses.Add(item.Serial)) continue;
+            queue.Add(item.Serial);
+        }
+    }
+
+    /// <summary>ClassicUO CorpseOpenOptions. 1 and 3 block while targeting. 2 and 3 block while hidden.</summary>
+    public static bool CorpseOpenBlocked(bool hidden) {
+        var opt = UOSettings.GetInt("CorpseOpenOptions", 3);
+        if ((opt == 1 || opt == 3) && UOLoginNet.HasTarget) return true;
+        if ((opt == 2 || opt == 3) && hidden) return true;
+        return false;
     }
 
     /// <summary>Rebuilds the actor snapshot, drops a death body whose group has no frames, drops rows past the view range, updates ally and party rows on the world map, then ticks effects, world text, static animation, and stale world-map rows.</summary>

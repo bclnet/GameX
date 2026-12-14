@@ -13,7 +13,7 @@
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.ArcSystemWorks.ArcSystemWorksArchive, GameX.ArcSystemWorks"
+      "archiveType": "GameX.ArcSystem.ArcSystemArchive, GameX.ArcSystem"
     },
     "FinalLap": {
       "name": "Final Lap",

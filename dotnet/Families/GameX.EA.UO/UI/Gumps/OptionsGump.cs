@@ -9,7 +9,7 @@ namespace GameX.EA.UO;
 /// <summary>
 /// ClassicUO OptionsGump. The left column is the twelve pages plus Ignore List.
 /// Cancel, Apply, Default, and OK sit on the bottom. Apply copies the controls
-/// into the fields below. Profile path is not ported.
+/// into the fields below and writes them to UOSettings. Info bars and macros keep their own stores.
 /// ShowPublicHouseContent is not sent. The host window, camera zoom, and world light are not changed.
 /// ClassicUO draws these rows with font 0xFF (its unicode sentinel). DrawText here is fonts.mul, so the rows use font 1.
 /// </summary>
@@ -39,7 +39,7 @@ public sealed class OptionsGump : Gump {
         "DamageChanceInc", "SwingSpeedInc", "StatsCap", "NameNotoriety", "TithingPoints",
     };
 
-    // Profile.cs defaults. Apply writes the controls back here. Nothing is saved.
+    // Profile.cs defaults. Apply writes the controls here, then UOSettings.
     public bool EnableSound = true;
     public int SoundVolume = 100;
     public bool EnableMusic = true;
@@ -283,6 +283,7 @@ public sealed class OptionsGump : Gump {
     OptionsStack _infoStack;
 
     public OptionsGump(World world) : base(world, 0, 0) {
+        LoadSettings();
         CanMove = true;
         CanCloseWithRightClick = true;
         AcceptMouseInput = true;
@@ -1131,7 +1132,386 @@ public sealed class OptionsGump : Gump {
             if (font != 0xFF) TooltipFont = font;
         }
         Fps = Val(_sliderFPS, Fps);
-        // Profile path is not ported.
+        SaveSettings();
+    }
+
+    void LoadSettings() {
+        bool B(string key, bool fallback) => UOSettings.GetBool(key, fallback);
+        int I(string key, int fallback) => UOSettings.GetInt(key, fallback);
+        string S(string key, string fallback) => UOSettings.Get(key, fallback);
+        float F(string key, float fallback) => UOSettings.GetFloat(key, fallback);
+        byte Y(string key, byte fallback) => (byte)I(key, fallback);
+        ushort H(string key, ushort fallback) => (ushort)I(key, fallback);
+        EnableSound = B(nameof(EnableSound), EnableSound);
+        SoundVolume = I(nameof(SoundVolume), SoundVolume);
+        EnableMusic = B(nameof(EnableMusic), EnableMusic);
+        MusicVolume = I(nameof(MusicVolume), MusicVolume);
+        EnableFootstepsSound = B(nameof(EnableFootstepsSound), EnableFootstepsSound);
+        EnableCombatMusic = B(nameof(EnableCombatMusic), EnableCombatMusic);
+        ReproduceSoundsInBackground = B(nameof(ReproduceSoundsInBackground), ReproduceSoundsInBackground);
+        LoginMusic = B("loginMusic", LoginMusic);
+        LoginMusicVolume = I("loginMusicVolume", LoginMusicVolume);
+        ChatFont = Y(nameof(ChatFont), ChatFont);
+        SpeechDelay = I(nameof(SpeechDelay), SpeechDelay);
+        ScaleSpeechDelay = B(nameof(ScaleSpeechDelay), ScaleSpeechDelay);
+        SaveJournalToFile = B(nameof(SaveJournalToFile), SaveJournalToFile);
+        ForceUnicodeJournal = B(nameof(ForceUnicodeJournal), ForceUnicodeJournal);
+        IgnoreAllianceMessages = B(nameof(IgnoreAllianceMessages), IgnoreAllianceMessages);
+        IgnoreGuildMessages = B(nameof(IgnoreGuildMessages), IgnoreGuildMessages);
+        MaxJournalFiles = I(nameof(MaxJournalFiles), MaxJournalFiles);
+        JournalFileWithSerial = B(nameof(JournalFileWithSerial), JournalFileWithSerial);
+        SpeechHue = H(nameof(SpeechHue), SpeechHue);
+        WhisperHue = H(nameof(WhisperHue), WhisperHue);
+        EmoteHue = H(nameof(EmoteHue), EmoteHue);
+        YellHue = H(nameof(YellHue), YellHue);
+        PartyMessageHue = H(nameof(PartyMessageHue), PartyMessageHue);
+        GuildMessageHue = H(nameof(GuildMessageHue), GuildMessageHue);
+        AllyMessageHue = H(nameof(AllyMessageHue), AllyMessageHue);
+        ChatMessageHue = H(nameof(ChatMessageHue), ChatMessageHue);
+        InnocentHue = H(nameof(InnocentHue), InnocentHue);
+        PartyAuraHue = H(nameof(PartyAuraHue), PartyAuraHue);
+        FriendHue = H(nameof(FriendHue), FriendHue);
+        CriminalHue = H(nameof(CriminalHue), CriminalHue);
+        CanAttackHue = H(nameof(CanAttackHue), CanAttackHue);
+        EnemyHue = H(nameof(EnemyHue), EnemyHue);
+        MurdererHue = H(nameof(MurdererHue), MurdererHue);
+        BeneficHue = H(nameof(BeneficHue), BeneficHue);
+        HarmfulHue = H(nameof(HarmfulHue), HarmfulHue);
+        NeutralHue = H(nameof(NeutralHue), NeutralHue);
+        EnabledSpellHue = B(nameof(EnabledSpellHue), EnabledSpellHue);
+        EnabledSpellFormat = B(nameof(EnabledSpellFormat), EnabledSpellFormat);
+        SpellDisplayFormat = S(nameof(SpellDisplayFormat), SpellDisplayFormat);
+        PoisonHue = H(nameof(PoisonHue), PoisonHue);
+        ParalyzedHue = H(nameof(ParalyzedHue), ParalyzedHue);
+        InvulnerableHue = H(nameof(InvulnerableHue), InvulnerableHue);
+        EnabledCriminalActionQuery = B(nameof(EnabledCriminalActionQuery), EnabledCriminalActionQuery);
+        EnabledBeneficialCriminalActionQuery = B(nameof(EnabledBeneficialCriminalActionQuery), EnabledBeneficialCriminalActionQuery);
+        UseOldStatusGump = B(nameof(UseOldStatusGump), UseOldStatusGump);
+        StatusGumpBarMutuallyExclusive = B(nameof(StatusGumpBarMutuallyExclusive), StatusGumpBarMutuallyExclusive);
+        BackpackStyle = I(nameof(BackpackStyle), BackpackStyle);
+        HighlightGameObjects = B(nameof(HighlightGameObjects), HighlightGameObjects);
+        HighlightMobilesByParalize = B(nameof(HighlightMobilesByParalize), HighlightMobilesByParalize);
+        HighlightMobilesByPoisoned = B(nameof(HighlightMobilesByPoisoned), HighlightMobilesByPoisoned);
+        HighlightMobilesByInvul = B(nameof(HighlightMobilesByInvul), HighlightMobilesByInvul);
+        ShowMobilesHP = B(nameof(ShowMobilesHP), ShowMobilesHP);
+        MobileHPType = I(nameof(MobileHPType), MobileHPType);
+        MobileHPShowWhen = I(nameof(MobileHPShowWhen), MobileHPShowWhen);
+        DrawRoofs = B(nameof(DrawRoofs), DrawRoofs);
+        TreeToStumps = B(nameof(TreeToStumps), TreeToStumps);
+        EnableCaveBorder = B(nameof(EnableCaveBorder), EnableCaveBorder);
+        HideVegetation = B(nameof(HideVegetation), HideVegetation);
+        FieldsType = I(nameof(FieldsType), FieldsType);
+        NoColorObjectsOutOfRange = B(nameof(NoColorObjectsOutOfRange), NoColorObjectsOutOfRange);
+        UseCircleOfTransparency = B(nameof(UseCircleOfTransparency), UseCircleOfTransparency);
+        CircleOfTransparencyRadius = I(nameof(CircleOfTransparencyRadius), CircleOfTransparencyRadius);
+        CircleOfTransparencyType = I(nameof(CircleOfTransparencyType), CircleOfTransparencyType);
+        DefaultScale = F(nameof(DefaultScale), DefaultScale);
+        ZoomIndex = I(nameof(ZoomIndex), ZoomIndex);
+        EnableMousewheelScaleZoom = B(nameof(EnableMousewheelScaleZoom), EnableMousewheelScaleZoom);
+        RestoreScaleAfterUnpressCtrl = B(nameof(RestoreScaleAfterUnpressCtrl), RestoreScaleAfterUnpressCtrl);
+        EnableDeathScreen = B(nameof(EnableDeathScreen), EnableDeathScreen);
+        EnableBlackWhiteEffect = B(nameof(EnableBlackWhiteEffect), EnableBlackWhiteEffect);
+        UseTooltip = B(nameof(UseTooltip), UseTooltip);
+        TooltipTextHue = H(nameof(TooltipTextHue), TooltipTextHue);
+        TooltipDelayBeforeDisplay = I(nameof(TooltipDelayBeforeDisplay), TooltipDelayBeforeDisplay);
+        TooltipDisplayZoom = I(nameof(TooltipDisplayZoom), TooltipDisplayZoom);
+        TooltipBackgroundOpacity = I(nameof(TooltipBackgroundOpacity), TooltipBackgroundOpacity);
+        TooltipFont = Y(nameof(TooltipFont), TooltipFont);
+        EnablePathfind = B(nameof(EnablePathfind), EnablePathfind);
+        UseShiftToPathfind = B(nameof(UseShiftToPathfind), UseShiftToPathfind);
+        AlwaysRun = B(nameof(AlwaysRun), AlwaysRun);
+        AlwaysRunUnlessHidden = B(nameof(AlwaysRunUnlessHidden), AlwaysRunUnlessHidden);
+        FastRotation = B(nameof(FastRotation), FastRotation);
+        HoldDownKeyTab = B(nameof(HoldDownKeyTab), HoldDownKeyTab);
+        HoldShiftForContext = B(nameof(HoldShiftForContext), HoldShiftForContext);
+        HoldShiftToSplitStack = B(nameof(HoldShiftToSplitStack), HoldShiftToSplitStack);
+        GameWindowX = I(nameof(GameWindowX), GameWindowX);
+        GameWindowY = I(nameof(GameWindowY), GameWindowY);
+        GameWindowLock = B(nameof(GameWindowLock), GameWindowLock);
+        GameWindowFullSize = B(nameof(GameWindowFullSize), GameWindowFullSize);
+        WindowBorderless = B(nameof(WindowBorderless), WindowBorderless);
+        GameWindowWidth = I(nameof(GameWindowWidth), GameWindowWidth);
+        GameWindowHeight = I(nameof(GameWindowHeight), GameWindowHeight);
+        TopbarGumpIsDisabled = B(nameof(TopbarGumpIsDisabled), TopbarGumpIsDisabled);
+        UseAlternativeLights = B(nameof(UseAlternativeLights), UseAlternativeLights);
+        UseCustomLightLevel = B(nameof(UseCustomLightLevel), UseCustomLightLevel);
+        LightLevel = Y(nameof(LightLevel), LightLevel);
+        LightLevelType = I(nameof(LightLevelType), LightLevelType);
+        UseColoredLights = B(nameof(UseColoredLights), UseColoredLights);
+        UseDarkNights = B(nameof(UseDarkNights), UseDarkNights);
+        CloseHealthBarType = I(nameof(CloseHealthBarType), CloseHealthBarType);
+        ActivateChatAfterEnter = B(nameof(ActivateChatAfterEnter), ActivateChatAfterEnter);
+        ActivateChatAdditionalButtons = B(nameof(ActivateChatAdditionalButtons), ActivateChatAdditionalButtons);
+        ActivateChatShiftEnterSupport = B(nameof(ActivateChatShiftEnterSupport), ActivateChatShiftEnterSupport);
+        UseObjectsFading = B(nameof(UseObjectsFading), UseObjectsFading);
+        HoldDownKeyAltToCloseAnchored = B(nameof(HoldDownKeyAltToCloseAnchored), HoldDownKeyAltToCloseAnchored);
+        CloseAllAnchoredGumpsInGroupWithRightClick = B(nameof(CloseAllAnchoredGumpsInGroupWithRightClick), CloseAllAnchoredGumpsInGroupWithRightClick);
+        HoldAltToMoveGumps = B(nameof(HoldAltToMoveGumps), HoldAltToMoveGumps);
+        HideScreenshotStoredInMessage = B(nameof(HideScreenshotStoredInMessage), HideScreenshotStoredInMessage);
+        CastSpellsByOneClick = B(nameof(CastSpellsByOneClick), CastSpellsByOneClick);
+        BuffBarTime = B(nameof(BuffBarTime), BuffBarTime);
+        FastSpellsAssign = B(nameof(FastSpellsAssign), FastSpellsAssign);
+        AutoOpenDoors = B(nameof(AutoOpenDoors), AutoOpenDoors);
+        SmoothDoors = B(nameof(SmoothDoors), SmoothDoors);
+        AutoOpenCorpses = B(nameof(AutoOpenCorpses), AutoOpenCorpses);
+        AutoOpenCorpseRange = I(nameof(AutoOpenCorpseRange), AutoOpenCorpseRange);
+        CorpseOpenOptions = I(nameof(CorpseOpenOptions), CorpseOpenOptions);
+        SkipEmptyCorpse = B(nameof(SkipEmptyCorpse), SkipEmptyCorpse);
+        DisableDefaultHotkeys = B(nameof(DisableDefaultHotkeys), DisableDefaultHotkeys);
+        DisableArrowBtn = B(nameof(DisableArrowBtn), DisableArrowBtn);
+        DisableTabBtn = B(nameof(DisableTabBtn), DisableTabBtn);
+        DisableCtrlQWBtn = B(nameof(DisableCtrlQWBtn), DisableCtrlQWBtn);
+        DisableAutoMove = B(nameof(DisableAutoMove), DisableAutoMove);
+        EnableDragSelect = B(nameof(EnableDragSelect), EnableDragSelect);
+        DragSelectModifierKey = I(nameof(DragSelectModifierKey), DragSelectModifierKey);
+        OverrideContainerLocation = B(nameof(OverrideContainerLocation), OverrideContainerLocation);
+        OverrideContainerLocationSetting = I(nameof(OverrideContainerLocationSetting), OverrideContainerLocationSetting);
+        HueContainerGumps = B(nameof(HueContainerGumps), HueContainerGumps);
+        DragSelectHumanoidsOnly = B(nameof(DragSelectHumanoidsOnly), DragSelectHumanoidsOnly);
+        DragSelectHostileOnly = B(nameof(DragSelectHostileOnly), DragSelectHostileOnly);
+        DragSelectStartX = I(nameof(DragSelectStartX), DragSelectStartX);
+        DragSelectStartY = I(nameof(DragSelectStartY), DragSelectStartY);
+        DragSelectAsAnchor = B(nameof(DragSelectAsAnchor), DragSelectAsAnchor);
+        NameOverheadToggled = B(nameof(NameOverheadToggled), NameOverheadToggled);
+        NameOverheadShowHpBar = B(nameof(NameOverheadShowHpBar), NameOverheadShowHpBar);
+        ShowTargetRangeIndicator = B(nameof(ShowTargetRangeIndicator), ShowTargetRangeIndicator);
+        PartyInviteGump = B(nameof(PartyInviteGump), PartyInviteGump);
+        CustomBarsToggled = B(nameof(CustomBarsToggled), CustomBarsToggled);
+        CBBlackBGToggled = B(nameof(CBBlackBGToggled), CBBlackBGToggled);
+        ShowInfoBar = B(nameof(ShowInfoBar), ShowInfoBar);
+        InfoBarHighlightType = I(nameof(InfoBarHighlightType), InfoBarHighlightType);
+        CounterBarEnabled = B(nameof(CounterBarEnabled), CounterBarEnabled);
+        CounterBarHighlightOnChange = B(nameof(CounterBarHighlightOnChange), CounterBarHighlightOnChange);
+        CounterBarHighlightOnAmount = B(nameof(CounterBarHighlightOnAmount), CounterBarHighlightOnAmount);
+        CounterBarDisplayAbbreviatedAmount = B(nameof(CounterBarDisplayAbbreviatedAmount), CounterBarDisplayAbbreviatedAmount);
+        CounterBarAbbreviatedAmount = I(nameof(CounterBarAbbreviatedAmount), CounterBarAbbreviatedAmount);
+        CounterBarHighlightAmount = I(nameof(CounterBarHighlightAmount), CounterBarHighlightAmount);
+        CounterBarCellSize = I(nameof(CounterBarCellSize), CounterBarCellSize);
+        ShowSkillsChangedMessage = B(nameof(ShowSkillsChangedMessage), ShowSkillsChangedMessage);
+        ShowSkillsChangedDeltaValue = I(nameof(ShowSkillsChangedDeltaValue), ShowSkillsChangedDeltaValue);
+        ShowStatsChangedMessage = B(nameof(ShowStatsChangedMessage), ShowStatsChangedMessage);
+        ShadowsEnabled = B(nameof(ShadowsEnabled), ShadowsEnabled);
+        ShadowsStatics = B(nameof(ShadowsStatics), ShadowsStatics);
+        TerrainShadowsLevel = I(nameof(TerrainShadowsLevel), TerrainShadowsLevel);
+        AuraUnderFeetType = I(nameof(AuraUnderFeetType), AuraUnderFeetType);
+        AuraOnMouse = B(nameof(AuraOnMouse), AuraOnMouse);
+        AnimatedWaterEffect = B(nameof(AnimatedWaterEffect), AnimatedWaterEffect);
+        PartyAura = B(nameof(PartyAura), PartyAura);
+        HideChatGradient = B(nameof(HideChatGradient), HideChatGradient);
+        StandardSkillsGump = B(nameof(StandardSkillsGump), StandardSkillsGump);
+        ShowNewMobileNameIncoming = B(nameof(ShowNewMobileNameIncoming), ShowNewMobileNameIncoming);
+        ShowNewCorpseNameIncoming = B(nameof(ShowNewCorpseNameIncoming), ShowNewCorpseNameIncoming);
+        GridLootType = I(nameof(GridLootType), GridLootType);
+        ReduceFPSWhenInactive = B(nameof(ReduceFPSWhenInactive), ReduceFPSWhenInactive);
+        Fps = I(nameof(Fps), Fps);
+        ScreenScale = F(nameof(ScreenScale), ScreenScale);
+        OverrideAllFonts = B(nameof(OverrideAllFonts), OverrideAllFonts);
+        OverrideAllFontsIsUnicode = B(nameof(OverrideAllFontsIsUnicode), OverrideAllFontsIsUnicode);
+        SallosEasyGrab = B(nameof(SallosEasyGrab), SallosEasyGrab);
+        ContainersScale = I(nameof(ContainersScale), ContainersScale);
+        ScaleItemsInsideContainers = B(nameof(ScaleItemsInsideContainers), ScaleItemsInsideContainers);
+        DoubleClickToLootInsideContainers = B(nameof(DoubleClickToLootInsideContainers), DoubleClickToLootInsideContainers);
+        UseLargeContainerGumps = B(nameof(UseLargeContainerGumps), UseLargeContainerGumps);
+        RelativeDragAndDropItems = B(nameof(RelativeDragAndDropItems), RelativeDragAndDropItems);
+        HighlightContainerWhenSelected = B(nameof(HighlightContainerWhenSelected), HighlightContainerWhenSelected);
+        UseNewTargetSystem = B(nameof(UseNewTargetSystem), UseNewTargetSystem);
+        ShowHouseContent = B(nameof(ShowHouseContent), ShowHouseContent);
+        SaveHealthbars = B(nameof(SaveHealthbars), SaveHealthbars);
+        TextFading = B(nameof(TextFading), TextFading);
+        UseSmoothBoatMovement = B(nameof(UseSmoothBoatMovement), UseSmoothBoatMovement);
+        ShowDPSWithDamageNumbers = B(nameof(ShowDPSWithDamageNumbers), ShowDPSWithDamageNumbers);
+        UseAlternateJournal = B(nameof(UseAlternateJournal), UseAlternateJournal);
+        OverheadPartyMessages = B(nameof(OverheadPartyMessages), OverheadPartyMessages);
+        RunMouseInSeparateThread = B(nameof(RunMouseInSeparateThread), RunMouseInSeparateThread);
+    }
+
+    void SaveSettings() {
+        int N(byte value) => value;
+        UOSettings.SetMany(new (string, object)[] {
+            (nameof(EnableSound), EnableSound),
+            (nameof(SoundVolume), SoundVolume),
+            (nameof(EnableMusic), EnableMusic),
+            (nameof(MusicVolume), MusicVolume),
+            (nameof(EnableFootstepsSound), EnableFootstepsSound),
+            (nameof(EnableCombatMusic), EnableCombatMusic),
+            (nameof(ReproduceSoundsInBackground), ReproduceSoundsInBackground),
+            ("loginMusic", LoginMusic),
+            ("loginMusicVolume", LoginMusicVolume),
+            (nameof(ChatFont), N(ChatFont)),
+            (nameof(SpeechDelay), SpeechDelay),
+            (nameof(ScaleSpeechDelay), ScaleSpeechDelay),
+            (nameof(SaveJournalToFile), SaveJournalToFile),
+            (nameof(ForceUnicodeJournal), ForceUnicodeJournal),
+            (nameof(IgnoreAllianceMessages), IgnoreAllianceMessages),
+            (nameof(IgnoreGuildMessages), IgnoreGuildMessages),
+            (nameof(MaxJournalFiles), MaxJournalFiles),
+            (nameof(JournalFileWithSerial), JournalFileWithSerial),
+            (nameof(SpeechHue), (int)SpeechHue),
+            (nameof(WhisperHue), (int)WhisperHue),
+            (nameof(EmoteHue), (int)EmoteHue),
+            (nameof(YellHue), (int)YellHue),
+            (nameof(PartyMessageHue), (int)PartyMessageHue),
+            (nameof(GuildMessageHue), (int)GuildMessageHue),
+            (nameof(AllyMessageHue), (int)AllyMessageHue),
+            (nameof(ChatMessageHue), (int)ChatMessageHue),
+            (nameof(InnocentHue), (int)InnocentHue),
+            (nameof(PartyAuraHue), (int)PartyAuraHue),
+            (nameof(FriendHue), (int)FriendHue),
+            (nameof(CriminalHue), (int)CriminalHue),
+            (nameof(CanAttackHue), (int)CanAttackHue),
+            (nameof(EnemyHue), (int)EnemyHue),
+            (nameof(MurdererHue), (int)MurdererHue),
+            (nameof(BeneficHue), (int)BeneficHue),
+            (nameof(HarmfulHue), (int)HarmfulHue),
+            (nameof(NeutralHue), (int)NeutralHue),
+            (nameof(EnabledSpellHue), EnabledSpellHue),
+            (nameof(EnabledSpellFormat), EnabledSpellFormat),
+            (nameof(SpellDisplayFormat), SpellDisplayFormat),
+            (nameof(PoisonHue), (int)PoisonHue),
+            (nameof(ParalyzedHue), (int)ParalyzedHue),
+            (nameof(InvulnerableHue), (int)InvulnerableHue),
+            (nameof(EnabledCriminalActionQuery), EnabledCriminalActionQuery),
+            (nameof(EnabledBeneficialCriminalActionQuery), EnabledBeneficialCriminalActionQuery),
+            (nameof(UseOldStatusGump), UseOldStatusGump),
+            (nameof(StatusGumpBarMutuallyExclusive), StatusGumpBarMutuallyExclusive),
+            (nameof(BackpackStyle), BackpackStyle),
+            (nameof(HighlightGameObjects), HighlightGameObjects),
+            (nameof(HighlightMobilesByParalize), HighlightMobilesByParalize),
+            (nameof(HighlightMobilesByPoisoned), HighlightMobilesByPoisoned),
+            (nameof(HighlightMobilesByInvul), HighlightMobilesByInvul),
+            (nameof(ShowMobilesHP), ShowMobilesHP),
+            (nameof(MobileHPType), MobileHPType),
+            (nameof(MobileHPShowWhen), MobileHPShowWhen),
+            (nameof(DrawRoofs), DrawRoofs),
+            (nameof(TreeToStumps), TreeToStumps),
+            (nameof(EnableCaveBorder), EnableCaveBorder),
+            (nameof(HideVegetation), HideVegetation),
+            (nameof(FieldsType), FieldsType),
+            (nameof(NoColorObjectsOutOfRange), NoColorObjectsOutOfRange),
+            (nameof(UseCircleOfTransparency), UseCircleOfTransparency),
+            (nameof(CircleOfTransparencyRadius), CircleOfTransparencyRadius),
+            (nameof(CircleOfTransparencyType), CircleOfTransparencyType),
+            (nameof(DefaultScale), (double)DefaultScale),
+            (nameof(ZoomIndex), ZoomIndex),
+            (nameof(EnableMousewheelScaleZoom), EnableMousewheelScaleZoom),
+            (nameof(RestoreScaleAfterUnpressCtrl), RestoreScaleAfterUnpressCtrl),
+            (nameof(EnableDeathScreen), EnableDeathScreen),
+            (nameof(EnableBlackWhiteEffect), EnableBlackWhiteEffect),
+            (nameof(UseTooltip), UseTooltip),
+            (nameof(TooltipTextHue), (int)TooltipTextHue),
+            (nameof(TooltipDelayBeforeDisplay), TooltipDelayBeforeDisplay),
+            (nameof(TooltipDisplayZoom), TooltipDisplayZoom),
+            (nameof(TooltipBackgroundOpacity), TooltipBackgroundOpacity),
+            (nameof(TooltipFont), N(TooltipFont)),
+            (nameof(EnablePathfind), EnablePathfind),
+            (nameof(UseShiftToPathfind), UseShiftToPathfind),
+            (nameof(AlwaysRun), AlwaysRun),
+            (nameof(AlwaysRunUnlessHidden), AlwaysRunUnlessHidden),
+            (nameof(FastRotation), FastRotation),
+            (nameof(HoldDownKeyTab), HoldDownKeyTab),
+            (nameof(HoldShiftForContext), HoldShiftForContext),
+            (nameof(HoldShiftToSplitStack), HoldShiftToSplitStack),
+            (nameof(GameWindowX), GameWindowX),
+            (nameof(GameWindowY), GameWindowY),
+            (nameof(GameWindowLock), GameWindowLock),
+            (nameof(GameWindowFullSize), GameWindowFullSize),
+            (nameof(WindowBorderless), WindowBorderless),
+            (nameof(GameWindowWidth), GameWindowWidth),
+            (nameof(GameWindowHeight), GameWindowHeight),
+            (nameof(TopbarGumpIsDisabled), TopbarGumpIsDisabled),
+            (nameof(UseAlternativeLights), UseAlternativeLights),
+            (nameof(UseCustomLightLevel), UseCustomLightLevel),
+            (nameof(LightLevel), N(LightLevel)),
+            (nameof(LightLevelType), LightLevelType),
+            (nameof(UseColoredLights), UseColoredLights),
+            (nameof(UseDarkNights), UseDarkNights),
+            (nameof(CloseHealthBarType), CloseHealthBarType),
+            (nameof(ActivateChatAfterEnter), ActivateChatAfterEnter),
+            (nameof(ActivateChatAdditionalButtons), ActivateChatAdditionalButtons),
+            (nameof(ActivateChatShiftEnterSupport), ActivateChatShiftEnterSupport),
+            (nameof(UseObjectsFading), UseObjectsFading),
+            (nameof(HoldDownKeyAltToCloseAnchored), HoldDownKeyAltToCloseAnchored),
+            (nameof(CloseAllAnchoredGumpsInGroupWithRightClick), CloseAllAnchoredGumpsInGroupWithRightClick),
+            (nameof(HoldAltToMoveGumps), HoldAltToMoveGumps),
+            (nameof(HideScreenshotStoredInMessage), HideScreenshotStoredInMessage),
+            (nameof(CastSpellsByOneClick), CastSpellsByOneClick),
+            (nameof(BuffBarTime), BuffBarTime),
+            (nameof(FastSpellsAssign), FastSpellsAssign),
+            (nameof(AutoOpenDoors), AutoOpenDoors),
+            (nameof(SmoothDoors), SmoothDoors),
+            (nameof(AutoOpenCorpses), AutoOpenCorpses),
+            (nameof(AutoOpenCorpseRange), AutoOpenCorpseRange),
+            (nameof(CorpseOpenOptions), CorpseOpenOptions),
+            (nameof(SkipEmptyCorpse), SkipEmptyCorpse),
+            (nameof(DisableDefaultHotkeys), DisableDefaultHotkeys),
+            (nameof(DisableArrowBtn), DisableArrowBtn),
+            (nameof(DisableTabBtn), DisableTabBtn),
+            (nameof(DisableCtrlQWBtn), DisableCtrlQWBtn),
+            (nameof(DisableAutoMove), DisableAutoMove),
+            (nameof(EnableDragSelect), EnableDragSelect),
+            (nameof(DragSelectModifierKey), DragSelectModifierKey),
+            (nameof(OverrideContainerLocation), OverrideContainerLocation),
+            (nameof(OverrideContainerLocationSetting), OverrideContainerLocationSetting),
+            (nameof(HueContainerGumps), HueContainerGumps),
+            (nameof(DragSelectHumanoidsOnly), DragSelectHumanoidsOnly),
+            (nameof(DragSelectHostileOnly), DragSelectHostileOnly),
+            (nameof(DragSelectStartX), DragSelectStartX),
+            (nameof(DragSelectStartY), DragSelectStartY),
+            (nameof(DragSelectAsAnchor), DragSelectAsAnchor),
+            (nameof(NameOverheadToggled), NameOverheadToggled),
+            (nameof(NameOverheadShowHpBar), NameOverheadShowHpBar),
+            (nameof(ShowTargetRangeIndicator), ShowTargetRangeIndicator),
+            (nameof(PartyInviteGump), PartyInviteGump),
+            (nameof(CustomBarsToggled), CustomBarsToggled),
+            (nameof(CBBlackBGToggled), CBBlackBGToggled),
+            (nameof(ShowInfoBar), ShowInfoBar),
+            (nameof(InfoBarHighlightType), InfoBarHighlightType),
+            (nameof(CounterBarEnabled), CounterBarEnabled),
+            (nameof(CounterBarHighlightOnChange), CounterBarHighlightOnChange),
+            (nameof(CounterBarHighlightOnAmount), CounterBarHighlightOnAmount),
+            (nameof(CounterBarDisplayAbbreviatedAmount), CounterBarDisplayAbbreviatedAmount),
+            (nameof(CounterBarAbbreviatedAmount), CounterBarAbbreviatedAmount),
+            (nameof(CounterBarHighlightAmount), CounterBarHighlightAmount),
+            (nameof(CounterBarCellSize), CounterBarCellSize),
+            (nameof(ShowSkillsChangedMessage), ShowSkillsChangedMessage),
+            (nameof(ShowSkillsChangedDeltaValue), ShowSkillsChangedDeltaValue),
+            (nameof(ShowStatsChangedMessage), ShowStatsChangedMessage),
+            (nameof(ShadowsEnabled), ShadowsEnabled),
+            (nameof(ShadowsStatics), ShadowsStatics),
+            (nameof(TerrainShadowsLevel), TerrainShadowsLevel),
+            (nameof(AuraUnderFeetType), AuraUnderFeetType),
+            (nameof(AuraOnMouse), AuraOnMouse),
+            (nameof(AnimatedWaterEffect), AnimatedWaterEffect),
+            (nameof(PartyAura), PartyAura),
+            (nameof(HideChatGradient), HideChatGradient),
+            (nameof(StandardSkillsGump), StandardSkillsGump),
+            (nameof(ShowNewMobileNameIncoming), ShowNewMobileNameIncoming),
+            (nameof(ShowNewCorpseNameIncoming), ShowNewCorpseNameIncoming),
+            (nameof(GridLootType), GridLootType),
+            (nameof(ReduceFPSWhenInactive), ReduceFPSWhenInactive),
+            (nameof(Fps), Fps),
+            (nameof(ScreenScale), (double)ScreenScale),
+            (nameof(OverrideAllFonts), OverrideAllFonts),
+            (nameof(OverrideAllFontsIsUnicode), OverrideAllFontsIsUnicode),
+            (nameof(SallosEasyGrab), SallosEasyGrab),
+            (nameof(ContainersScale), ContainersScale),
+            (nameof(ScaleItemsInsideContainers), ScaleItemsInsideContainers),
+            (nameof(DoubleClickToLootInsideContainers), DoubleClickToLootInsideContainers),
+            (nameof(UseLargeContainerGumps), UseLargeContainerGumps),
+            (nameof(RelativeDragAndDropItems), RelativeDragAndDropItems),
+            (nameof(HighlightContainerWhenSelected), HighlightContainerWhenSelected),
+            (nameof(UseNewTargetSystem), UseNewTargetSystem),
+            (nameof(ShowHouseContent), ShowHouseContent),
+            (nameof(SaveHealthbars), SaveHealthbars),
+            (nameof(TextFading), TextFading),
+            (nameof(UseSmoothBoatMovement), UseSmoothBoatMovement),
+            (nameof(ShowDPSWithDamageNumbers), ShowDPSWithDamageNumbers),
+            (nameof(UseAlternateJournal), UseAlternateJournal),
+            (nameof(OverheadPartyMessages), OverheadPartyMessages),
+            (nameof(RunMouseInSeparateThread), RunMouseInSeparateThread),
+        });
+        if (World?.NameOverHeadManager != null)
+            World.NameOverHeadManager.IsToggled = NameOverheadToggled;
     }
 
     void SetDefault() {

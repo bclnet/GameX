@@ -10,15 +10,15 @@ namespace GameX.EA.UO;
 /// ClassicUO Tooltip. Properties come from UOLoginNet.TryProperties. A miss asks RequestProperties.
 /// There is no HTML font, so the name and the data are drawn as text. An item name uses hue 0x0035.
 /// A mobile name uses Notoriety.GetHue. BGRA1555 has no partial alpha, so the black fill is opaque.
-/// Profile path is not ported. Font is 1, text hue is 0xFFFF, delay is 250, zoom is 100, opacity is 70.
-/// The delay reads Time.Ticks.
+/// UseTooltip, TooltipFont, TooltipTextHue, TooltipDelayBeforeDisplay, and TooltipDisplayZoom read UOSettings.
+/// Defaults are true, 1, 0xFFFF, 250, and 100. TooltipBackgroundOpacity stays 70. The delay reads Time.Ticks.
 /// </summary>
 public class Tooltip {
     const int FillKey = 0x57400007;
     const int FrameKey = 0x57400008;
     const int MaxWidthDefault = 600;
 
-    // Profile path is not ported. Defaults match Profile.cs.
+    // Defaults match Profile.cs. Call sites read UOSettings with these fallbacks.
     static readonly bool UseTooltip = true;
     static readonly byte TooltipFont = 1;
     static readonly ushort TooltipTextHue = 0xFFFF;
@@ -65,19 +65,21 @@ public class Tooltip {
         var shown = string.IsNullOrEmpty(Text) ? _textHTML : Text;
         if (string.IsNullOrEmpty(shown)) return false;
         if (_lastHoverTime > Time.Ticks) return false;
-        // Profile path is not ported. Opacity 70 is opaque.
+        // TooltipBackgroundOpacity stays 70. BGRA1555 has no partial alpha.
+        var font = (byte)UOSettings.GetInt("TooltipFont", TooltipFont);
+        var zoom = UOSettings.GetInt("TooltipDisplayZoom", TooltipZoom);
         EnsureLines(shown);
         if (_lines.Count == 0) return false;
         var textW = 0;
         for (var i = 0; i < _lines.Count; i++) {
-            var w = Measure(_lines[i], TooltipFont);
+            var w = Measure(_lines[i], font);
             if (w > textW) textW = w;
         }
         var textH = _lines.Count * 16;
         var zWidth = textW + 8;
         var zHeight = textH + 8;
-        var boxW = zWidth * TooltipZoom / 100;
-        var boxH = zHeight * TooltipZoom / 100;
+        var boxW = zWidth * zoom / 100;
+        var boxH = zHeight * zoom / 100;
         if (boxW < 1) boxW = 1;
         if (boxH < 1) boxH = 1;
         Screen(out var sw, out var sh);
@@ -92,7 +94,7 @@ public class Tooltip {
             sink.DrawRaw(FillKey, x - 4, y - 2, boxW, boxH, BlackPx, 1, 1);
             Frame(sink, x - 4, y - 2, boxW, boxH);
             for (var i = 0; i < _lines.Count; i++)
-                sink.DrawText(x + 3, y + 3 + i * 16, _lines[i], _hue, TooltipFont);
+                sink.DrawText(x + 3, y + 3 + i * 16, _lines[i], _hue, font);
         }
         return true;
     }
@@ -102,7 +104,7 @@ public class Tooltip {
         _hash = 0;
         _textHTML = Text = null;
         _maxWidth = 0;
-        _hue = TooltipTextHue;
+        _hue = (ushort)UOSettings.GetInt("TooltipTextHue", TooltipTextHue);
         _lines.Clear();
         _lineKey = null;
     }
@@ -117,24 +119,23 @@ public class Tooltip {
                 Serial = serial;
                 _hash = revision2;
                 Text = ReadProperties(serial, out _textHTML);
-                _lastHoverTime = Time.Ticks + (uint)TooltipDelay;
+                _lastHoverTime = Time.Ticks + (uint)UOSettings.GetInt("TooltipDelayBeforeDisplay", TooltipDelay);
             }
         }
     }
 
     public void SetText(string text, int maxWidth = 0) {
-        // Profile path is not ported. UseTooltip defaults to true.
-        if (!UseTooltip) return;
+        if (!UOSettings.GetBool("UseTooltip", UseTooltip)) return;
         _maxWidth = maxWidth;
         Serial = 0;
-        _hue = TooltipTextHue;
+        _hue = (ushort)UOSettings.GetInt("TooltipTextHue", TooltipTextHue);
         Text = _textHTML = text;
-        _lastHoverTime = Time.Ticks + (uint)TooltipDelay;
+        _lastHoverTime = Time.Ticks + (uint)UOSettings.GetInt("TooltipDelayBeforeDisplay", TooltipDelay);
     }
 
     string ReadProperties(uint serial, out string htmltext) {
         htmltext = "";
-        _hue = TooltipTextHue;
+        _hue = (ushort)UOSettings.GetInt("TooltipTextHue", TooltipTextHue);
         if (_world == null || !SerialHelper.IsValid(serial)) return null;
         if (!UOLoginNet.TryProperties(serial, out var name, out var data)) {
             UOLoginNet.RequestProperties(serial);
@@ -191,7 +192,8 @@ public class Tooltip {
             _lines.Add("");
             return;
         }
-        if (Measure(para, TooltipFont) <= cap) {
+        var font = (byte)UOSettings.GetInt("TooltipFont", TooltipFont);
+        if (Measure(para, font) <= cap) {
             _lines.Add(para);
             return;
         }
@@ -200,7 +202,7 @@ public class Tooltip {
         for (var i = 0; i < words.Length; i++) {
             var word = words[i];
             var next = cur.Length == 0 ? word : cur + " " + word;
-            if (cur.Length > 0 && Measure(next, TooltipFont) > cap) {
+            if (cur.Length > 0 && Measure(next, font) > cap) {
                 _lines.Add(cur);
                 cur = word;
             }

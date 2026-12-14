@@ -1,5 +1,5 @@
-using GameX.Xbox.Formats;
-using GameX.Xbox.Formats.Xna;
+using GameX.Microsoft.Formats;
+using GameX.Microsoft.Formats.Xna;
 using System.Threading.Tasks;
 
 namespace GameX.EA.Renderers.UO;

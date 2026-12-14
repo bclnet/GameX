@@ -23,6 +23,8 @@
 
 using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
+using System.Collections.Generic;
+using System.IO;
 
 namespace GameX.EA.UO;
 
@@ -108,9 +110,13 @@ public sealed class WalkerManager {
     public bool IsMounted;
     public bool IsFlying;
     public bool FastRotation;
+    uint _lastStepSound;
+    int _stepSoundOffset;
     public CharacterSpeedType SpeedMode;
     public ushort Stamina;
     bool _serverDirectionInitialized;
+    readonly List<UOMobileState> _doorMobs = new();
+    readonly List<UOItemState> _doorItems = new();
 
     public FastWalkStack FastWalkStack { get; } = new FastWalkStack();
     public ushort CurrentPlayerZ;
@@ -126,6 +132,44 @@ public sealed class WalkerManager {
     public bool WantChangeCoordinates;
 
     int TurnDelay => FastRotation ? TurnDelayFast : TurnDelayNormal;
+
+    /// <summary>ClassicUO ProcessFootstepsSound. The step just queued is this tile. Idle animation stays on the frame clock.</summary>
+    void Footstep(bool run) {
+        if (!UOSettings.GetBool("EnableFootstepsSound", true)) return;
+        if (!IsHuman(UOLoginNet.PlayerBody) || IsHidden || IsDead || IsFlying) return;
+        if (_lastStepSound >= Time.Ticks) return;
+        var inc = _stepSoundOffset;
+        var sound = 0x012B;
+        var delay = 400;
+        if (IsMounted) {
+            if (run) {
+                sound = 0x0129;
+                delay = 150;
+            }
+            else {
+                inc = 0;
+                delay = 350;
+            }
+        }
+        delay = delay * 13 / 10;
+        sound += inc;
+        _stepSoundOffset = (inc + 1) % 2;
+        GameController.PlaySound(sound);
+        _lastStepSound = Time.Ticks + (uint)delay;
+    }
+
+    static bool IsHuman(ushort body) =>
+        body >= 0x0190 && body <= 0x0193
+        || body >= 0x00B7 && body <= 0x00BA
+        || body >= 0x025D && body <= 0x0260
+        || body == 0x029A
+        || body == 0x029B
+        || body == 0x02B6
+        || body == 0x02B7
+        || body == 0x03DB
+        || body == 0x03DF
+        || body == 0x03E2
+        || body == 0x02E8;
 
     public void DenyWalk(byte sequence, int x, int y, sbyte z) {
         Steps.Clear();
@@ -226,6 +270,8 @@ public sealed class WalkerManager {
             oldDirection = (Direction)walkStep.Direction;
         }
 
+        int faceX = x, faceY = y, faceZ = z;
+
         sbyte oldZ = z;
         ushort walkTime = (ushort)TurnDelay;
         if ((oldDirection & Direction.Mask) == (direction & Direction.Mask)) {
@@ -267,6 +313,8 @@ public sealed class WalkerManager {
         if (walkTime == (ushort)TurnDelay && UnacceptedPacketsCount >= 3) {
             Direction = direction;
             LastStepRequestTime = Time.Ticks + walkTime;
+            if ((oldDirection & Direction.Mask) != (direction & Direction.Mask))
+                TryOpenDoors(faceX, faceY, faceZ, (byte)(direction & Direction.Mask));
             return true;
         }
 
@@ -293,6 +341,7 @@ public sealed class WalkerManager {
             Direction = (byte)direction,
             Run = run
         });
+        Footstep(run);
 
         var packetDir = (byte)direction;
         if (run) packetDir |= 0x80;
@@ -302,6 +351,8 @@ public sealed class WalkerManager {
             return false;
         }
         ServerDirection = direction;
+        if ((oldDirection & Direction.Mask) != (direction & Direction.Mask))
+            TryOpenDoors(faceX, faceY, faceZ, (byte)(direction & Direction.Mask));
         if (WalkSequence == 0xFF)
             WalkSequence = 1;
         else
@@ -364,6 +415,48 @@ public sealed class WalkerManager {
         if (assets != null)
             z = (sbyte)assets.StepZ(x, y, z);
         return true;
+    }
+
+    /// <summary>ClassicUO TryOpenDoors. One 0x12/0x58 when a door is on the tile in front. AutoOpenDoors defaults to false. Tiledata is read here because Assets.IsDoor is not in the built EA assembly.</summary>
+    void TryOpenDoors(int x, int y, int z, byte direction) {
+        if (UOLoginNet.IsDead(UOLoginNet.PlayerSerial)) return;
+        if (!UOSettings.GetBool("AutoOpenDoors", false)) return;
+        GetNewXY(direction, ref x, ref y);
+        UOLoginNet.CopyActors(_doorMobs, _doorItems);
+        for (var i = 0; i < _doorItems.Count; i++) {
+            var it = _doorItems[i];
+            var id = (ushort)(it.Graphic & 0x3FFF);
+            if (!ItemIsDoor(id) || it.X != x || it.Y != y) continue;
+            if (it.Z - 15 <= z && it.Z + 15 >= z) {
+                UOLoginNet.Send(OutgoingPackets.Send_OpenDoor());
+                return;
+            }
+        }
+    }
+
+    static Binary_TileData.ItemData[] _doorTiles;
+    static bool _doorTilesMiss;
+
+    static bool ItemIsDoor(ushort graphic) {
+        var tiles = DoorTiles();
+        if (tiles == null || graphic >= tiles.Length) return false;
+        return tiles[graphic].IsDoor;
+    }
+
+    static Binary_TileData.ItemData[] DoorTiles() {
+        if (_doorTiles != null || _doorTilesMiss) return _doorTiles;
+        var root = UltimaOnline.Current?.ClientPath;
+        if (string.IsNullOrEmpty(root)) return null;
+        _doorTilesMiss = true;
+        try {
+            var path = Path.Combine(root, "tiledata.mul");
+            if (!File.Exists(path)) return null;
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using var r = new BinaryReader(fs);
+            _doorTiles = new Binary_TileData(r).ItemDatas;
+        }
+        catch { _doorTiles = null; }
+        return _doorTiles;
     }
 
     static void GetNewXY(byte direction, ref int x, ref int y) {

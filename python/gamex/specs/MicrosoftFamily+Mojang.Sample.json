@@ -1,0 +1,30 @@
+﻿{
+  "Minecraft": {
+    "name": "Minecraft",
+    "files": []
+  },
+  "CallersBane": {
+    "name": "Caller's Bane",
+    "files": []
+  },
+  "CrownAndCouncil": {
+    "name": "Crown and Council",
+    "files": []
+  },
+  "MinecraftDungeons:Mojang": {
+    "name": "Minecraft Dungeons",
+    "files": []
+  },
+  "MinecraftLegends:Mojang": {
+    "name": "Minecraft Legends",
+    "files": []
+  },
+  "MinecraftDungeonsII:Mojang": {
+    "name": "Minecraft Dungeons II",
+    "files": []
+  },
+  "MinecraftBlast": {
+    "name": "Minecraft Blast",
+    "files": []
+  }
+}

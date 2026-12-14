@@ -363,24 +363,18 @@
         "https://www.rockstargames.com/games/vicecity",
         "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City"
       ],
-      "dnl": [
-        "https://store.steampowered.com/app/1546990/Grand_Theft_Auto_Vice_City__The_Definitive_Edition/",
-        "https://archive.org/download/sony_playstation2_g/Grand%20Theft%20Auto%20-%20Vice%20City%20%28USA%29%20%28v4.00%29.zip"
-      ],
-      "dev": "Rockstar North;TransGaming;War Drum Studios",
+      "dnl": "https://archive.org/download/sony_playstation2_g/Grand%20Theft%20Auto%20-%20Vice%20City%20%28USA%29%20%28v4.00%29.zip",
+      "dev": "Rockstar North",
       "date": "2002-10-29",
       "form": "Mobile;Console;Windows",
-      "arcExt": ".pak",
-      "engine": "Unreal",
+      "searchBy": "AllDir",
       "files": {
         "key": [
-          "Steam:1546990",
-          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1546990",
+          "Rockstar:Grand Theft Auto: Vice City",
           "Archive:Grand Theft Auto - Vice City (USA) (v4.00).zip#iso.ps2",
           "Local:Grand Theft Auto Vice City"
         ]
-      },
-      "path": "Gameface/Content"
+      }
     },
     "MC2": {
       "name": "Midnight Club II",
@@ -923,6 +917,26 @@
           "Xbox:9N3L5FF8M6SW"
         ]
       }
+    },
+    "GTA:VCDE": {
+      "name": "Grand Theft Auto: Vice City - The Definitive Edition",
+      "url": [
+        "https://www.rockstargames.com/games/vicecity",
+        "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_The_Trilogy_%E2%80%93_The_Definitive_Edition"
+      ],
+      "dnl": "https://store.steampowered.com/app/1546990/Grand_Theft_Auto_Vice_City__The_Definitive_Edition/",
+      "dev": "Grove Street Games",
+      "date": "2021-11-11",
+      "form": "Console;Windows",
+      "arcExt": ".pak",
+      "engine": "Unreal",
+      "files": {
+        "key": [
+          "Steam:1546990",
+          "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 1546990"
+        ]
+      },
+      "path": "Gameface/Content"
     },
     "GTA:T": {
       "name": "Grand Theft Auto: The Trilogy - The Definitive Edition",

@@ -13,6 +13,7 @@ def getPathByKey(key: str, family: str, elem: dict[str, object]):
     # store_local.init() 
     # store_steam.init()
     # store_ubisoft.init()
+    # store_rockstar.init()
     # store_winreg.init()
     k,v = key.split(':', 1)
     match k:
@@ -21,6 +22,7 @@ def getPathByKey(key: str, family: str, elem: dict[str, object]):
         case 'Blizzard': store_blizzard.init(); return store_blizzard.paths[v] if v in store_blizzard.paths else None
         case 'Epic': store_epic.init(); return store_epic.paths[v] if v in store_epic.paths else None
         case 'Ubisoft': store_ubisoft.init(); return store_ubisoft.paths[v] if v in store_ubisoft.paths else None
+        case 'Rockstar': store_rockstar.init(); return store_rockstar.paths[v] if v in store_rockstar.paths else None
         case 'Abandon': store_abandon.init(); return store_abandon.paths[v] if (v := f'{family}/{v}') in store_abandon.paths else None
         case 'Archive': store_archive.init(); return store_archive.paths[v] if (v := f'{family}/{v}') in store_archive.paths else None
         case 'WinReg': store_winreg.init(); return store_winreg.getPathByKey(v, elem)
@@ -278,6 +280,52 @@ class store_steam:
                 appPath = os.path.join(path, 'steamapps', 'common', appManifest.get['AppState'].value['installdir'])
                 if os.path.isdir(appPath): paths[appId] = appPath
         # print(f'Steam:{paths}')
+
+#endregion
+
+#region store_rockstar
+
+class store_rockstar:
+    @classmethod
+    def init(cls):
+        cls.init = lambda *args: None
+        paths = cls.paths = {}
+        if system != 'Windows': return
+        names = ('InstallFolder', 'InstallFolderSteam', 'InstallFolderEpic')
+        for access in (winreg.KEY_READ | winreg.KEY_WOW64_32KEY, winreg.KEY_READ | winreg.KEY_WOW64_64KEY):
+            try: games = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r'SOFTWARE\Rockstar Games', 0, access)
+            except FileNotFoundError: continue
+            i = 0
+            while True:
+                try: name = winreg.EnumKey(games, i)
+                except OSError: break
+                i += 1
+                if name in paths: continue
+                try: key = winreg.OpenKey(games, name, 0, access)
+                except FileNotFoundError: continue
+                appPath = None
+                for valueName in names:
+                    try:
+                        val = winreg.QueryValueEx(key, valueName)[0]
+                        if isinstance(val, str) and os.path.isdir(val):
+                            appPath = val
+                            break
+                    except FileNotFoundError: continue
+                if appPath is None:
+                    j = 0
+                    while True:
+                        try: valueName = winreg.EnumValue(key, j)[0]
+                        except OSError: break
+                        j += 1
+                        if not valueName.startswith('InstallFolder') or valueName in names: continue
+                        try:
+                            val = winreg.QueryValueEx(key, valueName)[0]
+                            if isinstance(val, str) and os.path.isdir(val):
+                                appPath = val
+                                break
+                        except FileNotFoundError: continue
+                if appPath: paths[name] = appPath
+        # print(f'Rockstar:{paths}')
 
 #endregion
 

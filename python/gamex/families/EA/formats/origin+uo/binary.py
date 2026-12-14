@@ -5,7 +5,7 @@ from pathlib import Path
 from ctypes import c_ulong, c_ulonglong
 from openx.core import _pathExtension
 from gamex import ArcBinaryT, BinaryArchive
-from gamex.families.Xbox.formats.binary import Binary_Xnb
+from gamex.families.Microsoft.formats.binary import Binary_Xnb
 
 import os, re, struct, numpy as np
 # from io import BytesIO

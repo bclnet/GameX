@@ -12,7 +12,8 @@ namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO MacroManager. Key is the SDL keycode number (letters are ASCII). SDL is not referenced.
-/// The macro list stays in memory. The flags below are the ClassicUO profile names.
+/// ClassicUO writes macros.xml. That body is the yaml key macros.
+/// A missing key keeps the default macros. The flags below are the ClassicUO profile names.
 /// </summary>
 public sealed class MacroManager : LinkedObject {
     const int Spell1 = 64;
@@ -113,15 +114,33 @@ public sealed class MacroManager : LinkedObject {
     public bool WaitingBandageTarget { get; set; }
 
     public void Load() {
-        // The macro list stays in memory. macros.xml is not loaded.
         Clear();
+        string text = UOSettings.Get("macros", "");
+        if (!string.IsNullOrEmpty(text)) {
+            try {
+                XmlDocument doc = new XmlDocument();
+                doc.LoadXml(text);
+                XmlElement root = doc["macros"];
+                if (root != null) {
+                    foreach (XmlElement xml in root.GetElementsByTagName("macro")) {
+                        Macro macro = new Macro(xml.GetAttribute("name"));
+                        macro.Load(xml);
+                        PushToBack(macro);
+                    }
+                    return;
+                }
+            }
+            catch (Exception) {
+                Clear();
+            }
+        }
         CreateDefaultMacros();
     }
 
     public void Save() {
-        // The macro list stays in memory. macros.xml is not written.
         List<Macro> list = GetAllMacros();
-        using (XmlTextWriter xml = new XmlTextWriter(Stream.Null, Encoding.UTF8) {
+        StringBuilder sb = new StringBuilder();
+        using (XmlTextWriter xml = new XmlTextWriter(new StringWriter(sb)) {
             Formatting = Formatting.Indented,
             IndentChar = '\t',
             Indentation = 1
@@ -133,6 +152,7 @@ public sealed class MacroManager : LinkedObject {
             xml.WriteEndElement();
             xml.WriteEndDocument();
         }
+        UOSettings.Set("macros", sb.ToString());
     }
 
     void CreateDefaultMacros() {

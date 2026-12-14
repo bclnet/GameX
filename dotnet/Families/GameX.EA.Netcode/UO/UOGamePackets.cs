@@ -89,9 +89,9 @@ public readonly struct UOEquipState {
     public uint Parent { get; }
 }
 
-/// <summary>One item inside a container from 0x3C or 0x25. Price is 0 until 0x74.</summary>
+/// <summary>One item inside a container from 0x3C or 0x25. Price is 0 and Name is empty until 0x74.</summary>
 public readonly struct UOContainedState {
-    public UOContainedState(uint serial, ushort graphic, ushort amount, int x, int y, ushort hue, uint container, uint price = 0) {
+    public UOContainedState(uint serial, ushort graphic, ushort amount, int x, int y, ushort hue, uint container, uint price = 0, string name = "") {
         Serial = serial;
         Graphic = graphic;
         Amount = amount;
@@ -100,6 +100,7 @@ public readonly struct UOContainedState {
         Hue = hue;
         Container = container;
         Price = price;
+        Name = name ?? "";
     }
 
     public uint Serial { get; }
@@ -110,8 +111,9 @@ public readonly struct UOContainedState {
     public ushort Hue { get; }
     public uint Container { get; }
     public uint Price { get; }
+    public string Name { get; }
 
-    public UOContainedState WithPrice(uint price) => new(Serial, Graphic, Amount, X, Y, Hue, Container, price);
+    public UOContainedState WithPrice(uint price) => new(Serial, Graphic, Amount, X, Y, Hue, Container, price, Name);
 }
 
 /// <summary>One skill from 0x3A. Name is set only for the 0xFE name block.</summary>
@@ -1482,10 +1484,15 @@ public static class UOGamePackets {
         return p;
     }
 
-    /// <summary>0x74. The serial is the buy container. Each row is a price then a name. Names are not stored.</summary>
-    public static bool BuyList(byte[] p, int o, int len, out uint serial, List<uint> prices) {
+    /// <summary>Names from the last 0x74, in packet order. Same index as that call's price list.</summary>
+    public static readonly List<string> BuyNames = new();
+
+    /// <summary>0x74. The serial is the buy container. Each row is a price, a byte length, and that many ASCII bytes.</summary>
+    public static bool BuyList(byte[] p, int o, int len, out uint serial, List<uint> prices, List<string> names = null) {
         serial = 0;
         prices?.Clear();
+        names?.Clear();
+        BuyNames.Clear();
         if (len < 8 || o + 8 > p.Length) return false;
         serial = ReadU32(p, o + 3);
         if (serial == 0) return false;
@@ -1499,9 +1506,13 @@ public static class UOGamePackets {
             i += 4;
             if (i >= end) break;
             var nameLen = p[i++];
+            var shortName = i + nameLen > end;
+            var name = shortName ? "" : ReadAscii(p, i, nameLen);
+            if (!shortName) i += nameLen;
             prices?.Add(price);
-            if (i + nameLen > end) break;
-            i += nameLen;
+            names?.Add(name);
+            BuyNames.Add(name);
+            if (shortName) break;
         }
         return true;
     }

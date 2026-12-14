@@ -93,6 +93,8 @@ public static class UOLoginNet {
     static readonly Dictionary<uint, UOEquipState> _equip = new();
     static readonly Dictionary<uint, UOContainedState> _contents = new();
     static readonly Dictionary<uint, UOStatusState> _status = new();
+    // None 0, Pending 1, Received 2. Cleared with the rest of the login.
+    static readonly Dictionary<uint, byte> _hitsRequest = new();
     static readonly Dictionary<uint, string> _names = new();
     static readonly Dictionary<uint, Anim> _anims = new();
     static readonly Dictionary<uint, (int until, bool run)> _moves = new();
@@ -100,6 +102,8 @@ public static class UOLoginNet {
     static bool _stepRun;
     static readonly List<UOSpeechState> _speech = new();
     static readonly Queue<UOSpeechState> _speechEvents = new();
+    static readonly Queue<(byte season, byte music)> _seasonEvents = new();
+    static readonly Queue<UOBoatMove> _boatSteps = new();
     static readonly Queue<string> _says = new();
     static readonly Queue<uint> _uses = new();
     static readonly Queue<(uint serial, string title, byte flags)> _paperdolls = new();
@@ -174,7 +178,8 @@ public static class UOLoginNet {
     static ulong _promptId;
     static ushort _sound;
     static bool _deathMusic;
-    static int _nextPing, _targetedAt;
+    static int _nextPing, _targetedAt, _pingSent;
+    static uint _pingMs;
     static readonly string[] DenyText = {
         "You can not pick that up.",
         "That is too far away.",
@@ -229,6 +234,7 @@ public static class UOLoginNet {
             _equip.Clear();
             _contents.Clear();
             _status.Clear();
+            _hitsRequest.Clear();
             _names.Clear();
             _speech.Clear();
             _says.Clear();
@@ -250,6 +256,9 @@ public static class UOLoginNet {
             _songs.Clear();
             _swings.Clear();
             _speechEvents.Clear();
+            _seasonEvents.Clear();
+            _boatSteps.Clear();
+            SmoothBoat = false;
             _spellbooks.Clear();
             _vendors.Clear();
             _out.Clear();
@@ -261,7 +270,8 @@ public static class UOLoginNet {
             _sound = 0;
             _deathMusic = false;
             _chatSent = _loginComplete = false;
-            _nextPing = _targetedAt = 0;
+            _nextPing = _targetedAt = _pingSent = 0;
+            _pingMs = 0;
             _skills.Clear();
             _skillNames.Clear();
             _health.Clear();
@@ -599,6 +609,51 @@ public static class UOLoginNet {
                 return false;
             }
             line = _speechEvents.Dequeue();
+            return true;
+        }
+    }
+
+    /// <summary>ClassicUO UseSmoothBoatMovement. The 0xF6 handler reads this before it snaps the tile.</summary>
+    public static bool SmoothBoat;
+
+    /// <summary>One smooth 0xF6. False when the queue is empty. The handler enqueues only when SmoothBoat is set.</summary>
+    public static bool TakeBoatStep(out UOBoatMove boat) {
+        lock (Gate) {
+            if (_boatSteps.Count == 0) {
+                boat = default;
+                return false;
+            }
+            boat = _boatSteps.Dequeue();
+            return true;
+        }
+    }
+
+    /// <summary>ClassicUO writes the tile when a smooth boat step finishes. A missing record stays.</summary>
+    public static void PlaceBoatTile(uint serial, int x, int y, int z) {
+        lock (Gate) {
+            var changed = false;
+            if (_items.TryGetValue(serial, out var item)) {
+                _items[serial] = new UOItemState(serial, item.Graphic, x, y, z, item.Count, item.Direction, item.Hue);
+                changed = true;
+            }
+            if (_mobiles.TryGetValue(serial, out var mob)) {
+                _mobiles[serial] = new UOMobileState(serial, mob.Body, x, y, z, mob.Direction, mob.Notoriety, mob.Flags, mob.Hue);
+                if (serial == _player) { _px = x; _py = y; _pz = z; }
+                changed = true;
+            }
+            if (changed) _revision++;
+        }
+    }
+
+    /// <summary>0xBC. One season and music pair. False when the queue is empty.</summary>
+    public static bool TakeSeason(out byte season, out byte music) {
+        lock (Gate) {
+            if (_seasonEvents.Count == 0) {
+                season = 0;
+                music = 0;
+                return false;
+            }
+            (season, music) = _seasonEvents.Dequeue();
             return true;
         }
     }
@@ -946,6 +1001,9 @@ public static class UOLoginNet {
     public static byte WeatherTemp { get { lock (Gate) return _wtemp; } }
     public static uint LastAttack { get { lock (Gate) return _lastAttack; } }
 
+    /// <summary>Milliseconds from the last 0x73 send to its reply. 0 until that reply arrives.</summary>
+    public static uint Ping { get { lock (Gate) return _pingMs; } }
+
     /// <summary>True for a few hundred milliseconds after a target reply, so the double-click does not also send 0x06.</summary>
     public static bool TargetedJustNow => unchecked(Environment.TickCount - _targetedAt) < 500;
 
@@ -1047,6 +1105,7 @@ public static class UOLoginNet {
         lock (Gate) {
             _lastAttack = serial;
             _out.Enqueue(UOGamePackets.Attack(serial));
+            MarkHitsPending(serial);
             _out.Enqueue(UOGamePackets.StatusRequest(serial));
             _revision++;
         }
@@ -1706,6 +1765,7 @@ public static class UOLoginNet {
             }
             if (_versionText.Length > 0) _out.Enqueue(UOGamePackets.VersionPacket(_versionText));
             _out.Enqueue(UOGamePackets.Click(serial));
+            MarkHitsPending(serial);
             _out.Enqueue(UOGamePackets.StatusRequest(serial));
             _out.Enqueue(UOGamePackets.SkillsRequest(serial));
             if (version >= ClientVersion.CV_306E) _out.Enqueue(UOGamePackets.ClientType(version));
@@ -1733,6 +1793,7 @@ public static class UOLoginNet {
         var now = Environment.TickCount;
         if (unchecked(now - _nextPing) < 0) return;
         _nextPing = unchecked(now + 1000);
+        lock (Gate) _pingSent = now;
         var pkt = UOGamePackets.Ping(_pingIdx++);
         var mega = TakeMegaCliloc();
         crypt.EncryptGame(pkt);
@@ -1778,6 +1839,7 @@ public static class UOLoginNet {
         lock (Gate) {
             _season = season;
             _music = music;
+            _seasonEvents.Enqueue((season, music));
             _revision++;
         }
     }
@@ -2039,6 +2101,9 @@ public static class UOLoginNet {
                 NoteExtended(p, o, len);
                 return HandleResult.Continue;
             case 0x73:
+                lock (Gate) {
+                    if (_pingSent != 0) _pingMs = unchecked((uint)(Environment.TickCount - _pingSent));
+                }
                 return HandleResult.Continue;
             case 0x6C:
                 if (UOGamePackets.TargetCursor(p, o, len, out var tkind, out var tid, out var ttype))
@@ -2085,6 +2150,7 @@ public static class UOLoginNet {
                 if (UOGamePackets.Attacked(p, o, len, out var attacked))
                     lock (Gate) {
                         _lastAttack = attacked;
+                        MarkHitsPending(attacked);
                         _out.Enqueue(UOGamePackets.StatusRequest(attacked));
                         _revision++;
                     }
@@ -2291,32 +2357,35 @@ public static class UOLoginNet {
                 PacketHandlers.Incoming(p, o, len);
                 if (PacketHandlers.TakeBoatMoving(out var boat)) {
                     lock (Gate) {
-                        var changed = false;
-                        // ClassicUO returns when the boat item is missing, so nobody else moves. Z is the sbyte it assigns.
+                        // ClassicUO returns when the boat item is missing, so nobody else moves.
                         if (_items.TryGetValue(boat.Serial, out var multi)) {
-                            var facing = (byte)(boat.Facing & 7);
-                            var bz = (int)(sbyte)boat.Z;
-                            _items[boat.Serial] = new UOItemState(boat.Serial, multi.Graphic, boat.X, boat.Y, bz, multi.Count, multi.Direction, multi.Hue);
-                            changed = true;
-                            if (_mobiles.TryGetValue(boat.Serial, out var boatMob)) {
-                                _mobiles[boat.Serial] = new UOMobileState(boat.Serial, boatMob.Body, boat.X, boat.Y, bz, facing, boatMob.Notoriety, boatMob.Flags, boatMob.Hue);
-                                if (boat.Serial == _player) { _px = boat.X; _py = boat.Y; _pz = bz; _pdir = facing; }
+                            if (SmoothBoat) _boatSteps.Enqueue(boat);
+                            else {
+                                var changed = false;
+                                var facing = (byte)(boat.Facing & 7);
+                                var bz = (int)(sbyte)boat.Z;
+                                _items[boat.Serial] = new UOItemState(boat.Serial, multi.Graphic, boat.X, boat.Y, bz, multi.Count, multi.Direction, multi.Hue);
                                 changed = true;
-                            }
-                            foreach (var ent in boat.Entities) {
-                                var ez = (int)(sbyte)ent.Z;
-                                if (_mobiles.TryGetValue(ent.Serial, out var mob)) {
-                                    _mobiles[ent.Serial] = new UOMobileState(ent.Serial, mob.Body, ent.X, ent.Y, ez, facing, mob.Notoriety, mob.Flags, mob.Hue);
-                                    if (ent.Serial == _player) { _px = ent.X; _py = ent.Y; _pz = ez; _pdir = facing; }
+                                if (_mobiles.TryGetValue(boat.Serial, out var boatMob)) {
+                                    _mobiles[boat.Serial] = new UOMobileState(boat.Serial, boatMob.Body, boat.X, boat.Y, bz, facing, boatMob.Notoriety, boatMob.Flags, boatMob.Hue);
+                                    if (boat.Serial == _player) { _px = boat.X; _py = boat.Y; _pz = bz; _pdir = facing; }
                                     changed = true;
                                 }
-                                if (_items.TryGetValue(ent.Serial, out var item)) {
-                                    _items[ent.Serial] = new UOItemState(ent.Serial, item.Graphic, ent.X, ent.Y, ez, item.Count, item.Direction, item.Hue);
-                                    changed = true;
+                                foreach (var ent in boat.Entities) {
+                                    var ez = (int)(sbyte)ent.Z;
+                                    if (_mobiles.TryGetValue(ent.Serial, out var mob)) {
+                                        _mobiles[ent.Serial] = new UOMobileState(ent.Serial, mob.Body, ent.X, ent.Y, ez, facing, mob.Notoriety, mob.Flags, mob.Hue);
+                                        if (ent.Serial == _player) { _px = ent.X; _py = ent.Y; _pz = ez; _pdir = facing; }
+                                        changed = true;
+                                    }
+                                    if (_items.TryGetValue(ent.Serial, out var item)) {
+                                        _items[ent.Serial] = new UOItemState(ent.Serial, item.Graphic, ent.X, ent.Y, ez, item.Count, item.Direction, item.Hue);
+                                        changed = true;
+                                    }
                                 }
+                                if (changed) _revision++;
                             }
                         }
-                        if (changed) _revision++;
                     }
                 }
                 return HandleResult.Continue;
@@ -2707,7 +2776,10 @@ public static class UOLoginNet {
             else if (!added) hu = old.Hue;
             _mobiles[serial] = new UOMobileState(serial, body, x, y, z, (byte)(dir & 7), noto, fl, hu);
             if (moved) _moves[serial] = (unchecked(Environment.TickCount + ((dir & 0x80) != 0 ? 200 : 400)), (dir & 0x80) != 0);
-            if (added && serial > 0 && serial < 0x80000000) _out.Enqueue(UOGamePackets.StatusRequest(serial));
+            if (added && serial > 0 && serial < 0x80000000) {
+                MarkHitsPending(serial);
+                _out.Enqueue(UOGamePackets.StatusRequest(serial));
+            }
             _revision++;
         }
         if (equip != null) ReplaceEquip(serial, equip);
@@ -2771,9 +2843,21 @@ public static class UOLoginNet {
         }
     }
 
+    static void MarkHitsPending(uint serial) {
+        if (serial == 0) return;
+        if (!_hitsRequest.TryGetValue(serial, out var state) || state < 2)
+            _hitsRequest[serial] = 1;
+    }
+
+    static void MarkHitsReceived(uint serial) {
+        if (_hitsRequest.TryGetValue(serial, out var state) && state == 1)
+            _hitsRequest[serial] = 2;
+    }
+
     static void SetStatus(UOStatusState status) {
         lock (Gate) {
             _status[status.Serial] = status;
+            MarkHitsReceived(status.Serial);
             if (!string.IsNullOrEmpty(status.Name)) _names[status.Serial] = status.Name;
             _revision++;
         }
@@ -2789,6 +2873,7 @@ public static class UOLoginNet {
                 _ => s.WithHits(cur, max),
             };
             _status[serial] = s;
+            if (kind == 0) MarkHitsReceived(serial);
             _revision++;
         }
     }

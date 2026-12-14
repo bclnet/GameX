@@ -152,6 +152,7 @@ public sealed class BoatMovingManager {
                     deques.RemoveFromFront();
                     UpdateEntitiesInside(serial, true, sx, sy, sz, dir);
                     pose.LastStepTime = Time.Ticks;
+                    UOLoginNet.PlaceBoatTile(serial, sx, sy, sz);
                 }
                 else {
                     UpdateEntitiesInside(step.Serial, false, pose.X, pose.Y, pose.Z, step.MovingDir);
@@ -182,6 +183,7 @@ public sealed class BoatMovingManager {
                 ent.X = (ushort)(x - it.X);
                 ent.Y = (ushort)(y - it.Y);
                 ent.Z = (sbyte)(z - it.Z);
+                UOLoginNet.PlaceBoatTile(it.Serial, x - it.X, y - it.Y, z - it.Z);
                 ent.Ox = 0;
                 ent.Oy = 0;
                 ent.Oz = 0;

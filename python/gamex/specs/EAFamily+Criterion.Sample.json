@@ -67,6 +67,82 @@
         "type": "Unknown"
       },
       {
+        "path": "data/weapon.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/pedstats.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/surface.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/fistfite.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/default.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/gta_vc.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/animviewer.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/ped.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/pedgrp.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/carcols.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/timecyc.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/particle.cfg",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/train.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/train2.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/paths/flight.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/paths/flight2.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/paths/flight3.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/paths/spath0.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/object.dat",
+        "type": "Unknown"
+      },
+      {
         "path": "data/map.zon",
         "type": "Unknown"
       },

@@ -25,6 +25,10 @@ class TestStoreSteam(TestCase):
 class TestStoreUbisoft(TestCase):
     def test__init__(self): getPathByKey('Ubisoft:A')
 
+# TestStoreRockstar
+class TestStoreRockstar(TestCase):
+    def test__init__(self): getPathByKey('Rockstar:A')
+
 # TestStoreUnknown
 class TestStoreUnknown(TestCase):
     def test__init__(self): getPathByKey('Unknown:A')

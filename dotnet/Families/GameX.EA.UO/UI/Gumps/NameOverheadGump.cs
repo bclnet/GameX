@@ -11,7 +11,7 @@ namespace GameX.EA.UO;
 /// The plate is a solid pixel, not a gump graphic: ClassicUO uses AlphaBlendControl. BGRA1555 has no
 /// partial alpha, so the 0.7 fill is the same opaque dark pixel as InfoBarGump.
 /// A mobile hue is Notoriety.GetHue. An item hue is 0x0481. Text is clipped to 100 pixels.
-/// The hit bar is drawn when a status has HitsMax. Profile NameOverheadShowHpBar is not read.
+/// The hit bar is drawn when NameOverheadShowHpBar is on and a status has HitsMax.
 /// Animation height is not applied. The plate sits 36 pixels above the tile center.
 /// A right-click closes that serial until the handles turn off. 0xD6 is not requested.
 /// HealthBarGump already draws the hits line, so a drag does not open another bar.
@@ -195,10 +195,9 @@ public class NameOverheadGump : Gump {
         }
         _text = Fit(t, TextW);
         Width = PlateW;
-        // Profile path is not ported.
         _showHp = false;
         _hp = 0;
-        if (mobile && UOLoginNet.TryStatus(LocalSerial, out var st) && st.HitsMax > 0) {
+        if (mobile && UOSettings.GetBool("NameOverheadShowHpBar", true) && UOLoginNet.TryStatus(LocalSerial, out var st) && st.HitsMax > 0) {
             _showHp = true;
             _hp = st.Hits * 100 / st.HitsMax;
             if (_hp > 100) _hp = 100;

@@ -7,7 +7,7 @@ using System.Linq;
 using System.Numerics;
 using System.Reflection;
 
-namespace GameX.Xbox.Formats.Xna;
+namespace GameX.Microsoft.Formats.Xna;
 
 #region Type Manager
 
@@ -222,7 +222,7 @@ public class TypeManager {
     }
     public static TypeReader GetByType(string type) {
         type = Reflect.StripAssemblyVersion(type).Replace("Microsoft.Xna.Framework.", "").Replace("System.", "").Replace("+", ".");
-        type = type.Replace("GameX.Xbox.Formats.", "");
+        type = type.Replace("GameX.Microsoft.Formats.", "");
         if (ReadersByType.TryGetValue(type, out var reader)) return reader;
         var (genericName, args) = Reflect.SplitGenericTypeName(type);
         if (genericName != null && ReadersByType.TryGetValue(genericName, out reader) && reader is GenericReader generic) {

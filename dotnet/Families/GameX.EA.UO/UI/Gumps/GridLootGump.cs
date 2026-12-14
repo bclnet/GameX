@@ -49,12 +49,11 @@ public sealed class GridLootGump : Gump {
     bool _drag;
     int _dragX, _dragY;
 
-    // Profile path is not ported.
-    // 0 = none, 1 = only grid, 2 = both.
+    // 0 = none, 1 = only grid, 2 = both. OptionsGump writes GridLootType.
     public int GridLootType { get; set; }
 
-    public GridLootGump(World world, uint local) : base(world, local, 0) {
-        GridLootType = 0;
+    public GridLootGump(World world, uint local) : base(world, local, local) {
+        GridLootType = UOSettings.GetInt("GridLootType", 0);
         if (!FindCorpse(out _, out _)) {
             Dispose();
             return;

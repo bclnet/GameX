@@ -15,6 +15,22 @@ Binary_Gxt = _rw.Binary_Gxt
 Binary_Scm = _rw.Binary_Scm
 Binary_Handling = _rw.Binary_Handling
 Binary_Water = _rw.Binary_Water
+Binary_Weapon = _rw.Binary_Weapon
+Binary_PedStats = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary_pedstats").Binary_PedStats
+_surface = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary_surface")
+Binary_Surface = _surface.Binary_Surface
+Binary_Fist = _surface.Binary_Fist
+Binary_Load = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary_load").Binary_Load
+_ped = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary_ped")
+Binary_Ped = _ped.Binary_Ped
+Binary_PedGrp = _ped.Binary_PedGrp
+Binary_Carcols = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary_carcols").Binary_Carcols
+Binary_Timecyc = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary_timecyc").Binary_Timecyc
+Binary_Particle = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary_particle").Binary_Particle
+_train = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary_train")
+Binary_Train = _train.Binary_Train
+Binary_Path = _train.Binary_Path
+Binary_Object = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary_object").Binary_Object
 Binary_Zone = _rw.Binary_Zone
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
@@ -393,6 +409,19 @@ class CriterionArchive(BinaryArchive):
         name = source.path.replace('\\', '/').rsplit('/', 1)[-1].lower()
         if name == 'handling.cfg': return (0, Binary_Handling.factory)
         if name == 'water.dat': return (0, Binary_Water.factory)
+        if name == 'weapon.dat': return (0, Binary_Weapon.factory)
+        if name == 'pedstats.dat': return (0, Binary_PedStats.factory)
+        if name == 'surface.dat': return (0, Binary_Surface.factory)
+        if name == 'fistfite.dat': return (0, Binary_Fist.factory)
+        if name == 'default.dat' or name == 'gta_vc.dat' or name == 'animviewer.dat': return (0, Binary_Load.factory)
+        if name == 'ped.dat': return (0, Binary_Ped.factory)
+        if name == 'pedgrp.dat': return (0, Binary_PedGrp.factory)
+        if name == 'carcols.dat': return (0, Binary_Carcols.factory)
+        if name == 'timecyc.dat': return (0, Binary_Timecyc.factory)
+        if name == 'particle.cfg': return (0, Binary_Particle.factory)
+        if name == 'train.dat' or name == 'train2.dat': return (0, Binary_Train.factory)
+        if name == 'flight.dat' or name == 'flight2.dat' or name == 'flight3.dat' or name == 'spath0.dat': return (0, Binary_Path.factory)
+        if name == 'object.dat': return (0, Binary_Object.factory)
         match _pathExtension(source.path).lower():
             case '.txd': return (0, Binary_Txd.factory)
             case '.dff': return (0, Binary_Dff.factory)

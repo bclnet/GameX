@@ -48,7 +48,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.EA.Netcode", "Familie
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.EA.Mg", "Families\GameX.EA.Mg\GameX.EA.Mg.csproj", "{C3A91E57-8D24-4B6F-A1E0-5F8C2D9B7041}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.PlatinumGames", "Families\GameX.PlatinumGames\GameX.PlatinumGames.csproj", "{A61C0C1B-2748-4BC7-8677-230EB86D6876}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.Platinum", "Families\GameX.Platinum\GameX.Platinum.csproj", "{A61C0C1B-2748-4BC7-8677-230EB86D6876}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.Red", "Families\GameX.Red\GameX.Red.csproj", "{562D7A0E-76A3-49F6-8E64-2900CDEC2495}"
 EndProject
@@ -72,9 +72,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.GoldenArc", "Families
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.App.ExplorerM", "Apps\GameX.App.ExplorerM\GameX.App.ExplorerM.csproj", "{0EC68FDD-F2AF-4A41-A7AE-EB194E3DFC8D}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.ArcSystemWorks", "Families\GameX.ArcSystemWorks\GameX.ArcSystemWorks.csproj", "{1B3F5C8E-6E6C-476A-89EE-44E86FDA7D3A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.ArcSystem", "Families\GameX.ArcSystem\GameX.ArcSystem.csproj", "{1B3F5C8E-6E6C-476A-89EE-44E86FDA7D3A}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.Asobo", "Families\GameX.Asobo\GameX.Asobo.csproj", "{CB52716E-1588-419D-B1F9-C2A1BD4CEE2B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.Sagard", "Families\GameX.Sagard\GameX.Sagard.csproj", "{CB52716E-1588-419D-B1F9-C2A1BD4CEE2B}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "GameX.Falcom", "Families\GameX.Falcom\GameX.Falcom.csproj", "{E4EB97A8-F11D-4EDD-ADA8-08A146139800}"
 EndProject
@@ -197,7 +197,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameX._MODEL", "Families\Ga
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameX.App.Client", "Apps\GameX.App.Client\GameX.App.Client.csproj", "{7BF4B28F-77F2-4CD2-5B70-E7021AB5AC67}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameX.Xbox", "Families\GameX.Xbox\GameX.Xbox.csproj", "{0BEFE1BC-33D9-CCBA-0808-A240616A1307}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameX.Microsoft", "Families\GameX.Microsoft\GameX.Microsoft.csproj", "{0BEFE1BC-33D9-CCBA-0808-A240616A1307}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameX.Engine.Mg", "Engines\GameX.Engine.Mg\GameX.Engine.Mg.csproj", "{7148F3CB-2221-226B-A5B5-1ADE2056D69E}"
 EndProject

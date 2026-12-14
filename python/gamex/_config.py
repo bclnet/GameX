@@ -3,7 +3,6 @@ __title__ = "gamex"
 __version__ = "0.0.1"
 # __current__ = "Activision"
 # __current__ = "ArcSystem"
-# __current__ = "Asobo"
 # __current__ = "BandaiNamco"
 # __current__ = "Behaviour"
 # __current__ = "Bloober"
@@ -46,6 +45,7 @@ __version__ = "0.0.1"
 # __current__ = "Remedy"
 # __current__ = "Criterion"
 # __current__ = "Saber"
+# __current__ = "Sagard"
 # __current__ = "Sega"
 # __current__ = "Smilegate"
 # __current__ = "Snk"
@@ -60,7 +60,7 @@ __current__ = "TakeTwo"
 # __current__ = "Valve"
 # __current__ = "WayForward"
 # __current__ = "WB"
-# __current__ = "Xbox"
+# __current__ = "Microsoft"
 # __current__ = "ZeniMax"
 
 class GlobalOption:
@@ -121,13 +121,6 @@ match __current__:
             ForceOpen = True,
             ForcePath = "sample:*",
             Family = "ArcSystem",
-        )
-    case 'Asobo':
-        option = GlobalOption(
-            Engine = "GL",
-            ForceOpen = True,
-            ForcePath = "sample:*",
-            Family = "Asobo",
         )
     case 'BandaiNamco':
         option = GlobalOption(
@@ -935,6 +928,13 @@ match __current__:
             ForcePath = "sample:*",
             Family = "Saber",
         )
+    case 'Sagard':
+        option = GlobalOption(
+            Engine = "GL",
+            ForceOpen = True,
+            ForcePath = "sample:*",
+            Family = "Sagard",
+        )
     case 'Sega':
         option = GlobalOption(
             Engine = "GL",
@@ -1045,7 +1045,8 @@ match __current__:
             # Game = "TIJ", # The Italian Job [Rockstar]
             # Game = "SoE", # State of Emergency [Rockstar]
             # Game = "SR:W", # Smuggler's Run: Warzones [Rockstar]
-            Game = "GTA:VC", # Grand Theft Auto: Vice City [Rockstar]
+            # Game = "GTA:VC", # Grand Theft Auto: Vice City [Rockstar]
+            Game = "GTA:VCDE", # Grand Theft Auto: Vice City - The Definitive Edition [Rockstar]
             # Game = "MC2", # Midnight Club II [Rockstar]
             # Game = "MP2", # Max Payne 2: The Fall of Max Payne [Rockstar]
             # Game = "MH", # Manhunt [Rockstar]
@@ -1223,12 +1224,12 @@ match __current__:
             # Game = "FEAR2", # F.E.A.R. 2: Project Origin
             # Game = "FEAR3", # F.E.A.R. 3
         )
-    case 'Xbox':
+    case 'Microsoft':
         option = GlobalOption(
             Engine = "GL",
             ForceOpen = True,
             ForcePath = "sample:5",
-            Family = "Xbox",
+            Family = "Microsoft",
             # Game = "DungeonSiege", # Dungeon Siege
             # Game = "ImpossibleCreatures", # Impossible Creatures
             # Game = "Sudeki", # Sudeki
@@ -1406,4 +1407,4 @@ match __current__:
     case _:
         option = GlobalOption()
 
-familyIds = [ "Activision", "ArcSystem", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "Platinum", "Red", "Remedy", "Saber", "Sega", "Smilegate", "Snk", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax" ]
+familyIds = [ "Activision", "ArcSystem", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Microsoft", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "Platinum", "Red", "Remedy", "Saber", "Sagard", "Sega", "Smilegate", "Snk", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "ZeniMax" ]

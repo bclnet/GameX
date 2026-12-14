@@ -1,0 +1,16 @@
+﻿{
+  "id": "Sagard",
+  "name": "Sagard",
+  "studio": "Sagard",
+  "description": "Sagard. Asobo Studio is Sagard+Asobo. The project is GameX.Sagard. The archive class stays AsoboArchive.",
+  "history": [
+    { "date": "2021", "event": "Sagard NewGen takes a minority stake in Asobo Studio, just over 30 percent. The parent is accepted. The games stay Sagard+Asobo" }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Asobo_Studio",
+  "samples": [
+    "SagardFamily+Asobo.Sample.json"
+  ],
+  "specs": [
+    "SagardFamily+Asobo.json"
+  ]
+}

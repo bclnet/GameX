@@ -1760,6 +1760,122 @@ class Binary_Water(IHaveMetaInfo):
 
 #endregion
 
+# weapon.dat is whitespace-separated text. A line whose first character is # is a comment. ENDWEAPONDATA stops the file.
+# A row is a name, a fire type, twelve numbers, an animation, nine numbers, a hex flag, and a slot.
+
+#region Binary_Weapon
+
+class Binary_Weapon(IHaveMetaInfo):
+    class Weapon:
+        def __init__(self):
+            self.name = ''
+            self.fireType = ''
+            self.anim = ''
+            self.range = 0.0
+            self.speed = 0.0
+            self.radius = 0.0
+            self.lifeSpan = 0.0
+            self.spread = 0.0
+            self.firingRate = 0
+            self.reload = 0
+            self.ammo = 0
+            self.damage = 0
+            self.fireOffset = (0.0, 0.0, 0.0)
+            self.animLoopStart = 0
+            self.animLoopEnd = 0
+            self.animFire = 0
+            self.anim2LoopStart = 0
+            self.anim2LoopEnd = 0
+            self.anim2Fire = 0
+            self.breakout = 0
+            self.modelId = 0
+            self.model2Id = 0
+            self.flags = 0
+            self.slot = 0
+
+    def __init__(self):
+        self.weapons = []
+
+    @staticmethod
+    async def factory(r: BinaryReader, f: FileSource, s: Archive):
+        n = r.length - r.tell()
+        data = bytes(r.readBytes(n))
+        if len(data) != n: raise Exception('Binary_Weapon: truncated')
+        return Binary_Weapon.read(data)
+
+    @staticmethod
+    def read(data: bytes) -> 'Binary_Weapon':
+        if data is None: raise Exception('Binary_Weapon: truncated')
+        weapon = Binary_Weapon()
+        ended = False
+        for raw in data.decode('latin1').split('\n'):
+            line = raw[:-1] if raw.endswith('\r') else raw
+            if len(line) == 0 or line[0] == '#': continue
+            word = line.strip()
+            if len(word) == 0: continue
+            if word.lower() == 'endweapondata':
+                ended = True
+                break
+            tokens = [part for part in word.replace('\t', ' ').split(' ') if part]
+            if len(tokens) != 26: raise Exception('Binary_Weapon: line')
+            weapon.weapons.append(Binary_Weapon.weaponOf(tokens))
+        if not ended: raise Exception('Binary_Weapon: truncated')
+        return weapon
+
+    def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]:
+        items = [MetaInfo(f'Weapons: {len(self.weapons)}')]
+        if len(self.weapons) != 0:
+            items.append(MetaInfo(f'Weapon: {self.weapons[0].name}'))
+            items.append(MetaInfo(f'Fire: {self.weapons[0].fireType}'))
+            items.append(MetaInfo(f'Slot: {self.weapons[0].slot}'))
+        return [MetaInfo('Weapons', items=items)]
+
+    @staticmethod
+    def weaponOf(p: list) -> Weapon:
+        w = Binary_Weapon.Weapon()
+        w.name = p[0]
+        w.fireType = p[1]
+        w.range = Binary_Weapon.num(p[2])
+        w.firingRate = Binary_Weapon.whole(p[3])
+        w.reload = Binary_Weapon.whole(p[4])
+        w.ammo = Binary_Weapon.whole(p[5])
+        w.damage = Binary_Weapon.whole(p[6])
+        w.speed = Binary_Weapon.num(p[7])
+        w.radius = Binary_Weapon.num(p[8])
+        w.lifeSpan = Binary_Weapon.num(p[9])
+        w.spread = Binary_Weapon.num(p[10])
+        w.fireOffset = (Binary_Weapon.num(p[11]), Binary_Weapon.num(p[12]), Binary_Weapon.num(p[13]))
+        w.anim = p[14]
+        w.animLoopStart = Binary_Weapon.whole(p[15])
+        w.animLoopEnd = Binary_Weapon.whole(p[16])
+        w.animFire = Binary_Weapon.whole(p[17])
+        w.anim2LoopStart = Binary_Weapon.whole(p[18])
+        w.anim2LoopEnd = Binary_Weapon.whole(p[19])
+        w.anim2Fire = Binary_Weapon.whole(p[20])
+        w.breakout = Binary_Weapon.whole(p[21])
+        w.modelId = Binary_Weapon.whole(p[22])
+        w.model2Id = Binary_Weapon.whole(p[23])
+        w.flags = Binary_Weapon.hex(p[24])
+        w.slot = Binary_Weapon.whole(p[25])
+        return w
+
+    @staticmethod
+    def num(s: str) -> float:
+        try: return float(s)
+        except ValueError: raise Exception('Binary_Weapon: line')
+
+    @staticmethod
+    def whole(s: str) -> int:
+        try: return int(s, 10)
+        except ValueError: raise Exception('Binary_Weapon: line')
+
+    @staticmethod
+    def hex(s: str) -> int:
+        try: return int(s, 16)
+        except ValueError: raise Exception('Binary_Weapon: line')
+
+#endregion
+
 # A .zon file is one zone section. A row is a name, a type, two corners, and a level. end closes it.
 
 #region Binary_Zone

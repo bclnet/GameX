@@ -1,0 +1,24 @@
+﻿{
+  "id": "Microsoft",
+  "name": "Microsoft",
+  "studio": "Microsoft",
+  "description": "Microsoft. Xbox Game Studios is Microsoft+Xbox. Mojang Studios is Microsoft+Mojang. The project is GameX.Microsoft. Readers live in Formats/Xbox+{Engine}.",
+  "history": [
+    { "date": "2014-11-06", "event": "Microsoft buys Mojang. The games stay Microsoft+Mojang" },
+    { "date": "2021-03-09", "event": "Microsoft completes the ZeniMax acquisition. The id stays ZeniMax" },
+    { "date": "2023-10-13", "event": "Microsoft completes the Activision acquisition. The id stays Activision" },
+    { "date": "2026-12-13", "event": "Xbox Game Studios is the child Microsoft+Xbox. The project is GameX.Microsoft" }
+  ],
+  "url": [
+    "https://en.wikipedia.org/wiki/Xbox_(division)",
+    "https://en.wikipedia.org/wiki/Xbox_Game_Studios"
+  ],
+  "samples": [
+    "MicrosoftFamily+Mojang.Sample.json",
+    "MicrosoftFamily+Xbox.Sample.json"
+  ],
+  "specs": [
+    "MicrosoftFamily+Mojang.json",
+    "MicrosoftFamily+Xbox.json"
+  ]
+}

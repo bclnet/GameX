@@ -2,10 +2,10 @@
 // PORT-STATUS: partial
 //
 // `Binary_UAsset` reads the package tag and the version word. A UE4 legacy
-// version (high bits `0xFFFFF000`) is the empty `Serialize4` result: game
-// `UE4_BASE`, that legacy value, and zero names, exports, and imports.
-// Any other package returns "UPackage isn't ported". `Binary_UBulk` is the
-// companion size. Rust `UPackage` stays todo.
+// version (high bits `0xFFFFF000`) calls `serialize4` and `loadNames4`: game
+// `UE4_BASE`, that legacy value, and the header's name, export, and import
+// counts. Any other package returns "UPackage isn't ported". `Binary_UBulk`
+// is the companion size. Rust `UPackage` stays todo.
 
 use std::io::{Error, ErrorKind};
 use std::sync::Arc;
@@ -22,7 +22,7 @@ fn text(file: Option<&Arc<FileSource>>, message: &str) -> MetaInfo {
     MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent { type_: "Text".into(), name, value: Tag::Str(message.into()), ..Default::default() })), vec![], false)
 }
 
-pub struct Binary_UAsset { message: String }
+pub struct Binary_UAsset { message: String, names: Vec<String> }
 
 impl Binary_UAsset {
     pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
@@ -38,8 +38,10 @@ impl Binary_UAsset {
             }
             if version & 0xFFFFF000 == 0xFFFFF000 {
                 let legacy = version as i32;
-                let message = format!("Unreal package\ngame: UE4_BASE\nlegacy: {legacy}\nnames: 0\nexports: 0\nimports: 0");
-                let info: Arc<dyn IHaveMetaInfo> = Arc::new(Binary_UAsset { message });
+                let summary = crate::formats::core::u_package4::serialize4(r)?;
+                let names = crate::formats::core::u_package4::loadNames4(r, &summary)?;
+                let message = format!("Unreal package\ngame: UE4_BASE\nlegacy: {legacy}\nnames: {}\nexports: {}\nimports: {}", summary.nameCount, summary.exportCount, summary.importCount);
+                let info: Arc<dyn IHaveMetaInfo> = Arc::new(Binary_UAsset { message, names });
                 return Ok(Tag::Info(info));
             }
             Err(Error::new(ErrorKind::Unsupported, "UPackage isn't ported"))

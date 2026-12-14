@@ -1,6 +1,5 @@
 ﻿//#define Activision
 //#define ArcSystem
-//#define Asobo
 //#define BandaiNamco
 //#define Behaviour
 //#define Bloober
@@ -43,6 +42,7 @@
 //#define Remedy
 //#define Criterion
 //#define Saber
+//#define Sagard
 //#define Sega
 //#define Smilegate
 //#define Snk
@@ -57,7 +57,7 @@
 //#define Valve
 //#define WayForward
 //#define WB
-//#define Xbox
+//#define Microsoft
 //#define ZeniMax
 
 namespace GameX;
@@ -122,13 +122,6 @@ public partial class FamilyManager {
         ForceOpen = true,
         ForcePath = "sample:*",
         Family = "ArcSystem",
-    };
-#elif Asobo
-    public static GlobalOption Option = new() {
-        Engine = "GL",
-        ForceOpen = true,
-        ForcePath = "sample:*",
-        Family = "Asobo",
     };
 #elif BandaiNamco
     public static GlobalOption Option = new() {
@@ -964,6 +957,13 @@ public partial class FamilyManager {
         ForcePath = "sample:*",
         Family = "Saber",
     };
+#elif Sagard
+    public static GlobalOption Option = new() {
+        Engine = "GL",
+        ForceOpen = true,
+        ForcePath = "sample:*",
+        Family = "Sagard",
+    };
 #elif Sega
     public static GlobalOption Option = new() {
         Engine = "GL",
@@ -1101,6 +1101,7 @@ public partial class FamilyManager {
         //Game = "LAN:VR", // L.A. Noire: The VR Case Files [Rockstar]
         //Game = "RDR2", // Red Dead Redemption 2 [Rockstar]
         //Game = "RDO", // Red Dead Online [Rockstar]
+        //Game = "GTA:VCDE", // Grand Theft Auto: Vice City - The Definitive Edition [Rockstar]
 
         // TakeTwo+VisualConcepts
 
@@ -1251,12 +1252,12 @@ public partial class FamilyManager {
         //Game = "FEAR2", // F.E.A.R. 2: Project Origin
         //Game = "FEAR3", // F.E.A.R. 3
     };
-#elif Xbox
+#elif Microsoft
     public static GlobalOption Option = new() {
         Engine = "GL",
         ForceOpen = true,
         ForcePath = "sample:5",
-        Family = "Xbox",
+        Family = "Microsoft",
         //Game = "DungeonSiege", // Dungeon Siege
         //Game = "ImpossibleCreatures", // Impossible Creatures
         //Game = "Sudeki", // Sudeki
@@ -1433,5 +1434,5 @@ public partial class FamilyManager {
 #else
     public static GlobalOption Option = new() { };
 #endif
-    static readonly string[] FamilyIds = ["Activision", "ArcSystem", "Asobo", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "Platinum", "Red", "Remedy", "Saber", "Sega", "Smilegate", "Snk", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "Xbox", "ZeniMax"];
+    static readonly string[] FamilyIds = ["Activision", "ArcSystem", "BandaiNamco", "Behaviour", "Bloober", "Bohemia", "Capcom", "Cig", "CoffeeStain", "Crytek", "Disney", "EA", "Embracer", "Epic", "Falcom", "Frictional", "Frontier", "Gamebase", "GoldenArc", "HoYoverse", "Indie", "Interplay", "IntiCreates", "IO", "Kadokawa", "KoeiTecmo", "Konami", "Krafton", "Larian", "Level5", "Marvelous", "Microsoft", "Nacon", "NCSoft", "NetEase", "Nexon", "Nintendo", "NipponIchi", "Paradox", "PearlAbyss", "Platinum", "Red", "Remedy", "Saber", "Sagard", "Sega", "Smilegate", "Snk", "Sony", "SquareEnix", "TakeTwo", "Team17", "Tencent", "Ubisoft", "Uncore", "Unity", "Valve", "WayForward", "WB", "ZeniMax"];
 }

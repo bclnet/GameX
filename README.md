@@ -527,7 +527,7 @@ The following are the current games:
 | [SoE](https://www.rockstargames.com/games/stateofemergency) | State of Emergency | - | - | -- -- -- | -- -- -- | -- -- --
 | [TIJ](https://www.rockstargames.com/games/italianjob) | The Italian Job | - | - | -- -- -- | -- -- -- | -- -- --
 | [SR:W](https://www.rockstargames.com/games/smugglersrunwarzones) | Smuggler's Run: Warzones | - | - | -- -- -- | -- -- -- | -- -- --
-| [GTA:VC](https://store.steampowered.com/app/1546990/Grand_Theft_Auto_Vice_City__The_Definitive_Edition/) | Grand Theft Auto: Vice City | - | - | -- -- -- | -- -- -- | -- -- --
+| [GTA:VC](https://www.rockstargames.com/games/vicecity) | Grand Theft Auto: Vice City | - | - | -- -- -- | -- -- -- | -- -- --
 | [MC2](https://store.steampowered.com/app/12160/Midnight_Club_2/) | Midnight Club II | - | - | -- -- -- | -- -- -- | -- -- --
 | [MP2](https://store.steampowered.com/app/12150/Max_Payne_2_The_Fall_of_Max_Payne/) | Max Payne 2: The Fall of Max Payne | - | - | -- -- -- | -- -- -- | -- -- --
 | [MH](https://store.steampowered.com/app/12130/Manhunt/) | Manhunt | - | - | -- -- -- | -- -- -- | -- -- --
@@ -554,6 +554,7 @@ The following are the current games:
 | [LAN:VR](https://store.steampowered.com/app/722230/LA_Noire_The_VR_Case_Files/) | L.A. Noire: The VR Case Files | - | - | -- -- -- | -- -- -- | -- -- --
 | [RDR2](https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/) | Red Dead Redemption 2 | - | - | -- -- -- | -- -- -- | -- -- --
 | [RDO](https://store.steampowered.com/app/1404210/Red_Dead_Online/) | Red Dead Online | - | - | -- -- -- | -- -- -- | -- -- --
+| [GTA:VCDE](https://store.steampowered.com/app/1546990/Grand_Theft_Auto_Vice_City__The_Definitive_Edition/) | Grand Theft Auto: Vice City - The Definitive Edition | - | - | -- -- -- | -- -- -- | -- -- --
 | **Ubisoft** | **Ubisoft**
 | **Unity** | **Unity**
 | [AmongUs](https://store.steampowered.com/app/945360) | Among Us | - | - | -- -- -- | -- -- -- | -- -- --

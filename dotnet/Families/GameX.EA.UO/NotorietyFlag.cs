@@ -2,7 +2,7 @@
 
 namespace GameX.EA.UO;
 
-/// <summary>ClassicUO NotorietyFlag. Hues are Profile.cs defaults. Profile overrides are not ported.</summary>
+/// <summary>ClassicUO NotorietyFlag. GetHue reads the OptionsGump hue keys from UOSettings, falling back to the Profile.cs defaults.</summary>
 public enum NotorietyFlag : byte {
     Unknown = 0x00,
     Innocent = 0x01,
@@ -17,13 +17,13 @@ public enum NotorietyFlag : byte {
 public static class Notoriety {
     public static ushort GetHue(NotorietyFlag flag) {
         switch (flag) {
-            case NotorietyFlag.Innocent: return 0x005A;
-            case NotorietyFlag.Ally: return 0x0044;
-            case NotorietyFlag.Criminal: return 0x03B2;
-            case NotorietyFlag.Gray: return 0x03B2;
-            case NotorietyFlag.Enemy: return 0x0031;
-            case NotorietyFlag.Murderer: return 0x0023;
-            case NotorietyFlag.Invulnerable: return 0x0034;
+            case NotorietyFlag.Innocent: return (ushort)UOSettings.GetInt("InnocentHue", 0x005A);
+            case NotorietyFlag.Ally: return (ushort)UOSettings.GetInt("FriendHue", 0x0044);
+            case NotorietyFlag.Criminal: return (ushort)UOSettings.GetInt("CriminalHue", 0x03B2);
+            case NotorietyFlag.Gray: return (ushort)UOSettings.GetInt("CanAttackHue", 0x03B2);
+            case NotorietyFlag.Enemy: return (ushort)UOSettings.GetInt("EnemyHue", 0x0031);
+            case NotorietyFlag.Murderer: return (ushort)UOSettings.GetInt("MurdererHue", 0x0023);
+            case NotorietyFlag.Invulnerable: return (ushort)UOSettings.GetInt("InvulnerableHue", 0x0034);
             default: return 0;
         }
     }

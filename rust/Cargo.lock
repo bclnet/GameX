@@ -1415,9 +1415,9 @@ dependencies = [
 name = "gamex-all"
 version = "0.1.0"
 dependencies = [
- "gamex-arcsystemworks",
+ "gamex-arcsystem",
  "gamex-arkane",
- "gamex-asobo",
+ "gamex-sagard",
  "gamex-bandainamco",
  "gamex-beamdog",
  "gamex-behaviour",
@@ -1468,7 +1468,7 @@ dependencies = [
  "gamex-origin",
  "gamex-paradox",
  "gamex-pearlabyss",
- "gamex-platinumgames",
+ "gamex-platinum",
  "gamex-red",
  "gamex-remedy",
  "gamex-resource",
@@ -1551,7 +1551,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "gamex-arcsystemworks"
+name = "gamex-arcsystem"
 version = "0.1.0"
 dependencies = [
  "gamex",
@@ -1566,7 +1566,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "gamex-asobo"
+name = "gamex-sagard"
 version = "0.1.0"
 dependencies = [
  "gamex",
@@ -2314,7 +2314,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "gamex-platinumgames"
+name = "gamex-platinum"
 version = "0.1.0"
 dependencies = [
  "gamex",

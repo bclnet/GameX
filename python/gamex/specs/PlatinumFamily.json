@@ -13,7 +13,7 @@
   ],
   "games": {
     "*": {
-      "archiveType": "GameX.PlatinumGames.PlatinumGamesArchive, GameX.PlatinumGames"
+      "archiveType": "GameX.Platinum.PlatinumArchive, GameX.Platinum"
     },
     "Madworld": {
       "name": "MadWorld",

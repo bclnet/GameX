@@ -15,22 +15,21 @@ public enum ANCHOR_TYPE {
 /// ClassicUO AnchorableGump. UIManager has no AnchorManager, so <see cref="Anchors"/> is the one list.
 /// A gump is anchorable only after SetAnchorId, and only when AnchorType is not none.
 /// UIManager.OnMouseDragging is empty, so a pressed CanMove gump applies Mouse.LDragOffset here.
-/// Profile path is not ported. HoldAltToMoveGumps is false. HoldDownKeyAltToCloseAnchored is true.
-/// CloseAllAnchoredGumpsInGroupWithRightClick is false. Mouse has no Alt state, so the lock is not shown
-/// and an anchored gump does not close or detach on right-click.
+/// HoldAltToMoveGumps, HoldDownKeyAltToCloseAnchored, and CloseAllAnchoredGumpsInGroupWithRightClick
+/// are read from UOSettings. Alt is GameController.Alt.
 /// </summary>
 public abstract class AnchorableGump : Gump {
     const ushort LockGraphic = 0x082C;
     const int PreviewFill = 0x57400005;
     const int PreviewFrame = 0x57400006;
 
-    // Profile path is not ported. Defaults match Profile.cs.
-    static readonly bool HoldAltToMoveGumps = false;
-    static readonly bool HoldDownKeyAltToCloseAnchored = true;
-    static readonly bool CloseAllAnchoredGumpsInGroupWithRightClick = false;
+    // Defaults are the previous hardcoded values.
+    static bool HoldAltToMoveGumps => UOSettings.GetBool("HoldAltToMoveGumps", false);
+    static bool HoldDownKeyAltToCloseAnchored => UOSettings.GetBool("HoldDownKeyAltToCloseAnchored", true);
+    static bool CloseAllAnchoredGumpsInGroupWithRightClick => UOSettings.GetBool("CloseAllAnchoredGumpsInGroupWithRightClick", false);
 
-    // ClassicUO Keyboard.Alt. Mouse has no key state.
-    static readonly bool Alt = false;
+    // ClassicUO Keyboard.Alt.
+    static bool Alt => GameController.Alt;
 
     // r = g = b = 192, opaque. BGRA1555 has no partial alpha, so the 0.5 silver preview is solid.
     static readonly byte[] SilverPx = { 0x18, 0xE3 };
@@ -95,7 +94,6 @@ public abstract class AnchorableGump : Gump {
             var nx = _grabX + off.X;
             var ny = _grabY + off.Y;
             if (nx != X || ny != Y) {
-                // Profile path is not ported.
                 if (Alt && !HoldAltToMoveGumps) Anchors.DetachControl(this);
                 else Anchors[this]?.UpdateLocation(this, nx - X, ny - Y);
                 X = nx;
@@ -129,7 +127,6 @@ public abstract class AnchorableGump : Gump {
     }
 
     public override void CloseWithRightClick() {
-        // Profile path is not ported.
         var group = Anchors[this];
         if (group == null || Alt || !HoldDownKeyAltToCloseAnchored) {
             if (group != null && CloseAllAnchoredGumpsInGroupWithRightClick)

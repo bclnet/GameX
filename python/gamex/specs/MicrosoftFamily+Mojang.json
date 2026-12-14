@@ -1,0 +1,75 @@
+﻿{
+  "id": "Microsoft+Mojang",
+  "name": "Mojang Studios",
+  "studio": "Mojang Studios",
+  "description": "Mojang Studios developed games. Minecraft edition rows stay on Microsoft+Xbox. Minecraft Dungeons, Minecraft Legends, and Minecraft Dungeons II are also on that publisher list, so these ids end in :Mojang. Minecraft Earth was cancelled and is not listed. No archive extension is set until a reader exists.",
+  "history": [
+    {
+      "date": "2009-05-17",
+      "event": "Markus Persson releases the first Minecraft alpha as Mojang Specifications"
+    },
+    {
+      "date": "2010-09-17",
+      "event": "Mojang AB is incorporated"
+    },
+    {
+      "date": "2014-11-06",
+      "event": "Microsoft completes the acquisition. The games stay Microsoft+Mojang"
+    },
+    {
+      "date": "2020-05-17",
+      "event": "Rebranded Mojang Studios"
+    }
+  ],
+  "url": "https://en.wikipedia.org/wiki/Mojang_Studios",
+  "samples": [
+    "MicrosoftFamily+Mojang.Sample.json"
+  ],
+  "games": {
+    "*": {
+      "archiveType": "GameX.Microsoft.MojangArchive, GameX.Microsoft"
+    },
+    "Minecraft": {
+      "name": "Minecraft",
+      "url": "https://en.wikipedia.org/wiki/Minecraft",
+      "dev": "Mojang Studios",
+      "date": "2011-11-18"
+    },
+    "CallersBane": {
+      "name": "Caller's Bane",
+      "url": "https://en.wikipedia.org/wiki/Caller's_Bane",
+      "dev": "Mojang Studios",
+      "date": "2014-01-01"
+    },
+    "CrownAndCouncil": {
+      "name": "Crown and Council",
+      "url": "https://en.wikipedia.org/wiki/Crown_and_Council",
+      "dev": "Mojang Studios",
+      "date": "2016-01-01"
+    },
+    "MinecraftDungeons:Mojang": {
+      "name": "Minecraft Dungeons",
+      "url": "https://en.wikipedia.org/wiki/Minecraft_Dungeons",
+      "dev": "Mojang Studios; Double Eleven",
+      "date": "2020-01-01"
+    },
+    "MinecraftLegends:Mojang": {
+      "name": "Minecraft Legends",
+      "url": "https://en.wikipedia.org/wiki/Minecraft_Legends",
+      "dev": "Mojang Studios; Blackbird Interactive",
+      "date": "2023-01-01"
+    },
+    "MinecraftDungeonsII:Mojang": {
+      "name": "Minecraft Dungeons II",
+      "url": "https://en.wikipedia.org/wiki/Minecraft_Dungeons_II",
+      "dev": "Mojang Studios; Double Eleven",
+      "date": "2026-09-01"
+    },
+    "MinecraftBlast": {
+      "name": "Minecraft Blast",
+      "url": "https://en.wikipedia.org/wiki/Minecraft_Blast",
+      "dev": "Mojang Studios; King",
+      "date": ""
+    }
+  }
+}

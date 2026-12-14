@@ -30,6 +30,7 @@ public static class Store {
         //Console.WriteLine($"Local:{Store_Local.Paths}");
         //Console.WriteLine($"Steam:{Store_Steam.Paths}");
         //Console.WriteLine($"Ubisoft:{Store_Ubisoft.Paths}");
+        //Console.WriteLine($"Rockstar:{Store_Rockstar.Paths}");
         //Console.WriteLine($"WinReg:{Store_WinReg.GetPathByKey("GOG.com/Games/1207658680", default)}");
         var p = key.Split(':', 2);
         string k = p[0], v = p.Length > 1 ? p[1] : default;
@@ -39,6 +40,7 @@ public static class Store {
             "Blizzard" => Store_Blizzard.Paths.TryGetValue(v, out var z) ? z : null,
             "Epic" => Store_Epic.Paths.TryGetValue(v, out var z) ? z : null,
             "Ubisoft" => Store_Ubisoft.Paths.TryGetValue(v, out var z) ? z : null,
+            "Rockstar" => Store_Rockstar.Paths.TryGetValue(v, out var z) ? z : null,
             "Abandon" => Store_Abandon.Paths.TryGetValue($"{family}/{v}", out var z) ? z : null,
             "Archive" => Store_Archive.Paths.TryGetValue($"{family}/{v}", out var z) ? z : null,
             "WinReg" => Store_WinReg.GetPathByKey(v, elem),
@@ -389,6 +391,41 @@ static class Store_Steam {
                 // add appPath if exists
                 var appPath = Path.Join(path, "steamapps", Path.Join("common", appManifest.Get["AppState"].Value["installdir"]));
                 if (Directory.Exists(appPath)) paths.Add(appId, appPath);
+            }
+        }
+    }
+}
+
+#endregion
+
+#region Store_Rockstar
+
+/// <summary>
+/// Store_Rockstar
+/// </summary>
+static class Store_Rockstar {
+    public static readonly Dictionary<string, string> Paths = [];
+    static readonly string[] InstallValues = ["InstallFolder", "InstallFolderSteam", "InstallFolderEpic"];
+    static Store_Rockstar() {
+        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) return;
+        var paths = Paths;
+        foreach (var view in new[] { RegistryView.Registry32, RegistryView.Registry64 }) {
+            using var root = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view);
+            using var games = root.OpenSubKey(@"SOFTWARE\Rockstar Games");
+            if (games == null) continue;
+            foreach (var name in games.GetSubKeyNames()) {
+                if (paths.ContainsKey(name)) continue;
+                using var key = games.OpenSubKey(name);
+                if (key == null) continue;
+                string appPath = null;
+                foreach (var valueName in InstallValues)
+                    if (key.GetValue(valueName) is string v && Directory.Exists(v)) { appPath = v; break; }
+                if (appPath == null)
+                    foreach (var valueName in key.GetValueNames()) {
+                        if (!valueName.StartsWith("InstallFolder") || Array.IndexOf(InstallValues, valueName) >= 0) continue;
+                        if (key.GetValue(valueName) is string v && Directory.Exists(v)) { appPath = v; break; }
+                    }
+                if (appPath != null) paths.Add(name, appPath);
             }
         }
     }

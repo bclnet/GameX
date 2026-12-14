@@ -1,5 +1,5 @@
 // PORT-SOURCE: Core/GameX/Store.cs
-// PORT-SHA: 1e064917bedaf2cd
+// PORT-SHA: 3152b55de67b4e39
 // PORT-STATUS: done
 //
 // PARTIAL PORT: `Store_Blizzard` finds Battle.net's `product.db` but can't read
@@ -62,6 +62,7 @@ impl Store {
         //eprintln!("Local:{:?}", Store_Local::Paths());
         //eprintln!("Steam:{:?}", Store_Steam::Paths());
         //eprintln!("Ubisoft:{:?}", Store_Ubisoft::Paths());
+        //eprintln!("Rockstar:{:?}", Store_Rockstar::Paths());
         //eprintln!("WinReg:{:?}", Store_WinReg::getPathByKey(Some("GOG.com/Games/1207658680"), &Value::Null));
         let (k, v) = match key.split_once(':') { Some((k, v)) => (k, Some(v)), None => (key, None) };
         match k {
@@ -70,6 +71,7 @@ impl Store {
             "Blizzard" => tryGetValue(Store_Blizzard::Paths()?, v),
             "Epic" => tryGetValue(Store_Epic::Paths()?, v),
             "Ubisoft" => tryGetValue(Store_Ubisoft::Paths()?, v),
+            "Rockstar" => tryGetValue(Store_Rockstar::Paths()?, v),
             "Abandon" => tryGetValue(Store_Abandon::Paths()?, Some(&format!("{family}/{}", v.unwrap_or_default()))),
             "Archive" => tryGetValue(Store_Archive::Paths()?, Some(&format!("{family}/{}", v.unwrap_or_default()))),
             "WinReg" => Store_WinReg::getPathByKey(v, elem),
@@ -409,6 +411,52 @@ pub mod Store_Steam {
                 // add appPath if exists
                 let appPath = pathJoin(&[path, "steamapps", &pathJoin(&["common", value(get(&appManifest, "AppState")?, "installdir")?])]);
                 if Path::new(&appPath).is_dir() { add(&mut paths, appId.clone(), appPath)?; }
+            }
+        }
+        Ok(paths)
+    }
+}
+
+// #endregion
+
+// #region Store_Rockstar
+
+/// Store_Rockstar
+pub mod Store_Rockstar {
+    use super::*;
+
+    static _Paths: Paths = LazyLock::new(|| init().map_err(|e| e.to_string()));
+    pub fn Paths() -> io::Result<&'static HashMap<String, String>> { paths(&_Paths) }
+    fn init() -> io::Result<HashMap<String, String>> {
+        let mut paths = HashMap::new();
+        if PlatformOS != OS::Windows { return Ok(paths) }
+        #[cfg(windows)]
+        {
+            use winreg::{enums::*, RegKey};
+            let hk = RegKey::predef(HKEY_LOCAL_MACHINE);
+            let names = ["InstallFolder", "InstallFolderSteam", "InstallFolderEpic"];
+            for flags in [KEY_READ | KEY_WOW64_32KEY, KEY_READ | KEY_WOW64_64KEY] {
+                let Ok(games) = hk.open_subkey_with_flags(r"SOFTWARE\Rockstar Games", flags) else { continue };
+                for name in games.enum_keys().filter_map(|k| k.ok()) {
+                    if paths.contains_key(&name) { continue; }
+                    let Ok(key) = games.open_subkey_with_flags(&name, flags) else { continue };
+                    let mut appPath = None;
+                    for valueName in names {
+                        if let Ok(v) = key.get_value::<String, _>(valueName) {
+                            if !v.is_empty() && Path::new(&v).is_dir() { appPath = Some(v); break; }
+                        }
+                    }
+                    if appPath.is_none() {
+                        for value in key.enum_values().filter_map(|v| v.ok()) {
+                            let valueName = value.0;
+                            if !valueName.starts_with("InstallFolder") || names.contains(&valueName.as_str()) { continue; }
+                            if let Ok(v) = key.get_value::<String, _>(&valueName) {
+                                if !v.is_empty() && Path::new(&v).is_dir() { appPath = Some(v); break; }
+                            }
+                        }
+                    }
+                    if let Some(appPath) = appPath { add(&mut paths, name, appPath)?; }
+                }
             }
         }
         Ok(paths)

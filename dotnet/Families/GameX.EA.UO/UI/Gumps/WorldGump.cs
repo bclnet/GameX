@@ -8,6 +8,7 @@ using OpenX.Client;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Reflection;
 
 namespace GameX.EA.UO;
 
@@ -48,10 +49,15 @@ public class WorldGump : Gump {
     readonly TextBox _say;
     readonly List<Stamp> _stamps = [];
     readonly List<(ushort graphic, sbyte z)> _statics = [];
+    bool _playerDead;
     readonly List<UOEquipState> _worn = [];
     readonly List<MobileArt.Sprite> _art = [];
     readonly HashSet<uint> _held = [];
     readonly List<UOSpeechState> _lines = [];
+    readonly List<UOMobileState> _gridMobs = [];
+    readonly List<UOItemState> _gridItems = [];
+    readonly List<UOContainedState> _gridRows = [];
+    uint _gridLoot;
     readonly Dictionary<long, byte[]> _shadePx = [];
     readonly Dictionary<long, int> _shadeId = [];
     readonly Dictionary<int, byte[]> _dots = [];
@@ -115,6 +121,16 @@ public class WorldGump : Gump {
     }
 
     public override void Update() {
+        while (UOLoginNet.TakeSeason(out var season, out var music)) {
+            var seasonDead = UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
+            SeasonManager.ApplyPacket(season, music, seasonDead);
+            if (!seasonDead) PlaySeasonMusic(music);
+        }
+        var dead = UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
+        if (dead != _playerDead) {
+            _playerDead = dead;
+            SeasonManager.SetDead(dead);
+        }
         PopupMenuGump.Show(World);
         while (UOLoginNet.TakeNewAnim(out var serial, out var body, out var type, out var action, out var mode)) {
             var assets = UltimaOnline.Current?.Assets;
@@ -141,8 +157,27 @@ public class WorldGump : Gump {
             else open.Title = title;
         }
         while (UOLoginNet.TakeContainer(out var serial, out var gump)) {
-            if (UIManager.GetGump<ContainerGump>(serial) == null)
-                UIManager.Add(new ContainerGump(World, serial, gump));
+            var gridType = UOSettings.GetInt("GridLootType", 0);
+            var corpse = SocketCorpse(serial);
+            if (corpse && (gridType == 1 || gridType == 2)) _gridLoot = serial;
+            if ((gridType != 1 || !corpse) && UIManager.GetGump<ContainerGump>(serial) == null) {
+                World.ContainerManager.CalculateContainerPosition(serial, gump);
+                var opened = new ContainerGump(World, serial, gump) {
+                    X = World.ContainerManager.X,
+                    Y = World.ContainerManager.Y
+                };
+                var openSound = World.ContainerManager.Get(gump).OpenSound;
+                if (openSound != 0) GameController.PlaySound(openSound);
+                UIManager.Add(opened);
+            }
+        }
+        if (_gridLoot != 0 && UOSettings.GetInt("GridLootType", 0) > 0 && GridHasRows(_gridLoot)) {
+            var loot = _gridLoot;
+            _gridLoot = 0;
+            if (UIManager.GetGump<GridLootGump>(loot) == null) {
+                var gridGump = new GridLootGump(World, loot);
+                if (!gridGump.IsDisposed) UIManager.Add(gridGump);
+            }
         }
         while (UOLoginNet.TakeGump(out var ev)) {
             if (ev.Open) {
@@ -193,9 +228,23 @@ public class WorldGump : Gump {
     public override void Dispose() {
         var extra = new List<Gump>();
         foreach (var g in UIManager.Gumps)
-            if (g is PaperdollGump or ContainerGump or ServerGump or MenuGump or TextEntryGump or ShopGump or TradeGump or DyeGump) extra.Add(g);
+            if (g is PaperdollGump or ContainerGump or GridLootGump or ServerGump or MenuGump or TextEntryGump or ShopGump or TradeGump or DyeGump) extra.Add(g);
         foreach (var g in extra) g.Dispose();
         base.Dispose();
+    }
+
+    /// <summary>Graphic 0x2006 on the socket item. World.Items is the previous refresh.</summary>
+    bool SocketCorpse(uint serial) {
+        UOLoginNet.CopyActors(_gridMobs, _gridItems);
+        for (var i = 0; i < _gridItems.Count; i++)
+            if (_gridItems[i].Serial == serial && _gridItems[i].Graphic == 0x2006) return true;
+        return false;
+    }
+
+    /// <summary>GridLootGump.Rebuild disposes when the container has no rows, so the window waits for 0x3C.</summary>
+    bool GridHasRows(uint serial) {
+        UOLoginNet.CopyContents(serial, _gridRows);
+        return _gridRows.Count > 0;
     }
 
     /// <summary>ClassicUO Camera.Bounds center. The player tile is this point.</summary>
@@ -238,6 +287,7 @@ public class WorldGump : Gump {
         if (sink == null || assets == null) {
             MovingEffect.Draw(ox, oy);
             HealthBarGump.Draw(ox, oy);
+            World.HealthLines.Draw();
             return;
         }
         var px = UOLoginNet.PlayerX;
@@ -250,15 +300,16 @@ public class WorldGump : Gump {
                 var wx = px + dx;
                 var wy = py + dy;
                 if (!MapPatches.TryLand(wx, wy, out ushort tile, out sbyte tz) && !assets.TryLandTile(wx, wy, out tile, out tz)) continue;
-                if (!assets.TryArtPixels(tile, out var pix, out var w, out var h)) continue;
+                var land = SeasonManager.GetLandSeasonGraphic(SeasonManager.Season, tile);
+                if (!assets.TryArtPixels(land, out var pix, out var w, out var h)) continue;
                 var sx = cx + (dx - dy) * 22;
                 var sy = cy + (dx + dy) * 22 - (tz - pz) * 4;
-                _stamps.Add(new Stamp { Key = 0x10000 | tile, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, Px = pix, Ord = (dx + dy + 32) * 1000 + tz });
+                _stamps.Add(new Stamp { Key = 0x10000 | land, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, Px = pix, Ord = (dx + dy + 32) * 1000 + tz });
                 _statics.Clear();
                 if (!MapPatches.CopyStatics(wx, wy, _statics)) assets.CopyStatics(wx, wy, _statics);
                 HouseManager.CopyPieces(wx, wy, _statics);
                 foreach (var (graphic, z) in _statics) {
-                    var id = graphic + 0x4000;
+                    var id = SeasonManager.GetSeasonGraphic(SeasonManager.Season, graphic) + 0x4000;
                     if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah)) continue;
                     var ssy = cy + (dx + dy) * 22 - (z - pz) * 4;
                     _stamps.Add(new Stamp { Key = 0x20000 | id, X = ox + sx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, Px = ap, Ord = (dx + dy + 32) * 1000 + z + 1 });
@@ -299,6 +350,7 @@ public class WorldGump : Gump {
         }
         MovingEffect.Draw(ox, oy);
         HealthBarGump.Draw(ox, oy);
+        World.HealthLines.Draw();
         DrawWeather(sink, ox, oy, scale);
     }
 
@@ -928,6 +980,10 @@ public class WorldGump : Gump {
             else if (_wWind > 0 && last < 0) _wWind = 0;
             if (last != _wWind) windChanged = true;
         }
+        if (windChanged) {
+            if (_wType == 2) PlayWind();
+            else if (_wType == 1 || _wType == 3) PlayThunder();
+        }
         var speedOffset = passed / WeatherSim;
         for (var i = 0; i < _wNow; i++) {
             ref var e = ref _drops[i];
@@ -1020,6 +1076,10 @@ public class WorldGump : Gump {
                 if (show) { _wLit = true; _wCur = type; }
                 break;
         }
+        if (show) {
+            if (type == 2) PlayWind();
+            else if (type == 1 || type == 3) PlayThunder();
+        }
         _wWindAt = 0;
         while (_wNow < _wCount) {
             ref var e = ref _drops[_wNow++];
@@ -1027,6 +1087,20 @@ public class WorldGump : Gump {
             e.X = _rng.Next(0, ViewW + 1);
             e.Y = _rng.Next(0, ViewH + 1);
         }
+    }
+
+    /// <summary>ClassicUO Weather.PlayWind. 0x014, 0x015, or 0x016.</summary>
+    void PlayWind() => GameController.PlaySound(_rng.Next(3) switch { 0 => 0x014, 1 => 0x015, _ => 0x016 });
+
+    /// <summary>ClassicUO Weather.PlayThunder. 0x028 or 0x206.</summary>
+    void PlayThunder() => GameController.PlaySound(_rng.Next(2) == 0 ? 0x028 : 0x206);
+
+    /// <summary>ClassicUO ChangeSeason. The packet index plays when no song is current, or the login song is.</summary>
+    static void PlaySeasonMusic(byte music) {
+        var audio = typeof(GameController).GetField("Audio", BindingFlags.NonPublic | BindingFlags.Static)?.GetValue(null) as AudioManager;
+        if (audio == null) return;
+        var playing = audio.GetCurrentMusic();
+        if (playing < 0 || playing == audio.LoginMusicIndex) audio.PlayMusic(music);
     }
 
     static string DirName(byte d) => d switch {

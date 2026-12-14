@@ -1634,6 +1634,89 @@ public class Binary_Water : IHaveMetaInfo {
 
 #endregion
 
+// weapon.dat is whitespace-separated text. A line whose first character is # is a comment. ENDWEAPONDATA stops the file.
+// A row is a name, a fire type, twelve numbers, an animation, nine numbers, a hex flag, and a slot.
+
+#region Binary_Weapon
+
+/// <summary>
+/// Binary_Weapon
+/// </summary>
+public class Binary_Weapon : IHaveMetaInfo {
+    public Weapon[] Weapons = [];
+
+    public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
+        var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
+        var data = r.ReadBytes(n);
+        if (data.Length != n) throw new FormatException("Binary_Weapon: truncated");
+        return Task.FromResult<object>(Read(data));
+    }
+
+    public static Binary_Weapon Read(byte[] data) {
+        if (data == null) throw new FormatException("Binary_Weapon: truncated");
+        var weapons = new List<Weapon>();
+        var ended = false;
+        var chars = new char[data.Length];
+        for (var i = 0; i < data.Length; i++) chars[i] = (char)data[i];
+        foreach (var raw in new string(chars).Split('\n')) {
+            var line = raw.EndsWith('\r') ? raw[..^1] : raw;
+            if (line.Length == 0 || line[0] == '#') continue;
+            var word = line.Trim();
+            if (word.Length == 0) continue;
+            if (word.Equals("ENDWEAPONDATA", StringComparison.OrdinalIgnoreCase)) { ended = true; break; }
+            var tokens = word.Split([' ', '\t'], StringSplitOptions.RemoveEmptyEntries);
+            if (tokens.Length != 26) throw new FormatException("Binary_Weapon: line");
+            weapons.Add(WeaponOf(tokens));
+        }
+        if (!ended) throw new FormatException("Binary_Weapon: truncated");
+        return new Binary_Weapon { Weapons = weapons.ToArray() };
+    }
+
+    List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
+        var items = new List<MetaInfo> { new($"Weapons: {Weapons.Length}") };
+        if (Weapons.Length != 0) {
+            items.Add(new($"Weapon: {Weapons[0].Name}"));
+            items.Add(new($"Fire: {Weapons[0].FireType}"));
+            items.Add(new($"Slot: {Weapons[0].Slot.ToString(CultureInfo.InvariantCulture)}"));
+        }
+        return [new("Weapons", items: items)];
+    }
+
+    public sealed class Weapon {
+        public string Name = "", FireType = "", Anim = "";
+        public float Range, Speed, Radius, LifeSpan, Spread;
+        public int FiringRate, Reload, Ammo, Damage;
+        public Vector3 FireOffset;
+        public int AnimLoopStart, AnimLoopEnd, AnimFire, Anim2LoopStart, Anim2LoopEnd, Anim2Fire, Breakout, ModelId, Model2Id, Flags, Slot;
+    }
+
+    static Weapon WeaponOf(string[] p) => new() {
+        Name = p[0], FireType = p[1], Range = F(p[2]), FiringRate = I(p[3]), Reload = I(p[4]), Ammo = I(p[5]), Damage = I(p[6]),
+        Speed = F(p[7]), Radius = F(p[8]), LifeSpan = F(p[9]), Spread = F(p[10]), FireOffset = V(p[11], p[12], p[13]), Anim = p[14],
+        AnimLoopStart = I(p[15]), AnimLoopEnd = I(p[16]), AnimFire = I(p[17]), Anim2LoopStart = I(p[18]), Anim2LoopEnd = I(p[19]),
+        Anim2Fire = I(p[20]), Breakout = I(p[21]), ModelId = I(p[22]), Model2Id = I(p[23]), Flags = H(p[24]), Slot = I(p[25]),
+    };
+
+    static float F(string s) {
+        if (!float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out var v)) throw new FormatException("Binary_Weapon: line");
+        return v;
+    }
+
+    static int I(string s) {
+        if (!int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out var v)) throw new FormatException("Binary_Weapon: line");
+        return v;
+    }
+
+    static int H(string s) {
+        if (!int.TryParse(s, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out var v)) throw new FormatException("Binary_Weapon: line");
+        return v;
+    }
+
+    static Vector3 V(string a, string b, string c) => new(F(a), F(b), F(c));
+}
+
+#endregion
+
 // A .zon file is one zone section. A row is a name, a type, two corners, and a level. end closes it.
 
 #region Binary_Zone

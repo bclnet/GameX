@@ -42,6 +42,7 @@ public sealed class LoginScene : SceneBase {
     Direction _lastBoatDirection;
     readonly List<UOEquipState> _boatEquip = new();
     bool _hasGoal;
+    bool _useObjectHandles;
     bool _kUp, _kDown, _kLeft, _kRight, _kRun;
     byte? _pad;
     int _goalX, _goalY;
@@ -160,6 +161,7 @@ public sealed class LoginScene : SceneBase {
                     _world.CommandManager.UnRegisterAll();
                     _world.ChatManager.Clear();
                     _world.DelayedObjectClickManager.Clear();
+                    _world.ClearSession();
                     GameController.StopAudio();
                     UIManager.Clear();
                     UIManager.Add(new LoginBackground(_world));
@@ -191,16 +193,57 @@ public sealed class LoginScene : SceneBase {
             UOLoginNet.WalkFailHook = seq => _walker.NoteFailed();
             UOLoginNet.WalkResetHook = _walker.Reset;
             PacketWindows.Poll();
+            UOLoginNet.SmoothBoat = UOSettings.GetBool("UseSmoothBoatMovement", false);
+            while (UOLoginNet.TakeBoatStep(out var boat)) {
+                _world.BoatMovingManager.AddStep(boat.Serial, boat.Speed, (Direction)boat.Moving, (Direction)boat.Facing, boat.X, boat.Y, (sbyte)boat.Z);
+                var ents = boat.Entities;
+                if (ents == null) continue;
+                for (var i = 0; i < ents.Length; i++) {
+                    var ent = ents[i];
+                    _world.BoatMovingManager.PushItemToList(boat.Serial, ent.Serial, boat.X - ent.X, boat.Y - ent.Y, (sbyte)(boat.Z - ent.Z));
+                }
+            }
             _world.BoatMovingManager.Update();
             _world.Macros.Update();
             _world.DelayedObjectClickManager.Update();
+            bool ctrlShift = GameController.Ctrl && GameController.Shift;
+            bool use = _world.NameOverHeadManager.IsToggled || ctrlShift;
+            if (use != _useObjectHandles) {
+                _useObjectHandles = use;
+                if (use) {
+                    _world.NameOverHeadManager.Open();
+                    if (_world.NameOverHeadManager.IsToggled && !ctrlShift)
+                        _world.NameOverHeadManager.SetMenuVisible(false);
+                }
+                else _world.NameOverHeadManager.Close();
+            }
+            else if (use && _world.NameOverHeadManager.IsToggled)
+                _world.NameOverHeadManager.SetMenuVisible(ctrlShift);
+            NameOverheadGump.Sync(_world);
+            _walker.FastRotation = UOSettings.GetBool("FastRotation", false);
+            _walker.AlwaysRun = UOSettings.GetBool("AlwaysRun", false);
+            _walker.AlwaysRunUnlessHidden = UOSettings.GetBool("AlwaysRunUnlessHidden", false);
+            _walker.SpeedMode = (CharacterSpeedType)UOLoginNet.SpeedMode;
+            _walker.IsHidden = PlayerHidden();
+            _walker.IsDead = UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
+            while (PacketHandlers.TakeLoginDelay(out var delay)) {
+                LoginDelay = (delay.Low, delay.High);
+            }
+            while (PacketHandlers.TakeMultiPlacement(out var multi)) {
+                _world.TargetManager.SetTargetingMulti(multi.Target, multi.Multi, multi.XOff, multi.YOff, multi.ZOff, multi.Hue);
+            }
         }
         _world.Update();
         if (CurrentLoginStep == LoginSteps.InWorld && UOLoginNet.TakeLoginComplete()) {
             _useItems = new UseItemQueue(_world);
             if (UOLoginNet.PlayerSerial != 0) _useItems.Add(UOLoginNet.PlayerSerial);
         }
-        if (CurrentLoginStep == LoginSteps.InWorld) _useItems?.Update();
+        if (CurrentLoginStep == LoginSteps.InWorld) {
+            var hidden = PlayerHidden();
+            if (_useItems != null && World.CorpseOpenBlocked(hidden)) _useItems.ClearCorpses();
+            else _world.TryOpenCorpses(_useItems, hidden);
+            _useItems?.Update();
+        }
         if (CurrentLoginStep == LoginSteps.InWorld) {
             while (UOLoginNet.TakeSwing(out var attacker, out var defender)) {
                 if (attacker != UOLoginNet.PlayerSerial || UOLoginNet.LastAttack != defender || !UOLoginNet.InWarMode) continue;
@@ -237,6 +280,12 @@ public sealed class LoginScene : SceneBase {
         IssueWalk(dir);
     }
 
+    bool PlayerHidden() {
+        if (_world.Mobiles.TryGetValue(UOLoginNet.PlayerSerial, out var self) && self is Mobile me)
+            return (me.Flags & 0x80) != 0;
+        return false;
+    }
+
     void IssueWalk(byte dir) {
         _walker.X = (ushort)UOLoginNet.PlayerX;
         _walker.Y = (ushort)UOLoginNet.PlayerY;
@@ -244,6 +293,9 @@ public sealed class LoginScene : SceneBase {
         _walker.Direction = (Direction)(UOLoginNet.PlayerDirection & 7);
         _walker.ServerDirection = _walker.Direction;
         _walker.IsMounted = UOLoginNet.PlayerMounted();
+        _walker.IsHidden = PlayerHidden();
+        _walker.IsDead = UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
+        _walker.FastRotation = UOSettings.GetBool("FastRotation", false);
         _walker.Stamina = 100;
         _walker.Walk((Direction)(dir & 7), (dir & 0x80) != 0);
     }
@@ -308,6 +360,7 @@ public sealed class LoginScene : SceneBase {
             return;
         }
         if (Mouse.RButtonPressed) {
+            _world.StopFollowing();
             if (_rightWalk || _continueRun) {
                 _hasGoal = false;
                 _path.Stop();
@@ -322,9 +375,26 @@ public sealed class LoginScene : SceneBase {
             WalkFacing();
             return;
         }
-        if (!_hasGoal) return;
         var px = UOLoginNet.PlayerX;
         var py = UOLoginNet.PlayerY;
+        if (!_hasGoal && _world.Following && !Mouse.RButtonPressed && !_continueRun) {
+            if (!_world.Mobiles.TryGetValue(_world.FollowTarget, out var raw) || raw is not Mobile follow)
+                _world.StopFollowing();
+            else {
+                var dx = follow.X - px;
+                var dy = follow.Y - py;
+                if (dx < 0) dx = -dx;
+                if (dy < 0) dy = -dy;
+                var dist = dx > dy ? dx : dy;
+                if (dist > UOLoginNet.ViewRange) _world.StopFollowing();
+                else if (dist > 3) {
+                    _goalX = follow.X;
+                    _goalY = follow.Y;
+                    _hasGoal = _path.Build(follow.X, follow.Y, follow.Z);
+                }
+            }
+        }
+        if (!_hasGoal) return;
         if (_stuckX != _goalX || _stuckY != _goalY || _stuckPx != px || _stuckPy != py) {
             _stuckX = _goalX;
             _stuckY = _goalY;
@@ -426,10 +496,16 @@ public sealed class LoginScene : SceneBase {
                 if (WorldPick.TryActor(_world, x, y, out var picked)) {
                     _hasGoal = false;
                     _path.Stop();
-                    UOLoginNet.Send(OutgoingPackets.Send_ClickRequest(picked));
-                    UOLoginNet.RequestPopup(picked);
+                    if (GameController.Alt && picked != UOLoginNet.PlayerSerial && UOLoginNet.IsMobile(picked))
+                        _world.StartFollowing(picked);
+                    else {
+                        _world.StopFollowing();
+                        if (!_world.DelayedObjectClickManager.IsEnabled)
+                            _world.DelayedObjectClickManager.Set(picked, Mouse.Position.X, Mouse.Position.Y, Time.Ticks + Mouse.MOUSE_DELAY_DOUBLE_CLICK);
+                    }
                 }
                 else {
+                    _world.StopFollowing();
                     _goalX = wx;
                     _goalY = wy;
                     _hasGoal = _path.Build(wx, wy, wz);

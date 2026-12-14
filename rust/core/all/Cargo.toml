@@ -9,9 +9,8 @@ license.workspace = true
 workspace = true
 
 [dependencies]
-gamex-arcsystemworks = { path = "../../families/arcsystemworks" }
+gamex-arcsystem = { path = "../../families/arcsystem" }
 gamex-arkane = { path = "../../families/arkane" }
-gamex-asobo = { path = "../../families/asobo" }
 gamex-bandainamco = { path = "../../families/bandainamco" }
 gamex-beamdog = { path = "../../families/beamdog" }
 gamex-behaviour = { path = "../../families/behaviour" }
@@ -64,12 +63,13 @@ gamex-nipponichi = { path = "../../families/nipponichi" }
 gamex-origin = { path = "../../families/origin" }
 gamex-paradox = { path = "../../families/paradox" }
 gamex-pearlabyss = { path = "../../families/pearlabyss" }
-gamex-platinumgames = { path = "../../families/platinumgames" }
+gamex-platinum = { path = "../../families/platinum" }
 gamex-red = { path = "../../families/red" }
 gamex-remedy = { path = "../../families/remedy" }
 gamex-resource = { path = "../../core/resource" }
 gamex-rockstar = { path = "../../families/rockstar" }
 gamex-saber = { path = "../../families/saber" }
+gamex-sagard = { path = "../../families/sagard" }
 gamex-smilegate = { path = "../../families/smilegate" }
 gamex-snk = { path = "../../families/snk" }
 gamex-squareenix = { path = "../../families/squareenix" }
@@ -85,4 +85,4 @@ gamex-wayforward = { path = "../../families/wayforward" }
 gamex-wb = { path = "../../families/wb" }
 gamex-x2k = { path = "../../families/x2k" }
 gamex-x4a = { path = "../../families/x4a" }
-gamex-xbox = { path = "../../families/xbox" }
+gamex-microsoft = { path = "../../families/microsoft" }

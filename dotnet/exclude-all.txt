@@ -35,7 +35,7 @@ GameX.Valve.Engine.dll
 GameX.Volition.dll
 GameX.WB.dll
 GameX.X2K.dll
-#GameX.Xbox.dll
+#GameX.Microsoft.dll
 
 #GameX.dll
 GameX.All.dll

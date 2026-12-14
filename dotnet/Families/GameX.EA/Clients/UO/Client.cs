@@ -1,7 +1,7 @@
 ﻿using GameX;
 using GameX.EA.Formats;
 using GameX.EA.Formats.UO;
-using GameX.Xbox;
+using GameX.Microsoft;
 using OpenX.Client;
 using OpenX.Gfx;
 using System;
@@ -318,6 +318,13 @@ public class Assets(UOGame game) {
         tile = (ushort)((block[o] | (block[o + 1] << 8)) & 0x3FFF);
         z = (sbyte)block[o + 2];
         return true;
+    }
+
+    /// <summary>ClassicUO ItemData.IsDoor. The graphic is the item id.</summary>
+    public bool IsDoor(ushort graphic) {
+        var items = _tile?.ItemDatas;
+        if (items == null || graphic >= items.Length) return false;
+        return items[graphic].IsDoor;
     }
 
     byte[] LandBlock(int cx, int cy) {

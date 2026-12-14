@@ -16,8 +16,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Families\GameX.Activision\GameX.Activision.csproj" />
-    <ProjectReference Include="..\..\Families\GameX.ArcSystemWorks\GameX.ArcSystemWorks.csproj" />
-    <ProjectReference Include="..\..\Families\GameX.Asobo\GameX.Asobo.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.ArcSystem\GameX.ArcSystem.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Sagard\GameX.Sagard.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Bohemia\GameX.Bohemia.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Capcom\GameX.Capcom.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Cig\GameX.Cig.csproj" />
@@ -44,7 +44,7 @@
     <ProjectReference Include="..\..\Families\GameX.Nintendo\GameX.Nintendo.csproj" />
     <ProjectReference Include="..\..\Families\GameX.NipponIchi\GameX.NipponIchi.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Paradox\GameX.Paradox.csproj" />
-    <ProjectReference Include="..\..\Families\GameX.PlatinumGames\GameX.PlatinumGames.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Platinum\GameX.Platinum.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Red\GameX.Red.csproj" />
     <ProjectReference Include="..\..\Families\GameX.BandaiNamco\GameX.BandaiNamco.csproj" />
     <ProjectReference Include="..\..\Families\GameX.Behaviour\GameX.Behaviour.csproj" />
@@ -73,7 +73,7 @@
     <ProjectReference Include="..\..\Families\GameX.Valve\GameX.Valve.csproj" />
     <ProjectReference Include="..\..\Families\GameX.WayForward\GameX.WayForward.csproj" />
     <ProjectReference Include="..\..\Families\GameX.WB\GameX.WB.csproj" />
-    <ProjectReference Include="..\..\Families\GameX.Xbox\GameX.Xbox.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.Microsoft\GameX.Microsoft.csproj" />
     <ProjectReference Include="..\..\Families\GameX.ZeniMax\GameX.ZeniMax.csproj" />
     <ProjectReference Include="..\..\Families\GameX.ZeniMax.IDTech\GameX.ZeniMax.IDTech.csproj" />
     <ProjectReference Include="..\GameX.Resource\GameX.Resource.csproj" />

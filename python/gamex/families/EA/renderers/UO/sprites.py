@@ -1,5 +1,5 @@
 from gamex import Archive
-from gamex.families.Xbox.formats.binary import Binary_Xnb
+from gamex.families.Microsoft.formats.binary import Binary_Xnb
 
 # Fonts
 class Fonts:

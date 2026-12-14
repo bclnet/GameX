@@ -9,7 +9,7 @@ namespace GameX.EA.UO;
 /// ClassicUO MapGump. 0x90 or 0xF5 opens it. 0x56 updates it.
 /// Frame 0x1432, plot 0x1398, stop 0x1399, clear 0x139A, pin 0x139B, mark 0x139D.
 /// The map picture is MultiMaps. This client does not build that texture.
-/// Plot, stop, and clear change the local buttons. Send_MapMessage is not queued.
+/// Plot and stop queue Send_MapMessage action 6 with the plot state. Clear queues action 5 with pin 0. Both send x -24 and y -31.
 /// </summary>
 public sealed class MapGump : Gump {
     const byte ActionAdd = 1;
@@ -64,9 +64,11 @@ public sealed class MapGump : Gump {
         switch ((MapButton)buttonID) {
             case MapButton.PlotCourse:
             case MapButton.StopPlotting:
+                UOLoginNet.Send(OutgoingPackets.Send_MapMessage(LocalSerial, 6, (byte)_plotState, unchecked((ushort)-24), unchecked((ushort)-31)));
                 SetPlotState(_plotState == 0 ? 1 : 0);
                 break;
             case MapButton.ClearCourse:
+                UOLoginNet.Send(OutgoingPackets.Send_MapMessage(LocalSerial, 5, 0, unchecked((ushort)-24), unchecked((ushort)-31)));
                 ClearPins();
                 break;
         }

@@ -17,6 +17,12 @@ public static class GameController {
     /// <summary>SDL shift bits. LoginScene uses this same mask for the run bit.</summary>
     public static bool Shift { get; private set; }
 
+    /// <summary>SDL ctrl bits. LoginScene uses this same mask.</summary>
+    public static bool Ctrl { get; private set; }
+
+    /// <summary>SDL alt bits. LoginScene uses this for follow.</summary>
+    public static bool Alt { get; private set; }
+
     public static void Update(SceneBase scene) {
         if (scene != null && Audio == null) {
             Audio = new AudioManager();
@@ -65,17 +71,34 @@ public static class GameController {
         Audio?.StopSounds();
     }
 
+    /// <summary>WorldGump plays a sound by index. Zero and a missing player return.</summary>
+    public static void PlaySound(int index) {
+        if (index == 0 || Audio == null) return;
+        Audio.PlaySound(index);
+    }
+
     /// <summary>
     /// ClassicUO KEY_DOWN with no plugin. A handled key suppresses the text event that follows it.
     /// </summary>
     public static void KeyDown(SceneBase scene, int key, int mod) {
         Shift = (mod & 3) != 0;
+        Ctrl = (mod & 0x00C0) != 0;
+        Alt = (mod & 0x0300) != 0;
         if (scene == null || !scene.IsLoaded || scene.IsDestroyed) { _ignoreNextText = false; return; }
-        _ignoreNextText = scene.OnKeyDown(key, mod);
+        // ClassicUO GameSceneInputHandler. Arms the macro. Macros.Update runs the body.
+        Macro macro = null;
+        var macros = (scene as LoginScene)?.World?.Macros;
+        if (macros != null) {
+            macro = macros.FindMacro(key, Alt, Ctrl, Shift);
+            if (macro != null) macros.SetMacroToExecute(macro.Items as MacroObject);
+        }
+        _ignoreNextText = macro != null || scene.OnKeyDown(key, mod);
     }
 
     public static void KeyUp(SceneBase scene, int key, int mod) {
         Shift = (mod & 3) != 0;
+        Ctrl = (mod & 0x00C0) != 0;
+        Alt = (mod & 0x0300) != 0;
         if (scene == null || !scene.IsLoaded || scene.IsDestroyed) return;
         scene.OnKeyUp(key, mod);
     }
@@ -107,13 +130,13 @@ public static class GameController {
             lastClickTime = 0;
             bool res = scene.OnMouseDoubleClick((int)button, x, y) || UIManager.OnMouseDoubleClick((int)button, x, y);
             if (!res) {
-                if (!scene.OnMouseDown((int)button, x, y))
+                if (!ButtonMacro(scene, button) && !scene.OnMouseDown((int)button, x, y))
                     UIManager.OnMouseDown((int)button, x, y);
             }
             else lastClickTime = 0xFFFF_FFFF;
         }
         else {
-            if (!scene.OnMouseDown((int)button, x, y))
+            if (!ButtonMacro(scene, button) && !scene.OnMouseDown((int)button, x, y))
                 UIManager.OnMouseDown((int)button, x, y);
             lastClickTime = Mouse.CancelDoubleClick ? 0 : ticks;
         }
@@ -136,8 +159,33 @@ public static class GameController {
         while (wheel <= _scroll - 120) { _scroll -= 120; OneWheel(scene, false); }
     }
 
+    /// <summary>
+    /// ClassicUO OnExtraMouseDown. Middle, X1, and X2 already come through ButtonDown.
+    /// A macro for that button is this press. KeyDown keeps keyboard macros.
+    /// </summary>
+    static bool ButtonMacro(SceneBase scene, MouseButtonType button) {
+        if (button != MouseButtonType.Middle && button != MouseButtonType.XButton1 && button != MouseButtonType.XButton2) return false;
+        var macros = (scene as LoginScene)?.World?.Macros;
+        if (macros == null) return false;
+        var macro = macros.FindMacro(button, Alt, Ctrl, Shift);
+        if (macro != null && macro.Items is MacroObject mac) {
+            macros.SetMacroToExecute(mac);
+            return true;
+        }
+        return false;
+    }
+
     static void OneWheel(SceneBase scene, bool up) {
         Mouse.Update();
+        // ClassicUO OnMouseWheel. A wheel macro is this notch.
+        var macros = (scene as LoginScene)?.World?.Macros;
+        if (macros != null) {
+            var macro = macros.FindMacro(up, Alt, Ctrl, Shift);
+            if (macro != null && macro.Items is MacroObject mac) {
+                macros.SetMacroToExecute(mac);
+                return;
+            }
+        }
         if (!scene.OnMouseWheel(up)) UIManager.OnMouseWheel(up);
     }
 

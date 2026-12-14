@@ -9,7 +9,8 @@ namespace GameX.EA.UO;
 /// ClassicUO BulletinBoardGump. Command 0 is the board, 0x087A, name centered at 159, 36.
 /// Command 1 is a summary row, 0x1523, under the list at 127, 159. A row is 18 tall.
 /// Command 2 is the message. The hit at 15, 170 opens a new post.
-/// Post, remove, and the row request are not sent. Reply only opens the local composer.
+/// Remove sends 0x71 command 6 and closes. A row double-click sends command 3.
+/// Post is not sent: the message body is not stored. Reply only opens the local composer.
 /// The scroll on a message is 0x0820 at height 408. Author, Date, and Title use the ClassicUO words.
 /// </summary>
 public sealed class BulletinBoardGump : Gump {
@@ -133,6 +134,7 @@ public sealed class BulletinBoardGump : Gump {
         public BoardRow(uint serial, string text) {
             Serial = serial;
             CanMove = true;
+            AcceptMouseInput = true;
             Width = 230;
             Height = 18;
             WantUpdateSize = false;
@@ -142,6 +144,12 @@ public sealed class BulletinBoardGump : Gump {
         }
 
         public uint Serial { get; }
+
+        public override bool OnMouseDoubleClick(int x, int y) {
+            if (Parent is not BulletinBoardGump board) return false;
+            UOLoginNet.Send(OutgoingPackets.Send_BulletinBoardRequestMessage(board.LocalSerial, Serial));
+            return true;
+        }
     }
 }
 
@@ -208,7 +216,10 @@ public sealed class BulletinBoardItem : Gump {
         if (_subject == null) return;
         switch ((ItemButton)buttonID) {
             case ItemButton.Post:
+                break;
             case ItemButton.Remove:
+                UOLoginNet.Send(OutgoingPackets.Send_BulletinBoardRemoveMessage(BoardSerial, ServerSerial));
+                Dispose();
                 break;
             case ItemButton.Reply:
                 var name = UOLoginNet.NameOf(UOLoginNet.PlayerSerial);

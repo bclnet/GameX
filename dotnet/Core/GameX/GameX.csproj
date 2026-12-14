@@ -208,13 +208,17 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Avalanche.Sample.json" Link="Specs\WBFamily+Avalanche.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Montreal.json" Link="Specs\WBFamily+Montreal.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\WBFamily+Montreal.Sample.json" Link="Specs\WBFamily+Montreal.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\XboxFamily.json" Link="Specs\XboxFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\XboxFamily.Sample.json" Link="Specs\XboxFamily.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\MicrosoftFamily.json" Link="Specs\MicrosoftFamily.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\MicrosoftFamily+Xbox.json" Link="Specs\MicrosoftFamily+Xbox.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\MicrosoftFamily+Xbox.Sample.json" Link="Specs\MicrosoftFamily+Xbox.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\MicrosoftFamily+Mojang.json" Link="Specs\MicrosoftFamily+Mojang.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\MicrosoftFamily+Mojang.Sample.json" Link="Specs\MicrosoftFamily+Mojang.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily.json" Link="Specs\ActivisionFamily.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ArcSystemFamily.Sample.json" Link="Specs\ArcSystemFamily.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ArcSystemFamily.json" Link="Specs\ArcSystemFamily.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\AsoboFamily.Sample.json" Link="Specs\AsoboFamily.Sample.json" />
-    <EmbeddedResource Include="..\..\..\python\gamex\specs\AsoboFamily.json" Link="Specs\AsoboFamily.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\SagardFamily.json" Link="Specs\SagardFamily.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\SagardFamily+Asobo.json" Link="Specs\SagardFamily+Asobo.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\SagardFamily+Asobo.Sample.json" Link="Specs\SagardFamily+Asobo.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily+Treyarch.json" Link="Specs\ActivisionFamily+Treyarch.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily+Treyarch.Sample.json" Link="Specs\ActivisionFamily+Treyarch.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily+Sledgehammer.json" Link="Specs\ActivisionFamily+Sledgehammer.json" />
@@ -223,6 +227,8 @@
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily+Raven.Sample.json" Link="Specs\ActivisionFamily+Raven.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily+Beenox.json" Link="Specs\ActivisionFamily+Beenox.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily+Beenox.Sample.json" Link="Specs\ActivisionFamily+Beenox.Sample.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily+King.json" Link="Specs\ActivisionFamily+King.json" />
+    <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily+King.Sample.json" Link="Specs\ActivisionFamily+King.Sample.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily+IW.json" Link="Specs\ActivisionFamily+IW.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ActivisionFamily+Blizzard.json" Link="Specs\ActivisionFamily+Blizzard.json" />
     <EmbeddedResource Include="..\..\..\python\gamex\specs\ZeniMaxFamily.json" Link="Specs\ZeniMaxFamily.json" />

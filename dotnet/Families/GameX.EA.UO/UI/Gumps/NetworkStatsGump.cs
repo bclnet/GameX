@@ -1,12 +1,13 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using GameX.EA.Netcode.UO;
 using System;
 
 namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO NetworkStatsGump. The labels are ping, bytes in, and bytes out.
-/// Those counters are not public on UOLoginNet, so the numbers stay 0.
+/// Ping is UOLoginNet.Ping. Byte counters are not public, so in and out stay 0.
 /// Double-click swaps the one-line ping and the two-line form. The minimized flag is the two-line form,
 /// which is how ClassicUO named it. Hue follows the ping: 0x44, 0x34, 0x31, then 0x20.
 /// The position is remembered in this process. No profile file.
@@ -34,7 +35,7 @@ public sealed class NetworkStatsGump : Gump {
         AcceptKeyboardInput = false;
         LayerOrder = UILayer.Over;
         WantUpdateSize = false;
-        _ping = 0;
+        _ping = UOLoginNet.Ping;
         _deltaBytesReceived = 0;
         _deltaBytesSent = 0;
         X = _lastX <= 0 ? x : _lastX;
@@ -62,8 +63,7 @@ public sealed class NetworkStatsGump : Gump {
         Remember();
         if (_cache.Length > 0 && unchecked(Environment.TickCount - _timeToUpdate) < 0) return;
         _timeToUpdate = Environment.TickCount + 100;
-        // UOLoginNet does not expose ping or byte counters.
-        _ping = 0;
+        _ping = UOLoginNet.Ping;
         _deltaBytesReceived = 0;
         _deltaBytesSent = 0;
         Build();

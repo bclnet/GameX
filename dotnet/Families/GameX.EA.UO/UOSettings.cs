@@ -36,10 +36,32 @@ public static class UOSettings {
         return fallback;
     }
 
+    public static float GetFloat(string key, float fallback) {
+        var file = File;
+        if (file == null || key == null || !file.TryGetValue(key, out var v) || v == null) return fallback;
+        if (v is float f) return f;
+        if (v is double d) return (float)d;
+        if (v is int i) return i;
+        if (v is long n) return n;
+        return float.TryParse(v.ToString(), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var p) ? p : fallback;
+    }
+
     public static void Set(string key, object value) {
         var file = File;
         if (file == null || key == null || Locked.Contains(key)) return;
         file[key] = value;
+        file.Dirty = true;
+        file.Flush();
+    }
+
+    /// <summary>Writes every profile key, then flushes Options once. Login keys stay locked.</summary>
+    public static void SetMany((string key, object value)[] rows) {
+        var file = File;
+        if (file == null || rows == null) return;
+        foreach (var (key, value) in rows) {
+            if (key == null || Locked.Contains(key)) continue;
+            file[key] = value;
+        }
         file.Dirty = true;
         file.Flush();
     }

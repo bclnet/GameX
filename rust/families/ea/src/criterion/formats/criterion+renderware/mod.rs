@@ -1,2 +1,20 @@
 // mirrors dotnet folder `RenderWare` — see PORT_MAP.tsv
 pub mod binary;
+#[path = "binary_pedstats.rs"]
+pub mod binary_pedstats;
+#[path = "binary_surface.rs"]
+pub mod binary_surface;
+#[path = "binary_load.rs"]
+pub mod binary_load;
+#[path = "binary_ped.rs"]
+pub mod binary_ped;
+#[path = "binary_carcols.rs"]
+pub mod binary_carcols;
+#[path = "binary_timecyc.rs"]
+pub mod binary_timecyc;
+#[path = "binary_particle.rs"]
+pub mod binary_particle;
+#[path = "binary_train.rs"]
+pub mod binary_train;
+#[path = "binary_object.rs"]
+pub mod binary_object;

@@ -7,8 +7,8 @@ using System.Collections.Generic;
 namespace GameX.EA.UO;
 
 /// <summary>
-/// ClassicUO HealthLinesManager. SpriteBatch is not called. The last bar is
-/// BarX, BarY, BarWidth, BarHeight, and BarHue. Alpha is BarAlpha.
+/// ClassicUO HealthLinesManager. The bars are GumpArtDraw.Pic of 0x1068 and 0x1069.
+/// The last bar is BarX, BarY, BarWidth, BarHeight, BarHue, and BarAlpha.
 /// </summary>
 public sealed class HealthLinesManager {
     const int BAR_WIDTH = 34;
@@ -35,6 +35,21 @@ public sealed class HealthLinesManager {
     public HealthLinesManager(World world) { _world = world; }
 
     public bool IsEnabled => UOSettings.GetBool("ShowMobilesHP", false);
+
+    public void Draw() {
+        if (GumpArt.Sink == null) return;
+        UOLoginNet.CopyActors(_mobiles, _items);
+        for (var i = 0; i < _mobiles.Count; i++) {
+            var m = _mobiles[i];
+            var hits = 0;
+            var max = 0;
+            if (UOLoginNet.TryStatus(m.Serial, out var st)) {
+                hits = st.Hits;
+                max = st.HitsMax;
+            }
+            Draw(m.Serial, hits, max, m.Flags, (NotorietyFlag)m.Notoriety);
+        }
+    }
 
     public void Draw(uint serial, int hits, int maxHits, byte flags, NotorietyFlag notoriety) {
         var mode = UOSettings.GetInt("MobileHPType", 0);
@@ -83,7 +98,7 @@ public sealed class HealthLinesManager {
                 offsetY += ohHeight + 5;
             }
             if (!(p1X < 0 || p1X > camW - hitsTextW || p1Y < 0 || p1Y > camH))
-                Drawn(p1X, p1Y, hitsTextW, hitsTextH);
+                Drawn(0, p1X, p1Y, hitsTextW, hitsTextH);
             if (newTargSystem) offsetY += hitsTextH;
         }
         pX -= 5;
@@ -129,19 +144,19 @@ public sealed class HealthLinesManager {
             var targetX = x + BAR_WIDTH_HALF - hueW / 2f;
             var topTargetY = height + centerY + 8 + 22 + offsetY;
             GumpSize(topGump, out var topW, out var topH);
-            Drawn(targetX, y - topTargetY, topW, topH);
-            Drawn(targetX, y - topTargetY, hueW, hueH);
+            Drawn((ushort)topGump, targetX, y - topTargetY, topW, topH);
+            Drawn((ushort)gumpHue, targetX, y - topTargetY, hueW, hueH);
             y += 7 + topH / 2 - centerY;
             GumpSize(bottomGump, out var botW, out var botH);
-            Drawn(targetX, y - 1 - botH / 2f, botW, botH);
+            Drawn((ushort)bottomGump, targetX, y - 1 - botH / 2f, botW, botH);
         }
         GumpSize(BACKGROUND_GRAPHIC, out var bgW, out var bgH);
-        Remember(x, y, bgW * MULTIPLER, bgH * MULTIPLER, hue, alpha);
+        Paint(BACKGROUND_GRAPHIC, x, y, bgW * MULTIPLER, bgH * MULTIPLER, hue, alpha, false);
         if (hits != maxHits || maxHits == 0) {
             var offset = 2;
             if ((per >> 2) == 0) offset = per;
             GumpSize(HP_GRAPHIC, out _, out var hpH);
-            Remember(x + per * MULTIPLER - offset, y, (BAR_WIDTH - per) * MULTIPLER - offset / 2, hpH * MULTIPLER, 0x21, alpha);
+            Paint(HP_GRAPHIC, x + per * MULTIPLER - offset, y, (BAR_WIDTH - per) * MULTIPLER - offset / 2, hpH * MULTIPLER, 0x21, alpha, true);
         }
         hue = 90;
         if (per > 0) {
@@ -151,7 +166,7 @@ public sealed class HealthLinesManager {
             if (poisoned) hue = 63;
             else if ((flags & 0x08) != 0) hue = 53;
             GumpSize(HP_GRAPHIC, out _, out var fillH);
-            Remember(x, y, per * MULTIPLER, fillH * MULTIPLER, hue, alpha);
+            Paint(HP_GRAPHIC, x, y, per * MULTIPLER, fillH * MULTIPLER, hue, alpha, true);
         }
     }
 
@@ -208,6 +223,12 @@ public sealed class HealthLinesManager {
         }
     }
 
+    void Paint(ushort graphic, int x, int y, int w, int h, ushort hue, float alpha, bool tile) {
+        Remember(x, y, w, h, hue, alpha);
+        if (w <= 0 || h <= 0) return;
+        GumpArtDraw.Pic(graphic, x, y, w, h, tile, hue);
+    }
+
     void Remember(int x, int y, int w, int h, ushort hue, float alpha) {
         BarX = x;
         BarY = y;
@@ -230,5 +251,8 @@ public sealed class HealthLinesManager {
         if (graphic <= ushort.MaxValue) GumpMetrics.TrySize((ushort)graphic, out w, out h);
     }
 
-    static void Drawn(float x, float y, int w, int h) { }
+    static void Drawn(ushort graphic, float x, float y, int w, int h) {
+        if (graphic == 0 || w <= 0 || h <= 0) return;
+        GumpArtDraw.Pic(graphic, (int)x, (int)y, w, h, false, 0);
+    }
 }

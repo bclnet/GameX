@@ -37,6 +37,40 @@ public class CriterionArchive : BinaryArchive, ITransformAsset<IUnknownFileModel
             return (0, Binary_Handling.Factory);
         if (string.Equals(Path.GetFileName(source.Path), "water.dat", StringComparison.OrdinalIgnoreCase))
             return (0, Binary_Water.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "weapon.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Weapon.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "pedstats.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_PedStats.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "surface.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Surface.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "fistfite.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Fist.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "default.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Load.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "gta_vc.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Load.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "animviewer.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Load.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "ped.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Ped.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "pedgrp.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_PedGrp.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "carcols.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Carcols.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "timecyc.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Timecyc.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "particle.cfg", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Particle.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "train.dat", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(Path.GetFileName(source.Path), "train2.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Train.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "flight.dat", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(Path.GetFileName(source.Path), "flight2.dat", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(Path.GetFileName(source.Path), "flight3.dat", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(Path.GetFileName(source.Path), "spath0.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Path.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "object.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Object.Factory);
         return Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".txd" => (0, Binary_Txd.Factory),
             ".dff" => (0, Binary_Dff.Factory),

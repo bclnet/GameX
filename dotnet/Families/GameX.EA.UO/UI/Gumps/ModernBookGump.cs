@@ -10,7 +10,7 @@ namespace GameX.EA.UO;
 /// Cover 0x01FE, back 0x01FF, forward 0x0200. Title at 40, 60. The word is "by" at 40, 130. Author at 40, 160.
 /// Ten lines a page. Left x is 38, right x is 223, top margin is 26. Page numbers sit at y 220.
 /// A second open updates the title and the author and does not read the page count again.
-/// Page turns stay local. Send_BookPageDataRequest is not queued, so a page that never arrives stays blank.
+/// Opening on page 1 and each later page turn queue Send_BookPageDataRequest for the book serial and ClassicUO's two page numbers. An editable book does not request.
 /// </summary>
 public sealed class ModernBookGump : Gump {
     const int MaxLines = 10;
@@ -81,6 +81,7 @@ public sealed class ModernBookGump : Gump {
         _lines = new string[BookPageCount * MaxLines];
         BuildNumbers();
         ActivePage = 1;
+        RequestPages(ActivePage);
         ShowTurns();
         ShowSpread();
     }
@@ -122,9 +123,19 @@ public sealed class ModernBookGump : Gump {
         if (page < 1) page = 1;
         var max = MaxPage;
         if (page > max) page = max;
+        if (page != ActivePage) RequestPages(page);
         ActivePage = page;
         ShowTurns();
         ShowSpread();
+    }
+
+    // ClassicUO SetActivePage. Packet pages are (page - 1) << 1 and the next one. Page 0 is skipped.
+    void RequestPages(int page) {
+        if (_editable) return;
+        var leftPage = (page - 1) << 1;
+        var rightPage = leftPage + 1;
+        if (leftPage > 0) UOLoginNet.Send(OutgoingPackets.Send_BookPageDataRequest(LocalSerial, (ushort)leftPage));
+        if (rightPage < MaxPage * 2) UOLoginNet.Send(OutgoingPackets.Send_BookPageDataRequest(LocalSerial, (ushort)rightPage));
     }
 
     void ShowTurns() {

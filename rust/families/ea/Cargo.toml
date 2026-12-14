@@ -13,7 +13,7 @@ gamex = { path = "../../core/gamex" }
 gamex-uncore = { path = "../../families/uncore" }
 gamex-gamebase = { path = "../../families/gamebase" }
 gamex-resource = { path = "../../core/resource" }
-gamex-xbox = { path = "../../families/xbox" }
+gamex-microsoft = { path = "../../families/microsoft" }
 glam = { workspace = true }
 openx-gfx = { path = "../../../OpenX/rust/gfx/gfx" }
 openx-vfx = { path = "../../../OpenX/rust/vfx/vfx" }

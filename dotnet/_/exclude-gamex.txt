@@ -34,7 +34,7 @@ GameX.Valve.Platform
 GameX.Volition
 GameX.WB
 GameX.X2K
-GameX.Xbox
+GameX.Microsoft
 
 GameX
 GameX.All

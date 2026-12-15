@@ -1417,7 +1417,6 @@ version = "0.1.0"
 dependencies = [
  "gamex-arcsystem",
  "gamex-arkane",
- "gamex-sagard",
  "gamex-bandainamco",
  "gamex-beamdog",
  "gamex-behaviour",
@@ -1458,6 +1457,7 @@ dependencies = [
  "gamex-level5",
  "gamex-lucas",
  "gamex-marvelous",
+ "gamex-microsoft",
  "gamex-monolith",
  "gamex-mythic",
  "gamex-ncsoft",
@@ -1474,6 +1474,7 @@ dependencies = [
  "gamex-resource",
  "gamex-rockstar",
  "gamex-saber",
+ "gamex-sagard",
  "gamex-smilegate",
  "gamex-snk",
  "gamex-squareenix",
@@ -1489,7 +1490,6 @@ dependencies = [
  "gamex-wb",
  "gamex-x2k",
  "gamex-x4a",
- "gamex-xbox",
  "gamex-zenimax",
  "gamex-zenimax-idtech",
 ]
@@ -1563,14 +1563,6 @@ name = "gamex-arkane"
 version = "0.1.0"
 dependencies = [
  "gamex-zenimax",
-]
-
-[[package]]
-name = "gamex-sagard"
-version = "0.1.0"
-dependencies = [
- "gamex",
- "gamex-uncore",
 ]
 
 [[package]]
@@ -1770,9 +1762,9 @@ version = "0.1.0"
 dependencies = [
  "gamex",
  "gamex-gamebase",
+ "gamex-microsoft",
  "gamex-resource",
  "gamex-uncore",
- "gamex-xbox",
  "glam",
  "openx-gfx",
  "openx-vfx",
@@ -2229,6 +2221,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "gamex-microsoft"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+]
+
+[[package]]
 name = "gamex-monolith"
 version = "0.1.0"
 dependencies = [
@@ -2352,6 +2352,14 @@ dependencies = [
 
 [[package]]
 name = "gamex-saber"
+version = "0.1.0"
+dependencies = [
+ "gamex",
+ "gamex-uncore",
+]
+
+[[package]]
+name = "gamex-sagard"
 version = "0.1.0"
 dependencies = [
  "gamex",
@@ -2541,14 +2549,6 @@ name = "gamex-x4a"
 version = "0.1.0"
 dependencies = [
  "gamex-embracer",
-]
-
-[[package]]
-name = "gamex-xbox"
-version = "0.1.0"
-dependencies = [
- "gamex",
- "gamex-uncore",
 ]
 
 [[package]]

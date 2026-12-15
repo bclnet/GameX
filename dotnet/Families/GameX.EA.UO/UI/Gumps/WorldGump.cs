@@ -293,6 +293,8 @@ public class WorldGump : Gump {
         var px = UOLoginNet.PlayerX;
         var py = UOLoginNet.PlayerY;
         var pz = UOLoginNet.PlayerZ;
+        // GameSceneDrawingSorting._noDrawRoofs is !Profile.DrawRoofs. The Z roof fade is not applied.
+        var drawRoofs = UOSettings.GetBool("DrawRoofs", true);
         ViewCenter(out var cx, out var cy);
         _stamps.Clear();
         for (var dy = -Radius; dy <= Radius; dy++)
@@ -304,15 +306,31 @@ public class WorldGump : Gump {
                 if (!assets.TryArtPixels(land, out var pix, out var w, out var h)) continue;
                 var sx = cx + (dx - dy) * 22;
                 var sy = cy + (dx + dy) * 22 - (tz - pz) * 4;
-                _stamps.Add(new Stamp { Key = 0x10000 | land, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, Px = pix, Ord = (dx + dy + 32) * 1000 + tz });
+                var landKey = 0x10000 | land;
+                var landPx = pix;
+                // LandView sets OUT_RANGE_COLOR only. An in-range land tile stays the raw frame.
+                if (OutOfRange(dx, dy)) {
+                    landKey = HueKey(landKey, 0x038B, false);
+                    landPx = TintOf(landKey, pix, w, h, 0x038B, false);
+                }
+                _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, Px = landPx, Ord = (dx + dy + 32) * 1000 + tz });
                 _statics.Clear();
                 if (!MapPatches.CopyStatics(wx, wy, _statics)) assets.CopyStatics(wx, wy, _statics);
                 HouseManager.CopyPieces(wx, wy, _statics);
                 foreach (var (graphic, z) in _statics) {
-                    var id = SeasonManager.GetSeasonGraphic(SeasonManager.Season, graphic) + 0x4000;
+                    // IsRoof is the static id before +0x4000. A missing tiledata row still draws.
+                    var tileGraphic = SeasonManager.GetSeasonGraphic(SeasonManager.Season, graphic);
+                    if (!drawRoofs && TryTile(tileGraphic, out var roof) && roof.IsRoof) continue;
+                    var id = tileGraphic + 0x4000;
                     if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah)) continue;
                     var ssy = cy + (dx + dy) * 22 - (z - pz) * 4;
-                    _stamps.Add(new Stamp { Key = 0x20000 | id, X = ox + sx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, Px = ap, Ord = (dx + dy + 32) * 1000 + z + 1 });
+                    var staticKey = 0x20000 | id;
+                    var staticPx = ap;
+                    if (OutOfRange(dx, dy)) {
+                        staticKey = HueKey(staticKey, 0x038B, false);
+                        staticPx = TintOf(staticKey, ap, aw, ah, 0x038B, false);
+                    }
+                    _stamps.Add(new Stamp { Key = staticKey, X = ox + sx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, Px = staticPx, Ord = (dx + dy + 32) * 1000 + z + 1 });
                 }
             }
         AddBody(assets, ox, oy, UOLoginNet.PlayerSerial, UOLoginNet.PlayerBody, UOLoginNet.PlayerDirection, 0, 0, pz, UOLoginNet.MobileHue(UOLoginNet.PlayerSerial));
@@ -335,9 +353,17 @@ public class WorldGump : Gump {
             }
             var id = (it.Graphic & 0x7FFF) + 0x4000;
             if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah)) continue;
-            var sx = cx + (dx - dy) * 22;
-            var sy = cy + (dx + dy) * 22 - (it.Z - pz) * 4;
-            _stamps.Add(new Stamp { Key = 0x20000 | id, X = ox + sx - aw / 2, Y = oy + sy - ah + 22, W = aw, H = ah, Px = ap, Ord = (dx + dy + 32) * 1000 + it.Z + 1 });
+            World.BoatMovingManager.TryOffset(it.Serial, out var box, out var boy, out var boz);
+            var sx = cx + (dx - dy) * 22 + box;
+            var sy = cy + (dx + dy) * 22 - (it.Z - pz) * 4 - boz + boy;
+            var itemKey = 0x20000 | id;
+            var itemPx = ap;
+            // ItemView and MultiView. Ordinary item hues stay off this stamp.
+            if (OutOfRange(dx, dy)) {
+                itemKey = HueKey(itemKey, 0x038B, false);
+                itemPx = TintOf(itemKey, ap, aw, ah, 0x038B, false);
+            }
+            _stamps.Add(new Stamp { Key = itemKey, X = ox + sx - aw / 2, Y = oy + sy - ah + 22, W = aw, H = ah, Px = itemPx, Ord = (dx + dy + 32) * 1000 + it.Z + 1 });
         }
         _stamps.Sort((a, b) => {
             var c = a.Ord - b.Ord;
@@ -380,9 +406,10 @@ public class WorldGump : Gump {
         if (!assets.TryBodyFrame(body, action, dir, frame, out var pix, out var w, out var h, out var cx, out var cy)) return;
         if (UOLoginNet.StepAnim(serial, count)) World.CorpseManager.Remove(0, serial);
         ViewCenter(out var vx, out var vy);
-        var sx = vx + (dx - dy) * 22 + sox;
-        var sy = vy + (dx + dy) * 22 - (z - UOLoginNet.PlayerZ) * 4 + soy;
-        var overrided = OverrideHue(serial, body);
+        World.BoatMovingManager.TryOffset(serial, out var box, out var boy, out var boz);
+        var sx = vx + (dx - dy) * 22 + sox + box;
+        var sy = vy + (dx + dy) * 22 - (z - UOLoginNet.PlayerZ) * 4 - boz + soy + boy;
+        var overrided = OverrideHue(serial, body, dx, dy);
         // Body passes a null entity, so tile partial stays false.
         MobileArt.ResolveHue(overrided, storedHue, false, out var hue, out var partial);
         var frameKey = MobileArt.FrameKey(body, action, dir, frame);
@@ -414,12 +441,15 @@ public class WorldGump : Gump {
         if (!assets.TryFrameCount(body, action, dir, out var count) || count <= 0) return;
         var frame = count - 1;
         if (!assets.TryBodyFrame(body, action, dir, frame, out var pix, out var w, out var h, out var bx, out var by)) return;
-        var sx = cx + (dx - dy) * 22;
-        var sy = cy + (dx + dy) * 22 - (it.Z - pz) * 4;
+        World.BoatMovingManager.TryOffset(it.Serial, out var box, out var boy, out var boz);
+        var sx = cx + (dx - dy) * 22 + box;
+        var sy = cy + (dx + dy) * 22 - (it.Z - pz) * 4 - boz + boy;
         // ItemView.Draw passes posY - 3. DrawCorpse's +22 is this tile center.
         var anchorX = ox + sx;
         var anchorY = oy + sy - 3;
-        MobileArt.ResolveHue(0, it.Hue, false, out var hue, out var partial);
+        // ItemView replaces the corpse hue with OUT_RANGE_COLOR. Partial stays false, so the hue is solid.
+        var overrided = OutOfRange(dx, dy) ? (ushort)0x038B : (ushort)0;
+        MobileArt.ResolveHue(overrided, it.Hue, false, out var hue, out var partial);
         var key = HueKey(MobileArt.FrameKey(body, action, dir, frame), hue, partial);
         var shown = TintOf(key, pix, w, h, hue, partial);
         var ord = (dx + dy + 32) * 1000 + it.Z + 2;
@@ -427,7 +457,7 @@ public class WorldGump : Gump {
         UOLoginNet.CopyEquip(it.Serial, _worn);
         if (_worn.Count == 0) return;
         _art.Clear();
-        MobileArt.Draw(assets, _worn, body, action, dir, frame, false, false, false, false, anchorX, anchorY, ord, _art, 0);
+        MobileArt.Draw(assets, _worn, body, action, dir, frame, false, false, false, false, anchorX, anchorY, ord, _art, overrided);
         foreach (var s in _art) {
             var k = HueKey(s.Key, s.Hue, s.Partial);
             var p = TintOf(k, s.Px, s.W, s.H, s.Hue, s.Partial);
@@ -435,14 +465,31 @@ public class WorldGump : Gump {
         }
     }
 
-    ushort OverrideHue(uint serial, int body) {
+    /// <summary>ClassicUO GameObject.Distance and Constants.OUT_RANGE_COLOR (0x038B). The player tile is distance 0.</summary>
+    static bool OutOfRange(int dx, int dy) =>
+        UOSettings.GetBool("NoColorObjectsOutOfRange", false) && Math.Max(Math.Abs(dx), Math.Abs(dy)) > UOLoginNet.ViewRange;
+
+    ushort OverrideHue(uint serial, int body, int dx, int dy) {
+        // MobileView checks this before the hidden hue and uses a solid hue (vector Y = 1). The player body is never out of range.
+        if (serial != UOLoginNet.PlayerSerial && OutOfRange(dx, dy)) return 0x038B;
         ushort hue = 0;
         if ((UOLoginNet.MobileFlags(serial) & 0x80) != 0) hue = 0x038E;
         else if ((serial & 0x80000000) != 0) {
             if (!MobileArt.IsHuman(body)) hue = 0x0386;
         }
         else {
-            // MobileView poison, paralysis, and invulnerable highlights. ProfileManager flags are absent.
+            // MobileView. Highlight toggles default on. PoisonHue 0x0044, ParalyzedHue 0x014C, InvulnerableHue 0x0030.
+            var flags = UOLoginNet.MobileFlags(serial);
+            var noto = (NotorietyFlag)UOLoginNet.MobileNotoriety(serial);
+            var ver = UltimaOnline.Current?.Version ?? default;
+            // Mobile.IsPoisoned: 7.0+ is the SA health-bar bool. Older clients use Flags.Poisoned 0x04, including the 0x17 copy.
+            UOLoginNet.TryHealthBar(serial, out var barPoison, out var barYellow);
+            var poisoned = ver >= ClientVersion.CV_7000 ? barPoison : (flags & 0x04) != 0 || barPoison;
+            if (poisoned) hue = 0x0044;
+            // Mobile.IsParalyzed is Flags.Frozen 0x01, and not when notoriety is Invulnerable.
+            if ((flags & 0x01) != 0 && noto != NotorietyFlag.Invulnerable) hue = 0x014C;
+            // Mobile.IsYellowHits is Flags.YellowBar 0x08. 0x17 stores that bit on the health bar.
+            if (noto != NotorietyFlag.Invulnerable && ((flags & 0x08) != 0 || barYellow)) hue = 0x0030;
         }
         // MobileView also tints SelectedObject while targeting. SelectedObject is absent.
         if (serial != UOLoginNet.PlayerSerial && UOLoginNet.LastAttack == serial)
@@ -559,6 +606,15 @@ public class WorldGump : Gump {
         return IgnoreManagerGump.Ignored(name);
     }
 
+    /// <summary>ClassicUO MessageManager.HandleMessage. Guild and alliance break without AddMessage. Command, encoded, system, and party stay off the overhead when OverheadPartyMessages is off.</summary>
+    static bool HideOverhead(UOSpeechState line) {
+        var type = (MessageType)line.Type;
+        if (type == MessageType.Guild || type == MessageType.Alliance) return true;
+        if (type == MessageType.Command || type == MessageType.Encoded || type == MessageType.System || type == MessageType.Party)
+            return !UOSettings.GetBool("OverheadPartyMessages", false);
+        return false;
+    }
+
     /// <summary>New 0x1C and 0xAE lines. The list drops from the front once it holds 12.</summary>
     void NoteSpeech() {
         var overlap = 0;
@@ -579,6 +635,7 @@ public class WorldGump : Gump {
             var line = _lines[i];
             if (line.Serial == 0 || string.IsNullOrEmpty(line.Text)) continue;
             if (HideSpeech(line)) continue;
+            if (HideOverhead(line)) continue;
             ShowOver(line);
         }
         _prevSpeech.Clear();
@@ -643,12 +700,13 @@ public class WorldGump : Gump {
                 continue;
             }
             StepSlide(_overSerial[i], dir, tileX, tileY, out _, out var ox, out var oy);
+            World.BoatMovingManager.TryOffset(_overSerial[i], out var box, out var boy, out var boz);
             var stack = 0;
             for (var k = 0; k < i; k++)
                 if (_overSerial[k] == _overSerial[i] && _over[k].IsVisible) stack++;
             ViewCenter(out var cx, out var cy);
-            row.X = cx + (dx - dy) * 22 - 20 + ox;
-            row.Y = cy + (dx + dy) * 22 - dz * 4 + oy - 16 - stack * 14;
+            row.X = cx + (dx - dy) * 22 - 20 + ox + box;
+            row.Y = cy + (dx + dy) * 22 - dz * 4 - boz + oy + boy - 16 - stack * 14;
             row.IsVisible = true;
         }
     }
@@ -728,9 +786,10 @@ public class WorldGump : Gump {
             }
             else continue;
             StepSlide(row.Serial, dir, tileX, tileY, out _, out var ox, out var oy);
+            World.BoatMovingManager.TryOffset(row.Serial, out var box, out var boy, out var boz);
             ViewCenter(out var cx, out var cy);
-            row.X = cx + (dx - dy) * 22 - 20 + ox;
-            row.Y = cy + (dx + dy) * 22 - dz * 4 + oy;
+            row.X = cx + (dx - dy) * 22 - 20 + ox + box;
+            row.Y = cy + (dx + dy) * 22 - dz * 4 - boz + oy + boy;
         }
     }
 

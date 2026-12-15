@@ -108,6 +108,17 @@ public sealed class BoatMovingManager {
         list.Add(new ItemInside { Serial = objSerial, X = x, Y = y, Z = z });
     }
 
+    /// <summary>Pixel offset for a boat serial in _pose, or an entity in _placed. Oz is the height term. False when that offset is absent.</summary>
+    public bool TryOffset(uint serial, out int ox, out int oy, out int oz) {
+        ox = oy = oz = 0;
+        if (!_pose.TryGetValue(serial, out var pose) && !_placed.TryGetValue(serial, out pose)) return false;
+        if (pose.Ox == 0 && pose.Oy == 0 && pose.Oz == 0) return false;
+        ox = pose.Ox;
+        oy = pose.Oy;
+        oz = pose.Oz;
+        return true;
+    }
+
     public void Update() {
         Refresh();
         foreach (var deques in _steps.Values) {

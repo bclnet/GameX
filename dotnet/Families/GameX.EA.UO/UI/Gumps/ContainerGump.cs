@@ -62,6 +62,13 @@ public sealed class ContainerGump : Gump {
         }
     }
 
+    /// <summary>ClassicUO CloseWithRightClick. A zero closed sound is the containers.txt token and stays silent.</summary>
+    public override void CloseWithRightClick() {
+        base.CloseWithRightClick();
+        var sound = World.ContainerManager.Get(_gump).ClosedSound;
+        if (sound != 0) GameController.PlaySound(sound);
+    }
+
     bool Minimized {
         get => _minimized;
         set {

@@ -48,5 +48,15 @@ public sealed class SkillButtonGump : Gump {
         UIManager.Add(this);
     }
 
-    public override void OnMouseClick(int x, int y) => UOLoginNet.UseSkill(_index);
+    public override void OnMouseClick(int x, int y) {
+        if (UOSettings.GetBool("CastSpellsByOneClick", false) && !GameController.Alt)
+            UOLoginNet.UseSkill(_index);
+    }
+
+    public override bool OnMouseDoubleClick(int x, int y) {
+        if (UOSettings.GetBool("CastSpellsByOneClick", false) || GameController.Alt)
+            return false;
+        UOLoginNet.UseSkill(_index);
+        return true;
+    }
 }

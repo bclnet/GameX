@@ -11,7 +11,8 @@ namespace GameX.EA.UO;
 /// <summary>
 /// ClassicUO CounterItem. Item art is the same ArtOf path as the bar: it is not a gump graphic.
 /// UIManager does not dispatch drag or a context menu. A held left button that moves four pixels lifts the cell.
-/// CastSpellsByOneClick, abbreviated counts, and the low-amount red border stay off. Those profile flags default that way.
+/// A left click uses the item when CastSpellsByOneClick is on, and a double-click uses it when that flag is off. The flag defaults off.
+/// Abbreviated counts and the low-amount red border stay off. Those profile flags default that way.
 /// </summary>
 public sealed partial class CounterBarGump {
     const int DragOffset = 22;
@@ -185,13 +186,17 @@ public sealed partial class CounterBarGump {
         }
 
         public override void OnMouseClick(int x, int y) {
-            if (!UOLoginNet.Holding || !TryHeld(out var graphic, out var hue, out var px, out var py, out var container)) return;
-            if (!_gump.ReadOnly && graphic != 0) SetGraphic(graphic, hue);
-            UOLoginNet.DropHeld(px, py, 0, container);
+            if (UOLoginNet.Holding) {
+                if (!TryHeld(out var graphic, out var hue, out var px, out var py, out var container)) return;
+                if (!_gump.ReadOnly && graphic != 0) SetGraphic(graphic, hue);
+                UOLoginNet.DropHeld(px, py, 0, container);
+                return;
+            }
+            if (UOSettings.GetBool("CastSpellsByOneClick", false)) Use();
         }
 
         public override bool OnMouseDoubleClick(int x, int y) {
-            Use();
+            if (!UOSettings.GetBool("CastSpellsByOneClick", false)) Use();
             return true;
         }
 

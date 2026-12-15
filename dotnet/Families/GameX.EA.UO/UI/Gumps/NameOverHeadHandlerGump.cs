@@ -84,6 +84,7 @@ public class NameOverHeadHandlerGump : Gump {
                 for (var i = 0; i < boxes.Length; i++)
                     if (boxes[i] != null) boxes[i].IsChecked = on;
                 mgr.TypeAllowed = on ? NameOverheadTypeAllowed.All : NameOverheadTypeAllowed.None;
+                UOSettings.Set("NameOverheadTypeAllowed", (int)mgr.TypeAllowed);
                 suppress = false;
             };
         }
@@ -97,6 +98,7 @@ public class NameOverHeadHandlerGump : Gump {
                 if (cb.IsChecked) mgr.TypeAllowed |= flag;
                 else mgr.TypeAllowed &= ~flag;
                 if (all != null) all.IsChecked = mgr.TypeAllowed == NameOverheadTypeAllowed.All;
+                UOSettings.Set("NameOverheadTypeAllowed", (int)mgr.TypeAllowed);
                 suppress = false;
             };
         }
@@ -108,7 +110,8 @@ public class NameOverHeadHandlerGump : Gump {
         if (_manager == null) {
             _manager = mgr;
             var saved = UOSettings.GetInt("NameOverheadTypeAllowed", (int)NameOverheadTypeAllowed.All);
-            _manager.TypeAllowed = Enum.IsDefined(typeof(NameOverheadTypeAllowed), saved)
+            var all = (int)NameOverheadTypeAllowed.All;
+            _manager.TypeAllowed = saved >= 0 && saved <= all
                 ? (NameOverheadTypeAllowed)saved
                 : NameOverheadTypeAllowed.All;
         }

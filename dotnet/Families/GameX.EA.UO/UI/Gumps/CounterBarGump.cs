@@ -11,7 +11,7 @@ namespace GameX.EA.UO;
 /// Cell size is the profile default 40. An empty bar is six cells wide and shows the drop help.
 /// Count walks layers 1 through 0x18 (ClassicUO OneHanded through Legs). A non-empty container,
 /// and the backpack, are CopyContents trees. AmountOf supplies each row. A worn non-container counts as 1.
-/// A click while Holding, whose container row is still public, records that graphic and DropHeld puts it back.
+/// A click while Holding, whose container row is still public and whose graphic is not 0, records that graphic unless the bar is read-only, and DropHeld puts it back.
 /// Double-click calls Use on the matching serial. A click with nothing held does nothing.
 /// CounterItem is the cell. A move of four pixels or more lifts it onto DraggableGump.
 /// A drop on a cell inserts, a drop on the bar appends, and a drop outside disposes that cell.
@@ -115,8 +115,8 @@ public sealed partial class CounterBarGump : Gump {
     }
 
     public override void OnMouseClick(int x, int y) {
-        if (!UOLoginNet.Holding || !TryHeld(out var graphic, out var hue, out var px, out var py, out var container)) return;
-        if (graphic != 0) AddSlot(graphic, hue);
+        if (!UOLoginNet.Holding || !TryHeld(out var graphic, out var hue, out var px, out var py, out var container) || graphic == 0) return;
+        if (!ReadOnly) AddSlot(graphic, hue);
         UOLoginNet.DropHeld(px, py, 0, container);
     }
 

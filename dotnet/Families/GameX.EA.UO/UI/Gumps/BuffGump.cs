@@ -9,7 +9,7 @@ namespace GameX.EA.UO;
 /// ClassicUO BuffGump. Icons are UOLoginNet.CopyBuffs. One gump, not one per icon.
 /// Background starts at 0x7580. The button is 0x7585 / 0x7589 and cycles 0x757F through 0x7582.
 /// Opened at 100, 100, which is where ClassicUO adds it from the status button.
-/// There is no tooltip here. The buff text is a line under the bar. Timer text stays off, matching BuffBarTime.
+/// A buff-icon hover is Plain(text) + "\nID: " + type while the pointer is over that pic and the mouse is not dragging. The buff text is a line under the bar. Timer text stays off, matching BuffBarTime.
 /// </summary>
 public sealed class BuffGump : Gump {
     static readonly List<UOBuffState> Copy = [];
@@ -18,10 +18,14 @@ public sealed class BuffGump : Gump {
     readonly Button _button;
     readonly List<Control> _icons = [];
     readonly List<UOBuffState> _shown = [];
+    // One slot per _shown row, in Rebuild's loop order. A missing graphic is null.
+    readonly List<GumpPic> _pics = [];
+    readonly Tooltip _tip;
     Dir _direction;
     ushort _graphic;
 
     public BuffGump(World world) : base(world, 0, 0) {
+        _tip = new Tooltip(world);
         X = 100;
         Y = 100;
         CanMove = true;
@@ -103,6 +107,7 @@ public sealed class BuffGump : Gump {
             icon.Dispose();
         }
         _icons.Clear();
+        _pics.Clear();
         WantUpdateSize = true;
         var textY = (_back == null || _back.IsDisposed ? 48 : _back.Height) + 8;
         for (var i = 0; i < _shown.Count; i++) {
@@ -112,7 +117,9 @@ public sealed class BuffGump : Gump {
             if (!pic.IsDisposed) {
                 Add(pic);
                 _icons.Add(pic);
+                _pics.Add(pic);
             }
+            else _pics.Add(null);
             var plain = Plain(buff.Text);
             if (plain.Length == 0) plain = buff.Type.ToString();
             var parts = plain.Replace("\r", "").Split('\n');
@@ -124,6 +131,33 @@ public sealed class BuffGump : Gump {
                 textY += 16;
             }
         }
+    }
+
+    public override bool Draw(int x, int y) {
+        var drawn = base.Draw(x, y);
+        if (drawn) ShowBuffTip();
+        return drawn;
+    }
+
+    // ClassicUO BuffControlEntry: icon text, then "ID: " and the type. No countdown digits.
+    void ShowBuffTip() {
+        string text = null;
+        if (!Mouse.IsDragging) {
+            for (var c = UIManager.MouseOverControl; c != null && c != this; c = c.Parent) {
+                if (c is not GumpPic pic) continue;
+                var row = _pics.IndexOf(pic);
+                if (row < 0 || row >= _shown.Count) break;
+                var buff = _shown[row];
+                text = Plain(buff.Text) + "\nID: " + buff.Type;
+                break;
+            }
+        }
+        if (string.IsNullOrEmpty(text)) {
+            _tip.Clear();
+            return;
+        }
+        if (_tip.IsEmpty || _tip.Text != text) _tip.SetText(text);
+        _tip.Draw(UIManager.MouseX, UIManager.MouseY + 24);
     }
 
     void PlaceIcon(GumpPic pic, int index) {

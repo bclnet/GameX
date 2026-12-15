@@ -277,6 +277,7 @@ public partial class UPackage {
         Exports = r.ReadFArray(r => new FObjectExport(r, this), (int)Summary.ExportCount);
         if (Game == BladeNSoul && (Summary.PackageFlags & 0x08000000) != 0) PatchBnSExports(Exports, Summary);
         if (Game == DunDef) PatchDunDefExports(Exports, Summary);
+        if (Game >= UE4_BASE) ReadExportBodies4(r);
 #if DEBUG_VERBOSE
         for (var i = 0; i < Summary.ExportCount; i++) Debug.WriteLine($"Export[{i}]: {GetClassNameFor(Exports[i])} {Exports[i]}");
 #endif

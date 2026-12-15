@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 
 namespace GameX.EA.UO;
 
@@ -17,7 +18,7 @@ public sealed class WMapMarker {
     public ushort Hue;
 }
 
-/// <summary>One in-memory marker file. FullPath is empty. IsEditable is true for userMarkers.</summary>
+/// <summary>One marker file. FullPath is Data/Client/userMarkers.usr. IsEditable is true for userMarkers.</summary>
 public sealed class WMapMarkerFile {
     public string Name = "";
     public string FullPath = "";
@@ -30,7 +31,7 @@ public sealed class WMapMarkerFile {
 /// ClassicUO MarkersManagerGump. The rows are the in-memory list. Search filters by name.
 /// Edit opens UserMarkersGump. Remove drops that row. Go stores the point and does not send 0xF0.
 /// WorldMapGump has no GoToMarker, so the map is not moved.
-/// Save and Load do not touch a file.
+/// Save rewrites Data/Client/userMarkers.usr. Load reads that file back into the user list.
 /// </summary>
 public sealed class MarkersManagerGump : Gump {
     public const string UserFileName = "userMarkers";
@@ -53,12 +54,19 @@ public sealed class MarkersManagerGump : Gump {
     public static int GotoY;
 
     static MarkersManagerGump() {
+        var path = UserPath();
         MarkerFiles.Add(new WMapMarkerFile {
             Name = UserFileName,
-            FullPath = "",
+            FullPath = path,
             IsEditable = true,
             Markers = new List<WMapMarker>()
         });
+        var dir = Path.GetDirectoryName(path);
+        if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+        if (!File.Exists(path)) {
+            using (File.Create(path)) { }
+        }
+        Load();
     }
 
     TextBox _box;
@@ -94,13 +102,61 @@ public sealed class MarkersManagerGump : Gump {
         GotoY = y;
     }
 
+    /// <summary>Data/Client/userMarkers.usr next to the executable. Same folder JournalManager uses.</summary>
+    public static string UserPath() => Path.Combine(AppContext.BaseDirectory, "Data", "Client", $"{UserFileName}.usr");
+
     public static void Save() {
-        // Profile path is not ported.
+        var file = UserFile();
+        if (file == null) return;
+        using (var writer = new StreamWriter(UserPath(), false)) {
+            foreach (var marker in file.Markers) {
+                var newLine = $"{marker.X},{marker.Y},{marker.MapId},{marker.Name},{marker.MarkerIconName},{marker.ColorName},4";
+                writer.WriteLine(newLine);
+            }
+        }
     }
 
     public static void Load() {
-        // Profile path is not ported.
+        var file = UserFile();
+        if (file == null) return;
+        file.Markers = LoadUserMarkers();
     }
+
+    static WMapMarkerFile UserFile() {
+        for (var i = 0; i < MarkerFiles.Count; i++)
+            if (MarkerFiles[i].Name == UserFileName) return MarkerFiles[i];
+        return null;
+    }
+
+    static List<WMapMarker> LoadUserMarkers() {
+        var tempList = new List<WMapMarker>();
+        using (var reader = new StreamReader(UserPath())) {
+            while (!reader.EndOfStream) {
+                var line = reader.ReadLine();
+                if (string.IsNullOrEmpty(line)) continue;
+                var splits = line.Split(',');
+                if (splits.Length <= 1) continue;
+                tempList.Add(ParseMarker(splits));
+            }
+        }
+        return tempList;
+    }
+
+    static WMapMarker ParseMarker(string[] splits) {
+        var colorName = Truncate(splits[5], 10);
+        return new WMapMarker {
+            X = int.Parse(Truncate(splits[0], 4)),
+            Y = int.Parse(Truncate(splits[1], 4)),
+            MapId = int.Parse(splits[2]),
+            Name = Truncate(splits[3], 25),
+            MarkerIconName = splits[4].ToLower(),
+            ColorName = colorName,
+            Hue = UserMarkersGump.HueOf(colorName),
+            ZoomIndex = splits.Length == 7 ? int.Parse(splits[6]) : 3
+        };
+    }
+
+    static string Truncate(string s, int maxLen) => s.Length > maxLen ? s.Remove(maxLen) : s;
 
     public override void OnButtonClick(int buttonID) {
         switch (buttonID) {

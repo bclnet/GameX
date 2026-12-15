@@ -3,12 +3,14 @@
 using GameX.EA.Netcode.UO;
 using System;
 using System.Collections.Generic;
+using System.IO;
 
 namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO UserMarkersGump. The fields are X, Y, name, color, and icon.
-/// Create and Edit change the list in memory. Nothing is appended to a file.
+/// Create appends one line to Data/Client/userMarkers.usr, then adds the marker.
+/// Edit replaces that row. The manager marks the list modified when EditEnd fires.
 /// Icon names are not loaded from MapIcons. There is no texture.
 /// </summary>
 public sealed class UserMarkersGump : Gump {
@@ -128,10 +130,12 @@ public sealed class UserMarkersGump : Gump {
     }
 
     void AddNewMarker() {
+        var path = MarkersManagerGump.UserPath();
+        if (!File.Exists(path)) return;
         var marker = Prepare();
         if (marker == null) return;
-        // Profile path is not ported.
-        MarkersManagerGump.Save();
+        var newLine = $"{marker.X},{marker.Y},{marker.MapId},{marker.Name},{marker.MarkerIconName},{marker.ColorName},4\r";
+        File.AppendAllText(path, newLine);
         _markers.Add(marker);
         Dispose();
     }

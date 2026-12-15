@@ -18,3 +18,7 @@ pub mod binary_particle;
 pub mod binary_train;
 #[path = "binary_object.rs"]
 pub mod binary_object;
+#[path = "binary_sc.rs"]
+pub mod binary_sc;
+#[path = "binary_campath.rs"]
+pub mod binary_campath;

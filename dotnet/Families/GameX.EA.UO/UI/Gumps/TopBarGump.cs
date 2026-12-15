@@ -10,6 +10,7 @@ namespace GameX.EA.UO;
 /// Paperdoll and Backpack call Use when that serial is nonzero. War calls ToggleWar.
 /// Chat calls ChatGump.Toggle. Help sends the help request. World map calls WorldMapGump.Toggle.
 /// Info Bar calls InfoBarGump.Toggle. Counter calls CounterBarGump.Toggle. Ignore calls IgnoreManagerGump.Toggle.
+/// NetStats is the large button. It opens one NetworkStatsGump at 100, 100, and a second click disposes it.
 /// </summary>
 public sealed class TopBarGump : Gump {
     const ushort SmallButton = 0x098B;
@@ -46,6 +47,7 @@ public sealed class TopBarGump : Gump {
         x = AddButton((int)Buttons.Help, SmallButton, smallWidth, "Help", x);
         x = AddButton((int)Buttons.WorldMap, LargeButton, largeWidth, "World Map", x);
         x = AddButton((int)Buttons.War, SmallButton, smallWidth, "War", x);
+        x = AddButton((int)Buttons.NetStats, LargeButton, largeWidth, "NetStats", x);
         background.Width = x + 1;
 
         var x2 = 30;
@@ -98,6 +100,11 @@ public sealed class TopBarGump : Gump {
             case Buttons.Ignore:
                 IgnoreManagerGump.Toggle(World);
                 break;
+            case Buttons.NetStats:
+                var stats = UIManager.GetGump<NetworkStatsGump>();
+                if (stats != null) stats.Dispose();
+                else UIManager.Add(new NetworkStatsGump(World, 100, 100));
+                break;
         }
     }
 
@@ -133,5 +140,6 @@ public sealed class TopBarGump : Gump {
         InfoBar = 8,
         CounterBar = 9,
         Ignore = 10,
+        NetStats = 11,
     }
 }

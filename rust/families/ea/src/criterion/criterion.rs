@@ -6,7 +6,7 @@
 // Binary_RenderWare), assetFactory (.txd is Binary_Txd, .dff is Binary_Dff, .col is Binary_Col, every other
 // extension is UncoreArchive.assetFactory). .ifp is Binary_Ifp, .ide is Binary_Ide,
 // .ipl is Binary_Ipl, .gxt is Binary_Gxt, and .scm is Binary_Scm. handling.cfg is
-// Binary_Handling. water.dat is Binary_Water. weapon.dat is Binary_Weapon. pedstats.dat is Binary_PedStats. surface.dat is Binary_Surface. fistfite.dat is Binary_Fist. default.dat, gta_vc.dat, and animviewer.dat are Binary_Load. ped.dat is Binary_Ped. pedgrp.dat is Binary_PedGrp. carcols.dat is Binary_Carcols. timecyc.dat is Binary_Timecyc. particle.cfg is Binary_Particle. train.dat and train2.dat are Binary_Train. flight.dat, flight2.dat, flight3.dat, and spath0.dat are Binary_Path. object.dat is Binary_Object. .zon is Binary_Zone. .sdt is Binary_Sdt.
+// Binary_Handling. water.dat is Binary_Water. weapon.dat is Binary_Weapon. pedstats.dat is Binary_PedStats. surface.dat is Binary_Surface. fistfite.dat is Binary_Fist. default.dat, gta_vc.dat, animviewer.dat, and map0.dat through map7.dat are Binary_Load. ped.dat is Binary_Ped. pedgrp.dat is Binary_PedGrp. carcols.dat is Binary_Carcols. timecyc.dat is Binary_Timecyc. particle.cfg is Binary_Particle. train.dat and train2.dat are Binary_Train. flight.dat, flight2.dat, flight3.dat, and spath0.dat are Binary_Path. object.dat is Binary_Object. main.sc and debug.sc are Binary_Sc. A remaining .dat, other than Cullzone.dat, Cullzoneempty.dat, and WATERPRO.DAT, is Binary_CamPath. .scm stays Binary_Scm. .zon is Binary_Zone. .sdt is Binary_Sdt.
 // .adf is Binary_Adf. register().
 // ITransformAsset is not wired: UnknownTransform stays unwired.
 // The Explorer must call register(), or opening RenderWare fails with "unknown ArchiveType".
@@ -27,6 +27,8 @@ use crate::criterion::formats::renderware::binary_timecyc::Binary_Timecyc;
 use crate::criterion::formats::renderware::binary_particle::Binary_Particle;
 use crate::criterion::formats::renderware::binary_train::{Binary_Path, Binary_Train};
 use crate::criterion::formats::renderware::binary_object::Binary_Object;
+use crate::criterion::formats::renderware::binary_sc::Binary_Sc;
+use crate::criterion::formats::renderware::binary_campath::Binary_CamPath;
 
 pub fn register() {
     registerType::<ArchiveFactory>("GameX.EA.CriterionArchive, GameX.EA", |parent, state| Ok(CriterionArchive::new(parent, state)? as Arc<dyn Archive>));
@@ -64,6 +66,7 @@ impl CriterionArchive {
         if name.eq_ignore_ascii_case("surface.dat") { return (Tag::Int(0), Some(Binary_Surface::factory)); }
         if name.eq_ignore_ascii_case("fistfite.dat") { return (Tag::Int(0), Some(Binary_Fist::factory)); }
         if name.eq_ignore_ascii_case("default.dat") || name.eq_ignore_ascii_case("gta_vc.dat") || name.eq_ignore_ascii_case("animviewer.dat") { return (Tag::Int(0), Some(Binary_Load::factory)); }
+        if name.len() == 8 && name[..3].eq_ignore_ascii_case("map") && name[4..].eq_ignore_ascii_case(".dat") && name.as_bytes()[3].is_ascii_digit() && name.as_bytes()[3] <= b'7' { return (Tag::Int(0), Some(Binary_Load::factory)); }
         if name.eq_ignore_ascii_case("ped.dat") { return (Tag::Int(0), Some(Binary_Ped::factory)); }
         if name.eq_ignore_ascii_case("pedgrp.dat") { return (Tag::Int(0), Some(Binary_PedGrp::factory)); }
         if name.eq_ignore_ascii_case("carcols.dat") { return (Tag::Int(0), Some(Binary_Carcols::factory)); }
@@ -72,6 +75,13 @@ impl CriterionArchive {
         if name.eq_ignore_ascii_case("train.dat") || name.eq_ignore_ascii_case("train2.dat") { return (Tag::Int(0), Some(Binary_Train::factory)); }
         if name.eq_ignore_ascii_case("flight.dat") || name.eq_ignore_ascii_case("flight2.dat") || name.eq_ignore_ascii_case("flight3.dat") || name.eq_ignore_ascii_case("spath0.dat") { return (Tag::Int(0), Some(Binary_Path::factory)); }
         if name.eq_ignore_ascii_case("object.dat") { return (Tag::Int(0), Some(Binary_Object::factory)); }
+        if name.eq_ignore_ascii_case("main.sc") || name.eq_ignore_ascii_case("debug.sc") { return (Tag::Int(0), Some(Binary_Sc::factory)); }
+        if name.len() >= 4 && name[name.len() - 4..].eq_ignore_ascii_case(".dat")
+            && !name.eq_ignore_ascii_case("cullzone.dat")
+            && !name.eq_ignore_ascii_case("cullzoneempty.dat")
+            && !name.eq_ignore_ascii_case("waterpro.dat") {
+            return (Tag::Int(0), Some(Binary_CamPath::factory));
+        }
         match extension(&source.path).to_lowercase().as_str() {
             ".txd" => (Tag::Int(0), Some(Binary_Txd::factory)),
             ".dff" => (Tag::Int(0), Some(Binary_Dff::factory)),
@@ -135,6 +145,9 @@ mod tests {
         assert_eq!(factory("default.dat"), Some(Binary_Load::factory));
         assert_eq!(factory("gta_vc.dat"), Some(Binary_Load::factory));
         assert_eq!(factory("animviewer.dat"), Some(Binary_Load::factory));
+        assert_eq!(factory("map0.dat"), Some(Binary_Load::factory));
+        assert_eq!(factory(r"data\maps\map7.dat"), Some(Binary_Load::factory));
+        assert_ne!(factory("map8.dat"), Some(Binary_Load::factory));
         assert_eq!(factory(r"data\gta_vc.dat"), Some(Binary_Load::factory));
         assert_eq!(factory("ped.dat"), Some(Binary_Ped::factory));
         assert_eq!(factory("pedgrp.dat"), Some(Binary_PedGrp::factory));
@@ -153,6 +166,15 @@ mod tests {
         assert_ne!(factory("flight4.dat"), Some(Binary_Path::factory));
         assert_eq!(factory("object.dat"), Some(Binary_Object::factory));
         assert_eq!(factory(r"data\object.dat"), Some(Binary_Object::factory));
+        assert_eq!(factory("main.sc"), Some(Binary_Sc::factory));
+        assert_eq!(factory("debug.sc"), Some(Binary_Sc::factory));
+        assert_eq!(factory(r"data\main.sc"), Some(Binary_Sc::factory));
+        assert_ne!(factory("main.scm"), Some(Binary_Sc::factory));
+        assert_eq!(factory("ass_1.dat"), Some(Binary_CamPath::factory));
+        assert_eq!(factory(r"anim\cuts.img:ass_1.dat"), Some(Binary_CamPath::factory));
+        assert_ne!(factory("Cullzone.dat"), Some(Binary_CamPath::factory));
+        assert_ne!(factory("WATERPRO.DAT"), Some(Binary_CamPath::factory));
+        assert_ne!(factory("water.dat"), Some(Binary_CamPath::factory));
         assert_eq!(factory("map.zon"), Some(Binary_Zone::factory));
         assert_eq!(factory(r"data\info.zon"), Some(Binary_Zone::factory));
         assert_eq!(factory(r"data\navig.zon"), Some(Binary_Zone::factory));

@@ -10,6 +10,8 @@ namespace GameX.EA.UO;
 /// Tell and the party line call Send_PartyMessage. Kick and leave call Send_PartyRemoveRequest.
 /// Add calls Send_PartyInviteRequest. The loot button calls Send_PartyChangeLootTypeRequest.
 /// A party message is a label on this gump, or a PartyNote when the party is empty.
+/// A filled slot has the party heal buttons: 0x0938 casts 29 and 0x0939 casts 11.
+/// Each one stores PartyHealTimer and PartyHealTarget before the cast.
 /// </summary>
 public sealed class PartyGump : Gump {
     const int OkId = 1;
@@ -20,6 +22,8 @@ public sealed class PartyGump : Gump {
     const int AddId = 6;
     const int TellId = 7;
     const int KickId = 17;
+    const int HealId = 27;
+    const int CureId = 37;
 
     static readonly List<(uint serial, string name)> Seen = [];
     static bool _lootKnown;
@@ -101,7 +105,13 @@ public sealed class PartyGump : Gump {
             var serial = Slot(buttonID - KickId);
             if (serial == 0) ShowMessage(0, "There is no one in that party slot.");
             else UOLoginNet.Send(OutgoingPackets.Send_PartyRemoveRequest(serial));
+            return;
         }
+        if (buttonID >= HealId && buttonID < HealId + 10) {
+            CastOn(Slot(buttonID - HealId), 29);
+            return;
+        }
+        if (buttonID >= CureId && buttonID < CureId + 10) CastOn(Slot(buttonID - CureId), 11);
     }
 
     public override void OnKeyboardReturn(int textID, string text) => SendText(0);
@@ -146,6 +156,16 @@ public sealed class PartyGump : Gump {
 
     uint Slot(int index) => index >= 0 && index < _members.Count ? _members[index].serial : 0;
 
+    void CastOn(uint serial, int spell) {
+        if (serial == 0) {
+            ShowMessage(0, "There is no one in that party slot.");
+            return;
+        }
+        World.Party.PartyHealTimer = (long)Time.Ticks + 50;
+        World.Party.PartyHealTarget = serial;
+        UOLoginNet.CastSpell(spell);
+    }
+
     void Build() {
         _draft = _box != null && !_box.IsDisposed ? _box.Text : _draft;
         ClearChildren();
@@ -177,6 +197,10 @@ public sealed class PartyGump : Gump {
                 if (string.IsNullOrEmpty(name)) name = UOLoginNet.NameOf(serial);
             }
             Keep(new Label(name, false, 0x0386, 2) { X = 140, Y = y + 1 });
+            if (serial != 0) {
+                Keep(new Button(HealId + i, 0x0938, 0x093A, 0x0938) { X = 400, Y = y + 2, ButtonAction = ButtonAction.Activate });
+                Keep(new Button(CureId + i, 0x0939, 0x093A, 0x0939) { X = 418, Y = y + 2, ButtonAction = ButtonAction.Activate });
+            }
             y += 25;
         }
         Keep(new Button(SendId, 0x0FAB, 0x0FAD, 0x0FAC) { X = 70, Y = 307, ButtonAction = ButtonAction.Activate });

@@ -587,21 +587,21 @@ public sealed class MacroManager : LinkedObject {
                 break;
 
             case MacroType.AuraOnOff:
-                // AuraManager is not in this tree
+                _world.AuraManager.ToggleVisibility();
                 break;
 
             case MacroType.Grab:
                 Note("Target an Item to grab it.");
-                // target cursor is not in this tree
+                _world.TargetManager.SetTargeting(CursorTarget.Grab, 0, TargetType.Neutral);
                 break;
 
             case MacroType.SetGrabBag:
                 Note("Target the container to Grab items into.");
-                // target cursor is not in this tree
+                _world.TargetManager.SetTargeting(CursorTarget.SetGrabBag, 0, TargetType.Neutral);
                 break;
 
             case MacroType.NamesOnOff:
-                // overhead names are not in this tree
+                _world.NameOverHeadManager.ToggleOverheads();
                 break;
 
             case MacroType.UsePotion: {
@@ -665,7 +665,7 @@ public sealed class MacroManager : LinkedObject {
             case MacroType.Open:
                 switch (macro.SubCode) {
                     case MacroSubType.Configuration:
-                        // options gump is not in this tree
+                        if (UIManager.GetGump<OptionsGump>() == null) UIManager.Add(new OptionsGump(_world));
                         break;
                     case MacroSubType.Paperdoll:
                         OpenPaperdoll(UOLoginNet.PlayerSerial);
@@ -692,6 +692,7 @@ public sealed class MacroManager : LinkedObject {
                     case MacroSubType.NinjitsuSpellbook:
                     case MacroSubType.SpellWeavingSpellbook:
                     case MacroSubType.MysticismSpellbook:
+                    case MacroSubType.BardSpellbook:
                         UOLoginNet.Send(OutgoingPackets.Send_OpenSpellBook(BookType(macro.SubCode)));
                         break;
                     case MacroSubType.Chat:
@@ -734,7 +735,6 @@ public sealed class MacroManager : LinkedObject {
                     case MacroSubType.PartyChat:
                     case MacroSubType.CombatBook:
                     case MacroSubType.RacialAbilitiesBook:
-                    case MacroSubType.BardSpellbook:
                         // Macro not implemented
                         break;
                 }
@@ -749,9 +749,8 @@ public sealed class MacroManager : LinkedObject {
                             UIManager.GetGump<MiniMapGump>()?.Dispose();
                         break;
                     case MacroSubType.Configuration:
-                        if (macro.Code == MacroType.Close) {
-                            // options gump is not in this tree
-                        }
+                        if (macro.Code == MacroType.Close)
+                            UIManager.GetGump<OptionsGump>()?.Dispose();
                         break;
                     case MacroSubType.Paperdoll: {
                         PaperdollGump paperdoll = UIManager.GetGump<PaperdollGump>(UOLoginNet.PlayerSerial);
@@ -966,10 +965,33 @@ public sealed class MacroManager : LinkedObject {
             Attack(serial);
         }
         else UOLoginNet.Send(OutgoingPackets.Send_DoubleClick(serial));
-        // The human-body check is not stored, so any mobile is remembered.
-        if (SerialHelper.IsItem(serial) || SerialHelper.IsMobile(serial)) _lastObject = serial;
+        if (SerialHelper.IsItem(serial) || (SerialHelper.IsMobile(serial) && Human(BodyOf(serial)))) _lastObject = serial;
         else _lastObject = 0;
     }
+
+    ushort BodyOf(uint serial) {
+        if (serial == UOLoginNet.PlayerSerial) return UOLoginNet.PlayerBody;
+        UOLoginNet.CopyActors(_mobiles, _items);
+        for (int i = 0; i < _mobiles.Count; i++)
+            if (_mobiles[i].Serial == serial) return _mobiles[i].Body;
+        return 0;
+    }
+
+    // ClassicUO Mobile.IsHuman.
+    static bool Human(ushort body) =>
+        body >= 0x0190 && body <= 0x0193
+        || body >= 0x00B7 && body <= 0x00BA
+        || body >= 0x025D && body <= 0x0260
+        || body == 0x029A
+        || body == 0x029B
+        || body == 0x02B6
+        || body == 0x02B7
+        || body == 0x03DB
+        || body == 0x03DF
+        || body == 0x03E2
+        || body == 0x02E8
+        || body == 0x02E9
+        || body == 0x04E5;
 
     void Attack(uint serial) {
         if (UOSettings.GetBool("EnabledCriminalActionQuery", false)) {

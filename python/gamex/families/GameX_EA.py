@@ -31,6 +31,8 @@ _train = importlib.import_module("gamex.families.EA.formats.criterion+renderware
 Binary_Train = _train.Binary_Train
 Binary_Path = _train.Binary_Path
 Binary_Object = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary_object").Binary_Object
+Binary_Sc = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary_sc").Binary_Sc
+Binary_CamPath = importlib.import_module("gamex.families.EA.formats.criterion+renderware.binary_campath").Binary_CamPath
 Binary_Zone = _rw.Binary_Zone
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
@@ -413,7 +415,7 @@ class CriterionArchive(BinaryArchive):
         if name == 'pedstats.dat': return (0, Binary_PedStats.factory)
         if name == 'surface.dat': return (0, Binary_Surface.factory)
         if name == 'fistfite.dat': return (0, Binary_Fist.factory)
-        if name == 'default.dat' or name == 'gta_vc.dat' or name == 'animviewer.dat': return (0, Binary_Load.factory)
+        if name == 'default.dat' or name == 'gta_vc.dat' or name == 'animviewer.dat' or (len(name) == 8 and name.startswith('map') and name.endswith('.dat') and '0' <= name[3] <= '7'): return (0, Binary_Load.factory)
         if name == 'ped.dat': return (0, Binary_Ped.factory)
         if name == 'pedgrp.dat': return (0, Binary_PedGrp.factory)
         if name == 'carcols.dat': return (0, Binary_Carcols.factory)
@@ -422,6 +424,8 @@ class CriterionArchive(BinaryArchive):
         if name == 'train.dat' or name == 'train2.dat': return (0, Binary_Train.factory)
         if name == 'flight.dat' or name == 'flight2.dat' or name == 'flight3.dat' or name == 'spath0.dat': return (0, Binary_Path.factory)
         if name == 'object.dat': return (0, Binary_Object.factory)
+        if name == 'main.sc' or name == 'debug.sc': return (0, Binary_Sc.factory)
+        if name.endswith('.dat') and name not in ('cullzone.dat', 'cullzoneempty.dat', 'waterpro.dat'): return (0, Binary_CamPath.factory)
         match _pathExtension(source.path).lower():
             case '.txd': return (0, Binary_Txd.factory)
             case '.dff': return (0, Binary_Dff.factory)

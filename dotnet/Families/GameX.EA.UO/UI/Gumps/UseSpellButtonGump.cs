@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Netcode.UO;
+using System;
 
 namespace GameX.EA.UO;
 
@@ -10,7 +11,7 @@ namespace GameX.EA.UO;
 /// Magery is 0x08C0, necromancy 0x5000, chivalry 0x5100, bushido 0x5420, ninjitsu 0x5320,
 /// spellweaving 0x59D8, mysticism 0x5DC0, each plus the 0-based index in that book.
 /// Bushido and ninjitsu are 0x20 past the page icons. Mastery is 0x0945 for 701 through 706 and 0x9B8B after.
-/// A left click calls UOLoginNet.CastSpell with that spell id, the index the book already passes.
+/// CastSpellsByOneClick casts on a left click that moved fewer than 5 pixels. With the flag off, a double-click casts that spell id, the index the book already passes.
 /// UIManager does not drag a child off its parent. A Shift-click on the book icon creates one of these
 /// at the mouse, 22 pixels up and left, the offset ClassicUO uses. A second Shift-click of that id
 /// shows the existing one instead of adding another.
@@ -47,7 +48,18 @@ public sealed class UseSpellButtonGump : Gump {
     }
 
     public override void OnMouseClick(int x, int y) {
+        var off = Mouse.LDragOffset;
+        if (SpellID > 0
+            && UOSettings.GetBool("CastSpellsByOneClick", false)
+            && Math.Abs(off.X) < 5
+            && Math.Abs(off.Y) < 5)
+            UOLoginNet.CastSpell(SpellID);
+    }
+
+    public override bool OnMouseDoubleClick(int x, int y) {
+        if (UOSettings.GetBool("CastSpellsByOneClick", false)) return false;
         if (SpellID > 0) UOLoginNet.CastSpell(SpellID);
+        return true;
     }
 
     /// <summary>One button per spell id. Brings that one to the front.</summary>

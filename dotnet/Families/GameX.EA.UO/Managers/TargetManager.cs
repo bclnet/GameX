@@ -245,11 +245,17 @@ public sealed class TargetManager {
 
             case CursorTarget.Grab:
                 if (SerialHelper.IsItem(serial)) {
-                    var bag = UOLoginNet.PlayerBackpack;
-                    // no GrabBagSerial in this tree
-                    if (bag != 0) {
+                    var backpack = UOLoginNet.PlayerBackpack;
+                    if (backpack != 0) {
+                        uint.TryParse(UOSettings.Get("GrabBagSerial", "0"), out var stored);
+                        var bag = stored != 0 ? stored : backpack;
+                        if (!_world.Items.ContainsKey(bag)) {
+                            UOSettings.Set("GrabBagSerial", 0u);
+                            bag = backpack;
+                        }
                         var amount = UOLoginNet.AmountOf(serial);
-                        // a ground stack amount is not stored
+                        if (amount == 0 && _world.Items.TryGetValue(serial, out var raw) && raw is Item ground && ground.OnGround && ground.Amount > 0)
+                            amount = ground.Amount;
                         if (amount == 0) amount = 1;
                         UOLoginNet.Send(OutgoingPackets.Send_PickUpRequest(serial, amount));
                         var version = UltimaOnline.Current?.Version ?? 0;
@@ -263,10 +269,8 @@ public sealed class TargetManager {
                 return;
 
             case CursorTarget.SetGrabBag:
-                if (SerialHelper.IsItem(serial)) {
-                    // no GrabBagSerial in this tree
-                    // no Print in this tree
-                }
+                if (SerialHelper.IsItem(serial))
+                    UOSettings.Set("GrabBagSerial", serial);
                 ClearTargetingWithoutTargetCancelPacket();
                 return;
 

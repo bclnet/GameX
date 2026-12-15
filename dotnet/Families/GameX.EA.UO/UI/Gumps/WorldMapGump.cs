@@ -13,7 +13,8 @@ namespace GameX.EA.UO;
 /// Zoom is ClassicUO's ten steps. Index 4 is 1, which is the minimap pixel step
 /// (sx - sy, sx + sy). The center is the player tile. A drag pans until the button
 /// comes up, then the center returns to the player. Wheel over the gump changes the step.
-/// Markers, pins, zones, and Profile are not read.
+/// User markers are MarkerFiles, plotted with the player dot when the file is shown and MapId is this facet.
+/// Pins, zones, and Profile are not read. Marker icons are not loaded.
 /// The sink key is 0x56100000, beside MiniMapGump's 0x55000000. DrawRaw keeps the first upload.
 /// </summary>
 public sealed class WorldMapGump : Gump {
@@ -297,7 +298,22 @@ public sealed class WorldMapGump : Gump {
             if (m.Serial == serial) continue;
             Stamp(sink, MobileDot, RedDot, m.X, m.Y, x, y);
         }
+        DrawMarkers(sink, x, y);
         Stamp(sink, PlayerDot, WhiteDot, _playerX, _playerY, x, y);
+    }
+
+    void DrawMarkers(IGumpArt sink, int x, int y) {
+        var files = MarkersManagerGump.MarkerFiles;
+        for (var i = 0; i < files.Count; i++) {
+            var file = files[i];
+            if (file.Hidden) continue;
+            var markers = file.Markers;
+            for (var j = 0; j < markers.Count; j++) {
+                var marker = markers[j];
+                if (marker.MapId != _facet) continue;
+                Stamp(sink, PlayerDot, WhiteDot, marker.X, marker.Y, x, y);
+            }
+        }
     }
 
     void Stamp(IGumpArt sink, int key, byte[] px, int wx, int wy, int ox, int oy) {

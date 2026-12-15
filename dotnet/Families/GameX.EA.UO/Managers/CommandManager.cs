@@ -9,7 +9,7 @@ namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO CommandManager. The table is info, datetime, hue, and debug.
-/// info opens InspectorGump after a client-side target. That gump is not in this tree.
+/// info starts SetTargetClientSide. hue starts HueCommandTarget. OnHueTarget prints the stored hue.
 /// </summary>
 public sealed class CommandManager {
     readonly Dictionary<string, Action<string[]>> _commands = new();
@@ -47,17 +47,20 @@ public sealed class CommandManager {
     }
 
     public void OnHueTarget(object entity) {
-        Mouse.LastLeftButtonClickTime = 0;
-        if (entity == null) return;
-        // gump is not ported
-        if (!GraphicOf(entity, out var graphic)) return;
-        // Mobile and Item do not store hue. MessageManager is not ported.
-        Trace.WriteLine(string.Format("Item ID: {0}\nHue: {1}", graphic, 0));
+        if (entity != null) {
+            if (GraphicOf(entity, out var graphic, out var hue, out var serial, out var x, out var y, out var z)) {
+                _world.TargetManager.Target(serial, graphic, x, y, (sbyte)z);
+                Trace.WriteLine(string.Format("Item ID: {0}\nHue: {1}", graphic, hue));
+            }
+            Mouse.LastLeftButtonClickTime = 0;
+        }
+        else Mouse.LastLeftButtonClickTime = 0;
     }
 
     void Info(string[] s) {
         if (UOLoginNet.HasTarget) UOLoginNet.CancelTarget();
-        // gump is not ported
+        if (_world.TargetManager.IsTargeting) _world.TargetManager.CancelTarget();
+        _world.TargetManager.SetTargeting(CursorTarget.SetTargetClientSide, CursorType.Target, TargetType.Neutral);
     }
 
     void Datetime(string[] s) {
@@ -67,31 +70,55 @@ public sealed class CommandManager {
 
     void Hue(string[] s) {
         if (UOLoginNet.HasTarget) UOLoginNet.CancelTarget();
-        // gump is not ported
+        if (_world.TargetManager.IsTargeting) _world.TargetManager.CancelTarget();
+        _world.TargetManager.SetTargeting(CursorTarget.HueCommandTarget, CursorType.Target, TargetType.Neutral);
     }
 
     void ToggleDebug(string[] s) => Debug = !Debug;
 
-    bool GraphicOf(object entity, out ushort graphic) {
+    bool GraphicOf(object entity, out ushort graphic, out ushort hue, out uint serial, out int x, out int y, out int z) {
         if (entity is Mobile mobile) {
             graphic = mobile.Body;
+            hue = mobile.Hue;
+            serial = mobile.Serial;
+            x = mobile.X;
+            y = mobile.Y;
+            z = mobile.Z;
             return true;
         }
         if (entity is Item item) {
             graphic = item.Graphic;
+            hue = item.Hue;
+            serial = item.Serial;
+            x = item.X;
+            y = item.Y;
+            z = item.Z;
             return true;
         }
-        if (entity is uint serial) {
-            if (_world.Mobiles.TryGetValue(serial, out var mob) && mob is Mobile m) {
+        if (entity is uint id) {
+            if (_world.Mobiles.TryGetValue(id, out var mob) && mob is Mobile m) {
                 graphic = m.Body;
+                hue = m.Hue;
+                serial = m.Serial;
+                x = m.X;
+                y = m.Y;
+                z = m.Z;
                 return true;
             }
-            if (_world.Items.TryGetValue(serial, out var it) && it is Item i) {
+            if (_world.Items.TryGetValue(id, out var it) && it is Item i) {
                 graphic = i.Graphic;
+                hue = i.Hue;
+                serial = i.Serial;
+                x = i.X;
+                y = i.Y;
+                z = i.Z;
                 return true;
             }
         }
         graphic = 0;
+        hue = 0;
+        serial = 0;
+        x = y = z = 0;
         return false;
     }
 }

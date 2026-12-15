@@ -1,12 +1,16 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Netcode.UO;
+using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Text;
 
 namespace GameX.EA.UO;
 
 /// <summary>
-/// ClassicUO ContainerManager. containers.txt is not read.
+/// ClassicUO ContainerManager. containers.txt is Data/Client/containers.txt
+/// under AppContext.BaseDirectory, the same folder as JournalLogs. A missing file is written from MakeDefault.
 /// The table is the gump id, the item-slot bounds, the sounds, and the minimizer.
 /// </summary>
 public sealed class ContainerManager {
@@ -115,8 +119,65 @@ public sealed class ContainerManager {
     }
 
     public void BuildContainerFile(bool force) {
-        // containers.txt is not the profile. The table stays MakeDefault.
-        MakeDefault();
+        // ClassicUO: Data/Client/containers.txt next to the executable.
+        var path = Path.Combine(AppContext.BaseDirectory, "Data", "Client");
+        if (!Directory.Exists(path)) Directory.CreateDirectory(path);
+        path = Path.Combine(path, "containers.txt");
+        if (!File.Exists(path) || force) {
+            MakeDefault();
+            using (var stream2 = new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.ReadWrite)) {
+                stream2.SetLength(0);
+                using var writer = new StreamWriter(stream2);
+                writer.WriteLine("# FORMAT");
+                writer.WriteLine("# GRAPHIC OPEN_SOUND_ID CLOSE_SOUND_ID LEFT TOP RIGHT BOTTOM ICONIZED_GRAPHIC [0 if not exists] MINIMIZER_AREA_X [0 if not exists] MINIMIZER_AREA_Y [0 if not exists]");
+                writer.WriteLine("# LEFT = X,  TOP = Y,  RIGHT = X + WIDTH,  BOTTOM = Y + HEIGHT");
+                writer.WriteLine();
+                writer.WriteLine();
+                foreach (KeyValuePair<ushort, ContainerData> e in _data) {
+                    writer.WriteLine($"{e.Value.Graphic} {e.Value.OpenSound} {e.Value.ClosedSound} {e.Value.X} {e.Value.Y} {e.Value.Width} {e.Value.Height} {e.Value.IconizedGraphic} {e.Value.MinimizerX} {e.Value.MinimizerY}");
+                }
+                writer.Close();
+            }
+        }
+        _data.Clear();
+        using (var stream = new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.ReadWrite))
+        using (var reader = new StreamReader(stream)) {
+            reader.BaseStream.Seek(0, SeekOrigin.Begin);
+            ReadContainerLines(reader.ReadToEnd());
+        }
+    }
+
+    /// <summary>ClassicUO TextFileParser: space, tab, and comma split tokens. # and ; comment. Quotes are ".</summary>
+    void ReadContainerLines(string text) {
+        var parser = new ContainerFileParser(text);
+        var line = 0;
+        while (!parser.IsEOF()) {
+            var ss = parser.ReadTokens();
+            if (ss != null && ss.Count != 0) {
+                if (ss.Count >= 7
+                    && ushort.TryParse(ss[0], out var graphic)
+                    && ushort.TryParse(ss[1], out var openSound)
+                    && ushort.TryParse(ss[2], out var closeSound)
+                    && int.TryParse(ss[3], out var x)
+                    && int.TryParse(ss[4], out var y)
+                    && int.TryParse(ss[5], out var w)
+                    && int.TryParse(ss[6], out var h)) {
+                    ushort iconized = 0;
+                    var minimizerX = 0;
+                    var minimizerY = 0;
+                    if (ss.Count >= 8 && ushort.TryParse(ss[7], out iconized)) {
+                        if (ss.Count >= 9 && int.TryParse(ss[8], out minimizerX)) {
+                            if (ss.Count >= 10 && int.TryParse(ss[9], out minimizerY)) {
+                                // nice!
+                            }
+                        }
+                    }
+                    Add(graphic, openSound, closeSound, x, y, w, h, iconized, minimizerX, minimizerY);
+                }
+                else Console.WriteLine($"Error parsing container data at line {line}");
+            }
+            line++;
+        }
     }
 
     /// <summary>ClassicUO MakeDefault. GRAPHIC OPEN CLOSE LEFT TOP RIGHT BOTTOM, then icon and minimizer when set.</summary>
@@ -324,6 +385,98 @@ public sealed class ContainerManager {
                 MinimizerY = minimizerY;
                 MinimizerWidth = 16;
                 MinimizerHeight = 16;
+            }
+        }
+    }
+
+    /// <summary>ClassicUO TextFileParser. Used only to read containers.txt.</summary>
+    sealed class ContainerFileParser {
+        readonly char[] _delimiters, _comments, _quotes;
+        readonly StringBuilder _sb = new StringBuilder();
+        readonly string _text;
+        int _eol;
+        int _pos;
+
+        public ContainerFileParser(string text) {
+            _delimiters = new[] { ' ', '\t', ',' };
+            _comments = new[] { '#', ';' };
+            _quotes = new[] { '"', '"' };
+            _text = text ?? "";
+        }
+
+        public bool IsEOF() => _pos >= _text.Length;
+
+        public List<string> ReadTokens() {
+            var result = new List<string>();
+            if (_pos >= _text.Length) return result;
+            _eol = _text.Length;
+            for (var i = _pos; i < _text.Length; i++) {
+                if (_text[i] == '\n') {
+                    _eol = i;
+                    break;
+                }
+            }
+            SkipToData();
+            while (_pos < _eol) {
+                if (IsComment()) break;
+                if (TryGetQuotePair(out var start, out var end)) ObtainQuotedData(end, start == end);
+                else ObtainUnquotedData();
+                if (_sb.Length > 0) {
+                    var token = _sb.ToString().Trim();
+                    if (token.Length > 0) result.Add(token);
+                    _sb.Clear();
+                }
+                SkipToData();
+            }
+            _pos = _eol + 1;
+            return result;
+        }
+
+        void SkipToData() {
+            while (_pos < _eol && IsDelimiter(_text[_pos])) _pos++;
+        }
+
+        bool IsDelimiter(char c) {
+            foreach (var d in _delimiters)
+                if (c == d) return true;
+            return false;
+        }
+
+        bool IsComment() {
+            foreach (var c in _comments)
+                if (_text[_pos] == c) return true;
+            return false;
+        }
+
+        bool TryGetQuotePair(out char startQuote, out char endQuote) {
+            for (var i = 0; i + 1 < _quotes.Length; i += 2) {
+                if (_text[_pos] == _quotes[i]) {
+                    startQuote = _quotes[i];
+                    endQuote = _quotes[i + 1];
+                    return true;
+                }
+            }
+            startQuote = endQuote = '\0';
+            return false;
+        }
+
+        void ObtainQuotedData(char endQuote, bool areTheSame) {
+            _pos++;
+            while (_pos < _eol) {
+                if (_text[_pos] == endQuote) {
+                    if (!areTheSame) _pos++;
+                    return;
+                }
+                _sb.Append(_text[_pos]);
+                _pos++;
+            }
+        }
+
+        void ObtainUnquotedData() {
+            while (_pos < _eol) {
+                if (IsDelimiter(_text[_pos]) || IsComment() || TryGetQuotePair(out _, out _)) return;
+                _sb.Append(_text[_pos]);
+                _pos++;
             }
         }
     }

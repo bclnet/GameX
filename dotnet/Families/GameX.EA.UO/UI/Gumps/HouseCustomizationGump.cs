@@ -8,7 +8,9 @@ namespace GameX.EA.UO;
 /// <summary>
 /// 0xD8 custom house. One gump per house serial. A later packet replaces the planes and the revision.
 /// 0xBF type 4 opens this chrome with an empty plane list when that serial is not already open.
-/// Each row is one component: id, x, y, z, and that plane's mode. The tile designer is not drawn.
+/// Each row is one component: id, x, y, z, and that plane's mode.
+/// The id is drawn as static art, the graphic plus 0x4000, through TryArtPixels and GumpArt.Sink.
+/// The tile designer is not drawn.
 /// Go-floor, backup, restore, sync, clear, commit, and revert send 0xD7 with the player serial.
 /// Close sends the building exit. Wall, door, erase, and the other tools are drawn and do not send.
 /// Commit sends. This list has no piece-legality flags.
@@ -49,6 +51,7 @@ public sealed class HouseCustomizationGump : Gump {
 
     readonly Label _components, _fixtures, _cost, _revision;
     readonly List<Label> _lines = [];
+    readonly List<(int Y, int File)> _pics = [];
     bool _closed;
 
     public HouseCustomizationGump(World world, UOCustomHouse house) : base(world, house.Serial, house.Serial) {
@@ -153,6 +156,7 @@ public sealed class HouseCustomizationGump : Gump {
             line.Dispose();
         }
         _lines.Clear();
+        _pics.Clear();
         var y = 192;
         var count = 0;
         for (var p = 0; p < planes.Length; p++) {
@@ -162,6 +166,8 @@ public sealed class HouseCustomizationGump : Gump {
             for (var i = 0; i < parts.Length; i++) {
                 var c = parts[i];
                 var row = new Label($"{c.Id:X4} {c.X} {c.Y} {c.Z} {plane.Mode}", false, 0x0481, 9) { X = 130, Y = y };
+                var file = (c.Id & 0x7FFF) + 0x4000;
+                if (c.Id != 0 && file <= 0xFFFF) _pics.Add((y, file));
                 Add(row);
                 _lines.Add(row);
                 y += 16;
@@ -174,6 +180,20 @@ public sealed class HouseCustomizationGump : Gump {
         _cost.Text = (count * 500).ToString();
         _revision.Text = house.Revision.ToString();
         WantUpdateSize = true;
+    }
+
+    /// <summary>Each stored component id, bottom-aligned on its row. A missing art file skips that picture.</summary>
+    public override bool Draw(int x, int y) {
+        if (!base.Draw(x, y)) return false;
+        var assets = UltimaOnline.Current?.Assets;
+        var sink = GumpArt.Sink;
+        if (assets == null || sink == null) return true;
+        for (var i = 0; i < _pics.Count; i++) {
+            var pic = _pics[i];
+            if (!assets.TryArtPixels(pic.File, out var px, out var w, out var h) || px == null) continue;
+            sink.DrawRaw(0x20000 | pic.File, x + 96, y + pic.Y + 16 - h, w, h, px, w, h);
+        }
+        return true;
     }
 
     void Pic(int x, int y, ushort graphic) {

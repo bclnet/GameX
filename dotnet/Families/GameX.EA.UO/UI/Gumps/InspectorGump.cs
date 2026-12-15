@@ -93,6 +93,12 @@ public sealed class InspectorGump : Gump {
                 seen.Z = mobile.Z;
                 seen.HasDirection = true;
                 seen.Direction = mobile.Direction;
+                seen.HasHue = true;
+                seen.Hue = mobile.Hue;
+                seen.HasFlags = true;
+                seen.Flags = mobile.Flags;
+                seen.HasNoto = true;
+                seen.Noto = mobile.Notoriety;
                 break;
             case Item item:
                 seen.HasSerial = true;
@@ -103,6 +109,14 @@ public sealed class InspectorGump : Gump {
                 seen.X = item.X;
                 seen.Y = item.Y;
                 seen.Z = item.Z;
+                seen.HasHue = true;
+                seen.Hue = item.Hue;
+                seen.HasAmount = true;
+                seen.Amount = item.Amount;
+                seen.HasContainer = true;
+                seen.Container = item.Container;
+                seen.HasLayer = true;
+                seen.Layer = item.Layer;
                 break;
             case UOMobileState mob:
                 seen.Mobile = true;
@@ -120,6 +134,8 @@ public sealed class InspectorGump : Gump {
                 seen.Flags = mob.Flags;
                 seen.HasNoto = true;
                 seen.Noto = mob.Notoriety;
+                seen.HasHue = true;
+                seen.Hue = mob.Hue;
                 break;
             case UOItemState it:
                 seen.HasSerial = true;
@@ -130,6 +146,10 @@ public sealed class InspectorGump : Gump {
                 seen.X = it.X;
                 seen.Y = it.Y;
                 seen.Z = it.Z;
+                seen.HasHue = true;
+                seen.Hue = it.Hue;
+                seen.HasAmount = true;
+                seen.Amount = it.Count;
                 break;
             case UOContainedState contained:
                 seen.HasSerial = true;
@@ -192,6 +212,7 @@ public sealed class InspectorGump : Gump {
             if (!seen.HasDirection) { seen.HasDirection = true; seen.Direction = mob.Direction; }
             if (!seen.HasFlags) { seen.HasFlags = true; seen.Flags = mob.Flags; }
             if (!seen.HasNoto) { seen.HasNoto = true; seen.Noto = mob.Notoriety; }
+            if (!seen.HasHue) { seen.HasHue = true; seen.Hue = mob.Hue; }
             break;
         }
         if (!seen.HasGraphic) {
@@ -201,6 +222,8 @@ public sealed class InspectorGump : Gump {
                 seen.HasGraphic = true;
                 seen.Graphic = it.Graphic;
                 if (!seen.HasPos) { seen.HasPos = true; seen.X = it.X; seen.Y = it.Y; seen.Z = it.Z; }
+                if (!seen.HasHue) { seen.HasHue = true; seen.Hue = it.Hue; }
+                if (!seen.HasAmount) { seen.HasAmount = true; seen.Amount = it.Count; }
                 break;
             }
         }
@@ -209,11 +232,17 @@ public sealed class InspectorGump : Gump {
             if (!seen.HasGraphic) { seen.HasGraphic = true; seen.Graphic = mobile.Body; }
             if (!seen.HasPos) { seen.HasPos = true; seen.X = mobile.X; seen.Y = mobile.Y; seen.Z = mobile.Z; }
             if (!seen.HasDirection) { seen.HasDirection = true; seen.Direction = mobile.Direction; }
+            if (!seen.HasHue) { seen.HasHue = true; seen.Hue = mobile.Hue; }
+            if (!seen.HasFlags) { seen.HasFlags = true; seen.Flags = mobile.Flags; }
+            if (!seen.HasNoto) { seen.HasNoto = true; seen.Noto = mobile.Notoriety; }
         }
-        if (World != null && !seen.HasGraphic && World.Items.TryGetValue(seen.Serial, out var rawItem) && rawItem is Item item) {
-            seen.HasGraphic = true;
-            seen.Graphic = item.Graphic;
+        if (World != null && !seen.Mobile && World.Items.TryGetValue(seen.Serial, out var rawItem) && rawItem is Item item) {
+            if (!seen.HasGraphic) { seen.HasGraphic = true; seen.Graphic = item.Graphic; }
             if (!seen.HasPos) { seen.HasPos = true; seen.X = item.X; seen.Y = item.Y; seen.Z = item.Z; }
+            if (!seen.HasHue) { seen.HasHue = true; seen.Hue = item.Hue; }
+            if (!seen.HasAmount) { seen.HasAmount = true; seen.Amount = item.Amount; }
+            if (!seen.HasContainer) { seen.HasContainer = true; seen.Container = item.Container; }
+            if (!seen.HasLayer) { seen.HasLayer = true; seen.Layer = item.Layer; }
         }
         if (!seen.HasGraphic) {
             for (var i = 0; i < _mobiles.Count; i++) {

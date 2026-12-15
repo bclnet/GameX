@@ -49,7 +49,7 @@ public sealed class Item {
     public ushort Hue { get; }
     public ushort Amount { get; }
     public uint Container { get; }
-    public byte Layer { get; }
+    public byte Layer { get; set; }
     public bool IsCorpse => Graphic == 0x2006;
     public bool OnGround => Container == 0;
 }

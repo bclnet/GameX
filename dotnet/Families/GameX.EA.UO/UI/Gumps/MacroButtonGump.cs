@@ -9,16 +9,16 @@ namespace GameX.EA.UO;
 /// ClassicUO MacroButtonGump. The face is 88 by 44. The name is hue 0x03B2, and 53 while the pointer is over it.
 /// Gump has no GumpType property. This gump stores GumpType.MacroButton.
 /// World has no Macros. The button keeps one MacroManager and ticks it while the button is open.
-/// A left double-click runs the macro. CastSpellsByOneClick defaults to false, so one click does not.
-/// Profile path is not ported. Save and Restore do not open a profile file.
+/// A left double-click runs the macro. CastSpellsByOneClick is UOSettings, and a left click runs it when that flag is on.
+/// Save and Restore do not open a profile file.
 /// </summary>
 public class MacroButtonGump : AnchorableGump {
     const int IdleKey = 0x57400002;
     const int HotKey = 0x57400003;
     const int FrameKey = 0x57400004;
 
-    // Profile path is not ported. CastSpellsByOneClick defaults to false.
-    static readonly bool CastSpellsByOneClick = false;
+    // ClassicUO ProfileManager.CurrentProfile.CastSpellsByOneClick. OptionsGump writes the same key.
+    static bool CastSpellsByOneClick => UOSettings.GetBool("CastSpellsByOneClick", false);
 
     // r = g = b = 30, and DimGray 105. The frame is Gray 128.
     static readonly byte[] IdlePx = { 0x63, 0x8C };
@@ -136,8 +136,8 @@ public class MacroButtonGump : AnchorableGump {
         return _manager;
     }
 
-    // ClassicUO Keyboard.Alt. Mouse has no key state.
-    static bool AltDown() => false;
+    // ClassicUO Keyboard.Alt. AnchorableGump reads the same GameController flag.
+    static bool AltDown() => GameController.Alt;
 
     static void Frame(IGumpArt sink, int x, int y, int w, int h) {
         sink.DrawRaw(FrameKey, x, y, w, 1, GrayPx, 1, 1);

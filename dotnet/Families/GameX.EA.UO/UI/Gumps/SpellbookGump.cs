@@ -14,6 +14,7 @@ namespace GameX.EA.UO;
 /// Shift-click on a spell icon creates one UseSpellButtonGump for that spell id at the mouse.
 /// A second Shift-click of the same id shows that one. A click without Shift still casts on double-click.
 /// This host has no drag that pulls a child out.
+/// A spell icon shows ClilocText of that book's offset plus the 0-based index, max width 250. A drag clears it.
 /// </summary>
 public sealed class SpellbookGump : Gump {
     readonly BookPic _pic;
@@ -24,6 +25,7 @@ public sealed class SpellbookGump : Gump {
     readonly List<UOItemState> _worldItems = [];
     readonly List<UOMobileState> _mobiles = [];
     readonly List<UOEquipState> _equip = [];
+    readonly Tooltip _tip;
     Button[] _circles;
     BookKind _kind;
     ushort _graphic, _bookGraphic, _minGraphic;
@@ -33,6 +35,7 @@ public sealed class SpellbookGump : Gump {
     bool _ready, _minimized;
 
     public SpellbookGump(uint serial) : base(UIManager.GetGump<WorldGump>()?.World, serial, serial) {
+        _tip = new Tooltip(World);
         X = 64;
         Y = 64;
         CanMove = true;
@@ -57,6 +60,32 @@ public sealed class SpellbookGump : Gump {
             Fill();
         }
         base.Update();
+    }
+
+    public override bool Draw(int x, int y) {
+        var drawn = base.Draw(x, y);
+        if (drawn) ShowSpellTip();
+        return drawn;
+    }
+
+    // ClassicUO icon tooltip: offset + the 0-based index, max width 250, while the pointer is over the icon and the mouse is not dragging.
+    void ShowSpellTip() {
+        string text = null;
+        if (!Mouse.IsDragging) {
+            for (var c = UIManager.MouseOverControl; c != null && c != this; c = c.Parent) {
+                if (c is SpellIcon icon) {
+                    var offset = TipOffset(_kind, icon.Index);
+                    if (offset > 0) text = UOGamePackets.ClilocText(offset + icon.Index);
+                    break;
+                }
+            }
+        }
+        if (string.IsNullOrEmpty(text)) {
+            _tip.Clear();
+            return;
+        }
+        if (_tip.IsEmpty || _tip.Text != text) _tip.SetText(text, 250);
+        _tip.Draw(UIManager.MouseX, UIManager.MouseY + 24);
     }
 
     public override void OnButtonClick(int buttonID) {
@@ -217,7 +246,7 @@ public sealed class SpellbookGump : Gump {
             }
             placed++;
             var spellId = SpellId(info.Kind, i);
-            var pic = new SpellIcon(this, iconX, 40, IconOf(info, i), spellId);
+            var pic = new SpellIcon(this, iconX, 40, IconOf(info, i), spellId, i);
             if (!pic.IsDisposed) Place(pic, page1);
             if (info.Kind == BookKind.Magery) {
                 var circle = i >> 3;
@@ -299,6 +328,19 @@ public sealed class SpellbookGump : Gump {
 
     static bool On(ulong bits, int index) => (uint)index < 64 && (bits & (1UL << index)) != 0;
 
+    // ClassicUO GetSpellToolTip. Mastery is the icon branch: i < 6 uses 1115689, otherwise 1155938 - 6. A kind with no offset is 0.
+    static int TipOffset(BookKind kind, int index) => kind switch {
+        BookKind.Magery => 1061290,
+        BookKind.Necromancy => 1061390,
+        BookKind.Chivalry => 1061490,
+        BookKind.Bushido => 1063263,
+        BookKind.Ninjitsu => 1063279,
+        BookKind.Spellweaving => 1072042,
+        BookKind.Mysticism => 1095193,
+        BookKind.Mastery => index < 6 ? 1115689 : 1155938 - 6,
+        _ => 0,
+    };
+
     static ushort IconOf(BookInfo info, int index) {
         if (info.Kind != BookKind.Mastery) return (ushort)(info.Icon + index);
         if (index < 6) return (ushort)(0x0945 + index);
@@ -354,10 +396,13 @@ public sealed class SpellbookGump : Gump {
         readonly SpellbookGump _book;
         readonly int _id;
 
-        public SpellIcon(SpellbookGump book, int x, int y, ushort graphic, int id) : base(x, y, graphic, 0) {
+        public SpellIcon(SpellbookGump book, int x, int y, ushort graphic, int id, int index) : base(x, y, graphic, 0) {
             _book = book;
             _id = id;
+            Index = index;
         }
+
+        public int Index { get; }
 
         public override void OnMouseClick(int x, int y) {
             if (!GameController.Shift || _id <= 0) return;

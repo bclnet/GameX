@@ -1412,12 +1412,20 @@ fn gxtTable() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Gxt: table")
 #[derive(Clone, Debug)]
 pub struct Binary_Ide {
     pub Sections: Vec<IdeSection>,
+    pub Objs: Vec<IdeObj>,
+    pub Tobjs: Vec<IdeTobj>,
+    pub Weaps: Vec<IdeWeap>,
+    pub Hiers: Vec<IdeHier>,
+    pub Peds: Vec<IdePed>,
+    pub Cars: Vec<IdeCar>,
+    pub Fxs: Vec<IdeFx>,
 }
 
 #[derive(Clone, Debug)]
 pub struct IdeSection {
     pub Name: String,
     pub Rows: Vec<Vec<String>>,
+    pub Comments: Vec<String>,
 }
 
 impl Binary_Ide {
@@ -1430,7 +1438,59 @@ impl Binary_Ide {
     }
 
     pub fn read(data: &[u8]) -> io::Result<Self> {
-        Ok(Self { Sections: Self::sectionsOf(data, "Binary_Ide: truncated")? })
+        let sections = Self::sectionsOf(data, "Binary_Ide: truncated")?;
+        let mut objs = Vec::new();
+        let mut tobjs = Vec::new();
+        let mut weaps = Vec::new();
+        let mut hiers = Vec::new();
+        let mut peds = Vec::new();
+        let mut cars = Vec::new();
+        let mut fxs = Vec::new();
+        for section in &sections {
+            if section.Name.eq_ignore_ascii_case("objs") {
+                for row in &section.Rows {
+                    if let Some(obj) = ideTryObj(row) { objs.push(obj); }
+                }
+            } else if section.Name.eq_ignore_ascii_case("tobj") {
+                for row in &section.Rows {
+                    if let Some(tobj) = ideTryTobj(row) { tobjs.push(tobj); }
+                }
+            } else if section.Name.eq_ignore_ascii_case("weap") {
+                for row in &section.Rows {
+                    if let Some(weap) = ideTryWeap(row) { weaps.push(weap); }
+                }
+            } else if section.Name.eq_ignore_ascii_case("hier") {
+                for row in &section.Rows {
+                    if let Some(hier) = ideTryHier(row) { hiers.push(hier); }
+                }
+            } else if section.Name.eq_ignore_ascii_case("peds") {
+                let mut got = Vec::new();
+                let mut ok = true;
+                for row in &section.Rows {
+                    match ideTryPed(row) {
+                        Some(ped) => got.push(ped),
+                        None => { ok = false; break; }
+                    }
+                }
+                if ok { peds.extend(got); }
+            } else if section.Name.eq_ignore_ascii_case("cars") {
+                if !ideCarsComment(&section.Comments) { continue; }
+                for row in &section.Rows {
+                    if let Some(car) = ideTryCar(row) { cars.push(car); }
+                }
+            } else if section.Name.eq_ignore_ascii_case("2dfx") {
+                let mut got = Vec::new();
+                let mut ok = true;
+                for row in &section.Rows {
+                    match ideTryFx(row) {
+                        Some(fx) => got.push(fx),
+                        None => { ok = false; break; }
+                    }
+                }
+                if ok { fxs.extend(got); }
+            }
+        }
+        Ok(Self { Sections: sections, Objs: objs, Tobjs: tobjs, Weaps: weaps, Hiers: hiers, Peds: peds, Cars: cars, Fxs: fxs })
     }
 
     pub fn sectionsOf(data: &[u8], error: &str) -> io::Result<Vec<IdeSection>> {
@@ -1438,14 +1498,20 @@ impl Binary_Ide {
         let mut sections = Vec::new();
         let mut cur: Option<String> = None;
         let mut rows: Vec<Vec<String>> = Vec::new();
+        let mut comments: Vec<String> = Vec::new();
         for raw in text.split('\n') {
             let line = raw.trim();
-            if line.is_empty() || line.starts_with('#') { continue; }
+            if line.is_empty() { continue; }
+            if line.starts_with('#') {
+                if cur.is_some() { comments.push(line.to_string()); }
+                continue;
+            }
             if cur.is_none() {
                 cur = Some(line.to_string());
                 rows.clear();
+                comments.clear();
             } else if line.eq_ignore_ascii_case("end") {
-                sections.push(IdeSection { Name: cur.take().unwrap(), Rows: std::mem::take(&mut rows) });
+                sections.push(IdeSection { Name: cur.take().unwrap(), Rows: std::mem::take(&mut rows), Comments: std::mem::take(&mut comments) });
             } else {
                 rows.push(line.split(',').map(|part| part.trim().to_string()).collect());
             }
@@ -1457,9 +1523,260 @@ impl Binary_Ide {
 
 impl IHaveMetaInfo for Binary_Ide {
     fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, _file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
-        let items = self.Sections.iter().map(|section| metaLine(format!("{}: {}", section.Name, section.Rows.len()))).collect();
+        let mut items = vec![
+            metaLine(format!("Objs: {}", self.Objs.len())),
+            metaLine(format!("Tobjs: {}", self.Tobjs.len())),
+            metaLine(format!("Weaps: {}", self.Weaps.len())),
+            metaLine(format!("Hiers: {}", self.Hiers.len())),
+            metaLine(format!("Peds: {}", self.Peds.len())),
+            metaLine(format!("Cars: {}", self.Cars.len())),
+            metaLine(format!("Fxs: {}", self.Fxs.len())),
+        ];
+        items.extend(self.Sections.iter().map(|section| metaLine(format!("{}: {}", section.Name, section.Rows.len()))));
         vec![MetaInfo::new(Some("Definitions".into()), Tag::None, items, false)]
     }
+}
+
+// objs is id, model, texture, the count of draw distances, those distances, and flags. tobj adds time on and time off.
+
+#[derive(Clone, Debug)]
+pub struct IdeObj {
+    pub Id: i32,
+    pub Model: String,
+    pub Texture: String,
+    pub DrawDistances: Vec<f32>,
+    pub Flags: i32,
+}
+
+#[derive(Clone, Debug)]
+pub struct IdeTobj {
+    pub Id: i32,
+    pub Model: String,
+    pub Texture: String,
+    pub DrawDistances: Vec<f32>,
+    pub Flags: i32,
+    pub TimeOn: i32,
+    pub TimeOff: i32,
+}
+
+// weap is id, model, texture, an animation name, a count, one draw distance, and flags.
+
+#[derive(Clone, Debug)]
+pub struct IdeWeap {
+    pub Id: i32,
+    pub Model: String,
+    pub Texture: String,
+    pub Anim: String,
+    pub Count: i32,
+    pub DrawDistance: i32,
+    pub Flags: i32,
+}
+
+// hier is id, model, and texture.
+
+#[derive(Clone, Debug)]
+pub struct IdeHier {
+    pub Id: i32,
+    pub Model: String,
+    pub Texture: String,
+}
+
+fn ideTryObj(row: &[String]) -> Option<IdeObj> {
+    let (id, model, texture, distances, flags, _) = ideTryBody(row, 1)?;
+    Some(IdeObj { Id: id, Model: model, Texture: texture, DrawDistances: distances, Flags: flags })
+}
+
+fn ideTryTobj(row: &[String]) -> Option<IdeTobj> {
+    let (id, model, texture, distances, flags, tail) = ideTryBody(row, 3)?;
+    Some(IdeTobj { Id: id, Model: model, Texture: texture, DrawDistances: distances, Flags: flags, TimeOn: tail[1], TimeOff: tail[2] })
+}
+
+fn ideTryWeap(row: &[String]) -> Option<IdeWeap> {
+    if row.len() != 7 { return None; }
+    Some(IdeWeap {
+        Id: row[0].parse::<i32>().ok()?,
+        Model: row[1].clone(),
+        Texture: row[2].clone(),
+        Anim: row[3].clone(),
+        Count: row[4].parse::<i32>().ok()?,
+        DrawDistance: row[5].parse::<i32>().ok()?,
+        Flags: row[6].parse::<i32>().ok()?,
+    })
+}
+
+fn ideTryHier(row: &[String]) -> Option<IdeHier> {
+    if row.len() != 3 { return None; }
+    Some(IdeHier { Id: row[0].parse::<i32>().ok()?, Model: row[1].clone(), Texture: row[2].clone() })
+}
+
+fn ideTryBody(row: &[String], tail: usize) -> Option<(i32, String, String, Vec<f32>, i32, Vec<i32>)> {
+    if tail < 1 || row.len() < 5 + tail { return None; }
+    let id = row[0].parse::<i32>().ok()?;
+    let count = row[3].parse::<i32>().ok()?;
+    if count < 1 { return None; }
+    let need = 4usize.checked_add(count as usize)?.checked_add(tail)?;
+    if row.len() != need { return None; }
+    let mut distances = Vec::with_capacity(count as usize);
+    for i in 0..count as usize { distances.push(row[4 + i].parse::<f32>().ok()?); }
+    let mut rest = Vec::with_capacity(tail);
+    for i in 0..tail { rest.push(row[4 + count as usize + i].parse::<i32>().ok()?); }
+    let flags = *rest.first()?;
+    Some((id, row[1].clone(), row[2].clone(), distances, flags, rest))
+}
+
+// peds is ten columns. Column 7 stays text. One row that is not those ten columns leaves the section raw.
+
+#[derive(Clone, Debug)]
+pub struct IdePed {
+    pub Id: i32,
+    pub Model: String,
+    pub Texture: String,
+    pub PedType: String,
+    pub Stat: String,
+    pub Anim: String,
+    pub Mask: String,
+    pub AnimFile: String,
+    pub Radio1: i32,
+    pub Radio2: i32,
+}
+
+fn ideTryPed(row: &[String]) -> Option<IdePed> {
+    if row.len() != 10 { return None; }
+    Some(IdePed {
+        Id: row[0].parse::<i32>().ok()?,
+        Model: row[1].clone(),
+        Texture: row[2].clone(),
+        PedType: row[3].clone(),
+        Stat: row[4].clone(),
+        Anim: row[5].clone(),
+        Mask: row[6].clone(),
+        AnimFile: row[7].clone(),
+        Radio1: row[8].parse::<i32>().ok()?,
+        Radio2: row[9].parse::<i32>().ok()?,
+    })
+}
+
+// cars is the eleven names in the cars comment. Type car and bike add wheel id and wheel scale. Type plane adds a lod model id. Without that comment the section stays raw.
+
+#[derive(Clone, Debug)]
+pub struct IdeCar {
+    pub Id: i32,
+    pub Model: String,
+    pub Texture: String,
+    pub Type: String,
+    pub Handling: String,
+    pub Game: String,
+    pub Anim: String,
+    pub Class: String,
+    pub Frq: i32,
+    pub Lvl: i32,
+    pub Comprules: String,
+    pub WheelId: Option<i32>,
+    pub WheelScale: Option<f32>,
+    pub LodId: Option<i32>,
+}
+
+fn ideCarsComment(comments: &[String]) -> bool {
+    let mut wheels = false;
+    let mut plane = false;
+    for line in comments {
+        if line.contains("wheelmodelId") && line.contains("wheel scale") { wheels = true; }
+        if line.contains("one extra field") && line.contains("low level of detail") { plane = true; }
+    }
+    wheels && plane
+}
+
+fn ideTryCar(row: &[String]) -> Option<IdeCar> {
+    if row.len() < 11 { return None; }
+    let id = row[0].parse::<i32>().ok()?;
+    let frq = row[8].parse::<i32>().ok()?;
+    let lvl = row[9].parse::<i32>().ok()?;
+    let mut wheelId = None;
+    let mut wheelScale = None;
+    let mut lodId = None;
+    if row[3].eq_ignore_ascii_case("car") || row[3].eq_ignore_ascii_case("bike") {
+        if row.len() != 13 { return None; }
+        wheelId = Some(row[11].parse::<i32>().ok()?);
+        wheelScale = Some(row[12].parse::<f32>().ok()?);
+    } else if row[3].eq_ignore_ascii_case("plane") {
+        if row.len() != 12 { return None; }
+        lodId = Some(row[11].parse::<i32>().ok()?);
+    } else if row.len() != 11 { return None; }
+    Some(IdeCar {
+        Id: id,
+        Model: row[1].clone(),
+        Texture: row[2].clone(),
+        Type: row[3].clone(),
+        Handling: row[4].clone(),
+        Game: row[5].clone(),
+        Anim: row[6].clone(),
+        Class: row[7].clone(),
+        Frq: frq,
+        Lvl: lvl,
+        Comprules: row[10].clone(),
+        WheelId: wheelId,
+        WheelScale: wheelScale,
+        LodId: lodId,
+    })
+}
+
+// 2dfx kind is the ninth column. Kind 0 has 20 columns, 1 has 14, 3 has 16, and 4 has 10. One row that breaks that leaves the section raw.
+
+#[derive(Clone, Debug)]
+pub struct IdeFx {
+    pub Id: i32,
+    pub X: f32,
+    pub Y: f32,
+    pub Z: f32,
+    pub N4: i32,
+    pub N5: i32,
+    pub N6: i32,
+    pub N7: i32,
+    pub Kind: i32,
+    pub Text: Vec<String>,
+    pub Values: Vec<f32>,
+}
+
+fn ideFxWidth(kind: i32) -> Option<usize> {
+    match kind {
+        0 => Some(20),
+        1 => Some(14),
+        3 => Some(16),
+        4 => Some(10),
+        _ => None,
+    }
+}
+
+fn ideTryFx(row: &[String]) -> Option<IdeFx> {
+    if row.len() < 9 { return None; }
+    let kind = row[8].parse::<i32>().ok()?;
+    if row.len() != ideFxWidth(kind)? { return None; }
+    let mut text = Vec::new();
+    let mut values = Vec::new();
+    for (i, cell) in row.iter().enumerate().skip(9) {
+        if cell.is_empty() {
+            if i + 1 != row.len() { return None; }
+            continue;
+        }
+        if cell.len() >= 2 && cell.starts_with('"') && cell.ends_with('"') {
+            text.push(cell[1..cell.len() - 1].to_string());
+            continue;
+        }
+        values.push(cell.parse::<f32>().ok()?);
+    }
+    Some(IdeFx {
+        Id: row[0].parse::<i32>().ok()?,
+        X: row[1].parse::<f32>().ok()?,
+        Y: row[2].parse::<f32>().ok()?,
+        Z: row[3].parse::<f32>().ok()?,
+        N4: row[4].parse::<i32>().ok()?,
+        N5: row[5].parse::<i32>().ok()?,
+        N6: row[6].parse::<i32>().ok()?,
+        N7: row[7].parse::<i32>().ok()?,
+        Kind: kind,
+        Text: text,
+        Values: values,
+    })
 }
 
 // #endregion
@@ -1470,6 +1787,9 @@ impl IHaveMetaInfo for Binary_Ide {
 pub struct Binary_Ipl {
     pub Sections: Vec<IdeSection>,
     pub Instances: Vec<IplInst>,
+    pub Culls: Vec<IplCull>,
+    pub Occls: Vec<IplOccl>,
+    pub Paths: Vec<IplPathGroup>,
 }
 
 #[derive(Clone, Debug)]
@@ -1494,19 +1814,38 @@ impl Binary_Ipl {
     pub fn read(data: &[u8]) -> io::Result<Self> {
         let sections = Binary_Ide::sectionsOf(data, "Binary_Ipl: truncated")?;
         let mut insts = Vec::new();
+        let mut culls = Vec::new();
+        let mut occls = Vec::new();
+        let mut paths = Vec::new();
         for section in &sections {
-            if !section.Name.eq_ignore_ascii_case("inst") { continue; }
-            for row in &section.Rows {
-                if let Some(inst) = iplTryInst(row) { insts.push(inst); }
+            if section.Name.eq_ignore_ascii_case("inst") {
+                for row in &section.Rows {
+                    if let Some(inst) = iplTryInst(row) { insts.push(inst); }
+                }
+            } else if section.Name.eq_ignore_ascii_case("cull") {
+                for row in &section.Rows {
+                    if let Some(cull) = iplTryCull(row) { culls.push(cull); }
+                }
+            } else if section.Name.eq_ignore_ascii_case("occl") {
+                for row in &section.Rows {
+                    if let Some(occl) = iplTryOccl(row) { occls.push(occl); }
+                }
+            } else if section.Name.eq_ignore_ascii_case("path") {
+                if let Some(groups) = iplTryPaths(&section.Rows) { paths.extend(groups); }
             }
         }
-        Ok(Self { Sections: sections, Instances: insts })
+        Ok(Self { Sections: sections, Instances: insts, Culls: culls, Occls: occls, Paths: paths })
     }
 }
 
 impl IHaveMetaInfo for Binary_Ipl {
     fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
-        let mut items = vec![metaLine(format!("Instances: {}", self.Instances.len()))];
+        let mut items = vec![
+            metaLine(format!("Instances: {}", self.Instances.len())),
+            metaLine(format!("Culls: {}", self.Culls.len())),
+            metaLine(format!("Occls: {}", self.Occls.len())),
+            metaLine(format!("Paths: {}", self.Paths.len())),
+        ];
         for section in &self.Sections { items.push(metaLine(format!("{}: {}", section.Name, section.Rows.len()))); }
         let name = match file {
             Some(f) => f.path.rsplit(['\\', '/']).next().unwrap_or("ipl").to_string(),
@@ -1540,6 +1879,112 @@ fn iplTryInst(row: &[String]) -> Option<IplInst> {
         Position: Vec3::new(x, y, z),
         Scale: Vec3::new(sx, sy, sz),
         Rotation: Vec4::new(rx, ry, rz, rw),
+    })
+}
+
+// cull is a center, a lower corner, an upper corner, flags, and one trailing integer.
+
+#[derive(Clone, Debug)]
+pub struct IplCull {
+    pub Center: Vec3,
+    pub Min: Vec3,
+    pub Max: Vec3,
+    pub Flags: i32,
+}
+
+fn iplTryCull(row: &[String]) -> Option<IplCull> {
+    if row.len() != 11 { return None; }
+    let cx = row[0].parse::<f32>().ok()?;
+    let cy = row[1].parse::<f32>().ok()?;
+    let cz = row[2].parse::<f32>().ok()?;
+    let x0 = row[3].parse::<f32>().ok()?;
+    let y0 = row[4].parse::<f32>().ok()?;
+    let z0 = row[5].parse::<f32>().ok()?;
+    let x1 = row[6].parse::<f32>().ok()?;
+    let y1 = row[7].parse::<f32>().ok()?;
+    let z1 = row[8].parse::<f32>().ok()?;
+    let flags = row[9].parse::<i32>().ok()?;
+    row[10].parse::<i32>().ok()?;
+    Some(IplCull { Center: Vec3::new(cx, cy, cz), Min: Vec3::new(x0, y0, z0), Max: Vec3::new(x1, y1, z1), Flags: flags })
+}
+
+// occl is a position, three positive sizes, and a rotation.
+
+#[derive(Clone, Debug)]
+pub struct IplOccl {
+    pub Position: Vec3,
+    pub Size: Vec3,
+    pub Rotation: f32,
+}
+
+// path is one two-column header and the twelve point rows after it. A two-column row in those twelve leaves the section raw.
+
+#[derive(Clone, Debug)]
+pub struct IplPathGroup {
+    pub A: i32,
+    pub B: i32,
+    pub Points: Vec<IplPathPoint>,
+}
+
+#[derive(Clone, Debug)]
+pub struct IplPathPoint {
+    pub N0: i32,
+    pub N1: i32,
+    pub N2: i32,
+    pub N3: f32,
+    pub N4: f32,
+    pub N5: f32,
+    pub N6: f32,
+    pub N7: i32,
+    pub N8: i32,
+    pub N9: i32,
+    pub N10: i32,
+    pub N11: f32,
+}
+
+fn iplTryPaths(rows: &[Vec<String>]) -> Option<Vec<IplPathGroup>> {
+    if rows.len() % 13 != 0 { return None; }
+    let mut groups = Vec::new();
+    let mut i = 0;
+    while i < rows.len() {
+        let head = &rows[i];
+        if head.len() != 2 { return None; }
+        let a = head[0].parse::<i32>().ok()?;
+        let b = head[1].parse::<i32>().ok()?;
+        let mut points = Vec::with_capacity(12);
+        for n in 0..12 {
+            points.push(iplTryPoint(&rows[i + 1 + n])?);
+        }
+        groups.push(IplPathGroup { A: a, B: b, Points: points });
+        i += 13;
+    }
+    Some(groups)
+}
+
+fn iplTryPoint(row: &[String]) -> Option<IplPathPoint> {
+    if row.len() != 12 { return None; }
+    Some(IplPathPoint {
+        N0: row[0].parse::<i32>().ok()?,
+        N1: row[1].parse::<i32>().ok()?,
+        N2: row[2].parse::<i32>().ok()?,
+        N3: row[3].parse::<f32>().ok()?,
+        N4: row[4].parse::<f32>().ok()?,
+        N5: row[5].parse::<f32>().ok()?,
+        N6: row[6].parse::<f32>().ok()?,
+        N7: row[7].parse::<i32>().ok()?,
+        N8: row[8].parse::<i32>().ok()?,
+        N9: row[9].parse::<i32>().ok()?,
+        N10: row[10].parse::<i32>().ok()?,
+        N11: row[11].parse::<f32>().ok()?,
+    })
+}
+
+fn iplTryOccl(row: &[String]) -> Option<IplOccl> {
+    if row.len() != 7 { return None; }
+    Some(IplOccl {
+        Position: Vec3::new(row[0].parse::<f32>().ok()?, row[1].parse::<f32>().ok()?, row[2].parse::<f32>().ok()?),
+        Size: Vec3::new(row[3].parse::<f32>().ok()?, row[4].parse::<f32>().ok()?, row[5].parse::<f32>().ok()?),
+        Rotation: row[6].parse::<f32>().ok()?,
     })
 }
 

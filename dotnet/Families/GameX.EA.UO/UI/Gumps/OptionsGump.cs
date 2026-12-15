@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Formats.UO;
+using GameX.EA.Netcode.UO;
 using System;
 using System.Collections.Generic;
 
@@ -10,7 +11,7 @@ namespace GameX.EA.UO;
 /// ClassicUO OptionsGump. The left column is the twelve pages plus Ignore List.
 /// Cancel, Apply, Default, and OK sit on the bottom. Apply copies the controls
 /// into the fields below and writes them to UOSettings. Info bars and macros keep their own stores.
-/// ShowPublicHouseContent is not sent. The host window, camera zoom, and world light are not changed.
+/// ShowPublicHouseContent is sent when that checkbox changes. The host window, camera zoom, and world light are not changed.
 /// ClassicUO draws these rows with font 0xFF (its unicode sentinel). DrawText here is fonts.mul, so the rows use font 1.
 /// </summary>
 public sealed class OptionsGump : Gump {
@@ -58,6 +59,10 @@ public sealed class OptionsGump : Gump {
     public bool IgnoreGuildMessages;
     public int MaxJournalFiles = 100;
     public bool JournalFileWithSerial;
+    public bool ShowJournalClient = true;
+    public bool ShowJournalObjects = true;
+    public bool ShowJournalSystem = true;
+    public bool ShowJournalGuildAlly = true;
     public ushort SpeechHue = 0x02B2;
     public ushort WhisperHue = 0x0033;
     public ushort EmoteHue = 0x0021;
@@ -249,6 +254,7 @@ public sealed class OptionsGump : Gump {
     Checkbox _enableSounds, _enableMusic, _footStepsSound, _combatMusic, _musicInBackground, _loginMusic;
     OptionsFontSelector _fontSelectorChat, _tooltipFontSelector;
     Checkbox _forceUnicodeJournal, _maxJournalFilesEnabled, _journalFileWithSerial;
+    Checkbox _showJournalClient, _showJournalObjects, _showJournalSystem, _showJournalGuildAlly;
     OptionsInput _gameWindowHeight, _gameWindowPositionX, _gameWindowPositionY, _gameWindowWidth, _maxJournalFiles;
     Checkbox _gameWindowLock, _gameWindowFullsize, _hideScreenshotStoredInMessage;
     Checkbox _highlightObjects, _enablePathfind, _useShiftPathfind, _alwaysRun, _alwaysRunUnlessHidden, _fastRotation;
@@ -691,6 +697,14 @@ public sealed class OptionsGump : Gump {
         y += Row(_ignoreAllianceMessages) + 2;
         Place(area, _useAlternateJournal = Check("Use alternative journal", UseAlternateJournal), 5, y);
         y += Row(_useAlternateJournal) + 2;
+        Place(area, _showJournalSystem = Check("System", ShowJournalSystem), 5, y);
+        y += Row(_showJournalSystem) + 2;
+        Place(area, _showJournalObjects = Check("Objects", ShowJournalObjects), 5, y);
+        y += Row(_showJournalObjects) + 2;
+        Place(area, _showJournalClient = Check("Client", ShowJournalClient), 5, y);
+        y += Row(_showJournalClient) + 2;
+        Place(area, _showJournalGuildAlly = Check("Guild", ShowJournalGuildAlly), 5, y);
+        y += Row(_showJournalGuildAlly) + 2;
         Place(area, _partyMessagesOverhead = Check("Show party messages overhead", OverheadPartyMessages), 5, y);
         y += 35;
         var random = new OptionsTextButton(5, y, 140, 25, "Randomize speech hues", -1, false);
@@ -843,7 +857,7 @@ public sealed class OptionsGump : Gump {
         y += Row(_overrideContainerLocation) + 12;
         var rebuild = new OptionsTextButton(x, y, 130, 30, "Rebuild containers.txt", -1, false) { IsSelected = true };
         rebuild.Clicked = () => {
-            // ContainerManager is not held on World. Profile path is not ported.
+            World.ContainerManager.BuildContainerFile(true);
         };
         area.Add(rebuild);
     }
@@ -917,8 +931,10 @@ public sealed class OptionsGump : Gump {
         UseObjectsFading = On(_objectsFading, UseObjectsFading);
         TextFading = On(_textFading, TextFading);
         UseSmoothBoatMovement = On(_useSmoothBoat, UseSmoothBoatMovement);
-        // ShowPublicHouseContent is not sent.
-        ShowHouseContent = On(_showHouseContent, ShowHouseContent);
+        var showHouse = On(_showHouseContent, ShowHouseContent);
+        if (showHouse != ShowHouseContent)
+            UOLoginNet.Send(OutgoingPackets.Send_ShowPublicHouseContent(showHouse));
+        ShowHouseContent = showHouse;
 
         EnableSound = On(_enableSounds, EnableSound);
         EnableMusic = On(_enableMusic, EnableMusic);
@@ -1008,6 +1024,10 @@ public sealed class OptionsGump : Gump {
         IgnoreGuildMessages = On(_ignoreGuildMessages, IgnoreGuildMessages);
         IgnoreAllianceMessages = On(_ignoreAllianceMessages, IgnoreAllianceMessages);
         UseAlternateJournal = On(_useAlternateJournal, UseAlternateJournal);
+        ShowJournalClient = On(_showJournalClient, ShowJournalClient);
+        ShowJournalObjects = On(_showJournalObjects, ShowJournalObjects);
+        ShowJournalSystem = On(_showJournalSystem, ShowJournalSystem);
+        ShowJournalGuildAlly = On(_showJournalGuildAlly, ShowJournalGuildAlly);
 
         ForceUnicodeJournal = On(_forceUnicodeJournal, ForceUnicodeJournal);
         if (_fontSelectorChat != null) {
@@ -1160,6 +1180,10 @@ public sealed class OptionsGump : Gump {
         IgnoreGuildMessages = B(nameof(IgnoreGuildMessages), IgnoreGuildMessages);
         MaxJournalFiles = I(nameof(MaxJournalFiles), MaxJournalFiles);
         JournalFileWithSerial = B(nameof(JournalFileWithSerial), JournalFileWithSerial);
+        ShowJournalClient = B(nameof(ShowJournalClient), ShowJournalClient);
+        ShowJournalObjects = B(nameof(ShowJournalObjects), ShowJournalObjects);
+        ShowJournalSystem = B(nameof(ShowJournalSystem), ShowJournalSystem);
+        ShowJournalGuildAlly = B(nameof(ShowJournalGuildAlly), ShowJournalGuildAlly);
         SpeechHue = H(nameof(SpeechHue), SpeechHue);
         WhisperHue = H(nameof(WhisperHue), WhisperHue);
         EmoteHue = H(nameof(EmoteHue), EmoteHue);
@@ -1346,6 +1370,10 @@ public sealed class OptionsGump : Gump {
             (nameof(IgnoreGuildMessages), IgnoreGuildMessages),
             (nameof(MaxJournalFiles), MaxJournalFiles),
             (nameof(JournalFileWithSerial), JournalFileWithSerial),
+            (nameof(ShowJournalClient), ShowJournalClient),
+            (nameof(ShowJournalObjects), ShowJournalObjects),
+            (nameof(ShowJournalSystem), ShowJournalSystem),
+            (nameof(ShowJournalGuildAlly), ShowJournalGuildAlly),
             (nameof(SpeechHue), (int)SpeechHue),
             (nameof(WhisperHue), (int)WhisperHue),
             (nameof(EmoteHue), (int)EmoteHue),
@@ -1660,6 +1688,10 @@ public sealed class OptionsGump : Gump {
                 SetCheck(_ignoreGuildMessages, false);
                 SetCheck(_ignoreAllianceMessages, false);
                 SetCheck(_useAlternateJournal, false);
+                SetCheck(_showJournalSystem, true);
+                SetCheck(_showJournalObjects, true);
+                SetCheck(_showJournalClient, true);
+                SetCheck(_showJournalGuildAlly, true);
                 SetCheck(_partyMessagesOverhead, false);
                 break;
             case 8:

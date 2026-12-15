@@ -133,7 +133,7 @@ public sealed class GridLootGump : Gump {
             _pageLabel.Text = ActivePage.ToString();
         }
         else if (buttonID == 2) {
-            // grab bag target is not in this tree
+            World.TargetManager.SetTargeting(CursorTarget.SetGrabBag, 0, TargetType.Neutral);
         }
         else base.OnButtonClick(buttonID);
     }

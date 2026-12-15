@@ -8,7 +8,7 @@ namespace GameX.EA.UO;
 /// <summary>
 /// ClassicUO HotkeyBox. Key and Mod are ints: an SDL keycode and SDL_Keymod. SDL is not referenced.
 /// A left click activates the box. OK and Cancel are the check and X buttons.
-/// Alt and Ctrl are not stored on GameController, so a mouse bind sees Shift only.
+/// A mouse bind ORs the held Shift, Ctrl, and Alt bits from GameController.
 /// </summary>
 public class HotkeyBox : Control {
     const int ModShift = 0x0003;
@@ -219,7 +219,7 @@ public class HotkeyBox : Control {
         _label.X = Math.Max(0, (FieldW - _label.Width) / 2);
     }
 
-    static int HeldMod() => GameController.Shift ? ModShift : 0;
+    static int HeldMod() => (GameController.Shift ? ModShift : 0) | (GameController.Ctrl ? ModCtrl : 0) | (GameController.Alt ? ModAlt : 0);
 
     static string KeyName(int key, int mod) {
         if (!Names.TryGetValue(key, out var name))

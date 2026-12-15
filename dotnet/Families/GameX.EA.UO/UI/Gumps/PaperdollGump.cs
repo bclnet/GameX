@@ -186,7 +186,13 @@ public sealed class PaperdollGump : Gump {
                 UOLoginNet.Send(OutgoingPackets.Send_QuestMenuRequest(UOLoginNet.PlayerSerial));
                 break;
             case Buttons.Skills:
-                if (UIManager.GetGump<SkillsGump>() == null) UIManager.Add(new SkillsGump(World));
+                // ClassicUO OpenSkills. Profile StandardSkillsGump defaults to true.
+                if (UOSettings.GetBool("StandardSkillsGump", true)) {
+                    if (UIManager.GetGump<StandardSkillsGump>() == null)
+                        UIManager.Add(new StandardSkillsGump(World) { X = 100, Y = 100 });
+                }
+                else if (UIManager.GetGump<SkillGumpAdvanced>() == null)
+                    UIManager.Add(new SkillGumpAdvanced(World) { X = 100, Y = 100 });
                 break;
             case Buttons.Guild:
                 UOLoginNet.Send(OutgoingPackets.Send_GuildMenuRequest(UOLoginNet.PlayerSerial));
@@ -219,12 +225,13 @@ public sealed class PaperdollGump : Gump {
             c.Dispose();
         }
         var mobile = MobileBody();
-        var body = DollGump(mobile, out var hue, out var extra);
+        var mobileHue = MobileHue();
+        var body = DollGump(mobile, mobileHue, out var hue, out var extra);
         var pic = new GumpPic(0, 0, body, hue) { IsPartialHue = true, AcceptMouseInput = false, CanMove = false };
         _doll.Add(pic);
         if (extra != 0) {
-            // Mobile hue is not stored. The 0x03DB overlay stays unhued; the body uses 0x03EA.
-            _doll.Add(new GumpPic(0, 0, extra, 0) { IsPartialHue = true, AcceptMouseInput = true, CanMove = false });
+            // ClassicUO PaperDollInteractable.UpdateUI. The 0x03DB overlay uses Mobile.Hue. The body hue stays 0x03EA.
+            _doll.Add(new GumpPic(0, 0, extra, mobileHue) { IsPartialHue = true, AcceptMouseInput = true, CanMove = false });
         }
         // Action 4 stand, under the worn gumps. Each gump is drawn at (0, 0); the art is already placed on the body.
         _doll.Add(new BodyArt(mobile, body));
@@ -255,9 +262,15 @@ public sealed class PaperdollGump : Gump {
         return 0;
     }
 
+    ushort MobileHue() {
+        if (World != null && World.Mobiles.TryGetValue(ServerSerial, out var obj) && obj is Mobile m) return m.Hue;
+        return 0;
+    }
+
     // PaperDollInteractable body gump. No IsFemale flag, so an unlisted body is the male gump 0x000C.
-    static ushort DollGump(ushort mobile, out ushort hue, out ushort extra) {
-        hue = 0;
+    // UpdateUI starts hue at Mobile.Hue. Body 0x03DB replaces that with 0x03EA and keeps the gump 0x000C.
+    static ushort DollGump(ushort mobile, ushort mobileHue, out ushort hue, out ushort extra) {
+        hue = mobileHue;
         extra = 0;
         if (mobile == 0x0191 || mobile == 0x0193) return 0x000D;
         if (mobile == 0x025D) return 0x000E;

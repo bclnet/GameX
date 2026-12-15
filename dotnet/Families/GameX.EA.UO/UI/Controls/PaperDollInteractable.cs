@@ -87,14 +87,15 @@ public class PaperDollInteractable : Control {
         }
         Clear();
         WantUpdateSize = true;
-        var hue = (ushort)0;
+        var mobileHue = MobileHue();
+        var hue = mobileHue;
         ushort extra = 0;
         var bodyId = DollGump(body, ref hue, ref extra);
         var bodyPic = new GumpPic(0, 0, bodyId, hue) { IsPartialHue = true, AcceptMouseInput = false, CanMove = false };
         if (!bodyPic.IsDisposed) Add(bodyPic);
         if (extra != 0) {
-            // Mobile hue is not stored. The 0x03DB overlay stays unhued. The body uses 0x03EA.
-            var over = new GumpPic(0, 0, extra, 0) { IsPartialHue = true, AcceptMouseInput = true, CanMove = false };
+            // ClassicUO PaperDollInteractable.UpdateUI. The 0x03DB overlay uses Mobile.Hue. The body hue stays 0x03EA.
+            var over = new GumpPic(0, 0, extra, mobileHue) { IsPartialHue = true, AcceptMouseInput = true, CanMove = false };
             if (!over.IsDisposed) Add(over);
         }
         UOLoginNet.CopyEquip(LocalSerial, _equip);
@@ -152,6 +153,12 @@ public class PaperDollInteractable : Control {
         return 0;
     }
 
+    ushort MobileHue() {
+        var world = _doll?.World;
+        if (world != null && world.Mobiles.TryGetValue(LocalSerial, out var obj) && obj is Mobile m) return m.Hue;
+        return 0;
+    }
+
     // The player is dead, or this is hair or beard, or the doll is not ours and the lift bit is off.
     bool AllowsLift(byte layer) {
         if (layer == 0x0B || layer == 0x10) return false;
@@ -192,7 +199,7 @@ public class PaperDollInteractable : Control {
             }
         if (world != null && world.Items.TryGetValue(serial, out var obj) && obj is Item item) {
             graphic = (ushort)(item.Graphic & 0x7FFF);
-            hue = 0;
+            hue = item.Hue;
             layer = TileLayer(graphic);
             return graphic != 0 && layer != 0;
         }
@@ -228,6 +235,7 @@ public class PaperDollInteractable : Control {
     }
 
     // PaperDollInteractable body gump. No IsFemale flag, so an unlisted body is the male gump 0x000C.
+    // UpdateUI starts hue at Mobile.Hue. Body 0x03DB replaces that with 0x03EA and keeps the gump 0x000C.
     static ushort DollGump(ushort mobile, ref ushort hue, ref ushort extra) {
         if (mobile == 0x0191 || mobile == 0x0193) return 0x000D;
         if (mobile == 0x025D) return 0x000E;

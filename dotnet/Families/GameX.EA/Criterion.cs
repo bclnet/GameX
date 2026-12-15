@@ -51,6 +51,12 @@ public class CriterionArchive : BinaryArchive, ITransformAsset<IUnknownFileModel
             return (0, Binary_Load.Factory);
         if (string.Equals(Path.GetFileName(source.Path), "animviewer.dat", StringComparison.OrdinalIgnoreCase))
             return (0, Binary_Load.Factory);
+        var mapName = Path.GetFileName(source.Path);
+        if (mapName.Length == 8
+            && mapName.StartsWith("map", StringComparison.OrdinalIgnoreCase)
+            && mapName.EndsWith(".dat", StringComparison.OrdinalIgnoreCase)
+            && mapName[3] >= '0' && mapName[3] <= '7')
+            return (0, Binary_Load.Factory);
         if (string.Equals(Path.GetFileName(source.Path), "ped.dat", StringComparison.OrdinalIgnoreCase))
             return (0, Binary_Ped.Factory);
         if (string.Equals(Path.GetFileName(source.Path), "pedgrp.dat", StringComparison.OrdinalIgnoreCase))
@@ -71,6 +77,15 @@ public class CriterionArchive : BinaryArchive, ITransformAsset<IUnknownFileModel
             return (0, Binary_Path.Factory);
         if (string.Equals(Path.GetFileName(source.Path), "object.dat", StringComparison.OrdinalIgnoreCase))
             return (0, Binary_Object.Factory);
+        if (string.Equals(Path.GetFileName(source.Path), "main.sc", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(Path.GetFileName(source.Path), "debug.sc", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_Sc.Factory);
+        var datName = Path.GetFileName(source.Path);
+        if (datName.EndsWith(".dat", StringComparison.OrdinalIgnoreCase)
+            && !datName.Equals("Cullzone.dat", StringComparison.OrdinalIgnoreCase)
+            && !datName.Equals("Cullzoneempty.dat", StringComparison.OrdinalIgnoreCase)
+            && !datName.Equals("WATERPRO.DAT", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_CamPath.Factory);
         return Path.GetExtension(source.Path).ToLowerInvariant() switch {
             ".txd" => (0, Binary_Txd.Factory),
             ".dff" => (0, Binary_Dff.Factory),

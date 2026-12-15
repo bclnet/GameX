@@ -27,7 +27,10 @@ public sealed class CorpseManager {
             ref CorpseInfo c = ref _corpses.GetAt(i);
 
             if (c.CorpseSerial == corpse || c.ObjectSerial == obj) {
-                // Item.Layer is not written
+                if (corpse != 0 && _world.Items.TryGetValue(corpse, out object raw) && raw is Item item) {
+                    item.Layer = (byte)((c.Direction & Direction.Mask) | (c.IsRunning ? Direction.Running : 0));
+                }
+
                 _corpses.RemoveAt(i);
             }
             else {

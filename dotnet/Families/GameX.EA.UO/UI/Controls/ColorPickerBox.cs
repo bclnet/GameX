@@ -6,7 +6,7 @@ namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO ColorPickerBox. The cells store hue ids: start at Graduation + 1, each cell keeps that plus one, then start steps by 5.
-/// A custom palette replaces the start. The pixel is white and the sink applies the hue. This file does not read hues.mul.
+/// A custom palette replaces the start. A nonzero cell is hues.mul at hue - 1, ramp index 31, drawn raw. Hue 0 is white. A missing ramp stays the white pixel the sink hues.
 /// IsModal is stored. UIManager does not block other gumps. A later press outside closes it when that flag is set.
 /// </summary>
 public class ColorPickerBox : Gump {
@@ -125,7 +125,9 @@ public class ColorPickerBox : Gump {
                     ushort hue = _hues[i * _columns + j];
                     int px = x + j * _cellWidth;
                     int py = y + i * _cellHeight;
-                    if (hue == 0) sink.DrawRaw(0x5E320000, px, py, _cellWidth, _cellHeight, White, 1, 1);
+                    var swatch = Swatch(hue);
+                    if (swatch != null) sink.DrawRaw(unchecked((int)(0x5E330000 + hue)), px, py, _cellWidth, _cellHeight, swatch, 1, 1);
+                    else if (hue == 0) sink.DrawRaw(0x5E320000, px, py, _cellWidth, _cellHeight, White, 1, 1);
                     else sink.Draw(SwatchGraphic, px, py, _cellWidth, _cellHeight, White, 1, 1, false, hue);
                 }
             }
@@ -177,6 +179,19 @@ public class ColorPickerBox : Gump {
             }
         }
         Graduation = previousGraduation;
+    }
+
+    // ClassicUO GetHueVector subtracts one, then the shader samples the bright end of that hues.mul ramp.
+    static byte[] Swatch(ushort hue) {
+        var index = hue & 0x7FFF;
+        if (index != 0) index--;
+        if (index == 0) return null;
+        var uo = UltimaOnline.Current;
+        if (uo == null || !uo.TryHueRamp(index, out var ramp) || ramp == null || ramp.Length <= 31) return null;
+        var c = ramp[31];
+        if (c == 0) return null;
+        c |= 0x8000;
+        return new[] { (byte)c, (byte)(c >> 8) };
     }
 
     bool Owns(Control c) {

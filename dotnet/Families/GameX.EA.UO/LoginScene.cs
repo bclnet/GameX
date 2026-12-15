@@ -481,6 +481,24 @@ public sealed class LoginScene : SceneBase {
         var ui = UIManager.OnMouseUp(button, x, y);
         if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Left) {
             WorldGump.GroundTile(x, y, out var wx, out var wy, out var wz);
+            if (_world.TargetManager.IsTargeting && WorldPick.TryActor(_world, x, y, out var clientTarget)) {
+                var state = _world.TargetManager.TargetingState;
+                if (state == CursorTarget.HueCommandTarget) {
+                    _world.CommandManager.OnHueTarget(clientTarget);
+                    return true;
+                }
+                if (state == CursorTarget.SetTargetClientSide) {
+                    object obj = null;
+                    if (_world.Mobiles.TryGetValue(clientTarget, out var mob)) obj = mob;
+                    else if (_world.Items.TryGetValue(clientTarget, out var it)) obj = it;
+                    if (obj is Mobile mobile)
+                        _world.TargetManager.Target(mobile.Serial, mobile.Body, mobile.X, mobile.Y, (sbyte)mobile.Z);
+                    else if (obj is Item item)
+                        _world.TargetManager.Target(item.Serial, item.Graphic, item.X, item.Y, (sbyte)item.Z);
+                    if (obj != null) UIManager.Add(new InspectorGump(_world, obj));
+                    return true;
+                }
+            }
             if (UOLoginNet.HasTarget) {
                 if (WorldPick.TryActor(_world, x, y, out var serial)) UOLoginNet.TargetSerial(serial);
                 else UOLoginNet.TargetGround(wx, wy, wz);

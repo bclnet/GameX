@@ -1,6 +1,10 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
+using System;
+using System.Collections.Generic;
+using System.IO;
 
 namespace GameX.EA.UO;
 
@@ -10,11 +14,14 @@ namespace GameX.EA.UO;
 /// The confirm arrow is 0x15A4 at 560, 360. It sends Send_ChangeRaceRequest and disposes.
 /// Skin, hair, and beard hues are the creation pallet entry plus 1. Hair and beard styles are those graphics.
 /// A female or an elf sends beard style 0 and beard hue 0. Language is ENU, so the labels are font 9.
-/// The body gump is 0x000C, 0x000D, 0x000E, or 0x000F. Hair and beard are not drawn.
+/// The body gump is 0x000C, 0x000D, 0x000E, or 0x000F.
+/// Hair and beard are GumpPic at 210, 75. The graphic is AnimID plus 50000, or 60000 for a female body, after Equipconv.def. Style 0 and a missing gump draw nothing.
 /// </summary>
 public sealed class RaceChangeGump : Gump {
     const byte Elf = 2;
     const byte Gargoyle = 3;
+    const int MaleGump = 50000;
+    const int FemaleGump = 60000;
     const int Hair = 0x0B;
     const int Beard = 0x10;
     const int Rows = 8;
@@ -70,6 +77,9 @@ public sealed class RaceChangeGump : Gump {
     static readonly int[] GargoyleFemaleHairLabels = [3000340, 1112310, 1112311, 1112312, 1112313, 1112314, 1112315, 1112316, 1112317];
     static readonly int[] GargoyleFemaleHairGraphics = [0, 0x4261, 0x4262, 0x4273, 0x4274, 0x4275, 0x42AA, 0x42AB, 0x42B1];
     static readonly byte[] Marker = [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF];
+    static bool _tables;
+    static Binary_TileData.ItemData[] _items;
+    static Dictionary<ushort, Dictionary<ushort, ushort>> _conv;
 
     bool _female;
     byte _race;
@@ -77,7 +87,7 @@ public sealed class RaceChangeGump : Gump {
     ushort[] _skinPallet, _hairPallet;
     int _hair, _beard, _skinIndex, _hairHueIndex, _beardHueIndex;
     ushort _skin, _hairHue, _beardHue;
-    GumpPic _body;
+    GumpPic _body, _hairPic, _beardPic;
     HueSlot _skinSlot, _hairSlot, _beardSlot;
     StyleBox _hairBox, _beardBox;
     StyleList _styles;
@@ -138,7 +148,7 @@ public sealed class RaceChangeGump : Gump {
             c.Parent = null;
             c.Dispose();
         }
-        _body = null;
+        _body = _hairPic = _beardPic = null;
         _skinSlot = _hairSlot = _beardSlot = null;
         _hairBox = _beardBox = null;
         PickTables();
@@ -207,7 +217,48 @@ public sealed class RaceChangeGump : Gump {
             _body = body;
             Add(body);
         }
+        DrawWear();
         Pic(211, 15, 0x769);
+    }
+
+    // CustomPaperDollGump sits at 210, 75. Hair and beard are GumpPicEquipment at 0, 0 inside it.
+    void DrawWear() {
+        _hairPic = Wear(_hairPic, _hairGfx, _hair, _hairHue);
+        if (HasBeard) _beardPic = Wear(_beardPic, _beardGfx, _beard, _beardHue);
+        else {
+            Drop(_beardPic);
+            _beardPic = null;
+        }
+    }
+
+    GumpPic Wear(GumpPic pic, int[] ids, int index, ushort hue) {
+        hue = (ushort)(hue & 0x3FFF);
+        if (!TryWear(MobileBody(), _female, Graphic(ids, index), out var gump, out var partial)) {
+            Drop(pic);
+            return null;
+        }
+        if (pic != null && !pic.IsDisposed && pic.Graphic == gump) {
+            pic.Hue = hue;
+            pic.IsPartialHue = partial;
+            return pic;
+        }
+        Drop(pic);
+        pic = new GumpPic(210, 75, gump, hue) { IsPartialHue = partial, AcceptMouseInput = false, CanMove = false };
+        if (pic.IsDisposed) return null;
+        Add(pic);
+        return pic;
+    }
+
+    ushort MobileBody() {
+        if (_race == Elf) return _female ? (ushort)0x025E : (ushort)0x025D;
+        if (_race == Gargoyle) return _female ? (ushort)0x029B : (ushort)0x029A;
+        return _female ? (ushort)0x0191 : (ushort)0x0190;
+    }
+
+    static void Drop(GumpPic pic) {
+        if (pic == null || pic.IsDisposed) return;
+        pic.Parent = null;
+        pic.Dispose();
     }
 
     ushort BodyGraphic() {
@@ -231,6 +282,7 @@ public sealed class RaceChangeGump : Gump {
             _hair = index;
             _hairBox?.SetIndex(index);
         }
+        DrawWear();
     }
 
     void OpenGrid(int layer, ushort[] pallet) {
@@ -252,11 +304,13 @@ public sealed class RaceChangeGump : Gump {
             _beardHueIndex = index;
             _beardHue = hue;
             _beardSlot?.SetHue(hue);
+            DrawWear();
         }
         else if (layer == Hair) {
             _hairHueIndex = index;
             _hairHue = hue;
             _hairSlot?.SetHue(hue);
+            DrawWear();
         }
         else {
             _skinIndex = index;
@@ -285,6 +339,80 @@ public sealed class RaceChangeGump : Gump {
     static ushort Plus(ushort[] pallet) => (ushort)(pallet[0] + 1);
 
     static ushort Graphic(int[] ids, int index) => (ushort)ids[index];
+
+    // GetAnimID. Tileart and ConvertBodyIfNeeded are not on Assets, so those steps are skipped.
+    static bool TryWear(ushort body, bool female, ushort graphic, out ushort gump, out bool partial) {
+        gump = 0;
+        partial = false;
+        if (graphic == 0) return false;
+        EnsureTables();
+        if (_items == null || graphic >= _items.Length) return false;
+        var anim = _items[graphic].AnimID;
+        if (anim <= 0) return false;
+        partial = _items[graphic].IsPartialHue;
+        var ver = UltimaOnline.Current?.Version ?? default;
+        if (ver >= ClientVersion.CV_7000 && anim == 0x03CA && (body == 0x02B7 || body == 0x02B6)) anim = 0x0223;
+        if (_conv != null && _conv.TryGetValue(body, out var dict) && dict.TryGetValue((ushort)anim, out var mapped)) {
+            if (mapped > MaleGump) anim = mapped >= FemaleGump ? mapped - FemaleGump : mapped - MaleGump;
+            else anim = mapped;
+        }
+        var offset = female ? FemaleGump : MaleGump;
+        if (!GumpAt(anim + offset)) offset = female ? MaleGump : FemaleGump;
+        if (!GumpAt(anim + offset)) return false;
+        gump = (ushort)(anim + offset);
+        return true;
+    }
+
+    static bool GumpAt(int id) {
+        if (id <= 0 || id > 0xFFFF) return false;
+        var assets = UltimaOnline.Current?.Assets;
+        return assets != null && assets.TryGumpPixels(id, out _, out var w, out var h) && w > 0 && h > 0;
+    }
+
+    static void EnsureTables() {
+        if (_tables) return;
+        var root = UltimaOnline.Current?.ClientPath;
+        if (string.IsNullOrEmpty(root)) return;
+        _tables = true;
+        var tile = Path.Combine(root, "tiledata.mul");
+        if (File.Exists(tile)) {
+            using var fs = File.OpenRead(tile);
+            using var br = new BinaryReader(fs);
+            _items = new Binary_TileData(br).ItemDatas;
+        }
+        var ver = UltimaOnline.Current?.Version ?? default;
+        if (ver < ClientVersion.CV_300) return;
+        var def = Path.Combine(root, "Equipconv.def");
+        if (!File.Exists(def)) return;
+        _conv = [];
+        foreach (var raw in File.ReadLines(def)) {
+            var line = raw.Trim();
+            if (line.Length == 0 || line[0] == '#' || !char.IsDigit(line[0])) continue;
+            var hash = line.IndexOf('#');
+            if (hash >= 0) line = line.Substring(0, hash);
+            var parts = line.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length < 5) continue;
+            var body = Tok(parts[0]);
+            var item = Tok(parts[1]);
+            var gump = Tok(parts[3]);
+            if (gump > ushort.MaxValue) continue;
+            if (gump == 0) gump = item;
+            else if (gump == 0xFFFF || gump == -1) gump = Tok(parts[2]);
+            if (body < 0 || item < 0 || gump < 0 || gump > ushort.MaxValue) continue;
+            var key = (ushort)body;
+            if (!_conv.TryGetValue(key, out var dict)) _conv[key] = dict = [];
+            dict[(ushort)item] = (ushort)gump;
+        }
+    }
+
+    static int Tok(string s) {
+        if (string.IsNullOrEmpty(s)) return -1;
+        if (s.Length > 2 && s[0] == '0' && (s[1] == 'x' || s[1] == 'X'))
+            return int.TryParse(s.Substring(2), System.Globalization.NumberStyles.HexNumber, null, out var h) ? h : -1;
+        var end = s[0] == '-' || s[0] == '+' ? 1 : 0;
+        while (end < s.Length && s[end] >= '0' && s[end] <= '9') end++;
+        return int.TryParse(s.Substring(0, end), out var n) ? n : -1;
+    }
 
     static int At(Control c, bool horizontal) {
         var n = 0;

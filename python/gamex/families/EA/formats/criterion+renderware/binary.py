@@ -1246,9 +1246,95 @@ class Binary_Ide(IHaveMetaInfo):
         def __init__(self):
             self.name = ''
             self.rows = []
+            self.comments = []
+
+    class Obj:
+        def __init__(self):
+            self.id = 0
+            self.model = ''
+            self.texture = ''
+            self.drawDistances = []
+            self.flags = 0
+
+    class Tobj:
+        def __init__(self):
+            self.id = 0
+            self.model = ''
+            self.texture = ''
+            self.drawDistances = []
+            self.flags = 0
+            self.timeOn = 0
+            self.timeOff = 0
+
+    class Weap:
+        def __init__(self):
+            self.id = 0
+            self.model = ''
+            self.texture = ''
+            self.anim = ''
+            self.count = 0
+            self.drawDistance = 0
+            self.flags = 0
+
+    class Hier:
+        def __init__(self):
+            self.id = 0
+            self.model = ''
+            self.texture = ''
+
+    class Ped:
+        def __init__(self):
+            self.id = 0
+            self.model = ''
+            self.texture = ''
+            self.pedType = ''
+            self.stat = ''
+            self.anim = ''
+            self.mask = ''
+            self.animFile = ''
+            self.radio1 = 0
+            self.radio2 = 0
+
+    class Car:
+        def __init__(self):
+            self.id = 0
+            self.model = ''
+            self.texture = ''
+            self.type = ''
+            self.handling = ''
+            self.game = ''
+            self.anim = ''
+            self.class_ = ''
+            self.frq = 0
+            self.lvl = 0
+            self.comprules = ''
+            self.wheelId = None
+            self.wheelScale = None
+            self.lodId = None
+
+    class Fx:
+        def __init__(self):
+            self.id = 0
+            self.x = 0.0
+            self.y = 0.0
+            self.z = 0.0
+            self.n4 = 0
+            self.n5 = 0
+            self.n6 = 0
+            self.n7 = 0
+            self.kind = 0
+            self.text = []
+            self.values = []
 
     def __init__(self):
         self.sections = []
+        self.objs = []
+        self.tobjs = []
+        self.weaps = []
+        self.hiers = []
+        self.peds = []
+        self.cars = []
+        self.fxs = []
 
     @staticmethod
     async def factory(r: BinaryReader, f: FileSource, s: Archive):
@@ -1261,10 +1347,55 @@ class Binary_Ide(IHaveMetaInfo):
     def read(data: bytes) -> 'Binary_Ide':
         ide = Binary_Ide()
         ide.sections = Binary_Ide.sectionsOf(data, 'Binary_Ide: truncated')
+        for section in ide.sections:
+            name = section.name.lower()
+            if name == 'objs':
+                for row in section.rows:
+                    obj = Binary_Ide.tryObj(row)
+                    if obj is not None: ide.objs.append(obj)
+            elif name == 'tobj':
+                for row in section.rows:
+                    tobj = Binary_Ide.tryTobj(row)
+                    if tobj is not None: ide.tobjs.append(tobj)
+            elif name == 'weap':
+                for row in section.rows:
+                    weap = Binary_Ide.tryWeap(row)
+                    if weap is not None: ide.weaps.append(weap)
+            elif name == 'hier':
+                for row in section.rows:
+                    hier = Binary_Ide.tryHier(row)
+                    if hier is not None: ide.hiers.append(hier)
+            elif name == 'peds':
+                got = []
+                ok = True
+                for row in section.rows:
+                    ped = Binary_Ide.tryPed(row)
+                    if ped is None:
+                        ok = False
+                        break
+                    got.append(ped)
+                if ok: ide.peds.extend(got)
+            elif name == 'cars':
+                if not Binary_Ide.carsComment(section.comments): continue
+                for row in section.rows:
+                    car = Binary_Ide.tryCar(row)
+                    if car is not None: ide.cars.append(car)
+            elif name == '2dfx':
+                got = []
+                ok = True
+                for row in section.rows:
+                    fx = Binary_Ide.tryFx(row)
+                    if fx is None:
+                        ok = False
+                        break
+                    got.append(fx)
+                if ok: ide.fxs.extend(got)
         return ide
 
     def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]:
-        return [MetaInfo('Definitions', items=[MetaInfo(f'{section.name}: {len(section.rows)}') for section in self.sections])]
+        items = [MetaInfo(f'Objs: {len(self.objs)}'), MetaInfo(f'Tobjs: {len(self.tobjs)}'), MetaInfo(f'Weaps: {len(self.weaps)}'), MetaInfo(f'Hiers: {len(self.hiers)}'), MetaInfo(f'Peds: {len(self.peds)}'), MetaInfo(f'Cars: {len(self.cars)}'), MetaInfo(f'Fxs: {len(self.fxs)}')]
+        items.extend(MetaInfo(f'{section.name}: {len(section.rows)}') for section in self.sections)
+        return [MetaInfo('Definitions', items=items)]
 
     @staticmethod
     def sectionsOf(data: bytes, error: str):
@@ -1273,21 +1404,195 @@ class Binary_Ide(IHaveMetaInfo):
         sections = []
         cur = None
         rows = []
+        comments = []
         for raw in text.split('\n'):
             line = raw.strip()
-            if len(line) == 0 or line[0] == '#': continue
+            if len(line) == 0: continue
+            if line[0] == '#':
+                if cur is not None: comments.append(line)
+                continue
             if cur is None:
                 cur = Binary_Ide.Section()
                 cur.name = line
                 rows = []
+                comments = []
             elif line.lower() == 'end':
                 cur.rows = rows
+                cur.comments = comments
                 sections.append(cur)
                 cur = None
+                comments = []
             else:
                 rows.append([part.strip() for part in line.split(',')])
         if cur is not None: raise Exception(error)
         return sections
+
+    # objs is id, model, texture, the count of draw distances, those distances, and flags. tobj adds time on and time off.
+
+    @staticmethod
+    def tryObj(row):
+        body = Binary_Ide.tryBody(row, 1)
+        if body is None: return None
+        obj = Binary_Ide.Obj()
+        obj.id, obj.model, obj.texture, obj.drawDistances, obj.flags = body[0], body[1], body[2], body[3], body[4]
+        return obj
+
+    @staticmethod
+    def tryTobj(row):
+        body = Binary_Ide.tryBody(row, 3)
+        if body is None: return None
+        tobj = Binary_Ide.Tobj()
+        tobj.id, tobj.model, tobj.texture, tobj.drawDistances, tobj.flags = body[0], body[1], body[2], body[3], body[4]
+        tobj.timeOn, tobj.timeOff = body[5][1], body[5][2]
+        return tobj
+
+    # weap is id, model, texture, an animation name, a count, one draw distance, and flags.
+
+    @staticmethod
+    def tryWeap(row):
+        if len(row) != 7: return None
+        try:
+            weap = Binary_Ide.Weap()
+            weap.id = int(row[0], 10)
+            weap.model = row[1]
+            weap.texture = row[2]
+            weap.anim = row[3]
+            weap.count = int(row[4], 10)
+            weap.drawDistance = int(row[5], 10)
+            weap.flags = int(row[6], 10)
+            return weap
+        except ValueError:
+            return None
+
+    # hier is id, model, and texture.
+
+    @staticmethod
+    def tryHier(row):
+        if len(row) != 3: return None
+        try:
+            hier = Binary_Ide.Hier()
+            hier.id = int(row[0], 10)
+            hier.model = row[1]
+            hier.texture = row[2]
+            return hier
+        except ValueError:
+            return None
+
+    @staticmethod
+    def tryBody(row, tail):
+        if tail < 1 or len(row) < 5 + tail: return None
+        try:
+            count = int(row[3], 10)
+            if count < 1 or len(row) != 4 + count + tail: return None
+            distances = [float(row[4 + i]) for i in range(count)]
+            rest = [int(row[4 + count + i], 10) for i in range(tail)]
+            return int(row[0], 10), row[1], row[2], distances, rest[0], rest
+        except (ValueError, IndexError):
+            return None
+
+    # peds is ten columns. Column 7 stays text. One row that is not those ten columns leaves the section raw.
+
+    @staticmethod
+    def tryPed(row):
+        if len(row) != 10: return None
+        try:
+            ped = Binary_Ide.Ped()
+            ped.id = int(row[0], 10)
+            ped.model = row[1]
+            ped.texture = row[2]
+            ped.pedType = row[3]
+            ped.stat = row[4]
+            ped.anim = row[5]
+            ped.mask = row[6]
+            ped.animFile = row[7]
+            ped.radio1 = int(row[8], 10)
+            ped.radio2 = int(row[9], 10)
+            return ped
+        except ValueError:
+            return None
+
+    # cars is the eleven names in the cars comment. Type car and bike add wheel id and wheel scale. Type plane adds a lod model id. Without that comment the section stays raw.
+
+    @staticmethod
+    def carsComment(comments):
+        wheels = False
+        plane = False
+        for line in comments:
+            if 'wheelmodelId' in line and 'wheel scale' in line: wheels = True
+            if 'one extra field' in line and 'low level of detail' in line: plane = True
+        return wheels and plane
+
+    @staticmethod
+    def tryCar(row):
+        if len(row) < 11: return None
+        try:
+            car = Binary_Ide.Car()
+            car.id = int(row[0], 10)
+            car.model = row[1]
+            car.texture = row[2]
+            car.type = row[3]
+            car.handling = row[4]
+            car.game = row[5]
+            car.anim = row[6]
+            car.class_ = row[7]
+            car.frq = int(row[8], 10)
+            car.lvl = int(row[9], 10)
+            car.comprules = row[10]
+            kind = row[3].lower()
+            if kind == 'car' or kind == 'bike':
+                if len(row) != 13: return None
+                car.wheelId = int(row[11], 10)
+                car.wheelScale = float(row[12])
+            elif kind == 'plane':
+                if len(row) != 12: return None
+                car.lodId = int(row[11], 10)
+            elif len(row) != 11: return None
+            return car
+        except ValueError:
+            return None
+
+    # 2dfx kind is the ninth column. Kind 0 has 20 columns, 1 has 14, 3 has 16, and 4 has 10. One row that breaks that leaves the section raw.
+
+    @staticmethod
+    def fxWidth(kind):
+        if kind == 0: return 20
+        if kind == 1: return 14
+        if kind == 3: return 16
+        if kind == 4: return 10
+        return -1
+
+    @staticmethod
+    def tryFx(row):
+        if len(row) < 9: return None
+        try:
+            kind = int(row[8], 10)
+            if len(row) != Binary_Ide.fxWidth(kind): return None
+            fx = Binary_Ide.Fx()
+            fx.id = int(row[0], 10)
+            fx.x = float(row[1])
+            fx.y = float(row[2])
+            fx.z = float(row[3])
+            fx.n4 = int(row[4], 10)
+            fx.n5 = int(row[5], 10)
+            fx.n6 = int(row[6], 10)
+            fx.n7 = int(row[7], 10)
+            fx.kind = kind
+            text = []
+            values = []
+            for i in range(9, len(row)):
+                cell = row[i]
+                if len(cell) == 0:
+                    if i != len(row) - 1: return None
+                    continue
+                if len(cell) >= 2 and cell[0] == '"' and cell[-1] == '"':
+                    text.append(cell[1:-1])
+                    continue
+                values.append(float(cell))
+            fx.text = text
+            fx.values = values
+            return fx
+        except ValueError:
+            return None
 
 #endregion
 
@@ -1303,9 +1608,46 @@ class Binary_Ipl(IHaveMetaInfo):
             self.scale = (1.0, 1.0, 1.0)
             self.rotation = (0.0, 0.0, 0.0, 1.0)
 
+    class Cull:
+        def __init__(self):
+            self.center = (0.0, 0.0, 0.0)
+            self.min = (0.0, 0.0, 0.0)
+            self.max = (0.0, 0.0, 0.0)
+            self.flags = 0
+
+    class Occl:
+        def __init__(self):
+            self.position = (0.0, 0.0, 0.0)
+            self.size = (0.0, 0.0, 0.0)
+            self.rotation = 0.0
+
+    class PathGroup:
+        def __init__(self):
+            self.a = 0
+            self.b = 0
+            self.points = []
+
+    class PathPoint:
+        def __init__(self):
+            self.n0 = 0
+            self.n1 = 0
+            self.n2 = 0
+            self.n3 = 0.0
+            self.n4 = 0.0
+            self.n5 = 0.0
+            self.n6 = 0.0
+            self.n7 = 0
+            self.n8 = 0
+            self.n9 = 0
+            self.n10 = 0
+            self.n11 = 0.0
+
     def __init__(self):
         self.sections = []
         self.instances = []
+        self.culls = []
+        self.occls = []
+        self.paths = []
 
     @staticmethod
     async def factory(r: BinaryReader, f: FileSource, s: Archive):
@@ -1319,14 +1661,26 @@ class Binary_Ipl(IHaveMetaInfo):
         ipl = Binary_Ipl()
         ipl.sections = Binary_Ide.sectionsOf(data, 'Binary_Ipl: truncated')
         for section in ipl.sections:
-            if section.name.lower() != 'inst': continue
-            for row in section.rows:
-                inst = Binary_Ipl.tryInst(row)
-                if inst is not None: ipl.instances.append(inst)
+            name = section.name.lower()
+            if name == 'inst':
+                for row in section.rows:
+                    inst = Binary_Ipl.tryInst(row)
+                    if inst is not None: ipl.instances.append(inst)
+            elif name == 'cull':
+                for row in section.rows:
+                    cull = Binary_Ipl.tryCull(row)
+                    if cull is not None: ipl.culls.append(cull)
+            elif name == 'occl':
+                for row in section.rows:
+                    occl = Binary_Ipl.tryOccl(row)
+                    if occl is not None: ipl.occls.append(occl)
+            elif name == 'path':
+                groups = Binary_Ipl.tryPaths(section.rows)
+                if groups is not None: ipl.paths.extend(groups)
         return ipl
 
     def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]:
-        items = [MetaInfo(f'Instances: {len(self.instances)}')]
+        items = [MetaInfo(f'Instances: {len(self.instances)}'), MetaInfo(f'Culls: {len(self.culls)}'), MetaInfo(f'Occls: {len(self.occls)}'), MetaInfo(f'Paths: {len(self.paths)}')]
         items.extend(MetaInfo(f'{section.name}: {len(section.rows)}') for section in self.sections)
         name = os.path.basename(file.path) if file is not None and file.path else 'ipl'
         return [
@@ -1346,6 +1700,83 @@ class Binary_Ipl(IHaveMetaInfo):
             inst.scale = (float(row[6]), float(row[7]), float(row[8]))
             inst.rotation = (float(row[9]), float(row[10]), float(row[11]), float(row[12]))
             return inst
+        except ValueError:
+            return None
+
+    # cull is a center, a lower corner, an upper corner, flags, and one trailing integer.
+
+    @staticmethod
+    def tryCull(row):
+        if len(row) != 11: return None
+        try:
+            int(row[10], 10)
+            cull = Binary_Ipl.Cull()
+            cull.center = (float(row[0]), float(row[1]), float(row[2]))
+            cull.min = (float(row[3]), float(row[4]), float(row[5]))
+            cull.max = (float(row[6]), float(row[7]), float(row[8]))
+            cull.flags = int(row[9], 10)
+            return cull
+        except ValueError:
+            return None
+
+    # occl is a position, three positive sizes, and a rotation.
+
+    @staticmethod
+    def tryOccl(row):
+        if len(row) != 7: return None
+        try:
+            occl = Binary_Ipl.Occl()
+            occl.position = (float(row[0]), float(row[1]), float(row[2]))
+            occl.size = (float(row[3]), float(row[4]), float(row[5]))
+            occl.rotation = float(row[6])
+            return occl
+        except ValueError:
+            return None
+
+    # path is one two-column header and the twelve point rows after it. A two-column row in those twelve leaves the section raw.
+
+    @staticmethod
+    def tryPaths(rows):
+        if len(rows) % 13 != 0: return None
+        groups = []
+        for i in range(0, len(rows), 13):
+            head = rows[i]
+            if len(head) != 2: return None
+            try:
+                a = int(head[0], 10)
+                b = int(head[1], 10)
+            except ValueError:
+                return None
+            points = []
+            for row in rows[i + 1:i + 13]:
+                point = Binary_Ipl.tryPoint(row)
+                if point is None: return None
+                points.append(point)
+            group = Binary_Ipl.PathGroup()
+            group.a = a
+            group.b = b
+            group.points = points
+            groups.append(group)
+        return groups
+
+    @staticmethod
+    def tryPoint(row):
+        if len(row) != 12: return None
+        try:
+            point = Binary_Ipl.PathPoint()
+            point.n0 = int(row[0], 10)
+            point.n1 = int(row[1], 10)
+            point.n2 = int(row[2], 10)
+            point.n3 = float(row[3])
+            point.n4 = float(row[4])
+            point.n5 = float(row[5])
+            point.n6 = float(row[6])
+            point.n7 = int(row[7], 10)
+            point.n8 = int(row[8], 10)
+            point.n9 = int(row[9], 10)
+            point.n10 = int(row[10], 10)
+            point.n11 = float(row[11])
+            return point
         except ValueError:
             return None
 

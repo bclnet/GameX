@@ -87,6 +87,10 @@
     "name": "Grand Theft Auto: Vice City - The Definitive Edition",
     "files": [
       {
+        "path": "rageunreal/gtavc/metadata.dat",
+        "type": "Unknown"
+      },
+      {
         "path": "Paks/pakchunk0-WindowsNoEditor.pak:Gameface/Content/ViceCity/Textures/Vehicle/T_infernus868bit128_BC.uasset",
         "type": "Texture"
       },

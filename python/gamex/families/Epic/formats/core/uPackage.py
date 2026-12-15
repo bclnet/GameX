@@ -6,7 +6,7 @@ from gamex.families.Epic.formats.core.uPackage_r import tryReadPak
 from gamex.families.Epic.formats.core.uPackage_plus import FPackageFileSummary, FCompressedChunk
 from gamex.families.Epic.formats.core.uPackage2 import loadNames2
 from gamex.families.Epic.formats.core.uPackage3 import loadNames3
-from gamex.families.Epic.formats.core.uPackage4 import loadNames4
+from gamex.families.Epic.formats.core.uPackage4 import loadNames4, readExportBodies4
 from gamex.families.Epic.formats.core.uPackage_streams import LineageStream, BattleTerrStream, NurienStream, BnSStream, UE3Stream, AA2Stream
 
 # UPackage. CreateLoader tries an encrypted UnrealPak when Game.Key is set, then the package header.
@@ -220,6 +220,7 @@ class UPackage:
         self.exports = r.readFArray(lambda z: FObjectExport(z, self), int(self.summary.exportCount))
         if self.game == Game.BladeNSoul and (self.summary.packageFlags & 0x08000000) != 0: self.patchBnSExports(self.exports, self.summary)
         if self.game == Game.DunDef: self.patchDunDefExports(self.exports, self.summary)
+        if self.game >= Game.UE4_BASE: readExportBodies4(self, r)
 
     def processEventDrivenFile(self, r) -> None: pass
 

@@ -1,10 +1,12 @@
 from __future__ import annotations
 import os
+import importlib
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive, FamilyGame
 from gamex.families.Epic.formats.binary import Binary_Pck
 from gamex.families.GameX_Epic import EpicArchive
 from gamex.families.GameX_Uncore import UncoreArchive
+Binary_MetaPng = importlib.import_module("gamex.families.TakeTwo.formats.rockstar+rage.binary_metapng").Binary_MetaPng
 
 # RockstarArchive
 class RockstarArchive(BinaryArchive):
@@ -22,6 +24,8 @@ class RockstarArchive(BinaryArchive):
 
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
+        name = source.path.replace('\\', '/').rsplit('/', 1)[-1].lower()
+        if name == 'metadata.dat': return (0, Binary_MetaPng.factory)
         match game.engine[0]:
             case 'Unreal': return EpicArchive.unrealAssetFactory(source, game)
             case _: return UncoreArchive.assetFactory(source, game, None)

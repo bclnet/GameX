@@ -14,6 +14,7 @@ namespace GameX.EA.UO;
 /// (px - py, px + py) with px = tileX - playerX + Width/2 and py = tileY - playerY.
 /// The color is radarcol at the land id, or at graphic + 0x4000 when a static is at least as high.
 /// The sink key is 0x55000000. DrawRaw keeps the first upload, so each cell adds a slot under that key.
+/// User markers are MarkerFiles, plotted with the player dot when the file is shown and MapId is this facet.
 /// </summary>
 public sealed class MiniMapGump : Gump {
     const ushort SmallMap = 5010;
@@ -196,7 +197,24 @@ public sealed class MiniMapGump : Gump {
             var yy = m.Y - _py;
             sink.DrawRaw(MobileDot, cx + xx - yy, cy + xx + yy, 2, 2, RedDot, 2, 2);
         }
+        DrawMarkers(sink, cx, cy);
         sink.DrawRaw(PlayerDot, cx, cy, 2, 2, WhiteDot, 2, 2);
+    }
+
+    void DrawMarkers(IGumpArt sink, int cx, int cy) {
+        var files = MarkersManagerGump.MarkerFiles;
+        for (var i = 0; i < files.Count; i++) {
+            var file = files[i];
+            if (file.Hidden) continue;
+            var markers = file.Markers;
+            for (var j = 0; j < markers.Count; j++) {
+                var marker = markers[j];
+                if (marker.MapId != _facet) continue;
+                var xx = marker.X - _px;
+                var yy = marker.Y - _py;
+                sink.DrawRaw(PlayerDot, cx + xx - yy, cy + xx + yy, 2, 2, WhiteDot, 2, 2);
+            }
+        }
     }
 
     int Slot() {

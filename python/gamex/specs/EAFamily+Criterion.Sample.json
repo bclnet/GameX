@@ -15,6 +15,10 @@
         "type": "Unknown"
       },
       {
+        "path": "anim/cuts.img:ass_1.dat",
+        "type": "Unknown"
+      },
+      {
         "path": "models/generic/wheels.TXD",
         "type": "Texture"
       },
@@ -48,6 +52,26 @@
       },
       {
         "path": "data/maps/littleha/littleha.ipl",
+        "type": "Level"
+      },
+      {
+        "path": "data/maps/generic.ide",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/maps/cull.ipl",
+        "type": "Level"
+      },
+      {
+        "path": "data/default.ide",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/occlu.ipl",
+        "type": "Level"
+      },
+      {
+        "path": "data/maps/paths.ipl",
         "type": "Level"
       },
       {
@@ -140,6 +164,18 @@
       },
       {
         "path": "data/object.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/maps/map0.dat",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/main.sc",
+        "type": "Unknown"
+      },
+      {
+        "path": "data/debug.sc",
         "type": "Unknown"
       },
       {

@@ -14,13 +14,17 @@ namespace GameX.EA.UO;
 /// A second Open does not add another book.
 /// The two icons are UseAbilityButtonGump, primary then secondary, at 215,105 and 215,150.
 /// They stay on the book: this host has no drag that pulls a child out.
-/// A click sends Send_UseCombatAbility. The index is the 1-based ability, the value
-/// UsePrimaryAbility passes to SendAbility on an Age of Shadows client, or 0 to turn it off.
-/// Pre-AOS Stun and Disarm packets are not sent. There is no feature-flag read.
+/// A click follows GameActions.SendAbility. The 0xB9 AOS bit (CharCreationGump.LockedAOS)
+/// sends Send_UseCombatAbility. The index is the 1-based ability, or 0 to turn it off.
+/// With that bit clear, the primary button sends Send_StunRequest. Turning the secondary
+/// on sends Send_DisarmRequest. UseSecondaryAbility passes primary true when turning it off,
+/// so that click sends Stun. There is no client-version test in SendAbility.
 /// Book list slots are 0 through 31. Those are not the packet index. Packet index is slot + 1
 /// (Armor Ignore is 1, Disrobe is 32). With no weapon the pair is AbilityData's default:
 /// Paralyzing Blow 11 and Disarm 5. A mapped weapon replaces that pair.
-/// Page-turn sound 0x0055 and the cliloc tooltips are not played. No tooltip host is wired here.
+/// SetActivePage plays page-turn sound 0x0055 after the book is open. The first call, from the constructor, does not.
+/// Ability tooltips use Tooltip. Index rows and ability icons show cliloc 1061693 plus the slot, max width 150.
+/// The primary and secondary icons show cliloc 1028838 plus the 0-based ability. A drag clears the tip.
 /// 0xBF subcommand 0x21 is TakeClearAbilities, once. That clears the 0x80 bit on both stored abilities.
 /// </summary>
 public sealed class CombatBookGump : Gump {
@@ -34,10 +38,12 @@ public sealed class CombatBookGump : Gump {
     readonly Corner _left, _right;
     readonly UseAbilityButtonGump _primaryIcon, _secondaryIcon;
     readonly List<UOEquipState> _equip = [];
+    readonly Tooltip _tip;
     byte _primary, _secondary;
     int _rev = -1;
 
     public CombatBookGump(World world) : base(world, 0, 0) {
+        _tip = new Tooltip(world);
         X = 100;
         Y = 100;
         CanMove = true;
@@ -65,7 +71,7 @@ public sealed class CombatBookGump : Gump {
         UIManager.Add(new CombatBookGump(world));
     }
 
-    /// <summary>Same toggle as UsePrimaryAbility / UseSecondaryAbility. idx 0 clears.</summary>
+    /// <summary>Same toggle as UsePrimaryAbility / UseSecondaryAbility. idx 0 clears. SendAbility picks the packet.</summary>
     public void Use(bool primary) {
         var ability = primary ? _primary : _secondary;
         byte idx;
@@ -81,7 +87,12 @@ public sealed class CombatBookGump : Gump {
             if (primary) _primary &= 0x7F;
             else _secondary &= 0x7F;
         }
-        UOLoginNet.Send(OutgoingPackets.Send_UseCombatAbility(UOLoginNet.PlayerSerial, idx));
+        // LockedFeatureFlags.AOS is 0x10 on packet 0xB9. UseSecondaryAbility passes primary true when turning off.
+        if ((UOLoginNet.Features & CharCreationGump.LockedAOS) == 0) {
+            if (primary || (ability & 0x80) != 0) UOLoginNet.Send(OutgoingPackets.Send_StunRequest());
+            else UOLoginNet.Send(OutgoingPackets.Send_DisarmRequest());
+        }
+        else UOLoginNet.Send(OutgoingPackets.Send_UseCombatAbility(UOLoginNet.PlayerSerial, idx));
         ShowIcons();
     }
 
@@ -97,6 +108,46 @@ public sealed class CombatBookGump : Gump {
         }
         ShowIcons();
         base.Update();
+    }
+
+    public override bool Draw(int x, int y) {
+        var drawn = base.Draw(x, y);
+        if (drawn) ShowAbilityTip();
+        return drawn;
+    }
+
+    // ClassicUO GameCursor: string tooltip while the pointer is over the control and the mouse is not dragging.
+    void ShowAbilityTip() {
+        string text = null;
+        var width = 0;
+        if (!Mouse.IsDragging) {
+            for (var c = UIManager.MouseOverControl; c != null && c != this; c = c.Parent) {
+                if (c is IndexName name) {
+                    var offs = name.Ability;
+                    if (offs >= 0 && offs < AbilityCount) {
+                        text = UOGamePackets.ClilocText(1061693 + offs);
+                        width = 150;
+                    }
+                    break;
+                }
+                if (c is AbilityIcon icon) {
+                    text = UOGamePackets.ClilocText(1061693 + icon.Index);
+                    width = 150;
+                    break;
+                }
+                if (c is UseAbilityButtonGump btn && (btn == _primaryIcon || btn == _secondaryIcon)) {
+                    var bab = btn.Index - 1;
+                    if (bab >= 0) text = UOGamePackets.ClilocText(1028838 + bab);
+                    break;
+                }
+            }
+        }
+        if (string.IsNullOrEmpty(text)) {
+            _tip.Clear();
+            return;
+        }
+        if (_tip.IsEmpty || _tip.Text != text) _tip.SetText(text, width);
+        _tip.Draw(UIManager.MouseX, UIManager.MouseY + 24);
     }
 
     void ReadWeapon() {
@@ -151,12 +202,14 @@ public sealed class CombatBookGump : Gump {
     void SetActivePage(int page) {
         if (page < 1) page = 1;
         else if (page > LastPage) page = LastPage;
+        var play = ActivePage != 0;
         ActivePage = page;
         if (_left != null && !_left.IsDisposed) _left.Page = page != 1 ? 0 : int.MaxValue;
         if (_right != null && !_right.IsDisposed) _right.Page = page != LastPage ? 0 : int.MaxValue;
         var index = page <= IndexPages;
         _primaryIcon.IsVisible = index;
         _secondaryIcon.IsVisible = index;
+        if (play) GameController.PlaySound(0x0055);
     }
 
     void BuildIndex() {
@@ -184,7 +237,7 @@ public sealed class CombatBookGump : Gump {
         var items = Tiles();
         for (var i = 0; i < AbilityCount; i++) {
             var page = IndexPages + 1 + i;
-            var icon = new GumpPic(62, 40, (ushort)(0x5200 + i), 0);
+            var icon = new AbilityIcon(i);
             if (!icon.IsDisposed) Add(icon, page);
             Add(new Label(Names[i], false, 0x0288, 6) { X = 110, Y = 34 }, page);
             var rule = new GumpPicTiled(62, 88, 128, 0, 0x0835);
@@ -269,7 +322,15 @@ public sealed class CombatBookGump : Gump {
             AcceptMouseInput = true;
         }
 
+        public int Ability => _to - (IndexPages + 1);
+
         public override void OnMouseClick(int x, int y) => _owner.SetActivePage(_to);
+    }
+
+    sealed class AbilityIcon : GumpPic {
+        public AbilityIcon(int index) : base(62, 40, (ushort)(0x5200 + index), 0) => Index = index;
+
+        public int Index { get; }
     }
 
     static readonly string[] Names = {

@@ -96,7 +96,7 @@ public class JournalEntry {
     public string Name;
     public string Text;
 
-    // CLIENT 0, SYSTEM 1, OBJECT 2, GUILD_ALLY 3. Profile checkboxes are not ported.
+    // CLIENT 0, SYSTEM 1, OBJECT 2, GUILD_ALLY 3. ShowJournalClient, ShowJournalObjects, ShowJournalSystem, and ShowJournalGuildAlly are stored. This list is not filtered.
     public byte TextType;
     public DateTime Time;
 

@@ -62,6 +62,8 @@ public sealed class HealthLinesManager {
         var newTargSystem = false;
         var forceDraw = false;
         var passive = serial != UOLoginNet.PlayerSerial;
+        // GameActions.Attack stores this serial as NewTargetSystemSerial and as LastAttack.
+        _newTargetSerial = UOLoginNet.LastAttack;
         if (_lastTarget == serial || UOLoginNet.LastAttack == serial || _selectedTarget == serial || _newTargetSerial == serial) {
             newTargSystem = useNewTargetSystem && _newTargetSerial == serial;
             passive = false;
@@ -88,8 +90,16 @@ public sealed class HealthLinesManager {
             var p1Y = pY - (height + centerY + 8 + 22);
             if (gargoyle && flying) p1Y -= 22;
             else if (!mounted) p1Y += 22;
-            const int hitsTextW = 0;
-            const int hitsTextH = 0;
+            var perc = HitsPercentage(hits, maxHits);
+            var hitsText = $"[{perc}%]";
+            ushort hitsHue = 0x0044;
+            if (perc < 30) hitsHue = 0x0021;
+            else if (perc < 50) hitsHue = 0x0030;
+            else if (perc < 80) hitsHue = 0x0058;
+            var sink = GumpArt.Sink;
+            var hitsTextW = sink?.MeasureText(hitsText, 3) ?? 0;
+            // Label and TextRenderer lay out DrawText on a 16px line. No separate percent renderer.
+            var hitsTextH = sink == null ? 0 : 16;
             p1X -= (hitsTextW >> 1) + 5;
             p1Y -= hitsTextH;
             if (_handlesDisplaying) {
@@ -97,8 +107,8 @@ public sealed class HealthLinesManager {
                 p1Y -= ohHeight + 5;
                 offsetY += ohHeight + 5;
             }
-            if (!(p1X < 0 || p1X > camW - hitsTextW || p1Y < 0 || p1Y > camH))
-                Drawn(0, p1X, p1Y, hitsTextW, hitsTextH);
+            if (sink != null && !(p1X < 0 || p1X > camW - hitsTextW || p1Y < 0 || p1Y > camH))
+                sink.DrawText(p1X, p1Y, hitsText, hitsHue, 3);
             if (newTargSystem) offsetY += hitsTextH;
         }
         pX -= 5;

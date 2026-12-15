@@ -2,6 +2,7 @@
 using GameX.Epic.Formats;
 using GameX.Formats.IUnknown;
 using GameX.Rockstar.Formats;
+using GameX.TakeTwo.Formats.Rage;
 using GameX.Transforms;
 using GameX.Uncore;
 using System;
@@ -34,11 +35,14 @@ public class RockstarArchive : BinaryArchive, ITransformAsset<IUnknownFileModel>
             _ => throw new ArgumentOutOfRangeException(nameof(extension)),
         };
 
-    static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game)
-        => game.Engine.n switch {
+    static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game) {
+        if (string.Equals(Path.GetFileName(source.Path), "metadata.dat", StringComparison.OrdinalIgnoreCase))
+            return (0, Binary_MetaPng.Factory);
+        return game.Engine.n switch {
             "Unreal" => EpicArchive.UnrealAssetFactory(source, game),
             _ => UncoreArchive.AssetFactory(source, game, null),
         };
+    }
 
     #endregion
 

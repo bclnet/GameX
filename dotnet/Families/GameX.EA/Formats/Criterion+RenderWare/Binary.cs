@@ -1208,6 +1208,13 @@ public class Binary_Gxt : IHaveMetaInfo {
 /// </summary>
 public class Binary_Ide : IHaveMetaInfo {
     public Section[] Sections = [];
+    public Obj[] Objs = [];
+    public Tobj[] Tobjs = [];
+    public Weap[] Weaps = [];
+    public Hier[] Hiers = [];
+    public Ped[] Peds = [];
+    public Car[] Cars = [];
+    public Fx[] Fxs = [];
 
     public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
         var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
@@ -1216,10 +1223,55 @@ public class Binary_Ide : IHaveMetaInfo {
         return Task.FromResult<object>(Read(data));
     }
 
-    public static Binary_Ide Read(byte[] data) => new() { Sections = SectionsOf(data, "Binary_Ide: truncated") };
+    public static Binary_Ide Read(byte[] data) {
+        var sections = SectionsOf(data, "Binary_Ide: truncated");
+        var objs = new List<Obj>();
+        var tobjs = new List<Tobj>();
+        var weaps = new List<Weap>();
+        var hiers = new List<Hier>();
+        var peds = new List<Ped>();
+        var cars = new List<Car>();
+        var fxs = new List<Fx>();
+        foreach (var section in sections) {
+            if (section.Name.Equals("objs", StringComparison.OrdinalIgnoreCase)) {
+                foreach (var row in section.Rows)
+                    if (TryObj(row, out var obj)) objs.Add(obj);
+            } else if (section.Name.Equals("tobj", StringComparison.OrdinalIgnoreCase)) {
+                foreach (var row in section.Rows)
+                    if (TryTobj(row, out var tobj)) tobjs.Add(tobj);
+            } else if (section.Name.Equals("weap", StringComparison.OrdinalIgnoreCase)) {
+                foreach (var row in section.Rows)
+                    if (TryWeap(row, out var weap)) weaps.Add(weap);
+            } else if (section.Name.Equals("hier", StringComparison.OrdinalIgnoreCase)) {
+                foreach (var row in section.Rows)
+                    if (TryHier(row, out var hier)) hiers.Add(hier);
+            } else if (section.Name.Equals("peds", StringComparison.OrdinalIgnoreCase)) {
+                var got = new List<Ped>();
+                var ok = true;
+                foreach (var row in section.Rows) {
+                    if (!TryPed(row, out var ped)) { ok = false; break; }
+                    got.Add(ped);
+                }
+                if (ok) peds.AddRange(got);
+            } else if (section.Name.Equals("cars", StringComparison.OrdinalIgnoreCase)) {
+                if (!CarsComment(section.Comments)) continue;
+                foreach (var row in section.Rows)
+                    if (TryCar(row, out var car)) cars.Add(car);
+            } else if (section.Name.Equals("2dfx", StringComparison.OrdinalIgnoreCase)) {
+                var got = new List<Fx>();
+                var ok = true;
+                foreach (var row in section.Rows) {
+                    if (!TryFx(row, out var fx)) { ok = false; break; }
+                    got.Add(fx);
+                }
+                if (ok) fxs.AddRange(got);
+            }
+        }
+        return new Binary_Ide { Sections = sections, Objs = objs.ToArray(), Tobjs = tobjs.ToArray(), Weaps = weaps.ToArray(), Hiers = hiers.ToArray(), Peds = peds.ToArray(), Cars = cars.ToArray(), Fxs = fxs.ToArray() };
+    }
 
     List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
-        var items = new List<MetaInfo>();
+        var items = new List<MetaInfo> { new($"Objs: {Objs.Length}"), new($"Tobjs: {Tobjs.Length}"), new($"Weaps: {Weaps.Length}"), new($"Hiers: {Hiers.Length}"), new($"Peds: {Peds.Length}"), new($"Cars: {Cars.Length}"), new($"Fxs: {Fxs.Length}") };
         foreach (var section in Sections) items.Add(new($"{section.Name}: {section.Rows.Length}"));
         return [new("Definitions", items: items)];
     }
@@ -1227,6 +1279,7 @@ public class Binary_Ide : IHaveMetaInfo {
     public sealed class Section {
         public string Name = "";
         public string[][] Rows = [];
+        public string[] Comments = [];
     }
 
     internal static Section[] SectionsOf(byte[] data, string error) {
@@ -1236,15 +1289,19 @@ public class Binary_Ide : IHaveMetaInfo {
         var list = new List<Section>();
         Section cur = null;
         var rows = new List<string[]>();
+        var comments = new List<string>();
         foreach (var raw in new string(chars).Split('\n')) {
             var line = raw.Trim();
-            if (line.Length == 0 || line[0] == '#') continue;
-            if (cur == null) { cur = new Section { Name = line }; rows.Clear(); }
+            if (line.Length == 0) continue;
+            if (line[0] == '#') { if (cur != null) comments.Add(line); continue; }
+            if (cur == null) { cur = new Section { Name = line }; rows.Clear(); comments.Clear(); }
             else if (line.Equals("end", StringComparison.OrdinalIgnoreCase)) {
                 cur.Rows = rows.ToArray();
+                cur.Comments = comments.ToArray();
                 list.Add(cur);
                 cur = null;
                 rows = new List<string[]>();
+                comments = new List<string>();
             } else {
                 var parts = line.Split(',');
                 for (var i = 0; i < parts.Length; i++) parts[i] = parts[i].Trim();
@@ -1254,6 +1311,168 @@ public class Binary_Ide : IHaveMetaInfo {
         if (cur != null) throw new FormatException(error);
         return list.ToArray();
     }
+
+    // objs is id, model, texture, the count of draw distances, those distances, and flags. tobj adds time on and time off.
+
+    public sealed class Obj {
+        public int Id, Flags;
+        public string Model = "", Texture = "";
+        public float[] DrawDistances = [];
+    }
+
+    public sealed class Tobj {
+        public int Id, Flags, TimeOn, TimeOff;
+        public string Model = "", Texture = "";
+        public float[] DrawDistances = [];
+    }
+
+    // weap is id, model, texture, an animation name, a count, one draw distance, and flags.
+
+    public sealed class Weap {
+        public int Id, Count, DrawDistance, Flags;
+        public string Model = "", Texture = "", Anim = "";
+    }
+
+    // hier is id, model, and texture.
+
+    public sealed class Hier {
+        public int Id;
+        public string Model = "", Texture = "";
+    }
+
+    static bool TryObj(string[] row, out Obj obj) {
+        obj = null;
+        if (!TryBody(row, 1, out var id, out var model, out var texture, out var distances, out var flags, out _)) return false;
+        obj = new Obj { Id = id, Model = model, Texture = texture, DrawDistances = distances, Flags = flags };
+        return true;
+    }
+
+    static bool TryTobj(string[] row, out Tobj tobj) {
+        tobj = null;
+        if (!TryBody(row, 3, out var id, out var model, out var texture, out var distances, out var flags, out var tail)) return false;
+        tobj = new Tobj { Id = id, Model = model, Texture = texture, DrawDistances = distances, Flags = flags, TimeOn = tail[1], TimeOff = tail[2] };
+        return true;
+    }
+
+    static bool TryWeap(string[] row, out Weap weap) {
+        weap = null;
+        if (row.Length != 7) return false;
+        if (!TryI(row[0], out var id) || !TryI(row[4], out var count) || !TryI(row[5], out var draw) || !TryI(row[6], out var flags)) return false;
+        weap = new Weap { Id = id, Model = row[1], Texture = row[2], Anim = row[3], Count = count, DrawDistance = draw, Flags = flags };
+        return true;
+    }
+
+    static bool TryHier(string[] row, out Hier hier) {
+        hier = null;
+        if (row.Length != 3) return false;
+        if (!TryI(row[0], out var id)) return false;
+        hier = new Hier { Id = id, Model = row[1], Texture = row[2] };
+        return true;
+    }
+
+    static bool TryBody(string[] row, int tailCount, out int id, out string model, out string texture, out float[] distances, out int flags, out int[] tail) {
+        id = 0; model = ""; texture = ""; distances = []; flags = 0; tail = [];
+        if (tailCount < 1 || row.Length < 5 + tailCount) return false;
+        if (!TryI(row[0], out id) || !TryI(row[3], out var count) || count < 1 || row.Length != 4 + count + tailCount) return false;
+        model = row[1];
+        texture = row[2];
+        distances = new float[count];
+        for (var i = 0; i < count; i++)
+            if (!TryF(row[4 + i], out distances[i])) return false;
+        tail = new int[tailCount];
+        for (var i = 0; i < tailCount; i++)
+            if (!TryI(row[4 + count + i], out tail[i])) return false;
+        flags = tail[0];
+        return true;
+    }
+
+    // peds is ten columns. Column 7 stays text. One row that is not those ten columns leaves the section raw.
+
+    public sealed class Ped {
+        public int Id, Radio1, Radio2;
+        public string Model = "", Texture = "", PedType = "", Stat = "", Anim = "", Mask = "", AnimFile = "";
+    }
+
+    static bool TryPed(string[] row, out Ped ped) {
+        ped = null;
+        if (row.Length != 10) return false;
+        if (!TryI(row[0], out var id) || !TryI(row[8], out var radio1) || !TryI(row[9], out var radio2)) return false;
+        ped = new Ped { Id = id, Model = row[1], Texture = row[2], PedType = row[3], Stat = row[4], Anim = row[5], Mask = row[6], AnimFile = row[7], Radio1 = radio1, Radio2 = radio2 };
+        return true;
+    }
+
+    // cars is the eleven names in the cars comment. Type car and bike add wheel id and wheel scale. Type plane adds a lod model id. Without that comment the section stays raw.
+
+    public sealed class Car {
+        public int Id, Frq, Lvl;
+        public string Model = "", Texture = "", Type = "", Handling = "", Game = "", Anim = "", Class = "", Comprules = "";
+        public int? WheelId, LodId;
+        public float? WheelScale;
+    }
+
+    static bool CarsComment(string[] comments) {
+        var wheels = false;
+        var plane = false;
+        foreach (var line in comments) {
+            if (line.Contains("wheelmodelId", StringComparison.Ordinal) && line.Contains("wheel scale", StringComparison.Ordinal)) wheels = true;
+            if (line.Contains("one extra field", StringComparison.Ordinal) && line.Contains("low level of detail", StringComparison.Ordinal)) plane = true;
+        }
+        return wheels && plane;
+    }
+
+    static bool TryCar(string[] row, out Car car) {
+        car = null;
+        if (row.Length < 11) return false;
+        if (!TryI(row[0], out var id) || !TryI(row[8], out var frq) || !TryI(row[9], out var lvl)) return false;
+        var type = row[3];
+        int? wheelId = null;
+        float? wheelScale = null;
+        int? lodId = null;
+        if (type.Equals("car", StringComparison.OrdinalIgnoreCase) || type.Equals("bike", StringComparison.OrdinalIgnoreCase)) {
+            if (row.Length != 13 || !TryI(row[11], out var wid) || !TryF(row[12], out var scale)) return false;
+            wheelId = wid;
+            wheelScale = scale;
+        } else if (type.Equals("plane", StringComparison.OrdinalIgnoreCase)) {
+            if (row.Length != 12 || !TryI(row[11], out var lod)) return false;
+            lodId = lod;
+        } else if (row.Length != 11) return false;
+        car = new Car { Id = id, Model = row[1], Texture = row[2], Type = type, Handling = row[4], Game = row[5], Anim = row[6], Class = row[7], Frq = frq, Lvl = lvl, Comprules = row[10], WheelId = wheelId, WheelScale = wheelScale, LodId = lodId };
+        return true;
+    }
+
+    // 2dfx kind is the ninth column. Kind 0 has 20 columns, 1 has 14, 3 has 16, and 4 has 10. One row that breaks that leaves the section raw.
+
+    public sealed class Fx {
+        public int Id, N4, N5, N6, N7, Kind;
+        public float X, Y, Z;
+        public string[] Text = [];
+        public float[] Values = [];
+    }
+
+    static int FxWidth(int kind) => kind switch { 0 => 20, 1 => 14, 3 => 16, 4 => 10, _ => -1 };
+
+    static bool TryFx(string[] row, out Fx fx) {
+        fx = null;
+        if (row.Length < 9 || !TryI(row[8], out var kind) || row.Length != FxWidth(kind)) return false;
+        if (!TryI(row[0], out var id)) return false;
+        if (!TryF(row[1], out var x) || !TryF(row[2], out var y) || !TryF(row[3], out var z)) return false;
+        if (!TryI(row[4], out var n4) || !TryI(row[5], out var n5) || !TryI(row[6], out var n6) || !TryI(row[7], out var n7)) return false;
+        var text = new List<string>();
+        var values = new List<float>();
+        for (var i = 9; i < row.Length; i++) {
+            var cell = row[i];
+            if (cell.Length == 0) { if (i != row.Length - 1) return false; continue; }
+            if (cell.Length >= 2 && cell[0] == '"' && cell[cell.Length - 1] == '"') { text.Add(cell.Substring(1, cell.Length - 2)); continue; }
+            if (!TryF(cell, out var n)) return false;
+            values.Add(n);
+        }
+        fx = new Fx { Id = id, X = x, Y = y, Z = z, N4 = n4, N5 = n5, N6 = n6, N7 = n7, Kind = kind, Text = text.ToArray(), Values = values.ToArray() };
+        return true;
+    }
+
+    static bool TryI(string s, out int v) => int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out v);
+
+    static bool TryF(string s, out float v) => float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out v);
 }
 
 #endregion
@@ -1266,6 +1485,9 @@ public class Binary_Ide : IHaveMetaInfo {
 public class Binary_Ipl : IHaveMetaInfo {
     public Binary_Ide.Section[] Sections = [];
     public Inst[] Instances = [];
+    public Cull[] Culls = [];
+    public Occl[] Occls = [];
+    public PathGroup[] Paths = [];
 
     public static Task<object> Factory(BinaryReader r, FileSource f, Archive s) {
         var n = checked((int)(r.BaseStream.Length - r.BaseStream.Position));
@@ -1277,16 +1499,28 @@ public class Binary_Ipl : IHaveMetaInfo {
     public static Binary_Ipl Read(byte[] data) {
         var sections = Binary_Ide.SectionsOf(data, "Binary_Ipl: truncated");
         var insts = new List<Inst>();
+        var culls = new List<Cull>();
+        var occls = new List<Occl>();
+        var paths = new List<PathGroup>();
         foreach (var section in sections) {
-            if (!section.Name.Equals("inst", StringComparison.OrdinalIgnoreCase)) continue;
-            foreach (var row in section.Rows)
-                if (TryInst(row, out var inst)) insts.Add(inst);
+            if (section.Name.Equals("inst", StringComparison.OrdinalIgnoreCase)) {
+                foreach (var row in section.Rows)
+                    if (TryInst(row, out var inst)) insts.Add(inst);
+            } else if (section.Name.Equals("cull", StringComparison.OrdinalIgnoreCase)) {
+                foreach (var row in section.Rows)
+                    if (TryCull(row, out var cull)) culls.Add(cull);
+            } else if (section.Name.Equals("occl", StringComparison.OrdinalIgnoreCase)) {
+                foreach (var row in section.Rows)
+                    if (TryOccl(row, out var occl)) occls.Add(occl);
+            } else if (section.Name.Equals("path", StringComparison.OrdinalIgnoreCase)) {
+                if (TryPaths(section.Rows, out var groups)) paths.AddRange(groups);
+            }
         }
-        return new Binary_Ipl { Sections = sections, Instances = insts.ToArray() };
+        return new Binary_Ipl { Sections = sections, Instances = insts.ToArray(), Culls = culls.ToArray(), Occls = occls.ToArray(), Paths = paths.ToArray() };
     }
 
     List<MetaInfo> IHaveMetaInfo.GetInfoNodes(MetaManager resource, FileSource file, object tag) {
-        var items = new List<MetaInfo> { new($"Instances: {Instances.Length}") };
+        var items = new List<MetaInfo> { new($"Instances: {Instances.Length}"), new($"Culls: {Culls.Length}"), new($"Occls: {Occls.Length}"), new($"Paths: {Paths.Length}") };
         foreach (var section in Sections) items.Add(new($"{section.Name}: {section.Rows.Length}"));
         var name = file?.Path != null ? Path.GetFileName(file.Path) : "ipl";
         return [
@@ -1313,6 +1547,83 @@ public class Binary_Ipl : IHaveMetaInfo {
         inst = new Inst { Id = id, Model = row[1], Interior = interior, Position = new Vector3(x, y, z), Scale = new Vector3(sx, sy, sz), Rotation = new Vector4(rx, ry, rz, rw) };
         return true;
     }
+
+    // cull is a center, a lower corner, an upper corner, flags, and one trailing integer.
+
+    public sealed class Cull {
+        public Vector3 Center, Min, Max;
+        public int Flags;
+    }
+
+    static bool TryCull(string[] row, out Cull cull) {
+        cull = null;
+        if (row.Length != 11) return false;
+        if (!TryF(row[0], out var cx) || !TryF(row[1], out var cy) || !TryF(row[2], out var cz)) return false;
+        if (!TryF(row[3], out var x0) || !TryF(row[4], out var y0) || !TryF(row[5], out var z0)) return false;
+        if (!TryF(row[6], out var x1) || !TryF(row[7], out var y1) || !TryF(row[8], out var z1)) return false;
+        if (!int.TryParse(row[9], NumberStyles.Integer, CultureInfo.InvariantCulture, out var flags)) return false;
+        if (!int.TryParse(row[10], NumberStyles.Integer, CultureInfo.InvariantCulture, out _)) return false;
+        cull = new Cull { Center = new Vector3(cx, cy, cz), Min = new Vector3(x0, y0, z0), Max = new Vector3(x1, y1, z1), Flags = flags };
+        return true;
+    }
+
+    // occl is a position, three positive sizes, and a rotation.
+
+    public sealed class Occl {
+        public Vector3 Position, Size;
+        public float Rotation;
+    }
+
+    static bool TryOccl(string[] row, out Occl occl) {
+        occl = null;
+        if (row.Length != 7) return false;
+        if (!TryF(row[0], out var x) || !TryF(row[1], out var y) || !TryF(row[2], out var z)) return false;
+        if (!TryF(row[3], out var sx) || !TryF(row[4], out var sy) || !TryF(row[5], out var sz)) return false;
+        if (!TryF(row[6], out var rotation)) return false;
+        occl = new Occl { Position = new Vector3(x, y, z), Size = new Vector3(sx, sy, sz), Rotation = rotation };
+        return true;
+    }
+
+    // path is one two-column header and the twelve point rows after it. A two-column row in those twelve leaves the section raw.
+
+    public sealed class PathGroup {
+        public int A, B;
+        public PathPoint[] Points = [];
+    }
+
+    public sealed class PathPoint {
+        public int N0, N1, N2, N7, N8, N9, N10;
+        public float N3, N4, N5, N6, N11;
+    }
+
+    static bool TryPaths(string[][] rows, out PathGroup[] groups) {
+        groups = [];
+        if (rows.Length % 13 != 0) return false;
+        var list = new List<PathGroup>();
+        for (var i = 0; i < rows.Length; i += 13) {
+            var head = rows[i];
+            if (head.Length != 2 || !TryI(head[0], out var a) || !TryI(head[1], out var b)) return false;
+            var points = new PathPoint[12];
+            for (var n = 0; n < 12; n++)
+                if (!TryPoint(rows[i + 1 + n], out points[n])) return false;
+            list.Add(new PathGroup { A = a, B = b, Points = points });
+        }
+        groups = list.ToArray();
+        return true;
+    }
+
+    static bool TryPoint(string[] row, out PathPoint point) {
+        point = null;
+        if (row.Length != 12) return false;
+        if (!TryI(row[0], out var n0) || !TryI(row[1], out var n1) || !TryI(row[2], out var n2)) return false;
+        if (!TryF(row[3], out var n3) || !TryF(row[4], out var n4) || !TryF(row[5], out var n5) || !TryF(row[6], out var n6)) return false;
+        if (!TryI(row[7], out var n7) || !TryI(row[8], out var n8) || !TryI(row[9], out var n9) || !TryI(row[10], out var n10)) return false;
+        if (!TryF(row[11], out var n11)) return false;
+        point = new PathPoint { N0 = n0, N1 = n1, N2 = n2, N3 = n3, N4 = n4, N5 = n5, N6 = n6, N7 = n7, N8 = n8, N9 = n9, N10 = n10, N11 = n11 };
+        return true;
+    }
+
+    static bool TryI(string s, out int v) => int.TryParse(s, NumberStyles.Integer, CultureInfo.InvariantCulture, out v);
 
     static bool TryF(string s, out float v) => float.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out v);
 }

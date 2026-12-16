@@ -616,11 +616,20 @@ public sealed class MacroManager : LinkedObject {
                 break;
 
             case MacroType.CloseAllHealthBars:
-                // health bars are not gumps
+                foreach (Gump g in UIManager.Gumps) {
+                    if (g is MobileHealthGump gump && AnchorableGump.Anchors[gump] == null && gump.LocalSerial != UOLoginNet.PlayerSerial)
+                        gump.Dispose();
+                }
                 break;
 
             case MacroType.CloseInactiveHealthBars:
-                // health bars are not gumps
+                foreach (Gump g in UIManager.Gumps) {
+                    if (g is not MobileHealthGump gump || !gump.IsInactive) continue;
+                    if (gump.LocalSerial == UOLoginNet.PlayerSerial) continue;
+                    if (AnchorableGump.Anchors[gump] != null)
+                        AnchorableGump.Anchors[gump].DetachControl(gump);
+                    gump.Dispose();
+                }
                 break;
 
             case MacroType.CloseCorpses:
@@ -646,14 +655,15 @@ public sealed class MacroManager : LinkedObject {
                 break;
 
             case MacroType.LookAtMouse:
-                // handle in gamesceneinput
+                // Key down sets the peek. The key-up clear is the input handler.
+                WorldGump.PeekingToMouse = true;
+                if (macro.SubCode == MacroSubType.LookBackwards)
+                    WorldGump.PeekBackwards = true;
                 break;
 
             case MacroType.UseCounterBarSlot: {
-                string slotString = ((MacroObjectString)macro).Text;
-                if (string.IsNullOrEmpty(slotString) || !ushort.TryParse(slotString, out _))
-                    Note(string.Format("Counter Bar: Slot '{0}' is not a valid number", slotString));
-                // UseSlot is not public on CounterBarGump
+                var bar = UIManager.GetGump<CounterBarGump>();
+                if (bar != null) bar.UseSlot(((MacroObjectString)macro).Text);
                 break;
             }
         }
@@ -1051,12 +1061,14 @@ public sealed class MacroManager : LinkedObject {
     }
 
     void CloseCorpses() {
-        List<ContainerGump> corpses = new List<ContainerGump>();
+        // 0 none, 1 grid only, 2 both
+        int gridLootType = UOSettings.GetInt("GridLootType", 0);
+        List<Gump> doomed = new List<Gump>();
         foreach (Gump g in UIManager.Gumps) {
-            if (g is ContainerGump box && Corpse(box)) corpses.Add(box);
+            if ((gridLootType == 0 || gridLootType == 2) && g is ContainerGump box && Corpse(box)) doomed.Add(box);
+            else if ((gridLootType == 1 || gridLootType == 2) && g is GridLootGump loot) doomed.Add(loot);
         }
-        for (int i = 0; i < corpses.Count; i++) corpses[i].Dispose();
-        // GridLootGump is not in this tree
+        for (int i = 0; i < doomed.Count; i++) doomed[i].Dispose();
     }
 
     static bool Corpse(ContainerGump gump) {

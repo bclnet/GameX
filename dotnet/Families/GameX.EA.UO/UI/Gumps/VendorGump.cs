@@ -9,6 +9,7 @@ namespace GameX.EA.UO;
 /// <summary>
 /// Container graphic 0x0030. Rows are layers 0x1A then 0x1B.
 /// A container whose graphic is not 0x2AF8 is walked last to first.
+/// The bag SetPrices last wrote uses that order, and a blank name uses the 0x74 list.
 /// ClassicUO prints "{name} at {price}gp". The price is the 0x74 value stored on the item.
 /// A row click calls ReplyShop, the empty 0x3B.
 /// </summary>
@@ -68,12 +69,19 @@ public sealed class VendorGump : Gump {
             foreach (var e in _equip)
                 if (e.Layer == layer) { box = e.Serial; graphic = e.Graphic; break; }
             if (box == 0) continue;
-            UOLoginNet.CopyContents(box, _held);
-            if (graphic != 0x2AF8) _held.Reverse();
+            var priced = UOLoginNet.CopyLastBuy(LocalSerial, _held) && _held[0].Container == box;
+            if (!priced) {
+                UOLoginNet.CopyContents(box, _held);
+                if (graphic != 0x2AF8) _held.Reverse();
+            }
+            var index = 0;
             foreach (var it in _held) {
                 if (n >= Rows) break;
                 var name = UOLoginNet.NameOf(it.Serial);
-                if (string.IsNullOrEmpty(name)) name = it.Graphic.ToString("X4");
+                if (string.IsNullOrEmpty(name)) {
+                    var names = UOGamePackets.BuyNames;
+                    name = priced && index < names.Count && !string.IsNullOrEmpty(names[index]) ? names[index] : it.Graphic.ToString("X4");
+                }
                 var row = _rows[n];
                 row.Text = $"{Words(name)} at {it.Price}gp  x{it.Amount}";
                 row.IsVisible = true;
@@ -81,6 +89,7 @@ public sealed class VendorGump : Gump {
                 var assets = UltimaOnline.Current?.Assets;
                 if (id <= 0xFFFF && assets != null && assets.TryArtPixels(id, out var pix, out var w, out var h))
                     _art.Add(new Stamp { Key = unchecked((int)(0x53000000 + it.Graphic)), X = 16, Y = 48 + n * 22, W = w, H = h, Px = pix });
+                index++;
                 n++;
             }
         }

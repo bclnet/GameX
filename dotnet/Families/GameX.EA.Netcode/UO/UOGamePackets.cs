@@ -327,6 +327,13 @@ public readonly struct UOShop {
     public bool Open { get; }
 }
 
+/// <summary>One 0x9E row. Name is the packet ASCII. A cliloc number is not translated.</summary>
+public struct UOSellItem {
+    public uint Serial;
+    public ushort Graphic, Hue, Amount, Price;
+    public string Name;
+}
+
 /// <summary>0x6F. Close sends cancel. A server close does not.</summary>
 public readonly struct UOTrade {
     public UOTrade(uint serial, string name, bool open) {
@@ -1517,13 +1524,59 @@ public static class UOGamePackets {
         return true;
     }
 
-    /// <summary>0x9E. A zero count does not open a gump. The serial is the vendor.</summary>
+    static readonly List<UOSellItem> _sellRows = new();
+    static uint _sellVendor;
+
+    /// <summary>0x9E. A zero count does not open a gump. The serial is the vendor. Each row is serial, graphic, hue, amount, price, then ASCII.</summary>
     public static bool SellList(byte[] p, int o, int len, out uint serial) {
         serial = 0;
+        _sellRows.Clear();
+        _sellVendor = 0;
         if (len < 9 || o + 9 > p.Length) return false;
-        if (ReadU16(p, o + 7) == 0) return false;
+        var count = ReadU16(p, o + 7);
+        if (count == 0) return false;
         serial = ReadU32(p, o + 3);
-        return serial != 0;
+        if (serial == 0) return false;
+        var end = o + len;
+        if (end > p.Length) end = p.Length;
+        var i = o + 9;
+        for (var n = 0; n < count; n++) {
+            if (i + 14 > end) break;
+            var rowSerial = ReadU32(p, i);
+            i += 4;
+            var graphic = ReadU16(p, i);
+            i += 2;
+            var hue = ReadU16(p, i);
+            i += 2;
+            var amount = ReadU16(p, i);
+            i += 2;
+            var price = ReadU16(p, i);
+            i += 2;
+            var nameLen = ReadU16(p, i);
+            i += 2;
+            var shortName = nameLen > end - i;
+            var name = shortName ? "" : ReadAscii(p, i, nameLen);
+            if (!shortName) i += nameLen;
+            _sellRows.Add(new UOSellItem {
+                Serial = rowSerial,
+                Graphic = graphic,
+                Hue = hue,
+                Amount = amount,
+                Price = price,
+                Name = name,
+            });
+            if (shortName) break;
+        }
+        _sellVendor = serial;
+        return true;
+    }
+
+    /// <summary>The last 0x9E rows for this vendor, in packet order. False when the vendor does not match.</summary>
+    public static bool CopySell(uint vendor, List<UOSellItem> dest) {
+        dest.Clear();
+        if (vendor == 0 || vendor != _sellVendor) return false;
+        dest.AddRange(_sellRows);
+        return dest.Count != 0;
     }
 
     /// <summary>0x6F cancel. Eight bytes: code 1 and the container serial.</summary>

@@ -80,7 +80,8 @@ partial class UPackage {
         }
     }
 
-    // Tagged properties through None, then an int32 object-guid flag (1 is 16 bytes).
+    // Tagged properties through None. A cursor already at the serial end closes with no flag.
+    // One, two, or three bytes left fail. Otherwise an int32 object-guid flag (1 is 16 bytes).
     // Each tag size is the payload count. Payloads are not decoded. Names come from the name table.
     // True when that header ends at end.
     bool ReadExportHeader4(BinaryReader r, long end) {
@@ -126,6 +127,7 @@ partial class UPackage {
             if ((ulong)size > (ulong)(end - r.Tell())) return false;
             r.Skip(size);
         }
+        if (r.Tell() == end) return true;
         if (r.Tell() + 4 > end) return false;
         var flag = r.ReadInt32();
         if (flag < 0 || flag > 1) return false;

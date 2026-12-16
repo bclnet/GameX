@@ -72,10 +72,21 @@ public class WorldGump : Gump {
     bool _wLit, _wSeen;
     static Binary_TileData.ItemData[] _tiles;
     static bool _tilesMiss;
+    // ClassicUO Camera.CalculatePeek. Zoom stays 1. PeekBackwards reflects through the view center.
+    const float MaxPeekDistance = 250f;
+    const float MinPeekSpeed = 0.01f;
+    const float PeekTimeFactor = 5f;
+    static float _peekX, _peekY;
+    static int _peekOx, _peekOy;
+    static readonly List<Stamp> _picked = new();
 
     struct Stamp {
         public int Key, X, Y, W, H, Ord, Seq;
         public byte[] Px;
+        public byte Kind;
+        public uint Serial;
+        public ushort Graphic;
+        public int Wx, Wy, Wz;
     }
 
     struct Drop {
@@ -269,19 +280,105 @@ public class WorldGump : Gump {
         z = step != null ? step(x, y, UOLoginNet.PlayerZ) : UOLoginNet.PlayerZ;
     }
 
+    /// <summary>ClassicUO Camera.PeekingToMouse. LookAtMouse sets it. The key-up clear is GameController.</summary>
+    public static bool PeekingToMouse;
+
+    /// <summary>ClassicUO Camera.PeekBackwards. LookBackwards sets it. ClearPeek clears it with the peek.</summary>
+    public static bool PeekBackwards;
+
+    /// <summary>Kind 0 land, 1 static, 2 item, 3 mobile. Land and statics keep serial 0.</summary>
+    public struct WorldPickHit {
+        public byte Kind;
+        public uint Serial;
+        public ushort Graphic;
+        public int X, Y, Z;
+    }
+
+    /// <summary>Topmost sprite from the last paint whose rectangle contains the point. Transparent pixels are skipped when the stamp has them.</summary>
+    public static bool TryPick(int mouseX, int mouseY, out WorldPickHit hit) {
+        for (var i = _picked.Count - 1; i >= 0; i--) {
+            var s = _picked[i];
+            if (mouseX < s.X || mouseY < s.Y || mouseX >= s.X + s.W || mouseY >= s.Y + s.H) continue;
+            if (s.Px != null && s.W > 0 && s.H > 0 && s.Px.Length >= s.W * s.H * 2 && !Opaque(s.Px, s.W, mouseX - s.X, mouseY - s.Y)) continue;
+            hit = new WorldPickHit { Kind = s.Kind, Serial = s.Serial, Graphic = s.Graphic, X = s.Wx, Y = s.Wy, Z = s.Wz };
+            return true;
+        }
+        hit = default;
+        return false;
+    }
+
+    static bool Opaque(byte[] px, int w, int x, int y) {
+        var i = (y * w + x) * 2;
+        var c = (ushort)(px[i] | (px[i + 1] << 8));
+        return (c & 0x8000) != 0;
+    }
+
+    /// <summary>ClassicUO Camera.CalculatePeek. The world shifts by the smoothed offset. Zoom stays 1. PeekBackwards reflects the mouse through the view center before the offset.</summary>
+    static void UpdatePeek() {
+        var s = Mouse.Current;
+        var bw = s.BufW > 0 ? s.BufW : 640;
+        var bh = s.BufH > 0 ? s.BufH : 480;
+        float tx = 0, ty = 0;
+        if (PeekingToMouse) {
+            var originX = bw * 0.5f;
+            var originY = bh * 0.5f;
+            var targetX = (float)Mouse.Position.X;
+            var targetY = (float)Mouse.Position.Y;
+            if (PeekBackwards) {
+                targetX = 2 * originX - targetX;
+                targetY = 2 * originY - targetY;
+            }
+            var dx = targetX - originX;
+            var dy = targetY - originY;
+            var length = (float)Math.Sqrt(dx * dx + dy * dy);
+            if (length > 0f) {
+                var factor = Math.Min(length / (bh >> 1), 1f);
+                var reach = OutQuad(factor) * MaxPeekDistance;
+                tx = dx / length * reach;
+                ty = dy / length * reach;
+            }
+        }
+        var ddx = tx - _peekX;
+        var ddy = ty - _peekY;
+        var dist = (float)Math.Sqrt(ddx * ddx + ddy * ddy);
+        if (dist > 1f) {
+            var time = Math.Max(OutQuart(dist / MaxPeekDistance) * Time.Delta * PeekTimeFactor, MinPeekSpeed);
+            _peekX += ddx * time;
+            _peekY += ddy * time;
+        }
+        else {
+            _peekX = tx;
+            _peekY = ty;
+        }
+        _peekOx = (int)_peekX;
+        _peekOy = (int)_peekY;
+    }
+
+    static float OutQuad(float t) {
+        var u = 1f - t;
+        return 1f - u * u;
+    }
+
+    static float OutQuart(float t) {
+        var u = 1f - t;
+        return 1f - u * u * u * u;
+    }
+
     static int RoundDiv(int n, int d) {
         if (n < 0) return -(((-n) + d / 2) / d);
         return (n + d / 2) / d;
     }
 
     public override bool Draw(int x, int y) {
-        PaintGround(x, y);
+        UpdatePeek();
+        PaintGround(x - _peekOx, y - _peekOy);
         SlideLabels();
         PlaceSpeech();
         return base.Draw(x, y);
     }
 
     void PaintGround(int ox, int oy) {
+        _picked.Clear();
         var sink = GumpArt.Sink;
         var assets = UltimaOnline.Current?.Assets;
         if (sink == null || assets == null) {
@@ -295,6 +392,8 @@ public class WorldGump : Gump {
         var pz = UOLoginNet.PlayerZ;
         // GameSceneDrawingSorting._noDrawRoofs is !Profile.DrawRoofs. The Z roof fade is not applied.
         var drawRoofs = UOSettings.GetBool("DrawRoofs", true);
+        // AddTileToRenderList skips IsFoliage when TreeToStumps is set. StaticFilters.IsVegetation is not in the ClassicUO tree, so HideVegetation is not applied.
+        var treeToStumps = UOSettings.GetBool("TreeToStumps", false);
         ViewCenter(out var cx, out var cy);
         _stamps.Clear();
         for (var dy = -Radius; dy <= Radius; dy++)
@@ -313,7 +412,7 @@ public class WorldGump : Gump {
                     landKey = HueKey(landKey, 0x038B, false);
                     landPx = TintOf(landKey, pix, w, h, 0x038B, false);
                 }
-                _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, Px = landPx, Ord = (dx + dy + 32) * 1000 + tz });
+                _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, Px = landPx, Ord = (dx + dy + 32) * 1000 + tz, Kind = 0, Serial = 0, Graphic = tile, Wx = wx, Wy = wy, Wz = tz });
                 _statics.Clear();
                 if (!MapPatches.CopyStatics(wx, wy, _statics)) assets.CopyStatics(wx, wy, _statics);
                 HouseManager.CopyPieces(wx, wy, _statics);
@@ -321,6 +420,7 @@ public class WorldGump : Gump {
                     // IsRoof is the static id before +0x4000. A missing tiledata row still draws.
                     var tileGraphic = SeasonManager.GetSeasonGraphic(SeasonManager.Season, graphic);
                     if (!drawRoofs && TryTile(tileGraphic, out var roof) && roof.IsRoof) continue;
+                    if (treeToStumps && TryTile(tileGraphic, out var leaf) && leaf.IsFoliage) continue;
                     var id = tileGraphic + 0x4000;
                     if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah)) continue;
                     var ssy = cy + (dx + dy) * 22 - (z - pz) * 4;
@@ -330,7 +430,7 @@ public class WorldGump : Gump {
                         staticKey = HueKey(staticKey, 0x038B, false);
                         staticPx = TintOf(staticKey, ap, aw, ah, 0x038B, false);
                     }
-                    _stamps.Add(new Stamp { Key = staticKey, X = ox + sx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, Px = staticPx, Ord = (dx + dy + 32) * 1000 + z + 1 });
+                    _stamps.Add(new Stamp { Key = staticKey, X = ox + sx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, Px = staticPx, Ord = (dx + dy + 32) * 1000 + z + 1, Kind = 1, Serial = 0, Graphic = graphic, Wx = wx, Wy = wy, Wz = z });
                 }
             }
         AddBody(assets, ox, oy, UOLoginNet.PlayerSerial, UOLoginNet.PlayerBody, UOLoginNet.PlayerDirection, 0, 0, pz, UOLoginNet.MobileHue(UOLoginNet.PlayerSerial));
@@ -351,6 +451,7 @@ public class WorldGump : Gump {
                 AddCorpse(assets, ox, oy, it, dx, dy, cx, cy, pz);
                 continue;
             }
+            if (treeToStumps && TryTile((ushort)(it.Graphic & 0x7FFF), out var itemLeaf) && itemLeaf.IsFoliage) continue;
             var id = (it.Graphic & 0x7FFF) + 0x4000;
             if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah)) continue;
             World.BoatMovingManager.TryOffset(it.Serial, out var box, out var boy, out var boz);
@@ -363,7 +464,7 @@ public class WorldGump : Gump {
                 itemKey = HueKey(itemKey, 0x038B, false);
                 itemPx = TintOf(itemKey, ap, aw, ah, 0x038B, false);
             }
-            _stamps.Add(new Stamp { Key = itemKey, X = ox + sx - aw / 2, Y = oy + sy - ah + 22, W = aw, H = ah, Px = itemPx, Ord = (dx + dy + 32) * 1000 + it.Z + 1 });
+            _stamps.Add(new Stamp { Key = itemKey, X = ox + sx - aw / 2, Y = oy + sy - ah + 22, W = aw, H = ah, Px = itemPx, Ord = (dx + dy + 32) * 1000 + it.Z + 1, Kind = 2, Serial = it.Serial, Graphic = it.Graphic, Wx = it.X, Wy = it.Y, Wz = it.Z });
         }
         _stamps.Sort((a, b) => {
             var c = a.Ord - b.Ord;
@@ -373,6 +474,7 @@ public class WorldGump : Gump {
         foreach (var s in _stamps) {
             var lit = Shaded(s.Key, s.Px, scale);
             sink.DrawRaw(ShadeKey(s.Key, scale), s.X, s.Y, s.W, s.H, lit, s.W, s.H);
+            _picked.Add(s);
         }
         MovingEffect.Draw(ox, oy);
         HealthBarGump.Draw(ox, oy);
@@ -390,20 +492,37 @@ public class WorldGump : Gump {
         byte frame;
         int count;
         if (UOLoginNet.TryDirectAnim(serial, out var directGroup, out frame) && assets.TryFrameCount(body, directGroup, dir, out count) && count > 0) {
+            IdleAnimation.ServerAnim(serial);
             action = directGroup;
             frame = (byte)(frame % count);
         }
         else {
             UOLoginNet.TryServerAnim(serial, out var fromServer, out var raw, out frame);
+            if (fromServer) IdleAnimation.ServerAnim(serial);
+            else {
+                IdleAnimation.ClearServer(serial);
+                UOLoginNet.CopyEquip(serial, _worn);
+                var mounted = false;
+                foreach (var e in _worn)
+                    if (e.Layer == 0x19) { mounted = true; break; }
+                IdleAnimation.Consider(assets, serial, body, war, mounted);
+            }
             action = assets.GroupFor((ushort)body, moving, run, war, two, fromServer, raw);
+            var idleGroup = -1;
+            if (!moving && UOLoginNet.TryIdle(serial, out var idle)) {
+                action = idle;
+                idleGroup = idle;
+            }
             if (!assets.TryFrameCount(body, action, dir, out count)) {
                 if (action == 0 || !assets.TryFrameCount(body, 0, dir, out count)) return;
                 action = 0;
             }
             if (count <= 0) return;
             frame = (byte)(frame % count);
+            if (idleGroup >= 0 && action == idleGroup) IdleAnimation.Saw(serial, frame, count);
         }
         if (!assets.TryBodyFrame(body, action, dir, frame, out var pix, out var w, out var h, out var cx, out var cy)) return;
+        World.HealthLines.NoteBody(serial, w);
         if (UOLoginNet.StepAnim(serial, count)) World.CorpseManager.Remove(0, serial);
         ViewCenter(out var vx, out var vy);
         World.BoatMovingManager.TryOffset(serial, out var box, out var boy, out var boz);
@@ -416,14 +535,17 @@ public class WorldGump : Gump {
         var key = HueKey(frameKey, hue, partial);
         var shown = TintOf(key, pix, w, h, hue, partial);
         var ord = (dx + dy + 32) * 1000 + z + 2;
-        _stamps.Add(new Stamp { Key = key, X = ox + sx - cx, Y = oy + sy - cy - h, W = w, H = h, Px = shown, Ord = ord });
+        var hx = UOLoginNet.PlayerX + dx;
+        var hy = UOLoginNet.PlayerY + dy;
+        var hg = (ushort)body;
+        _stamps.Add(new Stamp { Key = key, X = ox + sx - cx, Y = oy + sy - cy - h, W = w, H = h, Px = shown, Ord = ord, Kind = 3, Serial = serial, Graphic = hg, Wx = hx, Wy = hy, Wz = z });
         UOLoginNet.CopyEquip(serial, _worn);
         _art.Clear();
         MobileArt.Draw(assets, _worn, body, action, dir, frame, moving, run, war, two, ox + sx, oy + sy, ord, _art, overrided);
         foreach (var s in _art) {
             var k = HueKey(s.Key, s.Hue, s.Partial);
             var p = TintOf(k, s.Px, s.W, s.H, s.Hue, s.Partial);
-            _stamps.Add(new Stamp { Key = k, X = s.X, Y = s.Y, W = s.W, H = s.H, Px = p, Ord = s.Ord, Seq = s.Seq });
+            _stamps.Add(new Stamp { Key = k, X = s.X, Y = s.Y, W = s.W, H = s.H, Px = p, Ord = s.Ord, Seq = s.Seq, Kind = 3, Serial = serial, Graphic = hg, Wx = hx, Wy = hy, Wz = z });
         }
     }
 
@@ -453,7 +575,7 @@ public class WorldGump : Gump {
         var key = HueKey(MobileArt.FrameKey(body, action, dir, frame), hue, partial);
         var shown = TintOf(key, pix, w, h, hue, partial);
         var ord = (dx + dy + 32) * 1000 + it.Z + 2;
-        _stamps.Add(new Stamp { Key = key, X = anchorX - bx, Y = anchorY - by - h, W = w, H = h, Px = shown, Ord = ord });
+        _stamps.Add(new Stamp { Key = key, X = anchorX - bx, Y = anchorY - by - h, W = w, H = h, Px = shown, Ord = ord, Kind = 2, Serial = it.Serial, Graphic = it.Graphic, Wx = it.X, Wy = it.Y, Wz = it.Z });
         UOLoginNet.CopyEquip(it.Serial, _worn);
         if (_worn.Count == 0) return;
         _art.Clear();
@@ -461,7 +583,7 @@ public class WorldGump : Gump {
         foreach (var s in _art) {
             var k = HueKey(s.Key, s.Hue, s.Partial);
             var p = TintOf(k, s.Px, s.W, s.H, s.Hue, s.Partial);
-            _stamps.Add(new Stamp { Key = k, X = s.X, Y = s.Y, W = s.W, H = s.H, Px = p, Ord = s.Ord, Seq = s.Seq });
+            _stamps.Add(new Stamp { Key = k, X = s.X, Y = s.Y, W = s.W, H = s.H, Px = p, Ord = s.Ord, Seq = s.Seq, Kind = 2, Serial = it.Serial, Graphic = it.Graphic, Wx = it.X, Wy = it.Y, Wz = it.Z });
         }
     }
 
@@ -705,8 +827,8 @@ public class WorldGump : Gump {
             for (var k = 0; k < i; k++)
                 if (_overSerial[k] == _overSerial[i] && _over[k].IsVisible) stack++;
             ViewCenter(out var cx, out var cy);
-            row.X = cx + (dx - dy) * 22 - 20 + ox + box;
-            row.Y = cy + (dx + dy) * 22 - dz * 4 - boz + oy + boy - 16 - stack * 14;
+            row.X = cx + (dx - dy) * 22 - 20 + ox + box - _peekOx;
+            row.Y = cy + (dx + dy) * 22 - dz * 4 - boz + oy + boy - 16 - stack * 14 - _peekOy;
             row.IsVisible = true;
         }
     }
@@ -784,12 +906,21 @@ public class WorldGump : Gump {
                 tileX = m.X;
                 tileY = m.Y;
             }
+            else if (World.Items.TryGetValue(row.Serial, out var iobj) && iobj is Item it) {
+                var idx = it.X - px;
+                var idy = it.Y - py;
+                var idz = it.Z - pz;
+                ViewCenter(out var icx, out var icy);
+                row.X = icx + (idx - idy) * 22 - 20 - _peekOx;
+                row.Y = icy + (idx + idy) * 22 - idz * 4 - _peekOy;
+                continue;
+            }
             else continue;
             StepSlide(row.Serial, dir, tileX, tileY, out _, out var ox, out var oy);
             World.BoatMovingManager.TryOffset(row.Serial, out var box, out var boy, out var boz);
             ViewCenter(out var cx, out var cy);
-            row.X = cx + (dx - dy) * 22 - 20 + ox + box;
-            row.Y = cy + (dx + dy) * 22 - dz * 4 - boz + oy + boy;
+            row.X = cx + (dx - dy) * 22 - 20 + ox + box - _peekOx;
+            row.Y = cy + (dx + dy) * 22 - dz * 4 - boz + oy + boy - _peekOy;
         }
     }
 

@@ -43,6 +43,7 @@ public sealed class LoginScene : SceneBase {
     readonly List<UOEquipState> _boatEquip = new();
     bool _hasGoal;
     bool _useObjectHandles;
+    bool _partyHealCursor;
     bool _kUp, _kDown, _kLeft, _kRight, _kRun;
     byte? _pad;
     int _goalX, _goalY;
@@ -190,6 +191,18 @@ public sealed class LoginScene : SceneBase {
         DriveMouse();
         DriveKeys();
         if (CurrentLoginStep == LoginSteps.InWorld) {
+            // ClassicUO TargetCursor: one new 0x6C, after PartyHealTimer, sends the stored party target.
+            if (UOLoginNet.HasTarget && !_partyHealCursor) {
+                _partyHealCursor = true;
+                var heal = _world.Party.PartyHealTarget;
+                var until = _world.Party.PartyHealTimer;
+                if (heal != 0 && until != 0 && until < Time.Ticks) {
+                    UOLoginNet.TargetSerial(heal);
+                    _world.Party.PartyHealTimer = 0;
+                    _world.Party.PartyHealTarget = 0;
+                }
+            }
+            else if (!UOLoginNet.HasTarget) _partyHealCursor = false;
             UOLoginNet.WalkFailHook = seq => _walker.NoteFailed();
             UOLoginNet.WalkResetHook = _walker.Reset;
             PacketWindows.Poll();

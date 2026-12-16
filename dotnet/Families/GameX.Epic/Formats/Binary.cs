@@ -45,10 +45,65 @@ public unsafe class Binary_Pck : ArcBinary<Binary_Pck> {
             return Task.FromResult((Stream)new MemoryStream(data));
         }
         var output = new byte[(int)file.FileSize];
+        var blocks = method == "Zlib" || method == "Oodle" ? PakBlocks(r, file) : null;
+        if (blocks != null) {
+            var pos = 0;
+            foreach (var (start, len, chunk) in blocks) {
+                var slice = new byte[len];
+                Buffer.BlockCopy(data, start, slice, 0, len);
+                var part = new byte[chunk];
+                var got = method == "Zlib"
+                    ? GameX.Uncore.Formats.Compression.DecompressZlib(slice, part)
+                    : GameX.Uncore.Formats.Compression.DecompressOodle(slice, part);
+                if (got != chunk) throw new InvalidDataException("pak block");
+                Buffer.BlockCopy(part, 0, output, pos, chunk);
+                pos += chunk;
+            }
+            return Task.FromResult((Stream)new MemoryStream(output));
+        }
         if (method == "Zlib") GameX.Uncore.Formats.Compression.DecompressZlib(data, output);
         else if (method == "Oodle") GameX.Uncore.Formats.Compression.DecompressOodle(data, output);
         else throw new NotImplementedException(method);
         return Task.FromResult((Stream)new MemoryStream(output));
+    }
+
+    // On-disk FPakCompressedBlock: int64 start, int64 end, both relative to the entry.
+    // The uint32 before the payload is the uncompressed chunk size. One block stays on the single-buffer path.
+    static List<(int Start, int Len, int Chunk)> PakBlocks(BinaryReader r, FileSource file) {
+        if (file.Offset < 4 || file.FileSize <= 0 || file.PackedSize <= 0) return null;
+        r.Seek(file.Offset - 4);
+        var cbs = (long)r.ReadUInt32();
+        if (cbs <= 0) return null;
+        var n = file.FileSize <= cbs ? 1 : (int)((file.FileSize + cbs - 1) / cbs);
+        if (n <= 1 || n > 0xFFFF) return null;
+        var headerSize = 53L + 4 + 16L * n;
+        if (file.Offset < headerSize) return null;
+        r.Seek(file.Offset - headerSize);
+        r.ReadInt64();
+        var hSize = r.ReadInt64();
+        var hUSize = r.ReadInt64();
+        var hCmi = r.ReadUInt32();
+        r.ReadBytes(20);
+        var count = r.ReadInt32();
+        if (hSize != file.PackedSize || hUSize != file.FileSize || hCmi != (uint)file.Compressed || count != n) return null;
+        var blocks = new List<(int Start, int Len, int Chunk)>(n);
+        var prev = headerSize;
+        var remain = file.FileSize;
+        for (var i = 0; i < n; i++) {
+            var a = r.ReadInt64();
+            var b = r.ReadInt64();
+            if (a != prev || b <= a) return null;
+            var start = a - headerSize;
+            var end = b - headerSize;
+            if (start < 0 || end > file.PackedSize || start > int.MaxValue || end - start > int.MaxValue) return null;
+            var chunk = remain > cbs ? cbs : remain;
+            if (chunk > int.MaxValue) return null;
+            blocks.Add(((int)start, (int)(end - start), (int)chunk));
+            prev = b;
+            remain -= chunk;
+        }
+        if (prev != headerSize + file.PackedSize || remain != 0) return null;
+        return blocks;
     }
 
     public override Task WriteData(BinaryArchive source, BinaryWriter w, FileSource file, Stream data, object option = default)

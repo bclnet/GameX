@@ -115,6 +115,7 @@ public sealed class World {
         OpenedCorpses.Clear();
         Following = false;
         FollowTarget = 0;
+        IdleAnimation.Reset();
     }
 
     public void StartFollowing(uint serial) {

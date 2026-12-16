@@ -149,7 +149,8 @@ fn verifyName(nameStr: &str, nameIndex: usize) -> String {
     if goodName { nameStr.to_string() } else { format!("__name_{nameIndex}__") }
 }
 
-/// Tagged properties through None, then an int32 object-guid flag (1 is 16 bytes).
+/// Tagged properties through None. A cursor already at the serial end closes with no flag.
+/// One, two, or three bytes left fail. Otherwise an int32 object-guid flag (1 is 16 bytes).
 /// Each tag size is the payload count. Payloads are not decoded. Names come from the name table.
 /// True when that header ends at `end`.
 pub fn readExportHeader4<R: BinaryReaderExt + ?Sized>(r: &mut R, arVer: i32, names: &[String], end: u64) -> Result<bool> {
@@ -190,7 +191,9 @@ pub fn readExportHeader4<R: BinaryReaderExt + ?Sized>(r: &mut R, arVer: i32, nam
         if size as u64 > end - pos { return Ok(false); }
         r.skip(size as i64)?;
     }
-    if r.tell()? + 4 > end { return Ok(false); }
+    let pos = r.tell()?;
+    if pos == end { return Ok(true); }
+    if pos + 4 > end { return Ok(false); }
     let flag = r.readInt32()?;
     if flag < 0 || flag > 1 { return Ok(false); }
     if flag == 1 {

@@ -201,7 +201,17 @@ public sealed class PaperdollGump : Gump {
                 UOLoginNet.ToggleWar();
                 break;
             case Buttons.Status:
-                if (UIManager.GetGump<StatusGump>() == null) UIManager.Add(new StatusGump(World));
+                if (_player) {
+                    UIManager.GetGump<MobileHealthGump>(LocalSerial)?.Dispose();
+                    if (UIManager.GetGump<StatusGump>() == null) UIManager.Add(new StatusGump(World));
+                }
+                else if (UIManager.GetGump<MobileHealthGump>(LocalSerial) == null && !UOSettings.GetBool("CustomBarsToggled", false)) {
+                    GumpMetrics.TrySize(0x0804, out var w, out _);
+                    UIManager.Add(new MobileHealthGump(World, LocalSerial) {
+                        X = Mouse.Position.X - (w >> 1),
+                        Y = Mouse.Position.Y - 5,
+                    });
+                }
                 break;
         }
     }

@@ -11,6 +11,7 @@ namespace GameX.EA.UO;
 /// Hits stay. Str, dex, int, stamina, and mana stay hidden when HasStats is false.
 /// Locks sit beside those three at x 28: up, down, or locked. A click sends Send_StatLockStateRequest and cycles 0, 1, 2.
 /// Not stored: gold, weight, resists, luck, damage, followers, the buff window, and separator lines.
+/// A click in the UOP corner (540, 180) opens one MobileHealthGump when custom bars are off.
 /// </summary>
 public sealed class StatusGump : Gump {
     const ushort StatHue = 0x0386;
@@ -26,7 +27,8 @@ public sealed class StatusGump : Gump {
         CanCloseWithRightClick = true;
         CanMove = true;
         AcceptMouseInput = true;
-        Add(new GumpPic(0, 0, 0x2A6C, 0));
+        // The picture is not the click. StatusGumpModern opens the bar from the gump.
+        Add(new GumpPic(0, 0, 0x2A6C, 0) { AcceptMouseInput = false });
         Add(new Button(BuffIcon, 0x7538, 0x7539, 0x7539) { X = 40, Y = 50, ButtonAction = ButtonAction.Activate });
         _name = Add(new Label("", false, StatHue, 1) { X = 90, Y = 50 });
         _str = Add(Slot(80, 77));
@@ -43,6 +45,27 @@ public sealed class StatusGump : Gump {
         _mana = Add(Slot(valueX, 126));
         _manaMax = Add(Slot(valueX, 139));
         _buffs = Add(new Label("", false, StatHue, 1) { X = 40, Y = 170, IsVisible = false });
+    }
+
+    public override void OnMouseClick(int x, int y) {
+        var lx = x - X;
+        var ly = y - Y;
+        if (UOLoginNet.HasTarget || World.TargetManager.IsTargeting) {
+            UOLoginNet.TargetSerial(UOLoginNet.PlayerSerial);
+            Mouse.LastLeftButtonClickTime = 0;
+            return;
+        }
+        // StatusGumpModern, UseUOPGumps. The corner is the open-bar hit.
+        if (lx < 540 || ly < 180 || lx > Width + 16 || ly > Height + 16) return;
+        var off = Mouse.LDragOffset;
+        var ax = off.X < 0 ? -off.X : off.X;
+        var ay = off.Y < 0 ? -off.Y : off.Y;
+        if (ax >= 5 || ay >= 5) return;
+        if (UOSettings.GetBool("CustomBarsToggled", false)) return;
+        var player = UOLoginNet.PlayerSerial;
+        UIManager.GetGump<MobileHealthGump>(player)?.Dispose();
+        UIManager.Add(new MobileHealthGump(World, player) { X = X, Y = Y });
+        if (UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true)) Dispose();
     }
 
     static Label Slot(int x, int y) => new Label("", false, StatHue, 1) { X = x, Y = y, IsVisible = false };

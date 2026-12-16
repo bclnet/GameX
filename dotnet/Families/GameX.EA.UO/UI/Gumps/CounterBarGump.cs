@@ -120,6 +120,28 @@ public sealed partial class CounterBarGump : Gump {
         UOLoginNet.DropHeld(px, py, 0, container);
     }
 
+    /// <summary>ClassicUO UseSlot. The index is 1-based. A hit calls the same Use a click calls.</summary>
+    public void UseSlot(string slotString) {
+        if (!string.IsNullOrEmpty(slotString) && ushort.TryParse(slotString, out var slot)) {
+            // slot index is 1-based since we have to assume the average user is non-technical
+            CounterItem item = null;
+            var left = slot > 0 ? slot - 1 : 0;
+            for (var i = 0; i < Children.Count; i++) {
+                if (Children[i] is not CounterItem cell || cell.IsDisposed) continue;
+                if (left == 0) {
+                    item = cell;
+                    break;
+                }
+                left--;
+            }
+            if (item != null) item.Use();
+            else Say(string.Format("Counter Bar: Slot number '{0}' could not be found", slotString));
+        }
+        else Say(string.Format("Counter Bar: Slot '{0}' is not a valid number", slotString));
+
+        void Say(string message) => World?.MessageManager.HandleMessage(null, message, "System", 946, MessageType.Regular, 3, 1, true);
+    }
+
     void AddSlot(ushort graphic, ushort hue) {
         Add(new CounterItem(this, graphic, hue, 0));
         Layout();

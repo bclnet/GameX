@@ -201,9 +201,8 @@ public sealed class TargetManager {
                                 if (!s) return;
                                 UOLoginNet.Send(OutgoingPackets.Send_TargetObject(serial, graphic, (ushort)x, (ushort)y, z, _targetCursorId, (byte)TargetingType));
                                 ClearTargetingWithoutTargetCancelPacket();
-                                // no HitsRequest in this tree
                                 if (LastTargetInfo.Serial != serial && SerialHelper.IsValid(serial))
-                                    UOLoginNet.Send(OutgoingPackets.Send_StatusRequest(serial));
+                                    UOLoginNet.RequestMobileStatus(serial);
                             });
                             UIManager.Add(messageBox);
                             return;
@@ -234,9 +233,8 @@ public sealed class TargetManager {
 
                     UOLoginNet.Send(OutgoingPackets.Send_TargetObject(serial, graphic, (ushort)x, (ushort)y, z, _targetCursorId, (byte)TargetingType));
 
-                    // no HitsRequest in this tree
                     if (SerialHelper.IsMobile(serial) && LastTargetInfo.Serial != serial && SerialHelper.IsValid(serial))
-                        UOLoginNet.Send(OutgoingPackets.Send_StatusRequest(serial));
+                        UOLoginNet.RequestMobileStatus(serial);
                 }
 
                 ClearTargetingWithoutTargetCancelPacket();

@@ -6,7 +6,9 @@
 // `decrypt` and `tryReadPak` live in `UPackage+r`. A file with no
 // pak footer assigns the empty file list and fails with "UPackage isn't ported".
 // `WriteData` throws `NotImplementedException`.
-// Oodle payloads throw; Zlib uses `Compression::decompressZlib`.
+// Oodle payloads throw; there is no Oodle binding in this tree.
+// Zlib uses `Compression::decompressZlib`. One block is the whole buffer.
+// A multi-block header (int64 start, int64 end, relative to the entry) is inflated one record at a time.
 // PORT_MAP stays `todo` until `UPackage` is ported.
 
 use std::io::{Error, ErrorKind, Read, Seek, SeekFrom, Write};
@@ -20,6 +22,45 @@ use super::core::u_package::UPackage;
 use super::core::u_package_r::decrypt;
 
 pub struct Binary_Pck;
+
+// int64 start, int64 end, relative to the entry. The uint32 before the payload is the chunk size.
+// One block returns None so the caller keeps the single-buffer decompress.
+fn pakBlocks(r: &mut dyn VfsRead, file: &FileSource) -> std::io::Result<Option<Vec<(usize, usize, usize)>>> {
+    if file.offset < 4 || file.fileSize <= 0 || file.packedSize <= 0 { return Ok(None); }
+    r.seek(SeekFrom::Start((file.offset - 4) as u64))?;
+    let cbsb = r.readBytes(4)?;
+    let cbs = u32::from_le_bytes([cbsb[0], cbsb[1], cbsb[2], cbsb[3]]) as i64;
+    if cbs <= 0 { return Ok(None); }
+    let n = if file.fileSize <= cbs { 1 } else { (file.fileSize + cbs - 1) / cbs };
+    if n <= 1 || n > 0xFFFF { return Ok(None); }
+    let headerSize = 53 + 4 + 16 * n;
+    if file.offset < headerSize { return Ok(None); }
+    r.seek(SeekFrom::Start((file.offset - headerSize) as u64))?;
+    let hdr = r.readBytes(headerSize as usize)?;
+    let hSize = i64::from_le_bytes(hdr[8..16].try_into().unwrap());
+    let hUSize = i64::from_le_bytes(hdr[16..24].try_into().unwrap());
+    let hCmi = u32::from_le_bytes(hdr[24..28].try_into().unwrap());
+    let count = i32::from_le_bytes(hdr[48..52].try_into().unwrap()) as i64;
+    if hSize != file.packedSize || hUSize != file.fileSize || hCmi != file.compressed as u32 || count != n { return Ok(None); }
+    let mut blocks = Vec::with_capacity(n as usize);
+    let mut prev = headerSize;
+    let mut remain = file.fileSize;
+    for i in 0..n {
+        let at = 52 + 16 * (i as usize);
+        let a = i64::from_le_bytes(hdr[at..at + 8].try_into().unwrap());
+        let b = i64::from_le_bytes(hdr[at + 8..at + 16].try_into().unwrap());
+        if a != prev || b <= a { return Ok(None); }
+        let start = a - headerSize;
+        let end = b - headerSize;
+        if start < 0 || end > file.packedSize { return Ok(None); }
+        let chunk = if remain > cbs { cbs } else { remain };
+        blocks.push((start as usize, (end - start) as usize, chunk as usize));
+        prev = b;
+        remain -= chunk;
+    }
+    if prev != headerSize + file.packedSize || remain != 0 { return Ok(None); }
+    Ok(Some(blocks))
+}
 
 impl Binary_Pck {
     pub fn current() -> Arc<dyn ArcBinary> {
@@ -63,6 +104,18 @@ impl ArcBinary for Binary_Pck {
             }
             let method = method.unwrap();
             if method == "Zlib" {
+                if let Some(blocks) = pakBlocks(r, file)? {
+                    let mut output = vec![0u8; file.fileSize as usize];
+                    let mut pos = 0usize;
+                    for (start, len, chunk) in blocks {
+                        let mut c = std::io::Cursor::new(&data[start..start + len]);
+                        let part = c.decompressZlib(len as i32, chunk as i32, false)?;
+                        if part.len() != chunk { return Err(Error::new(ErrorKind::InvalidData, "pak block")); }
+                        output[pos..pos + chunk].copy_from_slice(&part);
+                        pos += chunk;
+                    }
+                    return Ok(Some(Box::new(std::io::Cursor::new(output)) as Stream));
+                }
                 let mut c = std::io::Cursor::new(data);
                 let out = c.decompressZlib(file.packedSize as i32, file.fileSize as i32, false)?;
                 return Ok(Some(Box::new(std::io::Cursor::new(out)) as Stream));

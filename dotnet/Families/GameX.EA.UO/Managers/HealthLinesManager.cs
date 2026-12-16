@@ -26,6 +26,7 @@ public sealed class HealthLinesManager {
     readonly List<UOMobileState> _mobiles = [];
     readonly List<UOItemState> _items = [];
     readonly List<UOEquipState> _equip = [];
+    readonly Dictionary<uint, int> _bodyWidth = [];
     readonly World _world;
 
     public int BarX, BarY, BarWidth, BarHeight;
@@ -33,6 +34,11 @@ public sealed class HealthLinesManager {
     public float BarAlpha = 1f;
 
     public HealthLinesManager(World world) { _world = world; }
+
+    public void NoteBody(uint serial, int width) {
+        if (serial == 0 || width <= 0) return;
+        _bodyWidth[serial] = width;
+    }
 
     public bool IsEnabled => UOSettings.GetBool("ShowMobilesHP", false);
 
@@ -128,7 +134,7 @@ public sealed class HealthLinesManager {
         const int MULTIPLER = 1;
         if (newTargetSystem && serial != UOLoginNet.PlayerSerial) {
             var centerY = 0;
-            var width = 0;
+            _bodyWidth.TryGetValue(serial, out var width);
             var height = 0;
             uint gumpHue = 0x7572;
             if (notoriety == NotorietyFlag.Innocent) gumpHue = 0x7570;

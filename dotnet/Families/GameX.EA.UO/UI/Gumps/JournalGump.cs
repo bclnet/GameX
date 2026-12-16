@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Netcode.UO;
+using System;
 using System.Collections.Generic;
 
 namespace GameX.EA.UO;
@@ -9,7 +10,7 @@ namespace GameX.EA.UO;
 /// ClassicUO JournalGump, the gump OpenJournal adds. ResizableJournal is the other journal and is not used here.
 /// Scroll art is 0x1F40 through 0x1F43, title 0x82A, minimize 0x82D or 0x830, expander 0x082E / 0x082F, flag 0x0828.
 /// A speech row is UOSpeechState. An empty name is the text. Any other name is "Name: text".
-/// Dark mode and the System, Objects, Client, and Guild boxes write a profile this client does not store, so they are not drawn.
+/// Dark mode is not drawn. System, Objects, Client, and Guild sit on the filter row and hide while minimized.
 /// The flag sits at the bottom when a line does not fit. This host has no drag, so the flag does not move and the expander does not resize.
 /// </summary>
 public sealed class JournalGump : Gump {
@@ -38,8 +39,10 @@ public sealed class JournalGump : Gump {
     readonly GumpPic _flag;
     readonly Button _expander;
     readonly Label[] _rows;
+    readonly Checkbox[] _filters = new Checkbox[4];
     readonly List<UOSpeechState> _lines = [];
     int _rev = -1;
+    bool _more;
     bool _minimized;
 
     public JournalGump(World world) : base(world, 0, 0) {
@@ -70,6 +73,32 @@ public sealed class JournalGump : Gump {
             _rows[i] = new Label("", false, 0, 3) { X = TextX, Y = TextY + i * 16, IsVisible = false };
             Add(_rows[i]);
         }
+        var cx = 43;
+        var dist = 75;
+        _filters[0] = new Checkbox(0x00D2, 0x00D3, "System", 6, 0x0386, false) {
+            X = cx,
+            LocalSerial = 1,
+            IsChecked = UOSettings.GetBool("ShowJournalSystem", true)
+        };
+        _filters[1] = new Checkbox(0x00D2, 0x00D3, "Objects", 6, 0x0386, false) {
+            X = cx + dist,
+            LocalSerial = 2,
+            IsChecked = UOSettings.GetBool("ShowJournalObjects", true)
+        };
+        _filters[2] = new Checkbox(0x00D2, 0x00D3, "Client", 6, 0x0386, false) {
+            X = cx + dist * 2,
+            LocalSerial = 0,
+            IsChecked = UOSettings.GetBool("ShowJournalClient", true)
+        };
+        _filters[3] = new Checkbox(0x00D2, 0x00D3, "Guild", 6, 0x0386, false) {
+            X = cx + dist * 3,
+            LocalSerial = 3,
+            IsChecked = UOSettings.GetBool("ShowJournalGuildAlly", true)
+        };
+        for (var i = 0; i < _filters.Length; i++) {
+            _filters[i].ValueChanged += OnFilter;
+            Keep(_filters[i]);
+        }
         _minHit = new MinHit(this);
         Add(_minHit);
         Place();
@@ -92,14 +121,21 @@ public sealed class JournalGump : Gump {
 
     void Fill() {
         UOLoginNet.CopySpeech(_lines);
-        var start = _lines.Count > Rows ? _lines.Count - Rows : 0;
+        var pass = 0;
+        for (var i = 0; i < _lines.Count; i++)
+            if (Passes(_lines[i])) pass++;
+        _more = pass > Rows;
+        var skip = _more ? pass - Rows : 0;
         var n = 0;
-        for (var i = start; i < _lines.Count && n < Rows; i++, n++) {
+        for (var i = 0; i < _lines.Count && n < Rows; i++) {
             var line = _lines[i];
+            if (!Passes(line)) continue;
+            if (skip > 0) { skip--; continue; }
             var row = _rows[n];
             row.Text = string.IsNullOrEmpty(line.Name) ? line.Text : $"{line.Name}: {line.Text}";
             row.Hue = line.Hue;
             row.IsVisible = !_minimized;
+            n++;
         }
         for (; n < Rows; n++) _rows[n].IsVisible = false;
         ShowFlag();
@@ -157,6 +193,11 @@ public sealed class JournalGump : Gump {
             _flag.Y = TextY + TextH - fh;
             if (_flag.Y < TextY) _flag.Y = TextY;
         }
+        for (var i = 0; i < _filters.Length; i++) {
+            var box = _filters[i];
+            if (box.IsDisposed) continue;
+            box.Y = Special - box.Height - DiffY + 10;
+        }
         if (_minimized) HideForMin();
         else ShowChrome();
     }
@@ -170,6 +211,7 @@ public sealed class JournalGump : Gump {
         Show(_expander);
         Show(_minPic);
         Show(_minHit);
+        for (var i = 0; i < _filters.Length; i++) Show(_filters[i]);
         ShowFlag();
     }
 
@@ -185,7 +227,46 @@ public sealed class JournalGump : Gump {
 
     void ShowFlag() {
         if (_flag.IsDisposed) return;
-        _flag.IsVisible = !_minimized && _lines.Count > Rows;
+        _flag.IsVisible = !_minimized && _more;
+    }
+
+    void OnFilter(object sender, EventArgs e) {
+        if (sender is not Checkbox box) return;
+        switch (box.LocalSerial) {
+            case 0: UOSettings.Set("ShowJournalClient", box.IsChecked); break;
+            case 1: UOSettings.Set("ShowJournalSystem", box.IsChecked); break;
+            case 2: UOSettings.Set("ShowJournalObjects", box.IsChecked); break;
+            case 3: UOSettings.Set("ShowJournalGuildAlly", box.IsChecked); break;
+        }
+        Fill();
+    }
+
+    bool Passes(UOSpeechState line) => CanBeDrawn(LineType(line));
+
+    byte LineType(UOSpeechState line) {
+        object parent = null;
+        if (World.Mobiles.TryGetValue(line.Serial, out var mobile)) parent = mobile;
+        else if (World.Items.TryGetValue(line.Serial, out var item)) parent = item;
+        return SpeechTextType(line.Kind == 1, (MessageType)line.Type, line.Serial, line.Name, parent);
+    }
+
+    /// <summary>ClassicUO text type. SYSTEM is 1, OBJECT is 2, GUILD_ALLY is 3. The guild check is unicode talk only.</summary>
+    static byte SpeechTextType(bool guildCheck, MessageType type, uint serial, string name, object parent) {
+        if (guildCheck && (type == MessageType.Alliance || type == MessageType.Guild)) return 3;
+        if (type == MessageType.System || serial == 0xFFFFFFFF || serial == 0
+            || (string.Equals(name, "system", StringComparison.OrdinalIgnoreCase) && parent == null))
+            return 1;
+        if (parent != null) return 2;
+        return 1;
+    }
+
+    // CLIENT 0, SYSTEM 1, OBJECT 2, GUILD_ALLY 3. LineType never returns 0.
+    static bool CanBeDrawn(byte type) {
+        if (type == 0 && !UOSettings.GetBool("ShowJournalClient", true)) return false;
+        if (type == 1 && !UOSettings.GetBool("ShowJournalSystem", true)) return false;
+        if (type == 2 && !UOSettings.GetBool("ShowJournalObjects", true)) return false;
+        if (type == 3 && !UOSettings.GetBool("ShowJournalGuildAlly", true)) return false;
+        return true;
     }
 
     bool Minimized {

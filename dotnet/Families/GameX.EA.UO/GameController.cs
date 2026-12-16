@@ -100,6 +100,7 @@ public static class GameController {
         Ctrl = (mod & 0x00C0) != 0;
         Alt = (mod & 0x0300) != 0;
         if (scene == null || !scene.IsLoaded || scene.IsDestroyed) return;
+        ClearPeek(scene, key, null);
         scene.OnKeyUp(key, mod);
     }
 
@@ -144,6 +145,7 @@ public static class GameController {
     }
 
     static void ButtonUp(SceneBase scene, MouseButtonType button) {
+        ClearPeek(scene, 0, button);
         int x = Mouse.Position.X, y = Mouse.Position.Y;
         if (LastClick(button) != 0xFFFF_FFFF) {
             if (!scene.OnMouseUp((int)button, x, y) || UIManager.LastControlMouseDown((int)button) != null)
@@ -163,6 +165,16 @@ public static class GameController {
     /// ClassicUO OnExtraMouseDown. Middle, X1, and X2 already come through ButtonDown.
     /// A macro for that button is this press. KeyDown keeps keyboard macros.
     /// </summary>
+    /// <summary>ClassicUO clears the peek and PeekBackwards when the LookAtMouse key or button goes up.</summary>
+    static void ClearPeek(SceneBase scene, int key, MouseButtonType? button) {
+        if (!WorldGump.PeekingToMouse) return;
+        var macros = (scene as LoginScene)?.World?.Macros;
+        if (macros == null) return;
+        var macro = button.HasValue ? macros.FindMacro(button.Value, Alt, Ctrl, Shift) : macros.FindMacro(key, Alt, Ctrl, Shift);
+        if (macro?.Items is MacroObject mac && mac.Code == MacroType.LookAtMouse)
+            WorldGump.PeekingToMouse = WorldGump.PeekBackwards = false;
+    }
+
     static bool ButtonMacro(SceneBase scene, MouseButtonType button) {
         if (button != MouseButtonType.Middle && button != MouseButtonType.XButton1 && button != MouseButtonType.XButton2) return false;
         var macros = (scene as LoginScene)?.World?.Macros;

@@ -61,7 +61,8 @@ def loadNames4(self, r, ar):
         self.names[i] = self.verifyName(nameStr, i)
         if ar.arVer >= int(VERUE4.NAME_HASHES_SERIALIZED): r.skip(4)
 
-# Tagged properties through None, then an int32 object-guid flag (1 is 16 bytes).
+# Tagged properties through None. A cursor already at the serial end closes with no flag.
+# One, two, or three bytes left fail. Otherwise an int32 object-guid flag (1 is 16 bytes).
 # Each tag size is the payload count. Payloads are not decoded. Names come from the name table.
 # True when that header ends at end.
 def readExportHeader4(self, r, end) -> bool:
@@ -99,6 +100,7 @@ def readExportHeader4(self, r, end) -> bool:
                 r.readGuid()
         if size > end - r.tell(): return False
         r.skip(size)
+    if r.tell() == end: return True
     if r.tell() + 4 > end: return False
     flag = r.readInt32()
     if flag < 0 or flag > 1: return False

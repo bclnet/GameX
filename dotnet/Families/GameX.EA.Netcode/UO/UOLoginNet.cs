@@ -97,6 +97,8 @@ public static class UOLoginNet {
     static readonly Dictionary<uint, byte> _hitsRequest = new();
     static readonly Dictionary<uint, string> _names = new();
     static readonly Dictionary<uint, Anim> _anims = new();
+    // group below 0 is the stand wait. until is Time.Ticks plus the idle delay.
+    static readonly Dictionary<uint, (int group, long until)> _idle = new();
     static readonly Dictionary<uint, (int until, bool run)> _moves = new();
     static int _stepUntil;
     static bool _stepRun;
@@ -284,6 +286,7 @@ public static class UOLoginNet {
             _arrows.Clear();
             _corpse.Clear();
             _deaths.Clear();
+            _idle.Clear();
             _windowClose.Clear();
             _houseWindow.Clear();
             _bookBits.Clear();
@@ -521,6 +524,23 @@ public static class UOLoginNet {
         }
         group = 0;
         frame = 0;
+        return false;
+    }
+
+    /// <summary>ClassicUO Mobile idle fidget. group below 0 is the stand wait. untilTicks is Time.Ticks plus the delay.</summary>
+    public static void NoteIdle(uint serial, int group, long untilTicks) {
+        lock (Gate) _idle[serial] = (group, untilTicks);
+    }
+
+    /// <summary>The stored fidget group. False when this serial is waiting on the stand group.</summary>
+    public static bool TryIdle(uint serial, out int group) {
+        lock (Gate) {
+            if (_idle.TryGetValue(serial, out var row) && row.group >= 0) {
+                group = row.group;
+                return true;
+            }
+        }
+        group = 0;
         return false;
     }
 
@@ -1108,6 +1128,34 @@ public static class UOLoginNet {
             MarkHitsPending(serial);
             _out.Enqueue(UOGamePackets.StatusRequest(serial));
             _revision++;
+        }
+    }
+
+    /// <summary>0xBF subcommand 0x0C. Client 2.0 or newer. Pending or received hits force the close.</summary>
+    public static void CloseStatus(uint serial, bool force = false) {
+        if (_clientVersion < ClientVersion.CV_200 || !_inWorld) return;
+        lock (Gate) {
+            if (_hitsRequest.TryGetValue(serial, out var state) && state >= 1) {
+                _hitsRequest[serial] = 0;
+                force = true;
+            }
+            if (force && serial > 0 && serial < 0x80000000)
+                Send(OutgoingPackets.Send_CloseStatusBarGump(serial));
+        }
+    }
+
+    /// <summary>0x34 status. A forced call closes a bar that is already pending or received.</summary>
+    public static void RequestMobileStatus(uint serial, bool force = false) {
+        if (!_inWorld) return;
+        lock (Gate) {
+            if (force && _hitsRequest.TryGetValue(serial, out var pending) && pending >= 1)
+                CloseStatus(serial);
+            if (!_hitsRequest.TryGetValue(serial, out var state) || state < 2) {
+                MarkHitsPending(serial);
+                force = true;
+            }
+            if (force && serial > 0 && serial < 0x80000000)
+                Send(OutgoingPackets.Send_StatusRequest(serial));
         }
     }
 
@@ -3073,6 +3121,8 @@ public static class UOLoginNet {
         }
     }
 
+    static uint _pricedBag;
+
     static void SetPrices(uint bag, List<uint> prices) {
         if (prices == null || prices.Count == 0) return;
         lock (Gate) {
@@ -3089,7 +3139,24 @@ public static class UOLoginNet {
             var n = prices.Count < rows.Count ? prices.Count : rows.Count;
             for (var i = 0; i < n; i++)
                 _contents[rows[i].Serial] = rows[i].WithPrice(prices[i]);
+            _pricedBag = bag;
             _revision++;
+        }
+    }
+
+    /// <summary>Rows of the bag SetPrices last priced, when this vendor owns it. Same order as that write.</summary>
+    public static bool CopyLastBuy(uint vendor, List<UOContainedState> dest) {
+        lock (Gate) {
+            dest.Clear();
+            if (_pricedBag == 0 || VendorOf(_pricedBag) != vendor) return false;
+            if (!_equip.TryGetValue(_pricedBag, out var box)) return false;
+            foreach (var it in _contents.Values)
+                if (it.Container == _pricedBag) dest.Add(it);
+            if (dest.Count == 0) return false;
+            dest.Sort((a, b) => OrderOf(a.Serial).CompareTo(OrderOf(b.Serial)));
+            if (box.Graphic == 0x2AF8) SortByX(dest);
+            else dest.Reverse();
+            return true;
         }
     }
 

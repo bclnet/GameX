@@ -124,9 +124,9 @@ public sealed class PartyManager {
         for (var i = 0; i < PARTY_SIZE; i++) Members[i] = null;
     }
 
-    static void RequestHealthBar(uint serial) {
-        // BaseHealthBarGump is not in this tree.
-        _ = serial;
+    void RequestHealthBar(uint serial) {
+        if (serial == 0 || UIManager.GetGump<MobileHealthGump>(serial) != null) return;
+        UIManager.Add(new MobileHealthGump(_world, serial));
     }
 
     static void RequestPartyGump() {
@@ -134,10 +134,9 @@ public sealed class PartyManager {
         if (gump != null) gump.InvalidateContents = true;
     }
 
-    static void NotePartyMessage(string text, string name) {
-        // no MessageManager in this tree
+    void NotePartyMessage(string text, string name) {
         if (string.IsNullOrEmpty(text)) return;
-        _ = name;
+        _world.MessageManager.HandleMessage(null, text, name, (ushort)UOSettings.GetInt("PartyMessageHue", 0x0044), MessageType.Party, 3, 3);
     }
 
     struct Cursor {

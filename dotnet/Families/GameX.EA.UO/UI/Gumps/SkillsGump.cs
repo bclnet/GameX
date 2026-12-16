@@ -11,8 +11,8 @@ namespace GameX.EA.UO;
 /// that is Skill.ValueFixed / 10.0f. Show Real prints BaseValue, Show Caps prints Cap, and the total
 /// uses BaseValue only while Show Real is on. An empty Name prints the id, the same stand-in SetSkills
 /// uses when the 0xFE block did not supply one. Lock art follows the stored byte. A lock click
-/// cycles 0 up, 1 down, 2 locked, then 0, stores that byte, and sends 0x3A. The 0xFE action flag is not stored.
-/// The row has no use button. skillgrp groups are not in this client.
+/// cycles 0 up, 1 down, 2 locked, then 0, stores that byte, and sends 0x3A. Clickable stores the 0xFE action flag.
+/// A Clickable row adds button -1 (0x0837, 0x0838) at X = 8, and that click calls UseSkill. skillgrp groups are not in this client.
 /// Right-click closes.
 /// Shift-click on a skill row opens one SkillButtonGump at the mouse for that index.
 /// A second Shift-click shows that button. Double-click still calls UseSkill.
@@ -136,7 +136,10 @@ public sealed class SkillsGump : Gump {
             }
             var name = string.IsNullOrEmpty(row.Name) ? prev.Name : row.Name;
             var body = row.Name == null ? row : prev.Name == null ? prev : row;
-            map[row.Id] = body.Name == name ? body : new UOSkillState(body.Id, body.Value, body.BaseValue, body.Lock, body.Cap, name);
+            var clickable = prev.Clickable || row.Clickable;
+            map[row.Id] = body.Name == name && body.Clickable == clickable
+                ? body
+                : new UOSkillState(body.Id, body.Value, body.BaseValue, body.Lock, body.Cap, name, clickable);
         }
         _skills.Clear();
         foreach (var row in map.Values) _skills.Add(row);
@@ -148,7 +151,7 @@ public sealed class SkillsGump : Gump {
         for (var i = 0; i < _skills.Count; i++) {
             if (_skills[i].Id != id) continue;
             var s = _skills[i];
-            _skills[i] = new UOSkillState(s.Id, s.Value, s.BaseValue, next, s.Cap, s.Name);
+            _skills[i] = new UOSkillState(s.Id, s.Value, s.BaseValue, next, s.Cap, s.Name, s.Clickable);
             break;
         }
     }
@@ -162,7 +165,7 @@ public sealed class SkillsGump : Gump {
                 _heldLock.Remove(s.Id);
                 continue;
             }
-            _skills[i] = new UOSkillState(s.Id, s.Value, s.BaseValue, next, s.Cap, s.Name);
+            _skills[i] = new UOSkillState(s.Id, s.Value, s.BaseValue, next, s.Cap, s.Name, s.Clickable);
         }
     }
 
@@ -284,6 +287,10 @@ public sealed class SkillsGump : Gump {
             CanMove = false;
             AcceptMouseInput = true;
             Add(new Label(SkillName(skill), false, 0x0288, 9) { X = 22 });
+            if (skill.Clickable) {
+                var use = new Button(-1, 0x0837, 0x0838, 0x0838) { X = 8, ButtonAction = ButtonAction.Activate };
+                if (!use.IsDisposed) Add(use);
+            }
             _value = new Label("", false, 0x0288, 9);
             Add(_value);
             var g = LockGraphic(skill.Lock);
@@ -296,12 +303,16 @@ public sealed class SkillsGump : Gump {
             Apply();
         }
 
-        /// <summary>StandardSkillsGump lock click. Below 2 advances, otherwise the byte returns to 0.</summary>
+        /// <summary>Button -1 calls UseSkill. The lock click is StandardSkillsGump: below 2 advances, otherwise the byte returns to 0.</summary>
         public override void OnButtonClick(int buttonID) {
+            if (buttonID == -1) {
+                UOLoginNet.UseSkill(_skill.Id);
+                return;
+            }
             if (buttonID != _skill.Id) return;
             var next = _skill.Lock < 2 ? (byte)(_skill.Lock + 1) : (byte)0;
             UOLoginNet.Send(OutgoingPackets.Send_SkillStatusChangeRequest(_skill.Id, next));
-            _skill = new UOSkillState(_skill.Id, _skill.Value, _skill.BaseValue, next, _skill.Cap, _skill.Name);
+            _skill = new UOSkillState(_skill.Id, _skill.Value, _skill.BaseValue, next, _skill.Cap, _skill.Name, _skill.Clickable);
             _owner.HoldLock(_skill.Id, next);
             Apply();
         }

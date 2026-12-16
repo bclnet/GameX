@@ -234,7 +234,12 @@
   },
   "GTA5": {
     "name": "Grand Theft Auto V",
-    "files": []
+    "files": [
+      {
+        "path": "common.rpf",
+        "type": "Unknown"
+      }
+    ]
   },
   "GTAO": {
     "name": "Grand Theft Auto Online",

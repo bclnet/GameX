@@ -7,6 +7,7 @@ from gamex.families.Epic.formats.binary import Binary_Pck
 from gamex.families.GameX_Epic import EpicArchive
 from gamex.families.GameX_Uncore import UncoreArchive
 Binary_MetaPng = importlib.import_module("gamex.families.TakeTwo.formats.rockstar+rage.binary_metapng").Binary_MetaPng
+Binary_Rpf = importlib.import_module("gamex.families.TakeTwo.formats.rockstar+rage.binary_rpf").Binary_Rpf
 
 # RockstarArchive
 class RockstarArchive(BinaryArchive):
@@ -20,6 +21,7 @@ class RockstarArchive(BinaryArchive):
     def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
         match extension:
             case '.pak': return Binary_Pck()
+            case '.rpf': return Binary_Rpf()
             case _: pass
 
     @staticmethod

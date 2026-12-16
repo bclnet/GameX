@@ -11,7 +11,7 @@ namespace GameX.EA.UO;
 /// A row prints the fixed-point ushort divided by 10 with the default float format. Totals use F1.
 /// An empty UOLoginNet list prints 0.0 and no rows. A missing name prints "skill {id}".
 /// Lock art is 0x983 up, 0x985 down, 0x82C locked. A click cycles up, down, locked and sends 0x3A.
-/// The action flag is not stored, so there is no use button. Shift-click opens one SkillButtonGump.
+/// A clickable skill adds a use button at 0, 4 (0x0837, 0x0838). Its click calls UOLoginNet.UseSkill. Shift-click opens one SkillButtonGump.
 /// This host has no drag. The gray frame is opaque. The 0.95 black fill is an opaque dark pixel.
 /// </summary>
 public sealed class SkillGumpAdvanced : Gump {
@@ -168,7 +168,8 @@ public sealed class SkillGumpAdvanced : Gump {
             }
             var name = string.IsNullOrEmpty(row.Name) ? prev.Name : row.Name;
             var body = row.Name == null ? row : prev.Name == null ? prev : row;
-            _map[row.Id] = body.Name == name ? body : new UOSkillState(body.Id, body.Value, body.BaseValue, body.Lock, body.Cap, name);
+            var clickable = prev.Clickable || row.Clickable;
+            _map[row.Id] = body.Name == name && body.Clickable == clickable ? body : new UOSkillState(body.Id, body.Value, body.BaseValue, body.Lock, body.Cap, name, clickable);
         }
         if (_held.Count == 0) return;
         _drop.Clear();
@@ -178,7 +179,7 @@ public sealed class SkillGumpAdvanced : Gump {
                 _drop.Add(pair.Key);
                 continue;
             }
-            _map[pair.Key] = new UOSkillState(skill.Id, skill.Value, skill.BaseValue, pair.Value, skill.Cap, skill.Name);
+            _map[pair.Key] = new UOSkillState(skill.Id, skill.Value, skill.BaseValue, pair.Value, skill.Cap, skill.Name, skill.Clickable);
         }
         for (var i = 0; i < _drop.Count; i++) _held.Remove(_drop[i]);
     }
@@ -186,7 +187,7 @@ public sealed class SkillGumpAdvanced : Gump {
     internal void Hold(ushort id, byte next) {
         _held[id] = next;
         if (!_map.TryGetValue(id, out var skill)) return;
-        _map[id] = new UOSkillState(skill.Id, skill.Value, skill.BaseValue, next, skill.Cap, skill.Name);
+        _map[id] = new UOSkillState(skill.Id, skill.Value, skill.BaseValue, next, skill.Cap, skill.Name, skill.Clickable);
     }
 
     void Place() {
@@ -268,7 +269,7 @@ public sealed class SkillGumpAdvanced : Gump {
         }
     }
 
-    enum Buttons { SortName = 1, SortReal = 2, SortBase = 3, SortCap = 4 }
+    enum Buttons { SortName = 1, SortReal = 2, SortBase = 3, SortCap = 4, Use = 5 }
 
     sealed class SortHead : Control {
         readonly SkillGumpAdvanced _owner;
@@ -339,6 +340,14 @@ public sealed class SkillGumpAdvanced : Gump {
             CanMove = false;
             AcceptMouseInput = true;
             WantUpdateSize = false;
+            if (skill.Clickable) {
+                var use = new Button((int)Buttons.Use, 0x0837, 0x0838) {
+                    X = 0,
+                    Y = 4,
+                    ButtonAction = ButtonAction.Activate,
+                };
+                if (!use.IsDisposed) Add(use);
+            }
             Add(new Label(SkillName(skill), true, Hue, 3) { X = 20 });
             Add(new Label(Num(skill.BaseValue), true, Hue, 3) { X = 200 });
             Add(new Label(Num(skill.Value), true, Hue, 3) { X = 280 });
@@ -357,10 +366,14 @@ public sealed class SkillGumpAdvanced : Gump {
         }
 
         public override void OnButtonClick(int buttonID) {
+            if (buttonID == (int)Buttons.Use) {
+                UOLoginNet.UseSkill(_skill.Id);
+                return;
+            }
             if (buttonID != 1) return;
             var next = _skill.Lock == 0 ? (byte)1 : _skill.Lock == 1 ? (byte)2 : (byte)0;
             UOLoginNet.Send(OutgoingPackets.Send_SkillStatusChangeRequest(_skill.Id, next));
-            _skill = new UOSkillState(_skill.Id, _skill.Value, _skill.BaseValue, next, _skill.Cap, _skill.Name);
+            _skill = new UOSkillState(_skill.Id, _skill.Value, _skill.BaseValue, next, _skill.Cap, _skill.Name, _skill.Clickable);
             _owner.Hold(_skill.Id, next);
             if (_lock != null && !_lock.IsDisposed) _lock.ButtonGraphicNormal = LockGraphic(next);
         }

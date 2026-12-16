@@ -104,8 +104,8 @@ public sealed class PartyManager {
 
             case 7:
                 Inviter = r.ReadUInt32BE();
-                // No profile flag in this tree. The invite gump is the one PartyGump.Poll opens.
-                UIManager.Add(new PartyInviteGump(_world, Inviter));
+                if (UOSettings.GetBool("PartyInviteGump", false))
+                    UIManager.Add(new PartyInviteGump(_world, Inviter));
                 break;
         }
     }

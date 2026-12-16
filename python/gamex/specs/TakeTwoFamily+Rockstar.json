@@ -839,8 +839,11 @@
       "dev": "Rockstar North;Rockstar San Diego;Rockstar Leeds;Rockstar Toronto;Rockstar New England;Rockstar London",
       "date": "2013-09-17",
       "form": "Console;Windows",
+      "searchBy": "AllDir",
+      "arcExt": ".rpf",
       "files": {
         "key": [
+          "Rockstar:Grand Theft Auto V",
           "Steam:271590",
           "WinReg:Microsoft/Windows/CurrentVersion/Uninstall/Steam App 271590",
           "Xbox:9NXMBTB02ZSF",

@@ -8,7 +8,7 @@ namespace GameX.EA.UO;
 /// ClassicUO MacroControl. Lists this macro's MacroObject chain.
 /// World has no MacroManager, so the list is not loaded from a profile and a duplicate key is not rejected.
 /// Combobox is not in this project: a left click cycles the type or subtype. Shift cycles backward.
-/// Create opens MacroButtonGump at the pointer. The settings page is not ported. No profile write.
+/// Create opens MacroButtonGump at the pointer. Open Macro Settings shows the macros page. No profile write.
 /// </summary>
 public class MacroControl : Control {
     const int ModShift = 0x0003;
@@ -67,7 +67,10 @@ public class MacroControl : Control {
                 UIManager.Add(new MacroButtonGump(Owner.World, Macro, Mouse.Position.X, Mouse.Position.Y));
                 break;
             case (int)Buttons.OpenMacroOptions:
-                // The settings gump is not ported.
+                UIManager.GetGump<MacroGump>()?.Dispose();
+                var options = UIManager.GetGump<OptionsGump>();
+                if (options != null) options.ChangePage(4);
+                else UIManager.Add(new OptionsGump(Owner.World, 4));
                 break;
         }
     }

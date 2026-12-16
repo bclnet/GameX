@@ -11,7 +11,7 @@ namespace GameX.EA.UO;
 /// A skill UOLoginNet does not have prints 0.0, which is an empty Skill. The number is fixed/10, format F1.
 /// Show Real prints BaseValue, Show Caps prints Cap, and the total is every stored skill.
 /// The total uses BaseValue only while Show Real is on. Lock art is 0x0984, 0x0986, and 0x082C.
-/// A lock click cycles 0, 1, 2 and sends 0x3A. The action flag is not stored, so there is no use button.
+/// A lock click cycles 0, 1, 2 and sends 0x3A. Clickable stores the action flag, and a clickable skill adds the use button.
 /// Shift-click opens one SkillButtonGump. Double-click calls UseSkill. Delete is not forwarded, and a
 /// skill is not dragged between groups. The scroll is 0x1F40 and grows from 274 to 800.
 /// </summary>
@@ -211,7 +211,8 @@ public sealed class StandardSkillsGump : Gump {
             }
             var name = string.IsNullOrEmpty(row.Name) ? prev.Name : row.Name;
             var body = row.Name == null ? row : prev.Name == null ? prev : row;
-            _map[row.Id] = body.Name == name ? body : new UOSkillState(body.Id, body.Value, body.BaseValue, body.Lock, body.Cap, name);
+            var clickable = row.Clickable || prev.Clickable;
+            _map[row.Id] = body.Name == name && body.Clickable == clickable ? body : new UOSkillState(body.Id, body.Value, body.BaseValue, body.Lock, body.Cap, name, clickable);
         }
         if (_held.Count == 0) return;
         _drop.Clear();
@@ -221,7 +222,7 @@ public sealed class StandardSkillsGump : Gump {
                 _drop.Add(pair.Key);
                 continue;
             }
-            _map[pair.Key] = new UOSkillState(skill.Id, skill.Value, skill.BaseValue, pair.Value, skill.Cap, skill.Name);
+            _map[pair.Key] = new UOSkillState(skill.Id, skill.Value, skill.BaseValue, pair.Value, skill.Cap, skill.Name, skill.Clickable);
         }
         for (var i = 0; i < _drop.Count; i++) _held.Remove(_drop[i]);
     }
@@ -229,9 +230,9 @@ public sealed class StandardSkillsGump : Gump {
     internal UOSkillState State(int index) {
         var id = (ushort)index;
         if (!_map.TryGetValue(id, out var skill))
-            skill = new UOSkillState(id, 0, 0, 0, 0, null);
+            skill = new UOSkillState(id, 0, 0, 0, 0, null, false);
         if (_held.TryGetValue(id, out var next) && skill.Lock != next)
-            skill = new UOSkillState(skill.Id, skill.Value, skill.BaseValue, next, skill.Cap, skill.Name);
+            skill = new UOSkillState(skill.Id, skill.Value, skill.BaseValue, next, skill.Cap, skill.Name, skill.Clickable);
         return skill;
     }
 
@@ -239,8 +240,8 @@ public sealed class StandardSkillsGump : Gump {
         var id = (ushort)index;
         _held[id] = next;
         if (!_map.TryGetValue(id, out var skill))
-            skill = new UOSkillState(id, 0, 0, 0, 0, null);
-        _map[id] = new UOSkillState(skill.Id, skill.Value, skill.BaseValue, next, skill.Cap, skill.Name);
+            skill = new UOSkillState(id, 0, 0, 0, 0, null, false);
+        _map[id] = new UOSkillState(skill.Id, skill.Value, skill.BaseValue, next, skill.Cap, skill.Name, skill.Clickable);
     }
 
     internal static string SkillName(UOSkillState skill) =>
@@ -706,6 +707,13 @@ public sealed class StandardSkillsGump : Gump {
             AcceptMouseInput = true;
             WantUpdateSize = false;
             var skill = owner.State(index);
+            if (skill.Clickable) {
+                var use = new Button(0, 0x0837, 0x0838, 0x0838) {
+                    X = 8,
+                    ButtonAction = ButtonAction.Activate,
+                };
+                if (!use.IsDisposed) Add(use);
+            }
             Add(new Label(SkillName(skill), false, 0x0288, 9) { X = 22 });
             var value = new Label("", false, 0x0288, 9);
             Add(value);
@@ -735,6 +743,10 @@ public sealed class StandardSkillsGump : Gump {
         }
 
         public override void OnButtonClick(int buttonID) {
+            if (buttonID == 0) {
+                UOLoginNet.UseSkill(Index);
+                return;
+            }
             if (buttonID != 1) return;
             var skill = _owner.State(Index);
             var next = skill.Lock < 2 ? (byte)(skill.Lock + 1) : (byte)0;

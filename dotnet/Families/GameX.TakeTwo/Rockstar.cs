@@ -31,6 +31,7 @@ public class RockstarArchive : BinaryArchive, ITransformAsset<IUnknownFileModel>
         => extension switch {
             "" => null,
             ".pak" => Binary_Pck.Current,
+            ".rpf" => Binary_Rpf.Current,
             ".xxx" => Binary_XXX.Current,
             _ => throw new ArgumentOutOfRangeException(nameof(extension)),
         };

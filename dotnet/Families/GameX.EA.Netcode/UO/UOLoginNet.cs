@@ -2297,9 +2297,9 @@ public static class UOLoginNet {
                     lock (Gate) _shops.Enqueue(new UOShop(vendor, false));
                 return HandleResult.Continue;
             case 0x6F:
-                if (UOGamePackets.Trade(p, o, len, out var tradeType, out var tradeSerial, out var tradeName)) {
-                    if (tradeType == 0) lock (Gate) _trades.Enqueue(new UOTrade(tradeSerial, tradeName, true));
-                    else if (tradeType == 1) lock (Gate) _trades.Enqueue(new UOTrade(tradeSerial, "", false));
+                if (UOGamePackets.Trade(p, o, len, out var tradeType, out var tradeSerial, out var tradeName, out var tradeId1, out var tradeId2, out var tradeKind, out var tradeGold, out var tradePlatinum)) {
+                    if (tradeType <= 4)
+                        lock (Gate) _trades.Enqueue(new UOTrade(tradeSerial, tradeName, tradeType == 0, tradeId1, tradeId2, tradeKind, tradeGold, tradePlatinum));
                 }
                 return HandleResult.Continue;
             case 0x95:

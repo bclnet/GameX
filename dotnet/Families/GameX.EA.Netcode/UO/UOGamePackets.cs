@@ -116,15 +116,16 @@ public readonly struct UOContainedState {
     public UOContainedState WithPrice(uint price) => new(Serial, Graphic, Amount, X, Y, Hue, Container, price, Name);
 }
 
-/// <summary>One skill from 0x3A. Name is set only for the 0xFE name block.</summary>
+/// <summary>One skill from 0x3A. Name and Clickable are set only for the 0xFE name block.</summary>
 public readonly struct UOSkillState {
-    public UOSkillState(ushort id, ushort value, ushort baseValue, byte lockState, ushort cap, string name) {
+    public UOSkillState(ushort id, ushort value, ushort baseValue, byte lockState, ushort cap, string name, bool clickable = false) {
         Id = id;
         Value = value;
         BaseValue = baseValue;
         Lock = lockState;
         Cap = cap;
         Name = name;
+        Clickable = clickable;
     }
 
     public ushort Id { get; }
@@ -133,6 +134,7 @@ public readonly struct UOSkillState {
     public byte Lock { get; }
     public ushort Cap { get; }
     public string Name { get; }
+    public bool Clickable { get; }
 }
 
 /// <summary>One overhead line from 0x1C or 0xAE.</summary>
@@ -334,17 +336,28 @@ public struct UOSellItem {
     public string Name;
 }
 
-/// <summary>0x6F. Close sends cancel. A server close does not.</summary>
+/// <summary>0x6F. Close sends cancel. A server close does not. Kind 0 is open or close.</summary>
 public readonly struct UOTrade {
-    public UOTrade(uint serial, string name, bool open) {
+    public UOTrade(uint serial, string name, bool open, uint id1 = 0, uint id2 = 0, byte kind = 0, uint gold = 0, uint platinum = 0) {
         Serial = serial;
         Name = name ?? "";
         Open = open;
+        Id1 = id1;
+        Id2 = id2;
+        Kind = kind;
+        Gold = gold;
+        Platinum = platinum;
     }
 
     public uint Serial { get; }
     public string Name { get; }
     public bool Open { get; }
+    public uint Id1 { get; }
+    public uint Id2 { get; }
+    /// <summary>0 is open or close. 2 is accept. 3 is the other trader's coins. 4 is our coins.</summary>
+    public byte Kind { get; }
+    public uint Gold { get; }
+    public uint Platinum { get; }
 }
 
 /// <summary>One 0x89 item. The packet has no graphic or hue. Layer is the byte minus one. Backpack is omitted.</summary>
@@ -1062,12 +1075,12 @@ public static class UOGamePackets {
             var count = ReadU16(p, i);
             i += 2;
             for (var n = 0; n < count && i + 2 <= end; n++) {
-                i++;
+                var clickable = p[i++] != 0;
                 var nameLen = p[i++];
                 if (i + nameLen > end) break;
                 var name = nameLen == 0 ? "" : System.Text.Encoding.ASCII.GetString(p, i, nameLen);
                 i += nameLen;
-                rows.Add(new UOSkillState((ushort)n, 0, 0, 0, 0, name));
+                rows.Add(new UOSkillState((ushort)n, 0, 0, 0, 0, name, clickable));
             }
             return true;
         }
@@ -1589,17 +1602,31 @@ public static class UOGamePackets {
         return p;
     }
 
-    /// <summary>0x6F. Type 0 is open and type 1 is close. The name follows the two ids when that flag is set.</summary>
-    public static bool Trade(byte[] p, int o, int len, out byte type, out uint serial, out string name) {
+    /// <summary>0x6F. Type 0 is open and type 1 is close. The name follows the two ids when that flag is set. Type 2 is the accept flags. Type 3 and 4 are gold then platinum.</summary>
+    public static bool Trade(byte[] p, int o, int len, out byte type, out uint serial, out string name)
+        => Trade(p, o, len, out type, out serial, out name, out _, out _, out _, out _, out _);
+
+    public static bool Trade(byte[] p, int o, int len, out byte type, out uint serial, out string name, out uint id1, out uint id2, out byte kind, out uint gold, out uint platinum) {
         type = 0;
         serial = 0;
         name = "";
+        id1 = id2 = gold = platinum = 0;
+        kind = 0;
         if (len < 8 || o + 8 > p.Length) return false;
         type = p[o + 3];
         serial = ReadU32(p, o + 4);
         if (serial == 0) return false;
-        if (type == 0 && len >= 17 && o + 16 < p.Length && p[o + 16] != 0)
-            name = ReadAscii(p, o + 17, len - 17);
+        if (type == 2 || type == 3 || type == 4) kind = type;
+        var end = o + len;
+        if (end > p.Length) end = p.Length;
+        if ((type == 0 || type == 2 || type == 3 || type == 4) && o + 16 <= end) {
+            var a = ReadU32(p, o + 8);
+            var b = ReadU32(p, o + 12);
+            if (type == 3 || type == 4) { gold = a; platinum = b; }
+            else { id1 = a; id2 = b; }
+        }
+        if (type == 0 && o + 17 <= end && p[o + 16] != 0)
+            name = ReadAscii(p, o + 17, end - (o + 17));
         return true;
     }
 

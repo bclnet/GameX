@@ -50,6 +50,7 @@ public sealed class PartyGump : Gump {
             else PartyNote.Show(world, serial, text);
         }
         if (!UOParty.TakeInvite(out var inviter)) return;
+        if (!UOSettings.GetBool("PartyInviteGump", false)) return;
         var invite = UIManager.GetGump<PartyInviteGump>();
         if (invite != null && !invite.IsDisposed) invite.Dispose();
         UIManager.Add(new PartyInviteGump(world, inviter));

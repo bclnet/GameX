@@ -207,8 +207,33 @@ public class WorldGump : Gump {
             if (shop.Open) UIManager.Add(new ShopGump(World, shop.Serial, shop.Buy));
         }
         while (UOLoginNet.TakeTrade(out var trade)) {
-            foreach (var old in Trades(trade.Serial)) old.Dispose();
-            if (trade.Open) UIManager.Add(new TradeGump(World, trade.Serial, trade.Name));
+            if (trade.Kind == 0) {
+                if (!trade.Open) {
+                    foreach (var old in Trades(trade.Serial)) old.Dispose();
+                }
+                else if (World.Mobiles.ContainsKey(trade.Id1) && World.Mobiles.ContainsKey(trade.Id2)) {
+                    foreach (var old in Trades(trade.Serial)) old.Dispose();
+                    UIManager.Add(new TradingGump(World, trade.Serial, trade.Name, trade.Id1, trade.Id2));
+                }
+            }
+            else {
+                foreach (var g in Trades(trade.Serial))
+                    if (g is TradingGump trading) {
+                        if (trade.Kind == 2) {
+                            trading.ImAccepting = trade.Id1 != 0;
+                            trading.HeIsAccepting = trade.Id2 != 0;
+                            trading.RequestUpdateContents();
+                        }
+                        else if (trade.Kind == 3) {
+                            trading.HisGold = trade.Gold;
+                            trading.HisPlatinum = trade.Platinum;
+                        }
+                        else if (trade.Kind == 4) {
+                            trading.Gold = trade.Gold;
+                            trading.Platinum = trade.Platinum;
+                        }
+                    }
+            }
         }
         while (UOLoginNet.TakeDye(out var dye)) {
             var keep = false;
@@ -239,7 +264,7 @@ public class WorldGump : Gump {
     public override void Dispose() {
         var extra = new List<Gump>();
         foreach (var g in UIManager.Gumps)
-            if (g is PaperdollGump or ContainerGump or GridLootGump or ServerGump or MenuGump or TextEntryGump or ShopGump or TradeGump or DyeGump) extra.Add(g);
+            if (g is PaperdollGump or ContainerGump or GridLootGump or ServerGump or MenuGump or TextEntryGump or ShopGump or TradeGump or TradingGump or DyeGump) extra.Add(g);
         foreach (var g in extra) g.Dispose();
         base.Dispose();
     }
@@ -1036,10 +1061,10 @@ public class WorldGump : Gump {
         return hit;
     }
 
-    static List<TradeGump> Trades(uint serial) {
-        var hit = new List<TradeGump>();
+    static List<Gump> Trades(uint serial) {
+        var hit = new List<Gump>();
         for (var n = UIManager.Gumps.First; n != null; n = n.Next)
-            if (n.Value is TradeGump g && !g.IsDisposed && g.LocalSerial == serial) hit.Add(g);
+            if (n.Value is TradeGump or TradingGump && !n.Value.IsDisposed && n.Value.LocalSerial == serial) hit.Add(n.Value);
         return hit;
     }
 

@@ -288,7 +288,7 @@ public sealed class OptionsGump : Gump {
     ScrollArea _macroList;
     OptionsStack _infoStack;
 
-    public OptionsGump(World world) : base(world, 0, 0) {
+    public OptionsGump(World world, int page = 1) : base(world, 0, 0) {
         LoadSettings();
         CanMove = true;
         CanCloseWithRightClick = true;
@@ -342,7 +342,7 @@ public sealed class OptionsGump : Gump {
         BuildInfoBar();
         BuildContainers();
         BuildExperimental();
-        ChangePage(1);
+        ChangePage(page);
     }
 
     public override bool Draw(int x, int y) {

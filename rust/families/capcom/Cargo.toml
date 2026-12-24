@@ -13,3 +13,6 @@ gamex = { path = "../../core/gamex" }
 gamex-resource = { path = "../../core/resource" }
 gamex-uncore = { path = "../../families/uncore" }
 gamex-unity = { path = "../../families/unity" }
+openx-poly = { path = "../../../OpenX/rust/core/poly" }
+openx-vfx = { path = "../../../OpenX/rust/vfx/vfx" }
+bytemuck = { workspace = true }

@@ -590,10 +590,11 @@ public sealed class ResizableJournal : Gump {
             CanMove = false;
             CanCloseWithRightClick = false;
             WantUpdateSize = false;
+            SetTooltip("Add a new tab");
         }
 
         public override void OnMouseClick(int x, int y) {
-            UIManager.Add(new NameBox(_owner.World, _owner.AddNamed));
+            UIManager.Add(new EntryDialog(_owner.World, 250, 150, "Enter a tab name", _owner.AddNamed));
         }
 
         public override bool Draw(int x, int y) {
@@ -603,74 +604,6 @@ public sealed class ResizableJournal : Gump {
             var tw = sink?.MeasureText(text, 1) ?? 6;
             sink?.DrawText(x + ((Width - tw) >> 1), y + ((Height - 16) >> 1), text, 0, 1);
             return true;
-        }
-    }
-
-    sealed class NameBox : Gump {
-        readonly TextBox _box;
-        readonly Action<string> _action;
-        bool _sent;
-
-        public NameBox(World world, Action<string> action) : base(world, 0, 0) {
-            _action = action;
-            LayerOrder = UILayer.Over;
-            CanMove = false;
-            CanCloseWithRightClick = false;
-            AcceptMouseInput = true;
-            WantUpdateSize = false;
-            Width = 250;
-            Height = 150;
-            Add(new ResizePic(0x0A28) { Width = Width, Height = Height });
-            var caption = new Label("Enter a tab name", false, 0x0386, 1) { X = 40, Y = 45 };
-            Add(caption);
-            _box = new TextBox {
-                X = 42,
-                Y = 45 + caption.Height + 7,
-                Width = Width - 94,
-                Height = 20,
-                Hue = 0x0481,
-                MaxLength = 32,
-            };
-            Add(_box);
-            var ok = new Button(0, 0x0481, 0x0482, 0x0483) { ButtonAction = ButtonAction.Activate };
-            if (!ok.IsDisposed) {
-                ok.Y = Height - 45;
-                ok.X = (Width - ok.Width) >> 1;
-                Add(ok);
-            }
-            else {
-                var word = new OkWord(this) { Y = Height - 40 };
-                word.X = (Width - word.Width) >> 1;
-                Add(word);
-            }
-            var sample = Mouse.Current;
-            var bw = sample.BufW > 0 ? sample.BufW : 640;
-            var bh = sample.BufH > 0 ? sample.BufH : 480;
-            X = (bw - Width) >> 1;
-            Y = (bh - Height) >> 1;
-            _box.SetKeyboardFocus();
-        }
-
-        public override void OnButtonClick(int buttonID) => Submit();
-
-        public override void OnKeyboardReturn(int textID, string text) => Submit();
-
-        void Submit() {
-            if (_sent || IsDisposed) return;
-            _sent = true;
-            _action?.Invoke(_box.Text);
-            Dispose();
-        }
-
-        sealed class OkWord : Label {
-            readonly NameBox _owner;
-
-            public OkWord(NameBox owner) : base("OK", false, 0x0386, 1) {
-                _owner = owner;
-                AcceptMouseInput = true;
-            }
-
-            public override void OnMouseClick(int x, int y) => _owner.Submit();
         }
     }
 

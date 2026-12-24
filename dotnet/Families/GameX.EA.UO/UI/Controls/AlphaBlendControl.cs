@@ -28,7 +28,9 @@ public sealed class AlphaBlendControl : Control {
 
     static byte[] Solid(ushort hue, int index) {
         ushort c;
-        if (hue != 0 && UltimaOnline.Current != null && UltimaOnline.Current.TryHueRamp(hue & 0x3FFF, out var ramp) && ramp != null && (uint)index < (uint)ramp.Length)
+        var rampIndex = hue & 0x3FFF;
+        if (rampIndex != 0) rampIndex--;
+        if (rampIndex != 0 && UltimaOnline.Current != null && UltimaOnline.Current.TryHueRamp(rampIndex, out var ramp) && ramp != null && (uint)index < (uint)ramp.Length)
             c = (ushort)(ramp[index] | 0x8000);
         else {
             var g = hue == 0 ? index : index * (hue & 31) / 31;

@@ -4,6 +4,7 @@ using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
 using System;
 using System.Collections.Generic;
+using System.IO;
 
 namespace GameX.EA.UO;
 
@@ -11,22 +12,25 @@ namespace GameX.EA.UO;
 /// ClassicUO TradingGump. Accept sends Send_TradeResponse code 2.
 /// Dispose sends code 1, including a server close. A gold edit sends Send_TradeUpdateGold.
 /// Each side is a 110 by 80 box. A row is a UseLabel, the same click ContainerGump uses.
+/// ClassicUO draws each trade row as ItemGump, whose constructor SetTooltip(serial). Hover paints hue 0x0035.
 /// </summary>
 public sealed class TradingGump : Gump {
     const int BoxW = 110;
     const int BoxH = 80;
     const int ArtBase = 0x57400000;
-    const int BlackKey = 0x574E0000;
+    const int WhiteKey = 0x574E0000;
     const ulong PlatinumValue = 1_000_000_000;
 
     static readonly Dictionary<long, int> Slots = [];
     static readonly Dictionary<long, byte[]> Hued = [];
-    static readonly byte[] Black = [0x00, 0x80];
+    static readonly byte[] White = [0xFF, 0xFF];
+    static Binary_TileData.ItemData[] _tiles;
+    static bool _tilesMiss;
 
     readonly string _name;
     readonly Label[] _myCoins = new Label[2];
     readonly Label[] _hisCoins = new Label[2];
-    readonly TextBox[] _myCoinsEntries = new TextBox[2];
+    readonly StbTextBox[] _myCoinsEntries = new StbTextBox[2];
     readonly List<Control> _hits = [];
     readonly List<Stamp> _art = [];
     readonly List<UOContainedState> _rows = [];
@@ -58,6 +62,8 @@ public sealed class TradingGump : Gump {
     struct Stamp {
         public int Key, X, Y, W, H;
         public byte[] Px;
+        public uint Serial;
+        public ushort Shown;
     }
 
     public TradingGump(World world, uint local, string name, uint id1, uint id2) : base(world, local, 0) {
@@ -151,15 +157,21 @@ public sealed class TradingGump : Gump {
         if (_colorBoxes) {
             var sink = GumpArt.Sink;
             if (sink != null) {
-                sink.DrawRaw(BlackKey, x + 45, y + 90, 110, 60, Black, 1, 1);
-                sink.DrawRaw(BlackKey, x + 192, y + 70, 110, 60, Black, 1, 1);
+                sink.DrawRaw(WhiteKey, x + 45, y + 90, 110, 60, White, 1, 1);
+                sink.DrawRaw(WhiteKey, x + 192, y + 70, 110, 60, White, 1, 1);
             }
         }
         var art = GumpArt.Sink;
         if (art != null)
             for (var i = 0; i < _art.Count; i++) {
                 var s = _art[i];
-                art.DrawRaw(s.Key, x + s.X, y + s.Y, s.W, s.H, s.Px, s.W, s.H);
+                var key = s.Key;
+                var px = s.Px;
+                var w = s.W;
+                var h = s.H;
+                // ClassicUO ItemGump paints hue 0x0035 and clears partial hue while the pointer is over the row.
+                if (Hovered(s.Serial) && ArtOf(s.Shown, 0x0035, out key, out px, out w, out h)) { }
+                art.DrawRaw(key, x + s.X, y + s.Y, s.W, s.H, px, w, h);
             }
         var drawn = base.Draw(x, y);
         GumpArtDraw.Pic(_hisGraphic, x + _hisX, y + _hisY, 0, 0, false);
@@ -203,8 +215,8 @@ public sealed class TradingGump : Gump {
             Add(_myCoins[1] = new Label("0", false, 0x0481, 9) { X = 180, Y = 67 });
             Add(_hisCoins[0] = new Label("0", false, 0x0481, 9) { X = 180, Y = 190 });
             Add(_hisCoins[1] = new Label("0", false, 0x0481, 9) { X = 180, Y = 210 });
-            Add(_myCoinsEntries[0] = new CoinBox { X = 43, Y = 190 });
-            Add(_myCoinsEntries[1] = new CoinBox { X = 43, Y = 210 });
+            Add(_myCoinsEntries[0] = new StbTextBox(9, -1, 100, false) { X = 43, Y = 190, Width = 100, Height = 20, NumbersOnly = true, Text = "0" });
+            Add(_myCoinsEntries[1] = new StbTextBox(9, -1, 100, false) { X = 43, Y = 210, Width = 100, Height = 20, NumbersOnly = true, Text = "0" });
             _myX = 30;
             _myY = 110;
             _opX = 192;
@@ -262,7 +274,7 @@ public sealed class TradingGump : Gump {
     }
 
     /// <summary>1 platinum is 1,000,000,000 gold. The offer stops at the balance minus the other field.</summary>
-    bool Apply(TextBox entry, bool gold) {
+    bool Apply(StbTextBox entry, bool gold) {
         if (entry == null) return false;
         var text = entry.Text ?? "";
         var send = false;
@@ -303,18 +315,19 @@ public sealed class TradingGump : Gump {
         UOLoginNet.CopyContents(container, _rows);
         for (var i = 0; i < _rows.Count; i++) {
             var it = _rows[i];
-            if (it.Amount <= 0 || it.Serial == 0) continue;
+            if (it.Amount <= 0 || it.Serial == 0 || it.Serial == UOLoginNet.HeldSerial) continue;
             var graphic = (ushort)(it.Graphic & 0x7FFF);
             var shown = Shown(graphic, it.Amount);
             var ix = (int)(short)it.X;
             var iy = (int)(short)it.Y;
             if (!ArtOf(shown, it.Hue, out var key, out var pix, out var w, out var h)) continue;
             Place(ref ix, ref iy, w, h);
-            _art.Add(new Stamp { Key = key, X = ox + ix, Y = oy + iy, W = w, H = h, Px = pix });
+            _art.Add(new Stamp { Key = key, X = ox + ix, Y = oy + iy, W = w, H = h, Px = pix, Serial = it.Serial, Shown = shown });
             var hitW = w;
             var hitH = h;
-            if (it.Amount > 1 && shown == graphic) {
-                _art.Add(new Stamp { Key = key, X = ox + ix + 5, Y = oy + iy + 5, W = w, H = h, Px = pix });
+            // ItemGump's second blit. Coins already switched graphic. When the tile row exists, IsGeneric is ClassicUO IsStackable. A missing table keeps the stamp.
+            if (it.Amount > 1 && shown == graphic && Stackable(graphic)) {
+                _art.Add(new Stamp { Key = key, X = ox + ix + 5, Y = oy + iy + 5, W = w, H = h, Px = pix, Serial = it.Serial, Shown = shown });
                 hitW += 5;
                 hitH += 5;
             }
@@ -326,9 +339,29 @@ public sealed class TradingGump : Gump {
                 Height = hitH,
                 WantUpdateSize = false,
             };
+            // ClassicUO ItemGump constructor SetTooltip(serial). The hit is the UseLabel, so the tooltip sits there.
+            hit.SetTooltip(it.Serial);
             Add(hit);
             _hits.Add(hit);
         }
+    }
+
+    bool Hovered(uint serial) => UIManager.MouseOverControl is UseLabel hit && hit.Serial == serial && _hits.Contains(hit);
+
+    /// <summary>ClassicUO TradingGump.OnMouseUp. GameX mouse-up x,y are screen coordinates, the same DropInMine expects.</summary>
+    public override void OnMouseUp(int x, int y, int button) {
+        if (button != (int)MouseButtonType.Left || !UOLoginNet.Holding) return;
+        DropHeld(x, y);
+    }
+
+    /// <summary>Screen x,y. UIManager can drop an already-held release into the local box.</summary>
+    public bool DropHeld(int screenX, int screenY) {
+        if (IsDisposed || !UOLoginNet.Holding) return false;
+        var lx = screenX - X;
+        var ly = screenY - Y;
+        if (lx < _myX || ly < _myY || lx >= _myX + BoxW || ly >= _myY + BoxH) return false;
+        DropInMine(screenX, screenY);
+        return true;
     }
 
     /// <summary>UIManager drops a drag on ContainerGump only. This runs when a hold is already up.</summary>
@@ -392,6 +425,37 @@ public sealed class TradingGump : Gump {
         return (ushort)(graphic + (amount > 5 ? 2 : 1));
     }
 
+    static bool Stackable(ushort graphic) {
+        if (TryTile(graphic, out var data)) return data.IsGeneric;
+        return true;
+    }
+
+    static bool TryTile(ushort graphic, out Binary_TileData.ItemData data) {
+        var tiles = Tiles();
+        if (tiles == null || graphic >= tiles.Length) {
+            data = default;
+            return false;
+        }
+        data = tiles[graphic];
+        return true;
+    }
+
+    static Binary_TileData.ItemData[] Tiles() {
+        if (_tiles != null || _tilesMiss) return _tiles;
+        var root = UltimaOnline.Current?.ClientPath;
+        if (string.IsNullOrEmpty(root)) return null;
+        _tilesMiss = true;
+        try {
+            var path = Path.Combine(root, "tiledata.mul");
+            if (!File.Exists(path)) return null;
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using var r = new BinaryReader(fs);
+            _tiles = new Binary_TileData(r).ItemDatas;
+        }
+        catch { _tiles = null; }
+        return _tiles;
+    }
+
     static bool ArtOf(ushort graphic, ushort hue, out int key, out byte[] pixels, out int w, out int h) {
         key = 0;
         pixels = null;
@@ -402,8 +466,11 @@ public sealed class TradingGump : Gump {
         if (file > 0xFFFF || !assets.TryArtPixels(file, out var src, out w, out h)) return false;
         if (src == null || w <= 0 || h <= 0 || src.Length < w * h * 2) return false;
         var index = hue & 0x3FFF;
-        var onlyGray = (hue & 0x8000) != 0;
-        if (index != 0 && assets.TryHueRamp(index, out var ramp)) {
+        // ClassicUO ItemGump constructor: TileData.StaticData[graphic].IsPartialHue. Hue 0x0035 is hover and clears partial.
+        var onlyGray = hue != 0x0035 && ((hue & 0x8000) != 0 || TryTile(graphic, out var tile) && tile.IsPartialHue);
+        var rampIndex = index;
+        if (rampIndex != 0) rampIndex--;
+        if (rampIndex != 0 && assets.TryHueRamp(rampIndex, out var ramp)) {
             var id = (long)graphic | ((long)index << 16) | (onlyGray ? 1L << 32 : 0);
             if (!Hued.TryGetValue(id, out pixels)) Hued[id] = pixels = Tint(src, w, h, ramp, onlyGray);
             key = ArtKey(id);
@@ -441,23 +508,6 @@ public sealed class TradingGump : Gump {
             dest[i * 2 + 1] = (byte)(c >> 8);
         }
         return dest;
-    }
-
-    /// <summary>Font 9. TextBox draws font 1 and has no TextChanged.</summary>
-    sealed class CoinBox : TextBox {
-        public CoinBox() {
-            Hue = 0x0481;
-            MaxLength = -1;
-            Width = 100;
-            Height = 20;
-            Text = "0";
-        }
-
-        public override bool Draw(int x, int y) {
-            if (IsDisposed || !IsVisible) return false;
-            GumpArt.Sink?.DrawText(x, y, Text, Hue, 9);
-            return true;
-        }
     }
 
     sealed class DropPad : Control {

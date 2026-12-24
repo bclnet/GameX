@@ -15,6 +15,8 @@ gamex-crytek = { path = "../../families/crytek" }
 gamex-epic = { path = "../../families/epic" }
 gamex-uncore = { path = "../../families/uncore" }
 openx-gfx = { path = "../../../OpenX/rust/gfx/gfx" }
+openx-poly = { path = "../../../OpenX/rust/core/poly" }
 openx-vfx = { path = "../../../OpenX/rust/vfx/vfx" }
+bytemuck = { workspace = true }
 glam = { workspace = true }
 serde_json = { version = "1", features = ["preserve_order"] }

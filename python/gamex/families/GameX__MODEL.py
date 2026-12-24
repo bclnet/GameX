@@ -1,11 +1,12 @@
 from __future__ import annotations
 import os
 from openx.core import _pathExtension
-from gamex import FamilyGame, Archive, BinaryArchive
+from gamex import ArcBinary, Archive, BinaryArchive
+from gamex.families._MODEL.formats.binary import Binary_XXX
 from gamex.families.GameX_Uncore import UncoreArchive
 
-# X2KArchive
-class X2KArchive(BinaryArchive):
+# MODELArchive
+class MODELArchive(BinaryArchive):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -13,8 +14,11 @@ class X2KArchive(BinaryArchive):
     #region Factories
 
     @staticmethod
-    def getArcBinary(game: FamilyGame, extension: str) -> object:
-        pass
+    def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
+        match extension:
+            case '': return None
+            case '.xxx': return Binary_XXX()
+            case _: raise ValueError(extension)
 
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:

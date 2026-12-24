@@ -7,6 +7,7 @@ public class Line : Control {
     readonly uint _color;
 
     public Line(int x, int y, int w, int h, uint color) {
+        AcceptMouseInput = true;
         X = x;
         Y = y;
         Width = w;

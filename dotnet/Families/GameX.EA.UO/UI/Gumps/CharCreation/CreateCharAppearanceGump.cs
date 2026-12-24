@@ -648,6 +648,9 @@ public class CreateCharAppearanceGump : Gump {
             CanMove = false;
             CanCloseWithRightClick = true;
             AcceptMouseInput = true;
+            // ClassicUO CreateCharAppearanceGump opens ColorPickerBox with IsModal and ModalClickOutsideAreaClosesThisControl.
+            IsModal = true;
+            ModalClickOutsideAreaClosesThisControl = true;
             LayerOrder = UILayer.Over;
             WantUpdateSize = false;
         }

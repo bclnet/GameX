@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use std::io::{self, Cursor, Error, ErrorKind};
+use std::io::{self, Cursor, Error, ErrorKind, Read};
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, LazyLock};
 use gamex::binary::{ArcBinary, BinaryArchive, Stream, Task};

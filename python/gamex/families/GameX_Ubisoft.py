@@ -3,23 +3,27 @@ import os
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
 from gamex.families.GameX_Uncore import UncoreArchive
+from gamex.families.Ubisoft.formats.binary import Binary_Ubi
+from gamex.families.Uncore.formats.binary import Binary_Dds, Binary_Zip
 
 # UbisoftArchive
 class UbisoftArchive(BinaryArchive):
     def __init__(self, parent: Archive, state: BinaryState):
-        super().__init__(parent, state, self.getArcBinary(state, _pathExtension(state.path).lower()))
+        super().__init__(parent, state, self.getArcBinary(state.game, state.path))
         self.assetFactoryFunc = self.assetFactory
 
     #region Factories
 
     @staticmethod
-    def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
-        pass
+    def getArcBinary(game: FamilyGame, filePath: str) -> ArcBinary:
+        if filePath is None or _pathExtension(filePath).lower() != '.zip': return Binary_Ubi()
+        return Binary_Zip() if game.key is None else Binary_Zip(game.key)
 
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
-            case _: return UncoreArchive.assetFactory(source, game, None)
+            case '.dds': return (0, Binary_Dds.factory)
+            case _: return (0, None)
 
     #endregion
 

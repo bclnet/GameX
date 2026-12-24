@@ -11,7 +11,7 @@ namespace GameX.EA.UO;
 /// <summary>
 /// ClassicUO grid loot. Cells are 50 pixels. Non-stackable items are placed, then stackable ones.
 /// Stackable is tiledata Generic. Hair 11, face 15, and beard 16 are not lootable.
-/// A left click lifts the slider value, or 1 when the item does not stack. The window closes past 3 tiles.
+/// A left click grabs the slider value into the grab bag, or 1 when the item does not stack. The window closes past 3 tiles.
 /// </summary>
 public sealed class GridLootGump : Gump {
     const int MaxWidth = 300;
@@ -46,6 +46,7 @@ public sealed class GridLootGump : Gump {
     int _page = 1;
     int _pages = 1;
     bool _live;
+    bool _hideIfEmpty;
     bool _drag;
     int _dragX, _dragY;
 
@@ -58,6 +59,8 @@ public sealed class GridLootGump : Gump {
             Dispose();
             return;
         }
+        if (World.ManualOpenedCorpses.Contains(LocalSerial)) World.ManualOpenedCorpses.Remove(LocalSerial);
+        else if (World.OpenedCorpses.Contains(LocalSerial) && UOSettings.GetBool("SkipEmptyCorpse", false)) { IsVisible = false; _hideIfEmpty = true; }
         _live = true;
         if (_lastX == int.MinValue) _lastX = GridLootType == 2 ? 200 : 100;
         X = _lastX;
@@ -71,7 +74,7 @@ public sealed class GridLootGump : Gump {
         _background = new AlphaBlendControl { WantUpdateSize = false };
         Add(_background);
         _bag = Chrome(3, Height - 23, 100, 20, 2, "Set loot bag");
-        _prev = Chrome(Width - 80, Height - 20, 40, 20, 0, "<<");
+        _prev = Chrome(Width - 80, Height - 23, 40, 20, 0, "<<");
         _next = Chrome(Width - 40, Height - 20, 40, 20, 1, ">>");
         if (_prev != null) _prev.IsVisible = false;
         if (_next != null) _next.IsVisible = false;
@@ -92,6 +95,8 @@ public sealed class GridLootGump : Gump {
             Dispose();
             return;
         }
+        // ClassicUO AddItemToContainer sets Opened while this gump is open. Gump.Dispose clears it.
+        UOLoginNet.NoteOpened(LocalSerial);
         Drag();
         var rev = UOLoginNet.WorldRevision;
         if (rev != _rev) {
@@ -104,11 +109,6 @@ public sealed class GridLootGump : Gump {
         _nameLabel.Text = CorpseName();
         PlaceChrome();
         base.Update();
-    }
-
-    public override bool Draw(int x, int y) {
-        if (IsDisposed || !IsVisible) return false;
-        return base.Draw(x, y);
     }
 
     public override void OnButtonClick(int buttonID) {
@@ -133,6 +133,7 @@ public sealed class GridLootGump : Gump {
             _pageLabel.Text = ActivePage.ToString();
         }
         else if (buttonID == 2) {
+            World.MessageManager.HandleMessage(null, "Target the container to Grab items into.", "System", 946, MessageType.Regular, 3, 1, true);
             World.TargetManager.SetTargeting(CursorTarget.SetGrabBag, 0, TargetType.Neutral);
         }
         else base.OnButtonClick(buttonID);
@@ -173,8 +174,9 @@ public sealed class GridLootGump : Gump {
         for (var group = 0; group < 2; group++) {
             for (var i = 0; i < _rows.Count; i++) {
                 var it = _rows[i];
+                if (it.Serial == UOLoginNet.HeldSerial) continue;
                 if (!Belongs(it, group) || !Lootable(it)) continue;
-                var cell = new GridLootItem(it, Cell, Stackable(it));
+                var cell = new GridLootItem(this, it, Cell, Stackable(it));
                 if (x >= MaxWidth - 20) {
                     x = 20;
                     line++;
@@ -214,9 +216,10 @@ public sealed class GridLootGump : Gump {
         }
         _pageLabel.Text = ActivePage.ToString();
         if (count == 0) {
-            // [GridLoot]: Corpse is empty! — no GameActions.Print in this tree
+            World.MessageManager.HandleMessage(null, "[GridLoot]: Corpse is empty!", "System", 946, MessageType.Regular, 3, 1, true);
             Dispose();
         }
+        else if (_hideIfEmpty && !IsVisible) IsVisible = true;
     }
 
     void PlaceChrome() {
@@ -227,7 +230,7 @@ public sealed class GridLootGump : Gump {
         }
         if (_prev != null) {
             _prev.X = Width - 80;
-            _prev.Y = Height - 20;
+            _prev.Y = Height - 23;
         }
         if (_next != null) {
             _next.X = Width - 40;
@@ -265,6 +268,41 @@ public sealed class GridLootGump : Gump {
         return layer != 11 && layer != 15 && layer != 16;
     }
 
+    /// <summary>ClassicUO GameActions.GrabItem. PickUp refuses a dead player, a missing item, a multi, a locked ground item, and a ground item past 3 tiles, then the drop goes to the grab bag.</summary>
+    internal void Grab(uint serial, int amount) {
+        var backpack = UOLoginNet.PlayerBackpack;
+        if (backpack == 0) return;
+        uint.TryParse(UOSettings.Get("GrabBagSerial", "0"), out var stored);
+        var bag = stored != 0 ? stored : backpack;
+        // ClassicUO world.Items.Contains(bag). World.Items is ground, worn, and direct backpack rows, so a nested bag uses HasItem.
+        if (!UOLoginNet.HasItem(bag)) {
+            World?.MessageManager.HandleMessage(null, "Grab Bag not found, setting to Backpack.", "System", 946, MessageType.Regular, 3, 1, true);
+            UOSettings.Set("GrabBagSerial", 0u);
+            bag = backpack;
+        }
+        // ClassicUO PickUp returns false when the player is dead or a hold is already up. DropItem runs only while that hold is the grabbed serial.
+        // IsDestroyed is not stored. GrabItem passes an explicit amount, so SplitMenuGump stays closed.
+        if (!PlayerDead() && !UOLoginNet.Holding && UOLoginNet.HasItem(serial) && !UOLoginNet.IsMulti(serial)) {
+            var onGround = UOLoginNet.TryGroundItem(serial, out var ground);
+            var refuse = false;
+            if (onGround) {
+                var graphic = (ushort)(ground.Graphic & 0x7FFF);
+                var weight = TryTile(graphic, out var data) ? data.Weight : 0;
+                if ((ground.Flags & 0x20) == 0 && weight > 90) refuse = true;
+                else if (Math.Max(Math.Abs(ground.X - UOLoginNet.RangeX), Math.Abs(ground.Y - UOLoginNet.RangeY)) > 3) refuse = true;
+            }
+            if (!refuse) UOLoginNet.Lift(serial, amount);
+        }
+        if (UOLoginNet.HeldSerial == serial) UOLoginNet.DropHeld(0xFFFF, 0xFFFF, 0, bag);
+    }
+
+    /// <summary>ClassicUO Mobile.IsDead. Ghost graphics, or the 0xBF dead flag.</summary>
+    static bool PlayerDead() {
+        var body = UOLoginNet.PlayerBody;
+        if (body == 0x0192 || body == 0x0193 || body == 0x025F || body == 0x0260 || body == 0x02B6 || body == 0x02B7) return true;
+        return UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
+    }
+
     bool FindCorpse(out int x, out int y) {
         x = y = 0;
         UOLoginNet.CopyActors(_mobs, _worldItems);
@@ -279,7 +317,7 @@ public sealed class GridLootGump : Gump {
 
     static bool TooFar(int x, int y) {
         if (UOLoginNet.PlayerSerial == 0) return false;
-        var d = Math.Max(Math.Abs(UOLoginNet.PlayerX - x), Math.Abs(UOLoginNet.PlayerY - y));
+        var d = Math.Max(Math.Abs(UOLoginNet.RangeX - x), Math.Abs(UOLoginNet.RangeY - y));
         return d > 3;
     }
 
@@ -333,7 +371,9 @@ public sealed class GridLootGump : Gump {
         if (assets == null || file > 0xFFFF || !assets.TryArtPixels(file, out var src, out w, out h)) return false;
         if (src == null || w <= 0 || h <= 0 || src.Length < w * h * 2) return false;
         var index = hue & 0x3FFF;
-        if (index != 0 && assets.TryHueRamp(index, out var ramp)) {
+        var rampIndex = index;
+        if (rampIndex != 0) rampIndex--;
+        if (rampIndex != 0 && assets.TryHueRamp(rampIndex, out var ramp)) {
             var id = (long)graphic | ((long)index << 16) | (partial ? 1L << 32 : 0);
             if (!Hued.TryGetValue(id, out pixels)) Hued[id] = pixels = Tint(src, w, h, ramp, partial);
             key = Slot(id);
@@ -380,6 +420,7 @@ public sealed class GridLootGump : Gump {
     }
 
     sealed class GridLootItem : Control {
+        readonly GridLootGump _gump;
         readonly uint _serial;
         readonly int _size;
         readonly int _max;
@@ -389,13 +430,15 @@ public sealed class GridLootGump : Gump {
         readonly byte[] _px;
         readonly int _sw, _sh, _dw, _dh, _ox, _oy;
 
-        public GridLootItem(UOContainedState item, int size, bool stack) {
+        public GridLootItem(GridLootGump gump, UOContainedState item, int size, bool stack) {
+            _gump = gump;
             _serial = item.Serial;
             _size = size;
             _max = stack && item.Amount > 1 ? item.Amount : 1;
             LocalSerial = item.Serial;
             CanMove = false;
             AcceptMouseInput = true;
+            if (UOLoginNet.TooltipsEnabled) SetTooltip(item.Serial);
             WantUpdateSize = false;
             Width = size;
             Height = size + 15;
@@ -430,10 +473,11 @@ public sealed class GridLootGump : Gump {
         }
 
         public override void OnMouseClick(int x, int y) {
+            // ClassicUO GridLootItem mouse-up calls GameActions.GrabItem.
             var count = _slider != null && !_slider.IsDisposed ? _slider.Value : 1;
             if (count < 1) count = 1;
             if (count > _max) count = _max;
-            UOLoginNet.Lift(_serial, count);
+            _gump.Grab(_serial, count);
         }
     }
 }

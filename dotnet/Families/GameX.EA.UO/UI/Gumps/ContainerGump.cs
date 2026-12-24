@@ -1,16 +1,19 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Clients.UO;
+using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
 using System;
 using System.Collections.Generic;
+using System.IO;
 
 namespace GameX.EA.UO;
 
 /// <summary>
-/// Opened by 0x24. Each 0x3C or 0x25 row is drawn at its stored X,Y on the ClassicUO container gump.
+/// Opened by 0x24. Each 0x3C or 0x25 row is drawn at its stored X,Y, clamped into the container bounds, on the ClassicUO container gump.
 /// A count above 1 draws that art again at +5,+5, unless the coin pile graphic already changed.
 /// Double-click sends 0x06. A drag is the UseLabel hit, so mouse up calls Lift.
+/// ClassicUO draws each row as ItemGump, whose constructor SetTooltip(serial). Hover paints hue 0x0035.
 /// Spellbook 0xFFFF and vendor 0x0030 are not opened here.
 /// </summary>
 public sealed class ContainerGump : Gump {
@@ -19,12 +22,16 @@ public sealed class ContainerGump : Gump {
     const ushort BackgammonGump = 0x092E;
     const int ItemGumpOffset = 11369;
     const int ArtKeyBase = 0x52000000;
+    const int BoundsKey = 0x52FF0000;
     const int MinPickupDrag = 5;
+    static readonly byte[] BoundsPx = { 0x00, 0xFC };
 
-    readonly ushort _gump;
-    readonly GumpPic _back;
-    readonly GumpPic _eye;
+    ushort _gump;
+    GumpPic _back;
+    GumpPic _eye;
     readonly List<UOContainedState> _items = [];
+    readonly List<UOContainedState> _dropRows = [];
+    readonly List<UOEquipState> _dropEquip = [];
     readonly List<UOCorpseEquip> _worn = [];
     readonly List<Control> _added = [];
     readonly List<Stamp> _art = [];
@@ -32,34 +39,76 @@ public sealed class ContainerGump : Gump {
     int _eyeAt;
     int _eyeFrame;
     bool _minimized;
+    bool _hideIfEmpty;
 
     struct Stamp {
         public int Key, X, Y, W, H;
         public byte[] Px;
+        public uint Serial;
+        public ushort Shown;
     }
 
     public ContainerGump(World world, uint serial, ushort gump) : base(world, serial, serial) {
         _gump = gump;
+        // New Backpack gumps. Client Version 7.0.53.1
+        if (serial == UOLoginNet.PlayerBackpack && (UltimaOnline.Current?.Version ?? default) >= ClientVersion.CV_705301)
+            _gump = BackpackGraphic(_gump);
         CanCloseWithRightClick = true;
         CanMove = true;
-        AcceptMouseInput = true;
         WantUpdateSize = false;
         X = 380;
         Y = 40;
-        var data = Content(gump);
+        BuildGump();
+        if (_gump == CorpseGump) {
+            _eyeAt = Environment.TickCount + 750;
+            if (World.ManualOpenedCorpses.Contains(LocalSerial)) World.ManualOpenedCorpses.Remove(LocalSerial);
+            else if (World.OpenedCorpses.Contains(LocalSerial) && UOSettings.GetBool("SkipEmptyCorpse", false)) {
+                IsVisible = false;
+                _hideIfEmpty = true;
+            }
+        }
+    }
+
+    /// <summary>ClassicUO BuildGump. Recreates the bag, minimizer, and corpse eye at GetScale.</summary>
+    void BuildGump() {
+        var data = World.ContainerManager.Get(_gump);
+        var scale = GetScale();
+        _back?.Dispose();
+        _eye?.Dispose();
         _back = new BagPic(this, data.Graphic);
         Add(_back);
         if (!_back.IsDisposed) {
+            _back.Width = (int)(_back.Width * scale);
+            _back.Height = (int)(_back.Height * scale);
             Width = _back.Width;
             Height = _back.Height;
         }
         if (data.MinimizerX != 0 || data.MinimizerY != 0)
-            Add(new MinHit(this, data.MinimizerX, data.MinimizerY));
-        if (gump == CorpseGump) {
-            _eye = new GumpPic(45, 30, 0x0045, 0);
+            Add(new MinHit(this, (int)(data.MinimizerX * scale), (int)(data.MinimizerY * scale), (int)(16 * scale), (int)(16 * scale)));
+        if (_gump == CorpseGump) {
+            _eye = new GumpPic((int)(45 * scale), (int)(30 * scale), 0x0045, 0);
+            if (!_eye.IsDisposed) {
+                _eye.Width = (int)(_eye.Width * scale);
+                _eye.Height = (int)(_eye.Height * scale);
+            }
             Add(_eye);
-            _eyeAt = Environment.TickCount + 750;
         }
+        else {
+            _eye = null;
+            if (UOSettings.GetBool("HueContainerGumps", true) && _back != null && !_back.IsDisposed)
+                _back.Hue = BagHue();
+        }
+    }
+
+    /// <summary>ClassicUO UpdateContents. Rebuilds chrome, restores Minimized, then Fill.</summary>
+    protected override void UpdateContents() {
+        for (var i = 0; i < Children.Count; i++) Children[i].Dispose();
+        Children.Clear();
+        _added.Clear();
+        _art.Clear();
+        BuildGump();
+        Minimized = Minimized;
+        Fill();
     }
 
     /// <summary>ClassicUO CloseWithRightClick. A zero closed sound is the containers.txt token and stays silent.</summary>
@@ -69,16 +118,34 @@ public sealed class ContainerGump : Gump {
         if (sound != 0) GameController.PlaySound(sound);
     }
 
-    bool Minimized {
+    /// <summary>ClassicUO Dispose. Contents serials come from CopyContents. A child bag gump is disposed with this one.</summary>
+    public override void Dispose() {
+        if (IsDisposed) return;
+        // ClassicUO Dispose saves Location when the item exists, the player exists, and the setting is 3.
+        if (World != null && UOLoginNet.HasItem(ServerSerial) && World.Mobiles.ContainsKey(UOLoginNet.PlayerSerial)
+            && UOSettings.GetInt("OverrideContainerLocationSetting", 0) == 3)
+            UIManager.SavePosition(LocalSerial, X, Y);
+        if (World != null && UOLoginNet.HasItem(ServerSerial)) {
+            UOLoginNet.CopyContents(ServerSerial, _items);
+            for (var i = 0; i < _items.Count; i++) {
+                if (_items[i].Container != ServerSerial) continue;
+                UIManager.GetGump<ContainerGump>(_items[i].Serial)?.Dispose();
+            }
+        }
+        base.Dispose();
+    }
+
+    public bool Minimized {
         get => _minimized;
         set {
             _minimized = value;
-            var data = Content(_gump);
+            var data = World.ContainerManager.Get(_gump);
             if (_back != null && !_back.IsDisposed)
-                _back.Graphic = value ? data.IconizedGraphic : data.Graphic;
+                _back.Graphic = value ? data.IconizedGraphic : _gump;
             if (_back != null && !_back.IsDisposed) {
-                Width = _back.Width;
-                Height = _back.Height;
+                var scale = GetScale();
+                Width = _back.Width = (int)(_back.Width * scale);
+                Height = _back.Height = (int)(_back.Height * scale);
             }
             for (var i = 0; i < Children.Count; i++)
                 Children[i].IsVisible = !value;
@@ -86,7 +153,303 @@ public sealed class ContainerGump : Gump {
         }
     }
 
+    /// <summary>ClassicUO GetScale. Chess 0x091A and backgammon 0x092E stay 1. Default ContainersScale is 100.</summary>
+    float GetScale() => _gump == ChessGump || _gump == BackgammonGump ? 1f : UIManager.ContainerScale;
+
+    /// <summary>
+    /// ClassicUO ContainerGump.OnMouseUp held drop. UIManager calls this. IsFixedPosition is not stored, so UOLoginNet.Holding is the hold.
+    /// RelativeDragAndDropItems stays unread for the offset: ItemHold.MouseOffset is not stored. The rest of the place math still runs.
+    /// </summary>
+    public bool DropHeld() {
+        if (!UOLoginNet.Holding || IsDisposed) return false;
+        if (!UOLoginNet.HasItem(ServerSerial)) return false;
+        // ClassicUO returns when the item or its root is missing. The hold stays.
+        if (!TryRootTile(ServerSerial, out var rootX, out var rootY)) return false;
+        var candrop = Math.Max(Math.Abs(rootX - UOLoginNet.RangeX), Math.Abs(rootY - UOLoginNet.RangeY)) <= 3;
+        var dropcontainer = ServerSerial;
+        var serial = HitSerial();
+        var x = 0;
+        var y = 0;
+        var placed = false;
+        if (candrop && SerialHelper.IsValid(serial) && TryDropItem(serial, out var graphic, out var ix, out var iy)) {
+            if (TryTile(graphic, out var data) && data.IsContainer) {
+                dropcontainer = serial;
+                x = 0xFFFF;
+                y = 0xFFFF;
+                placed = true;
+            }
+            else if (TryHeldGraphic(out var heldGraphic) && TryTile(graphic, out data) && data.IsGeneric && graphic == heldGraphic) {
+                dropcontainer = serial;
+                x = ix;
+                y = iy;
+                placed = true;
+            }
+            else {
+                switch (graphic) {
+                    case 0x0EFA:
+                    case 0x2253:
+                    case 0x2252:
+                    case 0x238C:
+                    case 0x23A0:
+                    case 0x2D50:
+                        dropcontainer = serial;
+                        x = ix;
+                        y = iy;
+                        placed = true;
+                        break;
+                }
+            }
+        }
+        if (!candrop) {
+            GameController.PlaySound(0x0051);
+            return false;
+        }
+        if (!placed) {
+            x = Mouse.Position.X - X;
+            y = Mouse.Position.Y - Y;
+            var dest = UIManager.GetGump<ContainerGump>(dropcontainer);
+            var nested = SerialHelper.IsValid(serial) && TryDropItem(serial, out var hitGraphic, out _, out _) && TryTile(hitGraphic, out var hitData) && hitData.IsContainer;
+            // ClassicUO skips place math when the dest gump is missing, then still drops at the mouse-up x,y.
+            if (dest != null && !nested) {
+                if (dest._gump == ChessGump) y += 20;
+                var bounds = World.ContainerManager.Get(dest._gump);
+                var bx = bounds.X;
+                var by = bounds.Y;
+                var bw = bounds.Width;
+                var bh = bounds.Height;
+                var scale = GetScale();
+                bx = (int)(bx * scale);
+                by = (int)(by * scale);
+                bw = (int)(bw * scale);
+                bh = (int)((bh + (dest._gump == ChessGump ? 20 : 0)) * scale);
+                if (TryHeldArt(dest._gump == ChessGump || dest._gump == BackgammonGump, out var textureW, out var textureH)) {
+                    if (UOSettings.GetBool("ScaleItemsInsideContainers", false)) {
+                        textureW = (int)(textureW * scale);
+                        textureH = (int)(textureH * scale);
+                    }
+                    // RelativeDragAndDropItems would add ItemHold.MouseOffset here. That offset is not stored.
+                    x -= textureW >> 1;
+                    y -= textureH >> 1;
+                    if (x + textureW > bw) x = bw - textureW;
+                    if (y + textureH > bh) y = bh - textureH;
+                }
+                if (x < bx) x = bx;
+                if (y < by) y = by;
+                x = (int)(x / scale);
+                y = (int)(y / scale);
+            }
+        }
+        UOLoginNet.DropHeld(x, y, 0, dropcontainer);
+        Mouse.CancelDoubleClick = true;
+        return true;
+    }
+
+    uint HitSerial() {
+        for (var p = UIManager.MouseOverControl; p != null && p != this; p = p.Parent) {
+            if (p is UseLabel hit && hit.Serial != 0 && _added.Contains(hit)) return hit.Serial;
+            if (p is GumpPic pic && pic.LocalSerial != 0 && _added.Contains(pic)) return pic.LocalSerial;
+        }
+        return 0;
+    }
+
+    bool TryHeldGraphic(out ushort graphic) {
+        graphic = 0;
+        var serial = UOLoginNet.HeldSerial;
+        if (serial == 0) return false;
+        if (World.Items.TryGetValue(serial, out var obj) && obj is Item item) {
+            graphic = (ushort)(item.Graphic & 0x7FFF);
+            return true;
+        }
+        if (UOLoginNet.TryGroundItem(serial, out var ground)) {
+            graphic = (ushort)(ground.Graphic & 0x7FFF);
+            return true;
+        }
+        if (TryContained(serial, out var row)) {
+            graphic = (ushort)(row.Graphic & 0x7FFF);
+            return true;
+        }
+        UOLoginNet.CopyEquip(UOLoginNet.PlayerSerial, _dropEquip);
+        for (var i = 0; i < _dropEquip.Count; i++) {
+            if (_dropEquip[i].Serial != serial) continue;
+            graphic = (ushort)(_dropEquip[i].Graphic & 0x7FFF);
+            return true;
+        }
+        return false;
+    }
+
+    bool TryHeldArt(bool board, out int w, out int h) {
+        w = h = 0;
+        if (!TryHeldGraphic(out var graphic)) return false;
+        var shown = Shown(graphic, UOLoginNet.AmountOf(UOLoginNet.HeldSerial));
+        if (board) return GumpMetrics.TrySize((ushort)(shown - ItemGumpOffset), out w, out h) && w > 0 && h > 0;
+        var assets = UltimaOnline.Current?.Assets;
+        return assets != null && ArtPixels(assets, shown, 0, false, out _, out _, out w, out h);
+    }
+
+    bool TryDropItem(uint serial, out ushort graphic, out int x, out int y) {
+        graphic = 0;
+        x = y = 0;
+        if (World.Items.TryGetValue(serial, out var obj) && obj is Item item) {
+            graphic = (ushort)(item.Graphic & 0x7FFF);
+            x = item.X;
+            y = item.Y;
+            return true;
+        }
+        if (TryContained(serial, out var row)) {
+            graphic = (ushort)(row.Graphic & 0x7FFF);
+            x = row.X;
+            y = row.Y;
+            return true;
+        }
+        if (UOLoginNet.TryGroundItem(serial, out var ground)) {
+            graphic = (ushort)(ground.Graphic & 0x7FFF);
+            x = ground.X;
+            y = ground.Y;
+            return true;
+        }
+        return false;
+    }
+
+    bool TryContained(uint serial, out UOContainedState row) {
+        row = default;
+        UOLoginNet.CopyContents(ServerSerial, _dropRows);
+        for (var i = 0; i < _dropRows.Count; i++) {
+            if (_dropRows[i].Serial != serial) continue;
+            row = _dropRows[i];
+            return true;
+        }
+        var pack = UOLoginNet.PlayerBackpack;
+        if (pack != 0 && pack != ServerSerial && FindContained(pack, serial, out row)) return true;
+        for (var n = UIManager.Gumps.First; n != null; n = n.Next) {
+            if (n.Value.IsDisposed || n.Value is not ContainerGump bag || bag.ServerSerial == ServerSerial) continue;
+            if (FindContained(bag.ServerSerial, serial, out row)) return true;
+        }
+        return false;
+    }
+
+    bool FindContained(uint container, uint serial, out UOContainedState row) {
+        row = default;
+        UOLoginNet.CopyContents(container, _dropRows);
+        var n = _dropRows.Count;
+        var rows = new UOContainedState[n];
+        for (var i = 0; i < n; i++) rows[i] = _dropRows[i];
+        for (var i = 0; i < n; i++) {
+            if (rows[i].Serial == serial) {
+                row = rows[i];
+                return true;
+            }
+            if (FindContained(rows[i].Serial, serial, out row)) return true;
+        }
+        return false;
+    }
+
+    bool TryRootTile(uint serial, out int x, out int y) {
+        x = y = 0;
+        for (var guard = 0; serial != 0 && guard < 64; guard++) {
+            if (UOLoginNet.TryGroundItem(serial, out var ground)) {
+                x = ground.X;
+                y = ground.Y;
+                return true;
+            }
+            if (World.Mobiles.TryGetValue(serial, out var raw) && raw is Mobile mobile) {
+                x = mobile.X;
+                y = mobile.Y;
+                return true;
+            }
+            if (World.Items.TryGetValue(serial, out var obj) && obj is Item item) {
+                if (item.OnGround) {
+                    x = item.X;
+                    y = item.Y;
+                    return true;
+                }
+                if (SerialHelper.IsMobile(item.Container) && World.Mobiles.TryGetValue(item.Container, out raw) && raw is Mobile wearer) {
+                    x = wearer.X;
+                    y = wearer.Y;
+                    return true;
+                }
+                if (SerialHelper.IsItem(item.Container)) {
+                    serial = item.Container;
+                    continue;
+                }
+            }
+            if (TryWearer(serial, out var parent) && World.Mobiles.TryGetValue(parent, out raw) && raw is Mobile worn) {
+                x = worn.X;
+                y = worn.Y;
+                return true;
+            }
+            if (!TryParent(serial, out serial)) return false;
+        }
+        return false;
+    }
+
+    bool TryWearer(uint serial, out uint parent) {
+        parent = 0;
+        if (WornOn(UOLoginNet.PlayerSerial, serial)) {
+            parent = UOLoginNet.PlayerSerial;
+            return true;
+        }
+        foreach (var kv in World.Mobiles) {
+            if (kv.Key == UOLoginNet.PlayerSerial || !WornOn(kv.Key, serial)) continue;
+            parent = kv.Key;
+            return true;
+        }
+        return false;
+    }
+
+    bool WornOn(uint mobile, uint serial) {
+        if (mobile == 0 || serial == 0) return false;
+        UOLoginNet.CopyEquip(mobile, _dropEquip);
+        for (var i = 0; i < _dropEquip.Count; i++)
+            if (_dropEquip[i].Serial == serial) return true;
+        return false;
+    }
+
+    bool TryParent(uint serial, out uint parent) {
+        parent = 0;
+        var pack = UOLoginNet.PlayerBackpack;
+        if (pack != 0 && FindParent(pack, serial, out parent)) return true;
+        for (var n = UIManager.Gumps.First; n != null; n = n.Next) {
+            if (n.Value.IsDisposed || n.Value is not ContainerGump bag) continue;
+            if (FindParent(bag.ServerSerial, serial, out parent)) return true;
+        }
+        foreach (var kv in World.Items) {
+            if (kv.Value is not Item item) continue;
+            if (FindParent(item.Serial, serial, out parent)) return true;
+        }
+        foreach (var kv in World.Mobiles) {
+            UOLoginNet.CopyEquip(kv.Key, _dropEquip);
+            for (var i = 0; i < _dropEquip.Count; i++)
+                if (FindParent(_dropEquip[i].Serial, serial, out parent)) return true;
+        }
+        return false;
+    }
+
+    bool FindParent(uint container, uint serial, out uint parent) {
+        parent = 0;
+        UOLoginNet.CopyContents(container, _dropRows);
+        var n = _dropRows.Count;
+        var rows = new UOContainedState[n];
+        for (var i = 0; i < n; i++) rows[i] = _dropRows[i];
+        for (var i = 0; i < n; i++) {
+            if (rows[i].Serial == serial) {
+                parent = container;
+                return true;
+            }
+            if (FindParent(rows[i].Serial, serial, out parent)) return true;
+        }
+        return false;
+    }
+
     public override void Update() {
+        base.Update();
+        if (IsDisposed) return;
+        // ClassicUO closes when World.Items.Get is null or the item is destroyed. IsDestroyed is not stored.
+        if (!UOLoginNet.HasItem(ServerSerial)) {
+            Dispose();
+            return;
+        }
+        // ClassicUO AddItemToContainer sets Opened while this gump is open. Gump.Dispose clears it.
+        UOLoginNet.NoteOpened(ServerSerial);
         var rev = UOLoginNet.WorldRevision;
         if (rev != _rev) {
             _rev = rev;
@@ -96,19 +459,61 @@ public sealed class ContainerGump : Gump {
             _eyeFrame = _eyeFrame == 0 ? 1 : 0;
             _eyeAt = Environment.TickCount + 750;
             _eye.Graphic = (ushort)(0x0045 + _eyeFrame);
+            var eyeScale = GetScale();
+            _eye.Width = (int)(_eye.Width * eyeScale);
+            _eye.Height = (int)(_eye.Height * eyeScale);
         }
-        base.Update();
     }
 
     public override bool Draw(int x, int y) {
+        PaintBoardHover();
         if (!base.Draw(x, y)) return false;
         if (_minimized) return true;
         var sink = GumpArt.Sink;
         if (sink == null) return true;
-        foreach (var s in _art)
-            sink.DrawRaw(s.Key, x + s.X, y + s.Y, s.W, s.H, s.Px, s.W, s.H);
+        var assets = UltimaOnline.Current?.Assets;
+        foreach (var s in _art) {
+            var key = s.Key;
+            var px = s.Px;
+            var w = s.W;
+            var h = s.H;
+            // ClassicUO ItemGump paints hue 0x0035 and clears partial hue while the pointer is over the row.
+            if (Hovered(s.Serial) && assets != null && ArtPixels(assets, s.Shown, 0x0035, false, out key, out px, out w, out h)) { }
+            sink.DrawRaw(key, x + s.X, y + s.Y, s.W, s.H, px, w, h);
+        }
+        // ClassicUO AddToRenderLists. Bounds Width and Height are the right and bottom edges.
+        if (CommandManager.Debug && !Minimized) {
+            var bounds = World.ContainerManager.Get(_gump);
+            var scale = GetScale();
+            var boundX = (int)(bounds.X * scale);
+            var boundY = (int)(bounds.Y * scale);
+            var boundWidth = (int)(bounds.Width * scale);
+            var boundHeight = (int)(bounds.Height * scale);
+            var rw = boundWidth - boundX;
+            var rh = boundHeight - boundY;
+            if (rw > 0 && rh > 0) {
+                sink.DrawRaw(BoundsKey, x + boundX, y + boundY, rw, 1, BoundsPx, 1, 1);
+                if (rh > 1) sink.DrawRaw(BoundsKey, x + boundX, y + boundY + rh - 1, rw, 1, BoundsPx, 1, 1);
+                sink.DrawRaw(BoundsKey, x + boundX, y + boundY, 1, rh, BoundsPx, 1, 1);
+                if (rw > 1) sink.DrawRaw(BoundsKey, x + boundX + rw - 1, y + boundY, 1, rh, BoundsPx, 1, 1);
+            }
+        }
         return true;
     }
+
+    void PaintBoardHover() {
+        if (_gump != ChessGump && _gump != BackgammonGump) return;
+        for (var i = 0; i < _added.Count; i++) {
+            if (_added[i] is not GumpPic pic || pic.LocalSerial == 0) continue;
+            ushort hue = 0;
+            for (var n = 0; n < _items.Count; n++)
+                if (_items[n].Serial == pic.LocalSerial) { hue = _items[n].Hue; break; }
+            if (Hovered(pic.LocalSerial)) hue = 0x0035;
+            pic.Hue = hue;
+        }
+    }
+
+    bool Hovered(uint serial) => UIManager.MouseOverControl is UseLabel hit && hit.Serial == serial && _added.Contains(hit);
 
     void Fill() {
         for (var i = 0; i < _added.Count; i++) _added[i].Dispose();
@@ -119,52 +524,140 @@ public sealed class ContainerGump : Gump {
         var chess = _gump == ChessGump;
         var board = chess || _gump == BackgammonGump;
         var assets = UltimaOnline.Current?.Assets;
+        var scale = GetScale();
+        var scaleItems = UOSettings.GetBool("ScaleItemsInsideContainers", false);
         foreach (var it in _items) {
-            if (it.Amount <= 0 || WornHidden(it.Serial)) continue;
+            if (it.Amount <= 0 || WornHidden(it.Serial, it.Graphic) || it.Serial == UOLoginNet.HeldSerial) continue;
+            // ClassicUO ItemsOnAdded: wearable tiledata whose layer is Face, Beard, or Hair stays out of the container.
+            if (TryTile(it.Graphic, out var wear) && wear.IsWearable && (wear.Quality == 0x0F || wear.Quality == 0x10 || wear.Quality == 0x0B)) continue;
             var shown = Shown(it.Graphic, it.Amount);
-            var x = (int)(short)it.X;
-            var y = (int)(short)it.Y;
-            if (chess) y -= 20;
+            var ix = (int)(short)it.X;
+            var iy = (int)(short)it.Y;
             if (board) {
-                var pic = new GumpPic(x, y, (ushort)(shown - ItemGumpOffset), it.Hue);
+                var artW = 0;
+                var artH = 0;
+                GumpMetrics.TrySize((ushort)(shown - ItemGumpOffset), out artW, out artH);
+                // ClassicUO CheckItemControlPosition. UOContainedState X,Y are read-only, so the clamp is on the drawn point.
+                ClampItem(ref ix, ref iy, artW, artH, chess, scale);
+                // ClassicUO ItemsOnAdded: chess subtracts 20 before the scale.
+                var x = (int)(ix * scale);
+                var y = (int)((iy - (chess ? 20 : 0)) * scale);
+                var pic = new GumpPic(x, y, (ushort)(shown - ItemGumpOffset), it.Hue) { LocalSerial = it.Serial };
                 if (pic.IsDisposed) continue;
+                if (scaleItems) {
+                    pic.Width = (int)(pic.Width * scale);
+                    pic.Height = (int)(pic.Height * scale);
+                }
                 pic.IsVisible = !_minimized;
                 Add(pic);
                 _added.Add(pic);
                 AddHit(it.Serial, x, y, pic.Width, pic.Height);
                 continue;
             }
-            if (assets == null || !ArtPixels(assets, shown, it.Hue, out var key, out var pix, out var w, out var h)) continue;
-            _art.Add(new Stamp { Key = key, X = x, Y = y, W = w, H = h, Px = pix });
+            // ClassicUO ItemGump.IsPartialHue is tiledata. ShaderHueTranslator still forces partial when hue bit 0x8000 is set.
+            var partial = TryTile(shown, out var hueTile) && hueTile.IsPartialHue;
+            if (assets == null || !ArtPixels(assets, shown, it.Hue, partial, out var key, out var pix, out var w, out var h)) continue;
+            ClampItem(ref ix, ref iy, w, h, chess, scale);
+            var x = (int)(ix * scale);
+            var y = (int)((iy - (chess ? 20 : 0)) * scale);
+            if (scaleItems) {
+                w = (int)(w * scale);
+                h = (int)(h * scale);
+            }
+            _art.Add(new Stamp { Key = key, X = x, Y = y, W = w, H = h, Px = pix, Serial = it.Serial, Shown = shown });
             var hitW = w;
             var hitH = h;
-            // ItemGump's second blit. Coins already switched graphic. Tiledata IsStackable is not on Assets, so any other amount above 1 is drawn again, the same rule as the held cursor.
-            if (it.Amount > 1 && shown == it.Graphic) {
-                _art.Add(new Stamp { Key = key, X = x + 5, Y = y + 5, W = w, H = h, Px = pix });
+            // ItemGump's second blit. Coins already switched graphic. IsMulti is not on Item. When the tile row exists, IsGeneric is ClassicUO IsStackable. A missing table keeps the stamp.
+            if (it.Amount > 1 && shown == it.Graphic && Stackable(it.Graphic)) {
+                _art.Add(new Stamp { Key = key, X = x + 5, Y = y + 5, W = w, H = h, Px = pix, Serial = it.Serial, Shown = shown });
                 hitW += 5;
                 hitH += 5;
             }
             AddHit(it.Serial, x, y, hitW, hitH);
         }
+        // ClassicUO container.IsEmpty is Items == null. 0x89 equipment is pushed onto the corpse, so a worn row counts even when the gump does not draw that layer.
+        if (_gump == CorpseGump && _hideIfEmpty && !IsVisible && (_items.Count > 0 || _worn.Count > 0)) IsVisible = true;
+    }
+
+    static bool Stackable(ushort graphic) {
+        if (TryTile(graphic, out var data)) return data.IsGeneric;
+        return true;
+    }
+
+    static Binary_TileData.ItemData[] _tiles;
+    static bool _tilesMiss;
+
+    static bool TryTile(ushort graphic, out Binary_TileData.ItemData data) {
+        var tiles = Tiles();
+        if (tiles == null || graphic >= tiles.Length) {
+            data = default;
+            return false;
+        }
+        data = tiles[graphic];
+        return true;
+    }
+
+    static Binary_TileData.ItemData[] Tiles() {
+        if (_tiles != null || _tilesMiss) return _tiles;
+        var root = UltimaOnline.Current?.ClientPath;
+        if (string.IsNullOrEmpty(root)) return null;
+        _tilesMiss = true;
+        try {
+            var path = Path.Combine(root, "tiledata.mul");
+            if (!File.Exists(path)) return null;
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using var r = new BinaryReader(fs);
+            _tiles = new Binary_TileData(r).ItemDatas;
+        }
+        catch { _tiles = null; }
+        return _tiles;
     }
 
     void AddHit(uint serial, int x, int y, int w, int h) {
         if (w <= 0 || h <= 0) return;
         var hit = new UseLabel("", 0) { Serial = serial, X = x, Y = y, Width = w, Height = h, IsVisible = !_minimized };
+        // ClassicUO ItemGump constructor SetTooltip(serial). The hit is the UseLabel, so the tooltip sits there.
+        hit.SetTooltip(serial);
         Add(hit);
         _added.Add(hit);
     }
 
     /// <summary>
-    /// 0x89. The stored layer is the packet byte minus one. Tiledata layer is not on Assets, so the packet byte indexes ClassicUO BAD_CONTAINER_LAYERS.
-    /// False there is hair, face, beard, backpack, mount, and the shop layers. Those stay off the gump. Anything else keeps its content X,Y.
+    /// ClassicUO CheckItemControlPosition. Width and Height are the right and bottom edges. Chess adds 20 to that bottom edge.
+    /// A loaded art size is divided by the container scale and subtracted before the X,Y clamp.
     /// </summary>
-    bool WornHidden(uint serial) {
+    void ClampItem(ref int x, ref int y, int artW, int artH, bool chess, float scale) {
+        var data = World.ContainerManager.Get(_gump);
+        var boundX = data.X;
+        var boundY = data.Y;
+        var boundWidth = data.Width;
+        var boundHeight = data.Height + (chess ? 20 : 0);
+        if (artW > 0 && artH > 0) {
+            boundWidth -= (int)(artW / scale);
+            boundHeight -= (int)(artH / scale);
+        }
+        if (x < boundX) x = boundX;
+        else if (x > boundWidth) x = boundWidth;
+        if (y < boundY) y = boundY;
+        else if (y > boundHeight) y = boundHeight;
+    }
+
+    /// <summary>
+    /// 0x89. The stored layer is the packet byte minus one. ClassicUO hides when that worn layer is above 0 and tiledata Quality indexes a false BAD_CONTAINER_LAYERS slot.
+    /// A missing tiledata row still indexes the table with the packet byte. False there is hair, face, beard, backpack, mount, and the shop layers.
+    /// </summary>
+    bool WornHidden(uint serial, ushort graphic) {
         for (var i = 0; i < _worn.Count; i++) {
             if (_worn[i].Serial != serial) continue;
-            var layer = _worn[i].Layer + 1;
-            if ((uint)layer >= BadContainerLayers.Length) return false;
-            return !BadContainerLayers[layer];
+            if (TryTile(graphic, out var data)) {
+                if (_worn[i].Layer <= 0) return false;
+                var layer = data.Quality;
+                if ((uint)layer >= BadContainerLayers.Length) return false;
+                return !BadContainerLayers[layer];
+            }
+            var packet = _worn[i].Layer + 1;
+            if ((uint)packet >= BadContainerLayers.Length) return false;
+            return !BadContainerLayers[packet];
         }
         return false;
     }
@@ -189,7 +682,7 @@ public sealed class ContainerGump : Gump {
     static readonly Dictionary<long, int> Slots = [];
     static readonly Dictionary<long, byte[]> Hued = [];
 
-    static bool ArtPixels(Assets assets, ushort graphic, ushort hue, out int key, out byte[] pixels, out int w, out int h) {
+    static bool ArtPixels(Assets assets, ushort graphic, ushort hue, bool partial, out int key, out byte[] pixels, out int w, out int h) {
         key = 0;
         pixels = null;
         w = h = 0;
@@ -198,8 +691,11 @@ public sealed class ContainerGump : Gump {
         if (file > 0xFFFF || !assets.TryArtPixels(file, out var src, out w, out h)) return false;
         if (src == null || w <= 0 || h <= 0 || src.Length < w * h * 2) return false;
         var index = hue & 0x3FFF;
-        var onlyGray = (hue & 0x8000) != 0;
-        if (index != 0 && assets.TryHueRamp(index, out var ramp)) {
+        // ClassicUO GetHueVector: tiledata partial, or hue bit 0x8000.
+        var onlyGray = partial || (hue & 0x8000) != 0;
+        var rampIndex = index;
+        if (rampIndex != 0) rampIndex--;
+        if (rampIndex != 0 && assets.TryHueRamp(rampIndex, out var ramp)) {
             var id = (long)graphic | ((long)index << 16) | (onlyGray ? 1L << 32 : 0);
             if (!Hued.TryGetValue(id, out pixels)) Hued[id] = pixels = Tint(src, w, h, ramp, onlyGray);
             key = Slot(id);
@@ -244,22 +740,33 @@ public sealed class ContainerGump : Gump {
 
         public BagPic(ContainerGump owner, ushort graphic) : base(0, 0, graphic, 0) => _owner = owner;
 
-        public override bool OnMouseDoubleClick(int x, int y) {
-            if (!_owner.Minimized) return false;
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            // ClassicUO container restore sets Result. A miss leaves the GumpPic default bubble.
+            if (button != (int)MouseButtonType.Left || !_owner.Minimized) return base.OnMouseDoubleClick(x, y, button);
             _owner.Minimized = false;
             return true;
+        }
+
+        public override bool Contains(int x, int y) {
+            float scale =
+                Graphic == 0x091A || Graphic == 0x092E ? 1f : UIManager.ContainerScale;
+
+            x = (int)(x / scale);
+            y = (int)(y / scale);
+
+            return base.Contains(x, y);
         }
     }
 
     sealed class MinHit : Control {
         readonly ContainerGump _owner;
 
-        public MinHit(ContainerGump owner, int x, int y) {
+        public MinHit(ContainerGump owner, int x, int y, int w, int h) {
             _owner = owner;
             X = x;
             Y = y;
-            Width = 16;
-            Height = 16;
+            Width = w;
+            Height = h;
             AcceptMouseInput = true;
         }
 
@@ -295,6 +802,35 @@ public sealed class ContainerGump : Gump {
             MinimizerX = minimizerX;
             MinimizerY = minimizerY;
         }
+    }
+
+    static ushort BackpackGraphic(ushort current) {
+        ushort want;
+        switch (UOSettings.GetInt("BackpackStyle", 0)) {
+            case 1: want = 0x775E; break;
+            case 2: want = 0x7760; break;
+            case 3: want = 0x7762; break;
+            default: want = 0x003C; break;
+        }
+        return HasGump(want) ? want : current;
+    }
+
+    static bool HasGump(ushort graphic) => GumpMetrics.TrySize(graphic, out var w, out var h) && w > 0 && h > 0;
+
+    ushort BagHue() {
+        if (World.Items.TryGetValue(ServerSerial, out var obj) && obj is Item item) return item.Hue;
+        foreach (var gump in UIManager.Gumps) {
+            if (gump.IsDisposed || gump is not ContainerGump) continue;
+            UOLoginNet.CopyContents(gump.ServerSerial, _items);
+            for (var i = 0; i < _items.Count; i++) {
+                if (_items[i].Serial != ServerSerial) continue;
+                var hue = _items[i].Hue;
+                _items.Clear();
+                return hue;
+            }
+        }
+        _items.Clear();
+        return 0;
     }
 
     static ContainerData Content(ushort graphic) {

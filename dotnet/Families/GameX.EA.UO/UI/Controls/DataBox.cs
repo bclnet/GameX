@@ -43,7 +43,7 @@ public class DataBox : Control {
         WantUpdateSize = true;
     }
 
-    public bool Contains(int x, int y) {
+    public override bool Contains(int x, int y) {
         if (ContainsByBounds) return true;
         Control t = null;
         x += ScreenCoordinateX;
@@ -61,6 +61,7 @@ public class DataBox : Control {
             ay += p.Y;
         }
         if (x < ax || y < ay || x >= ax + c.Width || y >= ay + c.Height) return;
+        if (!c.Contains(x - ax, y - ay)) return;
         if (c.AcceptMouseInput && (res == null || res.Priority >= c.Priority)) res = c;
         var children = c.Children;
         for (var i = 0; i < children.Count; i++) {

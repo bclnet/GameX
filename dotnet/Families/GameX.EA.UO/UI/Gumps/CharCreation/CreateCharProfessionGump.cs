@@ -94,6 +94,7 @@ public class CreateCharProfessionGump : Gump {
             AcceptMouseInput = true;
             CanMove = false;
             WantUpdateSize = false;
+            SetTooltip(CharCreationGump.Cliloc(info.Description), 250);
             Add(new ResizePic(3000) { Width = 175, Height = 34, AcceptMouseInput = false, CanMove = false });
             Add(new Label(CharCreationGump.Cliloc(info.Localization, info.Name), true, 0, 1) { X = 7, Y = 8 });
             var icon = new GumpPic(121, -12, info.Graphic, 0) { AcceptMouseInput = false, CanMove = false };

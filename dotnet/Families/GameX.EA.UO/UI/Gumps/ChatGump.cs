@@ -8,17 +8,20 @@ namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO chat. One window for the session: a later 0xB2 updates it.
-/// The top bar shows that window. When it is not open, the button sends 0xB5 with an empty name.
-/// 0x03EB asks for the chat name. 0x03ED shows the channel list and joins General.
+/// The top bar calls Toggle, which follows GameActions.OpenChat from ChatIsEnabled.
+/// 0x03EB sets EnabledUserRequest. 0x03ED sets Enabled and joins General.
 /// 0x03E8 adds a channel and 0x03E9 removes one. 0x03EC closes and clears that list.
 /// 0x03F1, 0x03F4, 0x0025, 0x0026, 0x0027, and the Chat.enu commands append a line.
-/// Join, leave, create, the name, and a chat line use the 0xB3 and 0xB5 sends. Language is ENU.
-/// No fill, border, scroll bar, or hover bar.
+/// Join, leave, create, the name, and a chat line use the 0xB3 and 0xB5 sends.
+/// Language is UOSettings Language, the same key MessageManager already reads. A missing key stays ENU.
+/// The channel list uses ClassicUO's alpha fill and ScrollArea. BorderControl is not in this client.
+/// The last chat lines stay on this gump because SystemChatControl is not constructed.
+/// Fill reads World.ChatManager.Channels and CurrentChannelName. The static lists stay for a packet with no World.
 /// </summary>
 public sealed class ChatGump : Gump {
-    const string Language = "ENU";
+    // Settings.GlobalSettings.Language. A missing key stays ENU.
+    static string Language => UOSettings.Get("Language", "ENU");
     const ushort Frame = 0x0A28;
-    const ushort ChatHue = 0x0256;
     const int ChannelW = 345;
     const int ChannelH = 390;
     const int ListY = 65;
@@ -77,6 +80,9 @@ public sealed class ChatGump : Gump {
     readonly Label _channelsTitle, _currentTitle, _currentName, _join, _leave, _create;
     readonly Button _joinBtn, _leaveBtn, _createBtn;
     readonly TextBox _say;
+    readonly AlphaBlendControl _listFill;
+    readonly ScrollArea _area;
+    readonly DataBox _databox;
     readonly List<ChannelRow> _rows = [];
     readonly List<Label> _log = [];
     NamePrompt _name;
@@ -94,8 +100,16 @@ public sealed class ChatGump : Gump {
         _frame = new ResizePic(Frame) { Width = ChannelW, Height = ChannelH };
         Keep(_frame);
         _channelsTitle = Place("Channels", 25);
+        // ClassicUO ChatGump constructor: alpha fill and a 220 by 200 ScrollArea at 64, 65.
+        _listFill = new AlphaBlendControl(1f) { X = 64, Y = ListY, Width = 220, Height = 200 };
+        Add(_listFill);
+        _area = new ScrollArea(64, ListY, 220, 200, true) { ScrollbarBehaviour = ScrollbarBehaviour.ShowAlways };
+        Add(_area);
+        _databox = new DataBox(0, 0, 1, 1);
+        _area.Add(_databox);
         _currentTitle = Place("Your current channel:", 275);
-        _currentName = Place(_current, 300);
+        // ClassicUO ChatGump constructor reads World.ChatManager.CurrentChannelName.
+        _currentName = Place(world.ChatManager.CurrentChannelName, 300);
         _joinBtn = new Button(0, 0x0845, 0x0846, 0x0845) { X = 48, Y = 342, ButtonAction = ButtonAction.Activate };
         _leaveBtn = new Button(1, 0x0845, 0x0846, 0x0845) { X = 123, Y = 342, ButtonAction = ButtonAction.Activate };
         _createBtn = new Button(2, 0x0845, 0x0846, 0x0845) { X = 216, Y = 342, ButtonAction = ButtonAction.Activate };
@@ -109,31 +123,40 @@ public sealed class ChatGump : Gump {
         Add(_leave);
         Add(_create);
         // ClassicUO types this on the system chat after a comma. That box is not this gump.
-        _say = new TextBox { X = 48, Y = 366, Width = 250, Height = 18, Hue = ChatHue, MaxLength = -1 };
+        _say = new TextBox { X = 48, Y = 366, Width = 250, Height = 18, Hue = (ushort)UOSettings.GetInt("ChatMessageHue", 0x0256), MaxLength = -1 };
         Add(_say);
+        // ClassicUO ChatGump shows the channel list in the constructor. Toggle opens this window only when chat is Enabled.
+        ShowList();
     }
 
     public static void OnMessage(World world, UOChatMessage message) {
         switch (message.Command) {
             case 0x03E8:
                 AddChannel(message.Name);
+                if (world != null) {
+                    world.ChatManager.CurrentChannelName = message.Name ?? "";
+                    world.ChatManager.AddChannel(message.Name ?? "", message.HasPassword);
+                }
                 UIManager.GetGump<ChatGump>()?.Fill();
                 return;
             case 0x03E9:
                 RemoveChannel(message.Name);
+                if (world != null) world.ChatManager.RemoveChannel(message.Name ?? "");
                 UIManager.GetGump<ChatGump>()?.Fill();
                 return;
             case 0x03EB:
-                Open(world).ShowName();
+                if (world != null) world.ChatManager.ChatIsEnabled = ChatStatus.EnabledUserRequest;
                 return;
             case 0x03EC:
-                _channels.Clear();
-                _lines.Clear();
-                _current = "";
+                if (world != null) {
+                    world.ChatManager.Clear();
+                    world.ChatManager.ChatIsEnabled = ChatStatus.Disabled;
+                }
+                ClearSession();
                 UIManager.GetGump<ChatGump>()?.Dispose();
                 return;
             case 0x03ED:
-                Open(world).ShowList();
+                if (world != null) world.ChatManager.ChatIsEnabled = ChatStatus.Enabled;
                 UOLoginNet.Send(OutgoingPackets.Send_ChatJoinCommand(Language, "General"));
                 return;
             case 0x03EE:
@@ -142,24 +165,41 @@ public sealed class ChatGump : Gump {
                 return;
             case 0x03F1:
                 _current = message.Name ?? "";
+                if (world != null) world.ChatManager.CurrentChannelName = message.Name ?? "";
                 UIManager.GetGump<ChatGump>()?.UpdateConference();
-                Append($"You have joined the '{message.Name}' channel.");
+                var joined = $"You have joined the '{message.Name}' channel.";
+                Append(joined);
+                world?.MessageManager.HandleMessage(null, joined, "System", (ushort)UOSettings.GetInt("ChatMessageHue", 0x0256), MessageType.Regular, 1, 1, true);
                 return;
             case 0x03F4:
-                Append($"You have left the '{message.Name}' channel.");
+                var left = $"You have left the '{message.Name}' channel.";
+                Append(left);
+                world?.MessageManager.HandleMessage(null, left, "System", (ushort)UOSettings.GetInt("ChatMessageHue", 0x0256), MessageType.Regular, 1, 1, true);
                 return;
             case 0x0025:
             case 0x0026:
             case 0x0027:
-                Append($"{message.Name}: {message.Text}");
+                var chat = $"{message.Name}: {message.Text}";
+                Append(chat);
+                world?.MessageManager.HandleMessage(null, chat, "System", (ushort)UOSettings.GetInt("ChatMessageHue", 0x0256), MessageType.Regular, 1, 1, true);
                 return;
             default:
                 if (IsNotice(message.Command)) {
                     var msg = Format(message.Command, message.Text);
-                    if (!string.IsNullOrEmpty(msg)) Append(msg);
+                    if (!string.IsNullOrEmpty(msg)) {
+                        Append(msg);
+                        world?.MessageManager.HandleMessage(null, msg, "System", (ushort)UOSettings.GetInt("ChatMessageHue", 0x0256), MessageType.Regular, 1, 1, true);
+                    }
                 }
                 return;
         }
+    }
+
+    /// <summary>Drops the session channel list, chat lines, and current name. Logout can call this.</summary>
+    public static void ClearSession() {
+        _channels.Clear();
+        _lines.Clear();
+        _current = "";
     }
 
     public override void OnButtonClick(int buttonID) {
@@ -190,11 +230,12 @@ public sealed class ChatGump : Gump {
     }
 
     public static void Toggle(World world) {
-        if (UIManager.GetGump<ChatGump>() != null) {
-            Open(world);
-            return;
+        if (world.ChatManager.ChatIsEnabled == ChatStatus.Enabled) {
+            if (UIManager.GetGump<ChatGump>() == null) UIManager.Add(new ChatGump(world));
         }
-        UOLoginNet.Send(OutgoingPackets.Send_OpenChat(""));
+        else if (world.ChatManager.ChatIsEnabled == ChatStatus.EnabledUserRequest) {
+            if (UIManager.GetGump<ChatGumpChooseName>() == null) UIManager.Add(new ChatGumpChooseName(world));
+        }
     }
 
     static ChatGump Open(World world) {
@@ -276,33 +317,40 @@ public sealed class ChatGump : Gump {
 
     void UpdateConference() {
         if (_currentName.IsDisposed) return;
-        _currentName.Text = _current ?? "";
+        // ClassicUO UpdateConference copies World.ChatManager.CurrentChannelName.
+        _currentName.Text = World != null ? World.ChatManager.CurrentChannelName ?? "" : _current ?? "";
         _currentName.X = Math.Max(0, (Width - _currentName.Width) / 2);
     }
 
     void Fill() {
         Drop(_rows);
         Drop(_log);
-        var y = ListY;
-        for (var i = 0; i < _channels.Count; i++) {
-            var row = new ChannelRow(this, _channels[i]) { X = 67, Y = y, Width = 195, IsVisible = _listing };
-            if (row.Text == _selected) row.Hue = 0x22;
-            Add(row);
-            _rows.Add(row);
-            y += 16;
+        // ClassicUO Fill walks World.ChatManager.Channels. Statics only when this gump has no World.
+        if (World != null) {
+            foreach (var k in World.ChatManager.Channels) {
+                var row = new ChannelRow(this, k.Key) { X = 3, Width = 195, IsVisible = _listing };
+                if (row.Text == _selected) row.Hue = 0x22;
+                _databox.Add(row);
+                _rows.Add(row);
+            }
+        }
+        else {
+            for (var i = 0; i < _channels.Count; i++) {
+                var row = new ChannelRow(this, _channels[i]) { X = 3, Width = 195, IsVisible = _listing };
+                if (row.Text == _selected) row.Hue = 0x22;
+                _databox.Add(row);
+                _rows.Add(row);
+            }
         }
         var count = _lines.Count > 4 ? 4 : _lines.Count;
-        var logY = y + 8;
-        var limit = ListBottom - count * 16;
-        if (logY > limit) logY = limit;
-        if (logY < ListY) logY = ListY;
         var start = _lines.Count - count;
         for (var i = 0; i < count; i++) {
-            var label = new Label(_lines[start + i], true, ChatHue, 1) { X = 67, Y = logY, IsVisible = _listing };
-            Add(label);
+            var label = new Label(_lines[start + i], true, (ushort)UOSettings.GetInt("ChatMessageHue", 0x0256), 1) { IsVisible = _listing };
+            _databox.Add(label);
             _log.Add(label);
-            logY += 16;
         }
+        _databox.WantUpdateSize = true;
+        _databox.ReArrangeChildren();
         Lift(_say);
         Lift(_createBox);
         Lift(_name);
@@ -374,6 +422,8 @@ public sealed class ChatGump : Gump {
         Show(_leaveBtn, on);
         Show(_createBtn, on);
         Show(_say, on);
+        Show(_listFill, on);
+        Show(_area, on);
         foreach (var row in _rows) Show(row, on);
         foreach (var line in _log) Show(line, on);
     }
@@ -415,9 +465,20 @@ public sealed class ChatGump : Gump {
             AcceptMouseInput = true;
         }
 
+        // ClassicUO ChannelListItemControl paints Color.Cyan while MouseIsOver. DrawRaw keeps that 1x1.
+        public override bool Draw(int x, int y) {
+            if (IsDisposed || !IsVisible) return false;
+            if (UIManager.MouseOverControl == this && Width > 0 && Height > 0)
+                GumpArt.Sink?.DrawRaw(0x5F4300FF, x, y, Width, Height, Cyan, 1, 1);
+            return base.Draw(x, y);
+        }
+
+        // RGB1555 cyan: R 0, G 31, B 31, opaque. Same split UoGumpArt.Upload uses.
+        static readonly byte[] Cyan = { 0xFF, 0x83 };
+
         public override void OnMouseClick(int x, int y) => _owner.Select(Text);
 
-        public override bool OnMouseDoubleClick(int x, int y) {
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
             _owner.Select(Text);
             _owner.Join();
             return true;
@@ -484,7 +545,7 @@ public sealed class ChatGump : Gump {
 
     sealed class CreatePrompt : Control {
         readonly ChatGump _owner;
-        readonly TextBox _box;
+        readonly StbTextBox _box;
 
         public CreatePrompt(ChatGump owner) {
             _owner = owner;
@@ -492,9 +553,10 @@ public sealed class ChatGump : Gump {
             AcceptMouseInput = true;
             Width = 200;
             Height = 60;
+            Add(new AlphaBlendControl(1f) { Width = Width, Height = Height });
             Add(new Label("Create a channel:", true, 0x23, 1) { X = 6, Y = 3 });
             Add(new Label("Name", true, 0x23, 1) { X = 6, Y = 25 });
-            _box = new TextBox { X = 45, Y = 25, Width = 150, Height = 16, Hue = 0x0481, MaxLength = -1 };
+            _box = new StbTextBox(1, -1, Width - 50, hue: 0x0481) { X = 45, Y = 25, Width = Width - 50, Height = 19 };
             Add(_box);
             var close = new Button(0, 0x0A94, 0x0A95, 0x0A94) {
                 X = Width - 19 - 3,

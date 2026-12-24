@@ -99,6 +99,7 @@ public unsafe class Binary_Hogg : ArcBinary<Binary_Hogg> {
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     struct Header {
+        public static (string, int) Struct = ("<IHHIIII", sizeof(Header));
         public uint Magic;                      // DEADF00D
         public ushort Version;                  // Version == 0x0400
         public ushort OperationJournalSection;  // Size of the operation journal section == 0x000A
@@ -110,6 +111,7 @@ public unsafe class Binary_Hogg : ArcBinary<Binary_Hogg> {
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     struct FileJournalHeader {
+        public static (string, int) Struct = ("<III", sizeof(FileJournalHeader));
         public uint Unknown1;                   // Unknown
         public uint Size;                      // Size
         public uint Size2;                      // Size
@@ -117,6 +119,7 @@ public unsafe class Binary_Hogg : ArcBinary<Binary_Hogg> {
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     struct FileEntry {
+        public static (string, int) Struct = ("<qiIIIHHi", sizeof(FileEntry));
         public long Offset;                     // offset to the file's data
         public int FileSize;                    // size of the filedata within the archive
         public uint Timestamp;                  // 32-bit timestamp (seconds since 1970)
@@ -129,6 +132,7 @@ public unsafe class Binary_Hogg : ArcBinary<Binary_Hogg> {
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     struct AttributeEntry {
+        public static (string, int) Struct = ("<iiII", sizeof(AttributeEntry));
         public int PathId;                      // Data ID of the file's path
         public int ExcerptId;                   // Data ID of a data excerpt, or -1 if there is none
         public uint UncompressedSize;           // Size of the data after decompression, or 0 if the file is not compressed

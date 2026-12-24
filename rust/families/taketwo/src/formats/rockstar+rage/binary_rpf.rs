@@ -7,12 +7,19 @@
 
 use std::io::{self, Error, ErrorKind, Read, Seek, SeekFrom};
 use std::sync::atomic::Ordering;
-use std::sync::Arc;
+use std::sync::{Arc, LazyLock};
 use gamex::binary::{ArcBinary, BinaryArchive, Stream, Task};
 use gamex::meta::{FileSource, Tag};
 use openx_vfx::vfx::VfsRead;
 
 pub struct Binary_Rpf;
+
+impl Binary_Rpf {
+    pub fn current() -> Arc<dyn ArcBinary> {
+        static CURRENT: LazyLock<Arc<dyn ArcBinary>> = LazyLock::new(|| Arc::new(Binary_Rpf));
+        CURRENT.clone()
+    }
+}
 
 impl ArcBinary for Binary_Rpf {
     fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {

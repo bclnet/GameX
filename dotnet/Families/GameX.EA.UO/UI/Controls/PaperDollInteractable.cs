@@ -90,7 +90,8 @@ public class PaperDollInteractable : Control {
         var mobileHue = MobileHue();
         var hue = mobileHue;
         ushort extra = 0;
-        var bodyId = DollGump(body, ref hue, ref extra);
+        var female = Female(LocalSerial, body);
+        var bodyId = DollGump(body, female, ref hue, ref extra);
         var bodyPic = new GumpPic(0, 0, bodyId, hue) { IsPartialHue = true, AcceptMouseInput = false, CanMove = false };
         if (!bodyPic.IsDisposed) Add(bodyPic);
         if (extra != 0) {
@@ -104,7 +105,6 @@ public class PaperDollInteractable : Control {
         var fake = HasFakeItem && TryHeld(out held);
         if (fake && held.Layer > 0 && held.Layer < gfx.Length && gfx[held.Layer] == 0 && held.Anim != 0)
             gfx[held.Layer] = held.Anim;
-        var female = Female(body);
         var order = new byte[N];
         var layers = new byte[N];
         Build(gfx, female || Gargoyle(body), order);
@@ -132,7 +132,7 @@ public class PaperDollInteractable : Control {
         }
         var pack = Find(_equip, 0x15);
         if (pack.Serial != 0 && AnimOf(pack.Graphic) != 0 && TryPack(LocalSerial == UOLoginNet.PlayerSerial, pack.Graphic, out var packGump)) {
-            var bx = (UOLoginNet.Features & 0x20) != 0 ? -6 : 0;
+            var bx = UOLoginNet.PaperdollBooks ? -6 : 0;
             var worn = new GumpPicEquipment(_doll, pack.Serial, bx, 0, packGump, (ushort)(pack.Hue & 0x3FFF), 0x15);
             if (!worn.IsDisposed) Add(worn);
         }
@@ -162,8 +162,15 @@ public class PaperDollInteractable : Control {
     // The player is dead, or this is hair or beard, or the doll is not ours and the lift bit is off.
     bool AllowsLift(byte layer) {
         if (layer == 0x0B || layer == 0x10) return false;
-        if (UOLoginNet.IsDead(UOLoginNet.PlayerSerial)) return false;
+        if (PlayerDead()) return false;
         return _doll != null && (_doll.CanLift || LocalSerial == UOLoginNet.PlayerSerial);
+    }
+
+    /// <summary>ClassicUO Mobile.IsDead. Ghost graphics, or the 0xBF dead flag.</summary>
+    static bool PlayerDead() {
+        var body = UOLoginNet.PlayerBody;
+        if (body == 0x0192 || body == 0x0193 || body == 0x025F || body == 0x0260 || body == 0x02B6 || body == 0x02B7) return true;
+        return UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
     }
 
     bool TryHeld(out Held held) {
@@ -234,9 +241,9 @@ public class PaperDollInteractable : Control {
         return false;
     }
 
-    // PaperDollInteractable body gump. No IsFemale flag, so an unlisted body is the male gump 0x000C.
+    // PaperDollInteractable body gump. Female human bodies stay 0x000D. After the special bodies, Female selects 0x000D.
     // UpdateUI starts hue at Mobile.Hue. Body 0x03DB replaces that with 0x03EA and keeps the gump 0x000C.
-    static ushort DollGump(ushort mobile, ref ushort hue, ref ushort extra) {
+    static ushort DollGump(ushort mobile, bool female, ref ushort hue, ref ushort extra) {
         if (mobile == 0x0191 || mobile == 0x0193) return 0x000D;
         if (mobile == 0x025D) return 0x000E;
         if (mobile == 0x025E) return 0x000F;
@@ -248,10 +255,14 @@ public class PaperDollInteractable : Control {
             extra = 0xC72B;
             return 0x000C;
         }
-        return 0x000C;
+        return female ? (ushort)0x000D : (ushort)0x000C;
     }
 
-    static bool Female(ushort body) => body == 0x0191 || body == 0x0193 || body == 0x025E || body == 0x029B;
+    // 0x11 stores Female only when the stat block is present. A hits-only status keeps CheckGraphicChange.
+    static bool Female(uint serial, ushort body) {
+        if (UOLoginNet.TryStatus(serial, out var status) && status.HasStats) return status.Female;
+        return body == 0x0191 || body == 0x0193 || body == 0x025E || body == 0x029B;
+    }
 
     static bool Gargoyle(ushort body) => body == 0x029A || body == 0x029B || body == 0x02B6 || body == 0x02B7;
 
@@ -612,11 +623,13 @@ public class PaperDollInteractable : Control {
         public byte Layer { get; }
         public bool CanLift { get; set; }
 
+        public override bool Contains(int x, int y) => true;
+
         public override void Update() {
             if (IsDisposed) return;
             // UpdateAbilities is not on UOLoginNet. A weapon lift is still 0x07.
             if (CanLift && LocalSerial != 0 && _owner != null && !_owner.IsDisposed && !UOLoginNet.Holding && !UOLoginNet.HasTarget
-                && !UOLoginNet.IsDead(UOLoginNet.PlayerSerial) && Mouse.LButtonPressed
+                && !PlayerDead() && Mouse.LButtonPressed
                 && UIManager.LastControlMouseDown((int)MouseButtonType.Left) == this
                 && (Waited() || Mouse.LDragOffset.X != 0 || Mouse.LDragOffset.Y != 0))
                 UOLoginNet.Lift(LocalSerial);
@@ -627,7 +640,8 @@ public class PaperDollInteractable : Control {
             if (LocalSerial != 0 && UOLoginNet.HasTarget) UOLoginNet.TargetSerial(LocalSerial);
         }
 
-        public override bool OnMouseDoubleClick(int x, int y) {
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            if (button != 1) return false;
             if (LocalSerial == 0) return true;
             if (UOLoginNet.HasTarget || UOLoginNet.TargetedJustNow) {
                 if (UOLoginNet.HasTarget) UOLoginNet.TargetSerial(LocalSerial);
@@ -640,6 +654,13 @@ public class PaperDollInteractable : Control {
         static bool Waited() {
             var last = Mouse.LastLeftButtonClickTime;
             return last != 0 && last != 0xFFFF_FFFF && last + Mouse.MOUSE_DELAY_DOUBLE_CLICK < GlobalTime.Ticks;
+        }
+
+        /// <summary>ClassicUO Mobile.IsDead. Ghost graphics, or the 0xBF dead flag.</summary>
+        static bool PlayerDead() {
+            var body = UOLoginNet.PlayerBody;
+            if (body == 0x0192 || body == 0x0193 || body == 0x025F || body == 0x0260 || body == 0x02B6 || body == 0x02B7) return true;
+            return UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
         }
     }
 }

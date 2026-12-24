@@ -191,6 +191,17 @@ public class CreateCharSelectionCityGump : Gump {
             if (_label != null && !_selected) _label.Hue = over ? (ushort)0x0099 : (ushort)0x0058;
         }
 
+        public override bool Contains(int x, int y) {
+            if (Hits(_label, x, y)) return true;
+            return Hits(_button, x, y);
+        }
+
+        static bool Hits(Control child, int x, int y) {
+            if (child == null) return false;
+            if (!(x >= child.X && y >= child.Y && x < child.X + child.Width && y < child.Y + child.Height)) return false;
+            return child.Contains(x - child.X, y - child.Y);
+        }
+
         sealed class CityLabel : Label {
             readonly CreateCharSelectionCityGump _owner;
             readonly int _index;

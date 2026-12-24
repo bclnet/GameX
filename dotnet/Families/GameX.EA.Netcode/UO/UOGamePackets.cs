@@ -51,7 +51,7 @@ public readonly struct UOMobileState {
 }
 
 public readonly struct UOItemState {
-    public UOItemState(uint serial, ushort graphic, int x, int y, int z, ushort count = 1, byte direction = 0, ushort hue = 0) {
+    public UOItemState(uint serial, ushort graphic, int x, int y, int z, ushort count = 1, byte direction = 0, ushort hue = 0, byte flags = 0) {
         Serial = serial;
         Graphic = graphic;
         X = x;
@@ -60,6 +60,7 @@ public readonly struct UOItemState {
         Count = count;
         Direction = direction;
         Hue = hue;
+        Flags = flags;
     }
 
     public uint Serial { get; }
@@ -70,6 +71,7 @@ public readonly struct UOItemState {
     public ushort Count { get; }
     public byte Direction { get; }
     public ushort Hue { get; }
+    public byte Flags { get; }
 }
 
 /// <summary>One worn item from 0x78 or 0x2E. Layer 0x15 is the backpack.</summary>
@@ -163,7 +165,7 @@ public readonly struct UOSpeechState {
 
 /// <summary>Hits from 0x11. The stat block is present only when the flag byte is nonzero.</summary>
 public readonly struct UOStatusState {
-    public UOStatusState(uint serial, string name, ushort hits, ushort hitsMax, ushort stam, ushort stamMax, ushort mana, ushort manaMax, ushort str, ushort dex, ushort intel, bool hasStats) {
+    public UOStatusState(uint serial, string name, ushort hits, ushort hitsMax, ushort stam, ushort stamMax, ushort mana, ushort manaMax, ushort str, ushort dex, ushort intel, bool hasStats, bool renamable = false, bool female = false) {
         Serial = serial;
         Name = name ?? "";
         Hits = hits;
@@ -176,6 +178,8 @@ public readonly struct UOStatusState {
         Dex = dex;
         Int = intel;
         HasStats = hasStats;
+        Renamable = renamable;
+        Female = female;
     }
 
     public uint Serial { get; }
@@ -190,10 +194,81 @@ public readonly struct UOStatusState {
     public ushort Dex { get; }
     public ushort Int { get; }
     public bool HasStats { get; }
+    public bool Renamable { get; }
+    public bool Female { get; }
 
-    public UOStatusState WithHits(ushort hits, ushort max) => new(Serial, Name, hits, max, Stam, StamMax, Mana, ManaMax, Str, Dex, Int, HasStats);
-    public UOStatusState WithMana(ushort mana, ushort max) => new(Serial, Name, Hits, HitsMax, Stam, StamMax, mana, max, Str, Dex, Int, HasStats);
-    public UOStatusState WithStam(ushort stam, ushort max) => new(Serial, Name, Hits, HitsMax, stam, max, Mana, ManaMax, Str, Dex, Int, HasStats);
+    public UOStatusState WithHits(ushort hits, ushort max) => new(Serial, Name, hits, max, Stam, StamMax, Mana, ManaMax, Str, Dex, Int, HasStats, Renamable, Female);
+    public UOStatusState WithMana(ushort mana, ushort max) => new(Serial, Name, Hits, HitsMax, Stam, StamMax, mana, max, Str, Dex, Int, HasStats, Renamable, Female);
+    public UOStatusState WithStam(ushort stam, ushort max) => new(Serial, Name, Hits, HitsMax, stam, max, Mana, ManaMax, Str, Dex, Int, HasStats, Renamable, Female);
+}
+
+/// <summary>0x11 player rows after the stat flag. ClassicUO CharacterStatus stores these on World.Player.</summary>
+public readonly struct UOPlayerStats {
+    public UOPlayerStats(bool female, uint gold, short physical, ushort weight, ushort weightMax, short statsCap, byte followers, byte followersMax, short fire, short cold, short poison, short energy, ushort luck, short damageMin, short damageMax, uint tithing, short maxPhys, short maxFire, short maxCold, short maxPoison, short maxEnergy, short defense, short maxDefense, short hitChance, short swing, short damageInc, short lowerReagent, short spellDamage, short fasterRecovery, short fasterCast, short lowerMana) {
+        Female = female;
+        Gold = gold;
+        Physical = physical;
+        Weight = weight;
+        WeightMax = weightMax;
+        StatsCap = statsCap;
+        Followers = followers;
+        FollowersMax = followersMax;
+        Fire = fire;
+        Cold = cold;
+        Poison = poison;
+        Energy = energy;
+        Luck = luck;
+        DamageMin = damageMin;
+        DamageMax = damageMax;
+        Tithing = tithing;
+        MaxPhys = maxPhys;
+        MaxFire = maxFire;
+        MaxCold = maxCold;
+        MaxPoison = maxPoison;
+        MaxEnergy = maxEnergy;
+        Defense = defense;
+        MaxDefense = maxDefense;
+        HitChance = hitChance;
+        Swing = swing;
+        DamageInc = damageInc;
+        LowerReagent = lowerReagent;
+        SpellDamage = spellDamage;
+        FasterRecovery = fasterRecovery;
+        FasterCast = fasterCast;
+        LowerMana = lowerMana;
+    }
+
+    public bool Female { get; }
+    public uint Gold { get; }
+    public short Physical { get; }
+    public ushort Weight { get; }
+    public ushort WeightMax { get; }
+    public short StatsCap { get; }
+    public byte Followers { get; }
+    public byte FollowersMax { get; }
+    public short Fire { get; }
+    public short Cold { get; }
+    public short Poison { get; }
+    public short Energy { get; }
+    public ushort Luck { get; }
+    public short DamageMin { get; }
+    public short DamageMax { get; }
+    public uint Tithing { get; }
+    public short MaxPhys { get; }
+    public short MaxFire { get; }
+    public short MaxCold { get; }
+    public short MaxPoison { get; }
+    public short MaxEnergy { get; }
+    public short Defense { get; }
+    public short MaxDefense { get; }
+    public short HitChance { get; }
+    public short Swing { get; }
+    public short DamageInc { get; }
+    public short LowerReagent { get; }
+    public short SpellDamage { get; }
+    public short FasterRecovery { get; }
+    public short FasterCast { get; }
+    public short LowerMana { get; }
 }
 
 /// <summary>One generic gump from 0xB0 or 0xDD. Layout is the command string. Lines are the text table.</summary>
@@ -295,15 +370,16 @@ public sealed class UOPopupMenu {
     public UOPopupEntry[] Entries { get; }
 }
 
-/// <summary>0xAB. The reply is 0xAC and uses Parent and Button as the server sent them.</summary>
+/// <summary>0xAB. The reply is 0xAC and uses Parent and Button as the server sent them. Variant 2 is digits only.</summary>
 public sealed class UOTextEntry {
-    public UOTextEntry(uint serial, byte parent, byte button, string text, string description, bool cancel, int maxLength) {
+    public UOTextEntry(uint serial, byte parent, byte button, string text, string description, bool cancel, byte variant, int maxLength) {
         Serial = serial;
         Parent = parent;
         Button = button;
         Text = text ?? "";
         Description = description ?? "";
         Cancel = cancel;
+        Variant = variant;
         MaxLength = maxLength;
     }
 
@@ -313,6 +389,7 @@ public sealed class UOTextEntry {
     public string Text { get; }
     public string Description { get; }
     public bool Cancel { get; }
+    public byte Variant { get; }
     public int MaxLength { get; }
 }
 
@@ -607,16 +684,18 @@ public static class UOGamePackets {
 
     /// <summary>
     /// 0x1A. Starts at o+3, after the opcode and length. ClassicUO UpdateItem: count when serial has 0x80000000,
-    /// one graphic-increment byte when graphic has 0x8000 (not added), direction when x has 0x8000,
+    /// one graphic-increment byte when graphic has 0x8000, direction when x has 0x8000,
     /// hue when y has 0x8000, flags when y has 0x4000. Order after y is direction, z, hue, flags.
     /// </summary>
-    public static bool WorldItem(byte[] p, int o, int len, out uint serial, out ushort graphic, out int x, out int y, out int z, out ushort count, out byte direction, out ushort hue) {
+    public static bool WorldItem(byte[] p, int o, int len, out uint serial, out ushort graphic, out byte graphicInc, out int x, out int y, out int z, out ushort count, out byte direction, out ushort hue, out byte flags) {
         serial = 0;
         graphic = 0;
+        graphicInc = 0;
         x = y = z = 0;
         count = 0;
         direction = 0;
         hue = 0;
+        flags = 0;
         if (len < 9) return false;
         var i = o + 3;
         var end = o + len;
@@ -633,7 +712,7 @@ public static class UOGamePackets {
         if ((graphic & 0x8000) != 0) {
             graphic = (ushort)(graphic & 0x7FFF);
             if (i >= end) return false;
-            i++;
+            graphicInc = p[i++];
         }
         if (count > 0) {
             if (i + 2 > end) return false;
@@ -651,14 +730,14 @@ public static class UOGamePackets {
         if (i + 2 > end) return false;
         var yu = ReadU16(p, i);
         i += 2;
-        var flags = false;
+        var flagsBit = false;
         if ((yu & 0x8000) != 0) {
             yu = (ushort)(yu & 0x7FFF);
             hue = 1;
         }
         if ((yu & 0x4000) != 0) {
             yu = (ushort)(yu & 0x3FFF);
-            flags = true;
+            flagsBit = true;
         }
         x = xu;
         y = yu;
@@ -673,7 +752,10 @@ public static class UOGamePackets {
             hue = ReadU16(p, i);
             i += 2;
         }
-        if (flags && i >= end) return false;
+        if (flagsBit) {
+            if (i >= end) return false;
+            flags = p[i++];
+        }
         return true;
     }
 
@@ -694,7 +776,9 @@ public static class UOGamePackets {
         type = p[o + 3];
         serial = ReadU32(p, o + 4);
         graphic = ReadU16(p, o + 8);
-        if (type != 1) graphic = (ushort)(graphic + p[o + 10]);
+        // ClassicUO UpdateGameObject adds the increment for a mobile, and for an item unless the graphic is 0x2006.
+        if (serial > 0 && serial < 0x40000000 && type != 3) graphic = (ushort)(graphic + p[o + 10]);
+        else if (graphic != 0x2006) graphic = (ushort)(graphic + p[o + 10]);
         amount = ReadU16(p, o + 11);
         x = ReadU16(p, o + 15);
         y = ReadU16(p, o + 17);
@@ -802,8 +886,8 @@ public static class UOGamePackets {
         0x18, 0x1E, 0x72, 0x0F, 0x59, 0xAD, 0xF5, 0x00,
     };
 
-    /// <summary>0xAD. Type 0, hue 0x02B2, font 3, language ENU. Text is UTF-16BE and null terminated.</summary>
-    public static byte[] UnicodeSay(string text) {
+    /// <summary>0xAD. Type 0, font 3, language ENU. Hue defaults to 0x02B2. Text is UTF-16BE and null terminated.</summary>
+    public static byte[] UnicodeSay(string text, ushort hue = 0x02B2) {
         if (text == null) text = "";
         if (text.Length > 100) text = text.Substring(0, 100);
         var len = 12 + (text.Length + 1) * 2;
@@ -811,8 +895,8 @@ public static class UOGamePackets {
         p[0] = 0xAD;
         p[1] = (byte)(len >> 8);
         p[2] = (byte)len;
-        p[4] = 0x02;
-        p[5] = 0xB2;
+        p[4] = (byte)(hue >> 8);
+        p[5] = (byte)hue;
         p[7] = 3;
         p[8] = (byte)'E';
         p[9] = (byte)'N';
@@ -828,7 +912,8 @@ public static class UOGamePackets {
     /// <summary>0x11. Hits always. Str, dex, int, stamina, and mana when the flag byte is nonzero.</summary>
     public static bool Status(byte[] p, int o, int len, out UOStatusState status) {
         status = default;
-        if (len < 43 || o + 43 > p.Length) return false;
+        // ClassicUO CharacterStatus reads name and hits on a 41-byte item status. The mobile bytes start at 43.
+        if (len < 41 || o + 41 > p.Length) return false;
         var i = o + 3;
         var serial = ReadU32(p, i);
         i += 4;
@@ -838,12 +923,18 @@ public static class UOGamePackets {
         i += 2;
         var hitsMax = ReadU16(p, i);
         i += 2;
-        i++;
-        var type = p[i++];
+        var renamable = false;
+        byte type = 0;
+        if (serial > 0 && serial < 0x40000000) {
+            if (len < 43 || o + 43 > p.Length) return false;
+            renamable = p[i++] != 0;
+            type = p[i++];
+        }
         ushort str = 0, dex = 0, intel = 0, stam = 0, stamMax = 0, mana = 0, manaMax = 0;
         var has = false;
+        var female = false;
         if (type > 0 && i + 15 <= o + len) {
-            i++;
+            female = p[i++] != 0;
             str = ReadU16(p, i); i += 2;
             dex = ReadU16(p, i); i += 2;
             intel = ReadU16(p, i); i += 2;
@@ -853,18 +944,103 @@ public static class UOGamePackets {
             manaMax = ReadU16(p, i);
             has = true;
         }
-        status = new UOStatusState(serial, name, hits, hitsMax, stam, stamMax, mana, manaMax, str, dex, intel, has);
+        status = new UOStatusState(serial, name, hits, hitsMax, stam, stamMax, mana, manaMax, str, dex, intel, has, renamable, female);
         return true;
     }
 
-    /// <summary>0xA1 hits, 0xA2 mana, 0xA3 stamina. Nine bytes: serial, current, max.</summary>
+    /// <summary>0x11. ClassicUO CharacterStatus: type >= 5 skips gold, physical resistance, weight, and WeightMax, then reads race. Race 0 is stored as 1. A short packet leaves the previous race.</summary>
+    public static bool StatusRace(byte[] p, int o, int len, out byte race) {
+        race = 0;
+        if (len < 43 || o + 43 > p.Length) return false;
+        var type = p[o + 42];
+        if (type < 5) return false;
+        if (len < 69 || o + 69 > p.Length) return false;
+        race = p[o + 68];
+        if (race == 0) race = 1;
+        return true;
+    }
+
+    /// <summary>0x11. ClassicUO CharacterStatus player block: female, gold, physical resistance, weight, then WeightMax or the strength formula, then the type 3, 4, and 6 rows. A type 6 short read stores 0.</summary>
+    public static bool StatusPlayer(byte[] p, int o, int len, ClientVersion version, out UOPlayerStats stats) {
+        stats = default;
+        if (len < 66 || o + 66 > p.Length) return false;
+        var type = p[o + 42];
+        if (type == 0) return false;
+        var end = o + len;
+        var female = p[o + 43] != 0;
+        var str = ReadU16(p, o + 44);
+        var gold = ReadU32(p, o + 58);
+        var physical = (short)ReadU16(p, o + 62);
+        var weight = ReadU16(p, o + 64);
+        var i = o + 66;
+        ushort weightMax;
+        if (type >= 5) {
+            if (i + 3 > end) return false;
+            weightMax = ReadU16(p, i);
+            i += 3;
+        }
+        else weightMax = version >= ClientVersion.CV_500A ? (ushort)(7 * (str >> 1) + 40) : (ushort)(str * 4 + 25);
+        short statsCap = 0;
+        byte followers = 0, followersMax = 0;
+        if (type >= 3) {
+            if (i + 4 > end) return false;
+            statsCap = (short)ReadU16(p, i);
+            i += 2;
+            followers = p[i++];
+            followersMax = p[i++];
+        }
+        short fire = 0, cold = 0, poison = 0, energy = 0, damageMin = 0, damageMax = 0;
+        ushort luck = 0;
+        uint tithing = 0;
+        if (type >= 4) {
+            if (i + 16 > end) return false;
+            fire = (short)ReadU16(p, i); i += 2;
+            cold = (short)ReadU16(p, i); i += 2;
+            poison = (short)ReadU16(p, i); i += 2;
+            energy = (short)ReadU16(p, i); i += 2;
+            luck = ReadU16(p, i); i += 2;
+            damageMin = (short)ReadU16(p, i); i += 2;
+            damageMax = (short)ReadU16(p, i); i += 2;
+            tithing = ReadU32(p, i); i += 4;
+        }
+        short Next() {
+            if (i + 2 > end) return 0;
+            var value = (short)ReadU16(p, i);
+            i += 2;
+            return value;
+        }
+        short maxPhys = 0, maxFire = 0, maxCold = 0, maxPoison = 0, maxEnergy = 0;
+        short defense = 0, maxDefense = 0, hitChance = 0, swing = 0, damageInc = 0;
+        short lowerReagent = 0, spellDamage = 0, fasterRecovery = 0, fasterCast = 0, lowerMana = 0;
+        if (type >= 6) {
+            maxPhys = Next();
+            maxFire = Next();
+            maxCold = Next();
+            maxPoison = Next();
+            maxEnergy = Next();
+            defense = Next();
+            maxDefense = Next();
+            hitChance = Next();
+            swing = Next();
+            damageInc = Next();
+            lowerReagent = Next();
+            spellDamage = Next();
+            fasterRecovery = Next();
+            fasterCast = Next();
+            lowerMana = Next();
+        }
+        stats = new UOPlayerStats(female, gold, physical, weight, weightMax, statsCap, followers, followersMax, fire, cold, poison, energy, luck, damageMin, damageMax, tithing, maxPhys, maxFire, maxCold, maxPoison, maxEnergy, defense, maxDefense, hitChance, swing, damageInc, lowerReagent, spellDamage, fasterRecovery, fasterCast, lowerMana);
+        return true;
+    }
+
+    /// <summary>0xA1 hits, 0xA2 mana, 0xA3 stamina. Nine bytes: serial, max, current.</summary>
     public static bool Vital(byte[] p, int o, int len, out uint serial, out ushort cur, out ushort max) {
         serial = 0;
         cur = max = 0;
         if (len < 9 || o + 9 > p.Length) return false;
         serial = ReadU32(p, o + 1);
-        cur = ReadU16(p, o + 5);
-        max = ReadU16(p, o + 7);
+        max = ReadU16(p, o + 5);
+        cur = ReadU16(p, o + 7);
         return true;
     }
 
@@ -1137,7 +1313,7 @@ public static class UOGamePackets {
         }
         else args = ReadUtf16Le(p, o + 48, o + len);
         var text = LookupCliloc(cliloc);
-        if (string.IsNullOrEmpty(text)) text = "#" + cliloc;
+        if (string.IsNullOrEmpty(text)) text = string.Format("MegaCliloc: missing {0} [~1_val~] [~2_val~]", cliloc);
         if (text.IndexOf('~') >= 0) text = ApplyArgs(text, args);
         else if (!string.IsNullOrEmpty(args) && text[0] == '#')
             text = text + " " + args.Replace('\t', ' ').Trim();
@@ -1179,6 +1355,7 @@ public static class UOGamePackets {
 
     /// <summary>0x12 command 0x24. The body is the index, a space, 0, and a null. The length includes that null.</summary>
     public static byte[] UseSkill(int index) {
+        // ClassicUO Send_UseSkill writes the ASCII index, a space, 0, and a null.
         var body = Encoding.ASCII.GetBytes(index.ToString() + " 0");
         var p = new byte[5 + body.Length];
         p[0] = 0x12;
@@ -1202,6 +1379,7 @@ public static class UOGamePackets {
             WriteU16(p, 7, (ushort)index);
             return p;
         }
+        // ClassicUO Send_CastSpell writes the ASCII index and a null on clients before 6.0.14.2.
         var body = Encoding.ASCII.GetBytes(index.ToString());
         var old = new byte[5 + body.Length];
         old[0] = 0x12;
@@ -1245,7 +1423,7 @@ public static class UOGamePackets {
         return p;
     }
 
-    /// <summary>Two-byte 0x73. The index is the client's, and the reply is not echoed.</summary>
+    /// <summary>Two-byte 0x73. ClassicUO PingReceived reads the echoed index.</summary>
     public static byte[] Ping(byte index) {
         var p = new byte[2];
         p[0] = 0x73;
@@ -1313,6 +1491,9 @@ public static class UOGamePackets {
     /// <summary>Nineteen-byte 0x6C. Kind 1 is the ground. The entity is 0.</summary>
     public static byte[] TargetGround(uint cursorId, byte cursorType, int x, int y, int z)
         => Target(1, cursorId, cursorType, 0, x, y, z, 0);
+
+    /// <summary>Nineteen-byte 0x6C. Kind 1 is a static or a multi. The entity is 0.</summary>
+    public static byte[] TargetStatic(uint cursorId, byte cursorType, ushort graphic, int x, int y, int z) => Target(1, cursorId, cursorType, 0, x, y, z, graphic);
 
     /// <summary>Nineteen-byte 0x6C cancel. The first byte is the cursor kind the server sent.</summary>
     public static byte[] TargetCancel(byte kind, uint cursorId, byte cursorType) {
@@ -1440,7 +1621,6 @@ public static class UOGamePackets {
     /// <summary>0xAC. The character count includes the null, and the ASCII field is that long.</summary>
     public static byte[] TextEntryReply(uint serial, byte parent, byte button, string text, bool ok) {
         if (text == null) text = "";
-        if (text.Length > 239) text = text.Substring(0, 239);
         var bytes = Encoding.ASCII.GetBytes(text);
         var p = new byte[13 + bytes.Length];
         p[0] = 0xAC;
@@ -1456,7 +1636,7 @@ public static class UOGamePackets {
         return p;
     }
 
-    /// <summary>0xAB. Max length is capped at 255 for the text box.</summary>
+    /// <summary>0xAB. ClassicUO reads cancel, variant, and the raw max length.</summary>
     public static bool TextEntry(byte[] p, int o, int len, out UOTextEntry entry) {
         entry = null;
         if (len < 15 || o + len > p.Length) return false;
@@ -1474,15 +1654,14 @@ public static class UOGamePackets {
         i += textLen;
         if (i + 8 > end) return false;
         var cancel = p[i++] != 0;
-        i++;
+        var variant = p[i++];
         var max = ReadU32(p, i);
         i += 4;
         var descLen = ReadU16(p, i);
         i += 2;
         if (i + descLen > end) descLen = (ushort)(end > i ? end - i : 0);
         var desc = ReadAscii(p, i, descLen);
-        var cap = max == 0 || max > 255 ? 255 : (int)max;
-        entry = new UOTextEntry(serial, parent, button, text, desc, cancel, cap);
+        entry = new UOTextEntry(serial, parent, button, text, desc, cancel, variant, (int)max);
         return true;
     }
 
@@ -1806,10 +1985,10 @@ public static class UOGamePackets {
         return p;
     }
 
-    /// <summary>cliloc.enu. A missing id is #id. Tilde arguments use the same replacement as 0xC1.</summary>
+    /// <summary>cliloc.enu. A missing id is ClassicUO MegaCliloc: missing {id} [~1_val~] [~2_val~]. Tilde arguments use the same replacement as 0xC1.</summary>
     public static string ClilocText(int id, string args = null) {
         var text = LookupCliloc(id);
-        if (string.IsNullOrEmpty(text)) text = "#" + id;
+        if (string.IsNullOrEmpty(text)) text = string.Format("MegaCliloc: missing {0} [~1_val~] [~2_val~]", id);
         if (!string.IsNullOrEmpty(args) && text.IndexOf('~') >= 0) text = ApplyArgs(text, args);
         return text;
     }
@@ -2109,7 +2288,27 @@ public static class UOGamePackets {
         return true;
     }
 
-    /// <summary>28 bytes through explode. Hue is the next dword, except 0x23 and 0x70. A shorter frame fails closed.</summary>
+    /// <summary>0x23. Twenty-six bytes. Graphic then the increment byte, hue, count, source, dest. ClassicUO DragAnimation.</summary>
+    public static bool DragAnimation(byte[] p, int o, int len, out ushort graphic, out ushort hue, out uint source, out ushort srcX, out ushort srcY, out sbyte srcZ, out uint dest, out ushort destX, out ushort destY, out sbyte destZ) {
+        graphic = hue = srcX = srcY = destX = destY = 0;
+        source = dest = 0;
+        srcZ = destZ = 0;
+        if (len < 26 || o + 26 > p.Length) return false;
+        graphic = (ushort)(ReadU16(p, o + 1) + p[o + 3]);
+        hue = ReadU16(p, o + 4);
+        _ = ReadU16(p, o + 6);
+        source = ReadU32(p, o + 8);
+        srcX = ReadU16(p, o + 12);
+        srcY = ReadU16(p, o + 14);
+        srcZ = (sbyte)p[o + 16];
+        dest = ReadU32(p, o + 17);
+        destX = ReadU16(p, o + 21);
+        destY = ReadU16(p, o + 23);
+        destZ = (sbyte)p[o + 25];
+        return true;
+    }
+
+    /// <summary>28 bytes through explode. Hue is the next dword, except 0x70. A shorter frame fails closed.</summary>
     public static bool GraphicEffect(byte[] p, int o, int len, out byte type, out uint source, out uint target, out ushort graphic, out ushort hue, out ushort srcX, out ushort srcY, out sbyte srcZ, out ushort targetX, out ushort targetY, out sbyte targetZ, out byte speed, out byte duration, out bool fixedDirection, out bool explode) {
         type = speed = duration = 0;
         source = target = 0;
@@ -2132,7 +2331,7 @@ public static class UOGamePackets {
         _ = ReadU16(p, o + 24);
         fixedDirection = p[o + 26] != 0;
         explode = p[o + 27] != 0;
-        if (p[o] != 0x23 && p[o] != 0x70 && len >= 32 && o + 32 <= p.Length)
+        if (p[o] != 0x70 && len >= 32 && o + 32 <= p.Length)
             hue = (ushort)ReadU32(p, o + 28);
         return true;
     }

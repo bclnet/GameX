@@ -26,6 +26,8 @@ public sealed class Pathfinder {
     readonly HashSet<(int x, int y, int z)> _closed = new HashSet<(int, int, int)>();
     readonly List<Step> _steps = new List<Step>();
     readonly List<(ushort graphic, sbyte z)> _statics = new List<(ushort, sbyte)>(8);
+    readonly List<(ushort graphic, sbyte z, bool drop)> _pieces = new List<(ushort, sbyte, bool)>(8);
+    readonly List<UOEquipState> _equip = new List<UOEquipState>();
     Binary_TileData.ItemData[] _items;
     Binary_TileData.LandData[] _land;
     bool _flagsMiss;
@@ -49,12 +51,20 @@ public sealed class Pathfinder {
     /// Path from the player tile to x,y. A blocked goal stops on a neighbor.
     /// False when the player is already close enough, or no route exists.
     /// </summary>
-    public bool Build(int x, int y, int z) {
+    public bool Build(int x, int y, int z) => Build(x, y, z, 0);
+
+    /// <summary>
+    /// Path from the player tile to x,y, stopping within distance tiles.
+    /// Distance 0 on a blocked goal becomes 1, matching ClassicUO WalkTo.
+    /// False when the player is already close enough, or no route exists.
+    /// </summary>
+    public bool Build(int x, int y, int z, int distance) {
         Stop();
+        if ((UOLoginNet.MobileFlags(UOLoginNet.PlayerSerial) & 0x01) != 0) return false;
         var px = UOLoginNet.PlayerX;
         var py = UOLoginNet.PlayerY;
         var pz = UOLoginNet.PlayerZ;
-        var distance = CanStand(x, y, z, out _) ? 0 : 1;
+        if (distance == 0 && !CanStand(x, y, z, out _)) distance = 1;
         if (Cheb(px, py, x, y) <= distance) return false;
         _run = Cheb(px, py, x, y) > RunDistance;
         if (!Search(px, py, pz, x, y, distance)) return false;
@@ -165,34 +175,105 @@ public sealed class Pathfinder {
 
     bool CanStand(int x, int y, int fromZ, out int z) {
         z = fromZ;
+        if (_world != null && _world.CustomHouseManager != null) {
+            var house = _world.CustomHouseManager;
+            if (x < house.StartPos.X || x >= house.StartPos.X + house.EndPos.X || y < house.StartPos.Y || y >= house.StartPos.Y + house.EndPos.Y) return false;
+        }
         var assets = UltimaOnline.Current?.Assets;
         if (assets == null) return false;
-        if (!MapPatches.TryLand(x, y, out ushort tile, out _) && !assets.TryLandTile(x, y, out tile, out _)) return false;
+        if (!MapPatches.TryLand(x, y, out ushort tile, out sbyte landZ) && !assets.TryLandTile(x, y, out tile, out landZ)) return false;
+        // ClassicUO Land.Graphic is the season graphic. Chunk.Load never adds static Color 0 or 0xFFFF.
+        tile = SeasonManager.GetLandSeasonGraphic(SeasonManager.Season, tile);
         var step = UOLoginNet.StepHeight;
         if (step != null) z = step(x, y, fromZ);
         LoadFlags(assets);
+        var body = UOLoginNet.PlayerBody;
+        var isGM = body == 0x03DB;
+        var deadOrGm = body == 0x0192 || body == 0x0193 || (body >= 0x025F && body <= 0x0260) || body == 0x2B6 || body == 0x02B7 || UOLoginNet.IsDead(UOLoginNet.PlayerSerial) || isGM;
+        var onSeaHorse = !deadOrGm && OnSeaHorse();
+        var landAdded = !(_world != null && _world.CustomHouseManager != null && landZ < UOLoginNet.PlayerZ) && (tile < 0x01AE && tile != 2 || tile > 0x01B5 && tile != 0x01DB);
         var floor = false;
         _statics.Clear();
-        if (!MapPatches.CopyStatics(x, y, _statics)) assets.CopyStatics(x, y, _statics);
-        HouseManager.CopyPieces(x, y, _statics);
+        if (!MapPatches.CopyPathStatics(x, y, _statics)) assets.CopyStatics(x, y, _statics);
         for (var i = 0; i < _statics.Count; i++) {
             var (graphic, sz) = _statics[i];
+            if (graphic == 0 || graphic == 0xFFFF) continue;
+            if (_world != null && _world.CustomHouseManager != null && sz < UOLoginNet.PlayerZ) continue;
+            graphic = SeasonManager.GetSeasonGraphic(SeasonManager.Season, graphic);
             if (!TryItem(graphic, out var data)) continue;
+            if (onSeaHorse) {
+                if (!data.IsWet) continue;
+                if (sz + data.Height == z) floor = true;
+                continue;
+            }
             if (OnFloor(data, sz, z)) floor = true;
-            if (Blocks(data, sz, z)) return false;
+            var dropFlags = false;
+            if (deadOrGm) {
+                if (graphic <= 0x0846) {
+                    if (!(graphic != 0x0846 && graphic != 0x0692 && (graphic <= 0x06F4 || graphic > 0x06F6))) dropFlags = true;
+                } else if (graphic == 0x0873) dropFlags = true;
+            }
+            if (!dropFlags && Blocks(data, sz, z)) return false;
+        }
+        _pieces.Clear();
+        HouseManager.CopyWalkPieces(x, y, _pieces);
+        for (var i = 0; i < _pieces.Count; i++) {
+            var (graphic, sz, drop) = _pieces[i];
+            if (graphic == 0 || graphic == 0xFFFF) continue;
+            if (_world != null && _world.CustomHouseManager != null && sz < UOLoginNet.PlayerZ) continue;
+            graphic = SeasonManager.GetSeasonGraphic(SeasonManager.Season, graphic);
+            if (!TryItem(graphic, out var data)) continue;
+            if (onSeaHorse) {
+                if (!data.IsWet) continue;
+                if (sz + data.Height == z) floor = true;
+                continue;
+            }
+            if (OnFloor(data, sz, z)) floor = true;
+            var dropFlags = drop;
+            if (deadOrGm) {
+                if (graphic <= 0x0846) {
+                    if (!(graphic != 0x0846 && graphic != 0x0692 && (graphic <= 0x06F4 || graphic > 0x06F6))) dropFlags = true;
+                } else if (graphic == 0x0873) dropFlags = true;
+            }
+            if (!dropFlags && Blocks(data, sz, z)) return false;
         }
         if (_world != null) {
             foreach (var entry in _world.Items) {
-                if (entry.Value is not Item it || it.X != x || it.Y != y) continue;
-                if (!TryItem((ushort)(it.Graphic & 0x7FFF), out var data)) continue;
+                if (entry.Value is not Item it || !it.OnGround || it.X != x || it.Y != y) continue;
+                if (_world.CustomHouseManager != null && it.Z < UOLoginNet.PlayerZ) continue;
+                var graphicHelper = (ushort)(it.Graphic & 0x7FFF);
+                if (!TryItem(graphicHelper, out var data)) continue;
+                if (onSeaHorse) {
+                    if (!data.IsWet) continue;
+                    if (it.Z + data.Height == z) floor = true;
+                    continue;
+                }
                 if (OnFloor(data, it.Z, z)) floor = true;
-                if (Blocks(data, it.Z, z)) return false;
+                var dropFlags = false;
+                if (it.Graphic < 0x4000 && !UOLoginNet.IsMulti(it.Serial)) {
+                    var isLocked = (UOLoginNet.ItemFlags(it.Serial) & 0x20) == 0 && data.Weight > 90;
+                    if (deadOrGm && (data.IsDoor || data.Weight <= 0x5A || isGM && !isLocked)) dropFlags = true;
+                    else if (UOSettings.GetBool("SmoothDoors", false) && data.IsDoor) dropFlags = true;
+                    else dropFlags = graphicHelper >= 0x3946 && graphicHelper <= 0x3964 || graphicHelper == 0x0082;
+                }
+                if (deadOrGm) {
+                    if (graphicHelper <= 0x0846) {
+                        if (!(graphicHelper != 0x0846 && graphicHelper != 0x0692 && (graphicHelper <= 0x06F4 || graphicHelper > 0x06F6))) dropFlags = true;
+                    } else if (graphicHelper == 0x0873) dropFlags = true;
+                }
+                if (!dropFlags && Blocks(data, it.Z, z)) return false;
             }
-            if (LandImpassable(tile) && !floor) return false;
-            var self = UOLoginNet.PlayerSerial;
-            foreach (var entry in _world.Mobiles) {
-                if (entry.Value is not Mobile m || m.Serial == self || m.X != x || m.Y != y) continue;
-                if (Hits(m.Z, Body, z)) return false;
+            if (!floor && !(landAdded && !LandImpassable(tile, onSeaHorse))) return false;
+            var stamBelowMax = UOLoginNet.TryStatus(UOLoginNet.PlayerSerial, out var stam) && stam.Stam < stam.StamMax;
+            var ignoreGameCharacters = deadOrGm || (UOLoginNet.MobileFlags(UOLoginNet.PlayerSerial) & 0x10) != 0 || !(stamBelowMax && UOLoginNet.MapIndex == 0);
+            if (!ignoreGameCharacters) {
+                var self = UOLoginNet.PlayerSerial;
+                foreach (var entry in _world.Mobiles) {
+                    if (entry.Value is not Mobile m || m.Serial == self || m.X != x || m.Y != y) continue;
+                    if (_world.CustomHouseManager != null && m.Z < UOLoginNet.PlayerZ) continue;
+                    if (MobileDead(m) || (UOLoginNet.MobileFlags(m.Serial) & 0x10) != 0) continue;
+                    if (Hits(m.Z, Body, z)) return false;
+                }
             }
         }
         return true;
@@ -232,7 +313,23 @@ public sealed class Pathfinder {
         return false;
     }
 
-    bool LandImpassable(ushort tile) => _land != null && tile < _land.Length && _land[tile].IsImpassible;
+    bool OnSeaHorse() {
+        UOLoginNet.CopyEquip(UOLoginNet.PlayerSerial, _equip);
+        for (var i = 0; i < _equip.Count; i++)
+            if (_equip[i].Layer == 0x19 && _equip[i].Graphic == 0x3EB3) return true;
+        return false;
+    }
+
+    static bool MobileDead(Mobile m) {
+        var body = m.Body;
+        return body == 0x0192 || body == 0x0193 || (body >= 0x025F && body <= 0x0260) || body == 0x2B6 || body == 0x02B7 || UOLoginNet.IsDead(m.Serial);
+    }
+
+    bool LandImpassable(ushort tile, bool onSeaHorse) {
+        if (_land == null || tile >= _land.Length) return false;
+        if (onSeaHorse) return !_land[tile].IsWet;
+        return _land[tile].IsImpassible;
+    }
 
     void HeapPush(int index) {
         _heap.Add(index);

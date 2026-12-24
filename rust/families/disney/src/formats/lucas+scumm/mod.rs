@@ -1,1 +1,2 @@
 // Scumm
+pub mod binary;

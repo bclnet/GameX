@@ -63,8 +63,21 @@ impl App {
         gamex_crystal::crystal::register();
         gamex_frictional::frictional::register();
         gamex_ea::criterion::register();
+        gamex_ea::bullfrog::bullfrog::register();
+        gamex_ea::origin::origin::register();
         gamex_zenimax::id::register();
+        gamex_zenimax::bethesda::register();
         gamex_cig_explorer::register();
+        gamex_cyanide::cyanide::register();
+        gamex_io::io::register();
+        gamex_creativeassembly::creativeassembly::register();
+        gamex_x4a::x4_a::register();
+        gamex_frontier::frontier::register();
+        gamex_valve::valve::register();
+        gamex_goldenarc::cryptic::register();
+        gamex_iw::iw::register();
+        gamex_lucas::lucas::register();
+        gamex_capcom::capcom::register();
         if let Err(e) = loadFamilies(option().family.map(|s| vec![s.to_string()]), true) { return Self::runError(e.to_string()); }
         let shell = AppShell::new();
         let args = Self::args.map(|s| s.iter().map(|s| s.to_string()).collect()).unwrap_or(e);

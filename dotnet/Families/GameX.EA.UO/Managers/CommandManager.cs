@@ -50,7 +50,7 @@ public sealed class CommandManager {
         if (entity != null) {
             if (GraphicOf(entity, out var graphic, out var hue, out var serial, out var x, out var y, out var z)) {
                 _world.TargetManager.Target(serial, graphic, x, y, (sbyte)z);
-                Trace.WriteLine(string.Format("Item ID: {0}\nHue: {1}", graphic, hue));
+                _world.MessageManager.HandleMessage(null, string.Format("Item ID: {0}\nHue: {1}", graphic, hue), "System", 946, MessageType.Regular, 3, 1, true);
             }
             Mouse.LastLeftButtonClickTime = 0;
         }
@@ -65,7 +65,7 @@ public sealed class CommandManager {
 
     void Datetime(string[] s) {
         if (UOLoginNet.PlayerSerial == 0) return;
-        Trace.WriteLine(string.Format("Current DateTime.Now is {0}", DateTime.Now));
+        _world.MessageManager.HandleMessage(null, string.Format("Current DateTime.Now is {0}", DateTime.Now), "System", 946, MessageType.Regular, 3, 1, true);
     }
 
     void Hue(string[] s) {

@@ -1,1 +1,2 @@
 // Jedi
+pub mod binary;

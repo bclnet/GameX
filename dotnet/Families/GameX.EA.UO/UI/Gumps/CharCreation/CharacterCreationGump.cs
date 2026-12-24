@@ -48,7 +48,9 @@ public class CharacterCreationGump : Gump {
             case Buttons.Next:
                 var name = _name.Text;
                 if (string.IsNullOrWhiteSpace(name)) break;
-                UOLoginNet.CreateCharacter(name, _female.IsChecked, _scene.Characters?.Length ?? 0);
+                // ClassicUO CreateCharacter saves the last name, then sends the first empty slot.
+                LastCharacterManager.Save(LoginScene.Account, _scene.ServerName, name);
+                UOLoginNet.CreateCharacter(name, _female.IsChecked, _scene.CreateSlot());
                 _scene.CurrentLoginStep = LoginSteps.CharacterCreationDone;
                 break;
         }

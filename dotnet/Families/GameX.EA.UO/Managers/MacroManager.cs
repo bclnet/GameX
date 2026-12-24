@@ -64,14 +64,10 @@ public sealed class MacroManager : LinkedObject {
     long _nextTimer;
     uint _lastObject;
     uint _selected;
-    int _lastSkill = 1;
-    int _lastSpell = 1;
-    byte _primary = 11;
-    byte _secondary = 5;
     byte _range;
     bool _rangeSet;
 
-    // Missing keys keep the defaults this file already used. UseNewTargetSystem is false here.
+    // Missing keys keep the defaults this file already used. UseNewTargetSystem defaults to true, matching ClassicUO Profile.
     public bool CircleOfTransparency {
         get => UOSettings.GetBool("UseCircleOfTransparency", false);
         private set => UOSettings.Set("UseCircleOfTransparency", value);
@@ -85,7 +81,7 @@ public sealed class MacroManager : LinkedObject {
         private set => UOSettings.Set("NoColorObjectsOutOfRange", value);
     }
     public bool UseNewTargetSystem {
-        get => UOSettings.GetBool("UseNewTargetSystem", false);
+        get => UOSettings.GetBool("UseNewTargetSystem", true);
         private set => UOSettings.Set("UseNewTargetSystem", value);
     }
     public bool DrawRoofs {
@@ -114,27 +110,36 @@ public sealed class MacroManager : LinkedObject {
     public bool WaitingBandageTarget { get; set; }
 
     public void Load() {
-        Clear();
         string text = UOSettings.Get("macros", "");
-        if (!string.IsNullOrEmpty(text)) {
-            try {
-                XmlDocument doc = new XmlDocument();
-                doc.LoadXml(text);
-                XmlElement root = doc["macros"];
-                if (root != null) {
-                    foreach (XmlElement xml in root.GetElementsByTagName("macro")) {
-                        Macro macro = new Macro(xml.GetAttribute("name"));
-                        macro.Load(xml);
-                        PushToBack(macro);
-                    }
-                    return;
-                }
-            }
-            catch (Exception) {
-                Clear();
+        if (string.IsNullOrEmpty(text)) {
+            // ClassicUO missing macros.xml: CreateDefaultMacros then Save.
+            Clear();
+            CreateDefaultMacros();
+            Save();
+            return;
+        }
+        XmlDocument doc = new XmlDocument();
+        try {
+            doc.LoadXml(text);
+        }
+        catch (Exception) {
+            // ClassicUO bad macros.xml returns and does not create defaults.
+            return;
+        }
+        Clear();
+        XmlElement root = doc["macros"];
+        if (root != null) {
+            foreach (XmlElement xml in root.GetElementsByTagName("macro")) {
+                Macro macro = new Macro(xml.GetAttribute("name"));
+                macro.Load(xml);
+                PushToBack(macro);
             }
         }
-        CreateDefaultMacros();
+    }
+
+    public new void Clear() {
+        base.Clear();
+        _lastObject = 0;
     }
 
     public void Save() {
@@ -234,6 +239,11 @@ public sealed class MacroManager : LinkedObject {
     public void SetMacroToExecute(MacroObject macro) { _lastMacro = macro; }
 
     public void Update() {
+        // 0xBF 0x21. The open book takes this in its own Update. A closed book leaves it for here.
+        if (UIManager.GetGump<CombatBookGump>() == null) {
+            CombatBookGump.RefreshStored();
+            if (UOLoginNet.TakeClearAbilities()) CombatBookGump.ClearActive();
+        }
         while (_lastMacro != null) {
             switch (Process()) {
                 case 2:
@@ -263,6 +273,7 @@ public sealed class MacroManager : LinkedObject {
             case MacroType.Emote:
             case MacroType.Whisper:
             case MacroType.Yell:
+            case MacroType.RazorMacro:
                 string text = ((MacroObjectString)macro).Text;
                 if (!string.IsNullOrEmpty(text)) {
                     byte type = Regular;
@@ -280,13 +291,12 @@ public sealed class MacroManager : LinkedObject {
                         case MacroType.Yell:
                             type = Yell;
                             break;
+                        case MacroType.RazorMacro:
+                            text = ">macro " + text;
+                            break;
                     }
                     Say(text, hue, type);
                 }
-                break;
-
-            case MacroType.RazorMacro:
-                // plugin is not ported
                 break;
 
             case MacroType.Walk:
@@ -295,11 +305,13 @@ public sealed class MacroManager : LinkedObject {
                     dt = (byte)((int)macro.SubCode - 2);
                     if (dt > 7) dt = 0;
                 }
-                // Pathfinder.Active is on LoginScene. The walk sequence lives on UOLoginNet.
-                UOLoginNet.Walk(dt);
+                // ClassicUO Walk skips while Pathfinder.AutoWalking.
+                if (_world.Pathfinder == null || !_world.Pathfinder.Active)
+                    UOLoginNet.Walk(dt);
                 break;
 
             case MacroType.WarPeace:
+                GameController.RequestWarMode(!UOLoginNet.InWarMode);
                 UOLoginNet.Send(OutgoingPackets.Send_ChangeWarMode(!UOLoginNet.InWarMode));
                 break;
 
@@ -323,15 +335,14 @@ public sealed class MacroManager : LinkedObject {
                 if (skill >= 0 && skill < 24) {
                     skill = _skillTable[skill];
                     if (skill != 0xFF) {
-                        _lastSkill = skill;
-                        UOLoginNet.Send(OutgoingPackets.Send_UseSkill(skill));
+                        UOLoginNet.UseSkill(skill);
                     }
                 }
                 break;
             }
 
             case MacroType.LastSkill:
-                UOLoginNet.Send(OutgoingPackets.Send_UseSkill(_lastSkill));
+                UOLoginNet.UseSkill(UOLoginNet.LastSkill);
                 break;
 
             case MacroType.CastSpell: {
@@ -350,15 +361,14 @@ public sealed class MacroManager : LinkedObject {
                             spell += 100;
                             if (spellType == 6) spell -= 23;
                         }
-                        _lastSpell = spell;
-                        UOLoginNet.Send(OutgoingPackets.Send_CastSpell(Version, spell));
+                        UOLoginNet.CastSpell(spell);
                     }
                 }
                 break;
             }
 
             case MacroType.LastSpell:
-                UOLoginNet.Send(OutgoingPackets.Send_CastSpell(Version, _lastSpell));
+                UOLoginNet.CastSpell(UOLoginNet.LastSpell);
                 break;
 
             case MacroType.Bow:
@@ -369,7 +379,11 @@ public sealed class MacroManager : LinkedObject {
             }
 
             case MacroType.QuitGame:
-                UOLoginNet.RequestQuit();
+                // ClassicUO RequestQuitGame always adds the quit question.
+                UIManager.Add(new QuestionGump(_world, "Quit\nUltima Online?", yes => {
+                    if (!yes) return;
+                    UOLoginNet.RequestQuit();
+                }));
                 break;
 
             case MacroType.AllNames:
@@ -388,8 +402,25 @@ public sealed class MacroManager : LinkedObject {
             }
 
             case MacroType.LastTarget:
-                if (UOLoginNet.HasTarget) {
-                    if (_last.IsEntity) UOLoginNet.TargetSerial(_last.Serial);
+                if (_world.TargetManager.IsTargeting) {
+                    LastTargetInfo last = _world.TargetManager.LastTargetInfo;
+                    if (_world.TargetManager.TargetingState != CursorTarget.Object && !last.IsEntity)
+                        _world.TargetManager.TargetLast();
+                    else if (last.IsEntity) {
+                        // ClassicUO Target(serial) uses World.Get, which finds a contained item and worn equipment.
+                        if (UOLoginNet.TryTargetEntity(last.Serial, out var graphic, out var x, out var y, out var z))
+                            _world.TargetManager.Target(last.Serial, graphic, x, y, z);
+                    }
+                    else
+                        _world.TargetManager.Target(last.Graphic, last.X, last.Y, last.Z);
+                    WaitForTargetTimer = 0;
+                }
+                else if (UOLoginNet.HasTarget) {
+                    LastTargetInfo last = _world.TargetManager.LastTargetInfo;
+                    if (last.IsEntity) UOLoginNet.TargetSerial(last.Serial);
+                    else if (last.IsStatic) UOLoginNet.TargetStatic(last.Graphic, last.X, last.Y, last.Z);
+                    else if (last.Graphic == 0xFFFF && last.X != 0xFFFF) UOLoginNet.TargetGround(last.X, last.Y, last.Z);
+                    else if (_last.IsEntity) UOLoginNet.TargetSerial(_last.Serial);
                     else if (_last.X != 0xFFFF) UOLoginNet.TargetGround(_last.X, _last.Y, _last.Z);
                     WaitForTargetTimer = 0;
                 }
@@ -398,7 +429,11 @@ public sealed class MacroManager : LinkedObject {
                 break;
 
             case MacroType.TargetSelf:
-                if (UOLoginNet.HasTarget) {
+                if (_world.TargetManager.IsTargeting) {
+                    _world.TargetManager.Target(UOLoginNet.PlayerSerial, UOLoginNet.PlayerBody, UOLoginNet.PlayerX, UOLoginNet.PlayerY, (sbyte)UOLoginNet.PlayerZ);
+                    WaitForTargetTimer = 0;
+                }
+                else if (UOLoginNet.HasTarget) {
                     UOLoginNet.TargetSerial(UOLoginNet.PlayerSerial);
                     WaitForTargetTimer = 0;
                 }
@@ -413,18 +448,21 @@ public sealed class MacroManager : LinkedObject {
             case MacroType.WaitForTarget:
                 if (WaitForTargetTimer == 0)
                     WaitForTargetTimer = (long)Time.Ticks + WaitForTargetDelay;
-                if (UOLoginNet.HasTarget || WaitForTargetTimer < Time.Ticks) WaitForTargetTimer = 0;
+                if (UOLoginNet.HasTarget || _world.TargetManager.IsTargeting || WaitForTargetTimer < Time.Ticks) WaitForTargetTimer = 0;
                 else result = 1;
                 break;
 
             case MacroType.TargetNext: {
-                uint sel = FindNext(ScanTypeObject.Mobiles, _last.Serial, false);
-                if (SerialHelper.IsValid(sel)) _last.SetEntity(sel);
+                uint sel = FindNext(ScanTypeObject.Mobiles, _world.TargetManager.LastTargetInfo.Serial, false);
+                if (SerialHelper.IsValid(sel)) {
+                    _world.TargetManager.LastTargetInfo.SetEntity(sel);
+                    _world.TargetManager.LastAttack = sel;
+                }
                 break;
             }
 
             case MacroType.AttackLast:
-                if (_last.IsEntity) Attack(_last.Serial);
+                if (_world.TargetManager.LastTargetInfo.IsEntity) Attack(_world.TargetManager.LastTargetInfo.Serial);
                 break;
 
             case MacroType.Delay: {
@@ -448,7 +486,8 @@ public sealed class MacroManager : LinkedObject {
                 break;
 
             case MacroType.SaveDesktop:
-                // Flag sets already flush. The macro list stays in memory.
+                // ClassicUO Profile.Save ends in SkillsGroupManager.Save. gumps.xml stays out.
+                _world.SkillsGroupManager.Save();
                 break;
 
             case MacroType.EnableRangeColor:
@@ -475,7 +514,7 @@ public sealed class MacroManager : LinkedObject {
                 if (_selected != 0) {
                     if (WaitForTargetTimer == 0)
                         WaitForTargetTimer = (long)Time.Ticks + WaitForTargetDelay;
-                    if (UOLoginNet.HasTarget) {
+                    if (UOLoginNet.HasTarget || _world.TargetManager.IsTargeting) {
                         UOLoginNet.TargetSerial(_selected);
                         WaitForTargetTimer = 0;
                     }
@@ -561,8 +600,7 @@ public sealed class MacroManager : LinkedObject {
                 break;
 
             case MacroType.ToggleGargoyleFly:
-                // Race is not stored. These bodies are the gargoyle split.
-                if (Gargoyle(UOLoginNet.PlayerBody))
+                if (UOLoginNet.PlayerRace == 3)
                     UOLoginNet.Send(OutgoingPackets.Send_ToggleGargoyleFlying());
                 break;
 
@@ -674,25 +712,33 @@ public sealed class MacroManager : LinkedObject {
         switch (macro.Code) {
             case MacroType.Open:
                 switch (macro.SubCode) {
-                    case MacroSubType.Configuration:
-                        if (UIManager.GetGump<OptionsGump>() == null) UIManager.Add(new OptionsGump(_world));
+                    case MacroSubType.Configuration: {
+                        OptionsGump opt = UIManager.GetGump<OptionsGump>();
+                        if (opt == null) UIManager.Add(new OptionsGump(_world));
+                        else Bring(opt);
                         break;
+                    }
                     case MacroSubType.Paperdoll:
                         OpenPaperdoll(UOLoginNet.PlayerSerial);
                         break;
                     case MacroSubType.Status:
-                        Show(UIManager.GetGump<StatusGump>(), () => new StatusGump(_world));
+                        // ClassicUO OpenStatusBar stops war music before the already-open check.
+                        GameController.StopWarMusic();
+                        Show(StatusGumpOld.FindOpen(), () => { Gump gump = StatusGumpOld.Create(_world); gump.X = 100; gump.Y = 100; return gump; });
                         break;
                     case MacroSubType.Journal:
-                        Show(UIManager.GetGump<JournalGump>(), () => new JournalGump(_world));
+                        if (UOSettings.GetBool("UseAlternateJournal", false))
+                            UIManager.Add(new ResizableJournal(_world));
+                        else {
+                            JournalGump journal = UIManager.GetGump<JournalGump>();
+                            if (journal != null && journal.Minimized) journal.Minimized = false;
+                            Show(UIManager.GetGump<JournalGump>(), () => new JournalGump(_world));
+                        }
                         break;
                     case MacroSubType.Skills: {
-                        SkillsGump skills = UIManager.GetGump<SkillsGump>();
-                        if (skills != null) Bring(skills);
-                        else {
-                            UOLoginNet.Send(OutgoingPackets.Send_SkillsRequest(UOLoginNet.PlayerSerial));
-                            UIManager.Add(new SkillsGump(_world));
-                        }
+                        StandardSkillsGump skills = UIManager.GetGump<StandardSkillsGump>();
+                        if (skills != null && skills.Minimized) skills.Minimized = false;
+                        else UOLoginNet.RequestSkillsWindow();
                         break;
                     }
                     case MacroSubType.MageSpellbook:
@@ -706,25 +752,30 @@ public sealed class MacroManager : LinkedObject {
                         UOLoginNet.Send(OutgoingPackets.Send_OpenSpellBook(BookType(macro.SubCode)));
                         break;
                     case MacroSubType.Chat:
-                        Show(UIManager.GetGump<ChatGump>(), () => new ChatGump(_world));
+                        // ClassicUO OpenChat opens ChatGump or ChatGumpChooseName from ChatIsEnabled. SetInScreen and BringOnTop stay out.
+                        ChatGump.Toggle(_world);
                         break;
                     case MacroSubType.Backpack: {
                         uint pack = UOLoginNet.PlayerBackpack;
                         if (pack == 0) break;
                         ContainerGump open = UIManager.GetGump<ContainerGump>(pack);
                         if (open == null) DoubleClick(pack);
-                        else Bring(open);
+                        else {
+                            if (open.Minimized) open.Minimized = false;
+                            Bring(open);
+                        }
                         break;
                     }
-                    case MacroSubType.Overview:
-                        Show(UIManager.GetGump<MiniMapGump>(), () => new MiniMapGump(_world));
+                    case MacroSubType.Overview: {
+                        var map = UIManager.GetGump<MiniMapGump>();
+                        if (map == null) UIManager.Add(new MiniMapGump(_world));
+                        else map.ToggleSize();
                         break;
+                    }
                     case MacroSubType.WorldMap:
                         Show(UIManager.GetGump<WorldMapGump>(), () => new WorldMapGump(_world));
                         break;
                     case MacroSubType.Mail:
-                        // Macro 'Mail' not implemented
-                        break;
                     case MacroSubType.PartyManifest: {
                         PartyGump party = UIManager.GetGump<PartyGump>();
                         if (party == null) {
@@ -771,22 +822,59 @@ public sealed class MacroManager : LinkedObject {
                         break;
                     }
                     case MacroSubType.Status: {
-                        StatusGump status = UIManager.GetGump<StatusGump>();
-                        if (macro.Code == MacroType.Close) status?.Dispose();
-                        else if (macro.Code == MacroType.Maximize && status != null) Bring(status);
-                        // health bars are not gumps
+                        Gump status = StatusGumpOld.FindOpen();
+                        if (macro.Code == MacroType.Close) {
+                            if (status != null) status.Dispose();
+                            else UIManager.GetGump<MobileHealthGump>(UOLoginNet.PlayerSerial)?.Dispose();
+                        }
+                        else if (macro.Code == MacroType.Minimize) {
+                            if (status != null) {
+                                if (UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true))
+                                    status.Dispose();
+                                if (!UOSettings.GetBool("CustomBarsToggled", false))
+                                    UIManager.Add(new MobileHealthGump(_world, UOLoginNet.PlayerSerial) { X = status.X, Y = status.Y });
+                            }
+                            // BringOnTop is not in this tree. A missing status leaves the player bar where it is.
+                        }
+                        else if (macro.Code == MacroType.Maximize) {
+                            if (status != null) Bring(status);
+                            else {
+                                MobileHealthGump healthbar = UIManager.GetGump<MobileHealthGump>(UOLoginNet.PlayerSerial);
+                                if (healthbar != null) {
+                                    Gump created = StatusGumpOld.Create(_world);
+                                    created.X = healthbar.X;
+                                    created.Y = healthbar.Y;
+                                    UIManager.Add(created);
+                                }
+                            }
+                        }
                         break;
                     }
                     case MacroSubType.Journal: {
+                        if (UOSettings.GetBool("UseAlternateJournal", false)) {
+                            ResizableJournal rjournal = UIManager.GetGump<ResizableJournal>();
+                            if (macro.Code == MacroType.Close) rjournal?.Dispose();
+                            break;
+                        }
                         JournalGump journal = UIManager.GetGump<JournalGump>();
-                        if (macro.Code == MacroType.Close) journal?.Dispose();
-                        // minimized flag is not public
+                        if (journal != null) {
+                            if (macro.Code == MacroType.Close) journal.Dispose();
+                            else if (macro.Code == MacroType.Minimize) journal.Minimized = true;
+                            else if (macro.Code == MacroType.Maximize) journal.Minimized = false;
+                        }
                         break;
                     }
                     case MacroSubType.Skills: {
-                        SkillsGump skillgump = UIManager.GetGump<SkillsGump>();
-                        if (macro.Code == MacroType.Close) skillgump?.Dispose();
-                        // minimized flag is not public
+                        if (UOSettings.GetBool("StandardSkillsGump", true)) {
+                            StandardSkillsGump skillgump = UIManager.GetGump<StandardSkillsGump>();
+                            if (skillgump != null) {
+                                if (macro.Code == MacroType.Close) skillgump.Dispose();
+                                else if (macro.Code == MacroType.Minimize) skillgump.Minimized = true;
+                                else if (macro.Code == MacroType.Maximize) skillgump.Minimized = false;
+                            }
+                        }
+                        else if (macro.Code == MacroType.Close)
+                            UIManager.GetGump<SkillGumpAdvanced>()?.Dispose();
                         break;
                     }
                     case MacroSubType.MageSpellbook:
@@ -797,21 +885,30 @@ public sealed class MacroManager : LinkedObject {
                     case MacroSubType.SpellWeavingSpellbook:
                     case MacroSubType.MysticismSpellbook: {
                         SpellbookGump spellbook = UIManager.GetGump<SpellbookGump>();
-                        if (macro.Code == MacroType.Close) spellbook?.Dispose();
-                        // minimized flag is not public
+                        if (spellbook != null) {
+                            if (macro.Code == MacroType.Close) spellbook.Dispose();
+                            else if (macro.Code == MacroType.Minimize) spellbook.Minimized = true;
+                            else if (macro.Code == MacroType.Maximize) spellbook.Minimized = false;
+                        }
                         break;
                     }
                     case MacroSubType.Overview:
                         if (macro.Code == MacroType.Close)
                             UIManager.GetGump<MiniMapGump>()?.Dispose();
-                        // minimap size toggle is not public
+                        else if (macro.Code == MacroType.Minimize)
+                            UIManager.GetGump<MiniMapGump>()?.ToggleSize(false);
+                        else if (macro.Code == MacroType.Maximize)
+                            UIManager.GetGump<MiniMapGump>()?.ToggleSize(true);
                         break;
                     case MacroSubType.Backpack: {
                         uint pack = UOLoginNet.PlayerBackpack;
                         if (pack == 0) break;
                         ContainerGump backpack = UIManager.GetGump<ContainerGump>(pack);
-                        if (macro.Code == MacroType.Close) backpack?.Dispose();
-                        // minimized flag is not public
+                        if (backpack != null) {
+                            if (macro.Code == MacroType.Close) backpack.Dispose();
+                            else if (macro.Code == MacroType.Minimize) backpack.Minimized = true;
+                            else if (macro.Code == MacroType.Maximize) backpack.Minimized = false;
+                        }
                         break;
                     }
                     case MacroSubType.Mail:
@@ -857,16 +954,77 @@ public sealed class MacroManager : LinkedObject {
         _nextTimer = (long)Time.Ticks + 1000;
     }
 
+    void TargetLastEntity(uint serial) {
+        ushort graphic = 0;
+        int x = 0, y = 0, z = 0;
+        bool found = false;
+        if (serial == UOLoginNet.PlayerSerial) {
+            graphic = UOLoginNet.PlayerBody;
+            x = UOLoginNet.PlayerX;
+            y = UOLoginNet.PlayerY;
+            z = UOLoginNet.PlayerZ;
+            found = true;
+        }
+        else {
+            UOLoginNet.CopyActors(_mobiles, _items);
+            for (int i = 0; i < _mobiles.Count; i++) {
+                if (_mobiles[i].Serial != serial) continue;
+                graphic = _mobiles[i].Body;
+                x = _mobiles[i].X;
+                y = _mobiles[i].Y;
+                z = _mobiles[i].Z;
+                found = true;
+                break;
+            }
+            if (!found) {
+                for (int i = 0; i < _items.Count; i++) {
+                    if (_items[i].Serial != serial) continue;
+                    graphic = _items[i].Graphic;
+                    x = _items[i].X;
+                    y = _items[i].Y;
+                    z = _items[i].Z;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                UOLoginNet.CopyEquip(UOLoginNet.PlayerSerial, _equip);
+                for (int i = 0; i < _equip.Count; i++) {
+                    if (_equip[i].Serial != serial) continue;
+                    graphic = _equip[i].Graphic;
+                    x = UOLoginNet.PlayerX;
+                    y = UOLoginNet.PlayerY;
+                    z = UOLoginNet.PlayerZ;
+                    found = true;
+                    break;
+                }
+            }
+        }
+        if (found) _world.TargetManager.Target(serial, graphic, x, y, (sbyte)z);
+    }
+
     int Bandage(MacroObject macro) {
         if (Version < ClientVersion.CV_5020 || UOSettings.GetBool("BandageSelfOld", false)) {
             if (WaitingBandageTarget) {
                 if (WaitForTargetTimer == 0)
                     WaitForTargetTimer = (long)Time.Ticks + WaitForTargetDelay;
-                if (UOLoginNet.HasTarget) {
+                if (_world.TargetManager.IsTargeting) {
+                    // ClassicUO BandageSelf targets the player. BandageTarget uses LastTargetInfo when it is an entity.
+                    if (macro.Code == MacroType.BandageSelf)
+                        _world.TargetManager.Target(UOLoginNet.PlayerSerial, UOLoginNet.PlayerBody, UOLoginNet.PlayerX, UOLoginNet.PlayerY, (sbyte)UOLoginNet.PlayerZ);
+                    else if (_world.TargetManager.LastTargetInfo.IsEntity) {
+                        LastTargetInfo last = _world.TargetManager.LastTargetInfo;
+                        if (UOLoginNet.TryTargetEntity(last.Serial, out var graphic, out var x, out var y, out var z))
+                            _world.TargetManager.Target(last.Serial, graphic, x, y, z);
+                    }
+                    WaitingBandageTarget = false;
+                    WaitForTargetTimer = 0;
+                }
+                else if (UOLoginNet.HasTarget) {
                     if (macro.Code == MacroType.BandageSelf)
                         UOLoginNet.TargetSerial(UOLoginNet.PlayerSerial);
-                    else if (_last.IsEntity)
-                        UOLoginNet.TargetSerial(_last.Serial);
+                    else if (_world.TargetManager.LastTargetInfo.IsEntity)
+                        UOLoginNet.TargetSerial(_world.TargetManager.LastTargetInfo.Serial);
                     WaitingBandageTarget = false;
                     WaitForTargetTimer = 0;
                 }
@@ -947,15 +1105,23 @@ public sealed class MacroManager : LinkedObject {
     void SetLastTarget(uint serial) {
         if (SerialHelper.IsValid(serial) && StillThere(serial)) {
             string name = UOLoginNet.NameOf(serial);
+            object parent = null;
+            if (_world.Mobiles.TryGetValue(UOLoginNet.PlayerSerial, out var player)) parent = player;
             if (SerialHelper.IsMobile(serial)) {
-                Note(string.Format("Target: {0}", name), Notoriety.GetHue((NotorietyFlag)UOLoginNet.MobileNotoriety(serial)));
+                // ClassicUO MessageOverhead on the player.
+                _world.MessageManager.HandleMessage(parent, string.Format("Target: {0}", name), "", Notoriety.GetHue((NotorietyFlag)UOLoginNet.MobileNotoriety(serial)), MessageType.Regular, 3, 0);
+                _world.TargetManager.NewTargetSystemSerial = serial;
                 _selected = serial;
+                _world.TargetManager.SelectedTarget = serial;
                 _last.SetEntity(serial);
+                _world.TargetManager.LastTargetInfo.SetEntity(serial);
                 return;
             }
-            Note(string.Format("Target: {0}", name), 992);
+            _world.MessageManager.HandleMessage(parent, string.Format("Target: {0}", name), "", 992, MessageType.Regular, 3, 0);
             _selected = serial;
+            _world.TargetManager.SelectedTarget = serial;
             _last.SetEntity(serial);
+            _world.TargetManager.LastTargetInfo.SetEntity(serial);
             return;
         }
         Note("Entity not found.");
@@ -971,10 +1137,19 @@ public sealed class MacroManager : LinkedObject {
     void DoubleClick(uint serial) {
         uint player = UOLoginNet.PlayerSerial;
         if (serial != player && SerialHelper.IsMobile(serial) && UOLoginNet.InWarMode) {
-            UOLoginNet.Send(OutgoingPackets.Send_StatusRequest(serial));
+            // ClassicUO GameActions.DoubleClick calls RequestMobileStatus, which sends only when hits are not received.
+            UOLoginNet.RequestMobileStatus(serial);
             Attack(serial);
         }
         else UOLoginNet.Send(OutgoingPackets.Send_DoubleClick(serial));
+        NoteLastObject(serial);
+        if (SerialHelper.IsItem(serial) || (SerialHelper.IsMobile(serial) && Human(BodyOf(serial)))) {
+            if (SerialHelper.IsMobile(serial))
+                _world.TargetManager.NewTargetSystemSerial = serial;
+        }
+    }
+
+    public void NoteLastObject(uint serial) {
         if (SerialHelper.IsItem(serial) || (SerialHelper.IsMobile(serial) && Human(BodyOf(serial)))) _lastObject = serial;
         else _lastObject = 0;
     }
@@ -988,7 +1163,7 @@ public sealed class MacroManager : LinkedObject {
     }
 
     // ClassicUO Mobile.IsHuman.
-    static bool Human(ushort body) =>
+    internal static bool Human(ushort body) =>
         body >= 0x0190 && body <= 0x0193
         || body >= 0x00B7 && body <= 0x00BA
         || body >= 0x025D && body <= 0x0260
@@ -1004,17 +1179,21 @@ public sealed class MacroManager : LinkedObject {
         || body == 0x04E5;
 
     void Attack(uint serial) {
-        if (UOSettings.GetBool("EnabledCriminalActionQuery", false)) {
+        if (UOSettings.GetBool("EnabledCriminalActionQuery", true)) {
             var playerNoto = (NotorietyFlag)UOLoginNet.Notoriety;
             var mobileNoto = (NotorietyFlag)UOLoginNet.MobileNotoriety(serial);
-            if (serial != UOLoginNet.PlayerSerial && (playerNoto == NotorietyFlag.Innocent || playerNoto == NotorietyFlag.Ally) && mobileNoto == NotorietyFlag.Innocent && UIManager.GetGump<QuestionGump>() == null) {
+            // ClassicUO GameActions.Attack adds the criminal question even when a QuestionGump is already open.
+            // ClassicUO GameActions.Attack queries only when world.Mobiles.Get returns the mobile.
+            if (serial != UOLoginNet.PlayerSerial && UOLoginNet.HasMobile(serial) && (playerNoto == NotorietyFlag.Innocent || playerNoto == NotorietyFlag.Ally) && mobileNoto == NotorietyFlag.Innocent) {
                 UIManager.Add(new QuestionGump(_world, "This may flag\nyou criminal!", s => {
-                    if (s) UOLoginNet.Send(OutgoingPackets.Send_AttackRequest(serial));
+                    if (s) UOLoginNet.Attack(serial);
                 }));
                 return;
             }
         }
-        UOLoginNet.Send(OutgoingPackets.Send_AttackRequest(serial));
+        _world.TargetManager.NewTargetSystemSerial = serial;
+        _world.TargetManager.LastAttack = serial;
+        UOLoginNet.Attack(serial);
     }
 
     void AllNames() {
@@ -1078,27 +1257,7 @@ public sealed class MacroManager : LinkedObject {
     }
 
     void UseAbility(bool primary) {
-        CombatBookGump book = UIManager.GetGump<CombatBookGump>();
-        if (book != null) {
-            book.Use(primary);
-            return;
-        }
-        // Weapon pair stays on CombatBookGump. A closed book uses the default pair.
-        byte ability = primary ? _primary : _secondary;
-        byte idx;
-        if ((ability & 0x80) == 0) {
-            _primary &= 0x7F;
-            _secondary &= 0x7F;
-            idx = (byte)(ability & 0x7F);
-            if (primary) _primary |= 0x80;
-            else _secondary |= 0x80;
-        }
-        else {
-            idx = 0;
-            if (primary) _primary &= 0x7F;
-            else _secondary &= 0x7F;
-        }
-        UOLoginNet.Send(OutgoingPackets.Send_UseCombatAbility(UOLoginNet.PlayerSerial, idx));
+        CombatBookGump.Toggle(primary);
     }
 
     byte View() {
@@ -1116,6 +1275,7 @@ public sealed class MacroManager : LinkedObject {
     void Note(string message, ushort hue = PrintHue) {
         SystemLine = message;
         SystemHue = hue;
+        _world.MessageManager.HandleMessage(null, message, "System", hue, MessageType.Regular, 3, 1, true);
     }
 
     uint EquipSerial(byte layer) {
@@ -1126,12 +1286,24 @@ public sealed class MacroManager : LinkedObject {
     }
 
     uint FindBandage() {
-        uint pack = UOLoginNet.PlayerBackpack;
-        if (pack == 0) return 0;
-        UOLoginNet.CopyContents(pack, _rows);
-        for (int i = 0; i < _rows.Count; i++)
-            if (_rows[i].Graphic == BandageGraphic) return _rows[i].Serial;
-        return 0;
+        // ClassicUO PlayerMobile.FindBandage calls backpack.FindItem(0x0E21). Hue 0xFFFF keeps the lowest hue.
+        uint best = 0;
+        var hue = 0xFFFF;
+        FindLowestHue(UOLoginNet.PlayerBackpack, BandageGraphic, ref best, ref hue);
+        return best;
+    }
+
+    void FindLowestHue(uint container, ushort graphic, ref uint best, ref int hue) {
+        if (container == 0) return;
+        List<UOContainedState> rows = new List<UOContainedState>();
+        UOLoginNet.CopyContents(container, rows);
+        for (int i = 0; i < rows.Count; i++) {
+            if (rows[i].Graphic == graphic && rows[i].Hue < hue) {
+                best = rows[i].Serial;
+                hue = rows[i].Hue;
+            }
+            FindLowestHue(rows[i].Serial, graphic, ref best, ref hue);
+        }
     }
 
     uint FindGraphic(uint container, ushort graphic) {
@@ -1228,11 +1400,14 @@ public sealed class MacroManager : LinkedObject {
     void Collect(ScanTypeObject scan, List<uint> serials, List<int> dist) {
         UOLoginNet.CopyActors(_mobiles, _items);
         uint player = UOLoginNet.PlayerSerial;
-        int px = UOLoginNet.PlayerX;
-        int py = UOLoginNet.PlayerY;
+        // ClassicUO FindNearest / FindNext use item.Distance and mobile.Distance, which compare to World.RangeSize.
+        int px = UOLoginNet.RangeX;
+        int py = UOLoginNet.RangeY;
         if (scan == ScanTypeObject.Objects) {
             for (int i = 0; i < _items.Count; i++) {
                 UOItemState item = _items[i];
+                // ClassicUO FindNearest / FindNext skip IsMulti. CopyActors items are already on the ground. IsDestroyed is not stored.
+                if (UOLoginNet.IsMulti(item.Serial)) continue;
                 serials.Add(item.Serial);
                 dist?.Add(Distance(px, py, item.X, item.Y));
             }
@@ -1247,8 +1422,9 @@ public sealed class MacroManager : LinkedObject {
                     if (!InParty(mobile.Serial)) continue;
                     break;
                 case ScanTypeObject.Followers:
-                    // rename bit is not stored
-                    continue;
+                    if (!(UOLoginNet.TryStatus(mobile.Serial, out var status) && status.Renamable && (NotorietyFlag)mobile.Notoriety != NotorietyFlag.Invulnerable && (NotorietyFlag)mobile.Notoriety != NotorietyFlag.Enemy))
+                        continue;
+                    break;
                 case ScanTypeObject.Hostile:
                     NotorietyFlag noto = (NotorietyFlag)mobile.Notoriety;
                     if (noto == NotorietyFlag.Ally || noto == NotorietyFlag.Innocent || noto == NotorietyFlag.Invulnerable)
@@ -1285,10 +1461,6 @@ public sealed class MacroManager : LinkedObject {
             case MacroSubType.BardSpellbook: return 8;
             default: return 0;
         }
-    }
-
-    static bool Gargoyle(ushort body) {
-        return body == 0x029A || body == 0x029B || body == 0x02B6 || body == 0x02B7;
     }
 
     static ClientVersion Version => UltimaOnline.Current != null ? UltimaOnline.Current.Version : default;

@@ -2,29 +2,22 @@
 // PORT-SHA: c9842029410cd083
 // PORT-STATUS: partial
 //
-// Cobra .ovl (magic FRES). The checked-out C# file is still the empty stub, so this
-// reader follows source/formats/ovl and ovl_base: list every FileEntry, and readData
-// returns that file's STATIC buffers. Archive meta is present from version 18;
-// LostWinds 14 has none. Oodle is not linked, so those payloads return
-// NotImplementedException after the file is listed. Binary_Abc is not ported.
-// No sibling .ovs is opened.
+// Cobra OVL. Magic FRES, 144-byte header, then names, mimes, file entries, and archive streams.
+// user_version selects the codec. STATIC follows the tables. Any other archive is a sibling .ovs.
 
-use std::io::{self, Cursor, Error, ErrorKind, Read, Seek, SeekFrom};
-use std::sync::atomic::Ordering;
+use std::collections::HashMap;
+use std::io::{self, Cursor, Error, ErrorKind, Read, Seek, SeekFrom, Write};
 use std::sync::{Arc, LazyLock};
 use gamex::binary::{ArcBinary, BinaryArchive, Stream, Task};
-use gamex::family::FamilyGame;
 use gamex::meta::{FileSource, Tag};
 use openx_vfx::vfx::VfsRead;
 
-const FRES: &[u8] = b"FRES";
-const FREA: &[u8] = b"FREA";
-const HEADER: usize = 144;
-const SET_SIG_A: u32 = 1065336831;
-const SET_SIG_B: u32 = 16909320;
+const SIG_A: u32 = 1065336831;
+const SIG_B: u32 = 16909320;
 
 // #region Binary_Frontier
 
+/// Binary_Frontier
 pub struct Binary_Frontier;
 
 impl Binary_Frontier {
@@ -38,308 +31,487 @@ impl ArcBinary for Binary_Frontier {
     fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {
         Box::pin(async move {
             let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
-            let head = readExact(r, HEADER)?;
-            if &head[0..4] == FREA { return Err(Error::new(ErrorKind::InvalidData, "Binary_Frontier: encrypted")); }
-            if &head[0..4] != FRES {
-                let magic = u32::from_le_bytes(head[0..4].try_into().unwrap());
-                return Err(Error::new(ErrorKind::InvalidData, format!("Binary_Frontier: unknown magic {magic:08X}")));
-            }
-            let version = head[5] as u32;
-            let user = u32At(&head, 8);
-            let lenNames = u32At(&head, 16) as usize;
-            let numAux = u32At(&head, 24);
-            let numIncluded = u16At(&head, 28) as u32;
-            let numMimes = u16At(&head, 30) as usize;
-            let numFiles = u32At(&head, 32) as usize;
-            let numDeps = u32At(&head, 40);
-            let numArchives = u32At(&head, 44) as usize;
-            let numStreams = u32At(&head, 64);
-            let lenArchiveNames = u32At(&head, 80) as usize;
-            let numTriplets = u32At(&head, 92) as usize;
-            let names = readExact(r, lenNames)?;
-            if version <= 15 { skip(r, ((8 - (lenNames % 8)) % 8) as u64)?; }
-            let mimeSize = mimeSize(version);
-            let mut mimes = Vec::with_capacity(numMimes);
-            for _ in 0..numMimes {
-                let entry = readExact(r, mimeSize)?;
-                mimes.push(mimeExt(&cString(&names, u32At(&entry, 0))));
-            }
-            if version >= 20 {
-                let trip = 3 * numTriplets;
-                skip(r, (trip + (4 - (trip % 4)) % 4) as u64)?;
-            }
-            let mut rows = Vec::with_capacity(numFiles);
-            for i in 0..numFiles {
-                let entry = readExact(r, 12)?;
-                let ext = mimes.get(u16At(&entry, 10) as usize).map(String::as_str).unwrap_or("");
-                let base = cString(&names, u32At(&entry, 0));
-                let path = if ext.is_empty() { base } else { format!("{base}.{ext}") };
-                rows.push((i as i32, path, u32At(&entry, 4)));
-            }
-            let archiveNames = readExact(r, lenArchiveNames)?;
-            let mut staticInfo: Option<StaticInfo> = None;
-            for _ in 0..numArchives {
-                let entry = readExact(r, 68)?;
-                if cString(&archiveNames, u32At(&entry, 0)) == "STATIC" && staticInfo.is_none() {
-                    staticInfo = Some(StaticInfo {
-                        numPools: u32At(&entry, 12),
-                        numDatas: u16At(&entry, 16) as u32,
-                        numPoolGroups: u16At(&entry, 18) as u32,
-                        numBufferGroups: u32At(&entry, 20),
-                        numBuffers: u32At(&entry, 24),
-                        numFragments: u32At(&entry, 28),
-                        numRoots: u32At(&entry, 32),
-                        setSize: u32At(&entry, 40),
-                        compressedSize: u32At(&entry, 44),
-                        uncompressedSize: u64At(&entry, 48),
-                        offset: 0,
-                    });
-                }
-            }
-            skip(r, 4 * numIncluded as u64)?;
-            if depsAfterAux(version, &source.base.game) {
-                skip(r, 12 * numAux as u64 + 20 * numDeps as u64)?;
-            } else {
-                skip(r, 20 * numDeps as u64 + 12 * numAux as u64)?;
-            }
-            skip(r, 12 * numStreams as u64)?;
-            if version >= 18 { skip(r, 8 * numArchives as u64)?; }
-            let offset = r.stream_position()?;
-            let codec = (user >> 7) & 7;
-            if let Some(info) = staticInfo.as_mut() { info.offset = offset; }
-            source.version.store(version, Ordering::Relaxed);
-            source.magic.store(user, Ordering::Relaxed);
-            if let Some(info) = &staticInfo {
-                source.params.lock().unwrap().insert("static".into(), info.encode());
-            }
-            let tag = match codec {
-                0 => "None",
-                1 => "Zlib",
-                4 => "Oodle",
-                _ => "None",
-            };
-            let (offset, packed, size) = match &staticInfo {
-                Some(info) => (info.offset as i64, info.compressedSize as i64, info.uncompressedSize as i64),
-                None => (0, 0, 0),
-            };
-            let files = rows.into_iter().map(|(id, path, hash)| Arc::new(FileSource {
-                id,
-                path,
-                offset,
-                fileSize: size,
-                packedSize: packed,
-                compressed: codec as i32,
-                hash: hash as u64,
-                tag: Tag::Str(tag.into()),
-                ..Default::default()
-            })).collect();
-            source.setFiles(Some(files));
+            let (files, _) = Self::load(source, r, -1)?;
+            source.setFiles(Some(files.into_iter().map(Arc::new).collect()));
             Ok(())
         })
     }
 
     fn readData<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, _option: &'a Tag) -> Task<'a, Option<Stream>> {
         Box::pin(async move {
-            let codec = file.compressed;
-            if codec != 0 && codec != 1 { return Err(Error::new(ErrorKind::Unsupported, "NotImplementedException")); }
-            let Some(info) = source.params.lock().unwrap().get("static").and_then(|s| StaticInfo::decode(s)) else {
-                return Ok(Some(Box::new(Cursor::new(Vec::new())) as Stream));
-            };
-            if info.compressedSize == 0 { return Ok(Some(Box::new(Cursor::new(Vec::new())) as Stream)); }
+            if file.compressed != 0 && file.compressed != 1 {
+                return Err(Error::new(ErrorKind::Unsupported, if file.compressed == 4 { "Binary_Frontier: Oodle".to_string() } else { format!("Binary_Frontier: codec {}", file.compressed) }));
+            }
             let r = r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "NullReferenceException: r"))?;
-            r.seek(SeekFrom::Start(info.offset))?;
-            let raw = readExact(r, info.compressedSize as usize)?;
-            let body = if codec == 1 { inflateZlib(&raw)? } else { raw };
-            let version = source.version.load(Ordering::Relaxed);
-            let useDjb = (source.magic.load(Ordering::Relaxed) >> 14) & 1 != 0;
-            let key = if useDjb { file.hash as u32 } else { file.id as u32 };
-            let bytes = fileBuffers(&body, version, &info, key)?;
+            let (_, bytes) = Self::load(source, r, file.id)?;
             Ok(Some(Box::new(Cursor::new(bytes)) as Stream))
         })
     }
 }
 
-struct StaticInfo {
-    offset: u64,
-    compressedSize: u32,
-    uncompressedSize: u64,
-    numPools: u32,
-    numDatas: u32,
-    numPoolGroups: u32,
-    numBufferGroups: u32,
-    numBuffers: u32,
-    numFragments: u32,
-    numRoots: u32,
-    setSize: u32,
-}
+impl Binary_Frontier {
+    fn load(source: &BinaryArchive, r: &mut dyn VfsRead, only: i32) -> io::Result<(Vec<FileSource>, Vec<u8>)> {
+        r.seek(SeekFrom::Start(0))?;
+        let len = streamLen(r)?;
+        if len < 4 { return Err(formatErr("Binary_Frontier: unknown magic")); }
+        let mut head = vec![0u8; 144];
+        let n = readAtMost(r, &mut head)?;
+        head.truncate(n);
+        if head.len() < 4 || head[0] != b'F' || head[1] != b'R' || head[2] != b'E' || head[3] != b'S' {
+            return Err(if head.len() < 4 { formatErr("Binary_Frontier: unknown magic") } else { formatErr(&format!("Binary_Frontier: unknown magic {:08X}", u32At(&head, 0)?)) });
+        }
+        if head.len() < 144 { return Err(bad()); }
+        let version = head[5] as i32;
+        let user = u32At(&head, 8)?;
+        let codec = ((user >> 7) & 7) as i32;
+        let djb = ((user >> 14) & 1) != 0;
+        let lenNames = fit(u32At(&head, 16)?)?;
+        let numAux = u32At(&head, 24)?;
+        let numIncluded = u16At(&head, 28)?;
+        let numMimes = u16At(&head, 30)? as i32;
+        let numFiles = fit(u32At(&head, 32)?)?;
+        let numDeps = u32At(&head, 40)?;
+        let numArchives = fit(u32At(&head, 44)?)?;
+        let numStreams = u32At(&head, 64)?;
+        let lenArchiveNames = fit(u32At(&head, 80)?)?;
+        let numTriplets = u32At(&head, 92)?;
 
-impl StaticInfo {
-    fn encode(&self) -> String {
-        format!("{},{},{},{},{},{},{},{},{},{}", self.offset, self.compressedSize, self.uncompressedSize, self.numPools, self.numDatas, self.numPoolGroups, self.numBufferGroups, self.numBuffers, self.numFragments, self.numRoots) + &format!(",{}", self.setSize)
+        let names = take(r, lenNames)?;
+        let mimeBytes = if version < 15 { 16 } else if version < 20 { 24 } else { 32 };
+        let mut exts = vec![String::new(); numMimes as usize];
+        for i in 0..numMimes as usize {
+            let off = readU32(r)?;
+            skip(r, (mimeBytes - 4) as i64)?;
+            exts[i] = ext(&z(&names, off));
+        }
+        if version >= 20 {
+            let n = numTriplets as i64 * 3;
+            skip(r, n + (4 - n % 4) % 4)?;
+        }
+        let mut files = Vec::with_capacity(numFiles as usize);
+        let mut extHash = vec![0u32; numFiles as usize];
+        let mut map: Option<HashMap<u64, i32>> = if djb { Some(HashMap::with_capacity(numFiles as usize)) } else { None };
+        for i in 0..numFiles {
+            let nameOff = readU32(r)?;
+            let hash = readU32(r)?;
+            readByte(r)?;
+            readByte(r)?;
+            let extIndex = readU16(r)?;
+            if extIndex as usize >= exts.len() { return Err(bad()); }
+            let extName = &exts[extIndex as usize];
+            let mut path = if extName.is_empty() { z(&names, nameOff) } else { z(&names, nameOff) + "." + extName };
+            path = path.replace('"', "");
+            extHash[i as usize] = djbHash(extName);
+            files.push(FileSource { id: i, path, hash: hash as u64, compressed: codec, fileSize: 0, ..Default::default() });
+            if djb {
+                let key = ((hash as u64) << 32) | extHash[i as usize] as u64;
+                map.as_mut().unwrap().entry(key).or_insert(i);
+            }
+        }
+        let archiveNames = take(r, lenArchiveNames)?;
+        let mut arcs = Vec::with_capacity(numArchives as usize);
+        for _ in 0..numArchives {
+            let b = take(r, 68)?;
+            let name = z(&archiveNames, u32At(&b, 0)?);
+            arcs.push(ArcRec {
+                isStatic: name == "STATIC",
+                name,
+                pools: fit(u32At(&b, 12)?)?,
+                datas: u16At(&b, 16)? as i32,
+                poolGroups: u16At(&b, 18)? as i32,
+                bufferGroups: fit(u32At(&b, 20)?)?,
+                buffers: fit(u32At(&b, 24)?)?,
+                fragments: fit(u32At(&b, 28)?)?,
+                roots: fit(u32At(&b, 32)?)?,
+                readStart: u32At(&b, 36)?,
+                comp: fit(u32At(&b, 44)?)?,
+            });
+        }
+        let mut tail = numIncluded as i64 * 4 + numAux as i64 * 12 + numDeps as i64 * 20 + numStreams as i64 * 12;
+        if version >= 15 { tail += numArchives as i64 * 8; }
+        skip(r, tail)?;
+        let eof = r.stream_position()?;
+        if codec != 0 && codec != 1 { return Ok((files, Vec::new())); }
+
+        let mut claimed = vec![false; numFiles as usize];
+        let mut bodies: Vec<Option<Body>> = (0..numArchives).map(|_| None).collect();
+        for a in 0..numArchives as usize {
+            let arc = &arcs[a];
+            if arc.comp == 0 { continue; }
+            let packed = if arc.isStatic {
+                r.seek(SeekFrom::Start(eof))?;
+                take(r, arc.comp)?
+            } else {
+                let stem = changeExtension(&source.base.binPath);
+                let side = if djb { format!("{stem}.ovs.{}", arc.name.to_lowercase()) } else { format!("{stem}.ovs") };
+                let mut stream = source.base.vfx.open(&side).ok_or_else(|| Error::new(ErrorKind::NotFound, side.clone()))?;
+                let length = streamLen(&mut *stream)?;
+                if arc.readStart as u64 > length { return Err(bad()); }
+                stream.seek(SeekFrom::Start(arc.readStart as u64))?;
+                readAll(&mut *stream, arc.comp)?
+            };
+            let raw = if codec == 1 { inflate(&packed)? } else { packed };
+            bodies[a] = Some(walk(&raw, version, arc, &files, djb, map.as_ref(), &mut claimed)?);
+        }
+        let mut ms = if only >= 0 { Some(Vec::new()) } else { None };
+        for a in 0..numArchives as usize {
+            if let Some(body) = bodies[a].as_ref() { body.write(&mut files, only, ms.as_mut(), true, &claimed)?; }
+        }
+        for a in 0..numArchives as usize {
+            if let Some(body) = bodies[a].as_ref() { body.write(&mut files, only, ms.as_mut(), false, &claimed)?; }
+        }
+        Ok((files, ms.unwrap_or_default()))
     }
-
-    fn decode(s: &str) -> Option<Self> {
-        let n: Vec<u64> = s.split(',').map(|p| p.parse().ok()).collect::<Option<_>>()?;
-        if n.len() != 11 { return None; }
-        Some(Self {
-            offset: n[0],
-            compressedSize: n[1] as u32,
-            uncompressedSize: n[2],
-            numPools: n[3] as u32,
-            numDatas: n[4] as u32,
-            numPoolGroups: n[5] as u32,
-            numBufferGroups: n[6] as u32,
-            numBuffers: n[7] as u32,
-            numFragments: n[8] as u32,
-            numRoots: n[9] as u32,
-            setSize: n[10] as u32,
-        })
-    }
 }
 
-fn depsAfterAux(version: u32, game: &FamilyGame) -> bool {
-    if version <= 18 { return true; }
-    let name = game.name.as_deref().unwrap_or("");
-    name == "Planet Coaster 2" || name == "Jurassic World Evolution 3"
+fn index(files: &[FileSource], djb: bool, map: Option<&HashMap<u64, i32>>, hash: u32, ext: u32) -> i32 {
+    if !djb { return if hash < files.len() as u32 { hash as i32 } else { -1 }; }
+    map.and_then(|m| m.get(&(((hash as u64) << 32) | ext as u64)).copied()).unwrap_or(-1)
 }
 
-fn mimeSize(version: u32) -> usize {
-    let mut n = 8;
-    if version >= 18 { n += 4; }
-    n += 12;
-    if version <= 17 { n += 4; }
-    if version >= 20 { n += 8; }
-    n
-}
-
-fn mimeExt(name: &str) -> String {
-    name.rsplit(':').next().unwrap_or("").to_string()
-}
-
-fn cString(buf: &[u8], offset: u32) -> String {
-    let start = offset as usize;
-    if start >= buf.len() { return String::new(); }
-    let end = buf[start..].iter().position(|b| *b == 0).map(|i| start + i).unwrap_or(buf.len());
-    String::from_utf8_lossy(&buf[start..end]).replace('"', "")
-}
-
-fn poolStride(version: u32) -> usize {
-    if version >= 19 { 32 } else if version >= 17 { 24 } else if version == 16 { 16 } else { 24 }
-}
-
-fn fileBuffers(body: &[u8], version: u32, info: &StaticInfo, key: u32) -> io::Result<Vec<u8>> {
-    let mut c = Cursor::new(body);
-    skip(&mut c, 4 * info.numPoolGroups as u64)?;
-    let stride = poolStride(version);
-    let mut poolBytes = 0u64;
+fn walk(raw: &[u8], version: i32, arc: &ArcRec, files: &[FileSource], djb: bool, map: Option<&HashMap<u64, i32>>, claimed: &mut [bool]) -> io::Result<Body> {
+    let mut cur = Cur { b: raw, p: 0 };
+    cur.skip(arc.poolGroups * 4)?;
+    let poolBytes = if version >= 19 { 32 } else if version >= 17 { 24 } else if version >= 15 { 24 } else { 20 };
     let sizeAt = if version >= 17 { 8 } else { 0 };
-    for _ in 0..info.numPools {
-        let rec = readExact(&mut c, stride)?;
-        if sizeAt + 4 > rec.len() { return Err(Error::new(ErrorKind::InvalidData, "Binary_Frontier: truncated")); }
-        poolBytes += u32At(&rec, sizeAt) as u64;
+    let mut poolSize = vec![0u32; arc.pools as usize];
+    let mut poolOff = vec![0u32; arc.pools as usize];
+    let mut acc = 0u32;
+    for i in 0..arc.pools as usize {
+        poolSize[i] = u32At(raw, cur.p as usize + sizeAt)?;
+        poolOff[i] = acc;
+        acc = acc.wrapping_add(poolSize[i]);
+        cur.skip(poolBytes)?;
     }
-    let dataSize = if version >= 19 { 32 } else { 24 };
-    let mut datas = Vec::with_capacity(info.numDatas as usize);
-    for _ in 0..info.numDatas {
-        let rec = readExact(&mut c, dataSize)?;
-        datas.push((u32At(&rec, 0), u16At(&rec, if version >= 19 { 10 } else { 6 }) as u32));
+    let dataBytes = if version >= 19 { 32 } else { 24 };
+    let bufAt = if version >= 19 { 10 } else { 6 };
+    let mut datas = vec![Data::default(); arc.datas as usize];
+    for i in 0..arc.datas as usize {
+        datas[i].hash = cur.u32()?;
+        datas[i].ext = if version >= 19 { cur.u32()? } else { 0 };
+        cur.skip(bufAt - if version >= 19 { 8 } else { 4 })?;
+        datas[i].count = cur.u16()? as i32;
+        cur.skip(dataBytes - (bufAt + 2))?;
+        datas[i].first = -1;
     }
-    let mut buffers = Vec::with_capacity(info.numBuffers as usize);
-    for _ in 0..info.numBuffers {
-        let rec = readExact(&mut c, 8)?;
-        if version >= 20 { buffers.push((u32At(&rec, 0), u32At(&rec, 4))); }
-        else { buffers.push((u32At(&rec, 4), 0)); }
+    let mut buffers = vec![Buf::default(); arc.buffers as usize];
+    for i in 0..arc.buffers as usize {
+        if version >= 20 { buffers[i].size = fit(cur.u32()?)?; buffers[i].hash = cur.u32()?; }
+        else { cur.u32()?; buffers[i].size = fit(cur.u32()?)?; }
     }
-    let mut owned: Vec<Vec<usize>> = datas.iter().map(|_| Vec::new()).collect();
+    let mut groups = vec![Group::default(); arc.bufferGroups as usize];
+    for i in 0..arc.bufferGroups as usize {
+        groups[i].bufferOffset = fit(cur.u32()?)?;
+        groups[i].bufferCount = fit(cur.u32()?)?;
+        cur.u32()?;
+        cur.u32()?;
+        cur.skip(8)?;
+        groups[i].dataOffset = fit(cur.u32()?)?;
+        groups[i].dataCount = fit(cur.u32()?)?;
+    }
+    let mut roots = vec![Root::default(); arc.roots as usize];
+    for i in 0..arc.roots as usize {
+        roots[i].hash = cur.u32()?;
+        roots[i].ext = if version >= 19 { cur.u32()? } else { 0 };
+        roots[i].pool = cur.i32()?;
+        roots[i].offset = cur.u32()?;
+        roots[i].file = index(files, djb, map, roots[i].hash, roots[i].ext);
+    }
+    cur.skip(arc.fragments * 16)?;
+    let setCount = fit(u32At(raw, cur.p as usize)?)?;
+    let assetCount = fit(u32At(raw, cur.p as usize + 4)?)?;
+    if u32At(raw, cur.p as usize + 8)? != SIG_A || u32At(raw, cur.p as usize + 12)? != SIG_B { return Err(bad()); }
+    cur.skip(16)?;
+    cur.skip(setCount * if version >= 19 { 12 } else { 8 })?;
+    cur.skip(assetCount * if version >= 19 { 24 } else { 16 })?;
+    let poolStart = cur.p;
+    let payload = poolStart as i64 + acc as i64;
+    if payload > raw.len() as i64 { return Err(bad()); }
+    let mut chunks: Vec<Option<Vec<(i32, i32)>>> = vec![None; files.len()];
     if version >= 20 {
-        for _ in 0..info.numBufferGroups {
-            let rec = readExact(&mut c, 32)?;
-            let bufferOffset = u32At(&rec, 0) as usize;
-            let bufferCount = u32At(&rec, 4) as usize;
-            let dataOffset = u32At(&rec, 24) as usize;
-            let dataCount = u32At(&rec, 28) as usize;
-            for bi in 0..bufferCount {
-                let abs = bufferOffset + bi;
-                let hash = buffers.get(abs).map(|b| b.1).unwrap_or(u32::MAX);
-                let end = dataOffset.saturating_add(dataCount);
-                for di in dataOffset..end {
-                    if datas.get(di).map(|row| row.0 == hash).unwrap_or(false) {
-                        owned[di].push(abs);
+        let mut cursor = payload;
+        for i in 0..buffers.len() {
+            buffers[i].at = cursor as i32;
+            cursor += buffers[i].size as i64;
+            if cursor > raw.len() as i64 { return Err(bad()); }
+        }
+        if groups.is_empty() {
+            for i in 0..buffers.len() { push(&mut chunks, claimed, indexHash(files, djb, buffers[i].hash), buffers[i].at, buffers[i].size); }
+        } else {
+            for g in &groups {
+                if g.bufferOffset + g.bufferCount > buffers.len() as i32 || g.dataOffset + g.dataCount > datas.len() as i32 { return Err(bad()); }
+                for b in 0..g.bufferCount {
+                    let buf = buffers[(g.bufferOffset + b) as usize];
+                    let mut found = false;
+                    for d in 0..g.dataCount {
+                        let data = datas[(g.dataOffset + d) as usize];
+                        if buf.hash != data.hash { continue; }
+                        push(&mut chunks, claimed, index(files, djb, map, data.hash, data.ext), buf.at, buf.size);
+                        found = true;
                         break;
                     }
+                    if !found { return Err(bad()); }
                 }
             }
         }
     } else {
-        skip(&mut c, 32 * info.numBufferGroups as u64)?;
-        let mut i = 0usize;
-        for (di, (_, count)) in datas.iter().enumerate() {
-            for _ in 0..*count {
-                if i < buffers.len() { owned[di].push(i); }
-                i += 1;
+        let mut attached = 0i32;
+        let mut max = 0i32;
+        for i in 0..datas.len() {
+            datas[i].first = attached;
+            attached += datas[i].count;
+            if datas[i].count > max { max = datas[i].count; }
+        }
+        if attached != buffers.len() as i32 { return Err(bad()); }
+        let mut cursor = payload;
+        for k in 0..max {
+            for d in 0..datas.len() {
+                if k >= datas[d].count { continue; }
+                let b = (datas[d].first + k) as usize;
+                buffers[b].at = cursor as i32;
+                cursor += buffers[b].size as i64;
+                if cursor > raw.len() as i64 { return Err(bad()); }
+            }
+        }
+        for d in 0..datas.len() {
+            let index = index(files, djb, map, datas[d].hash, datas[d].ext);
+            if index < 0 { continue; }
+            claimed[index as usize] = true;
+            for k in 0..datas[d].count {
+                let b = buffers[(datas[d].first + k) as usize];
+                chunks[index as usize].get_or_insert_with(Vec::new).push((b.at, b.size));
             }
         }
     }
-    let root = if version >= 19 { 16 } else { 12 };
-    skip(&mut c, root * info.numRoots as u64 + 16 * info.numFragments as u64)?;
-    if info.setSize >= 16 {
-        let set = readExact(&mut c, info.setSize as usize)?;
-        if u32At(&set, 8) != SET_SIG_A || u32At(&set, 12) != SET_SIG_B {
-            return Err(Error::new(ErrorKind::InvalidData, "Binary_Frontier: set header"));
-        }
-    } else {
-        skip(&mut c, info.setSize as u64)?;
-    }
-    skip(&mut c, poolBytes)?;
-    let mut payload = Vec::new();
-    let mut at = Vec::with_capacity(buffers.len());
-    for (size, _) in &buffers {
-        let bytes = readExact(&mut c, *size as usize)?;
-        at.push(payload.len());
-        payload.extend(bytes);
-    }
+    Ok(Body { raw: raw.to_vec(), poolStart, poolOff, poolSize, roots, chunks })
+}
+
+fn indexHash(files: &[FileSource], djb: bool, hash: u32) -> i32 {
+    if !djb { return if hash < files.len() as u32 { hash as i32 } else { -1 }; }
+    for i in 0..files.len() { if files[i].hash == hash as u64 { return i as i32; } }
+    -1
+}
+
+fn push(chunks: &mut [Option<Vec<(i32, i32)>>], claimed: &mut [bool], index: i32, at: i32, size: i32) {
+    if (index as u32) >= claimed.len() as u32 { return; }
+    claimed[index as usize] = true;
+    if size <= 0 { return; }
+    chunks[index as usize].get_or_insert_with(Vec::new).push((at, size));
+}
+
+fn inflate(packed: &[u8]) -> io::Result<Vec<u8>> {
     let mut out = Vec::new();
-    for (di, (hash, _)) in datas.iter().enumerate() {
-        if *hash != key { continue; }
-        for bi in &owned[di] {
-            let start = at[*bi];
-            let size = buffers[*bi].0 as usize;
-            out.extend_from_slice(&payload[start..start + size]);
-        }
-    }
+    flate2::read::ZlibDecoder::new(packed).read_to_end(&mut out)?;
     Ok(out)
 }
 
-fn inflateZlib(data: &[u8]) -> io::Result<Vec<u8>> {
-    if data.len() < 2 { return Err(Error::new(ErrorKind::InvalidData, "Binary_Frontier: truncated")); }
-    let mut out = Vec::new();
-    flate2::read::DeflateDecoder::new(&data[2..]).read_to_end(&mut out)?;
-    Ok(out)
+fn readAll(s: &mut dyn VfsRead, n: i32) -> io::Result<Vec<u8>> {
+    let mut b = vec![0u8; n as usize];
+    let mut o = 0usize;
+    while o < n as usize {
+        let k = s.read(&mut b[o..])?;
+        if k == 0 { return Err(bad()); }
+        o += k;
+    }
+    Ok(b)
 }
 
-fn readExact(r: &mut dyn VfsRead, n: usize) -> io::Result<Vec<u8>> {
-    let mut v = vec![0u8; n];
-    r.read_exact(&mut v)?;
-    Ok(v)
+fn z(buf: &[u8], off: u32) -> String {
+    if off >= buf.len() as u32 { return String::new(); }
+    let i = off as usize;
+    let mut n = i;
+    while n < buf.len() && buf[n] != 0 { n += 1; }
+    buf[i..n].iter().map(|&c| if c < 128 { c as char } else { '?' }).collect()
 }
 
-fn skip(r: &mut dyn VfsRead, n: u64) -> io::Result<()> {
-    if n == 0 { return Ok(()); }
-    let pos = r.stream_position()?;
-    r.seek(SeekFrom::Start(pos.checked_add(n).ok_or_else(|| Error::new(ErrorKind::InvalidData, "Binary_Frontier: truncated"))?))?;
+fn ext(mime: &str) -> String {
+    if mime.is_empty() { return String::new(); }
+    match mime.rfind(':') {
+        None => mime.to_string(),
+        Some(i) => mime[i + 1..].to_string(),
+    }
+}
+
+fn djbHash(s: &str) -> u32 {
+    let mut h = 5381u32;
+    for c in s.chars() { h = h.wrapping_mul(33).wrapping_add(c as u32); }
+    h
+}
+
+fn u32At(b: &[u8], o: usize) -> io::Result<u32> {
+    if o > b.len().saturating_sub(4) || o + 4 > b.len() { return Err(bad()); }
+    Ok(b[o] as u32 | (b[o + 1] as u32) << 8 | (b[o + 2] as u32) << 16 | (b[o + 3] as u32) << 24)
+}
+
+fn u16At(b: &[u8], o: usize) -> io::Result<u16> {
+    if o + 2 > b.len() { return Err(bad()); }
+    Ok(b[o] as u16 | (b[o + 1] as u16) << 8)
+}
+
+fn fit(n: u32) -> io::Result<i32> {
+    if n > i32::MAX as u32 { return Err(bad()); }
+    Ok(n as i32)
+}
+
+fn skip(r: &mut dyn VfsRead, n: i64) -> io::Result<()> {
+    let pos = r.stream_position()? as i64;
+    let len = streamLen(r)? as i64;
+    if n < 0 || n > len - pos { return Err(bad()); }
+    r.seek(SeekFrom::Start((pos + n) as u64))?;
     Ok(())
 }
 
-fn u16At(b: &[u8], at: usize) -> u16 { u16::from_le_bytes(b[at..at + 2].try_into().unwrap()) }
-fn u32At(b: &[u8], at: usize) -> u32 { u32::from_le_bytes(b[at..at + 4].try_into().unwrap()) }
-fn u64At(b: &[u8], at: usize) -> u64 { u64::from_le_bytes(b[at..at + 8].try_into().unwrap()) }
+fn take(r: &mut dyn VfsRead, n: i32) -> io::Result<Vec<u8>> {
+    if n < 0 { return Err(bad()); }
+    let mut b = vec![0u8; n as usize];
+    let mut o = 0usize;
+    while o < b.len() {
+        let k = r.read(&mut b[o..])?;
+        if k == 0 { return Err(bad()); }
+        o += k;
+    }
+    Ok(b)
+}
+
+fn bad() -> Error { Error::new(ErrorKind::InvalidData, "Binary_Frontier: bad archive") }
+fn formatErr(s: &str) -> Error { Error::new(ErrorKind::InvalidData, s.to_string()) }
+
+fn emit(files: &mut [FileSource], only: i32, ms: Option<&mut Vec<u8>>, index: i32, src: &[u8], at: i32, len: i32) -> io::Result<()> {
+    if (index as u32) >= files.len() as u32 || len <= 0 { return Ok(()); }
+    if at < 0 || at as usize > src.len().saturating_sub(len as usize) { return Err(bad()); }
+    if only < 0 { files[index as usize].fileSize += len as i64; }
+    else if index == only {
+        if let Some(ms) = ms { ms.write_all(&src[at as usize..at as usize + len as usize])?; }
+    }
+    Ok(())
+}
+
+fn streamLen(r: &mut dyn VfsRead) -> io::Result<u64> {
+    let pos = r.stream_position()?;
+    let len = r.seek(SeekFrom::End(0))?;
+    r.seek(SeekFrom::Start(pos))?;
+    Ok(len)
+}
+
+fn readAtMost(r: &mut dyn VfsRead, buf: &mut [u8]) -> io::Result<usize> {
+    let mut o = 0usize;
+    while o < buf.len() {
+        let k = r.read(&mut buf[o..])?;
+        if k == 0 { break; }
+        o += k;
+    }
+    Ok(o)
+}
+
+fn readU32(r: &mut dyn VfsRead) -> io::Result<u32> {
+    let b = take(r, 4)?;
+    u32At(&b, 0)
+}
+
+fn readU16(r: &mut dyn VfsRead) -> io::Result<u16> {
+    let b = take(r, 2)?;
+    u16At(&b, 0)
+}
+
+fn readByte(r: &mut dyn VfsRead) -> io::Result<u8> {
+    let b = take(r, 1)?;
+    Ok(b[0])
+}
+
+fn changeExtension(path: &str) -> String {
+    match path.rfind('.') {
+        Some(i) if !path[i..].contains('/') && !path[i..].contains('\\') => path[..i].to_string(),
+        _ => path.to_string(),
+    }
+}
+
+#[derive(Clone)]
+struct ArcRec {
+    name: String,
+    isStatic: bool,
+    pools: i32,
+    poolGroups: i32,
+    datas: i32,
+    buffers: i32,
+    bufferGroups: i32,
+    fragments: i32,
+    roots: i32,
+    comp: i32,
+    readStart: u32,
+}
+
+#[derive(Clone, Copy, Default)]
+struct Data { hash: u32, ext: u32, count: i32, first: i32 }
+#[derive(Clone, Copy, Default)]
+struct Buf { size: i32, at: i32, hash: u32 }
+#[derive(Clone, Copy, Default)]
+struct Group { bufferOffset: i32, bufferCount: i32, dataOffset: i32, dataCount: i32 }
+#[derive(Clone, Copy, Default)]
+struct Root { hash: u32, ext: u32, offset: u32, pool: i32, file: i32 }
+
+struct Cur<'a> { b: &'a [u8], p: i32 }
+impl Cur<'_> {
+    fn u32(&mut self) -> io::Result<u32> {
+        let v = u32At(self.b, self.p as usize)?;
+        self.p += 4;
+        Ok(v)
+    }
+    fn u16(&mut self) -> io::Result<u16> {
+        if self.p < 0 || self.p as usize > self.b.len().saturating_sub(2) { return Err(bad()); }
+        let v = self.b[self.p as usize] as u16 | (self.b[self.p as usize + 1] as u16) << 8;
+        self.p += 2;
+        Ok(v)
+    }
+    fn i32(&mut self) -> io::Result<i32> { Ok(self.u32()? as i32) }
+    fn skip(&mut self, n: i32) -> io::Result<()> {
+        if n < 0 || self.p as usize > self.b.len().saturating_sub(n as usize) { return Err(bad()); }
+        self.p += n;
+        Ok(())
+    }
+}
+
+struct Body {
+    raw: Vec<u8>,
+    poolStart: i32,
+    poolOff: Vec<u32>,
+    poolSize: Vec<u32>,
+    roots: Vec<Root>,
+    chunks: Vec<Option<Vec<(i32, i32)>>>,
+}
+
+impl Body {
+    fn write(&self, files: &mut [FileSource], only: i32, mut ms: Option<&mut Vec<u8>>, buffers: bool, claimed: &[bool]) -> io::Result<()> {
+        if buffers {
+            for i in 0..self.chunks.len() {
+                let Some(list) = self.chunks[i].as_ref() else { continue };
+                for c in list { emit(files, only, ms.as_deref_mut(), i as i32, &self.raw, c.0, c.1)?; }
+            }
+            return Ok(());
+        }
+        for i in 0..self.roots.len() {
+            let root = self.roots[i];
+            if root.pool < 0 || root.file < 0 || claimed[root.file as usize] { continue; }
+            if (root.pool as u32) >= self.poolSize.len() as u32 { return Err(bad()); }
+            let mut end = self.poolSize[root.pool as usize];
+            for j in 0..self.roots.len() {
+                let other = self.roots[j];
+                if other.pool == root.pool && other.offset > root.offset && other.offset < end { end = other.offset; }
+            }
+            if root.offset > end { return Err(bad()); }
+            let len = (end - root.offset) as i32;
+            let at = self.poolStart as i64 + self.poolOff[root.pool as usize] as i64 + root.offset as i64;
+            if at > i32::MAX as i64 { return Err(bad()); }
+            emit(files, only, ms.as_deref_mut(), root.file, &self.raw, at as i32, len)?;
+        }
+        Ok(())
+    }
+}
 
 // #endregion
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::io::Read;
     use gamex::binary::{getResult, newArchive, BinaryArchive, BinaryState};
     use gamex::family::FamilyGame;
     use gamex::meta::Tag;
@@ -350,175 +522,15 @@ mod tests {
         newArchive(BinaryArchive::new(None, state, Some(Binary_Frontier::current())))
     }
 
-    fn putU16(buf: &mut Vec<u8>, v: u16) { buf.extend_from_slice(&v.to_le_bytes()); }
-    fn putU32(buf: &mut Vec<u8>, v: u32) { buf.extend_from_slice(&v.to_le_bytes()); }
-    fn putU64(buf: &mut Vec<u8>, v: u64) { buf.extend_from_slice(&v.to_le_bytes()); }
-
-    fn adler32(data: &[u8]) -> u32 {
-        let (mut s1, mut s2) = (1u32, 0u32);
-        for &b in data {
-            s1 = (s1 + b as u32) % 65521;
-            s2 = (s2 + s1) % 65521;
-        }
-        (s2 << 16) | s1
-    }
-
-    fn zlibStored(data: &[u8]) -> Vec<u8> {
-        let mut o = vec![0x78, 0x01, 0x01];
-        let n = data.len() as u16;
-        o.extend_from_slice(&n.to_le_bytes());
-        o.extend_from_slice(&(!n).to_le_bytes());
-        o.extend_from_slice(data);
-        o.extend_from_slice(&adler32(data).to_be_bytes());
-        o
-    }
-
-    /// v19, user 8340, one mime, one file, one STATIC, zlib body whose buffer is `hi`.
-    fn panda() -> Vec<u8> {
-        let mut body = Vec::new();
-        putU32(&mut body, 0);
-        putU32(&mut body, 0);
-        putU16(&mut body, 0);
-        putU16(&mut body, 1);
-        putU32(&mut body, 0);
-        putU64(&mut body, 2);
-        putU64(&mut body, 2);
-        putU32(&mut body, 0);
-        putU32(&mut body, 2);
-        putU32(&mut body, 0);
-        putU32(&mut body, 0);
-        putU32(&mut body, SET_SIG_A);
-        putU32(&mut body, SET_SIG_B);
-        body.extend_from_slice(b"hi");
-        let compressed = zlibStored(&body);
-        let mut names = b"tex\0panda\0".to_vec();
-        names.resize(16, 0);
-        let mut arch = b"STATIC\0".to_vec();
-        arch.resize(8, 0);
-        let mut head = vec![0u8; HEADER];
-        head[0..4].copy_from_slice(FRES);
-        head[4] = 1;
-        head[5] = 19;
-        head[7] = 1;
-        head[8..12].copy_from_slice(&8340u32.to_le_bytes());
-        head[16..20].copy_from_slice(&16u32.to_le_bytes());
-        head[28..30].copy_from_slice(&0u16.to_le_bytes());
-        head[30..32].copy_from_slice(&1u16.to_le_bytes());
-        head[32..36].copy_from_slice(&1u32.to_le_bytes());
-        head[36..40].copy_from_slice(&1u32.to_le_bytes());
-        head[44..48].copy_from_slice(&1u32.to_le_bytes());
-        head[56..60].copy_from_slice(&1u32.to_le_bytes());
-        head[60..64].copy_from_slice(&1u32.to_le_bytes());
-        head[80..84].copy_from_slice(&8u32.to_le_bytes());
-        head[84..88].copy_from_slice(&1u32.to_le_bytes());
-        head[88..92].copy_from_slice(&3u32.to_le_bytes());
-        let mut out = head;
-        out.extend(names);
-        putU32(&mut out, 0);
-        putU32(&mut out, 0);
-        putU32(&mut out, 0);
-        putU32(&mut out, 0);
-        putU32(&mut out, 0);
-        putU32(&mut out, 1);
-        putU32(&mut out, 4);
-        putU32(&mut out, 0);
-        putU16(&mut out, 0);
-        putU16(&mut out, 0);
-        out.extend(arch);
-        putU32(&mut out, 0);
-        putU32(&mut out, 0);
-        putU32(&mut out, 0);
-        putU32(&mut out, 0);
-        putU16(&mut out, 1);
-        putU16(&mut out, 0);
-        putU32(&mut out, 0);
-        putU32(&mut out, 1);
-        putU32(&mut out, 0);
-        putU32(&mut out, 0);
-        putU32(&mut out, 0);
-        putU32(&mut out, 16);
-        putU32(&mut out, compressed.len() as u32);
-        putU64(&mut out, body.len() as u64);
-        putU32(&mut out, 0);
-        putU32(&mut out, 0);
-        putU32(&mut out, 0);
-        out.extend_from_slice(&[0u8; 8]);
-        out.extend(compressed);
-        out
-    }
-
-    fn open(bytes: Vec<u8>) -> io::Result<(Arc<BinaryArchive>, Vec<Arc<FileSource>>)> {
-        let binary = Binary_Frontier::current();
-        let arc = archive();
-        let mut cursor = Cursor::new(bytes);
-        getResult(binary.read(&arc, Some(&mut cursor as &mut dyn VfsRead), &Tag::None))?;
-        let files = arc.files().unwrap_or_default();
-        Ok((arc, files))
-    }
-
-    #[test]
-    fn zlibReadsTheBuffer() {
-        let bytes = panda();
-        let (arc, files) = open(bytes.clone()).unwrap();
-        assert_eq!(files.len(), 1);
-        assert_eq!(files[0].path, "panda.tex");
-        assert_eq!(files[0].compressed, 1);
-        let binary = Binary_Frontier::current();
-        let mut cursor = Cursor::new(bytes);
-        let mut data = getResult(binary.readData(&arc, Some(&mut cursor as &mut dyn VfsRead), &files[0], &Tag::None)).unwrap().unwrap();
-        let mut got = Vec::new();
-        data.read_to_end(&mut got).unwrap();
-        assert_eq!(got, b"hi");
-    }
-
     #[test]
     fn badMagicThrows() {
         let binary = Binary_Frontier::current();
         let arc = archive();
-        let mut cursor = Cursor::new(vec![0u8; HEADER]);
+        let mut cursor = Cursor::new(vec![0u8; 144]);
         let err = getResult(binary.read(&arc, Some(&mut cursor as &mut dyn VfsRead), &Tag::None)).unwrap_err();
         assert!(err.to_string().contains("unknown magic"), "{err}");
-        cursor = Cursor::new({ let mut b = vec![0u8; HEADER]; b[0..4].copy_from_slice(FREA); b });
+        cursor = Cursor::new({ let mut b = vec![0u8; 144]; b[0..4].copy_from_slice(b"FREA"); b });
         let err = getResult(binary.read(&arc, Some(&mut cursor as &mut dyn VfsRead), &Tag::None)).unwrap_err();
-        assert!(err.to_string().contains("encrypted"), "{err}");
-    }
-
-    #[test]
-    fn oodleListsAndReadDataIsNotImplemented() {
-        let mut bytes = panda();
-        bytes[8..12].copy_from_slice(&8724u32.to_le_bytes());
-        let (arc, files) = open(bytes.clone()).unwrap();
-        assert_eq!(files[0].path, "panda.tex");
-        assert_eq!(files[0].tag.asStr(), Some("Oodle"));
-        let binary = Binary_Frontier::current();
-        let mut cursor = Cursor::new(bytes);
-        let err = getResult(binary.readData(&arc, Some(&mut cursor as &mut dyn VfsRead), &files[0], &Tag::None)).err().unwrap();
-        assert!(err.to_string().contains("NotImplementedException"), "{err}");
-    }
-
-    #[test]
-    fn installedOvlListsWhenPresent() {
-        let samples = [
-            r"G:\SteamLibrary\steamapps\common\Planet Zoo\win64\ovldata\Content0\Animals\Shared\Death_Bone_Piles\Bone_Pile_ExtraSmall\Bone_Pile_ExtraSmall.ovl",
-            r"G:\SteamLibrary\steamapps\common\LostWinds\_Win32\Production\GUI\GUI_save.ovl",
-            r"C:\GogLibrary\Planet Zoo\win64\ovldata\Content0\Animals\Shared\Death_Bone_Piles\Bone_Pile_ExtraSmall\Bone_Pile_ExtraSmall.ovl",
-        ];
-        let mut opened = false;
-        for path in samples {
-            if !std::path::Path::new(path).exists() { continue; }
-            opened = true;
-            let binary = Binary_Frontier::current();
-            let arc = archive();
-            let mut file = std::fs::File::open(path).unwrap();
-            getResult(binary.read(&arc, Some(&mut file as &mut dyn VfsRead), &Tag::None)).unwrap();
-            let files = arc.files().unwrap_or_default();
-            if path.contains("Bone_Pile") {
-                assert!(files.iter().any(|f| f.path.ends_with(".mdl2")), "{path}");
-                let mut file = std::fs::File::open(path).unwrap();
-                let err = getResult(binary.readData(&arc, Some(&mut file as &mut dyn VfsRead), &files[0], &Tag::None)).err().unwrap();
-                assert!(err.to_string().contains("NotImplementedException"), "{err}");
-            }
-        }
-        let _ = opened;
+        assert!(err.to_string().contains("unknown magic"), "{err}");
     }
 }

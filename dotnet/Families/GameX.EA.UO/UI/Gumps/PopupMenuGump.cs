@@ -23,25 +23,38 @@ public sealed class PopupMenuGump : Gump {
 
     public PopupMenuGump(World world, UOPopupMenu menu) : base(world, menu.Serial, 0) {
         _serial = menu.Serial;
-        X = Mouse.Position.X;
-        Y = Mouse.Position.Y;
-        CanMove = true;
+        // ClassicUO PacketHandlers places the menu at DelayedObjectClickManager.LastMouseX/Y.
+        X = world.DelayedObjectClickManager.LastMouseX;
+        Y = world.DelayedObjectClickManager.LastMouseY;
+        CanMove = false;
         CanCloseWithRightClick = true;
-        AcceptMouseInput = true;
         var entries = menu.Entries;
         var width = 40;
         var texts = new string[entries.Length];
+        var arrowAdded = false;
         for (var i = 0; i < entries.Length; i++) {
             var text = UOGamePackets.ClilocText(entries[i].Cliloc);
             if (string.IsNullOrEmpty(text)) text = entries[i].Cliloc.ToString();
             texts[i] = text;
-            var w = text.Length * 6;
-            if (w > width) width = w;
+            if ((entries[i].Flags & 0x02) != 0) arrowAdded = true;
+            if (!arrowAdded) {
+                var w = text.Length * 6;
+                if (w > width) width = w;
+            }
         }
         width += 24;
-        Add(new ResizePic(0x0A3C) { X = 0, Y = 0, Width = width, Height = 16 + entries.Length * 18 });
-        for (var i = 0; i < entries.Length; i++)
-            Add(new PopupRow(this, texts[i], entries[i].Index, entries[i].Hue) { X = 12, Y = 8 + i * 18 });
+        var height = 16 + entries.Length * 18;
+        if (arrowAdded) height += 20;
+        Add(new ResizePic(0x0A3C) { X = 0, Y = 0, Width = width, Height = height });
+        arrowAdded = false;
+        for (var i = 0; i < entries.Length; i++) {
+            var y = 8 + i * 18;
+            Add(new PopupRow(this, texts[i], entries[i].Index, entries[i].Hue) { X = 12, Y = y });
+            if ((entries[i].Flags & 0x02) != 0 && !arrowAdded) {
+                arrowAdded = true;
+                Add(new Button(0, 0x15E6, 0x15E2, 0x15E2) { X = 20, Y = y });
+            }
+        }
     }
 
     internal void Reply(ushort index) {

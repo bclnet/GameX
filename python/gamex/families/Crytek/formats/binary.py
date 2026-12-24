@@ -3,7 +3,7 @@ from openx.core import BinaryReader, StreamIterators, ForwardStream
 from gamex import FileSource, ArcBinaryT
 from Crypto.Cipher import AES
 # Binary_Cry3 lives in cryengine. Warhorse still imports it from this module.
-from gamex.families.Crytek.formats.cryengine.binary import Binary_Cry3
+from gamex.families.Crytek.formats.cryengine.binary import Binary_Cry3, Binary_CryFile
 
 # typedefs
 class BinaryArchive: pass

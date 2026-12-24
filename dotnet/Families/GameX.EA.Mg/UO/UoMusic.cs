@@ -21,8 +21,6 @@ public static class UoMusic {
     static int _tries;
     static Song _song; // held so SetEnabled does not call FromUri again
     static bool _indexed;
-    static int _soundSeen;
-    static int _musicSeen;
     static bool _soundOnce;
     static Archive _pack;
     static bool _packTried;
@@ -67,14 +65,15 @@ public static class UoMusic {
             }
             path ??= stones ?? files[0];
             _tries++;
+            var volume = LoginVolume();
             if (Path.GetExtension(path).Equals(".mp3", StringComparison.OrdinalIgnoreCase))
-                UoMp3.Start(path, true, 0.4f, false);
+                UoMp3.Start(path, true, volume, false);
             else if (Path.GetExtension(path).Equals(".wav", StringComparison.OrdinalIgnoreCase))
-                PlayWav(path, true);
+                PlayWav(path, true, volume);
             else {
                 var song = Song.FromUri(Path.GetFileNameWithoutExtension(path), new Uri(path));
                 MediaPlayer.IsRepeating = true;
-                MediaPlayer.Volume = 0.4f;
+                MediaPlayer.Volume = volume;
                 MediaPlayer.Play(song);
                 _song = song;
             }
@@ -93,25 +92,7 @@ public static class UoMusic {
     /// 0 is nothing new. Any other value plays once, including when it returns after a 0.
     /// </summary>
     static void Poll() {
-        var clientPath = UltimaOnline.Current?.ClientPath;
-        if (string.IsNullOrEmpty(clientPath)) return;
-        var sound = UOLoginNet.SoundIndex;
-        if (sound != _soundSeen) {
-            _soundSeen = sound;
-            if (sound != 0)
-                try { PlaySound(sound); }
-                catch (Exception ex) { LogSoundOnce($"UO sound: {ex.GetType().Name}: {ex.Message}"); }
-        }
-        var music = UOLoginNet.MusicIndex;
-        if (music != _musicSeen) {
-            _musicSeen = music;
-            if (music == 0) { StopIndexed(); return; }
-            try { PlayMusic(clientPath, music); }
-            catch (Exception ex) {
-                Console.WriteLine($"UO music: {ex.GetType().Name}: {ex.Message}");
-                Console.Out.Flush();
-            }
-        }
+        // GameController drains TakeSound and TakeMusic into AudioManager. Poll only keeps the login song.
     }
 
     /// <summary>
@@ -129,9 +110,27 @@ public static class UoMusic {
         UoMp3.SetEnabled(on);
     }
 
-    public static void PlayEffect(int index) {
-        if (index <= 0) return;
-        try { PlaySound(index); }
+    /// <summary>
+    /// Sets the playing song volume. LoginGump and AudioManager reach this by reflection because UO cannot reference Mg.
+    /// </summary>
+    public static void SetVolume(float volume) {
+        if (_song != null) MediaPlayer.Volume = volume;
+        if (_musicFx != null) _musicFx.Volume = volume;
+        UoMp3.SetVolume(volume);
+    }
+
+    // AudioManager.SOUND_DELTA is 250. Login volume is LoginMusicVolume / SOUND_DELTA, or 0 when login music is off.
+    static float LoginVolume() =>
+        UOSettings.GetBool("loginMusic", true) ? UOSettings.GetInt("loginMusicVolume", 70) / 250f : 0f;
+
+    // ClassicUO PlayMusic: MusicVolume / SOUND_DELTA, or 0 when music is off.
+    static float ScoreVolume() =>
+        UOSettings.GetBool("EnableMusic", true) ? UOSettings.GetInt("MusicVolume", 100) / 250f : 0f;
+
+    public static void PlayEffect(int index, float volume) {
+        if (index <= 0 || volume <= 0f) return;
+        if (volume > 1f) volume = 1f;
+        try { PlaySound(index, volume); }
         catch (Exception ex) { LogSoundOnce($"UO sound: {ex.GetType().Name}: {ex.Message}"); }
     }
 
@@ -186,7 +185,7 @@ public static class UoMusic {
     /// A RIFF entry is already a wav. Otherwise the entry is a 40-byte name and 16-bit mono 22050 PCM,
     /// which SoundEffect plays with no decoder. Anything else is logged once.
     /// </summary>
-    static void PlaySound(int index) {
+    static void PlaySound(int index, float volume) {
         var pack = SoundPack();
         if (pack == null) return;
         var data = ReadSound(pack, index);
@@ -203,7 +202,7 @@ public static class UoMusic {
             label = SoundName(data) ?? index.ToString();
         }
         else { LogSoundOnce("UO sound: not a wav"); return; }
-        if (!fx.Play(0.4f, 0f, 0f)) { fx.Dispose(); return; }
+        if (!fx.Play(volume, 0f, 0f)) { fx.Dispose(); return; }
         Hold(fx);
         Console.WriteLine($"UO sound: {label}");
         Console.Out.Flush();
@@ -283,17 +282,18 @@ public static class UoMusic {
             Console.Out.Flush();
             return;
         }
+        var volume = ScoreVolume();
         if (Path.GetExtension(path).Equals(".wav", StringComparison.OrdinalIgnoreCase))
-            PlayWav(path, row.loop);
+            PlayWav(path, row.loop, volume);
         else if (Path.GetExtension(path).Equals(".mp3", StringComparison.OrdinalIgnoreCase)) {
             StopSong();
-            UoMp3.Start(path, row.loop, 0.4f, true);
+            UoMp3.Start(path, row.loop, volume, true);
             _indexed = true;
         }
         else {
             var song = Song.FromUri(Path.GetFileNameWithoutExtension(path), new Uri(path));
             MediaPlayer.IsRepeating = row.loop;
-            MediaPlayer.Volume = 0.4f;
+            MediaPlayer.Volume = volume;
             MediaPlayer.Play(song);
             _song = song;
             _indexed = true;
@@ -302,12 +302,12 @@ public static class UoMusic {
         Console.Out.Flush();
     }
 
-    static void PlayWav(string path, bool loop) {
+    static void PlayWav(string path, bool loop, float volume = 0.4f) {
         using var fs = File.OpenRead(path);
         var fx = SoundEffect.FromStream(fs);
         var inst = fx.CreateInstance();
         inst.IsLooped = loop;
-        inst.Volume = 0.4f;
+        inst.Volume = volume;
         _musicFx?.Dispose();
         _musicEffect?.Dispose();
         _musicFx = inst;

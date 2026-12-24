@@ -9,25 +9,71 @@ def _buf(x) -> bool: return isinstance(x, (bytes, bytearray, memoryview))
 
 #region Doboz
 
-def decompressDoboz(r: BinaryReader, length: int, newLength: int, targetSize: int = None): raise NotImplementedError('Doboz')
+# Reader form returns DobozDecoder.Decode bytes. (source, sourceSize, target, targetSize) returns the written length.
+def decompressDoboz(r: BinaryReader, length: int, newLength: int, targetSize: int = None):
+    from ...._LIB.compression.doboz import DobozDecoder
+    if _buf(r) and _buf(newLength):
+        source, sourceSize, target = r, length, newLength
+        if not isinstance(target, bytearray): target = bytearray(target)
+        n = DobozDecoder.decode(source, 0, sourceSize, target, 0, targetSize if isinstance(targetSize, int) else len(target))
+        if not isinstance(newLength, bytearray): newLength[:n] = target[:n]
+        return n
+    data = r.readBytes(length)
+    return DobozDecoder.decode(data, 0, len(data))
 
 #endregion
 
 #region Lz4
 
-def decompressLz4(r: BinaryReader, length: int, newLength: int = None): raise NotImplementedError('LZ4')
+# Reader form reads length bytes, decodes into a newLength buffer, and returns those bytes.
+# (source, target) writes into target and returns the written length.
+def decompressLz4(r: BinaryReader, length: int, newLength: int = None):
+    from ...._LIB.compression.lz4 import LZ4Codec
+    if _buf(r) and _buf(length):
+        source, target = r, length
+        out = target if isinstance(target, bytearray) else bytearray(len(target))
+        n = LZ4Codec.decode(source, out)
+        if not isinstance(target, bytearray): target[:n] = out[:n]
+        return n
+    data = r.readBytes(length)
+    res = bytearray(newLength)
+    n = LZ4Codec.decode(data, res)
+    if n != newLength: raise Exception('LZ4')
+    return bytes(res)
 
 #endregion
 
 #region Lzo
 
-def decompressLzo(r: BinaryReader, length: int, newLength: int = None): raise NotImplementedError('LZO')
+# Reader form reads length packed bytes into a newLength buffer. (source, target) writes into target and returns the written length.
+def decompressLzo(r: BinaryReader, length: int, newLength: int = None):
+    from ...._LIB.compression.lzo import Lzo1xDecompressor
+    if _buf(r) and _buf(length):
+        source, target = bytes(r), length
+        out = target if isinstance(target, bytearray) else bytearray(len(target))
+        z = Lzo1xDecompressor(source, out)
+        result = z.decompress()
+        if result != 0: raise Exception(f'LZO decompression failure ({result})')
+        n = z.outputPointer
+        if not isinstance(target, bytearray): target[:n] = out[:n]
+        return n
+    data = bytes(r.readBytes(length))
+    res = bytearray(newLength)
+    z = Lzo1xDecompressor(data, res)
+    result = z.decompress()
+    if result != 0: raise Exception(f'LZO decompression failure ({result})')
+    return bytes(res[:z.outputPointer])
 
 #endregion
 
 #region Lzf
 
-def decompressLzf(r: BinaryReader, length: int, buffer: bytearray = None): raise NotImplementedError('LZF')
+# Reader form writes into buffer and returns the written length. (source, target) returns the written length.
+def decompressLzf(r: BinaryReader, length: int, buffer: bytearray = None):
+    from ...._LIB.compression.lzf import Lzf
+    if _buf(r) and _buf(length): return Lzf.decompress(r, length)
+    data = r.readBytes(length)
+    return Lzf.decompress(data, buffer)
 
 #endregion
 
@@ -241,7 +287,12 @@ def decompressLzss(r: BinaryReader, length: int, newLength: int = None):
 
 #region Xmem
 
-def decompressXmem(r: BinaryReader, length: int, newLength: int, codec: int = 1): raise NotImplementedError('XCompress')
+def decompressXmem(r: BinaryReader, length: int, newLength: int, codec: int = 1) -> bytes:
+    from ...._LIB.compression.xcompress import XMEMCODEC, DecompressionContext
+    res = [bytearray(newLength)]
+    with DecompressionContext(XMEMCODEC(codec)) as ctx:
+        ctx.decompress(r.readBytes(length), res)
+    return res[0]
 
 # Not a C# method. Xbox callers import this; it still calls xcompress.
 def decompressXbox(r: BinaryReader, length: int, newLength: int, codec: int = 1) -> bytes:

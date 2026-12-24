@@ -38,7 +38,7 @@ public sealed class WorldMapEntityManager {
     public bool Enabled {
         get {
             var clear = UltimaOnline.Current == null || UltimaOnline.Current.Plain;
-            return ((UOLoginNet.Features & NewMovement) == 0 || _ackReceived)
+            return ((UOLoginNet.ClientFlags & NewMovement) == 0 || _ackReceived)
                 && clear
                 && UOSettings.GetBool("WorldMapShowParty", true)
                 && UIManager.GetGump<WorldMapGump>() != null;
@@ -53,7 +53,7 @@ public sealed class WorldMapEntityManager {
 
     public void SetEnable(bool v) {
         var plain = UltimaOnline.Current == null || UltimaOnline.Current.Plain;
-        if ((UOLoginNet.Features & NewMovement) != 0 && !_ackReceived) v = false;
+        if ((UOLoginNet.ClientFlags & NewMovement) != 0 && !_ackReceived) v = false;
         else if (!plain && !_ackReceived) v = false;
         if (v) RequestServerPartyGuildInfo(true);
     }
@@ -151,8 +151,8 @@ public sealed class WorldMapEntityManager {
         var player = UOLoginNet.PlayerSerial;
         if (player == 0) return true;
         if (actor.Serial == player) return false;
-        var dx = Math.Abs(actor.X - UOLoginNet.PlayerX);
-        var dy = Math.Abs(actor.Y - UOLoginNet.PlayerY);
+        var dx = Math.Abs(actor.X - UOLoginNet.RangeX);
+        var dy = Math.Abs(actor.Y - UOLoginNet.RangeY);
         var distance = dx > dy ? dx : dy;
         return distance > UOLoginNet.ViewRange;
     }

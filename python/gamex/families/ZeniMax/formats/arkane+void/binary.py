@@ -22,12 +22,12 @@ class Binary_Void(ArcBinaryT):
     # read
     def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
         # must be .index file
-        if _pathExtension(source.filePath) != '.index': raise Exception('must be a .index file')
+        if _pathExtension(source.binPath) != '.index': raise Exception('must be a .index file')
 
         files = source.files = []
 
         # master.index file
-        if source.filePath == 'master.index':
+        if source.binPath == 'master.index':
             MAGIC = 0x04534552
             SubMarker = 0x18000000
             EndMarker = 0x01000000
@@ -49,8 +49,8 @@ class Binary_Void(ArcBinaryT):
             return
 
         # find files
-        fileSystem = source.fileSystem
-        resourcePath = f'{source.filePath[:-6]}.resources'
+        fileSystem = source.vfx
+        resourcePath = f'{source.binPath[:-6]}.resources'
         if not fileSystem.fileExists(resourcePath): raise Exception('Unable to find resources extension')
         sharedResourcePath = next((x for x in ['shared_2_3.sharedrsc',
             'shared_2_3_4.sharedrsc',
@@ -65,9 +65,9 @@ class Binary_Void(ArcBinaryT):
         files = source.files = []
         for _ in range(numFiles):
             id = r.readUInt32E()
-            tag1 = r.readL32Encoding()
-            tag2 = r.readL32Encoding()
-            path = (r.readL32Encoding() or '').replace('\\', '/')
+            tag1 = r.readL32UString()
+            tag2 = r.readL32UString()
+            path = (r.readL32UString() or '').replace('\\', '/')
             file = r.readS(self.V_File)
             useSharedResources = (file.flags & 0x20) != 0 and file.flags2 == 0x8000
             if useSharedResources and not sharedResourcePath: raise Exception('sharedResourcePath not available')

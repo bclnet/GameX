@@ -182,10 +182,10 @@ public class StbTextBox : Control {
         Place(x, y);
     }
 
-    public override bool OnMouseDoubleClick(int x, int y) {
-        if (NoSelection || _text.Length == 0) return false;
+    public override bool OnMouseDoubleClick(int x, int y, int button) {
+        if (NoSelection || _text.Length == 0) return base.OnMouseDoubleClick(x, y, button);
         Place(x, y);
-        if (_caret < 0 || _caret >= _text.Length || char.IsWhiteSpace(_text[_caret])) return false;
+        if (_caret < 0 || _caret >= _text.Length || char.IsWhiteSpace(_text[_caret])) return base.OnMouseDoubleClick(x, y, button);
         var idx = _caret;
         if (idx - 1 >= 0 && char.IsWhiteSpace(_text[idx - 1])) idx++;
         _selectStart = MovePrevWord(idx);

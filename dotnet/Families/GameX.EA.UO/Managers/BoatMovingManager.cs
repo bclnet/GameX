@@ -8,7 +8,7 @@ namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO boat step queue. Slow is 1000 ms, normal 500, fast 250, and a speed above 4 is speed * 10.
-/// MoveRequest sends the existing 0xBF 0x33. House tiles are not in this tree, so the pose stays here.
+/// MoveRequest sends the existing 0xBF 0x33. HouseManager.ReloadMoved places stored 0xD8 pieces after the foundation tile moves.
 /// </summary>
 public sealed class BoatMovingManager {
     const int SlowInterval = 1000;

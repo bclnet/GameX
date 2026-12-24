@@ -1,8 +1,12 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
 using OpenX.Client;
+using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Text;
 
 namespace GameX.EA.UO;
 
@@ -42,16 +46,30 @@ public sealed class LoginScene : SceneBase {
     Direction _lastBoatDirection;
     readonly List<UOEquipState> _boatEquip = new();
     bool _hasGoal;
+    bool _followGoal;
     bool _useObjectHandles;
     bool _partyHealCursor;
     bool _kUp, _kDown, _kLeft, _kRight, _kRun;
+    bool _macroWalkHeld;
+    byte _macroWalkDir;
+    bool _requestedWarMode;
     byte? _pad;
     int _goalX, _goalY;
     int _stuckX, _stuckY, _stuckPx, _stuckPy, _stuckAt;
+    Binary_TileData.ItemData[] _targetTiles;
+    bool _targetTilesMiss;
+    uint _lastLeftDown;
+    bool _mouseLeftDown;
+    uint _holdMouseTime;
+    uint _pingTime;
+    readonly List<UOPathPoint> _serverPath = new();
+    readonly List<UOEquipState> _holdEquip = new();
 
     public LoginScene(World world) {
         _world = world;
         _path = new Pathfinder(world);
+        _world.Pathfinder = _path;
+        _walker.World = world;
     }
 
     public World World => _world;
@@ -61,6 +79,35 @@ public sealed class LoginScene : SceneBase {
     public CityInfo[] Cities { get; set; }
     public string[] Servers { get; private set; }
     public string[] Characters { get; private set; }
+
+    /// <summary>ClassicUO LoginScene.StepBack. Connecting, server, character, and popup close the socket and return to Main.</summary>
+    /// <summary>ClassicUO LoginScene.DeleteCharacter. Sends 0x83 only on the character selection step.</summary>
+    public void DeleteCharacter(int index) {
+        if (CurrentLoginStep == LoginSteps.CharacterSelection)
+            UOLoginNet.DeleteCharacter(index);
+    }
+
+    public void StepBack() {
+        // ClassicUO StepBack clears the popup text first.
+        PopupMessage = null;
+        switch (CurrentLoginStep) {
+            case LoginSteps.Connecting:
+            case LoginSteps.VerifyingAccount:
+            case LoginSteps.ServerSelection:
+                CurrentLoginStep = LoginSteps.Main;
+                UOLoginNet.Disconnect();
+                break;
+            case LoginSteps.CharacterCreation:
+                CurrentLoginStep = LoginSteps.CharacterSelection;
+                break;
+            case LoginSteps.PopUpMessage:
+            case LoginSteps.CharacterSelection:
+                UOLoginNet.Disconnect();
+                Characters = null;
+                CurrentLoginStep = LoginSteps.Main;
+                break;
+        }
+    }
     public string PopupMessage { get; set; }
     public byte ServerIndex { get; private set; }
     public string ServerName { get; internal set; }
@@ -83,7 +130,7 @@ public sealed class LoginScene : SceneBase {
             var uo = UltimaOnline.Current;
             if (uo != null && !string.IsNullOrEmpty(uo.Host) && uo.Port > 0) {
                 CurrentLoginStep = LoginSteps.Connecting;
-                UOLoginNet.Begin(uo.Host, uo.Port, Account, Password, uo.Version, uo.VersionText, uo.Plain);
+                UOLoginNet.Begin(uo.Host, uo.Port, Account, Password, uo.Version, uo.VersionText, uo.Plain, UOSettings.Get("Language", "ENU"));
             }
         }
     }
@@ -92,6 +139,7 @@ public sealed class LoginScene : SceneBase {
         if (IsDestroyed) return;
         UIManager.Clear();
         _currentGump = null;
+        GameCursor.IsLoading = false;
         base.Unload();
     }
 
@@ -116,8 +164,15 @@ public sealed class LoginScene : SceneBase {
                     break;
                 case UOLoginPhase.CharactersReady:
                     Characters = characters;
+                    Cities = ReadCities();
                     CurrentLoginStep = LoginSteps.CharacterSelection;
-                    if (CanAutologin) {
+                    // ClassicUO ReceiveCharacterList: StartCharCreation when no slot has a name, including when autologin is off.
+                    var haveAnyCharacter = false;
+                    if (characters != null)
+                        for (var i = 0; i < characters.Length; i++)
+                            if (!string.IsNullOrEmpty(characters[i])) { haveAnyCharacter = true; break; }
+                    if (!haveAnyCharacter) CurrentLoginStep = LoginSteps.CharacterCreation;
+                    else if (CanAutologin) {
                         _autoLogin = false;
                         var slot = UOLoginSettings.CharacterSlot(characters, Account, ServerName);
                         if (slot >= 0) {
@@ -129,6 +184,9 @@ public sealed class LoginScene : SceneBase {
                     }
                     break;
                 case UOLoginPhase.Failed:
+                    // ClassicUO OnNetClientDisconnected returns during CharacterCreation and leaves the popup unset.
+                    if (CurrentLoginStep == LoginSteps.CharacterCreation)
+                        break;
                     PopupMessage = message;
                     CurrentLoginStep = LoginSteps.PopUpMessage;
                     break;
@@ -138,10 +196,18 @@ public sealed class LoginScene : SceneBase {
                 case UOLoginPhase.WorldEntered:
                     CurrentLoginStep = LoginSteps.InWorld;
                     _world.Macros.Clear();
+                    CombatBookGump.ResetAbilities();
                     _world.Macros.Load();
                     _world.InfoBars.Load();
                     _world.SkillsGroupManager.Load();
                     _world.CommandManager.Initialize();
+                    // ClassicUO GameScene constructor: UIManager.ContainerScale = ContainersScale / 100.
+                    UIManager.ContainerScale = UOSettings.GetInt("ContainersScale", 100) / 100f;
+                    // ClassicUO EnterWorld: Audio.UpdateCurrentMusicVolume after custom light.
+                    GameController.UpdateCurrentMusicVolume();
+                    // ClassicUO enter, from CV_70796, sends ShowPublicHouseContent.
+                    if ((UltimaOnline.Current?.Version ?? default) >= ClientVersion.CV_70796)
+                        UOLoginNet.Send(OutgoingPackets.Send_ShowPublicHouseContent(UOSettings.GetBool("ShowHouseContent", false)));
                     break;
                 case UOLoginPhase.LoggedOut:
                     // Main does not autologin. Do not call Load or Begin.
@@ -149,7 +215,9 @@ public sealed class LoginScene : SceneBase {
                     _rightWalk = false;
                     _continueRun = false;
                     _hasGoal = false;
+                    _followGoal = false;
                     _kUp = _kDown = _kLeft = _kRight = _kRun = false;
+                    _macroWalkHeld = false;
                     _pad = null;
                     _path.Stop();
                     _world.Items.Clear();
@@ -157,10 +225,12 @@ public sealed class LoginScene : SceneBase {
                     _world.TargetManager.Reset();
                     _world.Macros.Save();
                     _world.Macros.Clear();
+                    CombatBookGump.ResetAbilities();
                     _world.InfoBars.Save();
                     _world.SkillsGroupManager.Save();
                     _world.CommandManager.UnRegisterAll();
                     _world.ChatManager.Clear();
+                    ChatGump.ClearSession();
                     _world.DelayedObjectClickManager.Clear();
                     _world.ClearSession();
                     GameController.StopAudio();
@@ -173,7 +243,31 @@ public sealed class LoginScene : SceneBase {
                     break;
             }
         }
+        // ClassicUO PacketHandlers.UpdateCharacterList returns when world.InGame.
+        if (CurrentLoginStep != LoginSteps.InWorld) {
+            while (PacketHandlers.TakeCharacterList(out var chars)) {
+                Characters = chars.Names;
+                if (CurrentLoginStep != LoginSteps.PopUpMessage) PopupMessage = null;
+                CurrentLoginStep = LoginSteps.CharacterSelection;
+                var selection = UIManager.GetGump<CharacterSelectionGump>();
+                selection?.Dispose();
+                if (_currentGump == selection) _currentGump = null;
+                if (_lastLoginStep == LoginSteps.CharacterSelection) _lastLoginStep = LoginSteps.Main;
+            }
+        }
+        else while (PacketHandlers.TakeCharacterList(out _)) { }
+        // ClassicUO OnNetClientConnected sets VerifyingAccount after the socket connects. Started is set after the seed and the 0x80.
+        if (CurrentLoginStep == LoginSteps.Connecting && UOLoginNet.Started)
+            CurrentLoginStep = LoginSteps.VerifyingAccount;
+        // ClassicUO PacketHandlers.LoginDelay returns when world.InGame.
+        if (CurrentLoginStep != LoginSteps.InWorld) {
+            while (PacketHandlers.TakeLoginDelay(out var delay)) {
+                LoginDelay = (delay.Low, delay.High);
+            }
+        }
+        else while (PacketHandlers.TakeLoginDelay(out _)) { }
         if (_lastLoginStep != CurrentLoginStep) {
+            GameCursor.IsLoading = false;
             if (CurrentLoginStep != LoginSteps.InWorld) {
                 _world.Items.Clear();
                 _world.Mobiles.Clear();
@@ -185,12 +279,41 @@ public sealed class LoginScene : SceneBase {
                 prev?.Dispose();
             }
             _lastLoginStep = CurrentLoginStep;
+            // ClassicUO GetGumpForStep resets the ping clock on ServerSelection and CharacterCreation.
+            if (CurrentLoginStep == LoginSteps.ServerSelection || CurrentLoginStep == LoginSteps.CharacterCreation)
+                _pingTime = Time.Ticks + 60000;
+        }
+        // ClassicUO UpdateCharacterList keeps PopupMessage and adds a modal OK loading gump on character selection.
+        if (CurrentLoginStep == LoginSteps.CharacterSelection && !string.IsNullOrWhiteSpace(PopupMessage)) {
+            UIManager.Add(new PopupMessageGump(_world, this, true) { IsModal = true });
+            PopupMessage = null;
+        }
+        // ClassicUO LoginScene.Update pings every 60s on CharacterCreation and CharacterSelection.
+        if ((CurrentLoginStep == LoginSteps.CharacterCreation || CurrentLoginStep == LoginSteps.CharacterSelection) && Time.Ticks > _pingTime) {
+            UOLoginNet.SendPing();
+            _pingTime = Time.Ticks + 60000;
         }
         UIManager.Update();
         if (CurrentLoginStep == LoginSteps.InWorld) PropTip.Poll(_world);
+        _world.Update();
+        if (CurrentLoginStep == LoginSteps.InWorld) {
+            UOLoginNet.SmoothBoat = UOSettings.GetBool("UseSmoothBoatMovement", false);
+            while (UOLoginNet.TakeBoatStep(out var boat)) {
+                _world.BoatMovingManager.AddStep(boat.Serial, boat.Speed, (Direction)boat.Moving, (Direction)boat.Facing, boat.X, boat.Y, (sbyte)boat.Z);
+                var ents = boat.Entities;
+                if (ents == null) continue;
+                for (var i = 0; i < ents.Length; i++) {
+                    var ent = ents[i];
+                    _world.BoatMovingManager.PushItemToList(boat.Serial, ent.Serial, boat.X - ent.X, boat.Y - ent.Y, (sbyte)(boat.Z - ent.Z));
+                }
+            }
+            _world.BoatMovingManager.Update();
+            _world.DelayedObjectClickManager.Update();
+        }
         DriveMouse();
         DriveKeys();
         if (CurrentLoginStep == LoginSteps.InWorld) {
+            _world.Macros.Update();
             // ClassicUO TargetCursor: one new 0x6C, after PartyHealTimer, sends the stored party target.
             if (UOLoginNet.HasTarget && !_partyHealCursor) {
                 _partyHealCursor = true;
@@ -205,20 +328,10 @@ public sealed class LoginScene : SceneBase {
             else if (!UOLoginNet.HasTarget) _partyHealCursor = false;
             UOLoginNet.WalkFailHook = seq => _walker.NoteFailed();
             UOLoginNet.WalkResetHook = _walker.Reset;
+            UOLoginNet.WalkConfirmHook = seq => _walker.ConfirmWalk(seq);
+            UOLoginNet.WalkDenyHook = (seq, x, y, z) => _walker.DenyWalk(seq, x, y, z);
             PacketWindows.Poll();
-            UOLoginNet.SmoothBoat = UOSettings.GetBool("UseSmoothBoatMovement", false);
-            while (UOLoginNet.TakeBoatStep(out var boat)) {
-                _world.BoatMovingManager.AddStep(boat.Serial, boat.Speed, (Direction)boat.Moving, (Direction)boat.Facing, boat.X, boat.Y, (sbyte)boat.Z);
-                var ents = boat.Entities;
-                if (ents == null) continue;
-                for (var i = 0; i < ents.Length; i++) {
-                    var ent = ents[i];
-                    _world.BoatMovingManager.PushItemToList(boat.Serial, ent.Serial, boat.X - ent.X, boat.Y - ent.Y, (sbyte)(boat.Z - ent.Z));
-                }
-            }
-            _world.BoatMovingManager.Update();
-            _world.Macros.Update();
-            _world.DelayedObjectClickManager.Update();
+            HoldPickup();
             bool ctrlShift = GameController.Ctrl && GameController.Shift;
             bool use = _world.NameOverHeadManager.IsToggled || ctrlShift;
             if (use != _useObjectHandles) {
@@ -238,22 +351,34 @@ public sealed class LoginScene : SceneBase {
             _walker.AlwaysRunUnlessHidden = UOSettings.GetBool("AlwaysRunUnlessHidden", false);
             _walker.SpeedMode = (CharacterSpeedType)UOLoginNet.SpeedMode;
             _walker.IsHidden = PlayerHidden();
-            _walker.IsDead = UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
-            while (PacketHandlers.TakeLoginDelay(out var delay)) {
-                LoginDelay = (delay.Low, delay.High);
-            }
+            _walker.IsDead = PlayerDead();
+            CopyWalkerVitals();
+            // ClassicUO PacketHandlers.MovePlayer calls Player.Walk.
+            while (UOLoginNet.TakeServerWalk(out var serverDir)) IssueWalk(serverDir);
             while (PacketHandlers.TakeMultiPlacement(out var multi)) {
+                if (UOLoginNet.PlayerSerial == 0) continue;
                 _world.TargetManager.SetTargetingMulti(multi.Target, multi.Multi, multi.XOff, multi.YOff, multi.ZOff, multi.Hue);
             }
+            // ClassicUO PacketHandlers.Pathfinding: Player.Pathfinder.WalkTo(x, y, z, 0).
+            if (UOLoginNet.TryTakePath(_serverPath)) {
+                for (var i = 0; i < _serverPath.Count; i++) {
+                    var pt = _serverPath[i];
+                    _goalX = pt.X;
+                    _goalY = pt.Y;
+                    if ((UOLoginNet.MobileFlags(UOLoginNet.PlayerSerial) & 0x01) == 0) {
+                        _followGoal = false;
+                        _hasGoal = _path.Build(pt.X, pt.Y, pt.Z);
+                    }
+                }
+            }
         }
-        _world.Update();
         if (CurrentLoginStep == LoginSteps.InWorld && UOLoginNet.TakeLoginComplete()) {
             _useItems = new UseItemQueue(_world);
             if (UOLoginNet.PlayerSerial != 0) _useItems.Add(UOLoginNet.PlayerSerial);
         }
         if (CurrentLoginStep == LoginSteps.InWorld) {
             var hidden = PlayerHidden();
-            if (_useItems != null && World.CorpseOpenBlocked(hidden)) _useItems.ClearCorpses();
+            if (_useItems != null && _world.CorpseOpenBlockedNow(hidden)) _useItems.ClearCorpses();
             else _world.TryOpenCorpses(_useItems, hidden);
             _useItems?.Update();
         }
@@ -266,6 +391,7 @@ public sealed class LoginScene : SceneBase {
                     _walker.Z = (sbyte)UOLoginNet.PlayerZ;
                     _walker.Direction = (Direction)(UOLoginNet.PlayerDirection & 7);
                     _walker.ServerDirection = _walker.Direction;
+                    CopyWalkerVitals();
                     _walker.TurnToEnemy(enemy.X, enemy.Y);
                 }
             }
@@ -274,23 +400,42 @@ public sealed class LoginScene : SceneBase {
 
     /// <summary>
     /// ClassicUO holds arrow flags and calls Walk every update. Up is screen-up (direction 7).
-    /// Numpad stays cardinal: 8 is north. Shift sets the run bit. The right button wins.
+    /// Numpad stays cardinal: 8 is north. Keyboard walk passes AlwaysRun, which WalkerManager.Walk already ORs. The right button wins.
     /// </summary>
     void DriveKeys() {
         if (CurrentLoginStep != LoginSteps.InWorld) {
             _kUp = _kDown = _kLeft = _kRight = _kRun = false;
+            _macroWalkHeld = false;
             _pad = null;
             return;
         }
         if (Mouse.RButtonPressed || _continueRun) return;
+        if (_path.Active) return;
+        if (UOSettings.GetBool("DisableArrowBtn", false)) return;
         if (!ArrowDir(out var dir)) {
-            if (_pad is not byte pad) return;
-            dir = pad;
+            if (_pad is byte pad) dir = pad;
+            else if (_macroWalkHeld) dir = _macroWalkDir;
+            else return;
         }
         _hasGoal = false;
+        _followGoal = false;
         _path.Stop();
-        if (_kRun) dir |= 0x80;
         IssueWalk(dir);
+    }
+
+    /// <summary>ClassicUO key down MacroType.Walk holds a direction. Key up clears it. Mapping matches MacroManager Walk.</summary>
+    public void HoldMacroWalk(MacroSubType sub, bool down) {
+        if (!down) {
+            _macroWalkHeld = false;
+            return;
+        }
+        byte dt = (byte)Direction.Up;
+        if (sub != MacroSubType.NW) {
+            dt = (byte)((int)sub - 2);
+            if (dt > 7) dt = 0;
+        }
+        _macroWalkDir = dt;
+        _macroWalkHeld = true;
     }
 
     bool PlayerHidden() {
@@ -307,10 +452,15 @@ public sealed class LoginScene : SceneBase {
         _walker.ServerDirection = _walker.Direction;
         _walker.IsMounted = UOLoginNet.PlayerMounted();
         _walker.IsHidden = PlayerHidden();
-        _walker.IsDead = UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
+        _walker.IsDead = PlayerDead();
         _walker.FastRotation = UOSettings.GetBool("FastRotation", false);
-        _walker.Stamina = 100;
+        CopyWalkerVitals();
         _walker.Walk((Direction)(dir & 7), (dir & 0x80) != 0);
+    }
+
+    void CopyWalkerVitals() {
+        _walker.Stamina = UOLoginNet.TryStatus(UOLoginNet.PlayerSerial, out var status) ? status.Stam : (ushort)0;
+        _walker.IsParalyzed = (UOLoginNet.MobileFlags(UOLoginNet.PlayerSerial) & 0x01) != 0;
     }
 
     bool ArrowDir(out byte dir) {
@@ -333,10 +483,18 @@ public sealed class LoginScene : SceneBase {
     }
 
     bool HoldWalk(int key, int mod, bool down) {
-        if (key == 1073741906) _kUp = down;
-        else if (key == 1073741904) _kLeft = down;
-        else if (key == 1073741905) _kDown = down;
-        else if (key == 1073741903) _kRight = down;
+        if (key == 1073741906 || key == 1073741904 || key == 1073741905 || key == 1073741903) {
+            // ClassicUO sets arrow flags only when KeyboardFocusControl is SystemChat.TextBoxControl and that box is empty.
+            // Key up still clears, matching GameSceneInputHandler 1473-1492.
+            if (down) {
+                var say = UIManager.GetGump<WorldGump>()?.Say;
+                if (say == null || UIManager.KeyboardFocusControl != say || !string.IsNullOrEmpty(say.Text)) return false;
+            }
+            if (key == 1073741906) _kUp = down;
+            else if (key == 1073741904) _kLeft = down;
+            else if (key == 1073741905) _kDown = down;
+            else _kRight = down;
+        }
         else if (PadDir(key) is byte pad) {
             if (down) _pad = pad;
             else if (_pad == pad) _pad = null;
@@ -369,13 +527,15 @@ public sealed class LoginScene : SceneBase {
             _rightWalk = false;
             _continueRun = false;
             _hasGoal = false;
+            _followGoal = false;
             _path.Stop();
             return;
         }
         if (Mouse.RButtonPressed) {
-            _world.StopFollowing();
+            StopFollow();
             if (_rightWalk || _continueRun) {
                 _hasGoal = false;
+                _followGoal = false;
                 _path.Stop();
                 WalkFacing();
             }
@@ -384,6 +544,7 @@ public sealed class LoginScene : SceneBase {
         _rightWalk = false;
         if (_continueRun) {
             _hasGoal = false;
+            _followGoal = false;
             _path.Stop();
             WalkFacing();
             return;
@@ -392,18 +553,20 @@ public sealed class LoginScene : SceneBase {
         var py = UOLoginNet.PlayerY;
         if (!_hasGoal && _world.Following && !Mouse.RButtonPressed && !_continueRun) {
             if (!_world.Mobiles.TryGetValue(_world.FollowTarget, out var raw) || raw is not Mobile follow)
-                _world.StopFollowing();
+                StopFollow();
             else {
-                var dx = follow.X - px;
-                var dy = follow.Y - py;
+                // ClassicUO GameScene follow uses follow.Distance, which compares to World.RangeSize.
+                var dx = follow.X - UOLoginNet.RangeX;
+                var dy = follow.Y - UOLoginNet.RangeY;
                 if (dx < 0) dx = -dx;
                 if (dy < 0) dy = -dy;
                 var dist = dx > dy ? dx : dy;
-                if (dist > UOLoginNet.ViewRange) _world.StopFollowing();
+                if (dist > UOLoginNet.ViewRange) StopFollow();
                 else if (dist > 3) {
                     _goalX = follow.X;
                     _goalY = follow.Y;
-                    _hasGoal = _path.Build(follow.X, follow.Y, follow.Z);
+                    _followGoal = true;
+                    _hasGoal = _path.Build(follow.X, follow.Y, follow.Z, 1);
                 }
             }
         }
@@ -417,11 +580,15 @@ public sealed class LoginScene : SceneBase {
         }
         else if (unchecked(System.Environment.TickCount - _stuckAt) > 1000) {
             _hasGoal = false;
+            _followGoal = false;
             _path.Stop();
             return;
         }
         if (_path.Issue(out var step)) IssueWalk(step);
-        else if (!_path.Active) _hasGoal = false;
+        else if (!_path.Active) {
+            _hasGoal = false;
+            _followGoal = false;
+        }
     }
 
     void WalkFacing() {
@@ -455,8 +622,20 @@ public sealed class LoginScene : SceneBase {
     }
 
     static bool OverWorld() {
+        // ClassicUO UIManager.IsMouseOverWorld. Camera bounds and AllowDrawSDLCursor stay out: this client has no Camera, and GameCursor has no AllowDrawSDLCursor.
+        if (UIManager.DraggingControl != null || UIManager.IsModalOpen) return false;
         var over = UIManager.MouseOverControl;
-        return over == null || over is WorldGump || over is UseLabel;
+        return over == null || over is WorldGump;
+    }
+
+    /// <summary>ClassicUO StopFollowing also calls Pathfinder.StopAutoWalk.</summary>
+    void StopFollow() {
+        if (!_world.Following) return;
+        _world.StopFollowing();
+        if (!_followGoal) return;
+        _followGoal = false;
+        _hasGoal = false;
+        _path.Stop();
     }
 
     public override bool Draw() {
@@ -476,71 +655,168 @@ public sealed class LoginScene : SceneBase {
     }
 
     public override bool OnMouseDown(int button, int x, int y) {
+        if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Left) {
+            var popup = UIManager.GetGump<PopupMenuGump>();
+            if (popup != null && !popup.IsDisposed && (x < popup.X || y < popup.Y || x >= popup.X + popup.Width || y >= popup.Y + popup.Height))
+                popup.Dispose();
+            if (OverWorld()) {
+                _lastLeftDown = 0;
+                if (WorldGump.TryPick(x, y, out var downHit) && (downHit.Kind == 2 || downHit.Kind == 3))
+                    _lastLeftDown = downHit.Serial;
+                // ClassicUO GameSceneInputHandler.OnLeftMouseDown. Custom house sets the down flag and does not start the hold timer.
+                if (_world.CustomHouseManager != null) _mouseLeftDown = true;
+                else if (!(UOSettings.GetBool("EnableDragSelect", false) && DragSelectModifierActive())) {
+                    _mouseLeftDown = true;
+                    _holdMouseTime = Time.Ticks;
+                }
+            }
+        }
         if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Right) {
-            _continueRun = false;
-            if (OverWorld()) _rightWalk = true;
+            var popup = UIManager.GetGump<PopupMenuGump>();
+            if (popup != null && !popup.IsDisposed && (x < popup.X || y < popup.Y || x >= popup.X + popup.Width || y >= popup.Y + popup.Height))
+                popup.Dispose();
+            if (OverWorld()) {
+                StopFollow();
+                _continueRun = false;
+                _rightWalk = true;
+            }
         }
         return UIManager.OnMouseDown(button, x, y) || base.OnMouseDown(button, x, y);
     }
 
     public override bool OnMouseUp(int button, int x, int y) {
-        if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Right && _boatIsMoving) {
-            _boatIsMoving = false;
-            _world.BoatMovingManager.MoveRequest((Direction)(UOLoginNet.PlayerDirection & 7), 0);
+        if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Left) {
+            var popup = UIManager.GetGump<PopupMenuGump>();
+            if (popup != null && !popup.IsDisposed && (x < popup.X || y < popup.Y || x >= popup.X + popup.Width || y >= popup.Y + popup.Height))
+                popup.Dispose();
+            // ClassicUO OnLeftMouseUp clears the hold timer.
+            if (_mouseLeftDown) {
+                _mouseLeftDown = false;
+                _holdMouseTime = 0;
+            }
         }
-        if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Left && Mouse.RButtonPressed && _rightWalk)
+        if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Right) {
+            var popup = UIManager.GetGump<PopupMenuGump>();
+            if (popup != null && !popup.IsDisposed && (x < popup.X || y < popup.Y || x >= popup.X + popup.Width || y >= popup.Y + popup.Height))
+                popup.Dispose();
+            if (_boatIsMoving) {
+                _boatIsMoving = false;
+                _world.BoatMovingManager.MoveRequest((Direction)(UOLoginNet.PlayerDirection & 7), 0);
+            }
+        }
+        // ClassicUO OnLeftMouseUp sets continue-run only after IsMouseOverWorld.
+        if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Left && OverWorld() && Mouse.RButtonPressed && _rightWalk && !UOSettings.GetBool("DisableAutoMove", false))
             _continueRun = true;
-        var over = UIManager.MouseOverControl;
         var ui = UIManager.OnMouseUp(button, x, y);
+        // ClassicUO OnLeftMouseUp restores SystemChat focus when the mouse is over the world. WorldGump.Say is that stand-in.
+        if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Left && OverWorld()) {
+            var say = UIManager.GetGump<WorldGump>()?.Say;
+            if (say != null && UIManager.KeyboardFocusControl != say) {
+                UIManager.KeyboardFocusControl = null;
+                say.SetKeyboardFocus();
+            }
+        }
         if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Left) {
             WorldGump.GroundTile(x, y, out var wx, out var wy, out var wz);
-            if (_world.TargetManager.IsTargeting && WorldPick.TryActor(_world, x, y, out var clientTarget)) {
+            if (OverWorld()) {
+            if (_world.TargetManager.IsTargeting) {
                 var state = _world.TargetManager.TargetingState;
                 if (state == CursorTarget.HueCommandTarget) {
-                    _world.CommandManager.OnHueTarget(clientTarget);
+                    if (WorldGump.TryPick(x, y, out var hueHit) && (hueHit.Kind == 2 || hueHit.Kind == 3) && hueHit.Serial != 0)
+                        _world.CommandManager.OnHueTarget(hueHit.Serial);
                     return true;
                 }
                 if (state == CursorTarget.SetTargetClientSide) {
-                    object obj = null;
-                    if (_world.Mobiles.TryGetValue(clientTarget, out var mob)) obj = mob;
-                    else if (_world.Items.TryGetValue(clientTarget, out var it)) obj = it;
-                    if (obj is Mobile mobile)
-                        _world.TargetManager.Target(mobile.Serial, mobile.Body, mobile.X, mobile.Y, (sbyte)mobile.Z);
-                    else if (obj is Item item)
-                        _world.TargetManager.Target(item.Serial, item.Graphic, item.X, item.Y, (sbyte)item.Z);
-                    if (obj != null) UIManager.Add(new InspectorGump(_world, obj));
+                    Mouse.LastLeftButtonClickTime = 0;
+                    if (WorldGump.TryPick(x, y, out var clientHit)) {
+                        if ((clientHit.Kind == 2 || clientHit.Kind == 3) && clientHit.Serial != 0) {
+                            _world.TargetManager.Target(clientHit.Serial, clientHit.Graphic, clientHit.X, clientHit.Y, (sbyte)clientHit.Z);
+                            object obj = null;
+                            if (_world.Mobiles.TryGetValue(clientHit.Serial, out var mob)) obj = mob;
+                            else if (_world.Items.TryGetValue(clientHit.Serial, out var it)) obj = it;
+                            if (obj != null) UIManager.Add(new InspectorGump(_world, obj));
+                        }
+                        else if (clientHit.Kind == 1)
+                            _world.TargetManager.Target(clientHit.Graphic, (ushort)clientHit.X, (ushort)clientHit.Y, (short)clientHit.Z);
+                        else if (clientHit.Kind == 0)
+                            _world.TargetManager.Target(0, (ushort)clientHit.X, (ushort)clientHit.Y, (short)clientHit.Z);
+                    }
+                    return true;
+                }
+                if (state == CursorTarget.IgnorePlayerTarget) {
+                    if (WorldGump.TryPick(x, y, out var ignoreHit) && (ignoreHit.Kind == 2 || ignoreHit.Kind == 3) && ignoreHit.Serial != 0)
+                        IgnoreManager.Instance.AddIgnoredTarget(ignoreHit.Serial);
+                    _world.TargetManager.CancelTarget();
+                    return true;
+                }
+            }
+            if (_world.TargetManager.IsTargeting) {
+                var clientState = _world.TargetManager.TargetingState;
+                if (clientState == CursorTarget.Grab || clientState == CursorTarget.SetGrabBag
+                    || (clientState == CursorTarget.MultiPlacement && World.CustomHouseManager == null)
+                    || clientState == CursorTarget.CallbackTarget) {
+                    if (WorldGump.TryPick(x, y, out var clientHit)) {
+                        if ((clientHit.Kind == 2 || clientHit.Kind == 3) && clientHit.Serial != 0)
+                            _world.TargetManager.Target(clientHit.Serial, clientHit.Graphic, clientHit.X, clientHit.Y, (sbyte)clientHit.Z);
+                        else if (clientHit.Kind == 1)
+                            _world.TargetManager.Target(clientHit.Graphic, (ushort)clientHit.X, (ushort)clientHit.Y, (short)clientHit.Z);
+                        else if (clientHit.Kind == 0)
+                            _world.TargetManager.Target(0, (ushort)clientHit.X, (ushort)clientHit.Y, (short)clientHit.Z);
+                    }
+                    Mouse.LastLeftButtonClickTime = 0;
                     return true;
                 }
             }
             if (UOLoginNet.HasTarget) {
-                if (WorldPick.TryActor(_world, x, y, out var serial)) UOLoginNet.TargetSerial(serial);
-                else UOLoginNet.TargetGround(wx, wy, wz);
+                if (WorldGump.TryPick(x, y, out var hit)) {
+                    if ((hit.Kind == 2 || hit.Kind == 3) && hit.Serial != 0) {
+                        UOLoginNet.TargetSerial(hit.Serial);
+                        if (hit.Serial != UOLoginNet.PlayerSerial)
+                            _world.TargetManager.LastTargetInfo.SetEntity(hit.Serial);
+                    }
+                    else if (hit.Kind == 1 && hit.Graphic != 0) {
+                        var tiles = TargetTiles();
+                        var z = hit.Z;
+                        if (tiles != null) {
+                            if (hit.Graphic < tiles.Length) {
+                                var data = tiles[hit.Graphic];
+                                var ver = UltimaOnline.Current?.Version ?? default;
+                                if (ver >= ClientVersion.CV_7090 && data.IsSurface) z += data.Height;
+                                UOLoginNet.TargetStatic(hit.Graphic, hit.X, hit.Y, z);
+                                _world.TargetManager.LastTargetInfo.SetStatic(hit.Graphic, (ushort)hit.X, (ushort)hit.Y, (sbyte)z);
+                            }
+                        }
+                        else {
+                            UOLoginNet.TargetStatic(hit.Graphic, hit.X, hit.Y, z);
+                            _world.TargetManager.LastTargetInfo.SetStatic(hit.Graphic, (ushort)hit.X, (ushort)hit.Y, (sbyte)z);
+                        }
+                    }
+                    else if (hit.Kind == 0 && UOLoginNet.TargetKind != 0) {
+                        UOLoginNet.TargetGround(hit.X, hit.Y, hit.Z);
+                        _world.TargetManager.LastTargetInfo.SetLand((ushort)hit.X, (ushort)hit.Y, (sbyte)hit.Z);
+                    }
+                }
+                Mouse.LastLeftButtonClickTime = 0;
                 return true;
             }
-            if (UOLoginNet.Holding) {
-                var drop = WorldPick.TryActor(_world, x, y, out var onto) ? onto : 0xFFFFFFFFu;
-                UOLoginNet.DropHeld(wx, wy, wz, drop);
+            }
+            if (OverWorld()) _lastLeftDown = 0;
+            if (UOLoginNet.Holding && OverWorld()) {
+                DropHeldOnWorld(x, y);
                 return true;
             }
-            if (!ui && (over is WorldGump || over == null)) {
-                _continueRun = false;
-                if (WorldPick.TryActor(_world, x, y, out var picked)) {
+            if (!ui && OverWorld()) {
+                if (WorldGump.TryPick(x, y, out var pickHit) && (pickHit.Kind == 2 || pickHit.Kind == 3) && pickHit.Serial != 0) {
+                    var picked = pickHit.Serial;
                     _hasGoal = false;
+                    _followGoal = false;
                     _path.Stop();
                     if (GameController.Alt && picked != UOLoginNet.PlayerSerial && UOLoginNet.IsMobile(picked))
                         _world.StartFollowing(picked);
-                    else {
-                        _world.StopFollowing();
-                        if (!_world.DelayedObjectClickManager.IsEnabled)
-                            _world.DelayedObjectClickManager.Set(picked, Mouse.Position.X, Mouse.Position.Y, Time.Ticks + Mouse.MOUSE_DELAY_DOUBLE_CLICK);
-                    }
+                    else if (!_world.DelayedObjectClickManager.IsEnabled)
+                        _world.DelayedObjectClickManager.Set(picked, Mouse.Position.X, Mouse.Position.Y, Time.Ticks + Mouse.MOUSE_DELAY_DOUBLE_CLICK);
                 }
-                else {
-                    _world.StopFollowing();
-                    _goalX = wx;
-                    _goalY = wy;
-                    _hasGoal = _path.Build(wx, wy, wz);
-                }
+                // ClassicUO OnLeftMouseUp does not path. A static or multi name stays out: CopyStatics stores graphic and z, not the stack count.
                 return true;
             }
         }
@@ -548,34 +824,172 @@ public sealed class LoginScene : SceneBase {
         return base.OnMouseUp(button, x, y);
     }
 
+    public override bool OnMouseDragging() {
+        if (CurrentLoginStep != LoginSteps.InWorld) return false;
+        // ClassicUO OnMouseDragging returns false when IsMouseOverWorld is false.
+        if (!OverWorld()) return false;
+        var ok = true;
+        if (Mouse.LButtonPressed && !UOLoginNet.Holding) {
+            var offset = Mouse.LDragOffset;
+            if (Math.Abs(offset.X) > 5 || Math.Abs(offset.Y) > 5) {
+                uint serial = 0;
+                if (UOSettings.GetBool("SallosEasyGrab", false) && _lastLeftDown == 0
+                    && WorldGump.TryPick(Mouse.Position.X, Mouse.Position.Y, out var grabHit)
+                    && (grabHit.Kind == 3 || (grabHit.Kind == 2 && grabHit.Serial != 0)))
+                    serial = grabHit.Serial;
+                else serial = _lastLeftDown;
+                if (serial != 0 && UOLoginNet.IsMobile(serial)) {
+                    if (!UOSettings.GetBool("CustomBarsToggled", false)) {
+                        UIManager.GetGump<MobileHealthGump>(serial)?.Dispose();
+                        if (serial == UOLoginNet.PlayerSerial && UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true))
+                            StatusGumpOld.FindOpen()?.Dispose();
+                        var bar = new MobileHealthGump(_world, serial);
+                        bar.X = Mouse.LClickPosition.X - (bar.Width >> 1);
+                        bar.Y = Mouse.LClickPosition.Y - (bar.Height >> 1);
+                        UIManager.Add(bar);
+                        // ClassicUO GameSceneInputHandler starts the drag on the new health bar.
+                        UIManager.AttemptDragControl(bar, true);
+                        ok = false;
+                    }
+                }
+                else if (serial != 0) PickUpWorld(serial);
+                _lastLeftDown = 0;
+            }
+        }
+        return ok;
+    }
+
     public override bool OnMouseDoubleClick(int button, int x, int y) {
-        if (UIManager.OnMouseDoubleClick(button, x, y)) return true;
+        // ClassicUO GameController calls Scene.OnMouseDoubleClick, then UIManager.OnMouseDoubleClick. GameScene returns false when the mouse is not over the world.
         if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Left
-            && WorldPick.TryActor(_world, x, y, out var serial)) {
+            && !OverWorld() && _world.DelayedObjectClickManager.IsEnabled) {
+            _world.DelayedObjectClickManager.Clear();
+            return false;
+        }
+        if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Left
+            && OverWorld()
+            && WorldGump.TryPick(x, y, out var dblHit) && (dblHit.Kind == 2 || dblHit.Kind == 3) && dblHit.Serial != 0) {
+            var serial = dblHit.Serial;
             _hasGoal = false;
+            _followGoal = false;
             _path.Stop();
-            if (serial != UOLoginNet.PlayerSerial && UOLoginNet.IsMobile(serial) && UOLoginNet.InWarMode)
-                UOLoginNet.Attack(serial);
-            else UOLoginNet.Use(serial);
+            if (!UOLoginNet.IsMobile(serial) && _world.Items.TryGetValue(serial, out var raw) && raw is Item item && item.IsCorpse) {
+                _world.ManualOpenedCorpses.Add(serial);
+                UOLoginNet.Use(serial);
+                _world.Macros.NoteLastObject(serial);
+            }
+            else if (serial != UOLoginNet.PlayerSerial && UOLoginNet.IsMobile(serial) && UOLoginNet.InWarMode) {
+                // ClassicUO GameScene.OnLeftMouseDoubleClick calls GameActions.Attack, not DoubleClick.
+                var playerNoto = (NotorietyFlag)UOLoginNet.Notoriety;
+                // ClassicUO GameActions.Attack reads world.Mobiles. DriveMouse runs before World.Update, so the socket map is the presence test.
+                if (UOSettings.GetBool("EnabledCriminalActionQuery", true)
+                    && UOLoginNet.HasMobile(serial)
+                    && (playerNoto == NotorietyFlag.Innocent || playerNoto == NotorietyFlag.Ally)
+                    && (NotorietyFlag)UOLoginNet.MobileNotoriety(serial) == NotorietyFlag.Innocent) {
+                    UIManager.Add(new QuestionGump(_world, "This may flag\nyou criminal!", s => {
+                        if (s) UOLoginNet.Attack(serial);
+                    }));
+                }
+                else {
+                    _world.TargetManager.NewTargetSystemSerial = serial;
+                    _world.TargetManager.LastAttack = serial;
+                    UOLoginNet.Attack(serial);
+                }
+            }
+            else {
+                UOLoginNet.Use(serial);
+                _world.Macros.NoteLastObject(serial);
+                ushort body = 0;
+                if (_world.Mobiles.TryGetValue(serial, out var humanRaw) && humanRaw is Mobile human) body = human.Body;
+                else if (serial == UOLoginNet.PlayerSerial) body = UOLoginNet.PlayerBody;
+                if (SerialHelper.IsItem(serial) || (SerialHelper.IsMobile(serial) && MacroManager.Human(body))) {
+                    if (SerialHelper.IsMobile(serial))
+                        _world.TargetManager.NewTargetSystemSerial = serial;
+                }
+            }
+            _world.DelayedObjectClickManager.Clear();
             return true;
+        }
+        if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Left && OverWorld())
+            _world.Macros.NoteLastObject(0);
+        if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Right
+            && OverWorld()
+            && UOSettings.GetBool("EnablePathfind", false) && !_path.Active
+            && (!UOSettings.GetBool("UseShiftToPathfind", false) || GameController.Shift)
+            && WorldGump.TryPick(x, y, out var pathHit) && pathHit.Kind != 3) {
+            _goalX = pathHit.X;
+            _goalY = pathHit.Y;
+            _followGoal = false;
+            _hasGoal = _path.Build(pathHit.X, pathHit.Y, pathHit.Z);
+            if (_hasGoal) {
+                if (_world.Mobiles.TryGetValue(UOLoginNet.PlayerSerial, out var parent))
+                    _world.MessageManager.HandleMessage(parent, "Pathfinding!", "", 3, MessageType.Label, 0, 0);
+                return true;
+            }
+            return false;
         }
         return base.OnMouseDoubleClick(button, x, y);
     }
 
     public override bool OnKeyDown(int key, int mod) {
+        if (CurrentLoginStep == LoginSteps.CharacterSelection && (key == 13 || key == 1073741912)) {
+            var selection = UIManager.GetGump<CharacterSelectionGump>();
+            if (selection != null) {
+                selection.LoginSelected();
+                return true;
+            }
+        }
+        if (CurrentLoginStep == LoginSteps.PopUpMessage && (key == 13 || key == 1073741912)) {
+            UIManager.GetGump<PopupMessageGump>()?.OnButtonClick(0);
+            return true;
+        }
+        if (CurrentLoginStep == LoginSteps.ServerSelection && (key == 13 || key == 1073741912)) {
+            var hasName = false;
+            if (Servers != null)
+                for (var i = 0; i < Servers.Length; i++)
+                    if (!string.IsNullOrEmpty(Servers[i])) { hasName = true; break; }
+            if (UOLoginNet.Started && hasName) {
+                var index = UOLoginSettings.ServerIndex(Servers);
+                ServerIndex = (byte)index;
+                ServerName = Servers[index];
+                UOLoginSettings.NoteServer(ServerName, index);
+                UOLoginNet.SelectServer(index);
+                CurrentLoginStep = LoginSteps.LoginInToServer;
+                return true;
+            }
+        }
         if (CurrentLoginStep == LoginSteps.InWorld && HoldWalk(key, mod, true)) return true;
         if (CurrentLoginStep == LoginSteps.InWorld) {
             if (key == 9) {
-                UOLoginNet.ToggleWar();
+                if (!UOSettings.GetBool("DisableTabBtn", false)) {
+                    if (UOSettings.GetBool("HoldDownKeyTab", true)) {
+                        if (!_requestedWarMode) {
+                            _requestedWarMode = true;
+                            if (!UOLoginNet.InWarMode)
+                                UOLoginNet.Send(OutgoingPackets.Send_ChangeWarMode(true));
+                        }
+                    }
+                }
                 return true;
             }
             if (key == 27) {
+                if (_world.TargetManager.IsTargeting) {
+                    _world.TargetManager.CancelTarget();
+                    return true;
+                }
                 if (UOLoginNet.HasTarget) {
                     UOLoginNet.CancelTarget();
                     return true;
                 }
                 if (UOLoginNet.HasPrompt) {
                     UOLoginNet.ReplyPrompt("", true);
+                    return true;
+                }
+                var say = UIManager.GetGump<WorldGump>()?.Say;
+                if (say != null && UIManager.KeyboardFocusControl == say && _path.Active) {
+                    _path.Stop();
+                    _hasGoal = false;
+                    _followGoal = false;
                     return true;
                 }
             }
@@ -588,7 +1002,8 @@ public sealed class LoginScene : SceneBase {
     /// ClassicUO CreateDefaultMacros. Alt is SDL_KMOD_ALT (0x0300). Shift and Ctrl stay up.
     /// Ctrl is 0x00C0 with Alt and Shift up: Ctrl+B bow, Ctrl+S salute. Alt+O opens settings.
     /// UoKeys.Map leaves letters as XNA Keys, which are uppercase ASCII, not SDLK.
-    /// Paperdoll and backpack call Use. Journal and the radar map are the gumps TopBar opens.
+    /// Paperdoll, backpack, and the radar map follow ClassicUO OpenPaperdoll, OpenBackpack, and OpenMiniMap.
+    /// Journal is the gump TopBar opens.
     /// </summary>
     bool TryWorldKey(int key, int mod) {
         if ((mod & 0x00C0) != 0 && (mod & 0x0303) == 0) {
@@ -605,17 +1020,32 @@ public sealed class LoginScene : SceneBase {
         switch (key) {
             case 80: // Keys.P, GameActions.OpenPaperdoll
                 var player = UOLoginNet.PlayerSerial;
-                if (player != 0) UOLoginNet.Use(player);
+                if (player != 0) {
+                    var paper = UIManager.GetGump<PaperdollGump>(player);
+                    if (paper == null) UOLoginNet.Send(OutgoingPackets.Send_DoubleClick(player | 0x80000000));
+                    else if (paper.IsMinimized) paper.IsMinimized = false;
+                }
                 return true;
             case 73: // Keys.I, GameActions.OpenBackpack
                 var pack = UOLoginNet.PlayerBackpack;
-                if (pack != 0) UOLoginNet.Use(pack);
+                if (pack == 0) return true;
+                var backpack = UIManager.GetGump<ContainerGump>(pack);
+                if (backpack == null) UOLoginNet.Use(pack);
+                else if (backpack.Minimized) backpack.Minimized = false;
                 return true;
             case 74: // Keys.J, GameActions.OpenJournal
-                if (UIManager.GetGump<JournalGump>() == null) UIManager.Add(new JournalGump(_world));
+                if (UOSettings.GetBool("UseAlternateJournal", false)) {
+                    UIManager.Add(new ResizableJournal(_world));
+                    return true;
+                }
+                var journal = UIManager.GetGump<JournalGump>();
+                if (journal == null) UIManager.Add(new JournalGump(_world) { X = 64, Y = 64 });
+                else if (journal.Minimized) journal.Minimized = false;
                 return true;
             case 82: // Keys.R, GameActions.OpenMiniMap
-                if (UIManager.GetGump<MiniMapGump>() == null) UIManager.Add(new MiniMapGump(_world));
+                var radar = UIManager.GetGump<MiniMapGump>();
+                if (radar == null) UIManager.Add(new MiniMapGump(_world));
+                else radar.ToggleSize();
                 return true;
             case 79: // Keys.O, ClassicUO OpenSettings, SDL 111, alt, shift and ctrl up
                 if (UIManager.GetGump<OptionsGump>() == null) UIManager.Add(new OptionsGump(_world));
@@ -625,9 +1055,210 @@ public sealed class LoginScene : SceneBase {
         }
     }
 
+    /// <summary>ClassicUO GameScene.OnLeftMouseUp hold drop, then GameActions.DropItem.</summary>
+    void DropHeldOnWorld(int x, int y) {
+        uint drop_container = 0xFFFFFFFF;
+        var can_drop = false;
+        var dropX = 0;
+        var dropY = 0;
+        var dropZ = 0;
+        if (WorldGump.TryPick(x, y, out var hit)) {
+            var dist = Math.Max(Math.Abs(hit.X - UOLoginNet.RangeX), Math.Abs(hit.Y - UOLoginNet.RangeY));
+            if (hit.Kind == 2 || hit.Kind == 3) {
+                can_drop = dist <= 3;
+                if (can_drop) {
+                    if (hit.Kind == 3) {
+                        dropX = 0xFFFF;
+                        dropY = 0xFFFF;
+                        dropZ = 0;
+                        drop_container = hit.Serial;
+                    }
+                    else {
+                        var tiles = TargetTiles();
+                        var graphic = (ushort)(hit.Graphic & 0x7FFF);
+                        if (tiles != null && graphic < tiles.Length) {
+                            var data = tiles[graphic];
+                            if (data.IsContainer) {
+                                dropX = 0xFFFF;
+                                dropY = 0xFFFF;
+                                dropZ = 0;
+                                drop_container = hit.Serial;
+                            }
+                            else if (TryHeldGraphic(out var heldGraphic)
+                                && (data.IsSurface || data.IsGeneric && graphic == heldGraphic)) {
+                                dropX = hit.X;
+                                dropY = hit.Y;
+                                dropZ = hit.Z;
+                                if (data.IsSurface) dropZ += data.Height == 0xFF ? 0 : data.Height;
+                                else drop_container = hit.Serial;
+                            }
+                        }
+                    }
+                }
+                else GameController.PlaySound(0x0051);
+            }
+            else if (hit.Kind == 0 || hit.Kind == 1) {
+                can_drop = dist <= 3;
+                if (can_drop) {
+                    dropX = hit.X;
+                    dropY = hit.Y;
+                    dropZ = hit.Z;
+                    if (hit.Kind == 1) {
+                        var tiles = TargetTiles();
+                        if (tiles != null && hit.Graphic < tiles.Length) {
+                            var data = tiles[hit.Graphic];
+                            if (data.IsSurface) dropZ += data.Height == 0xFF ? 0 : data.Height;
+                        }
+                    }
+                }
+                else GameController.PlaySound(0x0051);
+            }
+        }
+        if (can_drop) {
+            if (drop_container == 0xFFFFFFFF && dropX == 0 && dropY == 0) can_drop = false;
+            if (can_drop && TryHeldGraphic(out var held) && HeldDropAllowed(held, drop_container))
+                UOLoginNet.DropHeld(dropX, dropY, dropZ, drop_container);
+        }
+    }
+
+    bool HeldDropAllowed(ushort heldGraphic, uint container) {
+        if (UOLoginNet.HeldSerial != container) return true;
+        var tiles = TargetTiles();
+        return tiles != null && heldGraphic < tiles.Length && tiles[heldGraphic].IsGeneric;
+    }
+
+    bool TryHeldGraphic(out ushort graphic) {
+        graphic = 0;
+        var serial = UOLoginNet.HeldSerial;
+        if (serial == 0) return false;
+        if (_world.Items.TryGetValue(serial, out var obj) && obj is Item item) {
+            graphic = (ushort)(item.Graphic & 0x7FFF);
+            return true;
+        }
+        UOLoginNet.CopyEquip(UOLoginNet.PlayerSerial, _holdEquip);
+        for (var i = 0; i < _holdEquip.Count; i++) {
+            if (_holdEquip[i].Serial != serial) continue;
+            graphic = (ushort)(_holdEquip[i].Graphic & 0x7FFF);
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>ClassicUO Mobile.IsDead. Ghost graphics, or the 0xBF dead flag.</summary>
+    static bool PlayerDead() {
+        var body = UOLoginNet.PlayerBody;
+        if (body == 0x0192 || body == 0x0193 || body == 0x025F || body == 0x0260 || body == 0x02B6 || body == 0x02B7) return true;
+        return UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
+    }
+
+    /// <summary>ClassicUO GameScene.Update hold pickup. After 1000 ms the item under the cursor is lifted. PickUp leaves amount at -1, so a stack can open SplitMenuGump.</summary>
+    void HoldPickup() {
+        if (!_mouseLeftDown || UOLoginNet.Holding) return;
+        var house = _world.CustomHouseManager;
+        // ClassicUO places a custom-house piece while the button is held. That path needs SelectedObject and stays out.
+        if (house != null && house.SelectedGraphic != 0 && !house.SeekTile && !house.Erasing) return;
+        if (Time.Ticks - _holdMouseTime < 1000) return;
+        if (!WorldGump.TryPick(Mouse.Position.X, Mouse.Position.Y, out var hit) || hit.Kind != 2 || hit.Serial == 0) return;
+        if (!LiftHold(hit.Serial)) return;
+        _mouseLeftDown = false;
+        _holdMouseTime = 0;
+    }
+
+    /// <summary>ClassicUO DragSelectModifierActive. Ctrl+Shift is off. Key 0 is always on. Key 1 is Ctrl. Key 2 is Shift.</summary>
+    static bool DragSelectModifierActive() {
+        if (GameController.Ctrl && GameController.Shift) return false;
+        var key = UOSettings.GetInt("DragSelectModifierKey", 0);
+        if (key == 0) return true;
+        if (key == 1 && GameController.Ctrl) return true;
+        if (key == 2 && GameController.Shift) return true;
+        return false;
+    }
+
+    /// <summary>ClassicUO GameActions.PickUp with the default amount -1. A stack opens SplitMenuGump when HoldShiftToSplitStack matches Shift. Otherwise the stored count is lifted.</summary>
+    bool LiftHold(uint serial) {
+        if (PlayerDead() || UOLoginNet.Holding) return false;
+        if (!UOLoginNet.HasItem(serial) || UOLoginNet.IsMulti(serial)) return false;
+        ushort graphic = 0;
+        var onGround = UOLoginNet.TryGroundItem(serial, out var ground);
+        if (onGround) graphic = (ushort)(ground.Graphic & 0x7FFF);
+        else if (_world.Items.TryGetValue(serial, out var raw) && raw is Item item) graphic = (ushort)(item.Graphic & 0x7FFF);
+        var tiles = TargetTiles();
+        if (onGround) {
+            var weight = tiles != null && graphic < tiles.Length ? tiles[graphic].Weight : 0;
+            if ((ground.Flags & 0x20) == 0 && weight > 90) return false;
+            if (Math.Max(Math.Abs(ground.X - UOLoginNet.RangeX), Math.Abs(ground.Y - UOLoginNet.RangeY)) > 3) return false;
+        }
+        var generic = tiles != null && graphic < tiles.Length && tiles[graphic].IsGeneric;
+        if (UOSettings.GetBool("HoldShiftToSplitStack", false) == GameController.Shift && UOLoginNet.AmountOf(serial) > 1 && generic) {
+            if (UIManager.GetGump<SplitMenuGump>(serial) != null) return false;
+            var split = new SplitMenuGump(serial);
+            UIManager.Add(split);
+            // ClassicUO GameActions.PickUp calls AttemptDragControl(gump, true) after Add.
+            UIManager.AttemptDragControl(split, true);
+            return true;
+        }
+        UOLoginNet.Lift(serial);
+        return UOLoginNet.Holding;
+    }
+
+    /// <summary>ClassicUO GameActions.PickUp for a world drag. IsDestroyed is not stored. WorldGump skips drawing HeldSerial.</summary>
+    void PickUpWorld(uint serial) {
+        if (PlayerDead() || UOLoginNet.Holding) return;
+        if (!UOLoginNet.HasItem(serial) || UOLoginNet.IsMulti(serial)) return;
+        ushort graphic = 0;
+        var onGround = UOLoginNet.TryGroundItem(serial, out var ground);
+        if (onGround) graphic = (ushort)(ground.Graphic & 0x7FFF);
+        else if (_world.Items.TryGetValue(serial, out var raw) && raw is Item item) graphic = (ushort)(item.Graphic & 0x7FFF);
+        var tiles = TargetTiles();
+        if (onGround) {
+            var weight = tiles != null && graphic < tiles.Length ? tiles[graphic].Weight : 0;
+            if ((ground.Flags & 0x20) == 0 && weight > 90) return;
+            if (Math.Max(Math.Abs(ground.X - UOLoginNet.RangeX), Math.Abs(ground.Y - UOLoginNet.RangeY)) > 3) return;
+        }
+        var generic = tiles != null && graphic < tiles.Length && tiles[graphic].IsGeneric;
+        if (UOSettings.GetBool("HoldShiftToSplitStack", false) == GameController.Shift && UOLoginNet.AmountOf(serial) > 1 && generic) {
+            if (UIManager.GetGump<SplitMenuGump>(serial) != null) return;
+            var split = new SplitMenuGump(serial);
+            UIManager.Add(split);
+            // ClassicUO GameActions.PickUp calls AttemptDragControl(gump, true) after Add.
+            UIManager.AttemptDragControl(split, true);
+            return;
+        }
+        UOLoginNet.Lift(serial);
+    }
+
+    Binary_TileData.ItemData[] TargetTiles() {
+        if (_targetTiles != null || _targetTilesMiss) return _targetTiles;
+        var root = UltimaOnline.Current?.ClientPath;
+        if (string.IsNullOrEmpty(root)) return null;
+        _targetTilesMiss = true;
+        try {
+            var path = Path.Combine(root, "tiledata.mul");
+            if (!File.Exists(path)) return null;
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using var r = new BinaryReader(fs);
+            _targetTiles = new Binary_TileData(r).ItemDatas;
+        }
+        catch { _targetTiles = null; }
+        return _targetTiles;
+    }
+
     public override bool OnKeyUp(int key, int mod) {
         if (key == 160 || key == 161) _kRun = false;
         if (CurrentLoginStep == LoginSteps.InWorld && HoldWalk(key, mod, false)) return true;
+        if (CurrentLoginStep == LoginSteps.InWorld && key == 9 && !UOSettings.GetBool("DisableTabBtn", false)) {
+            if (UOSettings.GetBool("HoldDownKeyTab", true)) {
+                if (_requestedWarMode) {
+                    UOLoginNet.Send(OutgoingPackets.Send_ChangeWarMode(false));
+                    _requestedWarMode = false;
+                }
+            }
+            else {
+                GameController.RequestWarMode(!UOLoginNet.InWarMode);
+                UOLoginNet.ToggleWar();
+            }
+            return true;
+        }
         return UIManager.OnKeyUp(key, mod) || base.OnKeyUp(key, mod);
     }
 
@@ -645,6 +1276,15 @@ public sealed class LoginScene : SceneBase {
         _autoLogin = autoLogin;
     }
 
+    /// <summary>ClassicUO CreateCharacter walks Characters and uses the first empty slot.</summary>
+    internal int CreateSlot() {
+        var characters = Characters;
+        if (characters == null) return 0;
+        for (var i = 0; i < characters.Length; i++)
+            if (string.IsNullOrEmpty(characters[i])) return i;
+        return characters.Length;
+    }
+
     /// <summary>
     /// Appends a character name. Ignores null or whitespace. Does not send a packet.
     /// </summary>
@@ -653,14 +1293,137 @@ public sealed class LoginScene : SceneBase {
         Characters = [..(Characters ?? []), name];
     }
 
+    CityInfo[] ReadCities() {
+        var rows = UOLoginNet.CopyCities();
+        var cities = new CityInfo[rows.Length];
+        string[] descriptions = null;
+        var isNew = (UltimaOnline.Current?.Version ?? default) >= ClientVersion.CV_70130;
+        if (!isNew) descriptions = ReadCityTextFile(rows.Length);
+        for (var i = 0; i < rows.Length; i++) {
+            var row = rows[i];
+            var description = row.IsNewCity ? row.Description : descriptions != null ? descriptions[i] : string.Empty;
+            cities[i] = new CityInfo(row.Index, row.City, row.Building, description, row.X, row.Y, row.Z, row.Map, row.IsNewCity);
+        }
+        return cities;
+    }
+
+    string[] ReadCityTextFile(int count) {
+        var root = UltimaOnline.Current?.ClientPath;
+        if (string.IsNullOrEmpty(root)) return null;
+        string path = Path.Combine(root, "citytext.enu");
+
+        if (!File.Exists(path)) {
+            return null;
+        }
+
+        string[] descr = new string[count];
+
+        // TODO: stackalloc ?
+        byte[] data = new byte[4];
+
+        StringBuilder name = new StringBuilder();
+        StringBuilder text = new StringBuilder();
+
+        using (FileStream stream = File.OpenRead(path)) {
+            int cityIndex = 0;
+
+            while (stream.Position < stream.Length) {
+                int r = stream.Read(data, 0, 4);
+
+                if (r == -1) {
+                    break;
+                }
+
+                string dataText = Encoding.UTF8.GetString(data, 0, 4);
+
+                if (dataText == "END\0") {
+                    name.Clear();
+
+                    while (stream.Position < stream.Length) {
+                        char b = (char)stream.ReadByte();
+
+                        if (b == '<') {
+                            stream.Position -= 1;
+
+                            break;
+                        }
+
+                        name.Append(b);
+                    }
+
+                    text.Clear();
+
+                    while (stream.Position < stream.Length) {
+                        char b;
+
+                        while ((b = (char)stream.ReadByte()) != '\0') {
+                            text.Append(b);
+                        }
+
+                        if (text.Length != 0) {
+                            string t = text + "\n\n";
+                            text.Clear();
+
+                            text.Append(t);
+                        }
+
+                        long pos = stream.Position;
+                        byte end = (byte)stream.ReadByte();
+                        stream.Position = pos;
+
+                        if (end == 0x2E) {
+                            break;
+                        }
+
+                        int r1 = stream.Read(data, 0, 4);
+                        stream.Position = pos;
+
+                        if (r1 == -1) {
+                            break;
+                        }
+
+                        string dataText1 = Encoding.UTF8.GetString(data, 0, 4);
+
+                        if (dataText1 == "END\0") {
+                            break;
+                        }
+                    }
+
+                    if (descr.Length <= cityIndex) {
+                        break;
+                    }
+
+                    descr[cityIndex++] = text.ToString();
+                }
+                else {
+                    stream.Position -= 3;
+                }
+            }
+        }
+
+        return descr;
+    }
+
     // Main is LoginGump.
-    Gump GumpForStep() => CurrentLoginStep == LoginSteps.Main
-        ? new LoginGump(_world, this)
-        : LoginStepGumps.Create(CurrentLoginStep, _world, this);
+    Gump GumpForStep() {
+        switch (CurrentLoginStep) {
+            case LoginSteps.Connecting:
+            case LoginSteps.VerifyingAccount:
+            case LoginSteps.LoginInToServer:
+            case LoginSteps.EnteringBritania:
+            case LoginSteps.PopUpMessage:
+            case LoginSteps.CharacterCreationDone:
+                GameCursor.IsLoading = CurrentLoginStep != LoginSteps.PopUpMessage;
+                break;
+        }
+        return CurrentLoginStep == LoginSteps.Main
+            ? new LoginGump(_world, this)
+            : LoginStepGumps.Create(CurrentLoginStep, _world, this);
+    }
 }
 
 /// <summary>
-/// ClassicUO city row parsed from the character-list packet. No socket reader yet.
+/// ClassicUO city row parsed from the character-list packet.
 /// </summary>
 public class CityInfo {
     public CityInfo(int index, string city, string building, string description, ushort x, ushort y, sbyte z, uint map, bool isNew) {

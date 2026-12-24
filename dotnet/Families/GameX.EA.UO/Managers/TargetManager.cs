@@ -3,6 +3,7 @@
 using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
 using System;
+using System.IO;
 
 namespace GameX.EA.UO;
 
@@ -91,6 +92,8 @@ public sealed class TargetManager {
     readonly World _world;
     readonly byte[] _lastDataBuffer = new byte[19];
     Action<uint, ushort, int, int, sbyte> _targetCallback;
+    Binary_TileData.ItemData[] _targetTiles;
+    bool _targetTilesMiss;
 
     public TargetManager(World world) { _world = world; }
 
@@ -122,6 +125,8 @@ public sealed class TargetManager {
         _targetCursorId = 0;
         MultiTargetInfo = null;
         TargetingType = 0;
+        // ClassicUO World.Clear sets TargetManager.LastAttack = 0.
+        LastAttack = 0;
     }
 
     public void SetTargeting(Action<uint, ushort, int, int, sbyte> callback, uint cursorID, TargetType cursorType) {
@@ -177,6 +182,7 @@ public sealed class TargetManager {
     public void Target(uint serial, ushort graphic, int x, int y, sbyte z) {
         if (!IsTargeting) return;
         if (serial == 0) return;
+        if (!UOLoginNet.HasMobile(serial) && !UOLoginNet.HasItem(serial)) return;
 
         switch (TargetingState) {
             case CursorTarget.Invalid: return;
@@ -245,35 +251,47 @@ public sealed class TargetManager {
                 if (SerialHelper.IsItem(serial)) {
                     var backpack = UOLoginNet.PlayerBackpack;
                     if (backpack != 0) {
+                        // ClassicUO GrabItem calls PickUp, which returns false when the player is dead.
                         uint.TryParse(UOSettings.Get("GrabBagSerial", "0"), out var stored);
                         var bag = stored != 0 ? stored : backpack;
-                        if (!_world.Items.ContainsKey(bag)) {
+                        if (!UOLoginNet.HasItem(bag)) {
+                            _world.MessageManager.HandleMessage(null, "Grab Bag not found, setting to Backpack.", "System", 946, MessageType.Regular, 3, 1, true);
                             UOSettings.Set("GrabBagSerial", 0u);
                             bag = backpack;
                         }
                         var amount = UOLoginNet.AmountOf(serial);
                         if (amount == 0 && _world.Items.TryGetValue(serial, out var raw) && raw is Item ground && ground.OnGround && ground.Amount > 0)
                             amount = ground.Amount;
-                        if (amount == 0) amount = 1;
-                        UOLoginNet.Send(OutgoingPackets.Send_PickUpRequest(serial, amount));
-                        var version = UltimaOnline.Current?.Version ?? 0;
-                        if (version >= ClientVersion.CV_6017)
-                            UOLoginNet.Send(OutgoingPackets.Send_DropRequest(serial, 0xFFFF, 0xFFFF, 0, 0, bag));
-                        else
-                            UOLoginNet.Send(OutgoingPackets.Send_DropRequest_Old(serial, 0xFFFF, 0xFFFF, 0, bag));
+                        // ClassicUO PickUp. IsDestroyed is not stored. GrabItem passes an explicit amount, so the split gump stays closed.
+                        if (!PlayerDead() && !UOLoginNet.Holding && UOLoginNet.HasItem(serial) && !UOLoginNet.IsMulti(serial)) {
+                            var blocked = false;
+                            if (UOLoginNet.TryGroundItem(serial, out var groundItem)) {
+                                var tiles = TargetTiles();
+                                var tileGraphic = (ushort)(groundItem.Graphic & 0x7FFF);
+                                var weight = tiles != null && tileGraphic < tiles.Length ? tiles[tileGraphic].Weight : 0;
+                                if ((groundItem.Flags & 0x20) == 0 && weight > 90) blocked = true;
+                                else if (Math.Max(Math.Abs(groundItem.X - UOLoginNet.RangeX), Math.Abs(groundItem.Y - UOLoginNet.RangeY)) > 3) blocked = true;
+                            }
+                            if (!blocked) UOLoginNet.Lift(serial, amount);
+                        }
+                        // ClassicUO DropItem sends the serial argument. DropHeld drops HeldSerial, so drop only that hold.
+                        if (UOLoginNet.HeldSerial == serial) UOLoginNet.DropHeld(0xFFFF, 0xFFFF, 0, bag);
                     }
                 }
                 ClearTargetingWithoutTargetCancelPacket();
                 return;
 
             case CursorTarget.SetGrabBag:
-                if (SerialHelper.IsItem(serial))
+                if (SerialHelper.IsItem(serial)) {
                     UOSettings.Set("GrabBagSerial", serial);
+                    _world.MessageManager.HandleMessage(null, string.Format("Grab Bag set: {0}", serial), "System", 946, MessageType.Regular, 3, 1, true);
+                }
                 ClearTargetingWithoutTargetCancelPacket();
                 return;
 
             case CursorTarget.IgnorePlayerTarget:
-                // no SelectedObject in this tree
+                if (serial != 0)
+                    IgnoreManager.Instance.AddIgnoredTarget(serial);
                 CancelTarget();
                 return;
 
@@ -290,6 +308,7 @@ public sealed class TargetManager {
         switch (TargetingState) {
             case CursorTarget.CallbackTarget:
                 // no Map tiles in this tree
+                _targetCallback?.Invoke(0, graphic, x, y, (sbyte)z);
                 ClearTargetingWithoutTargetCancelPacket();
                 return;
         }
@@ -298,11 +317,33 @@ public sealed class TargetManager {
             if (TargetingState == CursorTarget.Object) return;
         }
         else {
-            // no StaticData in this tree
+            var tiles = TargetTiles();
+            if (tiles != null) {
+                if (graphic >= tiles.Length) return;
+                var data = tiles[graphic];
+                var ver = UltimaOnline.Current?.Version ?? default;
+                if (ver >= ClientVersion.CV_7090 && data.IsSurface) z += (short)data.Height;
+            }
         }
 
         LastTargetInfo.SetStatic(graphic, x, y, (sbyte)z);
         TargetPacket(graphic, x, y, (sbyte)z);
+    }
+
+    Binary_TileData.ItemData[] TargetTiles() {
+        if (_targetTiles != null || _targetTilesMiss) return _targetTiles;
+        var root = UltimaOnline.Current?.ClientPath;
+        if (string.IsNullOrEmpty(root)) return null;
+        _targetTilesMiss = true;
+        try {
+            var path = Path.Combine(root, "tiledata.mul");
+            if (!File.Exists(path)) return null;
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using var r = new BinaryReader(fs);
+            _targetTiles = new Binary_TileData(r).ItemDatas;
+        }
+        catch { _targetTiles = null; }
+        return _targetTiles;
     }
 
     public void SendMultiTarget(ushort x, ushort y, sbyte z) {
@@ -321,19 +362,10 @@ public sealed class TargetManager {
         _lastDataBuffer[5] = (byte)_targetCursorId;
         _lastDataBuffer[6] = (byte)TargetingType;
 
-        var kind = _lastDataBuffer[1];
-        var serial = ((uint)_lastDataBuffer[7] << 24) | ((uint)_lastDataBuffer[8] << 16) | ((uint)_lastDataBuffer[9] << 8) | _lastDataBuffer[10];
-        var x = (ushort)((_lastDataBuffer[11] << 8) | _lastDataBuffer[12]);
-        var y = (ushort)((_lastDataBuffer[13] << 8) | _lastDataBuffer[14]);
-        var z = (sbyte)_lastDataBuffer[16];
-        var graphic = (ushort)((_lastDataBuffer[17] << 8) | _lastDataBuffer[18]);
-        if (kind == 0x00)
-            UOLoginNet.Send(OutgoingPackets.Send_TargetObject(serial, graphic, x, y, z, _targetCursorId, (byte)TargetingType));
-        else if (kind == 0x01 && serial == 0)
-            UOLoginNet.Send(OutgoingPackets.Send_TargetXYZ(graphic, x, y, z, _targetCursorId, (byte)TargetingType));
-        else {
-            UOLoginNet.Send(OutgoingPackets.Send_TargetObject(serial, graphic, x, y, z, _targetCursorId, (byte)TargetingType));
-        }
+        // ClassicUO TargetLast writes TargetingState into the kind byte and sends that 19-byte buffer.
+        var packet = new byte[19];
+        Buffer.BlockCopy(_lastDataBuffer, 0, packet, 0, 19);
+        UOLoginNet.Send(packet);
 
         Mouse.CancelDoubleClick = true;
         ClearTargetingWithoutTargetCancelPacket();
@@ -365,5 +397,12 @@ public sealed class TargetManager {
         UOLoginNet.Send(OutgoingPackets.Send_TargetXYZ(graphic, x, y, z, _targetCursorId, (byte)TargetingType));
         Mouse.CancelDoubleClick = true;
         ClearTargetingWithoutTargetCancelPacket();
+    }
+
+    /// <summary>ClassicUO Mobile.IsDead. Ghost graphics, or the 0xBF dead flag.</summary>
+    static bool PlayerDead() {
+        var body = UOLoginNet.PlayerBody;
+        if (body == 0x0192 || body == 0x0193 || body == 0x025F || body == 0x0260 || body == 0x02B6 || body == 0x02B7) return true;
+        return UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
     }
 }

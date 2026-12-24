@@ -358,7 +358,7 @@ public sealed class SystemChatControl : Control {
     void Send(string text, ChatMode mode) {
         switch (mode) {
             case ChatMode.Default:
-                UOLoginNet.Say(text);
+                UOLoginNet.Say(text, (ushort)UOSettings.GetInt("SpeechHue", 0x02B2));
                 break;
             case ChatMode.Whisper:
                 Speech(text, MessageType.Whisper, WhisperHue);

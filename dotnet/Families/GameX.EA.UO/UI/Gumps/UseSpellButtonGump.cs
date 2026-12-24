@@ -15,12 +15,16 @@ namespace GameX.EA.UO;
 /// UIManager does not drag a child off its parent. A Shift-click on the book icon creates one of these
 /// at the mouse, 22 pixels up and left, the offset ClassicUO uses. A second Shift-click of that id
 /// shows the existing one instead of adding another.
+/// The gump tooltip is ClilocText of GetSpellTooltip(SpellID), max width 80. Cliloc 0 clears it.
+/// The button is an AnchorableGump. After the icon is added, WantUpdateSize is true, GroupMatrixWidth and GroupMatrixHeight are 44, and AnchorType is SPELL.
+/// Gump has no GumpType property. This gump stores GumpType.SpellButton.
 /// </summary>
-public sealed class UseSpellButtonGump : Gump {
+public sealed class UseSpellButtonGump : AnchorableGump {
     readonly GumpPic _pic;
 
     public UseSpellButtonGump(World world, int spellId) : base(world, 0, 0) {
         SpellID = spellId;
+        GumpType = GameX.EA.UO.GumpType.SpellButton;
         CanMove = true;
         AcceptMouseInput = true;
         CanCloseWithRightClick = true;
@@ -35,9 +39,32 @@ public sealed class UseSpellButtonGump : Gump {
         Add(_pic);
         Width = _pic.Width;
         Height = _pic.Height;
+        var cliloc = GetSpellTooltip(SpellID);
+        if (cliloc != 0) SetTooltip(UOGamePackets.ClilocText(cliloc), 80);
+        else ClearTooltip();
+        WantUpdateSize = true;
+        AcceptMouseInput = true;
+        GroupMatrixWidth = 44;
+        GroupMatrixHeight = 44;
+        AnchorType = ANCHOR_TYPE.SPELL;
     }
 
+    public GumpType GumpType { get; }
+
     public int SpellID { get; }
+
+    static int GetSpellTooltip(int id) {
+        if (id >= 1 && id <= 64) return 3002011 + (id - 1);
+        if (id >= 101 && id <= 117) return 1060509 + (id - 101);
+        if (id >= 201 && id <= 210) return 1060585 + (id - 201);
+        if (id >= 401 && id <= 406) return 1060595 + (id - 401);
+        if (id >= 501 && id <= 508) return 1060610 + (id - 501);
+        if (id >= 601 && id <= 616) return 1071026 + (id - 601);
+        if (id >= 678 && id <= 693) return 1031678 + (id - 678);
+        if (id >= 701 && id <= 706) return 1115612 + (id - 701);
+        if (id >= 707 && id <= 745) return 1155896 + (id - 707);
+        return 0;
+    }
 
     public override void Update() {
         if (_pic != null && !_pic.IsDisposed) {
@@ -48,6 +75,7 @@ public sealed class UseSpellButtonGump : Gump {
     }
 
     public override void OnMouseClick(int x, int y) {
+        base.OnMouseClick(x, y);
         var off = Mouse.LDragOffset;
         if (SpellID > 0
             && UOSettings.GetBool("CastSpellsByOneClick", false)
@@ -56,8 +84,8 @@ public sealed class UseSpellButtonGump : Gump {
             UOLoginNet.CastSpell(SpellID);
     }
 
-    public override bool OnMouseDoubleClick(int x, int y) {
-        if (UOSettings.GetBool("CastSpellsByOneClick", false)) return false;
+    public override bool OnMouseDoubleClick(int x, int y, int button) {
+        if (UOSettings.GetBool("CastSpellsByOneClick", false) || button != (int)MouseButtonType.Left) return false;
         if (SpellID > 0) UOLoginNet.CastSpell(SpellID);
         return true;
     }

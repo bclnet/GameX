@@ -1,5 +1,6 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using GameX.EA.Clients.UO;
 using GameX.EA.Netcode.UO;
 using System.Collections.Generic;
 
@@ -7,7 +8,7 @@ namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO WorldTextManager. Damage text is a private nested object (text, hue, X, Y, time).
-/// Draw places those lines and does not draw. An empty damage list is removed after Update.
+/// Draw places those lines and draws them. An empty damage list is removed after Update.
 /// </summary>
 public class WorldTextManager : TextRenderer {
     private const int DamageYMovingTime = 25;
@@ -57,35 +58,61 @@ public class WorldTextManager : TextRenderer {
             }
         }
 
-        /// <summary>ClassicUO OverheadDamage.Draw without a batcher. Writes X and Y and does not draw.</summary>
-        public void Draw() {
+        /// <summary>ClassicUO OverheadDamage.Draw. Places each line and draws it with GumpArt.Sink.</summary>
+        public void Draw(int originX, int originY) {
             if (Messages.Count == 0) return;
             int offY = 0;
             int px = 0, py = 0;
             if (Parent is Mobile m) {
-                // No mounted or flying flags on Mobile. ClassicUO uses -22 when the mobile is not mounted.
-                // Animation height and center are not loaded, so the vertical term is 8.
-                TileToScreen(m.X, m.Y, m.Z, out RectX, out RectY);
-                px = RectX;
-                py = RectY;
-                offY = -22;
+                Place(m.X, m.Y, m.Z, out RectX, out RectY);
+                // PaintGround origin is the gump minus the peek. HealthBarGump.Draw uses that same origin.
+                px = RectX + originX;
+                py = RectY + originY;
+                // ClassicUO OverheadDamage.Draw adds Offset. BoatMovingManager.TryOffset is that slide.
+                if (World != null && World.BoatMovingManager.TryOffset(m.Serial, out var box, out var boy, out var boz)) {
+                    px += box;
+                    py += boy - boz;
+                }
+                // ClassicUO offY is -22 only when the mobile is not mounted. Gargoyle fly stays out.
+                var mounted = false;
+                var worn = new List<UOEquipState>();
+                UOLoginNet.CopyEquip(m.Serial, worn);
+                for (var i = 0; i < worn.Count; i++) {
+                    if (worn[i].Layer != 0x19 || worn[i].Graphic == 0xFFFF || worn[i].Graphic == 0x3E96) continue;
+                    mounted = true;
+                    break;
+                }
+                if (!mounted) offY = -22;
+                // ClassicUO GetAnimationDimensions falls back to height 60 and centerY 0 when the frame is missing and the mobile is not mounted.
+                var height = 60;
+                var centerY = 0;
+                var assets = UltimaOnline.Current?.Assets;
+                // ClassicUO GetAnimationDimensions uses direction 0, group 0. HealthLinesManager percent text uses the same TryBodyFrame.
+                if (assets != null && assets.TryBodyFrame(AnimGraphic(m.Body), 0, 0, 0, out _, out _, out var frameH, out _, out var frameCy) && frameH > 0) {
+                    height = frameH;
+                    centerY = frameCy;
+                }
                 px += 22;
-                py -= 8;
+                py -= height + centerY + 8;
             }
             else if (Parent is Item it) {
-                // Corpse item. Art height is not loaded, so the UV shift is 0. A static or multi would use -44.
-                TileToScreen(it.X, it.Y, it.Z, out RectX, out RectY);
-                px = RectX;
-                py = RectY;
-                px += 22;
-                int yValue = 0;
-                py -= yValue;
-                offY = -22;
+                Place(it.X, it.Y, it.Z, out RectX, out RectY);
+                px = RectX + originX;
+                py = RectY + originY;
+                var assets = UltimaOnline.Current?.Assets;
+                // ClassicUO Arts.GetArt adds 0x4000. Height >> 1 is artInfo.UV.Height >> 1.
+                if (assets != null && assets.TryArtPixels(it.Graphic + 0x4000, out _, out _, out var artH)) {
+                    px += 22;
+                    py -= artH >> 1;
+                    if (it.IsCorpse) offY = -22;
+                }
             }
+            var sink = GumpArt.Sink;
             foreach (TextObject item in Messages) {
                 if (item.IsDestroyed || string.IsNullOrEmpty(item.Text)) continue;
                 item.X = px - (item.Width >> 1);
                 item.Y = py - offY - item.Height - item.OffsetY;
+                sink?.DrawText(item.X, item.Y, item.Text, item.Hue, 3);
                 offY += item.Height;
             }
         }
@@ -112,8 +139,10 @@ public class WorldTextManager : TextRenderer {
             object mob = Find(overheadDamage.Key);
             if (mob == null) {
                 uint ser = overheadDamage.Key | 0x80000000;
-                if (World != null && World.Items.ContainsKey(ser)) {
-                    if (World.Items.TryGetValue(ser, out object obj) && obj is Item item && !ReferenceEquals(item, overheadDamage.Value.Parent)) {
+                // ClassicUO CorpseManager.Exists(0, serial | 0x80000000), then GetCorpseObject.
+                if (World != null && World.CorpseManager.Exists(0, ser)) {
+                    uint corpseSerial = World.CorpseManager.GetCorpseObject(ser);
+                    if (corpseSerial != 0 && World.Items.TryGetValue(corpseSerial, out object obj) && obj is Item item && !ReferenceEquals(item, overheadDamage.Value.Parent)) {
                         _subst.Add((overheadDamage.Key, item.Serial));
                         overheadDamage.Value.Parent = item;
                     }
@@ -121,7 +150,7 @@ public class WorldTextManager : TextRenderer {
                 else continue;
             }
             else overheadDamage.Value.Parent = mob;
-            overheadDamage.Value.Draw();
+            overheadDamage.Value.Draw(startX, startY);
         }
     }
 
@@ -169,9 +198,21 @@ public class WorldTextManager : TextRenderer {
         return null;
     }
 
-    /// <summary>UpdateRealScreenPosition with a zero camera. WorldToScreen is identity without a camera.</summary>
-    private static void TileToScreen(int x, int y, int z, out int sx, out int sy) {
-        sx = ((x - y) * 22) - 22;
-        sy = ((x + y) * 22 - (z << 2)) - 22;
+    /// <summary>HealthLinesManager.Place tile origin: ViewCenter plus player-relative dx/dy.</summary>
+    private static void Place(int x, int y, int z, out int sx, out int sy) {
+        WorldGump.ViewCenter(out var cx, out var cy);
+        var dx = x - UOLoginNet.PlayerX;
+        var dy = y - UOLoginNet.PlayerY;
+        var dz = z - UOLoginNet.PlayerZ;
+        sx = cx + (dx - dy) * 22 - 22;
+        sy = cy + (dx + dy) * 22 - (dz << 2) - 22;
+    }
+
+    /// <summary>ClassicUO Mobile.GetGraphicForAnimation. Ghost bodies remap before the anim lookup.</summary>
+    static int AnimGraphic(int body) {
+        if (body == 0x0192 || body == 0x0193) return body - 2;
+        if (body == 0x02B6) return 667;
+        if (body == 0x02B7) return 666;
+        return body;
     }
 }

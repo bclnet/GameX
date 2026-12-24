@@ -5,8 +5,8 @@
 // Ported: `assetFactory`. Arkane's Prey (CryEngine) uses the non-Dunia arm.
 // `CrytekArchive::new` / `getArcBinary` are not ported: ArcheAge and Dunia
 // still need `Binary_ArcheAge` and `Binary_Dunia`. Transforms are not wired.
-// Not registered. `.xml` and the model extensions fail when opened; the
-// readers are factory slots in `formats/cryengine/binary.rs`.
+// Not registered. `.xml` reads through `Binary_CryXml`. The model extensions
+// still fail: `Binary_CryFile` and the Core chunk reader are not ported.
 
 use gamex::binary::AssetFactory;
 use gamex::family::FamilyGame;
@@ -35,6 +35,7 @@ impl CrytekArchive {
             },
             _ => match extension(&source.path).to_lowercase().as_str() {
                 ".xml" => (Tag::Int(0), Some(Binary_CryXml::factory)),
+                ".mtl" | ".dlg" | ".node" => (Tag::Int(0), Some(Binary_CryXml::factory)),
                 ".cgf" | ".cga" | ".chr" | ".skin" | ".anim" => (Tag::Int(0), Some(Binary_CryFile::factory)),
                 _ => UncoreArchive::assetFactory(source, game, None),
             },

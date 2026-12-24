@@ -77,9 +77,12 @@ public sealed class NetworkStatsGump : Gump {
         return base.Draw(x, y);
     }
 
-    public override bool OnMouseDoubleClick(int x, int y) {
-        IsMinimized = !IsMinimized;
-        return true;
+    public override bool OnMouseDoubleClick(int x, int y, int button) {
+        if (button == 1) {
+            IsMinimized = !IsMinimized;
+            return true;
+        }
+        return false;
     }
 
     void Build() {

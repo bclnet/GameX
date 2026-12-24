@@ -12,7 +12,9 @@ public class CreditsGump : Gump {
     Control _prevFocus;
 
     public CreditsGump(World world) : base(world, 0, 0) {
-        CanCloseWithRightClick = false;
+        // ClassicUO CreditsGump plays music 8 as a login track.
+        GameController.PlayMusic(8, false, true);
+        CanCloseWithRightClick = true;
         CanCloseWithEsc = false;
         // Full screen so the login arrow and text boxes under this gump cannot submit.
         WantUpdateSize = false;

@@ -6,7 +6,7 @@ namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO MacroControl. Lists this macro's MacroObject chain.
-/// World has no MacroManager, so the list is not loaded from a profile and a duplicate key is not rejected.
+/// The constructor loads World.Macros.FindMacro, or CreateEmptyMacro when that name is missing.
 /// Combobox is not in this project: a left click cycles the type or subtype. Shift cycles backward.
 /// Create opens MacroButtonGump at the pointer. Open Macro Settings shows the macros page. No profile write.
 /// </summary>
@@ -25,6 +25,7 @@ public class MacroControl : Control {
 
     public MacroControl(Gump gump, string name, bool isFastAssign = false) {
         CanMove = true;
+        AcceptMouseInput = true;
         Owner = gump;
         _hotkey = new HotkeyBox();
         _hotkey.HotkeyChanged += OnHotkeyChanged;
@@ -42,7 +43,7 @@ public class MacroControl : Control {
             Width = isFastAssign ? 230 : 280
         };
         Add(_rows);
-        Macro = Macro.CreateEmptyMacro(name ?? "");
+        Macro = Owner?.World?.Macros?.FindMacro(name ?? "") ?? Macro.CreateEmptyMacro(name ?? "");
         SetupKey();
         SetupRows();
     }

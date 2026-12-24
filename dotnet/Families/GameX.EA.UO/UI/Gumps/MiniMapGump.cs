@@ -12,16 +12,17 @@ namespace GameX.EA.UO;
 /// The center is the actor CopyActors returns for UOLoginNet.PlayerSerial.
 /// Zoom matches ClassicUO: the block window is Width/4 by Height/4, and each tile is two pixels at
 /// (px - py, px + py) with px = tileX - playerX + Width/2 and py = tileY - playerY.
-/// The color is radarcol at the land id, or at graphic + 0x4000 when a static is at least as high.
+/// The color is radarcol at the land id, or at graphic + 0x4000 when a static or unhued multi wins.
+/// A hued multi on land samples hues.mul slot 16 of that hue.
 /// The sink key is 0x55000000. DrawRaw keeps the first upload, so each cell adds a slot under that key.
-/// User markers are MarkerFiles, plotted with the player dot when the file is shown and MapId is this facet.
 /// </summary>
 public sealed class MiniMapGump : Gump {
     const ushort SmallMap = 5010;
     const ushort BigMap = 5011;
     const int CacheKey = 0x55000000;
     const int PlayerDot = CacheKey | 0x00FFFFFE;
-    const int MobileDot = CacheKey | 0x00FFFFFF;
+    // Not a gump id this map draws. The sink hues the red 2x2; DrawRaw cannot take a hue.
+    const ushort MobileDot = 0xFFFF;
     // ClassicUO's hole is 0xFF080808 (16-bit 0x8421). Binary_Gump flips bit 15, so the stored pixel is 0x0421.
     const ushort Hole = 0x0421;
 
@@ -63,18 +64,34 @@ public sealed class MiniMapGump : Gump {
 
     public override bool Draw(int x, int y) {
         if (IsDisposed) return false;
+        var graphic = _large ? BigMap : SmallMap;
+        var assets = UltimaOnline.Current?.Assets;
+        if (assets == null || !assets.TryGumpPixels(graphic, out var src, out var w, out var h) || src == null || w <= 0 || h <= 0 || src.Length < w * h * 2) {
+            Dispose();
+            return false;
+        }
         var sink = GumpArt.Sink;
         if (sink != null && Build(false) && _pixels != null) {
             sink.DrawRaw(0x55000000 | Slot(), x, y, Width, Height, _pixels, Width, Height);
             if (_dots) DrawDots(sink, x, y);
         }
+        if (IsDisposed) return false;
         return base.Draw(x, y);
     }
 
-    public override bool OnMouseDoubleClick(int x, int y) {
-        _large = !_large;
+    public override bool OnMouseDoubleClick(int x, int y, int button) {
+        if (button == 1) {
+            ToggleSize();
+            return true;
+        }
+        return false;
+    }
+
+    public bool ToggleSize(bool? large = null) {
+        if (large.HasValue) _large = large.Value;
+        else _large = !_large;
         CreateMap();
-        return true;
+        return _large;
     }
 
     protected override void UpdateContents() => CreateMap();
@@ -84,8 +101,8 @@ public sealed class MiniMapGump : Gump {
     bool Build(bool force) {
         var graphic = _large ? BigMap : SmallMap;
         var assets = UltimaOnline.Current?.Assets;
-        if (assets == null || !assets.TryGumpPixels(graphic, out var src, out var w, out var h)) return false;
-        if (src == null || w <= 0 || h <= 0 || src.Length < w * h * 2) return false;
+        if (assets == null || !assets.TryGumpPixels(graphic, out var src, out var w, out var h)) { Dispose(); return false; }
+        if (src == null || w <= 0 || h <= 0 || src.Length < w * h * 2) { Dispose(); return false; }
         if (_graphic != graphic || _pixels == null || Width != w || Height != h) {
             _graphic = graphic;
             Width = w;
@@ -144,26 +161,55 @@ public sealed class MiniMapGump : Gump {
                     for (var ty = 0; ty < 8; ty++) {
                         var wy = oy + ty;
                         if (!MapPatches.TryLand(wx, wy, out ushort tile, out sbyte landZ) && !assets.TryLandTile(wx, wy, out tile, out landZ)) continue;
-                        var index = (int)tile;
+                        var color = (int)tile;
+                        var isLand = true;
                         sbyte topZ = sbyte.MinValue;
                         ushort top = 0;
                         _statics.Clear();
-                        if (!MapPatches.CopyStatics(wx, wy, _statics)) assets.CopyStatics(wx, wy, _statics);
-                        HouseManager.CopyPieces(wx, wy, _statics);
+                        if (!MapPatches.CopyPathStatics(wx, wy, _statics)) assets.CopyStatics(wx, wy, _statics);
+                        HouseManager.CopyDrawnPieces(wx, wy, _statics);
                         for (var s = 0; s < _statics.Count; s++) {
                             var graphic = _statics[s].graphic;
                             var z = _statics[s].z;
-                            if (graphic == 0 || graphic == 0xFFFF || !Drawn(graphic)) continue;
+                            if (graphic == 0 || graphic == 0xFFFF || !WorldGump.CanBeDrawn(graphic)) continue;
                             if (topZ < z) {
                                 topZ = z;
                                 top = graphic;
                             }
                         }
-                        if (top != 0 && topZ >= landZ) index = top + 0x4000;
-                        if (!assets.TryRadarColor(index, out var color)) continue;
+                        if (top != 0 && topZ >= landZ) {
+                            color = top;
+                            isLand = false;
+                        }
+                        var foundMulti = false;
+                        var multiZ = int.MinValue;
+                        ushort multiGraphic = 0, multiHue = 0;
+                        for (var i = 0; i < _items.Count; i++) {
+                            var it = _items[i];
+                            if (it.X != wx || it.Y != wy || !UOLoginNet.IsMulti(it.Serial)) continue;
+                            if (foundMulti && it.Z <= multiZ) continue;
+                            foundMulti = true;
+                            multiZ = it.Z;
+                            multiGraphic = it.Graphic;
+                            multiHue = it.Hue;
+                        }
+                        if (foundMulti) {
+                            if (multiHue == 0) {
+                                color = multiGraphic;
+                                isLand = false;
+                            } else color = multiHue + 0x4000;
+                        }
+                        if (!isLand) color += 0x4000;
+                        ushort pixel;
+                        if (isLand && color > 0x4000) {
+                            var hue = color - 0x4000;
+                            if (hue != 0 && assets.TryHueRamp(hue - 1, out var ramp) && ramp != null && ramp.Length > 16)
+                                pixel = (ushort)(ramp[16] | 0x8000);
+                            else pixel = 0xC000;
+                        } else if (!assets.TryRadarColor(color, out pixel)) continue;
                         var px = wx - lastX + centerX;
                         var py = wy - lastY;
-                        Plot(px - py, px + py, color);
+                        Plot(px - py, px + py, pixel);
                     }
                 }
             }
@@ -195,26 +241,9 @@ public sealed class MiniMapGump : Gump {
             if (m.Serial == serial) continue;
             var xx = m.X - _px;
             var yy = m.Y - _py;
-            sink.DrawRaw(MobileDot, cx + xx - yy, cy + xx + yy, 2, 2, RedDot, 2, 2);
+            sink.Draw(MobileDot, cx + xx - yy, cy + xx + yy, 2, 2, RedDot, 2, 2, false, Notoriety.GetHue((NotorietyFlag)m.Notoriety));
         }
-        DrawMarkers(sink, cx, cy);
         sink.DrawRaw(PlayerDot, cx, cy, 2, 2, WhiteDot, 2, 2);
-    }
-
-    void DrawMarkers(IGumpArt sink, int cx, int cy) {
-        var files = MarkersManagerGump.MarkerFiles;
-        for (var i = 0; i < files.Count; i++) {
-            var file = files[i];
-            if (file.Hidden) continue;
-            var markers = file.Markers;
-            for (var j = 0; j < markers.Count; j++) {
-                var marker = markers[j];
-                if (marker.MapId != _facet) continue;
-                var xx = marker.X - _px;
-                var yy = marker.Y - _py;
-                sink.DrawRaw(PlayerDot, cx + xx - yy, cy + xx + yy, 2, 2, WhiteDot, 2, 2);
-            }
-        }
     }
 
     int Slot() {
@@ -228,18 +257,14 @@ public sealed class MiniMapGump : Gump {
         return n;
     }
 
-    /// <summary>ClassicUO GameObject.CanBeDrawn cases that do not read tiledata.</summary>
-    static bool Drawn(ushort g) {
-        switch (g) {
-            case 0x0001:
-            case 0x21BC:
-            case 0x63D3:
-            case 0xA1FE:
-            case 0xA1FF:
-            case 0xA200:
-            case 0xA201:
-                return false;
+    public override bool Contains(int x, int y) {
+        if (_frame == null) return false;
+        if (x >= 0 && y >= 0 && x < Width && y < Height) {
+            var pos = (y * Width) + x;
+            var i = pos * 2;
+            if (i + 1 < _frame.Length)
+                return (ushort)(_frame[i] | (_frame[i + 1] << 8)) != 0;
         }
-        return g < 0x2198 || g > 0x21A4;
+        return false;
     }
 }

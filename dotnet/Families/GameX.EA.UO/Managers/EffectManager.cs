@@ -53,8 +53,7 @@ public sealed class EffectManager : LinkedObject {
             case Moving:
                 if (graphic == 0) return;
                 if (speed == 0) speed++;
-                // MovingEffect passes 0, so the packet duration does not expire it.
-                effect = Begin(Moving, source, target, graphic, hue, srcX, srcY, srcZ, targetX, targetY, targetZ, 0, doesExplode, true, false);
+                effect = Begin(Moving, source, target, graphic, hue, srcX, srcY, srcZ, targetX, targetY, targetZ, duration, doesExplode, true, false);
                 break;
             case Drag:
                 if (graphic == 0) return;
@@ -196,8 +195,8 @@ public sealed class EffectManager : LinkedObject {
         public int Distance {
             get {
                 if (UOLoginNet.PlayerSerial == 0) return ushort.MaxValue;
-                var dx = X - UOLoginNet.PlayerX;
-                var dy = Y - UOLoginNet.PlayerY;
+                var dx = X - UOLoginNet.RangeX;
+                var dy = Y - UOLoginNet.RangeY;
                 if (dx < 0) dx = -dx;
                 if (dy < 0) dy = -dy;
                 return dx > dy ? dx : dy;

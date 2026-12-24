@@ -999,7 +999,7 @@ impl FamilyGame {
                         if self.isArcPath(&path) { archives.extend(self.getArchiveRecursive(None, &vfx, &edition, ArchiveValue::Path(path), Tag::None)?); }
                     },
                     _ => {
-                        let paths = if self.searchBy == SearchBy::DirDown { paths.into_iter().filter(|x| x.contains(slash)).collect() } else { paths };
+                        let paths = if self.searchBy == SearchBy::DirDown { paths.into_iter().filter(|x| x.contains(slash) || x.contains('/')).collect() } else { paths };
                         archives.extend(self.getArchiveRecursive(None, &vfx, &edition, ArchiveValue::Paths(root, paths), Tag::None)?);
                     }
                 }

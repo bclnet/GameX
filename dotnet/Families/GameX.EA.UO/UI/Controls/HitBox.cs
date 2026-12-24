@@ -18,18 +18,6 @@ public class HitBox : Control {
 
     public override ClickPriority Priority { get; set; } = ClickPriority.High;
     public bool MouseIsOver => UIManager.MouseOverControl == this;
-    public object Tooltip { get; private set; }
-    public int TooltipMaxWidth { get; private set; }
-
-    public void SetTooltip(string text, int maxWidth = 0) {
-        if (string.IsNullOrEmpty(text)) {
-            Tooltip = null;
-            TooltipMaxWidth = 0;
-            return;
-        }
-        Tooltip = text;
-        TooltipMaxWidth = maxWidth;
-    }
 
     public override bool Draw(int x, int y) {
         if (IsDisposed || !IsVisible) return false;

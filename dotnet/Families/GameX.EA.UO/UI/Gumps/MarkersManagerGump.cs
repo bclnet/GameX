@@ -30,7 +30,7 @@ public sealed class WMapMarkerFile {
 /// <summary>
 /// ClassicUO MarkersManagerGump. The rows are the in-memory list. Search filters by name.
 /// Edit opens UserMarkersGump. Remove drops that row. Go stores the point and does not send 0xF0.
-/// WorldMapGump has no GoToMarker, so the map is not moved.
+/// An open WorldMapGump then calls GoToMarker. A closed map stays closed.
 /// Save rewrites Data/Client/userMarkers.usr. Load reads that file back into the user list.
 /// </summary>
 public sealed class MarkersManagerGump : Gump {
@@ -95,7 +95,7 @@ public sealed class MarkersManagerGump : Gump {
         UIManager.Add(new MarkersManagerGump(world));
     }
 
-    /// <summary>The point a Go click stored. The world map is not moved.</summary>
+    /// <summary>The point a Go click stored. An open world map is moved by GoToMarker.</summary>
     public static void GoTo(int x, int y) {
         HasGoto = true;
         GotoX = x;
@@ -336,6 +336,8 @@ public sealed class MarkersManagerGump : Gump {
                     break;
                 case GotoId:
                     MarkersManagerGump.GoTo(_marker.X, _marker.Y);
+                    var wmGump = UIManager.GetGump<WorldMapGump>();
+                    if (wmGump != null) wmGump.GoToMarker(_marker.X, _marker.Y, false);
                     break;
             }
         }
@@ -370,6 +372,7 @@ public sealed class MarkersManagerGump : Gump {
             _owner = owner;
             _index = index;
             AcceptMouseInput = true;
+            SetTooltip(name);
         }
 
         public override void OnMouseClick(int x, int y) => _owner.Category(_index);

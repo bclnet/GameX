@@ -1,5 +1,6 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using GameX.EA.Clients.UO;
 using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
 using System.Collections.Generic;
@@ -22,7 +23,6 @@ public sealed class HealthLinesManager {
 
     // Object handles are not a profile flag. The HP keys below keep the Profile.cs defaults.
     bool _handlesDisplaying = false;
-    uint _lastTarget = 0, _selectedTarget = 0, _newTargetSerial = 0;
     readonly List<UOMobileState> _mobiles = [];
     readonly List<UOItemState> _items = [];
     readonly List<UOEquipState> _equip = [];
@@ -32,6 +32,7 @@ public sealed class HealthLinesManager {
     public int BarX, BarY, BarWidth, BarHeight;
     public ushort BarHue;
     public float BarAlpha = 1f;
+    int _originX, _originY;
 
     public HealthLinesManager(World world) { _world = world; }
 
@@ -42,8 +43,12 @@ public sealed class HealthLinesManager {
 
     public bool IsEnabled => UOSettings.GetBool("ShowMobilesHP", false);
 
-    public void Draw() {
+    public void Draw(int originX, int originY) {
         if (GumpArt.Sink == null) return;
+        _originX = originX;
+        _originY = originY;
+        // ClassicUO ObjectHandlesStatus.DISPLAYING shifts the percent text.
+        _handlesDisplaying = NameOverHeadHandlerGump.Showing();
         UOLoginNet.CopyActors(_mobiles, _items);
         for (var i = 0; i < _mobiles.Count; i++) {
             var m = _mobiles[i];
@@ -68,10 +73,12 @@ public sealed class HealthLinesManager {
         var newTargSystem = false;
         var forceDraw = false;
         var passive = serial != UOLoginNet.PlayerSerial;
-        // GameActions.Attack stores this serial as NewTargetSystemSerial and as LastAttack.
-        _newTargetSerial = UOLoginNet.LastAttack;
-        if (_lastTarget == serial || UOLoginNet.LastAttack == serial || _selectedTarget == serial || _newTargetSerial == serial) {
-            newTargSystem = useNewTargetSystem && _newTargetSerial == serial;
+        if (_world.TargetManager.LastTargetInfo.Serial == serial ||
+            _world.TargetManager.LastAttack == serial ||
+            UOLoginNet.LastAttack == serial ||
+            _world.TargetManager.SelectedTarget == serial ||
+            _world.TargetManager.NewTargetSystemSerial == serial) {
+            newTargSystem = useNewTargetSystem && _world.TargetManager.NewTargetSystemSerial == serial;
             passive = false;
             forceDraw = true;
         }
@@ -91,7 +98,14 @@ public sealed class HealthLinesManager {
         var camH = cam.BufH > 0 ? cam.BufH : 480;
         if (isEnabled && mode != 1 && !dead && ((showWhen == 2 && hits != maxHits) || showWhen <= 1) && HitsPercentage(hits, maxHits) != 0) {
             var centerY = 0;
-            var height = 0;
+            // ClassicUO GetAnimationDimensions falls back to height 60 and centerY 0 when the frame is missing and the mobile is not mounted.
+            var height = mounted ? 100 : 60;
+            var assets = UltimaOnline.Current?.Assets;
+            // ClassicUO percent text uses GetGraphicForAnimation, direction 0, group 0.
+            if (assets != null && assets.TryBodyFrame(AnimGraphic(body), 0, 0, 0, out _, out _, out var frameH, out _, out var frameCy) && frameH > 0) {
+                height = frameH;
+                centerY = frameCy;
+            }
             var p1X = pX;
             var p1Y = pY - (height + centerY + 8 + 22);
             if (gargoyle && flying) p1Y -= 22;
@@ -135,7 +149,15 @@ public sealed class HealthLinesManager {
         if (newTargetSystem && serial != UOLoginNet.PlayerSerial) {
             var centerY = 0;
             _bodyWidth.TryGetValue(serial, out var width);
-            var height = 0;
+            Place(serial, out _, out _, out var body, out var lineMounted, out var direction);
+            // ClassicUO GetAnimationDimensions falls back to height 60, or 100 when mounted, when the frame is missing.
+            var height = lineMounted ? 100 : 60;
+            var assets = UltimaOnline.Current?.Assets;
+            // ClassicUO DrawHealthLine uses GetGraphicForAnimation, GetDirectionForAnimation, and GetGroupForAnimation.
+            if (assets != null && assets.TryBodyFrame(AnimGraphic(body), AnimGroup(assets, serial, body), direction & 7, 0, out _, out _, out var frameH, out _, out var frameCy) && frameH > 0) {
+                height = frameH;
+                centerY = frameCy;
+            }
             uint gumpHue = 0x7572;
             if (notoriety == NotorietyFlag.Innocent) gumpHue = 0x7570;
             else if (notoriety == NotorietyFlag.Ally) gumpHue = 0x7571;
@@ -187,6 +209,10 @@ public sealed class HealthLinesManager {
     }
 
     void Place(uint serial, out int sx, out int sy, out ushort body, out bool mounted) {
+        Place(serial, out sx, out sy, out body, out mounted, out _);
+    }
+
+    void Place(uint serial, out int sx, out int sy, out ushort body, out bool mounted, out byte direction) {
         var px = UOLoginNet.PlayerX;
         var py = UOLoginNet.PlayerY;
         var pz = UOLoginNet.PlayerZ;
@@ -194,6 +220,7 @@ public sealed class HealthLinesManager {
         var y = 0;
         var z = 0;
         body = 0;
+        direction = 0;
         var found = false;
         UOLoginNet.CopyActors(_mobiles, _items);
         for (var i = 0; i < _mobiles.Count; i++) {
@@ -203,6 +230,7 @@ public sealed class HealthLinesManager {
             y = m.Y;
             z = m.Z;
             body = m.Body;
+            direction = m.Direction;
             found = true;
             break;
         }
@@ -211,6 +239,7 @@ public sealed class HealthLinesManager {
             y = mob.Y;
             z = mob.Z;
             body = mob.Body;
+            direction = mob.Direction;
             found = true;
         }
         if (!found && serial == UOLoginNet.PlayerSerial) {
@@ -218,6 +247,7 @@ public sealed class HealthLinesManager {
             y = py;
             z = pz;
             body = UOLoginNet.PlayerBody;
+            direction = UOLoginNet.PlayerDirection;
         }
         WorldGump.ViewCenter(out var cx, out var cy);
         var dx = x - px;
@@ -226,10 +256,17 @@ public sealed class HealthLinesManager {
         var offX = 0;
         var offY = 0;
         var offZ = 0;
+        // ClassicUO Place adds mobile.Offset. BoatMovingManager.TryOffset is that slide.
+        if (_world.BoatMovingManager.TryOffset(serial, out var box, out var boy, out var boz)) {
+            offX = box;
+            offY = boy;
+            offZ = boz;
+        }
         var realX = cx + (dx - dy) * 22 - 22;
         var realY = cy + (dx + dy) * 22 - (dz << 2) - 22;
-        sx = realX + offX + 22 + 5;
-        sy = realY + (offY - offZ) + 22 + 5;
+        // PaintGround origin is the gump minus the peek. HealthBarGump.Draw uses that same origin.
+        sx = realX + offX + 22 + 5 + _originX;
+        sy = realY + (offY - offZ) + 22 + 5 + _originY;
         mounted = false;
         UOLoginNet.CopyEquip(serial, _equip);
         for (var i = 0; i < _equip.Count; i++) {
@@ -237,6 +274,26 @@ public sealed class HealthLinesManager {
             mounted = true;
             break;
         }
+    }
+
+    /// <summary>ClassicUO Mobile.GetGraphicForAnimation. Ghost bodies remap before the anim lookup.</summary>
+    static int AnimGraphic(int body) {
+        if (body == 0x0192 || body == 0x0193) return body - 2;
+        if (body == 0x02B6) return 667;
+        if (body == 0x02B7) return 666;
+        return body;
+    }
+
+    /// <summary>ClassicUO GetGroupForAnimation stand-in. GroupFor is the play-path group WorldGump already uses. ConvertBodyIfNeeded stays out.</summary>
+    int AnimGroup(Assets assets, uint serial, int body) {
+        var moving = UOLoginNet.MobileMoving(serial, out var run);
+        var war = serial == UOLoginNet.PlayerSerial ? UOLoginNet.InWarMode : (UOLoginNet.MobileFlags(serial) & 0x40) != 0;
+        var two = false;
+        UOLoginNet.CopyEquip(serial, _equip);
+        for (var i = 0; i < _equip.Count; i++)
+            if (_equip[i].Layer == 0x02) { two = true; break; }
+        UOLoginNet.TryServerAnim(serial, out var fromServer, out var raw, out _);
+        return assets.GroupFor((ushort)AnimGraphic(body), moving, run, war, two, fromServer, raw);
     }
 
     void Paint(ushort graphic, int x, int y, int w, int h, ushort hue, float alpha, bool tile) {

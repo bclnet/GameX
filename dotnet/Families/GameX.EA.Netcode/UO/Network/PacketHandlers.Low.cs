@@ -1,5 +1,6 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using GameX.EA.Formats.UO;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -102,20 +103,19 @@ public readonly struct UOCharacterList {
 /// <summary>ClassicUO handlers for 0x03, 0x15, 0x32, 0x56, 0x66, 0x71, and 0x86.</summary>
 public static partial class PacketHandlers {
     static readonly object Sync = new object();
-    static UOTalk _talk;
-    static UOFollow _follow;
-    static UOMapData _map;
-    static UOBookData _book;
-    static UOBulletin _bulletin;
-    static UOCharacterList _characters;
-    static bool _haveTalk, _haveFollow, _haveMap, _haveBook, _haveBulletin, _haveCharacters;
+    static readonly Queue<UOTalk> _talk = new Queue<UOTalk>();
+    static readonly Queue<UOFollow> _follow = new Queue<UOFollow>();
+    static readonly Queue<UOMapData> _map = new Queue<UOMapData>();
+    static readonly Queue<UOBookData> _book = new Queue<UOBookData>();
+    static readonly Queue<UOBulletin> _bulletin = new Queue<UOBulletin>();
+    static readonly Queue<UOCharacterList> _characters = new Queue<UOCharacterList>();
 
     /// <summary>0x03. Variable length. Reads the byte after the length.</summary>
     public static void ClientTalk(byte[] p, int o, int len) {
         if (!Window(p, o, len, out var end)) return;
         var i = o + 3;
         if (i >= end) return;
-        Keep(ref _talk, ref _haveTalk, new UOTalk(p[i]));
+        Keep(_talk, new UOTalk(p[i]));
     }
 
     /// <summary>0x15. Nine bytes. Reads the two serials.</summary>
@@ -125,7 +125,7 @@ public static partial class PacketHandlers {
         if (i + 8 > end) return;
         var toFollow = ReadU32(p, ref i, end);
         var isFollowing = ReadU32(p, ref i, end);
-        Keep(ref _follow, ref _haveFollow, new UOFollow(toFollow, isFollowing));
+        Keep(_follow, new UOFollow(toFollow, isFollowing));
     }
 
     /// <summary>0x32. Two bytes. ClassicUO reads nothing.</summary>
@@ -146,10 +146,10 @@ public static partial class PacketHandlers {
             y = ReadU16(p, ref i, end);
         }
         else if (action == 7) plot = ReadU8(p, ref i, end);
-        Keep(ref _map, ref _haveMap, new UOMapData(serial, action, x, y, plot));
+        Keep(_map, new UOMapData(serial, action, x, y, plot));
     }
 
-    /// <summary>0x66. Variable length. Serial, page count, then each page's null-terminated UTF-8 lines.</summary>
+    /// <summary>0x66. Variable length. Serial, page count, then each page's lines. ClassicUO ModernBookGump.IsNewBook is Version &gt; CV_200: UTF-8, else CP1252.</summary>
     public static void BookData(byte[] p, int o, int len) {
         if (!Window(p, o, len, out var end)) return;
         var i = o + 3;
@@ -173,12 +173,14 @@ public static partial class PacketHandlers {
             for (var line = 0; line < lineCnt; line++) {
                 if (i >= end) break;
                 var before = i;
-                lines.Add(ReadText(p, ref i, end, -1, true, true));
+                // ClassicUO BookData: IsNewBook reads UTF-8, otherwise ReadASCII, which is CP1252.
+                var utf8 = _version > ClientVersion.CV_200;
+                lines.Add(utf8 ? ReadText(p, ref i, end, -1, true, true) : ReadCp1252(p, ref i, end));
                 if (i == before) break;
             }
             pages.Add(new UOBookPage(pageNum, lines.ToArray()));
         }
-        Keep(ref _book, ref _haveBook, new UOBookData(serial, pages.ToArray()));
+        Keep(_book, new UOBookData(serial, pages.ToArray()));
     }
 
     /// <summary>0x71. Variable length. Commands 0 and 1 are UTF-8. Command 2 poster and time are ASCII; subject and lines are UTF-8.</summary>
@@ -225,7 +227,7 @@ public static partial class PacketHandlers {
                 lines = list.ToArray();
                 break;
         }
-        Keep(ref _bulletin, ref _haveBulletin, new UOBulletin(command, board, serial, parent, name, poster, subject, time, lines));
+        Keep(_bulletin, new UOBulletin(command, board, serial, parent, name, poster, subject, time, lines));
     }
 
     /// <summary>0x86. Variable length. A count, then a 30-byte ASCII name and 30 skipped bytes per slot.</summary>
@@ -240,43 +242,38 @@ public static partial class PacketHandlers {
             names.Add(ReadText(p, ref i, end, 30, false, false).TrimEnd('\0'));
             Skip(ref i, end, 30);
         }
-        Keep(ref _characters, ref _haveCharacters, new UOCharacterList(names.ToArray()));
+        Keep(_characters, new UOCharacterList(names.ToArray()));
     }
 
-    /// <summary>The latest 0x03, once.</summary>
-    public static bool TakeTalk(out UOTalk value) => Take(ref _talk, ref _haveTalk, out value);
+    /// <summary>The next 0x03, once.</summary>
+    public static bool TakeTalk(out UOTalk value) => Take(_talk, out value);
 
-    /// <summary>The latest 0x15, once.</summary>
-    public static bool TakeFollow(out UOFollow value) => Take(ref _follow, ref _haveFollow, out value);
+    /// <summary>The next 0x15, once.</summary>
+    public static bool TakeFollow(out UOFollow value) => Take(_follow, out value);
 
-    /// <summary>The latest 0x56, once.</summary>
-    public static bool TakeMapData(out UOMapData value) => Take(ref _map, ref _haveMap, out value);
+    /// <summary>The next 0x56, once.</summary>
+    public static bool TakeMapData(out UOMapData value) => Take(_map, out value);
 
-    /// <summary>The latest 0x66, once.</summary>
-    public static bool TakeBookData(out UOBookData value) => Take(ref _book, ref _haveBook, out value);
+    /// <summary>The next 0x66, once.</summary>
+    public static bool TakeBookData(out UOBookData value) => Take(_book, out value);
 
-    /// <summary>The latest 0x71, once.</summary>
-    public static bool TakeBulletin(out UOBulletin value) => Take(ref _bulletin, ref _haveBulletin, out value);
+    /// <summary>The next 0x71, once.</summary>
+    public static bool TakeBulletin(out UOBulletin value) => Take(_bulletin, out value);
 
-    /// <summary>The latest 0x86, once.</summary>
-    public static bool TakeCharacterList(out UOCharacterList value) => Take(ref _characters, ref _haveCharacters, out value);
+    /// <summary>The next 0x86, once.</summary>
+    public static bool TakeCharacterList(out UOCharacterList value) => Take(_characters, out value);
 
-    static void Keep<T>(ref T slot, ref bool have, T value) where T : struct {
-        lock (Sync) {
-            slot = value;
-            have = true;
-        }
+    static void Keep<T>(Queue<T> slot, T value) where T : struct {
+        lock (Sync) slot.Enqueue(value);
     }
 
-    static bool Take<T>(ref T slot, ref bool have, out T value) where T : struct {
+    static bool Take<T>(Queue<T> slot, out T value) where T : struct {
         lock (Sync) {
-            if (!have) {
+            if (slot.Count == 0) {
                 value = default;
                 return false;
             }
-            value = slot;
-            slot = default;
-            have = false;
+            value = slot.Dequeue();
             return true;
         }
     }
@@ -319,6 +316,24 @@ public static partial class PacketHandlers {
         var n = ReadU8(p, ref i, end);
         if (n == 0) return "";
         return ReadText(p, ref i, end, n, utf8, safe);
+    }
+
+    /// <summary>ClassicUO ReadASCII. Null-terminated CP1252, safe chars only.</summary>
+    static string ReadCp1252(byte[] p, ref int i, int end) {
+        if (i < 0 || i >= end) return "";
+        var index = -1;
+        for (var k = 0; i + k < end; k++) {
+            if (p[i + k] == 0) { index = k; break; }
+        }
+        var take = index < 0 ? end - i : index;
+        var chars = new char[take];
+        var n = 0;
+        for (var k = 0; k < take; k++) {
+            var c = Cp1252(p[i + k]);
+            if (c >= 0x20 && c < 0xFFFE) chars[n++] = (char)c;
+        }
+        i += index < 0 ? take : take + 1;
+        return n == 0 ? "" : new string(chars, 0, n);
     }
 
     static string ReadText(byte[] p, ref int i, int end, int length, bool utf8, bool safe) {

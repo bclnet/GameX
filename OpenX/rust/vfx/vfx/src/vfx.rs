@@ -353,9 +353,21 @@ impl FileSystem for DirectoryFileSystem {
         let Some(base) = self.resolve(path) else {
             return Vec::new();
         };
-        let m = createMatcher(searchPattern);
+        // C# DirectoryFileSystem uses Matcher, and an empty pattern becomes `**/*`.
+        // Matcher keeps `*` inside one path segment, so `*` and `*.dzip` list the search
+        // folder only. createMatcher is the CreateMatcher twin and matches across `/`.
+        let pattern = if searchPattern.is_empty() { "**/*".to_string() } else { searchPattern.to_string() };
+        let m = move |rel: &str| directoryMatch(rel, &pattern);
+        let mut found = Vec::new();
+        walk(&base, &base, &m, &mut found);
+        // C# returns each hit relative to Root (`s[Skip..]`), so a search under `path` keeps that folder.
         let mut out = Vec::new();
-        walk(&base, &base, &m, &mut out);
+        for name in found {
+            let full = base.join(name.replace('/', std::path::MAIN_SEPARATOR_STR));
+            if let Ok(rel) = full.strip_prefix(&self.root) {
+                out.push(rel.to_string_lossy().replace('\\', "/"));
+            }
+        }
         out.sort();
         out
     }
@@ -469,6 +481,40 @@ impl FileSystem for NetworkFileSystem {
     fn open(&self, _path: &str) -> Option<Box<dyn VfsRead + '_>> { None }
 
     fn isNetwork(&self) -> bool { true }
+}
+
+/// C# `DirectoryFileSystem.Glob` uses `Microsoft.Extensions.FileSystemGlobbing.Matcher`.
+/// `*` and `?` stay inside one segment. `**` matches zero or more segments.
+fn directoryMatch(path: &str, pattern: &str) -> bool {
+    let path = path.replace('\\', "/");
+    let pattern = pattern.replace('\\', "/");
+    let pathParts: Vec<&str> = path.split('/').filter(|s| !s.is_empty()).collect();
+    let patParts: Vec<&str> = pattern.split('/').filter(|s| !s.is_empty()).collect();
+    segmentMatch(&pathParts, &patParts)
+}
+
+fn segmentMatch(path: &[&str], pat: &[&str]) -> bool {
+    if pat.is_empty() { return path.is_empty(); }
+    if pat[0] == "**" {
+        if segmentMatch(path, &pat[1..]) { return true; }
+        return !path.is_empty() && segmentMatch(&path[1..], pat);
+    }
+    if path.is_empty() || !segmentGlob(path[0], pat[0]) { return false; }
+    segmentMatch(&path[1..], &pat[1..])
+}
+
+fn segmentGlob(name: &str, pat: &str) -> bool {
+    let name: Vec<char> = name.to_ascii_lowercase().chars().collect();
+    let pat: Vec<char> = pat.to_ascii_lowercase().chars().collect();
+    fn rec(name: &[char], pat: &[char]) -> bool {
+        if pat.is_empty() { return name.is_empty(); }
+        match pat[0] {
+            '*' => rec(name, &pat[1..]) || (!name.is_empty() && rec(&name[1..], pat)),
+            '?' => !name.is_empty() && rec(&name[1..], &pat[1..]),
+            c => !name.is_empty() && name[0] == c && rec(&name[1..], &pat[1..]),
+        }
+    }
+    rec(&name, &pat)
 }
 
 fn walk(
@@ -585,6 +631,33 @@ mod tests {
         assert!(agg.fileExists("only_in_b"));
         assert!(agg.open("only_in_b").is_some(), "must not stop at the first miss");
         assert!(agg.open("nowhere").is_none());
+    }
+
+    #[test]
+    fn directory_glob_starstar_includes_files_in_the_search_folder() {
+        let dir = tempDir("globstar");
+        std::fs::create_dir_all(dir.join("sub")).unwrap();
+        std::fs::write(dir.join("root.txt"), b"r").unwrap();
+        std::fs::write(dir.join("sub/nested.txt"), b"n").unwrap();
+        let d = DirectoryFileSystem::new(&dir, None);
+        let mut found = d.glob("", "**/*");
+        found.sort();
+        assert!(found.iter().any(|p| p == "root.txt"), "{found:?}");
+        assert!(found.iter().any(|p| p == "sub/nested.txt" || p == "sub\\nested.txt"), "{found:?}");
+        let star = d.glob("", "*");
+        assert!(star.iter().any(|p| p == "root.txt"), "{star:?}");
+        assert!(!star.iter().any(|p| p.contains("nested")), "{star:?}");
+        let ext = d.glob("", "*.txt");
+        assert_eq!(ext, vec!["root.txt".to_string()]);
+        let one = d.glob("", "*/*");
+        assert_eq!(one, vec!["sub/nested.txt".to_string()]);
+        let deep = d.glob("", "**/*.txt");
+        assert!(deep.iter().any(|p| p == "root.txt"), "{deep:?}");
+        assert!(deep.iter().any(|p| p == "sub/nested.txt"), "{deep:?}");
+        let mut empty = d.glob("", "");
+        empty.sort();
+        assert!(empty.iter().any(|p| p == "root.txt"), "{empty:?}");
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

@@ -22,17 +22,14 @@ namespace GameX.EA.UO;
 /// Enter sends 0xAD, or answers a prompt. Double-click sends 0x06, or 0x05 on another mobile while at war.
 /// A drag lifts with 0x07. Tab sends 0x72. Hits sit on the coordinate line.
 /// Stamps are multiplied by IsometricLight when personal is below overall. Weather.Draw paints the stored packet.
-/// The player name uses ClassicUO Notoriety.GetHue. Another mobile uses that hue when its notoriety is 1 through 7, otherwise 0x0481.
+/// The player name and another mobile use ClassicUO Notoriety.GetHue, which reads the saved InnocentHue through InvulnerableHue keys.
 /// An item or corpse name is 0x0481. Default overhead types are all shown. A serial that already has a label is not drawn again.
 /// An ignored name still draws on the mobile and the item. That speaker's journal row and overhead line are skipped. The player label always runs. The player's own lines stay.
 /// </summary>
 public class WorldGump : Gump {
     const int Slots = 48;
-    const int Radius = 10;
     const int Journal = 6;
     const int OverCount = 8;
-    /// <summary>ClassicUO CalculateTimeToLive. SpeechDelay 100 and ScaleSpeechDelay: 4000 ms for one line.</summary>
-    const int SpeechMs = 4000;
     const int ViewW = 640;
     const int ViewH = 480;
     const int MaxWeather = 70;
@@ -49,6 +46,7 @@ public class WorldGump : Gump {
     readonly TextBox _say;
     readonly List<Stamp> _stamps = [];
     readonly List<(ushort graphic, sbyte z)> _statics = [];
+    readonly List<ushort> _pieceHues = [];
     bool _playerDead;
     readonly List<UOEquipState> _worn = [];
     readonly List<MobileArt.Sprite> _art = [];
@@ -66,11 +64,12 @@ public class WorldGump : Gump {
     readonly Random _rng = new();
     int _rev = -1;
     int _shadeSeq;
-    byte _wType, _wCount, _wNow, _wSeenType, _wSeenCount, _wSeenTemp, _wCur;
+    byte _wType, _wCount, _wNow, _wCur;
     sbyte _wWind;
     uint _wTimer, _wWindAt, _wLast;
-    bool _wLit, _wSeen;
+    bool _wLit;
     static Binary_TileData.ItemData[] _tiles;
+    static Binary_TileData.LandData[] _lands;
     static bool _tilesMiss;
     // ClassicUO Camera.CalculatePeek. Zoom stays 1. PeekBackwards reflects through the view center.
     const float MaxPeekDistance = 250f;
@@ -81,7 +80,7 @@ public class WorldGump : Gump {
     static readonly List<Stamp> _picked = new();
 
     struct Stamp {
-        public int Key, X, Y, W, H, Ord, Seq;
+        public int Key, X, Y, W, H, DestW, DestH, Ord, Seq;
         public byte[] Px;
         public byte Kind;
         public uint Serial;
@@ -101,6 +100,9 @@ public class WorldGump : Gump {
     }
 
     public WorldGump(World world, LoginScene scene) : base(world, 0, 0) {
+        // ClassicUO WorldViewportGump is the world frame and stays on UILayer.Under.
+        LayerOrder = UILayer.Under;
+        CanMove = !UOSettings.GetBool("GameWindowLock", false);
         CanCloseWithRightClick = false;
         CanCloseWithEsc = false;
         AcceptKeyboardInput = false;
@@ -126,21 +128,26 @@ public class WorldGump : Gump {
             Add(_over[i]);
         }
         Add(new ResizePic(0x0BB8) { X = 16, Y = 448, Width = 420, Height = 24 });
-        Add(_say = new TextBox { X = 22, Y = 450, Width = 400, Height = 20, Hue = 0x02B2, MaxLength = 100 });
+        Add(_say = new TextBox { X = 22, Y = 450, Width = 400, Height = 20, Hue = (ushort)UOSettings.GetInt("SpeechHue", 0x02B2), MaxLength = 100 });
         _say.SetKeyboardFocus();
-        if (UIManager.GetGump<TopBarGump>() == null) UIManager.Add(new TopBarGump(World));
+        if (!UOSettings.GetBool("TopbarGumpIsDisabled", false) && UIManager.GetGump<TopBarGump>() == null) UIManager.Add(new TopBarGump(World));
     }
 
     public override void Update() {
+        CanMove = !UOSettings.GetBool("GameWindowLock", false);
         while (UOLoginNet.TakeSeason(out var season, out var music)) {
-            var seasonDead = UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
+            var seasonDead = PlayerDead();
             SeasonManager.ApplyPacket(season, music, seasonDead);
-            if (!seasonDead) PlaySeasonMusic(music);
+            // ClassicUO Season returns only when the player is dead and the season is desolation. Otherwise ChangeSeason plays the packet index.
+            var applied = season > 4 ? (byte)0 : season;
+            if (!(seasonDead && applied == 4)) PlaySeasonMusic(music);
         }
-        var dead = UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
+        var dead = PlayerDead();
         if (dead != _playerDead) {
             _playerDead = dead;
             SeasonManager.SetDead(dead);
+            // ClassicUO EnterWorld, UpdateCharacter, and UpdatePlayer call ChangeSeason on a dead-state change. ChangeSeason plays 42 or OldMusicIndex when no song is current or the login song is.
+            PlaySeasonMusic(dead ? 42 : SeasonManager.OldMusicIndex);
         }
         PopupMenuGump.Show(World);
         while (UOLoginNet.TakeNewAnim(out var serial, out var body, out var type, out var action, out var mode)) {
@@ -157,31 +164,114 @@ public class WorldGump : Gump {
         while (UOLoginNet.TakeCorpse(out var corpse, out var mobile, out var direction, out var running))
             World.CorpseManager.Add(corpse, mobile, (Direction)direction, running);
         while (UOLoginNet.TakeSpellbook(out var book)) {
-            if (UIManager.GetGump<SpellbookGump>(book) == null) UIManager.Add(new SpellbookGump(book));
+            // ClassicUO OpenContainer returns when world.Items.Get is null, then disposes an open SpellbookGump and adds a new one. Position comes from the open gump, else the constructor's 64,64. The constructor plays 0x0055, and OpenContainer plays 0x0055 again after the add.
+            if (!UOLoginNet.HasItem(book)) continue;
+            var open = UIManager.GetGump<SpellbookGump>(book);
+            if (open != null) {
+                var x = open.X;
+                var y = open.Y;
+                open.Dispose();
+                UIManager.Add(new SpellbookGump(book) { X = x, Y = y });
+            }
+            else {
+                // ClassicUO OpenContainer restores the cached spellbook point, else 64,64.
+                var opened = new SpellbookGump(book);
+                if (UIManager.GetGumpCachePosition(book, out var bx, out var by)) {
+                    opened.X = bx;
+                    opened.Y = by;
+                }
+                UIManager.Add(opened);
+            }
+            GameController.PlaySound(0x0055);
         }
         while (UOLoginNet.TakeVendor(out var vendor)) {
-            if (UIManager.GetGump<VendorGump>(vendor) == null) UIManager.Add(new VendorGump(vendor));
+            // ClassicUO OpenContainer returns when world.Mobiles.Get is null. World.Mobiles can lag one frame because LoginScene calls UIManager.Update before World.Update, so the socket map is the presence test.
+            UOLoginNet.CopyActors(_gridMobs, _gridItems);
+            var present = false;
+            for (var i = 0; i < _gridMobs.Count; i++)
+                if (_gridMobs[i].Serial == vendor) { present = true; break; }
+            if (!present) continue;
+            // ClassicUO OpenContainer disposes this vendor's ShopGump, then adds a new one. VendorGump is the 0x24 stand-in.
+            foreach (var oldShop in Shops(vendor)) oldShop.Dispose();
+            var open = UIManager.GetGump<VendorGump>(vendor);
+            if (open != null) open.Dispose();
+            UIManager.Add(new VendorGump(vendor));
         }
         while (UOLoginNet.TakePaperdoll(out var serial, out var title, out var flags)) {
+            // ClassicUO OpenPaperdoll returns when World.Mobiles.Get is null. World.Mobiles can lag one frame because LoginScene calls UIManager.Update before World.Update, so the socket map is the presence test. The player serial counts when CopyActors includes it.
+            UOLoginNet.CopyActors(_gridMobs, _gridItems);
+            var present = false;
+            for (var i = 0; i < _gridMobs.Count; i++)
+                if (_gridMobs[i].Serial == serial) { present = true; break; }
+            if (!present) continue;
             var open = UIManager.GetGump<PaperdollGump>(serial);
-            if (open == null) UIManager.Add(new PaperdollGump(World, serial, title, flags));
-            else open.Title = title;
+            if (open == null) {
+                // ClassicUO OpenPaperdoll restores the cached point, else 100,100.
+                var doll = new PaperdollGump(World, serial, title, flags);
+                if (UIManager.GetGumpCachePosition(serial, out var px, out var py)) {
+                    doll.X = px;
+                    doll.Y = py;
+                }
+                UIManager.Add(doll);
+            }
+            else {
+                // ClassicUO OpenPaperdoll: CanLift from flag 0x02, then UpdateTitle. Flags setter stores the bit and refreshes the title line.
+                open.Flags = flags;
+                open.Title = title;
+            }
         }
         while (UOLoginNet.TakeContainer(out var serial, out var gump)) {
+            // ClassicUO OpenContainer returns when world.Items.Get(serial) is null. Equipped bags and nested bags stay in that map, so they still open.
+            if (!UOLoginNet.HasItem(serial)) continue;
             var gridType = UOSettings.GetInt("GridLootType", 0);
             var corpse = SocketCorpse(serial);
             if (corpse && (gridType == 1 || gridType == 2)) _gridLoot = serial;
-            if ((gridType != 1 || !corpse) && UIManager.GetGump<ContainerGump>(serial) == null) {
-                World.ContainerManager.CalculateContainerPosition(serial, gump);
+            if (gridType != 1 || !corpse) {
+                // ClassicUO OpenContainer from CV_706000 remaps the gump id only when UseLargeContainerGumps is on and the replacement texture exists.
+                if ((UltimaOnline.Current?.Version ?? default) >= ClientVersion.CV_706000 && UOSettings.GetBool("UseLargeContainerGumps", false)) {
+                    ushort large = gump switch {
+                        0x0048 => 0x06E8,
+                        0x0049 => 0x9CDF,
+                        0x0051 => 0x06E7,
+                        0x003E => 0x06E9,
+                        0x004D => 0x06EA,
+                        0x004E => 0x06E6,
+                        0x004F => 0x06E5,
+                        0x004A => 0x9CDD,
+                        0x0044 => 0x9CE3,
+                        _ => (ushort)0
+                    };
+                    if (large != 0 && UltimaOnline.Current?.Assets.TryGumpPixels(large, out _, out var lw, out var lh) == true && lw > 0 && lh > 0)
+                        gump = large;
+                }
+                // ClassicUO OpenContainer keeps ScreenCoordinateX/Y when a ContainerGump is already open, disposes it, and adds a new one with playsound false. A first open uses CalculateContainerPosition and OpenSound.
+                var open = UIManager.GetGump<ContainerGump>(serial);
+                int x, y;
+                var playOpen = open == null;
+                if (open != null) {
+                    x = open.X;
+                    y = open.Y;
+                    open.Dispose();
+                }
+                else {
+                    World.ContainerManager.CalculateContainerPosition(serial, gump);
+                    x = World.ContainerManager.X;
+                    y = World.ContainerManager.Y;
+                }
                 var opened = new ContainerGump(World, serial, gump) {
-                    X = World.ContainerManager.X,
-                    Y = World.ContainerManager.Y
+                    X = x,
+                    Y = y
                 };
-                var openSound = World.ContainerManager.Get(gump).OpenSound;
-                if (openSound != 0) GameController.PlaySound(openSound);
+                if (playOpen) {
+                    var openSound = World.ContainerManager.Get(gump).OpenSound;
+                    if (openSound != 0) GameController.PlaySound(openSound);
+                }
                 UIManager.Add(opened);
+                // ClassicUO OpenContainer drops the cached point after the gump is added.
+                UIManager.RemovePosition(serial);
             }
         }
+        // ClassicUO opens GridLootGump from AddItemToContainer, which an empty 0x3C never calls. Keep the request until that corpse has a row.
         if (_gridLoot != 0 && UOSettings.GetInt("GridLootType", 0) > 0 && GridHasRows(_gridLoot)) {
             var loot = _gridLoot;
             _gridLoot = 0;
@@ -194,24 +284,54 @@ public class WorldGump : Gump {
             if (ev.Open) {
                 if (ev.Gump == null) continue;
                 foreach (var old in Match(ev.Gump.Sender, ev.Gump.Id, bySender: true)) old.Dispose();
-                UIManager.Add(new ServerGump(World, ev.Gump));
+                // ClassicUO CreateGump uses the cached gump id, else stores the packet point.
+                var gx = ev.Gump.X;
+                var gy = ev.Gump.Y;
+                if (UIManager.GetGumpCachePosition(ev.Gump.Id, out var cx, out var cy)) {
+                    gx = cx;
+                    gy = cy;
+                }
+                else UIManager.SavePosition(ev.Gump.Id, gx, gy);
+                UIManager.Add(new ServerGump(World, ev.Gump) { X = gx, Y = gy });
             }
             else foreach (var old in Match(0, ev.Id, bySender: false)) old.ServerClose(ev.Button);
         }
         while (UOLoginNet.TakeMenu(out var menu))
-            UIManager.Add(new MenuGump(World, menu));
-        while (UOLoginNet.TakeText(out var entry))
-            UIManager.Add(new TextEntryGump(World, entry));
+            UIManager.Add(menu.Gray ? new GrayMenuGump(World, menu) : new MenuGump(World, menu));
+        while (UOLoginNet.TakeText(out var entry)) {
+            var dialog = new TextEntryDialogGump(World, entry.Serial, 143, 172, entry.Variant, entry.MaxLength, entry.Text, entry.Description, entry.Button, entry.Parent) {
+                CanCloseWithRightClick = entry.Cancel,
+            };
+            UIManager.Add(dialog);
+        }
         while (UOLoginNet.TakeShop(out var shop)) {
-            foreach (var old in Shops(shop.Serial)) old.Dispose();
-            if (shop.Open) UIManager.Add(new ShopGump(World, shop.Serial, shop.Buy));
+            // ClassicUO CloseVendorInterface, BuyList, and SellList dispose this vendor's ShopGump. 0x24 still opens VendorGump as the stand-in until that ShopGump exists.
+            UIManager.GetGump<VendorGump>(shop.Serial)?.Dispose();
+            if (!shop.Open) {
+                // ClassicUO CloseVendorInterface disposes this vendor's ShopGump.
+                foreach (var old in Shops(shop.Serial)) old.Dispose();
+            }
+            else if (shop.Buy) {
+                // ClassicUO BuyList reuses the open buy ShopGump when it is this vendor. Any other ShopGump is disposed first.
+                var open = UIManager.GetGump<ShopGump>();
+                if (open != null && (open.LocalSerial != shop.Serial || !open.IsBuyGump)) {
+                    open.Dispose();
+                    open = null;
+                }
+                if (open == null) UIManager.Add(new ShopGump(World, shop.Serial, true));
+            }
+            else {
+                // ClassicUO SellList disposes this vendor's ShopGump and adds a new sell window.
+                foreach (var old in Shops(shop.Serial)) old.Dispose();
+                UIManager.Add(new ShopGump(World, shop.Serial, false));
+            }
         }
         while (UOLoginNet.TakeTrade(out var trade)) {
             if (trade.Kind == 0) {
                 if (!trade.Open) {
                     foreach (var old in Trades(trade.Serial)) old.Dispose();
                 }
-                else if (World.Mobiles.ContainsKey(trade.Id1) && World.Mobiles.ContainsKey(trade.Id2)) {
+                else if (UOLoginNet.HasMobile(trade.Id1) && UOLoginNet.HasMobile(trade.Id2)) {
                     foreach (var old in Trades(trade.Serial)) old.Dispose();
                     UIManager.Add(new TradingGump(World, trade.Serial, trade.Name, trade.Id1, trade.Id2));
                 }
@@ -235,18 +355,38 @@ public class WorldGump : Gump {
                     }
             }
         }
+        if (UOLoginNet.TakeSkillsWindow()) {
+            if (UOSettings.GetBool("StandardSkillsGump", true)) {
+                if (UIManager.GetGump<StandardSkillsGump>() == null)
+                    UIManager.Add(new StandardSkillsGump(World) { X = 100, Y = 100 });
+            }
+            else if (UIManager.GetGump<SkillGumpAdvanced>() == null)
+                UIManager.Add(new SkillGumpAdvanced(World) { X = 100, Y = 100 });
+        }
         while (UOLoginNet.TakeDye(out var dye)) {
             var keep = false;
             foreach (var old in Dyes(dye.Serial))
                 if (old.Graphic == dye.Graphic) keep = true;
                 else old.Dispose();
-            if (!keep) UIManager.Add(new DyeGump(World, dye.Serial, dye.Graphic));
+            if (!keep) {
+                // ClassicUO DyeData centers from ClientBounds and gump 0x0906. This client has no Camera, so the backbuffer is that size.
+                var dyeGump = new DyeGump(World, dye.Serial, dye.Graphic);
+                var s = Mouse.Current;
+                var bw = s.BufW > 0 ? s.BufW : 640;
+                var bh = s.BufH > 0 ? s.BufH : 480;
+                if (GumpMetrics.TrySize(0x0906, out var gw, out var gh) && gw > 0 && gh > 0) {
+                    dyeGump.X = (bw >> 1) - (gw >> 1);
+                    dyeGump.Y = (bh >> 1) - (gh >> 1);
+                }
+                UIManager.Add(dyeGump);
+            }
         }
         var rev = UOLoginNet.WorldRevision;
         if (rev != _rev) {
             _rev = rev;
             Paint();
         }
+        _say.Hue = (ushort)UOSettings.GetInt("SpeechHue", 0x02B2);
         base.Update();
     }
 
@@ -257,17 +397,141 @@ public class WorldGump : Gump {
             return;
         }
         if (string.IsNullOrWhiteSpace(text)) return;
-        UOLoginNet.Say(text.Trim());
+        var said = text.Trim();
+        // ClassicUO SystemChatControl: a leading '-' is ClientCommand. '--' stays UOAM and is not added here.
+        if (said.StartsWith("-") && !said.StartsWith("--")) {
+            var tokens = said.Substring(1).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            if (tokens.Length != 0) World.CommandManager.Execute(tokens[0], tokens);
+            _say.Text = "";
+            return;
+        }
+        // ClassicUO WatchPrefix reads the raw box. Mode then consumes the prefix, so this box strips it before send.
+        var raw = text ?? "";
+        if (raw.Length > 0) {
+            switch (raw[0]) {
+                case ';':
+                    if (raw.Length > 1 && raw[1] == ' ') {
+                        Speech(raw.Substring(2), MessageType.Whisper, (ushort)UOSettings.GetInt("WhisperHue", 0x0033));
+                        _say.Text = "";
+                        return;
+                    }
+                    break;
+                case '!':
+                    if (raw.Length > 1 && raw[1] == ' ') {
+                        Speech(raw.Substring(2), MessageType.Yell, (ushort)UOSettings.GetInt("YellHue", 0x0021));
+                        _say.Text = "";
+                        return;
+                    }
+                    break;
+                case ':':
+                    if (raw.Length > 1 && raw[1] == ' ') {
+                        Speech("*" + raw.Substring(2) + "*", MessageType.Emote, (ushort)UOSettings.GetInt("EmoteHue", 0x0021));
+                        _say.Text = "";
+                        return;
+                    }
+                    break;
+                case '/':
+                    Party(raw.Substring(1));
+                    _say.Text = "";
+                    return;
+                case '\\':
+                    Speech(raw.Substring(1), MessageType.Guild, (ushort)UOSettings.GetInt("GuildMessageHue", 0x0044));
+                    _say.Text = "";
+                    return;
+                case '|':
+                    Speech(raw.Substring(1), MessageType.Alliance, (ushort)UOSettings.GetInt("AllyMessageHue", 0x0057));
+                    _say.Text = "";
+                    return;
+                case ',':
+                    if (World.ChatManager.ChatIsEnabled == ChatStatus.Enabled) {
+                        UOLoginNet.Send(OutgoingPackets.Send_ChatMessageCommand("ENU", raw.Substring(1)));
+                        _say.Text = "";
+                        return;
+                    }
+                    break;
+            }
+        }
+        UOLoginNet.Say(said, (ushort)UOSettings.GetInt("SpeechHue", 0x02B2));
         _say.Text = "";
+    }
+
+    /// <summary>GameX SystemChatControl.Speech. Font 3, language ENU, matching MacroManager.Say unicode.</summary>
+    static void Speech(string text, MessageType type, ushort hue) =>
+        UOLoginNet.Send(OutgoingPackets.Send_UnicodeSpeechRequest(text, (byte)type, 3, hue, "ENU"));
+
+    /// <summary>ClassicUO SystemChatControl.HandleMessageSend ChatMode.Party. Loot only toggles CanLoot. Rem sends Send_PartyRemoveRequest(0).</summary>
+    void Party(string text) {
+        switch ((text ?? "").ToLower()) {
+            case "add":
+                if (UOParty.Leader == 0 || UOParty.Leader == UOLoginNet.PlayerSerial)
+                    UOLoginNet.Send(OutgoingPackets.Send_PartyInviteRequest());
+                else World.MessageManager.HandleMessage(null, "You are not party leader.", "System", 0xFFFF, MessageType.Regular, 3, 1, true);
+                break;
+            case "loot":
+                if (UOParty.Leader != 0) UOParty.CanLoot = !UOParty.CanLoot;
+                else World.MessageManager.HandleMessage(null, "You are not in a party.", "System", 0xFFFF, MessageType.Regular, 3, 1, true);
+                break;
+            case "quit":
+                if (UOParty.Leader == 0) World.MessageManager.HandleMessage(null, "You are not in a party.", "System", 0xFFFF, MessageType.Regular, 3, 1, true);
+                else UOLoginNet.Send(OutgoingPackets.Send_PartyRemoveRequest(UOLoginNet.PlayerSerial));
+                break;
+            case "accept":
+                ReplyInvite(true);
+                break;
+            case "decline":
+                ReplyInvite(false);
+                break;
+            case "rem":
+                if (UOParty.Leader != 0 && UOParty.Leader == UOLoginNet.PlayerSerial)
+                    UOLoginNet.Send(OutgoingPackets.Send_PartyRemoveRequest(0));
+                else World.MessageManager.HandleMessage(null, "You are not party leader.", "System", 0xFFFF, MessageType.Regular, 3, 1, true);
+                break;
+            default:
+                if (UOParty.Leader != 0)
+                    UOLoginNet.Send(OutgoingPackets.Send_PartyMessage(text, PartyTarget(text)));
+                else World.MessageManager.HandleMessage(null, "Note to self: " + text, "System", 0, MessageType.System, 3, 1, false);
+                break;
+        }
+    }
+
+    void ReplyInvite(bool accept) {
+        if (UOParty.Leader == 0 && UOParty.Inviter != 0) {
+            if (accept) {
+                UOLoginNet.Send(OutgoingPackets.Send_PartyAccept(UOParty.Inviter));
+                UIManager.GetGump<PartyInviteGump>()?.Dispose();
+                UOParty.Leader = UOParty.Inviter;
+                UOParty.Inviter = 0;
+            }
+            else {
+                UOLoginNet.Send(OutgoingPackets.Send_PartyDecline(UOParty.Inviter));
+                UOParty.Inviter = 0;
+            }
+        }
+        else World.MessageManager.HandleMessage(null, "No one has invited you to be in a party.", "System", 0xFFFF, MessageType.Regular, 3, 1, true);
+    }
+
+    static uint PartyTarget(string text) {
+        if (string.IsNullOrEmpty(text)) return 0;
+        var pos = 0;
+        while (pos < text.Length && text[pos] != ' ') pos++;
+        if (pos >= text.Length || pos == 0) return 0;
+        if (!int.TryParse(text.Substring(0, pos), out var index) || index < 1 || index > 10) return 0;
+        var members = new List<(uint serial, string name)>();
+        UOParty.CopyMembers(members);
+        var slot = index - 1;
+        return slot < members.Count ? members[slot].serial : 0;
     }
 
     public override void Dispose() {
         var extra = new List<Gump>();
         foreach (var g in UIManager.Gumps)
-            if (g is PaperdollGump or ContainerGump or GridLootGump or ServerGump or MenuGump or TextEntryGump or ShopGump or TradeGump or TradingGump or DyeGump) extra.Add(g);
+            if (g is PaperdollGump or ContainerGump or GridLootGump or ServerGump or MenuGump or TextEntryGump or TextEntryDialogGump or ShopGump or TradeGump or TradingGump or DyeGump) extra.Add(g);
         foreach (var g in extra) g.Dispose();
         base.Dispose();
     }
+
+    /// <summary>ClassicUO system chat box. GameController.CanExecuteMacro reads this while WorldViewportGump is unconstructed.</summary>
+    public TextBox Say => _say;
 
     /// <summary>Graphic 0x2006 on the socket item. World.Items is the previous refresh.</summary>
     bool SocketCorpse(uint serial) {
@@ -290,6 +554,15 @@ public class WorldGump : Gump {
         var h = s.BufH > 0 ? s.BufH : 480;
         x = w >> 1;
         y = h >> 1;
+    }
+
+    /// <summary>ClassicUO GameSceneDrawingSorting size. winGameWidth is the backbuffer. Zoom stays 1.</summary>
+    static int DrawRadius() {
+        var s = Mouse.Current;
+        var winGameWidth = s.BufW > 0 ? s.BufW : 640;
+        var winGameHeight = s.BufH > 0 ? s.BufH : 480;
+        const float zoom = 1f;
+        return (int)(Math.Max(winGameWidth / 44f + 1, winGameHeight / 44f + 1) * zoom);
     }
 
     /// <summary>Inverse of the diamond used to place labels. Z comes from StepHeight when the asset slot set it.</summary>
@@ -395,6 +668,7 @@ public class WorldGump : Gump {
     }
 
     public override bool Draw(int x, int y) {
+        if (CheckDeathScreen()) return base.Draw(x, y);
         UpdatePeek();
         PaintGround(x - _peekOx, y - _peekOy);
         SlideLabels();
@@ -402,14 +676,34 @@ public class WorldGump : Gump {
         return base.Draw(x, y);
     }
 
+    /// <summary>ClassicUO GameScene.CheckDeathScreen. True skips the world paint while the 1500 ms timer is ahead.</summary>
+    bool CheckDeathScreen() {
+        if (!UOSettings.GetBool("EnableDeathScreen", true)) return false;
+        // ClassicUO CheckDeathScreen draws only while Player.IsDead: ghost graphics, or the dead flag.
+        if (!PlayerDead()) return false;
+        var until = GameController.DeathScreenTimer;
+        if (until == 0 || until <= GlobalTime.Ticks) return false;
+        var sink = GumpArt.Sink;
+        if (sink != null) {
+            var s = Mouse.Current;
+            var w = s.BufW > 0 ? s.BufW : 640;
+            var h = s.BufH > 0 ? s.BufH : 480;
+            const string text = "You are dead.";
+            var tw = sink.MeasureText(text, 3);
+            sink.DrawText(w / 2 - tw / 2, h / 2, text, 0xFFFF, 3);
+        }
+        return true;
+    }
+
     void PaintGround(int ox, int oy) {
         _picked.Clear();
         var sink = GumpArt.Sink;
         var assets = UltimaOnline.Current?.Assets;
         if (sink == null || assets == null) {
-            MovingEffect.Draw(ox, oy);
-            HealthBarGump.Draw(ox, oy);
-            World.HealthLines.Draw();
+            MovingEffect.Draw(ox, oy, this);
+            World.HealthLines.Draw(ox, oy);
+            World.WorldTextManager.ProcessWorldText(true);
+            World.WorldTextManager.Draw(ox, oy, 0);
             return;
         }
         var px = UOLoginNet.PlayerX;
@@ -419,43 +713,96 @@ public class WorldGump : Gump {
         var drawRoofs = UOSettings.GetBool("DrawRoofs", true);
         // AddTileToRenderList skips IsFoliage when TreeToStumps is set. StaticFilters.IsVegetation is not in the ClassicUO tree, so HideVegetation is not applied.
         var treeToStumps = UOSettings.GetBool("TreeToStumps", false);
+        // LandView and View.DrawStaticAnimated. Default is off.
+        var animatedWater = UOSettings.GetBool("AnimatedWaterEffect", false);
+        var radius = DrawRadius();
         ViewCenter(out var cx, out var cy);
         _stamps.Clear();
-        for (var dy = -Radius; dy <= Radius; dy++)
-            for (var dx = -Radius; dx <= Radius; dx++) {
+        for (var dy = -radius; dy <= radius; dy++)
+            for (var dx = -radius; dx <= radius; dx++) {
                 var wx = px + dx;
                 var wy = py + dy;
                 if (!MapPatches.TryLand(wx, wy, out ushort tile, out sbyte tz) && !assets.TryLandTile(wx, wy, out tile, out tz)) continue;
                 var land = SeasonManager.GetLandSeasonGraphic(SeasonManager.Season, tile);
-                if (!assets.TryArtPixels(land, out var pix, out var w, out var h)) continue;
                 var sx = cx + (dx - dy) * 22;
                 var sy = cy + (dx + dy) * 22 - (tz - pz) * 4;
-                var landKey = 0x10000 | land;
-                var landPx = pix;
-                // LandView sets OUT_RANGE_COLOR only. An in-range land tile stays the raw frame.
-                if (OutOfRange(dx, dy)) {
-                    landKey = HueKey(landKey, 0x038B, false);
-                    landPx = TintOf(landKey, pix, w, h, 0x038B, false);
+                // ClassicUO Land.AllowedToDraw is Graphic > 2 after the season graphic. Statics on that tile still draw.
+                if (land > 2) {
+                    if (!assets.TryArtPixels(land, out var pix, out var w, out var h)) continue;
+                    var landKey = 0x10000 | land;
+                    var landPx = pix;
+                    // LandView: out of range, then dead player EnableBlackWhiteEffect.
+                    if (OutOfRange(wx, wy)) {
+                        landKey = HueKey(landKey, 0x038B, false);
+                        landPx = TintOf(landKey, pix, w, h, 0x038B, false);
+                    }
+                    else if (PlayerDead() && UOSettings.GetBool("EnableBlackWhiteEffect", true)) {
+                        landKey = HueKey(landKey, 0x038E, false);
+                        landPx = TintOf(landKey, pix, w, h, 0x038E, false);
+                    }
+                    _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, Px = landPx, Ord = (dx + dy + 32) * 1000 + tz, Kind = 0, Serial = 0, Graphic = tile, Wx = wx, Wy = wy, Wz = tz });
+                    // LandView draws the wet tile again at the water scale. The pick stamp stays the unscaled art.
+                    if (animatedWater && LandWet(land)) {
+                        WaterDest(w, h, out var dw, out var dh);
+                        _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, DestW = dw, DestH = dh, Px = landPx, Ord = (dx + dy + 32) * 1000 + tz, Seq = 1, Kind = 0, Serial = 0, Graphic = tile, Wx = wx, Wy = wy, Wz = tz });
+                    }
                 }
-                _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, Px = landPx, Ord = (dx + dy + 32) * 1000 + tz, Kind = 0, Serial = 0, Graphic = tile, Wx = wx, Wy = wy, Wz = tz });
                 _statics.Clear();
-                if (!MapPatches.CopyStatics(wx, wy, _statics)) assets.CopyStatics(wx, wy, _statics);
-                HouseManager.CopyPieces(wx, wy, _statics);
-                foreach (var (graphic, z) in _statics) {
+                if (!MapPatches.CopyPathStatics(wx, wy, _statics)) assets.CopyStatics(wx, wy, _statics);
+                var mapStatics = _statics.Count;
+                HouseManager.CopyDrawnPieces(wx, wy, _statics);
+                _pieceHues.Clear();
+                HouseManager.CopyPieceHues(wx, wy, _pieceHues);
+                for (var si = 0; si < _statics.Count; si++) {
+                    var (graphic, z) = _statics[si];
+                    // ClassicUO Chunk.Load skips a static whose Color is 0 or 0xFFFF.
+                    if (graphic == 0 || graphic == 0xFFFF) continue;
                     // IsRoof is the static id before +0x4000. A missing tiledata row still draws.
                     var tileGraphic = SeasonManager.GetSeasonGraphic(SeasonManager.Season, graphic);
+                    // ClassicUO Static.UpdateGraphicBySeason and Multi.Create: AllowedToDraw = CanBeDrawn(World, Graphic) on the season graphic. House pieces share this list.
+                    if (!CanBeDrawn(tileGraphic)) continue;
+                    // GameSceneDrawingSorting skips a static whose ItemData.IsInternal. A missing tiledata row still draws.
+                    if (TryTile(tileGraphic, out var internalStatic) && (internalStatic.Flags & TileFlag.Internal) != 0) continue;
                     if (!drawRoofs && TryTile(tileGraphic, out var roof) && roof.IsRoof) continue;
                     if (treeToStumps && TryTile(tileGraphic, out var leaf) && leaf.IsFoliage) continue;
-                    var id = tileGraphic + 0x4000;
+                    var staticShown = tileGraphic;
+                    if (TryTile(tileGraphic, out var staticTile) && staticTile.IsAnimation)
+                        staticShown = (ushort)(tileGraphic + World.AnimatedStatics.AnimOffset(tileGraphic));
+                    var id = staticShown + 0x4000;
                     if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah)) continue;
                     var ssy = cy + (dx + dy) * 22 - (z - pz) * 4;
                     var staticKey = 0x20000 | id;
                     var staticPx = ap;
-                    if (OutOfRange(dx, dy)) {
-                        staticKey = HueKey(staticKey, 0x038B, false);
-                        staticPx = TintOf(staticKey, ap, aw, ah, 0x038B, false);
+                    // MultiView starts from the stored piece hue. Map statics stay hue 0. Incorrect place and SelectedObject stay out.
+                    ushort staticHue = 0;
+                    var staticPartial = false;
+                    if (si >= mapStatics) {
+                        var hi = si - mapStatics;
+                        if (hi < _pieceHues.Count) staticHue = _pieceHues[hi];
+                        staticPartial = TryTile(tileGraphic, out var houseTile) && houseTile.IsPartialHue;
+                    }
+                    if (OutOfRange(wx, wy)) {
+                        staticHue = 0x038B;
+                        staticPartial = false;
+                    }
+                    else if (PlayerDead() && UOSettings.GetBool("EnableBlackWhiteEffect", true)) {
+                        staticHue = 0x038E;
+                        staticPartial = false;
+                    }
+                    if ((staticHue & 0x8000) != 0) {
+                        staticPartial = true;
+                        staticHue = (ushort)(staticHue & 0x7FFF);
+                    }
+                    if ((staticHue & 0x3FFF) != 0) {
+                        staticKey = HueKey(staticKey, staticHue, staticPartial);
+                        staticPx = TintOf(staticKey, ap, aw, ah, staticHue, staticPartial);
                     }
                     _stamps.Add(new Stamp { Key = staticKey, X = ox + sx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, Px = staticPx, Ord = (dx + dy + 32) * 1000 + z + 1, Kind = 1, Serial = 0, Graphic = graphic, Wx = wx, Wy = wy, Wz = z });
+                    // View.DrawStaticAnimated. House pieces stay on MultiView, which leaves isWet false.
+                    if (si < mapStatics && animatedWater && TryTile(tileGraphic, out var wetStatic) && wetStatic.IsWet) {
+                        WaterDest(aw, ah, out var dw, out var dh);
+                        _stamps.Add(new Stamp { Key = staticKey, X = ox + sx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, DestW = dw, DestH = dh, Px = staticPx, Ord = (dx + dy + 32) * 1000 + z + 1, Seq = 1, Kind = 1, Serial = 0, Graphic = graphic, Wx = wx, Wy = wy, Wz = z });
+                    }
                 }
             }
         AddBody(assets, ox, oy, UOLoginNet.PlayerSerial, UOLoginNet.PlayerBody, UOLoginNet.PlayerDirection, 0, 0, pz, UOLoginNet.MobileHue(UOLoginNet.PlayerSerial));
@@ -463,33 +810,78 @@ public class WorldGump : Gump {
             if (entry.Value is not Mobile m || m.Serial == UOLoginNet.PlayerSerial) continue;
             var dx = m.X - px;
             var dy = m.Y - py;
-            if (dx > Radius || dx < -Radius || dy > Radius || dy < -Radius) continue;
+            if (dx > radius || dx < -radius || dy > radius || dy < -radius) continue;
             AddBody(assets, ox, oy, m.Serial, m.Body, m.Direction, dx, dy, m.Z, m.Hue);
         }
         NoteHeld();
         foreach (var entry in World.Items) {
-            if (entry.Value is not Item it || _held.Contains(it.Serial)) continue;
+            if (entry.Value is not Item it || _held.Contains(it.Serial) || it.Serial == UOLoginNet.HeldSerial) continue;
+            // ClassicUO draws ground items only. Item.OnGround is Container == 0.
+            if (!it.OnGround) continue;
             var dx = it.X - px;
             var dy = it.Y - py;
-            if (dx > Radius || dx < -Radius || dy > Radius || dy < -Radius) continue;
+            if (dx > radius || dx < -radius || dy > radius || dy < -radius) continue;
+            // GameSceneDrawingSorting ProcessAlpha skips IsRoof when DrawRoofs is false.
+            if (!drawRoofs && TryTile((ushort)(it.Graphic & 0x7FFF), out var itemRoof) && itemRoof.IsRoof) continue;
             if (it.IsCorpse) {
                 AddCorpse(assets, ox, oy, it, dx, dy, cx, cy, pz);
                 continue;
             }
+            // ClassicUO Item.CheckGraphicChange: a non-corpse, non-multi item sets AllowedToDraw = CanBeDrawn(World, Graphic). DisplayedGraphic is the coin or multi art, not this test. A graphic at or above 0x4000, or UOLoginNet.IsMulti, skips CanBeDrawn.
+            if (it.Graphic < 0x4000 && !UOLoginNet.IsMulti(it.Serial) && !CanBeDrawn(it.Graphic)) continue;
+            // GameSceneDrawingSorting skips a non-corpse item whose tiledata IsInternal. Corpses already returned.
+            if (TryTile((ushort)(it.Graphic & 0x7FFF), out var itemInternal) && (itemInternal.Flags & TileFlag.Internal) != 0) continue;
             if (treeToStumps && TryTile((ushort)(it.Graphic & 0x7FFF), out var itemLeaf) && itemLeaf.IsFoliage) continue;
-            var id = (it.Graphic & 0x7FFF) + 0x4000;
+            var shown = (ushort)(it.Graphic & 0x7FFF);
+            var coin = shown == 0x0EEA || shown == 0x0EED || shown == 0x0EF0;
+            if (coin) {
+                if (it.Amount > 5) shown = (ushort)(shown + 2);
+                else if (it.Amount > 1) shown = (ushort)(shown + 1);
+            }
+            var hasTile = TryTile((ushort)(it.Graphic & 0x7FFF), out var itemTile);
+            if (hasTile && itemTile.IsAnimation)
+                shown = (ushort)(shown + World.AnimatedStatics.AnimOffset(shown));
+            var id = shown + 0x4000;
             if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah)) continue;
             World.BoatMovingManager.TryOffset(it.Serial, out var box, out var boy, out var boz);
             var sx = cx + (dx - dy) * 22 + box;
             var sy = cy + (dx + dy) * 22 - (it.Z - pz) * 4 - boz + boy;
             var itemKey = 0x20000 | id;
             var itemPx = ap;
-            // ItemView and MultiView. Ordinary item hues stay off this stamp.
-            if (OutOfRange(dx, dy)) {
-                itemKey = HueKey(itemKey, 0x038B, false);
-                itemPx = TintOf(itemKey, ap, aw, ah, 0x038B, false);
+            // ItemView. Hue starts at Item.Hue. Out of range is 0x038B. A dead player with EnableBlackWhiteEffect is 0x038E.
+            ushort itemHue = it.Hue;
+            var itemPartial = hasTile && itemTile.IsPartialHue;
+            // ItemView: SelectedContainer paints the ground bag 0x0035 with partial off.
+            // ContainerGump sets that only while the pointer is over the gump and HighlightContainerWhenSelected is on.
+            if (hasTile && itemTile.IsContainer && SelectedContainer(it.Serial)) {
+                itemHue = 0x0035;
+                itemPartial = false;
             }
-            _stamps.Add(new Stamp { Key = itemKey, X = ox + sx - aw / 2, Y = oy + sy - ah + 22, W = aw, H = ah, Px = itemPx, Ord = (dx + dy + 32) * 1000 + it.Z + 1, Kind = 2, Serial = it.Serial, Graphic = it.Graphic, Wx = it.X, Wy = it.Y, Wz = it.Z });
+            if (OutOfRange(it.X, it.Y)) {
+                itemHue = 0x038B;
+            }
+            else if (PlayerDead() && UOSettings.GetBool("EnableBlackWhiteEffect", true)) {
+                itemHue = 0x038E;
+            }
+            // ItemView else: Hidden is flags bit 0x80. Out of range and death already replaced the hue.
+            else if ((UOLoginNet.ItemFlags(it.Serial) & 0x80) != 0) {
+                itemHue = 0x038E;
+            }
+            // ClassicUO ShaderHueTranslator.GetHueVector runs after the hue replacements. Bit 0x8000 is partial hue.
+            if ((itemHue & 0x8000) != 0) {
+                itemPartial = true;
+                itemHue = (ushort)(itemHue & 0x7FFF);
+            }
+            if ((itemHue & 0x3FFF) != 0) {
+                itemKey = HueKey(itemKey, itemHue, itemPartial);
+                itemPx = TintOf(itemKey, ap, aw, ah, itemHue, itemPartial);
+            }
+            var itemX = ox + sx - aw / 2;
+            var itemY = oy + sy - ah + 22;
+            var itemOrd = (dx + dy + 32) * 1000 + it.Z + 1;
+            if (!coin && it.Amount > 1 && hasTile && itemTile.IsGeneric)
+                _stamps.Add(new Stamp { Key = itemKey, X = itemX - 5, Y = itemY - 5, W = aw, H = ah, Px = itemPx, Ord = itemOrd, Seq = 0, Kind = 2, Serial = it.Serial, Graphic = it.Graphic, Wx = it.X, Wy = it.Y, Wz = it.Z });
+            _stamps.Add(new Stamp { Key = itemKey, X = itemX, Y = itemY, W = aw, H = ah, Px = itemPx, Ord = itemOrd, Seq = 1, Kind = 2, Serial = it.Serial, Graphic = it.Graphic, Wx = it.X, Wy = it.Y, Wz = it.Z });
         }
         _stamps.Sort((a, b) => {
             var c = a.Ord - b.Ord;
@@ -498,17 +890,28 @@ public class WorldGump : Gump {
         var scale = LightScale();
         foreach (var s in _stamps) {
             var lit = Shaded(s.Key, s.Px, scale);
-            sink.DrawRaw(ShadeKey(s.Key, scale), s.X, s.Y, s.W, s.H, lit, s.W, s.H);
-            _picked.Add(s);
+            // DrawRaw dest can differ from the source. A water overlay keeps the source size for the pick rectangle.
+            var destW = s.DestW > 0 ? s.DestW : s.W;
+            var destH = s.DestH > 0 ? s.DestH : s.H;
+            sink.DrawRaw(ShadeKey(s.Key, scale), s.X, s.Y, destW, destH, lit, s.W, s.H);
+            if (s.DestW <= 0) _picked.Add(s);
         }
-        MovingEffect.Draw(ox, oy);
-        HealthBarGump.Draw(ox, oy);
-        World.HealthLines.Draw();
+        MovingEffect.Draw(ox, oy, this);
+        // ClassicUO GameScene draws weather in the world pass, before DrawUI health lines and world text.
         DrawWeather(sink, ox, oy, scale);
+        World.HealthLines.Draw(ox, oy);
+        // ClassicUO GameScene.DrawUI draws health lines, then WorldTextManager.ProcessWorldText(true) and Draw.
+        World.WorldTextManager.ProcessWorldText(true);
+        World.WorldTextManager.Draw(ox, oy, 0);
     }
 
     void AddBody(Assets assets, int ox, int oy, uint serial, int body, int direction, int dx, int dy, int z, ushort storedHue) {
         if (body <= 0 || assets == null) return;
+        var animBody = body;
+        // ClassicUO Mobile.GetGraphicForAnimation remaps ghosts before the anim lookup.
+        if (animBody == 0x0192 || animBody == 0x0193) animBody -= 2;
+        else if (animBody == 0x02B6) animBody = 667;
+        else if (animBody == 0x02B7) animBody = 666;
         var dir = direction & 7;
         var moving = StepSlide(serial, dir, UOLoginNet.PlayerX + dx, UOLoginNet.PlayerY + dy, out var run, out var sox, out var soy);
         var war = serial == UOLoginNet.PlayerSerial ? UOLoginNet.InWarMode : (UOLoginNet.MobileFlags(serial) & 0x40) != 0;
@@ -516,7 +919,7 @@ public class WorldGump : Gump {
         int action;
         byte frame;
         int count;
-        if (UOLoginNet.TryDirectAnim(serial, out var directGroup, out frame) && assets.TryFrameCount(body, directGroup, dir, out count) && count > 0) {
+        if (UOLoginNet.TryDirectAnim(serial, out var directGroup, out frame) && assets.TryFrameCount(animBody, directGroup, dir, out count) && count > 0) {
             IdleAnimation.ServerAnim(serial);
             action = directGroup;
             frame = (byte)(frame % count);
@@ -530,33 +933,33 @@ public class WorldGump : Gump {
                 var mounted = false;
                 foreach (var e in _worn)
                     if (e.Layer == 0x19) { mounted = true; break; }
-                IdleAnimation.Consider(assets, serial, body, war, mounted);
+                IdleAnimation.Consider(assets, serial, animBody, war, mounted);
             }
-            action = assets.GroupFor((ushort)body, moving, run, war, two, fromServer, raw);
+            action = assets.GroupFor((ushort)animBody, moving, run, war, two, fromServer, raw);
             var idleGroup = -1;
             if (!moving && UOLoginNet.TryIdle(serial, out var idle)) {
                 action = idle;
                 idleGroup = idle;
             }
-            if (!assets.TryFrameCount(body, action, dir, out count)) {
-                if (action == 0 || !assets.TryFrameCount(body, 0, dir, out count)) return;
+            if (!assets.TryFrameCount(animBody, action, dir, out count)) {
+                if (action == 0 || !assets.TryFrameCount(animBody, 0, dir, out count)) return;
                 action = 0;
             }
             if (count <= 0) return;
             frame = (byte)(frame % count);
             if (idleGroup >= 0 && action == idleGroup) IdleAnimation.Saw(serial, frame, count);
         }
-        if (!assets.TryBodyFrame(body, action, dir, frame, out var pix, out var w, out var h, out var cx, out var cy)) return;
+        if (!assets.TryBodyFrame(animBody, action, dir, frame, out var pix, out var w, out var h, out var cx, out var cy)) return;
         World.HealthLines.NoteBody(serial, w);
         if (UOLoginNet.StepAnim(serial, count)) World.CorpseManager.Remove(0, serial);
         ViewCenter(out var vx, out var vy);
         World.BoatMovingManager.TryOffset(serial, out var box, out var boy, out var boz);
         var sx = vx + (dx - dy) * 22 + sox + box;
-        var sy = vy + (dx + dy) * 22 - (z - UOLoginNet.PlayerZ) * 4 - boz + soy + boy;
-        var overrided = OverrideHue(serial, body, dx, dy);
+        var sy = vy + (dx + dy) * 22 - (z - UOLoginNet.PlayerZ) * 4 - boz + soy + boy - 3;
+        var overrided = OverrideHue(serial, body, UOLoginNet.PlayerX + dx, UOLoginNet.PlayerY + dy);
         // Body passes a null entity, so tile partial stays false.
         MobileArt.ResolveHue(overrided, storedHue, false, out var hue, out var partial);
-        var frameKey = MobileArt.FrameKey(body, action, dir, frame);
+        var frameKey = MobileArt.FrameKey(animBody, action, dir, frame);
         var key = HueKey(frameKey, hue, partial);
         var shown = TintOf(key, pix, w, h, hue, partial);
         var ord = (dx + dy + 32) * 1000 + z + 2;
@@ -566,7 +969,7 @@ public class WorldGump : Gump {
         _stamps.Add(new Stamp { Key = key, X = ox + sx - cx, Y = oy + sy - cy - h, W = w, H = h, Px = shown, Ord = ord, Kind = 3, Serial = serial, Graphic = hg, Wx = hx, Wy = hy, Wz = z });
         UOLoginNet.CopyEquip(serial, _worn);
         _art.Clear();
-        MobileArt.Draw(assets, _worn, body, action, dir, frame, moving, run, war, two, ox + sx, oy + sy, ord, _art, overrided);
+        MobileArt.Draw(assets, _worn, animBody, action, dir, frame, moving, run, war, two, ox + sx, oy + sy, ord, _art, overrided, serial);
         foreach (var s in _art) {
             var k = HueKey(s.Key, s.Hue, s.Partial);
             var p = TintOf(k, s.Px, s.W, s.H, s.Hue, s.Partial);
@@ -595,7 +998,9 @@ public class WorldGump : Gump {
         var anchorX = ox + sx;
         var anchorY = oy + sy - 3;
         // ItemView replaces the corpse hue with OUT_RANGE_COLOR. Partial stays false, so the hue is solid.
-        var overrided = OutOfRange(dx, dy) ? (ushort)0x038B : (ushort)0;
+        var overrided = OutOfRange(it.X, it.Y) ? (ushort)0x038B
+            : PlayerDead() && UOSettings.GetBool("EnableBlackWhiteEffect", true) ? (ushort)0x038E
+            : (ushort)0;
         MobileArt.ResolveHue(overrided, it.Hue, false, out var hue, out var partial);
         var key = HueKey(MobileArt.FrameKey(body, action, dir, frame), hue, partial);
         var shown = TintOf(key, pix, w, h, hue, partial);
@@ -604,7 +1009,7 @@ public class WorldGump : Gump {
         UOLoginNet.CopyEquip(it.Serial, _worn);
         if (_worn.Count == 0) return;
         _art.Clear();
-        MobileArt.Draw(assets, _worn, body, action, dir, frame, false, false, false, false, anchorX, anchorY, ord, _art, overrided);
+        MobileArt.Draw(assets, _worn, body, action, dir, frame, false, false, false, false, anchorX, anchorY, ord, _art, overrided, 0, true);
         foreach (var s in _art) {
             var k = HueKey(s.Key, s.Hue, s.Partial);
             var p = TintOf(k, s.Px, s.W, s.H, s.Hue, s.Partial);
@@ -612,13 +1017,31 @@ public class WorldGump : Gump {
         }
     }
 
-    /// <summary>ClassicUO GameObject.Distance and Constants.OUT_RANGE_COLOR (0x038B). The player tile is distance 0.</summary>
-    static bool OutOfRange(int dx, int dy) =>
-        UOSettings.GetBool("NoColorObjectsOutOfRange", false) && Math.Max(Math.Abs(dx), Math.Abs(dy)) > UOLoginNet.ViewRange;
+    /// <summary>ClassicUO GameObject.Distance and Constants.OUT_RANGE_COLOR (0x038B). Distance is from World.RangeSize. The player Distance is 0.</summary>
+    static bool OutOfRange(int x, int y) =>
+        UOSettings.GetBool("NoColorObjectsOutOfRange", false) && Math.Max(Math.Abs(x - UOLoginNet.RangeX), Math.Abs(y - UOLoginNet.RangeY)) > UOLoginNet.ViewRange;
 
-    ushort OverrideHue(uint serial, int body, int dx, int dy) {
+    /// <summary>ClassicUO Mobile.IsDead. Ghost graphics, or the 0xBF dead flag.</summary>
+    static bool PlayerDead() {
+        var body = UOLoginNet.PlayerBody;
+        if (body == 0x0192 || body == 0x0193 || (body >= 0x025F && body <= 0x0260) || body == 0x2B6 || body == 0x02B7) return true;
+        return UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
+    }
+
+    /// <summary>ClassicUO ContainerGump.Update sets SelectedContainer while the pointer is over that gump.</summary>
+    static bool SelectedContainer(uint serial) {
+        if (!UOSettings.GetBool("HighlightContainerWhenSelected", false)) return false;
+        var over = UIManager.MouseOverControl;
+        if (over == null) return false;
+        while (over.Parent != null) over = over.Parent;
+        return over is ContainerGump bag && bag.LocalSerial == serial;
+    }
+
+    ushort OverrideHue(uint serial, int body, int x, int y) {
         // MobileView checks this before the hidden hue and uses a solid hue (vector Y = 1). The player body is never out of range.
-        if (serial != UOLoginNet.PlayerSerial && OutOfRange(dx, dy)) return 0x038B;
+        if (serial != UOLoginNet.PlayerSerial && OutOfRange(x, y)) return 0x038B;
+        // MobileView tints every body 0x038E while the player is dead and EnableBlackWhiteEffect is on.
+        if (PlayerDead() && UOSettings.GetBool("EnableBlackWhiteEffect", true)) return 0x038E;
         ushort hue = 0;
         if ((UOLoginNet.MobileFlags(serial) & 0x80) != 0) hue = 0x038E;
         else if ((serial & 0x80000000) != 0) {
@@ -632,11 +1055,15 @@ public class WorldGump : Gump {
             // Mobile.IsPoisoned: 7.0+ is the SA health-bar bool. Older clients use Flags.Poisoned 0x04, including the 0x17 copy.
             UOLoginNet.TryHealthBar(serial, out var barPoison, out var barYellow);
             var poisoned = ver >= ClientVersion.CV_7000 ? barPoison : (flags & 0x04) != 0 || barPoison;
-            if (poisoned) hue = 0x0044;
-            // Mobile.IsParalyzed is Flags.Frozen 0x01, and not when notoriety is Invulnerable.
-            if ((flags & 0x01) != 0 && noto != NotorietyFlag.Invulnerable) hue = 0x014C;
-            // Mobile.IsYellowHits is Flags.YellowBar 0x08. 0x17 stores that bit on the health bar.
-            if (noto != NotorietyFlag.Invulnerable && ((flags & 0x08) != 0 || barYellow)) hue = 0x0030;
+            // MobileView: poison only when HighlightMobilesByPoisoned, using PoisonHue.
+            if (UOSettings.GetBool("HighlightMobilesByPoisoned", true) && poisoned)
+                hue = (ushort)UOSettings.GetInt("PoisonHue", 0x0044);
+            // Mobile.IsParalyzed is Flags.Frozen 0x01. MobileView applies ParalyzedHue only when HighlightMobilesByParalize and notoriety is not Invulnerable.
+            if (UOSettings.GetBool("HighlightMobilesByParalize", true) && (flags & 0x01) != 0 && noto != NotorietyFlag.Invulnerable)
+                hue = (ushort)UOSettings.GetInt("ParalyzedHue", 0x014C);
+            // Mobile.IsYellowHits is Flags.YellowBar 0x08. 0x17 stores that bit on the health bar. MobileView applies InvulnerableHue only when HighlightMobilesByInvul and notoriety is not Invulnerable.
+            if (UOSettings.GetBool("HighlightMobilesByInvul", true) && noto != NotorietyFlag.Invulnerable && ((flags & 0x08) != 0 || barYellow))
+                hue = (ushort)UOSettings.GetInt("InvulnerableHue", 0x0030);
         }
         // MobileView also tints SelectedObject while targeting. SelectedObject is absent.
         if (serial != UOLoginNet.PlayerSerial && UOLoginNet.LastAttack == serial)
@@ -703,32 +1130,18 @@ public class WorldGump : Gump {
         if (UOLoginNet.HasTarget) mark += "  target";
         if (UOLoginNet.Holding) mark += "  hold";
         if (UOLoginNet.HasPrompt) mark += "  prompt";
-        _coords.Text = $"X {px}  Y {py}  Z {pz}  body {UOLoginNet.PlayerBody}  {DirName((byte)dir)}{hp}  light {UOLoginNet.OverallLight}  season {UOLoginNet.Season}{mark}   arrows move, shift runs, enter says";
+        // ClassicUO EnterWorld: UseCustomLightLevel replaces Overall with LightLevel, or Math.Min(packet overall, LightLevel) when LightLevelType is 1.
+        var overall = UOLoginNet.OverallLight;
+        if (UOSettings.GetBool("UseCustomLightLevel", false))
+            overall = UOSettings.GetInt("LightLevelType", 0) == 1
+                ? Math.Min(overall, UOSettings.GetInt("LightLevel", 0))
+                : UOSettings.GetInt("LightLevel", 0);
+        _coords.Text = $"X {px}  Y {py}  Z {pz}  body {UOLoginNet.PlayerBody}  {DirName((byte)dir)}{hp}  light {overall}  season {UOLoginNet.Season}{mark}   arrows move, shift runs, enter says";
         var pack = UOLoginNet.PlayerBackpack;
         _pack.Serial = pack;
         _pack.IsVisible = pack != 0;
-        var n = 0;
-        var seen = new HashSet<uint>();
-        var you = UOLoginNet.NameOf(UOLoginNet.PlayerSerial);
-        Place(ref n, string.IsNullOrEmpty(you) ? "You" : you, NotorietyHue(UOLoginNet.Notoriety), 0, 0, 0, UOLoginNet.PlayerSerial);
-        seen.Add(UOLoginNet.PlayerSerial);
-        foreach (var kv in World.Mobiles) {
-            if (kv.Value is not Mobile m) continue;
-            if (m.Serial == UOLoginNet.PlayerSerial) continue;
-            if (!seen.Add(m.Serial)) continue;
-            var name = UOLoginNet.NameOf(m.Serial);
-            var noto = m.Notoriety;
-            var hue = noto >= 1 && noto <= 7 ? NotorietyHue(noto) : (ushort)0x0481;
-            Place(ref n, string.IsNullOrEmpty(name) ? $"M {m.Body:X4}" : name, hue, m.X - px, m.Y - py, m.Z - pz, m.Serial);
-        }
-        foreach (var kv in World.Items) {
-            if (kv.Value is not Item it || !it.OnGround) continue;
-            if (!seen.Add(it.Serial) || !ShowOverhead(it.Graphic)) continue;
-            var name = ItemName(it.Serial);
-            if (string.IsNullOrEmpty(name)) continue;
-            Place(ref n, name, 0x0481, it.X - px, it.Y - py, it.Z - pz, it.Serial);
-        }
-        for (; n < Slots; n++) _rows[n].IsVisible = false;
+        // ClassicUO UpdateObjectHandles opens name plates only while NameOverHeadManager is toggled or Ctrl+Shift is held. NameOverheadGump.Sync draws those plates. These UseLabels stay hidden so they do not take the world click.
+        for (var n = 0; n < Slots; n++) _rows[n].IsVisible = false;
         UOLoginNet.CopySpeech(_lines);
         var start = _lines.Count > Journal ? _lines.Count - Journal : 0;
         var j = 0;
@@ -800,7 +1213,7 @@ public class WorldGump : Gump {
         }
         if (slot < 0) slot = oldest;
         _overSerial[slot] = line.Serial;
-        _overUntil[slot] = unchecked(now + SpeechMs);
+        _overUntil[slot] = unchecked(now + SpeechLifetime());
         _over[slot].Text = line.Text;
         _over[slot].Hue = line.Hue == 0 ? (ushort)0x03B2 : line.Hue;
         _over[slot].IsVisible = true;
@@ -949,42 +1362,19 @@ public class WorldGump : Gump {
         }
     }
 
-    /// <summary>
-    /// ClassicUO Notoriety.GetHue. Values are the Profile defaults.
-    /// Invulnerable is 0x0034 inside GetHue, not Profile.InvulnerableHue.
-    /// </summary>
-    static ushort NotorietyHue(byte flag) {
-        switch (flag) {
-            case 1: return 0x005A;
-            case 2: return 0x0044;
-            case 3: return 0x03B2;
-            case 4: return 0x03B2;
-            case 5: return 0x0031;
-            case 6: return 0x0023;
-            case 7: return 0x0034;
-            default: return 0;
+    /// <summary>ClassicUO MessageManager.CalculateTimeToLive. linesCount is 1. The caller adds Environment.TickCount.</summary>
+    static int SpeechLifetime() {
+        if (UOSettings.GetBool("ScaleSpeechDelay", true)) {
+            var delay = UOSettings.GetInt("SpeechDelay", 100);
+            if (delay < 10) delay = 10;
+            return (int)(4000 * 1 * delay / 100.0f);
         }
-    }
-
-    /// <summary>NameOverheadTypeAllowed.All. A corpse is 0x2006. Another item must be drawable and not internal. A graphic at or above 0x4000 is a multi.</summary>
-    static bool ShowOverhead(ushort graphic) {
-        if (graphic == 0x2006) return true;
-        if (graphic >= 0x4000) return false;
-        var tiles = Tiles();
-        if (tiles != null && graphic < tiles.Length && (tiles[graphic].Flags & TileFlag.Internal) != 0) return false;
-        return CanBeDrawn(graphic);
-    }
-
-    /// <summary>0xD6 name when that list is stored, otherwise NameOf. An empty result is not labeled.</summary>
-    static string ItemName(uint serial) {
-        if (UOLoginNet.TryProperties(serial, out var name, out _))
-            return string.IsNullOrEmpty(name) ? null : name;
-        name = UOLoginNet.NameOf(serial);
-        return string.IsNullOrEmpty(name) ? null : name;
+        long delayUnscaled = (5497558140000 * UOSettings.GetInt("SpeechDelay", 100)) >> 32 >> 5;
+        return (int)((delayUnscaled >> 31) + delayUnscaled);
     }
 
     /// <summary>ClassicUO GameObject.CanBeDrawn. A missing tiledata file does not hide the hardcoded cases.</summary>
-    static bool CanBeDrawn(ushort g) {
+    internal static bool CanBeDrawn(ushort g) {
         switch (g) {
             case 0x0001:
             case 0x21BC:
@@ -1011,8 +1401,8 @@ public class WorldGump : Gump {
         if (!string.IsNullOrEmpty(data.Name) && data.Name.StartsWith("nodraw", StringComparison.OrdinalIgnoreCase))
             return false;
         if ((data.Flags & TileFlag.NoDiagonal) == 0) return true;
-        var body = UOLoginNet.PlayerBody;
-        return data.IsAnimation && (body == 0x029A || body == 0x029B);
+        // ClassicUO RaceType.GARGOYLE is 3. Race 0 stays hidden until the race packet arrives.
+        return data.IsAnimation && UOLoginNet.PlayerRace == 3;
     }
 
     static bool TryTile(ushort g, out Binary_TileData.ItemData data) {
@@ -1025,6 +1415,21 @@ public class WorldGump : Gump {
         return true;
     }
 
+    /// <summary>ClassicUO Land.TileData.IsWet. Graphic is the season land id.</summary>
+    static bool LandWet(ushort graphic) {
+        Tiles();
+        return _lands != null && graphic < _lands.Length && _lands[graphic].IsWet;
+    }
+
+    /// <summary>ClassicUO water scale. t is Time.Ticks/1000. Dest grows from the unscaled stamp origin.</summary>
+    static void WaterDest(int w, int h, out int dw, out int dh) {
+        var t = Time.Ticks / 1000f;
+        var sin = (float)Math.Sin(t);
+        var cos = (float)Math.Cos(t);
+        dw = (int)(w * (1.1f + sin * 0.1f));
+        dh = (int)(h * (1.1f + cos * 0.5f * 0.1f));
+    }
+
     static Binary_TileData.ItemData[] Tiles() {
         if (_tiles != null || _tilesMiss) return _tiles;
         var root = UltimaOnline.Current?.ClientPath;
@@ -1035,23 +1440,12 @@ public class WorldGump : Gump {
             if (!File.Exists(path)) return null;
             using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
             using var r = new BinaryReader(fs);
-            _tiles = new Binary_TileData(r).ItemDatas;
+            var data = new Binary_TileData(r);
+            _tiles = data.ItemDatas;
+            _lands = data.LandDatas;
         }
-        catch { _tiles = null; }
+        catch { _tiles = null; _lands = null; }
         return _tiles;
-    }
-
-    void Place(ref int n, string text, ushort hue, int dx, int dy, int dz, uint serial) {
-        if (n >= Slots) return;
-        if (dx > 12 || dx < -12 || dy > 12 || dy < -12) return;
-        ViewCenter(out var cx, out var cy);
-        var row = _rows[n++];
-        row.Hue = hue;
-        row.Text = text;
-        row.Serial = serial;
-        row.X = cx + (dx - dy) * 22 - 20;
-        row.Y = cy + (dx + dy) * 22 - dz * 4;
-        row.IsVisible = true;
     }
 
     static List<ShopGump> Shops(uint serial) {
@@ -1089,7 +1483,14 @@ public class WorldGump : Gump {
     /// </summary>
     static int LightScale() {
         var overall = UOLoginNet.OverallLight;
-        var personal = UOLoginNet.PersonalLight;
+        // ClassicUO EnterWorld: UseCustomLightLevel replaces Overall with LightLevel, or Math.Min(packet overall, LightLevel) when LightLevelType is 1.
+        if (UOSettings.GetBool("UseCustomLightLevel", false))
+            overall = UOSettings.GetInt("LightLevelType", 0) == 1
+                ? Math.Min(overall, UOSettings.GetInt("LightLevel", 0))
+                : UOSettings.GetInt("LightLevel", 0);
+        // ClassicUO Apply: UseCustomLightLevel sets Light.Personal to 0; otherwise Personal is RealPersonal.
+        // GameX has no RealPersonal. UOLoginNet.PersonalLight always stores the packet byte.
+        var personal = UOSettings.GetBool("UseCustomLightLevel", false) ? 0 : UOLoginNet.PersonalLight;
         if (personal >= overall) return 32;
         var reverted = 32 - overall;
         return personal > reverted ? personal : reverted;
@@ -1116,6 +1517,20 @@ public class WorldGump : Gump {
         _shadePx[id] = buf;
         return buf;
     }
+
+    /// <summary>ClassicUO GameScene light scale. MovingEffect uses the same multiply as the stamps.</summary>
+    internal static int EffectLight() => LightScale();
+
+    internal byte[] EffectShade(int key, byte[] src, int scale) => Shaded(key, src, scale);
+
+    internal int EffectShadeKey(int key, int scale) => ShadeKey(key, scale);
+
+    /// <summary>ClassicUO FixedEffect copies Source.Offset. The walk slide is the same StepSlide the body uses.</summary>
+    internal void EffectSlide(uint serial, int direction, int tileX, int tileY, out int ox, out int oy) {
+        StepSlide(serial, direction, tileX, tileY, out _, out ox, out oy);
+    }
+
+    internal static bool EffectTile(ushort g, out Binary_TileData.ItemData data) => TryTile(g, out data);
 
     int ShadeKey(int key, int scale) {
         if (scale >= 32) return key;
@@ -1162,20 +1577,19 @@ public class WorldGump : Gump {
     }
 
     void DrawWeather(IGumpArt sink, int ox, int oy, int scale) {
-        var type = UOLoginNet.WeatherType;
-        var count = UOLoginNet.WeatherCount;
-        var temp = UOLoginNet.WeatherTemp;
-        if (!(_wLit && _wCur == type) && !(_wSeen && _wSeenType == type && _wSeenCount == count && _wSeenTemp == temp)) {
-            _wSeen = true;
-            _wSeenType = type;
-            _wSeenCount = count;
-            _wSeenTemp = temp;
-            SpawnWeather(type, count, temp);
+        // ClassicUO runs Generate and Reset in packet order. A same-frame 0x65 then 0x20 must Generate, then Reset.
+        while (UOLoginNet.TakeWeather(out var reset, out var type, out var count, out var temp)) {
+            if (reset) ResetWeather();
+            else if (!(_wLit && _wCur == type)) SpawnWeather(type, count, temp);
         }
         var tick = GlobalTime.Ticks;
         var remove = false;
         if (_wTimer < tick) {
-            if (_wNow == 0) return;
+            if (_wNow == 0) {
+                // ClassicUO Weather.Draw Reset when the timer has passed and every drop is gone.
+                ResetWeather();
+                return;
+            }
             remove = true;
         }
         else if (_wType == 0xFE || _wType == 0xFF) return;
@@ -1194,10 +1608,6 @@ public class WorldGump : Gump {
             if (_wWind < 0 && last > 0) _wWind = 0;
             else if (_wWind > 0 && last < 0) _wWind = 0;
             if (last != _wWind) windChanged = true;
-        }
-        if (windChanged) {
-            if (_wType == 2) PlayWind();
-            else if (_wType == 1 || _wType == 3) PlayThunder();
         }
         var speedOffset = passed / WeatherSim;
         for (var i = 0; i < _wNow; i++) {
@@ -1219,6 +1629,8 @@ public class WorldGump : Gump {
                 case 3:
                     e.SpeedX = _wWind * 1.5f;
                     e.SpeedY = 1.5f;
+                    // ClassicUO Weather.Draw plays thunder once per drop when the wind changes.
+                    if (windChanged) PlayThunder();
                     break;
                 case 2:
                 case 1: {
@@ -1227,6 +1639,9 @@ public class WorldGump : Gump {
                     if (windChanged) {
                         e.SpeedAngle = (float)(Math.Atan2(e.SpeedX, e.SpeedY) * 180.0 / Math.PI);
                         e.SpeedMagnitude = (float)Math.Sqrt(e.SpeedX * e.SpeedX + e.SpeedY * e.SpeedY);
+                        // ClassicUO Weather.Draw plays wind for snow and thunder for a storm approach, once per drop.
+                        if (_wType == 2) PlayWind();
+                        else PlayThunder();
                     }
                     var speedAngle = e.SpeedAngle;
                     var speedMagnitude = e.SpeedMagnitude + e.ScaleRatio;
@@ -1264,6 +1679,16 @@ public class WorldGump : Gump {
         _wLast = tick;
     }
 
+    /// <summary>ClassicUO Weather.Reset. CurrentWeather becomes unset, so the next 0x65 can Generate the same type.</summary>
+    void ResetWeather() {
+        _wType = 0;
+        _wCount = _wNow = 0;
+        _wWind = 0;
+        _wWindAt = _wTimer = 0;
+        _wLit = false;
+        _wCur = 0;
+    }
+
     /// <summary>ClassicUO Weather.Generate. Temperature is stored there; the draw color switch is commented out.</summary>
     void SpawnWeather(byte type, byte count, byte temp) {
         _ = temp;
@@ -1283,6 +1708,12 @@ public class WorldGump : Gump {
             return;
         }
         var show = _wCount > 0;
+        if (show) {
+            if (type == 0) World.MessageManager.HandleMessage(null, "It begins to rain.", "System", 1154, MessageType.System, 3, 1, false);
+            else if (type == 1) World.MessageManager.HandleMessage(null, "A fierce storm approaches.", "System", 1154, MessageType.System, 3, 1, false);
+            else if (type == 2) World.MessageManager.HandleMessage(null, "It begins to snow.", "System", 1154, MessageType.System, 3, 1, false);
+            else if (type == 3) World.MessageManager.HandleMessage(null, "A storm is brewing.", "System", 1154, MessageType.System, 3, 1, false);
+        }
         switch (type) {
             case 0:
             case 1:
@@ -1305,13 +1736,22 @@ public class WorldGump : Gump {
     }
 
     /// <summary>ClassicUO Weather.PlayWind. 0x014, 0x015, or 0x016.</summary>
-    void PlayWind() => GameController.PlaySound(_rng.Next(3) switch { 0 => 0x014, 1 => 0x015, _ => 0x016 });
+    void PlayWind() => PlayWeatherSound(_rng.Next(3) switch { 0 => 0x014, 1 => 0x015, _ => 0x016 });
 
     /// <summary>ClassicUO Weather.PlayThunder. 0x028 or 0x206.</summary>
-    void PlayThunder() => GameController.PlaySound(_rng.Next(2) == 0 ? 0x028 : 0x206);
+    void PlayThunder() => PlayWeatherSound(_rng.Next(2) == 0 ? 0x028 : 0x206);
+
+    /// <summary>ClassicUO Weather.PlaySound. Each axis is 10 through 18 tiles from the player, then RandomBool may negate it.</summary>
+    void PlayWeatherSound(int sound) {
+        var randX = _rng.Next(10, 19);
+        if (_rng.NextDouble() >= 0.5) randX *= -1;
+        var randY = _rng.Next(10, 19);
+        if (_rng.NextDouble() >= 0.5) randY *= -1;
+        GameController.PlaySoundWithDistance(World, sound, UOLoginNet.PlayerX + randX, UOLoginNet.PlayerY + randY);
+    }
 
     /// <summary>ClassicUO ChangeSeason. The packet index plays when no song is current, or the login song is.</summary>
-    static void PlaySeasonMusic(byte music) {
+    static void PlaySeasonMusic(int music) {
         var audio = typeof(GameController).GetField("Audio", BindingFlags.NonPublic | BindingFlags.Static)?.GetValue(null) as AudioManager;
         if (audio == null) return;
         var playing = audio.GetCurrentMusic();

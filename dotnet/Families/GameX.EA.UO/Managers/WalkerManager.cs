@@ -21,8 +21,11 @@
 // the sequence in its 0x22 confirmation. If a confirmation arrives for an unknown
 // sequence, the client triggers a resync (0x22 "bad step" path).
 
+using GameX.EA.Clients.UO;
 using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
+using GameX.EA.Structs.UO;
+using System;
 using System.Collections.Generic;
 using System.IO;
 
@@ -46,6 +49,36 @@ public struct Step {
     public sbyte Z;
     public byte Direction;
     public bool Run;
+}
+
+/// <summary>ClassicUO PathObject. Land stretch is stored because this walker has no Land object.</summary>
+struct WalkObj : IComparable<WalkObj> {
+    public WalkObj(uint flags, int z, int avgZ, int h, bool land = false, bool stretched = false, int tileX = 0, int tileY = 0) {
+        Flags = flags;
+        Z = z;
+        AverageZ = avgZ;
+        Height = h;
+        Land = land;
+        Stretched = stretched;
+        TileX = tileX;
+        TileY = tileY;
+    }
+
+    public uint Flags { get; }
+    public int Z { get; }
+    public int AverageZ { get; }
+    public int Height { get; }
+    public bool Land { get; }
+    public bool Stretched { get; }
+    public int TileX { get; }
+    public int TileY { get; }
+
+    public int CompareTo(WalkObj other) {
+        int comparision = Z - other.Z;
+        if (comparision == 0)
+            comparision = Height - other.Height;
+        return comparision;
+    }
 }
 
 public enum CharacterSpeedType {
@@ -117,6 +150,10 @@ public sealed class WalkerManager {
     bool _serverDirectionInitialized;
     readonly List<UOMobileState> _doorMobs = new();
     readonly List<UOItemState> _doorItems = new();
+    readonly List<(ushort graphic, sbyte z)> _standStatics = new();
+    readonly List<(ushort graphic, sbyte z, bool drop)> _standPieces = new();
+    readonly List<WalkObj> _standList = new();
+    readonly List<UOEquipState> _standEquip = new();
 
     public FastWalkStack FastWalkStack { get; } = new FastWalkStack();
     public ushort CurrentPlayerZ;
@@ -130,6 +167,7 @@ public sealed class WalkerManager {
     public bool WalkingFailed;
     public byte WalkSequence;
     public bool WantChangeCoordinates;
+    public World World;
 
     int TurnDelay => FastRotation ? TurnDelayFast : TurnDelayNormal;
 
@@ -318,6 +356,8 @@ public sealed class WalkerManager {
             return true;
         }
 
+        UOLoginNet.RequestCloseBank();
+
         if (emptyStack)
             LastStepTime = Time.Ticks;
 
@@ -353,6 +393,8 @@ public sealed class WalkerManager {
         ServerDirection = direction;
         if ((oldDirection & Direction.Mask) != (direction & Direction.Mask))
             TryOpenDoors(faceX, faceY, faceZ, (byte)(direction & Direction.Mask));
+        if (x != faceX || y != faceY || z != faceZ)
+            TryOpenDoors(x, y, z, (byte)(direction & Direction.Mask));
         if (WalkSequence == 0xFF)
             WalkSequence = 1;
         else
@@ -378,7 +420,7 @@ public sealed class WalkerManager {
         sbyte newZ = z;
         byte newDirection = (byte)direction;
         GetNewXY((byte)direction, ref newX, ref newY);
-        bool passed = CalculateNewZ(newX, newY, ref newZ);
+        bool passed = CalculateNewZ(newX, newY, ref newZ, (byte)direction);
         if ((sbyte)direction % 2 != 0) {
             if (passed) {
                 for (int i = 0; i < 2 && passed; i++) {
@@ -387,7 +429,7 @@ public sealed class WalkerManager {
                     sbyte testZ = z;
                     byte testDir = (byte)(((byte)direction + DirOffset[i]) % 8);
                     GetNewXY(testDir, ref testX, ref testY);
-                    passed = CalculateNewZ(testX, testY, ref testZ);
+                    passed = CalculateNewZ(testX, testY, ref testZ, testDir);
                 }
             }
             if (!passed) {
@@ -397,7 +439,7 @@ public sealed class WalkerManager {
                     newZ = z;
                     newDirection = (byte)(((byte)direction + DirOffset[i]) % 8);
                     GetNewXY(newDirection, ref newX, ref newY);
-                    passed = CalculateNewZ(newX, newY, ref newZ);
+                    passed = CalculateNewZ(newX, newY, ref newZ, newDirection);
                 }
             }
         }
@@ -410,16 +452,327 @@ public sealed class WalkerManager {
         return passed;
     }
 
-    static bool CalculateNewZ(int x, int y, ref sbyte z) {
+    /// <summary>ClassicUO CalculateNewZ. The stand check. A pass writes resultZ.</summary>
+    bool CalculateNewZ(int x, int y, ref sbyte z, int direction) {
         var assets = UltimaOnline.Current?.Assets;
-        if (assets != null)
-            z = (sbyte)assets.StepZ(x, y, z);
+        if (assets == null) return false;
+        var stepState = StepState();
+        int minZ = -128;
+        int maxZ = z;
+        CalculateMinMaxZ(assets, ref minZ, ref maxZ, x, y, z, direction, stepState);
+        if (World != null && World.CustomHouseManager != null) {
+            var house = World.CustomHouseManager;
+            if (x < house.StartPos.X || x >= house.StartPos.X + house.EndPos.X || y < house.StartPos.Y || y >= house.StartPos.Y + house.EndPos.Y)
+                return false;
+        }
+        if (!CreateItemList(assets, x, y, stepState) || _standList.Count == 0)
+            return false;
+        _standList.Sort();
+        _standList.Add(new WalkObj(PofImpassable, 128, 128, 128));
+        int resultZ = -128;
+        if (z < minZ)
+            z = (sbyte)minZ;
+        int currentTempObjZ = 1000000;
+        int currentZ = -128;
+        for (int i = 0; i < _standList.Count; i++) {
+            var obj = _standList[i];
+            if ((obj.Flags & PofNoDiagonal) != 0 && stepState == PssFlying) {
+                int objAverageZ = obj.AverageZ;
+                int delta = Math.Abs(objAverageZ - z);
+                if (delta <= 25) {
+                    resultZ = objAverageZ != -128 ? objAverageZ : currentZ;
+                    break;
+                }
+            }
+            if ((obj.Flags & PofImpassable) != 0) {
+                int objZ = obj.Z;
+                if (objZ - minZ >= 16) {
+                    for (int j = i - 1; j >= 0; j--) {
+                        var tempObj = _standList[j];
+                        if ((tempObj.Flags & (PofSurface | PofBridge)) != 0) {
+                            int tempAverageZ = tempObj.AverageZ;
+                            if (tempAverageZ >= currentZ && objZ - tempAverageZ >= 16 && (tempAverageZ <= maxZ && (tempObj.Flags & PofSurface) != 0 || (tempObj.Flags & PofBridge) != 0 && tempObj.Z <= maxZ)) {
+                                int delta = Math.Abs(z - tempAverageZ);
+                                if (delta < currentTempObjZ) {
+                                    currentTempObjZ = delta;
+                                    resultZ = tempAverageZ;
+                                }
+                            }
+                        }
+                    }
+                }
+                int averageZ = obj.AverageZ;
+                if (minZ < averageZ)
+                    minZ = averageZ;
+                if (currentZ < averageZ)
+                    currentZ = averageZ;
+            }
+        }
+        if (resultZ == -128)
+            return false;
+        z = (sbyte)resultZ;
         return true;
+    }
+
+    const uint PofImpassable = 0x00000001;
+    const uint PofSurface = 0x00000002;
+    const uint PofBridge = 0x00000004;
+    const uint PofNoDiagonal = 0x00000008;
+    const int PssNormal = 0;
+    const int PssDeadOrGm = 1;
+    const int PssSeaHorse = 2;
+    const int PssFlying = 3;
+
+    int StepState() {
+        var body = UOLoginNet.PlayerBody;
+        if (IsDead || body == 0x03DB)
+            return PssDeadOrGm;
+        if ((body == 0x029A || body == 0x029B) && IsFlying)
+            return PssFlying;
+        UOLoginNet.CopyEquip(UOLoginNet.PlayerSerial, _standEquip);
+        for (var i = 0; i < _standEquip.Count; i++) {
+            if (_standEquip[i].Layer == 0x19 && _standEquip[i].Graphic == 0x3EB3)
+                return PssSeaHorse;
+        }
+        return PssNormal;
+    }
+
+    void CalculateMinMaxZ(Assets assets, ref int minZ, ref int maxZ, int newX, int newY, int currentZ, int newDirection, int stepState) {
+        minZ = -128;
+        maxZ = currentZ;
+        newDirection &= 7;
+        int direction = newDirection ^ 4;
+        GetNewXY((byte)direction, ref newX, ref newY);
+        if (!CreateItemList(assets, newX, newY, stepState) || _standList.Count == 0)
+            return;
+        for (var i = 0; i < _standList.Count; i++) {
+            var obj = _standList[i];
+            int averageZ = obj.AverageZ;
+            if (obj.Land && averageZ <= currentZ && obj.Stretched) {
+                int avgZ = LandWalkZ(assets, obj.TileX, obj.TileY, newDirection);
+                if (minZ < avgZ)
+                    minZ = avgZ;
+                if (maxZ < avgZ)
+                    maxZ = avgZ;
+            }
+            else {
+                if ((obj.Flags & PofImpassable) != 0 && averageZ <= currentZ && minZ < averageZ)
+                    minZ = averageZ;
+                if ((obj.Flags & PofBridge) != 0 && currentZ == averageZ) {
+                    int z = obj.Z;
+                    int height = z + obj.Height;
+                    if (maxZ < height)
+                        maxZ = height;
+                    if (minZ > z)
+                        minZ = z;
+                }
+            }
+        }
+        maxZ += 2;
+    }
+
+    bool CreateItemList(Assets assets, int x, int y, int stepState) {
+        _standList.Clear();
+        if (!TryLandCell(assets, x, y, out ushort tile, out sbyte landZ))
+            return false;
+        DoorTiles();
+        tile = SeasonManager.GetLandSeasonGraphic(SeasonManager.Season, tile);
+        var land = LandRow(tile);
+        if (!(World != null && World.CustomHouseManager != null && landZ < UOLoginNet.PlayerZ) && (tile < 0x01AE && tile != 2 || tile > 0x01B5 && tile != 0x01DB)) {
+            uint flags = PofImpassable;
+            if (stepState == PssSeaHorse) {
+                if (land.IsWet)
+                    flags = PofImpassable | PofSurface | PofBridge;
+            }
+            else {
+                if (!land.IsImpassible)
+                    flags = PofImpassable | PofSurface | PofBridge;
+                if (stepState == PssFlying && (land.Flags & TileFlag.NoDiagonal) != 0)
+                    flags |= PofNoDiagonal;
+            }
+            LandMinAvg(assets, x, y, landZ, land, out int landMinZ, out int landAverageZ, out bool stretched);
+            _standList.Add(new WalkObj(flags, landMinZ, landAverageZ, landAverageZ - landMinZ, true, stretched, x, y));
+        }
+        var body = UOLoginNet.PlayerBody;
+        var isGM = body == 0x03DB;
+        var stamMax = UOLoginNet.TryStatus(UOLoginNet.PlayerSerial, out var status) ? status.StamMax : Stamina;
+        var ignoreGameCharacters = stepState == PssDeadOrGm || (UOLoginNet.MobileFlags(UOLoginNet.PlayerSerial) & 0x10) != 0 || !(Stamina < stamMax && UOLoginNet.MapIndex == 0);
+        _standStatics.Clear();
+        if (!MapPatches.CopyPathStatics(x, y, _standStatics)) assets.CopyStatics(x, y, _standStatics);
+        for (var i = 0; i < _standStatics.Count; i++) {
+            var (graphic, sz) = _standStatics[i];
+            if (graphic == 0 || graphic == 0xFFFF) continue;
+            if (World != null && World.CustomHouseManager != null && sz < UOLoginNet.PlayerZ) continue;
+            graphic = SeasonManager.GetSeasonGraphic(SeasonManager.Season, graphic);
+            AddStatic(graphic, graphic, sz, stepState, false);
+        }
+        _standPieces.Clear();
+        HouseManager.CopyWalkPieces(x, y, _standPieces);
+        for (var i = 0; i < _standPieces.Count; i++) {
+            var (graphic, sz, drop) = _standPieces[i];
+            if (graphic == 0 || graphic == 0xFFFF) continue;
+            if (World != null && World.CustomHouseManager != null && sz < UOLoginNet.PlayerZ) continue;
+            graphic = SeasonManager.GetSeasonGraphic(SeasonManager.Season, graphic);
+            AddStatic(graphic, graphic, sz, stepState, drop);
+        }
+        UOLoginNet.CopyActors(_doorMobs, _doorItems);
+        for (var i = 0; i < _doorItems.Count; i++) {
+            var it = _doorItems[i];
+            if (it.X != x || it.Y != y) continue;
+            if (World != null && World.CustomHouseManager != null && it.Z < UOLoginNet.PlayerZ) continue;
+            var graphicHelper = (ushort)(it.Graphic & 0x7FFF);
+            if (!TryItem(graphicHelper, out var data)) continue;
+            if (UOLoginNet.IsMulti(it.Serial))
+                continue;
+            var dropFlags = false;
+            var isLocked = (UOLoginNet.ItemFlags(it.Serial) & 0x20) == 0 && data.Weight > 90;
+            if (stepState == PssDeadOrGm && (data.IsDoor || data.Weight <= 0x5A || isGM && !isLocked))
+                dropFlags = true;
+            else if (UOSettings.GetBool("SmoothDoors", false) && data.IsDoor)
+                dropFlags = true;
+            else
+                dropFlags = graphicHelper >= 0x3946 && graphicHelper <= 0x3964 || graphicHelper == 0x0082;
+            AddStatic(graphicHelper, graphicHelper, (sbyte)it.Z, stepState, dropFlags);
+        }
+        if (!ignoreGameCharacters) {
+            var self = UOLoginNet.PlayerSerial;
+            for (var i = 0; i < _doorMobs.Count; i++) {
+                var m = _doorMobs[i];
+                if (m.Serial == self || m.X != x || m.Y != y) continue;
+                if (World != null && World.CustomHouseManager != null && m.Z < UOLoginNet.PlayerZ) continue;
+                if (MobileDead(m) || (m.Flags & 0x10) != 0) continue;
+                _standList.Add(new WalkObj(PofImpassable, m.Z, m.Z + 16, 16));
+            }
+        }
+        return _standList.Count != 0;
+    }
+
+    void AddStatic(ushort graphic, ushort graphicHelper, sbyte objZ, int stepState, bool dropFlags) {
+        if (!TryItem(graphic, out var itemdata)) return;
+        uint flags = 0;
+        if (stepState == PssSeaHorse) {
+            if (itemdata.IsWet)
+                flags = PofSurface | PofBridge;
+        }
+        else {
+            if (itemdata.IsImpassable || itemdata.IsSurface)
+                flags = PofImpassable;
+            if (!itemdata.IsImpassable) {
+                if (itemdata.IsSurface)
+                    flags |= PofSurface;
+                if (itemdata.IsBridge)
+                    flags |= PofBridge;
+            }
+            if (stepState == PssDeadOrGm) {
+                if (graphicHelper <= 0x0846) {
+                    if (!(graphicHelper != 0x0846 && graphicHelper != 0x0692 && (graphicHelper <= 0x06F4 || graphicHelper > 0x06F6)))
+                        dropFlags = true;
+                }
+                else if (graphicHelper == 0x0873)
+                    dropFlags = true;
+            }
+            if (dropFlags)
+                flags &= 0xFFFFFFFE;
+            if (stepState == PssFlying && (itemdata.Flags & TileFlag.NoDiagonal) != 0)
+                flags |= PofNoDiagonal;
+        }
+        if (flags == 0) return;
+        int staticHeight = itemdata.Height;
+        int staticAverageZ = staticHeight;
+        if (itemdata.IsBridge)
+            staticAverageZ /= 2;
+        _standList.Add(new WalkObj(flags, objZ, staticAverageZ + objZ, staticHeight));
+    }
+
+    static bool MobileDead(UOMobileState m) {
+        var body = m.Body;
+        if (body == 0x0192 || body == 0x0193 || (body >= 0x025F && body <= 0x0260) || body == 0x2B6 || body == 0x02B7)
+            return true;
+        return UOLoginNet.IsDead(m.Serial);
+    }
+
+    static bool TryLandCell(Assets assets, int x, int y, out ushort tile, out sbyte z) {
+        if (MapPatches.TryLand(x, y, out tile, out z)) return true;
+        return assets.TryLandTile(x, y, out tile, out z);
+    }
+
+    static sbyte LandZAt(Assets assets, int x, int y) =>
+        TryLandCell(assets, x, y, out _, out var z) ? z : (sbyte)-125;
+
+    static bool LandUneven(sbyte tile, sbyte top, sbyte right, sbyte bottom, sbyte left) =>
+        !(tile == top && tile == right && tile == bottom && tile == left);
+
+    /// <summary>ClassicUO Land.ApplyStretch. IsStretched is true when any of the four neighbor quads is uneven. Texmap length is not loaded.</summary>
+    static bool LandStretched(Assets assets, int x, int y, sbyte z) {
+        sbyte zRight = LandZAt(assets, x + 1, y);
+        sbyte zLeft = LandZAt(assets, x, y + 1);
+        sbyte zBottom = LandZAt(assets, x + 1, y + 1);
+        sbyte t10 = LandZAt(assets, x, y - 1);
+        sbyte t20 = LandZAt(assets, x + 1, y - 1);
+        sbyte t01 = LandZAt(assets, x - 1, y);
+        sbyte t31 = LandZAt(assets, x + 2, y);
+        sbyte t02 = LandZAt(assets, x - 1, y + 1);
+        sbyte t32 = LandZAt(assets, x + 2, y + 1);
+        sbyte t13 = LandZAt(assets, x, y + 2);
+        sbyte t23 = LandZAt(assets, x + 1, y + 2);
+        return LandUneven(z, t10, zRight, zLeft, t01)
+            || LandUneven(zRight, t20, t31, zBottom, z)
+            || LandUneven(zBottom, zRight, t32, t23, zLeft)
+            || LandUneven(zLeft, z, zBottom, t13, t02);
+    }
+
+    static void LandMinAvg(Assets assets, int x, int y, sbyte z, Binary_TileData.LandData land, out int minZ, out int averageZ, out bool stretched) {
+        if (land.TextureID == 0 && land.IsWet) {
+            stretched = false;
+            minZ = z;
+            averageZ = z;
+            return;
+        }
+        sbyte zTop = z;
+        sbyte zRight = LandZAt(assets, x + 1, y);
+        sbyte zLeft = LandZAt(assets, x, y + 1);
+        sbyte zBottom = LandZAt(assets, x + 1, y + 1);
+        averageZ = Math.Abs(zTop - zBottom) <= Math.Abs(zLeft - zRight) ? (zTop + zBottom) >> 1 : (zLeft + zRight) >> 1;
+        minZ = Math.Min(zTop, Math.Min(zRight, Math.Min(zLeft, zBottom)));
+        stretched = LandStretched(assets, x, y, z);
+    }
+
+    static int LandWalkZ(Assets assets, int x, int y, int direction) {
+        if (!TryLandCell(assets, x, y, out ushort tile, out sbyte z)) return 0;
+        tile = SeasonManager.GetLandSeasonGraphic(SeasonManager.Season, tile);
+        var land = LandRow(tile);
+        LandMinAvg(assets, x, y, z, land, out _, out _, out bool stretched);
+        if (!stretched) return z;
+        int DirZ(int d) => d switch {
+            1 => LandZAt(assets, x + 1, y),
+            2 => LandZAt(assets, x + 1, y + 1),
+            3 => LandZAt(assets, x, y + 1),
+            _ => z
+        };
+        int result = DirZ(((direction >> 1) + 1) & 3);
+        if ((direction & 1) != 0) return result;
+        return (result + DirZ(direction >> 1)) >> 1;
+    }
+
+    static Binary_TileData.LandData LandRow(ushort tile) {
+        if (_landTiles != null && tile < _landTiles.Length) return _landTiles[tile];
+        return default;
+    }
+
+    static bool TryItem(ushort graphic, out Binary_TileData.ItemData data) {
+        var tiles = DoorTiles();
+        if (tiles != null && graphic < tiles.Length) {
+            data = tiles[graphic];
+            return true;
+        }
+        data = default;
+        return false;
     }
 
     /// <summary>ClassicUO TryOpenDoors. One 0x12/0x58 when a door is on the tile in front. AutoOpenDoors defaults to false. Tiledata is read here because Assets.IsDoor is not in the built EA assembly.</summary>
     void TryOpenDoors(int x, int y, int z, byte direction) {
-        if (UOLoginNet.IsDead(UOLoginNet.PlayerSerial)) return;
+        var body = UOLoginNet.PlayerBody;
+        if (body == 0x0192 || body == 0x0193 || (body >= 0x025F && body <= 0x0260) || body == 0x2B6 || body == 0x02B7 || UOLoginNet.IsDead(UOLoginNet.PlayerSerial)) return;
         if (!UOSettings.GetBool("AutoOpenDoors", false)) return;
         GetNewXY(direction, ref x, ref y);
         UOLoginNet.CopyActors(_doorMobs, _doorItems);
@@ -435,6 +788,7 @@ public sealed class WalkerManager {
     }
 
     static Binary_TileData.ItemData[] _doorTiles;
+    static Binary_TileData.LandData[] _landTiles;
     static bool _doorTilesMiss;
 
     static bool ItemIsDoor(ushort graphic) {
@@ -453,7 +807,9 @@ public sealed class WalkerManager {
             if (!File.Exists(path)) return null;
             using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
             using var r = new BinaryReader(fs);
-            _doorTiles = new Binary_TileData(r).ItemDatas;
+            var data = new Binary_TileData(r);
+            _doorTiles = data.ItemDatas;
+            _landTiles = data.LandDatas;
         }
         catch { _doorTiles = null; }
         return _doorTiles;

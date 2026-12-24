@@ -25,7 +25,7 @@ public enum UOLoginPhase {
 
 /// <summary>One graphic effect from 0x23, 0x70, 0xC0, or 0xC7. The view drains it.</summary>
 public readonly struct UOGraphicEffect {
-    public UOGraphicEffect(byte type, uint source, uint target, ushort graphic, ushort hue, ushort srcX, ushort srcY, sbyte srcZ, ushort targetX, ushort targetY, sbyte targetZ, byte speed, byte duration, bool fixedDirection, bool explode) {
+    public UOGraphicEffect(byte type, uint source, uint target, ushort graphic, ushort hue, ushort srcX, ushort srcY, sbyte srcZ, ushort targetX, ushort targetY, sbyte targetZ, byte speed, int duration, bool fixedDirection, bool explode) {
         Type = type;
         Source = source;
         Target = target;
@@ -55,9 +55,34 @@ public readonly struct UOGraphicEffect {
     public ushort TargetY { get; }
     public sbyte TargetZ { get; }
     public byte Speed { get; }
-    public byte Duration { get; }
+    public int Duration { get; }
     public bool FixedDirection { get; }
     public bool Explode { get; }
+}
+
+/// <summary>One city row from the 0xA9 character list. LoginScene copies this into CityInfo.</summary>
+public readonly struct UOCityState {
+    public UOCityState(int index, string city, string building, string description, ushort x, ushort y, sbyte z, uint map, bool isNew) {
+        Index = index;
+        City = city ?? "";
+        Building = building ?? "";
+        Description = description ?? "";
+        X = x;
+        Y = y;
+        Z = z;
+        Map = map;
+        IsNewCity = isNew;
+    }
+
+    public int Index { get; }
+    public string City { get; }
+    public string Building { get; }
+    public string Description { get; }
+    public ushort X { get; }
+    public ushort Y { get; }
+    public sbyte Z { get; }
+    public uint Map { get; }
+    public bool IsNewCity { get; }
 }
 
 /// <summary>
@@ -81,9 +106,13 @@ public static class UOLoginNet {
     static UOLoginPhase _takePhase;
     static int? _playIndex;
     static string _playName;
+    static int? _deleteIndex;
     static readonly Queue<byte> _walks = new();
+    static readonly Queue<byte> _serverWalks = new();
     static readonly uint[] _fastKeys = new uint[5];
     static readonly byte[] _sent = new byte[5];
+    static readonly int[] _sentX = new int[5];
+    static readonly int[] _sentY = new int[5];
     static int _sentCount;
     static int _unaccepted;
     static volatile bool _walkFailed;
@@ -93,9 +122,12 @@ public static class UOLoginNet {
     static readonly Dictionary<uint, UOEquipState> _equip = new();
     static readonly Dictionary<uint, UOContainedState> _contents = new();
     static readonly Dictionary<uint, UOStatusState> _status = new();
+    static UOPlayerStats _playerStats;
+    static bool _hasPlayerStats;
     // None 0, Pending 1, Received 2. Cleared with the rest of the login.
     static readonly Dictionary<uint, byte> _hitsRequest = new();
     static readonly Dictionary<uint, string> _names = new();
+    static readonly Dictionary<uint, string> _titles = new();
     static readonly Dictionary<uint, Anim> _anims = new();
     // group below 0 is the stand wait. until is Time.Ticks plus the idle delay.
     static readonly Dictionary<uint, (int group, long until)> _idle = new();
@@ -104,9 +136,11 @@ public static class UOLoginNet {
     static bool _stepRun;
     static readonly List<UOSpeechState> _speech = new();
     static readonly Queue<UOSpeechState> _speechEvents = new();
+    static readonly Queue<(uint serial, bool corpse)> _nameClicks = new();
     static readonly Queue<(byte season, byte music)> _seasonEvents = new();
+    static readonly Queue<(bool reset, byte type, byte count, byte temp)> _weatherEvents = new();
     static readonly Queue<UOBoatMove> _boatSteps = new();
-    static readonly Queue<string> _says = new();
+    static readonly Queue<(string text, ushort hue)> _says = new();
     static readonly Queue<uint> _uses = new();
     static readonly Queue<(uint serial, string title, byte flags)> _paperdolls = new();
     static readonly Queue<(uint serial, ushort gump)> _containers = new();
@@ -129,6 +163,10 @@ public static class UOLoginNet {
     static readonly Queue<byte[]> _out = new();
     static readonly Dictionary<ushort, UOSkillState> _skills = new();
     static readonly Dictionary<ushort, string> _skillNames = new();
+    static readonly Dictionary<ushort, bool> _skillClickable = new();
+    static readonly Queue<(string name, ushort oldTenths, ushort newTenths)> _skillChanges = new();
+    static readonly Queue<(uint serial, ushort amount)> _damages = new();
+    static bool _skillsRequested, _openSkills;
     static readonly Dictionary<uint, (byte flags, bool sa)> _health = new();
     static readonly Dictionary<uint, (string name, string data)> _props = new();
     static readonly Dictionary<uint, uint> _oplRev = new();
@@ -137,6 +175,15 @@ public static class UOLoginNet {
     static readonly List<UOPathPoint> _path = new();
     static readonly Dictionary<ushort, UOBuffState> _buffs = new();
     static readonly Dictionary<uint, (ushort x, ushort y)> _arrows = new();
+    static readonly Queue<(bool display, uint serial, ushort x, ushort y)> _questArrows = new();
+    static readonly HashSet<uint> _multis = new();
+    static readonly HashSet<uint> _opened = new();
+    static bool _closeBank;
+    static readonly Queue<(uint serial, bool mini)> _removedHouses = new();
+    static readonly Queue<(uint serial, string name)> _mapNames = new();
+    static readonly Queue<uint> _houseGenerate = new();
+    static readonly Queue<uint> _removedBulletins = new();
+    static readonly Queue<(uint board, uint msg)> _bulletinAdds = new();
     static readonly Dictionary<uint, UOCorpseEquip> _corpse = new();
     static readonly List<(uint corpse, uint mobile, byte direction, bool running)> _deaths = new();
     static readonly Queue<(uint kind, uint serial)> _windowClose = new();
@@ -145,13 +192,18 @@ public static class UOLoginNet {
     static readonly HashSet<ushort> _activeSpells = new();
     static readonly HashSet<uint> _dead = new();
     static bool _clearAbilities;
+    static bool _refreshAbilities;
     static byte _strLock, _dexLock, _intLock, _speedMode;
     static readonly Dictionary<uint, int> _order = new();
     static int _orderNext;
     static int _revision;
     static uint _player;
     static ushort _pbody;
+    static byte _prace;
+    static int _lastSkill = 1;
+    static int _lastSpell = 1;
     static int _px, _py, _pz;
+    static int _rangeX, _rangeY;
     static byte _pdir;
     static uint _auth;
     static byte _seq;
@@ -170,18 +222,25 @@ public static class UOLoginNet {
     static byte[] _ack;
     static bool _entered;
     static string _versionText = "";
+    static string _language = "ENU";
     static ClientVersion _clientVersion;
     static byte _overall, _personal, _season, _music, _viewRange;
     static uint _features;
+    static uint _clientFlags;
+    static bool _clientFlagsSet;
+    static UOCityState[] _cities;
     static bool _disconnectRequested;
     static bool _target, _prompt, _promptUnicode, _war;
     static byte _targetKind, _targetType, _noto = 1, _weather, _wcount, _wtemp, _song, _pingIdx;
-    static uint _targetId, _hold, _lastAttack;
+    static uint _targetId, _hold, _lastAttack, _splitDeny;
+    static bool _partyInviteClose;
     static ulong _promptId;
     static ushort _sound;
     static bool _deathMusic;
+    static bool _deathScreen;
     static int _nextPing, _targetedAt, _pingSent;
     static uint _pingMs;
+    static readonly uint[] _pings = new uint[5];
     static readonly string[] DenyText = {
         "You can not pick that up.",
         "That is too far away.",
@@ -199,6 +258,9 @@ public static class UOLoginNet {
     /// <summary>0xBF subcommand 0x0018. Set from the UO project. Null until that slot assigns it. True when a block was patched.</summary>
     public static Func<byte[], int, int, bool> MapPatch;
 
+    /// <summary>True when 0x1D names a corpse object. Set from the UO project. Null keeps the current delete.</summary>
+    public static Func<uint, bool> CorpseObjectExists;
+
     /// <summary>Connect or protocol failure.</summary>
     public static string LastError { get; private set; }
 
@@ -211,7 +273,7 @@ public static class UOLoginNet {
     /// plain is Options encryption 0: the 0x80 stays clear and the game stream stays Huffman only.
     /// A null or empty host returns without throwing.
     /// </summary>
-    public static void Begin(string host, int port, string account, string password, ClientVersion version, string versionText = null, bool plain = true) {
+    public static void Begin(string host, int port, string account, string password, ClientVersion version, string versionText = null, bool plain = true, string language = null) {
         if (string.IsNullOrEmpty(host)) return;
         if (version == 0) {
             _started = false;
@@ -228,16 +290,29 @@ public static class UOLoginNet {
             _select = null;
             _playIndex = null;
             _playName = null;
+            _deleteIndex = null;
             _walks.Clear();
+            _serverWalks.Clear();
             ResetWalker();
             Array.Clear(_fastKeys, 0, _fastKeys.Length);
             _mobiles.Clear();
             _items.Clear();
+            _multis.Clear();
+            _removedHouses.Clear();
+            _mapNames.Clear();
+            _houseGenerate.Clear();
+            _removedBulletins.Clear();
+            _bulletinAdds.Clear();
             _equip.Clear();
             _contents.Clear();
+            _opened.Clear();
+            _closeBank = false;
             _status.Clear();
+            _playerStats = default;
+            _hasPlayerStats = false;
             _hitsRequest.Clear();
             _names.Clear();
+            _titles.Clear();
             _speech.Clear();
             _says.Clear();
             _uses.Clear();
@@ -258,7 +333,9 @@ public static class UOLoginNet {
             _songs.Clear();
             _swings.Clear();
             _speechEvents.Clear();
+            _nameClicks.Clear();
             _seasonEvents.Clear();
+            _weatherEvents.Clear();
             _boatSteps.Clear();
             SmoothBoat = false;
             _spellbooks.Clear();
@@ -267,15 +344,22 @@ public static class UOLoginNet {
             _target = _prompt = _promptUnicode = _war = false;
             _targetKind = _targetType = _weather = _wcount = _wtemp = _song = _pingIdx = 0;
             _noto = 1;
-            _targetId = _hold = _lastAttack = 0;
+            _targetId = _hold = _lastAttack = _splitDeny = 0;
+            _partyInviteClose = false;
             _promptId = 0;
             _sound = 0;
             _deathMusic = false;
+            _deathScreen = false;
             _chatSent = _loginComplete = false;
             _nextPing = _targetedAt = _pingSent = 0;
             _pingMs = 0;
+            Array.Clear(_pings, 0, _pings.Length);
             _skills.Clear();
             _skillNames.Clear();
+            _skillClickable.Clear();
+            _skillChanges.Clear();
+            _damages.Clear();
+            _skillsRequested = _openSkills = false;
             _health.Clear();
             _props.Clear();
             _oplRev.Clear();
@@ -284,6 +368,7 @@ public static class UOLoginNet {
             _path.Clear();
             _buffs.Clear();
             _arrows.Clear();
+            _questArrows.Clear();
             _corpse.Clear();
             _deaths.Clear();
             _idle.Clear();
@@ -294,20 +379,28 @@ public static class UOLoginNet {
             _activeSpells.Clear();
             _dead.Clear();
             _clearAbilities = false;
+            _refreshAbilities = false;
             _strLock = _dexLock = _intLock = _speedMode = 0;
             foreach (var anim in _anims.Values) anim.Hold = false;
             _order.Clear();
             _create = false;
+            _deleteIndex = null;
             _ack = null;
             _entered = false;
             _versionText = string.IsNullOrWhiteSpace(versionText) ? "" : versionText.Trim();
+            _language = string.IsNullOrWhiteSpace(language) ? "ENU" : language;
             _clientVersion = version;
             _overall = _personal = _season = _music = _viewRange = 0;
             _features = 0;
+            _clientFlags = 0;
+            _clientFlagsSet = false;
+            _cities = null;
             _disconnectRequested = false;
             _player = 0;
             _pbody = 0;
+            _prace = 0;
             _px = _py = _pz = 0;
+            _rangeX = _rangeY = 0;
             _pdir = 0;
             _mapIndex = 0;
             _nextWalk = 0;
@@ -344,6 +437,16 @@ public static class UOLoginNet {
         }
     }
 
+    /// <summary>ClassicUO city rows from the last 0xA9. Old-city descriptions stay empty until LoginScene reads citytext.enu.</summary>
+    public static UOCityState[] CopyCities() {
+        lock (Gate) {
+            if (_cities == null) return [];
+            var copy = new UOCityState[_cities.Length];
+            Array.Copy(_cities, copy, _cities.Length);
+            return copy;
+        }
+    }
+
     /// <summary>
     /// Queues a 3-byte 0xA0 for the network thread.
     /// </summary>
@@ -359,6 +462,11 @@ public static class UOLoginNet {
         }
     }
 
+    /// <summary>Queues 0x83. The network thread sends it on the game socket before 0x5D. Does not open a socket.</summary>
+    public static void DeleteCharacter(int index) {
+        lock (Gate) _deleteIndex = index;
+    }
+
     /// <summary>Queues 0x00 or 0xF8. The network thread sends it on the game socket. No password is written.</summary>
     public static void CreateCharacter(string name, bool female, int slot) {
         if (string.IsNullOrWhiteSpace(name)) return;
@@ -370,12 +478,12 @@ public static class UOLoginNet {
         }
     }
 
-    /// <summary>Queues 0xAD once the world is up.</summary>
-    public static void Say(string text) {
+    /// <summary>Queues 0xAD once the world is up. Hue defaults to 0x02B2.</summary>
+    public static void Say(string text, ushort hue = 0x02B2) {
         if (!_gameReady || string.IsNullOrWhiteSpace(text)) return;
         lock (Gate) {
             if (_says.Count >= 4) return;
-            _says.Enqueue(text.Trim());
+            _says.Enqueue((text.Trim(), hue));
         }
     }
 
@@ -402,18 +510,22 @@ public static class UOLoginNet {
 
     /// <summary>0x12 command 0x24. Ignored until the game stream is up.</summary>
     public static void UseSkill(int index) {
+        if (index >= 0) lock (Gate) _lastSkill = index;
         if (!_gameReady) return;
         lock (Gate) _out.Enqueue(UOGamePackets.UseSkill(index));
     }
 
     /// <summary>0xBF 0x001C from client 6.0.14.2, otherwise 0x12 command 0x56. Ignored until the game stream is up.</summary>
     public static void CastSpell(int index) {
+        if (index >= 0) lock (Gate) _lastSpell = index;
         if (!_gameReady) return;
         lock (Gate) _out.Enqueue(UOGamePackets.CastSpell(index));
     }
 
     public static Action<byte> WalkFailHook;
     public static Action WalkResetHook;
+    public static Action<byte> WalkConfirmHook;
+    public static Action<byte, int, int, sbyte> WalkDenyHook;
 
     /// <summary>Queues 0x02 once the game stream is up. Ignored before 0x5D. A bad confirm stops the queue until 0x20 or 0x21.</summary>
     public static void Walk(byte direction) {
@@ -459,9 +571,17 @@ public static class UOLoginNet {
 
     public static uint PlayerSerial { get { lock (Gate) return _player; } }
     public static ushort PlayerBody { get { lock (Gate) return _pbody; } }
+    public static byte PlayerRace { get { lock (Gate) return _prace; } }
+    /// <summary>ClassicUO GameActions.LastSkillIndex. UseSkill stores the index. Starts at 1.</summary>
+    public static int LastSkill { get { lock (Gate) return _lastSkill; } }
+    /// <summary>ClassicUO GameActions.LastSpellIndex. CastSpell stores the index. Starts at 1.</summary>
+    public static int LastSpell { get { lock (Gate) return _lastSpell; } }
     public static int PlayerX { get { lock (Gate) return _px; } }
     public static int PlayerY { get { lock (Gate) return _py; } }
     public static int PlayerZ { get { lock (Gate) return _pz; } }
+    /// <summary>ClassicUO World.RangeSize. Predict does not move this. Distance readers use it.</summary>
+    public static int RangeX { get { lock (Gate) return _rangeX; } }
+    public static int RangeY { get { lock (Gate) return _rangeY; } }
     public static int MapIndex { get { lock (Gate) return _mapIndex; } }
     public static byte OverallLight { get { lock (Gate) return _overall; } }
     public static byte PersonalLight { get { lock (Gate) return _personal; } }
@@ -470,15 +590,49 @@ public static class UOLoginNet {
     public static byte ViewRange { get { lock (Gate) return _viewRange; } }
     public static uint Features { get { lock (Gate) return _features; } }
 
+    /// <summary>ClassicUO ClientFeatures.Flags from the 0xA9 character list. Features stays the 0xB9 locked flags.</summary>
+    public static uint ClientFlags { get { lock (Gate) return _clientFlags; } }
+
+    /// <summary>ClassicUO ClientFeatures.TooltipsEnabled. True until 0xA9 SetFlags. Then flag 0x20 and CV_308Z.</summary>
+    public static bool TooltipsEnabled {
+        get {
+            lock (Gate) {
+                if (!_clientFlagsSet) return true;
+                return (_clientFlags & 0x20) != 0 && _clientVersion >= ClientVersion.CV_308Z;
+            }
+        }
+    }
+
+    /// <summary>ClassicUO ClientFeatures.PopupEnabled. Flag 0x08.</summary>
+    public static bool PopupEnabled { get { lock (Gate) return (_clientFlags & 0x08) != 0; } }
+
+    /// <summary>ClassicUO ClientFeatures.PaperdollBooks. Flag 0x20, with no version gate.</summary>
+    public static bool PaperdollBooks { get { lock (Gate) return (_clientFlags & 0x20) != 0; } }
+
+    /// <summary>ClassicUO ClientFeatures.MaxChars. One slot is 0x04, seven is 0x1000, six is 0x40, otherwise 5.</summary>
+    public static uint MaxChars {
+        get {
+            lock (Gate) {
+                if ((_clientFlags & 0x04) != 0) return 1;
+                if ((_clientFlags & 0x1000) != 0) return 7;
+                if ((_clientFlags & 0x40) != 0) return 6;
+                return 5;
+            }
+        }
+    }
+
     /// <summary>ClassicUO RequestQuitGame. 0x02 is CLF_OWERWRITE_CONFIGURATION_BUTTON: send 0xD1 and wait. Otherwise leave locally.</summary>
     public static void RequestQuit() {
-        if ((Features & 0x02) != 0) {
+        if ((ClientFlags & 0x02) != 0) {
             lock (Gate) _disconnectRequested = true;
             Send(OutgoingPackets.Send_LogoutNotification());
             return;
         }
         LeaveLocal();
     }
+
+    /// <summary>ClassicUO NetClient.Socket.Disconnect. Closes the socket and posts LoggedOut.</summary>
+    public static void Disconnect() => LeaveLocal();
 
     public static byte PlayerDirection { get { lock (Gate) return _pdir; } }
 
@@ -633,6 +787,19 @@ public static class UOLoginNet {
         }
     }
 
+    /// <summary>One newly stored mobile or corpse serial. False when the queue is empty. Corpse is graphic 0x2006.</summary>
+    public static bool TakeNameClick(out uint serial, out bool corpse) {
+        lock (Gate) {
+            if (_nameClicks.Count == 0) {
+                serial = 0;
+                corpse = false;
+                return false;
+            }
+            (serial, corpse) = _nameClicks.Dequeue();
+            return true;
+        }
+    }
+
     /// <summary>ClassicUO UseSmoothBoatMovement. The 0xF6 handler reads this before it snaps the tile.</summary>
     public static bool SmoothBoat;
 
@@ -653,7 +820,7 @@ public static class UOLoginNet {
         lock (Gate) {
             var changed = false;
             if (_items.TryGetValue(serial, out var item)) {
-                _items[serial] = new UOItemState(serial, item.Graphic, x, y, z, item.Count, item.Direction, item.Hue);
+                _items[serial] = new UOItemState(serial, item.Graphic, x, y, z, item.Count, item.Direction, item.Hue, item.Flags);
                 changed = true;
             }
             if (_mobiles.TryGetValue(serial, out var mob)) {
@@ -678,10 +845,72 @@ public static class UOLoginNet {
         }
     }
 
+    /// <summary>0x65 Generate, or Weather.Reset from 0x20, 0x21, and 0x2C. False when the queue is empty. Packet order is kept.</summary>
+    public static bool TakeWeather(out bool reset, out byte type, out byte count, out byte temp) {
+        lock (Gate) {
+            if (_weatherEvents.Count == 0) {
+                reset = false;
+                type = count = temp = 0;
+                return false;
+            }
+            (reset, type, count, temp) = _weatherEvents.Dequeue();
+            return true;
+        }
+    }
+
+    /// <summary>ClassicUO OpenSkills. The next full skill list of type 1 or 3, or this request, opens the window.</summary>
+    public static void RequestSkillsWindow() {
+        if (PlayerSerial == 0) return;
+        lock (Gate) _skillsRequested = true;
+        Send(OutgoingPackets.Send_SkillsRequest(PlayerSerial));
+    }
+
+    /// <summary>One pending skills window, then cleared.</summary>
+    public static bool TakeSkillsWindow() {
+        lock (Gate) {
+            if (!_openSkills) return false;
+            _openSkills = false;
+            return true;
+        }
+    }
+
     public static void CopySkills(List<UOSkillState> dest) {
         lock (Gate) {
             dest.Clear();
-            foreach (var row in _skills.Values) dest.Add(row);
+            foreach (var row in _skills.Values) {
+                var clickable = _skillClickable.TryGetValue(row.Id, out var on) && on;
+                var name = row.Name;
+                if (string.IsNullOrEmpty(name))
+                    _skillNames.TryGetValue(row.Id, out name);
+                dest.Add(clickable || name != row.Name ? new UOSkillState(row.Id, row.Value, row.BaseValue, row.Lock, row.Cap, name, clickable) : row);
+            }
+        }
+    }
+
+    /// <summary>One skill value change from a single 0x3A. False when the queue is empty.</summary>
+    public static bool TakeSkillsChanged(out string name, out ushort oldTenths, out ushort newTenths) {
+        lock (Gate) {
+            if (_skillChanges.Count == 0) {
+                name = null;
+                oldTenths = 0;
+                newTenths = 0;
+                return false;
+            }
+            (name, oldTenths, newTenths) = _skillChanges.Dequeue();
+            return true;
+        }
+    }
+
+    /// <summary>One 0x0B damage amount. False when the queue is empty.</summary>
+    public static bool TakeDamage(out uint serial, out ushort amount) {
+        lock (Gate) {
+            if (_damages.Count == 0) {
+                serial = 0;
+                amount = 0;
+                return false;
+            }
+            (serial, amount) = _damages.Dequeue();
+            return true;
         }
     }
 
@@ -711,6 +940,14 @@ public static class UOLoginNet {
 
     public static bool TryStatus(uint serial, out UOStatusState status) {
         lock (Gate) return _status.TryGetValue(serial, out status);
+    }
+
+    /// <summary>0x11 player rows. False until a stat block has been stored for the player.</summary>
+    public static bool TryPlayerStats(out UOPlayerStats stats) {
+        lock (Gate) {
+            stats = _playerStats;
+            return _hasPlayerStats;
+        }
     }
 
     /// <summary>0xDE. Status 1 stores the attacker. Any other status stores 0.</summary>
@@ -757,6 +994,15 @@ public static class UOLoginNet {
         lock (Gate) QueueCliloc(serial);
     }
 
+    /// <summary>Stored 0xD6 revision. ClassicUO ObjectPropertiesListManager.TryGetRevision.</summary>
+    public static bool TryOplRevision(uint serial, out uint revision) {
+        lock (Gate) {
+            if (_oplRev.TryGetValue(serial, out revision)) return true;
+        }
+        revision = 0;
+        return false;
+    }
+
     /// <summary>0xD6. Name is the first cliloc line. Data is the rest, one line each.</summary>
     public static bool TryProperties(uint serial, out string name, out string data) {
         lock (Gate) {
@@ -783,6 +1029,209 @@ public static class UOLoginNet {
         return false;
     }
 
+    /// <summary>0xBA. One display event per call. A hide is queued even though the dictionary drops the serial.</summary>
+    public static bool TakeQuestArrow(out bool display, out uint serial, out ushort x, out ushort y) {
+        lock (Gate) {
+            if (_questArrows.Count == 0) {
+                display = false;
+                serial = 0;
+                x = y = 0;
+                return false;
+            }
+            (display, serial, x, y) = _questArrows.Dequeue();
+            return true;
+        }
+    }
+
+    /// <summary>True when the serial is in the multi set from kind 2. 0x1A passes kind 2 when graphic >= 0x4000.</summary>
+    public static bool IsMulti(uint serial) {
+        lock (Gate) return _multis.Contains(serial);
+    }
+
+    /// <summary>True when the serial is a ground item, a contained item, or worn equipment. Mobiles are not counted.</summary>
+    public static bool HasItem(uint serial) {
+        lock (Gate) return _items.ContainsKey(serial) || _equip.ContainsKey(serial) || _contents.ContainsKey(serial);
+    }
+
+    /// <summary>ClassicUO world.Mobiles.Get. True when that serial is in the socket mobile map.</summary>
+    public static bool HasMobile(uint serial) {
+        lock (Gate) return _mobiles.ContainsKey(serial);
+    }
+
+    /// <summary>ClassicUO Item.Flags from 0x1A or 0xF3. 0 when that serial is not a ground item.</summary>
+    public static byte ItemFlags(uint serial) {
+        lock (Gate) return _items.TryGetValue(serial, out var item) ? item.Flags : (byte)0;
+    }
+
+    /// <summary>The ground row. False when the serial is not in the world item map.</summary>
+    public static bool TryGroundItem(uint serial, out UOItemState item) {
+        lock (Gate) return _items.TryGetValue(serial, out item);
+    }
+
+    /// <summary>ClassicUO world.Items.Get for a contained serial. False when that serial is not in the contents map.</summary>
+    public static bool TryContained(uint serial, out UOContainedState row) {
+        lock (Gate) return _contents.TryGetValue(serial, out row);
+    }
+
+    /// <summary>ClassicUO world.Get graphic and tile. A mobile uses Body. A contained item uses z 0. Worn equipment uses the parent mobile tile.</summary>
+    public static bool TryTargetEntity(uint serial, out ushort graphic, out int x, out int y, out sbyte z) {
+        graphic = 0;
+        x = 0;
+        y = 0;
+        z = 0;
+        lock (Gate) {
+            if (_mobiles.TryGetValue(serial, out var mobile)) {
+                graphic = mobile.Body;
+                x = mobile.X;
+                y = mobile.Y;
+                z = (sbyte)mobile.Z;
+                return true;
+            }
+            if (_items.TryGetValue(serial, out var item)) {
+                graphic = item.Graphic;
+                x = item.X;
+                y = item.Y;
+                z = (sbyte)item.Z;
+                return true;
+            }
+            if (_contents.TryGetValue(serial, out var row)) {
+                graphic = row.Graphic;
+                x = row.X;
+                y = row.Y;
+                return true;
+            }
+            if (_equip.TryGetValue(serial, out var worn)) {
+                graphic = worn.Graphic;
+                if (_mobiles.TryGetValue(worn.Parent, out var parent)) {
+                    x = parent.X;
+                    y = parent.Y;
+                    z = (sbyte)parent.Z;
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>ClassicUO Item.Opened. Set when a container, spellbook, map, or bulletin opens.</summary>
+    public static void NoteOpened(uint serial) {
+        if (serial == 0) return;
+        lock (Gate) _opened.Add(serial);
+    }
+
+    /// <summary>ClassicUO Gump.Dispose clears Opened when the item is still present.</summary>
+    public static void ClearOpened(uint serial) {
+        lock (Gate) _opened.Remove(serial);
+    }
+
+    /// <summary>True when NoteOpened stored that serial and ClearOpened has not removed it.</summary>
+    public static bool IsOpened(uint serial) {
+        lock (Gate) return _opened.Contains(serial);
+    }
+
+    /// <summary>ClassicUO PlayerMobile.CloseBank. 0x20, the 0xF7 player subpacket, and a successful walk set this.</summary>
+    public static void RequestCloseBank() {
+        lock (Gate) _closeBank = true;
+    }
+
+    /// <summary>One close-bank request. False when none is waiting.</summary>
+    public static bool TakeCloseBank() {
+        lock (Gate) {
+            if (!_closeBank) return false;
+            _closeBank = false;
+            return true;
+        }
+    }
+
+    /// <summary>ClassicUO ClearContainerAndRemoveItems. Nested children go with the direct rows. A corpse keeps the direct clear only, because contained Layer is not stored.</summary>
+    public static void RemoveContainerItems(uint container) {
+        lock (Gate) {
+            ClearContentsLocked(container, ContainerGraphicLocked(container) != 0x2006);
+            _revision++;
+        }
+    }
+
+    /// <summary>ClassicUO matching 0x1D calls house.Generate, which recopies the foundation hue. One serial per call.</summary>
+    public static bool TakeHouseGenerate(out uint serial) {
+        lock (Gate) {
+            if (_houseGenerate.Count == 0) {
+                serial = 0;
+                return false;
+            }
+            serial = _houseGenerate.Dequeue();
+            return true;
+        }
+    }
+
+    /// <summary>0x1D of a serial that arrived as 0xF3 kind 2. One serial per call. mini is true only for that delete.</summary>
+    public static bool TakeRemovedHouse(out uint serial, out bool mini) {
+        lock (Gate) {
+            if (_removedHouses.Count == 0) {
+                serial = 0;
+                mini = false;
+                return false;
+            }
+            var row = _removedHouses.Dequeue();
+            serial = row.serial;
+            mini = row.mini;
+            return true;
+        }
+    }
+
+    /// <summary>ClassicUO UpdateName. One nonempty world-map name per call.</summary>
+    public static bool TakeMapName(out uint serial, out string name) {
+        lock (Gate) {
+            if (_mapNames.Count == 0) {
+                serial = 0;
+                name = "";
+                return false;
+            }
+            var row = _mapNames.Dequeue();
+            serial = row.serial;
+            name = row.name;
+            return true;
+        }
+    }
+
+    /// <summary>ClassicUO MovePlayer. One 0x97 direction per call.</summary>
+    public static bool TakeServerWalk(out byte direction) {
+        lock (Gate) {
+            if (_serverWalks.Count == 0) {
+                direction = 0;
+                return false;
+            }
+            direction = _serverWalks.Dequeue();
+            return true;
+        }
+    }
+
+    /// <summary>0x25 or 0x3C into an open bulletin board. One pair per call. PacketWindows sends the summary only while that board is open.</summary>
+    public static bool TakeBulletinAdd(out uint board, out uint msg) {
+        lock (Gate) {
+            if (_bulletinAdds.Count == 0) {
+                board = 0;
+                msg = 0;
+                return false;
+            }
+            var row = _bulletinAdds.Dequeue();
+            board = row.board;
+            msg = row.msg;
+            return true;
+        }
+    }
+
+    /// <summary>0x1D of a bulletin item, graphic 0x0EB0. One serial per call.</summary>
+    public static bool TakeRemovedBulletin(out uint serial) {
+        lock (Gate) {
+            if (_removedBulletins.Count == 0) {
+                serial = 0;
+                return false;
+            }
+            serial = _removedBulletins.Dequeue();
+            return true;
+        }
+    }
+
     public static void CopyBuffs(List<UOBuffState> dest) {
         lock (Gate) {
             dest.Clear();
@@ -800,6 +1249,11 @@ public static class UOLoginNet {
 
     public static string NameOf(uint serial) {
         lock (Gate) return _names.TryGetValue(serial, out var name) ? name : "";
+    }
+
+    /// <summary>ClassicUO Mobile.Title from 0x88. Empty when that paperdoll has not arrived.</summary>
+    public static string TitleOf(uint serial) {
+        lock (Gate) return _titles.TryGetValue(serial, out var title) ? title : "";
     }
 
     /// <summary>Layer 0x15 on the player, or 0 when that item has not arrived.</summary>
@@ -931,6 +1385,15 @@ public static class UOLoginNet {
         }
     }
 
+    /// <summary>0x2C. True once when the death screen was requested. GameController stamps GlobalTime.Ticks.</summary>
+    public static bool TakeDeathScreen() {
+        lock (Gate) {
+            var requested = _deathScreen;
+            _deathScreen = false;
+            return requested;
+        }
+    }
+
     /// <summary>0x55 once. LoginScene queues the player double-click from this.</summary>
     public static bool TakeLoginComplete() {
         lock (Gate) {
@@ -994,9 +1457,26 @@ public static class UOLoginNet {
 
     public static bool InWarMode { get { lock (Gate) return _war; } }
     public static bool HasTarget { get { lock (Gate) return _target; } }
+    public static byte TargetKind { get { lock (Gate) return _targetKind; } }
     public static bool HasPrompt { get { lock (Gate) return _prompt; } }
     public static bool Holding { get { lock (Gate) return _hold != 0; } }
     public static uint HeldSerial { get { lock (Gate) return _hold; } }
+    /// <summary>ClassicUO DenyMoveItem disposes SplitMenuGump for ItemHold.Serial, then clears the hold. Netcode queues that serial; World.Update drains it.</summary>
+    public static uint TakeSplitDeny() {
+        lock (Gate) {
+            var serial = _splitDeny;
+            _splitDeny = 0;
+            return serial;
+        }
+    }
+    /// <summary>ClassicUO DisplayClilocString disposes PartyInviteGump for cliloc 1008092 and 1005445. Netcode queues that close; World.Update drains it.</summary>
+    public static bool TakePartyInviteClose() {
+        lock (Gate) {
+            var close = _partyInviteClose;
+            _partyInviteClose = false;
+            return close;
+        }
+    }
     public static byte Notoriety { get { lock (Gate) return _noto; } }
 
     /// <summary>Notoriety stored on that mobile. 0 when the serial is missing.</summary>
@@ -1021,8 +1501,21 @@ public static class UOLoginNet {
     public static byte WeatherTemp { get { lock (Gate) return _wtemp; } }
     public static uint LastAttack { get { lock (Gate) return _lastAttack; } }
 
-    /// <summary>Milliseconds from the last 0x73 send to its reply. 0 until that reply arrives.</summary>
-    public static uint Ping { get { lock (Gate) return _pingMs; } }
+    /// <summary>ClassicUO NetStatistics.Ping. Average of the five echoed 0x73 samples. 0 until a reply arrives.</summary>
+    public static uint Ping {
+        get {
+            lock (Gate) {
+                byte count = 0;
+                uint sum = 0;
+                for (byte i = 0; i < 5; i++) {
+                    if (_pings[i] == 0) continue;
+                    count++;
+                    sum += _pings[i];
+                }
+                return count == 0 ? 0u : sum / count;
+            }
+        }
+    }
 
     /// <summary>True for a few hundred milliseconds after a target reply, so the double-click does not also send 0x06.</summary>
     public static bool TargetedJustNow => unchecked(Environment.TickCount - _targetedAt) < 500;
@@ -1071,6 +1564,18 @@ public static class UOLoginNet {
         }
     }
 
+    /// <summary>0x6C static or multi. The graphic is the tile id. A zero graphic is not sent.</summary>
+    public static void TargetStatic(ushort graphic, int x, int y, int z) {
+        if (graphic == 0) return;
+        lock (Gate) {
+            if (!_target) return;
+            _out.Enqueue(UOGamePackets.TargetStatic(_targetId, _targetType, graphic, x, y, z));
+            _target = false;
+            _targetedAt = Environment.TickCount;
+            _revision++;
+        }
+    }
+
     /// <summary>0x9A or 0xC2. Cancel sends an empty body. This does not go through Say.</summary>
     public static void ReplyPrompt(string text, bool cancel) {
         lock (Gate) {
@@ -1084,28 +1589,38 @@ public static class UOLoginNet {
         }
     }
 
-    /// <summary>0x07. A negative amount is the container amount, or 1. A positive amount is that count, capped by the row when it exists. A second lift is ignored.</summary>
+    /// <summary>0x07. A negative amount is the container amount, or the ground Count, or 1. A positive amount is that count, capped by the row when it exists. A second lift is ignored.</summary>
     public static void Lift(uint serial, int amount = -1) {
         if (!_gameReady || serial == 0) return;
         lock (Gate) {
-            if (_hold != 0 || _target) return;
+            if (_hold != 0) return;
             ushort count = 1;
+            UOItemState item = default;
             var have = _contents.TryGetValue(serial, out var row);
+            var ground = !have && _items.TryGetValue(serial, out item);
             if (have && row.Amount > 0) count = row.Amount;
+            else if (ground && item.Count > 0) count = item.Count;
             if (amount > 0) {
                 var want = amount > ushort.MaxValue ? ushort.MaxValue : (ushort)amount;
                 if (have && want > row.Amount) want = row.Amount;
+                else if (ground && want > item.Count) want = item.Count;
                 count = want;
             }
             _hold = serial;
             _out.Enqueue(UOGamePackets.Pickup(serial, count));
+            // ClassicUO World.Update calls UpdateAbilities when the lifted layer is OneHanded or TwoHanded.
+            if (_equip.TryGetValue(serial, out var lifted) && lifted.Parent == _player && (lifted.Layer == 0x01 || lifted.Layer == 0x02))
+                _refreshAbilities = true;
             _revision++;
         }
     }
 
-    /// <summary>The contained row's amount, or 0 when that serial is not in the contents.</summary>
+    /// <summary>The contained amount, or the ground Count, or 0 when that serial is in neither map.</summary>
     public static ushort AmountOf(uint serial) {
-        lock (Gate) return _contents.TryGetValue(serial, out var row) ? row.Amount : (ushort)0;
+        lock (Gate) {
+            if (_contents.TryGetValue(serial, out var row)) return row.Amount;
+            return _items.TryGetValue(serial, out var item) ? item.Count : (ushort)0;
+        }
     }
 
     /// <summary>0x08. Container 0xFFFFFFFF is the ground. The hold clears when the packet is queued.</summary>
@@ -1115,6 +1630,17 @@ public static class UOLoginNet {
             var serial = _hold;
             _hold = 0;
             _out.Enqueue(UOGamePackets.Drop(serial, (ushort)x, (ushort)y, (sbyte)z, container));
+            _revision++;
+        }
+    }
+
+    /// <summary>ClassicUO GameActions.Equip. 0x13, then the hold clears. IsFixedPosition is not stored, so that check is skipped.</summary>
+    public static void EquipHeld(byte layer, uint container) {
+        lock (Gate) {
+            if (_hold == 0) return;
+            var serial = _hold;
+            _hold = 0;
+            _out.Enqueue(OutgoingPackets.Send_EquipRequest(serial, layer, container));
             _revision++;
         }
     }
@@ -1148,11 +1674,13 @@ public static class UOLoginNet {
     public static void RequestMobileStatus(uint serial, bool force = false) {
         if (!_inWorld) return;
         lock (Gate) {
-            if (force && _hitsRequest.TryGetValue(serial, out var pending) && pending >= 1)
-                CloseStatus(serial);
-            if (!_hitsRequest.TryGetValue(serial, out var state) || state < 2) {
-                MarkHitsPending(serial);
-                force = true;
+            if (HasEntity(serial)) {
+                if (force && _hitsRequest.TryGetValue(serial, out var pending) && pending >= 1)
+                    CloseStatus(serial);
+                if (!_hitsRequest.TryGetValue(serial, out var state) || state < 2) {
+                    MarkHitsPending(serial);
+                    force = true;
+                }
             }
             if (force && serial > 0 && serial < 0x80000000)
                 Send(OutgoingPackets.Send_StatusRequest(serial));
@@ -1311,6 +1839,19 @@ public static class UOLoginNet {
         }
     }
 
+    /// <summary>ClassicUO PlayerMobile.UpdateAbilities. The next call returns true once.</summary>
+    public static bool TakeAbilityRefresh() {
+        lock (Gate) {
+            if (!_refreshAbilities) return false;
+            _refreshAbilities = false;
+            return true;
+        }
+    }
+
+    static void NoteAbilityRefresh() {
+        lock (Gate) _refreshAbilities = true;
+    }
+
     /// <summary>0xBF 0x0019 version 2. 0 is up, 1 is down, and 2 is locked.</summary>
     public static void StatLocks(out byte str, out byte dex, out byte intel) {
         lock (Gate) {
@@ -1420,6 +1961,7 @@ public static class UOLoginNet {
         var accLen = 0;
         while (id == Volatile.Read(ref _runId)) {
             WriteSelect(stream, crypt);
+            WriteDelete(stream, crypt, client);
             WritePlay(stream, crypt, client);
             WriteCreate(stream, crypt, client);
             WriteWalk(stream, crypt);
@@ -1427,12 +1969,13 @@ public static class UOLoginNet {
             WriteSay(stream, crypt);
             WriteAck(stream, crypt);
             WriteOut(stream, crypt);
+            WriteMegaCliloc(stream, crypt);
             WritePing(stream, crypt);
             int n;
             try { n = stream.Read(tmp, 0, tmp.Length); }
             catch (Exception ex) when (TimedOut(ex)) { continue; }
             if (n <= 0) {
-                if (!_sawCharacters && !_inWorld) Fail("disconnected", id);
+                Fail("disconnected", id);
                 return;
             }
             if (_gameStream) {
@@ -1556,7 +2099,63 @@ public static class UOLoginNet {
         var names = new string[count];
         for (var i = 0; i < count; i++)
             names[i] = ReadAscii(p, o + 4 + i * 60, AsciiField);
+        // ClassicUO ReceiveCharacterList: ParseCharacterList, ParseCities, then SetFlags of the trailing uint32. 0x86 does not set flags.
+        ParseCities(p, o, len, count);
+        NoteCharacterFlags(p, o, len, count);
         return names;
+    }
+
+    static void ParseCities(byte[] p, int o, int len, int count) {
+        var pos = o + 4 + count * 60;
+        var end = o + len;
+        UOCityState[] rows = [];
+        if (pos < end) {
+            var cities = p[pos++];
+            var isNew = _clientVersion >= ClientVersion.CV_70130;
+            var stride = isNew ? 89 : 63;
+            if (pos + cities * stride <= end) {
+                rows = new UOCityState[cities];
+                ushort[] townX = [105, 245, 165, 395, 200, 335, 160, 100, 270, 0xFFFF];
+                ushort[] townY = [130, 90, 200, 160, 305, 250, 395, 250, 130, 0xFFFF];
+                for (var i = 0; i < cities; i++) {
+                    if (isNew) {
+                        byte cityIndex = p[pos];
+                        string cityName = ReadAscii(p, pos + 1, 32);
+                        string cityBuilding = ReadAscii(p, pos + 33, 32);
+                        ushort cityX = (ushort)ReadU32(p, pos + 65);
+                        ushort cityY = (ushort)ReadU32(p, pos + 69);
+                        sbyte cityZ = (sbyte)ReadU32(p, pos + 73);
+                        uint cityMapIndex = ReadU32(p, pos + 77);
+                        uint cityDescription = ReadU32(p, pos + 81);
+                        rows[i] = new UOCityState(cityIndex, cityName, cityBuilding, Binary_StringTable.GetString((int)cityDescription), cityX, cityY, cityZ, cityMapIndex, isNew);
+                    }
+                    else {
+                        byte cityIndex = p[pos];
+                        string cityName = ReadAscii(p, pos + 1, 31);
+                        string cityBuilding = ReadAscii(p, pos + 32, 31);
+                        var spot = i % townX.Length;
+                        rows[i] = new UOCityState(cityIndex, cityName, cityBuilding, "", townX[spot], townY[spot], 0, 0, isNew);
+                    }
+                    pos += stride;
+                }
+            }
+        }
+        lock (Gate) _cities = rows;
+    }
+
+    static void NoteCharacterFlags(byte[] p, int o, int len, int count) {
+        var pos = o + 4 + count * 60;
+        var end = o + len;
+        if (pos >= end) return;
+        var cities = p[pos++];
+        var stride = _clientVersion >= ClientVersion.CV_70130 ? 89 : 63;
+        if (pos + cities * stride + 4 > end) return;
+        pos += cities * stride;
+        var flags = ReadU32(p, pos);
+        lock (Gate) {
+            _clientFlags = flags;
+            _clientFlagsSet = true;
+        }
     }
 
     static string RejectReason(byte reason) => reason switch {
@@ -1593,6 +2192,8 @@ public static class UOLoginNet {
             _inWorld = false;
             _gameReady = false;
             _disconnectRequested = false;
+            // ClassicUO GameScene.Unload clears ItemHold.
+            _hold = 0;
         }
         try { client?.Close(); } catch { }
         Post(UOLoginPhase.LoggedOut);
@@ -1611,6 +2212,8 @@ public static class UOLoginNet {
     static void Fail(string message, int id) {
         if (id != Volatile.Read(ref _runId)) return;
         LastError = message;
+        // ClassicUO GameScene.Unload clears ItemHold. Failed leaves the world step, so the hold cannot stay.
+        lock (Gate) _hold = 0;
         Post(UOLoginPhase.Failed, message: message);
     }
 
@@ -1645,6 +2248,21 @@ public static class UOLoginNet {
         return [(byte)(seed >> 24), (byte)(seed >> 16), (byte)(seed >> 8), (byte)seed];
     }
 
+    static void WriteDelete(NetworkStream stream, UOLoginCrypt crypt, TcpClient client) {
+        // ClassicUO LoginScene.DeleteCharacter sends 0x83 on the game socket while the step is CharacterSelection.
+        if (!_gameStream || _inWorld) return;
+        int index;
+        lock (Gate) {
+            if (_deleteIndex is not int i) return;
+            index = i;
+            _deleteIndex = null;
+        }
+        var pkt = OutgoingPackets.Send_DeleteCharacter((byte)index, ClientIp(client));
+        crypt.EncryptGame(pkt);
+        stream.Write(pkt, 0, pkt.Length);
+        stream.Flush();
+    }
+
     static bool WritePlay(NetworkStream stream, UOLoginCrypt crypt, TcpClient client) {
         int index;
         string name;
@@ -1661,7 +2279,7 @@ public static class UOLoginNet {
         stream.Flush();
         _inWorld = true;
         _gameReady = true;
-        _nextPing = Environment.TickCount + 1000;
+        _nextPing = Environment.TickCount == 0 ? -1 : Environment.TickCount;
         return true;
     }
 
@@ -1706,14 +2324,19 @@ public static class UOLoginNet {
         _nextWalk = unchecked(now + delay);
         _stepRun = !turn && (dir & 0x80) != 0;
         _stepUntil = turn ? now : _nextWalk;
-        if (_sentCount < _sent.Length) _sent[_sentCount++] = seq;
-        _unaccepted++;
         if (turn) Face(facing);
         else Predict(dir);
+        if (_sentCount < _sent.Length) {
+            _sent[_sentCount] = seq;
+            _sentX[_sentCount] = _px;
+            _sentY[_sentCount] = _py;
+            _sentCount++;
+        }
+        _unaccepted++;
     }
 
     /// <summary>0x22. A known sequence leaves the outstanding list. An unknown one queues one 3-byte 0x22 and stops walking until 0x20 or 0x21.</summary>
-    static void ConfirmWalk(byte sequence) {
+    static bool ConfirmWalk(byte sequence) {
         var found = -1;
         for (var i = 0; i < _sentCount; i++) {
             if (_sent[i] != sequence) continue;
@@ -1729,11 +2352,19 @@ public static class UOLoginNet {
             _walkFailed = true;
             _sentCount = 0;
             _unaccepted = 0;
-            return;
+            return false;
         }
-        for (var i = found + 1; i < _sentCount; i++) _sent[i - 1] = _sent[i];
+        // ClassicUO WalkerManager.ConfirmWalk writes RangeSize from the matched step.
+        _rangeX = _sentX[found];
+        _rangeY = _sentY[found];
+        for (var i = found + 1; i < _sentCount; i++) {
+            _sent[i - 1] = _sent[i];
+            _sentX[i - 1] = _sentX[i];
+            _sentY[i - 1] = _sentY[i];
+        }
         _sentCount--;
         if (_unaccepted > 0) _unaccepted--;
+        return true;
     }
 
     static void ResetWalker() {
@@ -1791,11 +2422,12 @@ public static class UOLoginNet {
     static void WriteSay(NetworkStream stream, UOLoginCrypt crypt) {
         if (!_inWorld) return;
         string text;
+        ushort hue;
         lock (Gate) {
             if (_says.Count == 0) return;
-            text = _says.Dequeue();
+            (text, hue) = _says.Dequeue();
         }
-        var pkt = UOGamePackets.UnicodeSay(text);
+        var pkt = UOGamePackets.UnicodeSay(text, hue);
         crypt.EncryptGame(pkt);
         stream.Write(pkt, 0, pkt.Length);
         stream.Flush();
@@ -1809,9 +2441,9 @@ public static class UOLoginNet {
             var version = _clientVersion;
             if (version >= ClientVersion.CV_200) {
                 _out.Enqueue(UOGamePackets.WindowSize(800, 600));
-                _out.Enqueue(UOGamePackets.Language("ENU"));
+                _out.Enqueue(UOGamePackets.Language(_language));
             }
-            if (_versionText.Length > 0) _out.Enqueue(UOGamePackets.VersionPacket(_versionText));
+            _out.Enqueue(UOGamePackets.VersionPacket(_versionText));
             _out.Enqueue(UOGamePackets.Click(serial));
             MarkHitsPending(serial);
             _out.Enqueue(UOGamePackets.StatusRequest(serial));
@@ -1836,39 +2468,75 @@ public static class UOLoginNet {
         stream.Flush();
     }
 
+    /// <summary>ClassicUO LoginScene.Update SendPing. One 0x73. The login scene owns the 60s character-list clock.</summary>
+    public static void SendPing() {
+        if (!_gameStream) return;
+        lock (Gate) {
+            _pingSent = Environment.TickCount;
+            _out.Enqueue(UOGamePackets.Ping(_pingIdx));
+            _pingIdx = (byte)((_pingIdx + 1) % 5);
+        }
+    }
+
     static void WritePing(NetworkStream stream, UOLoginCrypt crypt) {
-        if (!_inWorld || _nextPing == 0) return;
+        var interval = 1000;
+        // ClassicUO LoginScene.Update pings before the world. GameScene pings every second in the world.
+        if (!_inWorld) return;
+        if (_nextPing == 0) return;
         var now = Environment.TickCount;
         if (unchecked(now - _nextPing) < 0) return;
-        _nextPing = unchecked(now + 1000);
+        _nextPing = unchecked(now + interval);
         lock (Gate) _pingSent = now;
-        var pkt = UOGamePackets.Ping(_pingIdx++);
-        var mega = TakeMegaCliloc();
+        var pkt = UOGamePackets.Ping(_pingIdx);
+        _pingIdx = (byte)((_pingIdx + 1) % 5);
         crypt.EncryptGame(pkt);
         stream.Write(pkt, 0, pkt.Length);
+        stream.Flush();
+    }
+
+    /// <summary>ClassicUO GameScene.Update calls SendMegaClilocRequests every frame. From CV_5090 up to 15 serials go out on 0xD6. Older clients send one 0xBF 0x0010 per serial.</summary>
+    static void WriteMegaCliloc(NetworkStream stream, UOLoginCrypt crypt) {
+        if (!_inWorld) return;
+        byte[] mega = null;
+        List<byte[]> old = null;
+        lock (Gate) {
+            if (!TooltipsOn() || _cliloc.Count == 0) return;
+            if (_clientVersion >= ClientVersion.CV_5090) mega = UOGamePackets.MegaClilocRequest(_cliloc);
+            else {
+                old = new List<byte[]>(_cliloc.Count);
+                for (var i = 0; i < _cliloc.Count; i++) old.Add(OutgoingPackets.Send_MegaClilocRequest_Old(_cliloc[i]));
+                _cliloc.Clear();
+            }
+        }
         if (mega != null) {
             crypt.EncryptGame(mega);
             stream.Write(mega, 0, mega.Length);
+            stream.Flush();
+            return;
+        }
+        if (old == null) return;
+        for (var i = 0; i < old.Count; i++) {
+            var pkt = old[i];
+            crypt.EncryptGame(pkt);
+            stream.Write(pkt, 0, pkt.Length);
         }
         stream.Flush();
     }
 
     static void SetSkills(List<UOSkillState> rows, bool single) {
-        string note = null;
         lock (Gate) {
             foreach (var row in rows) {
                 if (row.Name != null) {
                     _skillNames[row.Id] = row.Name;
+                    _skillClickable[row.Id] = row.Clickable;
                     continue;
                 }
                 var changed = single && _skills.TryGetValue(row.Id, out var prev) && prev.Value != row.Value;
                 _skills[row.Id] = row;
                 if (!changed) continue;
                 var name = _skillNames.TryGetValue(row.Id, out var known) && known.Length > 0 ? known : "skill " + row.Id;
-                note = $"{name} {row.Value / 10}.{row.Value % 10}";
+                _skillChanges.Enqueue((name, prev.Value, row.Value));
             }
-            if (note != null)
-                NoteSpeech(new UOSpeechState(0, "", note, 0x03B2), false);
             _revision++;
         }
     }
@@ -1885,11 +2553,18 @@ public static class UOLoginNet {
     static void SetSeason(byte season, byte music) {
         if (season > 4) season = 0;
         lock (Gate) {
+            // ClassicUO Season returns when the player is dead and the packet season is desolation.
+            if (season == 4 && PlayerDeadLocked()) return;
             _season = season;
             _music = music;
             _seasonEvents.Enqueue((season, music));
             _revision++;
         }
+    }
+
+    static bool PlayerDeadLocked() {
+        if (_pbody == 0x0192 || _pbody == 0x0193 || (_pbody >= 0x025F && _pbody <= 0x0260) || _pbody == 0x2B6 || _pbody == 0x02B7) return true;
+        return _dead.Contains(_player);
     }
 
     static void WriteAck(NetworkStream stream, UOLoginCrypt crypt) {
@@ -1977,58 +2652,90 @@ public static class UOLoginNet {
                 return HandleResult.Continue;
             case 0x55:
                 PostWorld();
+                // ClassicUO LoginComplete: RequestMobileStatus, OpenChat, SkillsRequest. DoubleClickDelayed stays on TakeLoginComplete.
+                if (_player != 0) RequestMobileStatus(_player);
                 lock (Gate) {
                     if (!_chatSent && _player != 0) {
                         _chatSent = true;
                         _loginComplete = true;
                         _out.Enqueue(OutgoingPackets.Send_OpenChat(""));
                     }
+                    if (_player != 0) _out.Enqueue(UOGamePackets.SkillsRequest(_player));
                 }
                 QueueEnter(_player);
                 return HandleResult.Continue;
             case 0x20:
-                if (UOGamePackets.UpdatePlayer(p, o, len, out serial, out body, out x, out y, out z, out dir, out var playerHue, out var playerFlags)) {
+                if (_player == 0) return HandleResult.Continue;
+                if (UOGamePackets.UpdatePlayer(p, o, len, out serial, out body, out x, out y, out z, out dir, out var playerHue, out var playerFlags) && serial == _player) {
                     ResetWalker();
                     SetPlayer(serial, body, x, y, z, dir, post: true, flags: playerFlags, hue: playerHue);
+                    lock (Gate) { _weather = _wcount = _wtemp = 0; _weatherEvents.Enqueue((true, 0, 0, 0)); _closeBank = true; }
+                    NoteAbilityRefresh();
                 }
                 return HandleResult.Continue;
             case 0x21:
+                if (_player == 0) return HandleResult.Continue;
                 if (UOGamePackets.MoveReject(p, o, out x, out y, out dir, out z)) {
                     ResetWalker();
+                    WalkDenyHook?.Invoke(p[o + 1], x, y, (sbyte)z);
                     SetPlayer(_player, _pbody, x, y, z, dir, post: false);
+                    lock (Gate) { _weather = _wcount = _wtemp = 0; _weatherEvents.Enqueue((true, 0, 0, 0)); }
                 }
                 return HandleResult.Continue;
             case 0x22:
+                if (_player == 0) return HandleResult.Continue;
                 if (len >= 3) {
+                    var seq = p[o + 1];
                     var noto = (byte)(p[o + 2] & ~0x40);
                     if (noto == 0 || noto >= 8) noto = 1;
+                    var confirmed = false;
                     lock (Gate) {
                         _noto = noto;
                         _revision++;
-                        ConfirmWalk(p[o + 1]);
+                        confirmed = ConfirmWalk(seq);
                         if (_player != 0 && _mobiles.TryGetValue(_player, out var mob))
                             _mobiles[_player] = new UOMobileState(mob.Serial, mob.Body, mob.X, mob.Y, mob.Z, mob.Direction, noto, mob.Flags, mob.Hue);
                     }
+                    if (confirmed)
+                        WalkConfirmHook?.Invoke(seq);
                 }
                 return HandleResult.Continue;
             case 0xD2:
             case 0x77:
-                if (UOGamePackets.Moving(p, o, len, out serial, out body, out x, out y, out z, out dir, out var moveHue, out var moveFlags, out var moveNoto))
-                    SetMobile(serial, body, x, y, z, dir, notoriety: moveNoto, flags: moveFlags, hue: moveHue);
+                if (_player == 0) return HandleResult.Continue;
+                if (UOGamePackets.Moving(p, o, len, out serial, out body, out x, out y, out z, out dir, out var moveHue, out var moveFlags, out var moveNoto)) {
+                    var known = false;
+                    lock (Gate) known = _mobiles.ContainsKey(serial);
+                    if (known) SetMobile(serial, body, x, y, z, dir, notoriety: moveNoto, flags: moveFlags, hue: moveHue);
+                }
                 return HandleResult.Continue;
             case 0x78: {
+                if (_player == 0) return HandleResult.Continue;
                 var equip = new List<UOEquipState>();
-                if (UOGamePackets.Incoming(p, o, len, out serial, out body, out x, out y, out z, out dir, equip, out var mobNoto, out var mobFlags, out var incHue))
+                if (UOGamePackets.Incoming(p, o, len, out serial, out body, out x, out y, out z, out dir, equip, out var mobNoto, out var mobFlags, out var incHue)) {
                     SetMobile(serial, body, x, y, z, dir, equip, mobNoto, mobFlags, incHue);
+                    if (serial == _player) NoteAbilityRefresh();
+                }
                 return HandleResult.Continue;
             }
             case 0x2E:
-                if (UOGamePackets.WornItem(p, o, len, out var worn))
+                if (!_inWorld) return HandleResult.Continue;
+                if (UOGamePackets.WornItem(p, o, len, out var worn)) {
                     SetEquip(worn);
+                    if (worn.Parent == _player && (worn.Layer == 0x01 || worn.Layer == 0x02)) NoteAbilityRefresh();
+                }
                 return HandleResult.Continue;
             case 0x11:
-                if (UOGamePackets.Status(p, o, len, out var status))
+                if (_player == 0) return HandleResult.Continue;
+                if (UOGamePackets.Status(p, o, len, out var status)) {
+                    // ClassicUO CharacterStatus returns when world.Get is null.
+                    if (!HasEntity(status.Serial)) return HandleResult.Continue;
                     SetStatus(status);
+                    if (status.Serial == _player && UOGamePackets.StatusRace(p, o, len, out var race))
+                        SetPlayerRace(race);
+                    if (status.Serial == _player && UOGamePackets.StatusPlayer(p, o, len, _clientVersion, out var playerStats))
+                        SetPlayerStats(playerStats);
+                }
                 return HandleResult.Continue;
             case 0xA1:
                 if (UOGamePackets.Vital(p, o, len, out serial, out var cur, out var max))
@@ -2043,61 +2750,156 @@ public static class UOLoginNet {
                     SetVital(serial, 2, cur, max);
                 return HandleResult.Continue;
             case 0x1C:
-                if (UOGamePackets.AsciiSpeech(p, o, len, out var line, out var probe))
+                if (UOGamePackets.AsciiSpeech(p, o, len, out var line, out var probe)) {
+                    FillSpeechName(line, false);
                     NoteSpeech(line, probe);
+                }
                 return HandleResult.Continue;
             case 0xAE:
-                if (UOGamePackets.UnicodeSpeech(p, o, len, out line, out probe))
+                if (!_inWorld) return HandleResult.Continue;
+                if (UOGamePackets.UnicodeSpeech(p, o, len, out line, out probe)) {
+                    FillSpeechName(line, false);
                     NoteSpeech(line, probe);
+                }
                 return HandleResult.Continue;
             case 0x88:
                 if (UOGamePackets.OpenPaperdoll(p, o, len, out serial, out var title, out var flags))
-                    lock (Gate) _paperdolls.Enqueue((serial, title, flags));
+                    lock (Gate) {
+                        // ClassicUO OpenPaperdoll returns when World.Mobiles.Get is null, then mobile.Title = text.
+                        if (_mobiles.ContainsKey(serial)) {
+                            _titles[serial] = title ?? "";
+                            _paperdolls.Enqueue((serial, title, flags));
+                        }
+                    }
                 return HandleResult.Continue;
             case 0x24:
+                if (_player == 0) return HandleResult.Continue;
                 if (UOGamePackets.OpenContainer(p, o, len, out serial, out var gump)) {
                     lock (Gate) {
-                        if (gump == 0xFFFF) _spellbooks.Enqueue(serial);
-                        else if (gump == 0x0030) _vendors.Enqueue(serial);
-                        else _containers.Enqueue((serial, gump));
+                        // ClassicUO OpenContainer returns when the spellbook item, the vendor mobile, or the container item is missing.
+                        if (gump == 0x0030) {
+                            if (_mobiles.ContainsKey(serial)) _vendors.Enqueue(serial);
+                        }
+                        else {
+                            ushort openGraphic = 0;
+                            var found = false;
+                            if (_items.TryGetValue(serial, out var openItem)) { openGraphic = openItem.Graphic; found = true; }
+                            else if (_contents.TryGetValue(serial, out var openRow)) { openGraphic = openRow.Graphic; found = true; }
+                            else if (_equip.TryGetValue(serial, out var openWorn)) { openGraphic = openWorn.Graphic; found = true; }
+                            if (found) {
+                                if (gump == 0xFFFF) _spellbooks.Enqueue(serial);
+                                else _containers.Enqueue((serial, gump));
+                                // ClassicUO OpenContainer sets Opened when the item exists, then clears a non-corpse, non-spellbook container.
+                                _opened.Add(serial);
+                                if (gump != 0xFFFF && openGraphic != 0x2006) {
+                                    ClearContentsLocked(serial, true);
+                                    _revision++;
+                                }
+                            }
+                        }
                     }
                 }
                 return HandleResult.Continue;
             case 0x25:
-                if (UOGamePackets.ContainedItem(p, o, len, out var one))
+                if (!_inWorld) return HandleResult.Continue;
+                // ClassicUO AddItemToContainer returns when world.Get(container) is null.
+                if (UOGamePackets.ContainedItem(p, o, len, out var one) && HasEntity(one.Container)) {
                     SetContained(one, clear: false);
+                    NoteBulletinAdd(one.Container, one.Serial);
+                }
                 return HandleResult.Continue;
             case 0x3C: {
+                if (!_inWorld) return HandleResult.Continue;
                 var rows = new List<UOContainedState>();
-                if (UOGamePackets.ContainedItems(p, o, len, rows) && rows.Count > 0)
+                // ClassicUO clears and adds only while that container exists. An empty count stores nothing.
+                if (UOGamePackets.ContainedItems(p, o, len, rows) && rows.Count > 0 && HasEntity(rows[0].Container)) {
                     SetContained(rows);
+                    for (var i = 0; i < rows.Count; i++)
+                        if (HasEntity(rows[i].Container)) NoteBulletinAdd(rows[i].Container, rows[i].Serial);
+                }
                 return HandleResult.Continue;
             }
             case 0x1A:
-                if (UOGamePackets.WorldItem(p, o, len, out var iserial, out var graphic, out x, out y, out z, out var count, out var itemDir, out var itemHue))
-                    SetItem(iserial, graphic, x, y, z, count, itemDir, itemHue);
+                if (_player == 0) return HandleResult.Continue;
+                if (UOGamePackets.WorldItem(p, o, len, out var iserial, out var graphic, out var graphicInc, out x, out y, out z, out var count, out var itemDir, out var itemHue, out var itemFlags)) {
+                    // ClassicUO UpdateItem sets type 2 when graphic >= 0x4000, before the increment is added.
+                    var multi = graphic >= 0x4000;
+                    // ClassicUO UpdateGameObject treats a mobile serial as a mobile when type != 3.
+                    if (IsMobile(iserial)) {
+                        graphic = (ushort)(graphic + graphicInc);
+                        SetMobile(iserial, graphic, x, y, z, itemDir, flags: itemFlags, hue: itemHue);
+                    }
+                    else {
+                        // ClassicUO adds the increment unless the graphic is 0x2006. Multi graphic mask stays out.
+                        if (graphic != 0x2006) graphic = (ushort)(graphic + graphicInc);
+                        if (multi) SetItem(iserial, graphic, x, y, z, count, itemDir, itemHue, itemFlags, 2);
+                        else SetItem(iserial, graphic, x, y, z, count, itemDir, itemHue, itemFlags);
+                    }
+                }
                 return HandleResult.Continue;
             case 0x1D:
-                if (UOGamePackets.DeleteObject(p, o, len, out var gone) && gone != _player)
-                    RemoveActor(gone);
+                if (_player == 0) return HandleResult.Continue;
+                if (UOGamePackets.DeleteObject(p, o, len, out var gone) && gone != _player) {
+                    var exists = false;
+                    lock (Gate) {
+                        exists = _mobiles.ContainsKey(gone) || _items.ContainsKey(gone) || _contents.ContainsKey(gone) || _equip.ContainsKey(gone);
+                        if (exists) {
+                            ushort goneGraphic = 0;
+                            uint goneCont = 0;
+                            var contained = false;
+                            if (_contents.TryGetValue(gone, out var goneRow)) { goneGraphic = goneRow.Graphic; goneCont = goneRow.Container; contained = true; }
+                            else if (_equip.TryGetValue(gone, out var goneWorn)) {
+                                goneGraphic = goneWorn.Graphic;
+                                goneCont = goneWorn.Parent;
+                                contained = true;
+                            }
+                            if (contained && goneGraphic == 0x0EB0 && goneCont > 0 && goneCont < 0x80000000) _removedBulletins.Enqueue(gone);
+                        }
+                    }
+                    if (exists && (CorpseObjectExists == null || !CorpseObjectExists(gone))) {
+                        var weapon = false;
+                        lock (Gate) {
+                            if (_equip.TryGetValue(gone, out var wornGone) && wornGone.Parent == _player && (wornGone.Layer == 0x01 || wornGone.Layer == 0x02))
+                                weapon = true;
+                        }
+                        RemoveActor(gone);
+                        if (weapon) NoteAbilityRefresh();
+                    }
+                }
                 return HandleResult.Continue;
             case 0xF3:
+                if (_player == 0) return HandleResult.Continue;
                 if (UOGamePackets.WorldObject(p, o, len, out var kind, out iserial, out graphic, out x, out y, out z, out dir, out var objHue, out var objFlags, out var amount)) {
-                    if (kind == 1) SetMobile(iserial, graphic, x, y, z, dir, flags: objFlags, hue: objHue);
-                    else if (iserial != _player) SetItem(iserial, graphic, x, y, z, amount, dir, objHue);
+                    // ClassicUO UpdateItemSA skips the player unless the packet is a 0xF7 subpacket.
+                    // ClassicUO UpdateGameObject treats a mobile serial as a mobile when type != 3.
+                    if (IsMobile(iserial) && kind != 3) {
+                        if (iserial != _player) SetMobile(iserial, graphic, x, y, z, dir, flags: objFlags, hue: objHue);
+                    }
+                    else if (iserial != _player) SetItem(iserial, graphic, x, y, z, amount, dir, objHue, objFlags, kind);
                 }
                 return HandleResult.Continue;
             case 0x3A: {
+                if (!_inWorld) return HandleResult.Continue;
                 var rows = new List<UOSkillState>();
-                if (UOGamePackets.Skills(p, o, len, rows, out var single))
+                if (UOGamePackets.Skills(p, o, len, rows, out var single)) {
                     SetSkills(rows, single);
+                    var skillType = o + 3 < p.Length ? p[o + 3] : (byte)0;
+                    lock (Gate) {
+                        if (!single && skillType != 0xFE && (skillType == 1 || skillType == 3 || _skillsRequested)) {
+                            _skillsRequested = false;
+                            _openSkills = true;
+                        }
+                    }
+                }
                 return HandleResult.Continue;
             }
             case 0x4E:
+                if (!_inWorld) return HandleResult.Continue;
                 if (UOGamePackets.PersonalLight(p, o, len, out var who, out var personal) && who == _player)
                     SetLight(true, personal);
                 return HandleResult.Continue;
             case 0x4F:
+                if (!_inWorld) return HandleResult.Continue;
                 if (UOGamePackets.OverallLight(p, o, len, out var overall))
                     SetLight(false, overall);
                 return HandleResult.Continue;
@@ -2106,23 +2908,31 @@ public static class UOLoginNet {
                     lock (Gate) { _features = feat; _revision++; }
                 return HandleResult.Continue;
             case 0xBC:
+                if (_player == 0) return HandleResult.Continue;
                 if (UOGamePackets.Season(p, o, len, out var season, out var music))
                     SetSeason(season, music);
                 return HandleResult.Continue;
             case 0xBD:
-                lock (Gate) {
-                    if (_versionText.Length > 0) _out.Enqueue(UOGamePackets.VersionPacket(_versionText));
-                }
+                lock (Gate) _out.Enqueue(UOGamePackets.VersionPacket(_versionText));
                 return HandleResult.Continue;
             case 0xC1:
             case 0xCC:
-                if (UOGamePackets.ClilocSpeech(p, o, len, out line))
-                    NoteSpeech(line, false);
+                if (_player == 0) return HandleResult.Continue;
+                if (UOGamePackets.ClilocSpeech(p, o, len, out line)) {
+                    // ClassicUO DisplayClilocString closes the party invite on these two clilocs before the text is shown.
+                    if (len >= 18) {
+                        var cliloc = ReadU32(p, o + 14);
+                        if (cliloc == 1008092 || cliloc == 1005445) lock (Gate) _partyInviteClose = true;
+                    }
+                    FillSpeechName(line, true);
+                    if (!DropClilocLabel(line)) NoteSpeech(line, false);
+                }
                 return HandleResult.Continue;
             case 0xC8:
                 if (len > 1) lock (Gate) { _viewRange = p[o + 1]; _revision++; }
                 return HandleResult.Continue;
             case 0xB0: {
+                if (_player == 0) return HandleResult.Continue;
                 if (UOGamePackets.PlainGump(p, o, len, out var open))
                     lock (Gate) _gumps.Enqueue(new UOGumpEvent(open));
                 return HandleResult.Continue;
@@ -2149,8 +2959,13 @@ public static class UOLoginNet {
                 NoteExtended(p, o, len);
                 return HandleResult.Continue;
             case 0x73:
-                lock (Gate) {
-                    if (_pingSent != 0) _pingMs = unchecked((uint)(Environment.TickCount - _pingSent));
+                // ClassicUO PingReceived stores the echoed index, then Ping averages the five samples.
+                if (len >= 2) {
+                    var idx = p[o + 1];
+                    lock (Gate) {
+                        _pingMs = unchecked((uint)(Environment.TickCount - _pingSent));
+                        _pings[idx % 5] = _pingMs;
+                    }
                 }
                 return HandleResult.Continue;
             case 0x6C:
@@ -2164,54 +2979,69 @@ public static class UOLoginNet {
                     }
                 return HandleResult.Continue;
             case 0x7C:
+                if (!_inWorld) return HandleResult.Continue;
                 if (UOGamePackets.Menu(p, o, len, out var menu))
                     lock (Gate) _menus.Enqueue(menu);
                 return HandleResult.Continue;
             case 0x72:
+                if (!_inWorld) return HandleResult.Continue;
                 if (len >= 2) lock (Gate) { _war = p[o + 1] != 0; _revision++; }
                 return HandleResult.Continue;
             case 0x9A:
+                if (!_inWorld) return HandleResult.Continue;
                 if (UOGamePackets.Prompt(p, o, len, out var pid))
                     lock (Gate) { _prompt = true; _promptUnicode = false; _promptId = pid; _revision++; }
                 return HandleResult.Continue;
             case 0xC2:
+                if (!_inWorld) return HandleResult.Continue;
                 if (UOGamePackets.Prompt(p, o, len, out pid))
                     lock (Gate) { _prompt = true; _promptUnicode = true; _promptId = pid; _revision++; }
                 return HandleResult.Continue;
             case 0xAB:
+                if (!_inWorld) return HandleResult.Continue;
                 if (UOGamePackets.TextEntry(p, o, len, out var entry))
                     lock (Gate) _entries.Enqueue(entry);
                 return HandleResult.Continue;
             case 0x07:
                 return HandleResult.Continue;
-            case 0x27:
+            case 0x27: {
+                if (!_inWorld) return HandleResult.Continue;
+                uint splitSerial;
+                lock (Gate) splitSerial = _hold;
                 ClearHold();
                 if (len >= 2 && p[o + 1] < DenyText.Length) Note(DenyText[p[o + 1]]);
+                if (splitSerial != 0) lock (Gate) _splitDeny = splitSerial;
                 return HandleResult.Continue;
+            }
             case 0x28:
             case 0x29:
+                if (!_inWorld) return HandleResult.Continue;
                 ClearHold();
                 return HandleResult.Continue;
             case 0x05:
                 return HandleResult.Continue;
             case 0xAA:
-                if (UOGamePackets.Attacked(p, o, len, out var attacked))
-                    lock (Gate) {
-                        _lastAttack = attacked;
-                        MarkHitsPending(attacked);
-                        _out.Enqueue(UOGamePackets.StatusRequest(attacked));
-                        _revision++;
-                    }
+                if (UOGamePackets.Attacked(p, o, len, out var attacked)) {
+                    uint previous;
+                    lock (Gate) { previous = _lastAttack; _lastAttack = attacked; _revision++; }
+                    CloseStatus(previous);
+                    RequestMobileStatus(attacked);
+                }
                 return HandleResult.Continue;
             case 0x97:
+                if (!_inWorld) return HandleResult.Continue;
                 if (len >= 2 && _gameReady)
-                    lock (Gate) { if (_walks.Count < 4) _walks.Enqueue(p[o + 1]); }
+                    lock (Gate) _serverWalks.Enqueue(p[o + 1]);
                 return HandleResult.Continue;
             case 0x98:
-                if (UOGamePackets.UpdateName(p, o, len, out var named, out var nm) && nm.Length > 0)
-                    lock (Gate) { _names[named] = nm; _revision++; }
+                if (!_inWorld) return HandleResult.Continue;
+                if (UOGamePackets.UpdateName(p, o, len, out var named, out var nm)) {
+                    if (!string.IsNullOrEmpty(nm)) lock (Gate) _mapNames.Enqueue((named, nm));
+                    if (HasEntity(named)) lock (Gate) { _names[named] = nm ?? ""; _revision++; }
+                }
                 return HandleResult.Continue;
             case 0x54:
+                if (_player == 0) return HandleResult.Continue;
                 if (UOGamePackets.Sound(p, o, len, out var snd, out var sndX, out var sndY, out var sndAt))
                     lock (Gate) {
                         _sound = snd;
@@ -2226,13 +3056,15 @@ public static class UOLoginNet {
                     }
                 return HandleResult.Continue;
             case 0x65:
+                // ClassicUO SetWeather returns when GameScene is null.
+                if (!_inWorld) return HandleResult.Continue;
                 if (UOGamePackets.Weather(p, o, len, out var wtype, out var wcount, out var wtemp))
-                    lock (Gate) { _weather = wtype; _wcount = wcount; _wtemp = wtemp; }
+                    lock (Gate) { _weather = wtype; _wcount = wcount; _wtemp = wtemp; _weatherEvents.Enqueue((false, wtype, wcount, wtemp)); }
                 return HandleResult.Continue;
             case 0x5B:
                 return HandleResult.Continue;
             case 0x23:
-                NoteGraphic(p, o, len);
+                NoteDrag(p, o, len);
                 return HandleResult.Continue;
             case 0x70:
             case 0xC0:
@@ -2240,6 +3072,7 @@ public static class UOLoginNet {
                 NoteGraphic(p, o, len);
                 return HandleResult.Continue;
             case 0x2F:
+                if (!_inWorld) return HandleResult.Continue;
                 if (UOGamePackets.Swing(p, o, len, out var swingAtk, out var swingDef))
                     lock (Gate) { _swings.Enqueue((swingAtk, swingDef)); }
                 return HandleResult.Continue;
@@ -2254,12 +3087,11 @@ public static class UOLoginNet {
             case 0xD1: {
                 bool quit;
                 uint featureBits;
-                lock (Gate) { quit = _disconnectRequested; featureBits = _features; }
+                lock (Gate) { quit = _disconnectRequested; featureBits = _clientFlags; }
                 if (quit && (featureBits & 0x02) != 0 && len >= 2 && o + 1 < p.Length) {
                     if (p[o + 1] != 0) LeaveLocal();
                     else {
-                        // Server refused the logout.
-                        lock (Gate) _disconnectRequested = false;
+                        // Server refused the logout. ClassicUO leaves DisconnectionRequested set.
                     }
                 }
                 return HandleResult.Continue;
@@ -2270,10 +3102,11 @@ public static class UOLoginNet {
                 if (len >= 2 && p[o + 1] != 1) {
                     lock (Gate) {
                         _weather = _wcount = _wtemp = 0;
+                        _weatherEvents.Enqueue((true, 0, 0, 0));
                         _deathMusic = true;
+                        _deathScreen = true;
                         _out.Enqueue(UOGamePackets.WarMode(false));
                     }
-                    Note("You are dead.");
                 }
                 return HandleResult.Continue;
             case 0x2D:
@@ -2285,19 +3118,35 @@ public static class UOLoginNet {
                     lock (Gate) _path.Add(new UOPathPoint(pathX, pathY, pathZ));
                 return HandleResult.Continue;
             case 0x74: {
+                if (!_inWorld) return HandleResult.Continue;
                 var prices = new List<uint>();
-                if (UOGamePackets.BuyList(p, o, len, out var bag, prices)) {
-                    lock (Gate) _shops.Enqueue(new UOShop(VendorOf(bag), true));
-                    SetPrices(bag, prices);
+                // ClassicUO BuyList returns when the bag item or its vendor mobile is missing.
+                if (UOGamePackets.BuyList(p, o, len, out var bag, prices) && HasItem(bag)) {
+                    var vendor = VendorOf(bag);
+                    var present = false;
+                    lock (Gate) present = _mobiles.ContainsKey(vendor);
+                    if (present) {
+                        lock (Gate) _shops.Enqueue(new UOShop(vendor, true));
+                        SetPrices(bag, prices);
+                    }
                 }
                 return HandleResult.Continue;
             }
-            case 0x9E:
-                if (UOGamePackets.SellList(p, o, len, out var vendor))
-                    lock (Gate) _shops.Enqueue(new UOShop(vendor, false));
+            case 0x9E: {
+                if (!_inWorld) return HandleResult.Continue;
+                // ClassicUO SellList returns when the vendor mobile is missing.
+                if (UOGamePackets.SellList(p, o, len, out var vendor)) {
+                    var present = false;
+                    lock (Gate) present = _mobiles.ContainsKey(vendor);
+                    if (present) lock (Gate) _shops.Enqueue(new UOShop(vendor, false));
+                }
                 return HandleResult.Continue;
+            }
             case 0x6F:
+                if (!_inWorld) return HandleResult.Continue;
                 if (UOGamePackets.Trade(p, o, len, out var tradeType, out var tradeSerial, out var tradeName, out var tradeId1, out var tradeId2, out var tradeKind, out var tradeGold, out var tradePlatinum)) {
+                    // ClassicUO SecureTrading returns when either trader is missing. world.Get is the socket map.
+                    if (tradeType == 0 && (!HasMobile(tradeId1) || !HasMobile(tradeId2))) return HandleResult.Continue;
                     if (tradeType <= 4)
                         lock (Gate) _trades.Enqueue(new UOTrade(tradeSerial, tradeName, tradeType == 0, tradeId1, tradeId2, tradeKind, tradeGold, tradePlatinum));
                 }
@@ -2307,15 +3156,14 @@ public static class UOLoginNet {
                     lock (Gate) _dyes.Enqueue(new UODye(dyeSerial, dyeGraphic));
                 return HandleResult.Continue;
             case 0x3B:
+                if (!_inWorld) return HandleResult.Continue;
                 if (UOGamePackets.VendorClose(p, o, len, out var shopClose))
                     lock (Gate) _shops.Enqueue(new UOShop(shopClose, false, false));
                 return HandleResult.Continue;
             case 0x0B:
-                if (UOGamePackets.Damage(p, o, len, out var dmgSerial, out var dmgAmount)) {
-                    var dmgName = NameOf(dmgSerial);
-                    if (dmgName.Length == 0) dmgName = dmgSerial == _player ? "you" : "someone";
-                    Note(dmgName + ": " + dmgAmount);
-                }
+                // ClassicUO Damage returns when world.Player is null, and adds only when world.Get finds the serial and amount > 0.
+                if (_player != 0 && UOGamePackets.Damage(p, o, len, out var dmgSerial, out var dmgAmount) && dmgAmount > 0 && HasEntity(dmgSerial))
+                    lock (Gate) _damages.Enqueue((dmgSerial, dmgAmount));
                 return HandleResult.Continue;
             case 0x16:
             case 0x17: {
@@ -2327,6 +3175,7 @@ public static class UOLoginNet {
                 return HandleResult.Continue;
             }
             case 0x89: {
+                if (!_inWorld) return HandleResult.Continue;
                 var corpse = new List<UOCorpseEquip>();
                 if (UOGamePackets.CorpseEquipment(p, o, len, out serial, corpse))
                     SetCorpse(serial, corpse);
@@ -2337,6 +3186,7 @@ public static class UOLoginNet {
                     SetArrow(show, ax, ay, serial);
                 return HandleResult.Continue;
             case 0xD6: {
+                if (!_inWorld) return HandleResult.Continue;
                 var strength = 0;
                 lock (Gate) {
                     if (_status.TryGetValue(_player, out var st) && st.HasStats) strength = st.Str;
@@ -2344,6 +3194,8 @@ public static class UOLoginNet {
                 if (UOGamePackets.MegaCliloc(p, o, len, strength, out serial, out var pname, out var pdata))
                     lock (Gate) {
                         _props[serial] = (pname ?? "", pdata ?? "");
+                        // ClassicUO MegaCliloc sets entity.Name from the first OPL line for a non-mobile.
+                        if (!IsMobile(serial) && HasEntity(serial)) _names[serial] = pname ?? "";
                         _oplRev[serial] = ReadU32(p, o + 11);
                         _revision++;
                     }
@@ -2369,6 +3221,7 @@ public static class UOLoginNet {
                 return HandleResult.Continue;
             }
             case 0xA9: {
+                if (_inWorld) return HandleResult.Continue;
                 var names = ReadCharacterNames(p, o, len);
                 if (names == null) {
                     Fail("bad character list", id);
@@ -2379,70 +3232,123 @@ public static class UOLoginNet {
                 return HandleResult.Continue;
             }
             case 0x82:
+                if (_inWorld) return HandleResult.Continue;
                 Fail(RejectReason(len > 1 ? p[o + 1] : (byte)0xFF), id);
                 return HandleResult.Stop;
             case 0xD3: {
+                if (_player == 0) return HandleResult.Continue;
                 PacketHandlers.Incoming(p, o, len);
                 if (PacketHandlers.TakeUpdateObject(out var obj)) {
                     var equip = new List<UOEquipState>();
                     foreach (var e in obj.Equipment)
                         equip.Add(new UOEquipState(e.Serial, e.Graphic, e.Layer, e.Hue, obj.Serial));
                     SetMobile(obj.Serial, obj.Graphic, obj.X, obj.Y, obj.Z, obj.Direction, equip, obj.Notoriety, obj.Flags, obj.Hue);
+                    if (obj.Serial == _player) NoteAbilityRefresh();
                 }
                 return HandleResult.Continue;
             }
             case 0xF7:
+                if (_player == 0) return HandleResult.Continue;
                 PacketHandlers.Incoming(p, o, len);
                 while (PacketHandlers.TakeSubPacket(out var sub)) {
                     if (sub == null || sub.Length == 0 || sub[0] != 0xF3) continue;
                     if (UOGamePackets.WorldObject(sub, 0, sub.Length, out kind, out iserial, out graphic, out x, out y, out z, out dir, out objHue, out objFlags, out amount)) {
-                        if (kind == 1) SetMobile(iserial, graphic, x, y, z, dir, flags: objFlags, hue: objHue);
-                        else if (iserial != _player) SetItem(iserial, graphic, x, y, z, amount, dir, objHue);
+                        // ClassicUO UpdateItemSA calls UpdatePlayer when the 0xF7 serial is the player, regardless of type.
+                        // UpdateGameObject treats a mobile serial as a mobile when type != 3.
+                        if (iserial == _player) {
+                            // ClassicUO UpdatePlayer sets Graphic from the packet graphic and does not add the increment.
+                            // UpdatePlayer also calls Walker.DenyWalk, which clears the walk.
+                            var body = (ushort)((sub[8] << 8) | sub[9]);
+                            ResetWalker();
+                            SetPlayer(iserial, body, x, y, z, dir, false, flags: objFlags, hue: objHue);
+                            lock (Gate) { _weather = _wcount = _wtemp = 0; _weatherEvents.Enqueue((true, 0, 0, 0)); _closeBank = true; }
+                            NoteAbilityRefresh();
+                        }
+                        else if (IsMobile(iserial) && kind != 3)
+                            SetMobile(iserial, graphic, x, y, z, dir, flags: objFlags, hue: objHue);
+                        else SetItem(iserial, graphic, x, y, z, amount, dir, objHue, objFlags, kind);
                     }
                 }
                 return HandleResult.Continue;
             case 0xF6: {
+                if (!_inWorld) return HandleResult.Continue;
                 PacketHandlers.Incoming(p, o, len);
                 if (PacketHandlers.TakeBoatMoving(out var boat)) {
+                    var playerBoat = false;
                     lock (Gate) {
                         // ClassicUO returns when the boat item is missing, so nobody else moves.
                         if (_items.TryGetValue(boat.Serial, out var multi)) {
                             if (SmoothBoat) _boatSteps.Enqueue(boat);
                             else {
                                 var changed = false;
-                                var facing = (byte)(boat.Facing & 7);
                                 var bz = (int)(sbyte)boat.Z;
-                                _items[boat.Serial] = new UOItemState(boat.Serial, multi.Graphic, boat.X, boat.Y, bz, multi.Count, multi.Direction, multi.Hue);
+                                _items[boat.Serial] = new UOItemState(boat.Serial, multi.Graphic, boat.X, boat.Y, bz, multi.Count, multi.Direction, multi.Hue, multi.Flags);
                                 changed = true;
                                 if (_mobiles.TryGetValue(boat.Serial, out var boatMob)) {
-                                    _mobiles[boat.Serial] = new UOMobileState(boat.Serial, boatMob.Body, boat.X, boat.Y, bz, facing, boatMob.Notoriety, boatMob.Flags, boatMob.Hue);
-                                    if (boat.Serial == _player) { _px = boat.X; _py = boat.Y; _pz = bz; _pdir = facing; }
+                                    _mobiles[boat.Serial] = new UOMobileState(boat.Serial, boatMob.Body, boat.X, boat.Y, bz, boatMob.Direction, boatMob.Notoriety, boatMob.Flags, boatMob.Hue);
+                                    if (boat.Serial == _player) { _px = boat.X; _py = boat.Y; _pz = bz; playerBoat = true; }
                                     changed = true;
                                 }
                                 foreach (var ent in boat.Entities) {
                                     var ez = (int)(sbyte)ent.Z;
                                     if (_mobiles.TryGetValue(ent.Serial, out var mob)) {
-                                        _mobiles[ent.Serial] = new UOMobileState(ent.Serial, mob.Body, ent.X, ent.Y, ez, facing, mob.Notoriety, mob.Flags, mob.Hue);
-                                        if (ent.Serial == _player) { _px = ent.X; _py = ent.Y; _pz = ez; _pdir = facing; }
+                                        // ClassicUO BoatMoving keeps ent.Direction, and the player keeps world.Player.Direction.
+                                        // A non-player tile change is ClassicUO UpdateGameObject EnqueueStep. Stored direction has no run bit.
+                                        var moved = mob.X != ent.X || mob.Y != ent.Y;
+                                        _mobiles[ent.Serial] = new UOMobileState(ent.Serial, mob.Body, ent.X, ent.Y, ez, mob.Direction, mob.Notoriety, mob.Flags, mob.Hue);
+                                        if (ent.Serial == _player) { _px = ent.X; _py = ent.Y; _pz = ez; playerBoat = true; }
+                                        else if (moved) _moves[ent.Serial] = (unchecked(Environment.TickCount + 400), false);
                                         changed = true;
                                     }
                                     if (_items.TryGetValue(ent.Serial, out var item)) {
-                                        _items[ent.Serial] = new UOItemState(ent.Serial, item.Graphic, ent.X, ent.Y, ez, item.Count, item.Direction, item.Hue);
+                                        _items[ent.Serial] = new UOItemState(ent.Serial, item.Graphic, ent.X, ent.Y, ez, item.Count, item.Direction, item.Hue, item.Flags);
                                         changed = true;
                                     }
                                 }
                                 if (changed) _revision++;
                             }
+                            // ClassicUO BoatMoving writes RangeSize in the count loop even when smooth movement is on.
+                            foreach (var ent in boat.Entities) {
+                                if (ent.Serial != _player) continue;
+                                _rangeX = ent.X;
+                                _rangeY = ent.Y;
+                            }
                         }
+                    }
+                    // ClassicUO non-smooth BoatMoving calls UpdatePlayer for the player, which DenyWalks, resets weather, and refreshes abilities.
+                    if (playerBoat) {
+                        ResetWalker();
+                        lock (Gate) { _weather = _wcount = _wtemp = 0; _weatherEvents.Enqueue((true, 0, 0, 0)); _closeBank = true; }
+                        NoteAbilityRefresh();
                     }
                 }
                 return HandleResult.Continue;
             }
             case 0xAF: {
+                if (!_inWorld) return HandleResult.Continue;
                 PacketHandlers.Incoming(p, o, len);
                 if (PacketHandlers.TakeDisplayDeath(out var death)) NoteDeath(death);
                 return HandleResult.Continue;
             }
+            case 0x99:
+                // ClassicUO MultiPlacement returns when world.Player is null.
+                if (_player == 0) return HandleResult.Continue;
+                PacketHandlers.Incoming(p, o, len);
+                return HandleResult.Continue;
+            case 0x56:
+            case 0x66:
+            case 0x71:
+            case 0xB8:
+                // ClassicUO MapData, BookData, BulletinBoardData, and CharacterProfile return when !world.InGame.
+                if (!_inWorld) return HandleResult.Continue;
+                PacketHandlers.Incoming(p, o, len);
+                return HandleResult.Continue;
+            case 0x86:
+            case 0xFD:
+                // ClassicUO UpdateCharacterList and LoginDelay return when world.InGame.
+                if (_inWorld) return HandleResult.Continue;
+                PacketHandlers.Incoming(p, o, len);
+                return HandleResult.Continue;
             default:
                 PacketHandlers.Incoming(p, o, len);
                 return HandleResult.Continue;
@@ -2557,13 +3463,12 @@ public static class UOLoginNet {
 
     static void NoteDamage(byte[] p, int o, int len) {
         if (!Has(p, o, len, 11)) return;
+        var serial = ReadU32(p, o + 6);
+        // ClassicUO 0xBF 0x22 reads the amount only when world.Get finds the serial, then AddDamage. It does not journal.
+        if (!HasEntity(serial)) return;
         var damage = p[o + 10];
         if (damage == 0) return;
-        var serial = ReadU32(p, o + 6);
-        bool exists;
-        lock (Gate) exists = _mobiles.ContainsKey(serial) || _items.ContainsKey(serial) || _contents.ContainsKey(serial) || _equip.ContainsKey(serial);
-        if (!exists) return;
-        NoteSpeech(new UOSpeechState(serial, "", damage.ToString(), 0), false);
+        lock (Gate) _damages.Enqueue((serial, damage));
     }
 
     static void NoteSpellActive(byte[] p, int o, int len) {
@@ -2606,7 +3511,8 @@ public static class UOLoginNet {
             }
             if (!hit) return;
             if (!_anims.TryGetValue(found, out var anim)) _anims[found] = anim = new Anim();
-            anim.FromServer = true;
+            // ClassicUO SetAnimation defaults fromServer false, so the held frame stays on the walk or stand group.
+            anim.FromServer = false;
             anim.Raw = group;
             anim.Frame = frame;
             anim.Hold = true;
@@ -2636,10 +3542,13 @@ public static class UOLoginNet {
         if (!exists) return;
         if (cliloc > 0) {
             var text = UOGamePackets.ClilocText((int)cliloc);
-            if (text == "#" + cliloc.ToString()) text = "";
+            // ClassicUO GetString(cliloc, true) uses fallback "", so a missing name stays empty.
+            if (text == "#" + cliloc.ToString() || text.StartsWith("MegaCliloc: missing " + cliloc.ToString())) text = "";
             else text = CapitalizeAllWords(text);
-            if (!string.IsNullOrEmpty(text))
+            if (!string.IsNullOrEmpty(text)) {
+                lock (Gate) { _names[serial] = text; _revision++; }
                 NoteSpeech(new UOSpeechState(serial, text, text, 0x3B2), false);
+            }
         }
         var end = o + len;
         if (end > p.Length) end = p.Length;
@@ -2677,8 +3586,6 @@ public static class UOLoginNet {
             at += 2;
             var id = (int)next;
             var attr = UOGamePackets.ClilocText(id);
-            if (attr == "#" + id.ToString())
-                attr = string.Format("MegaCliloc: missing {0} [~1_val~] [~2_val~]", id);
             if (attr != null) {
                 if (charges == -1) {
                     if (count > 0) built.Append('/').Append(attr);
@@ -2703,8 +3610,16 @@ public static class UOLoginNet {
         var revision = ReadU32(p, o + 9);
         bool exists;
         lock (Gate) exists = _items.ContainsKey(serial) || _contents.ContainsKey(serial) || _equip.ContainsKey(serial);
-        if (!exists) PacketHandlers.DropCustomRevision(serial);
-        if (PacketHandlers.TryCustomRevision(serial, out var stored) && stored == revision) return;
+        if (!exists) {
+            PacketHandlers.DropCustomRevision(serial);
+            // ClassicUO HouseManager.Remove when the multi item is missing.
+            lock (Gate) _removedHouses.Enqueue((serial, false));
+        }
+        if (PacketHandlers.TryCustomRevision(serial, out var stored) && stored == revision) {
+            // ClassicUO house.Generate recopies item.Hue onto each custom piece.
+            lock (Gate) _houseGenerate.Enqueue(serial);
+            return;
+        }
         lock (Gate) _out.Enqueue(OutgoingPackets.Send_CustomHouseDataRequest(serial));
     }
 
@@ -2770,13 +3685,38 @@ public static class UOLoginNet {
         }
     }
 
-    /// <summary>0x70, and the same layout on 0xC0 and 0xC7. 0x23 is the same call. Types above FixedFrom return.</summary>
+    /// <summary>0x70, and the same layout on 0xC0 and 0xC7. Types above FixedFrom return.</summary>
     static void NoteGraphic(byte[] p, int o, int len) {
         if (_player == 0) return;
         if (!UOGamePackets.GraphicEffect(p, o, len, out var type, out var source, out var target, out var graphic, out var hue, out var srcX, out var srcY, out var srcZ, out var targetX, out var targetY, out var targetZ, out var speed, out var duration, out var fixedDirection, out var explode))
             return;
         if (type > 3) return;
         lock (Gate) _effects.Enqueue(new UOGraphicEffect(type, source, target, graphic, hue, srcX, srcY, srcZ, targetX, targetY, targetZ, speed, duration, fixedDirection, explode));
+    }
+
+    /// <summary>0x23. ClassicUO DragAnimation remaps gold, snaps each mobile tile, and uses Drag when both serials are valid, otherwise Moving. Speed 5, duration 5000.</summary>
+    static void NoteDrag(byte[] p, int o, int len) {
+        if (!UOGamePackets.DragAnimation(p, o, len, out var graphic, out var hue, out var source, out var srcX, out var srcY, out var srcZ, out var dest, out var destX, out var destY, out var destZ))
+            return;
+        if (graphic == 0x0EED) graphic = 0x0EEF;
+        else if (graphic == 0x0EEA) graphic = 0x0EEC;
+        else if (graphic == 0x0EF0) graphic = 0x0EF2;
+        lock (Gate) {
+            if (_mobiles.TryGetValue(source, out var srcMob)) {
+                srcX = (ushort)srcMob.X;
+                srcY = (ushort)srcMob.Y;
+                srcZ = (sbyte)srcMob.Z;
+            }
+            else source = 0;
+            if (_mobiles.TryGetValue(dest, out var destMob)) {
+                destX = (ushort)destMob.X;
+                destY = (ushort)destMob.Y;
+                destZ = (sbyte)destMob.Z;
+            }
+            else dest = 0;
+            var type = (byte)(source > 0 && source < 0x80000000 && dest > 0 && dest < 0x80000000 ? 5 : 0);
+            _effects.Enqueue(new UOGraphicEffect(type, source, dest, graphic, hue, srcX, srcY, srcZ, destX, destY, destZ, 5, 5000, true, false));
+        }
     }
 
     sealed class Anim {
@@ -2792,9 +3732,34 @@ public static class UOLoginNet {
         lock (Gate) {
             _player = serial;
             _pbody = body;
+            switch (body) {
+                case 0x0190:
+                case 0x0192:
+                    _prace = 1;
+                    break;
+                case 0x0191:
+                case 0x0193:
+                    _prace = 1;
+                    break;
+                case 0x025D:
+                    _prace = 2;
+                    break;
+                case 0x025E:
+                    _prace = 2;
+                    break;
+                case 0x029A:
+                    _prace = 3;
+                    break;
+                case 0x029B:
+                    _prace = 3;
+                    break;
+            }
             _px = x;
             _py = y;
             _pz = z;
+            // ClassicUO EnterWorld, UpdatePlayer, and DenyWalk write RangeSize with the player tile.
+            _rangeX = x;
+            _rangeY = y;
             _pdir = (byte)(dir & 7);
             byte noto = 0, fl = 0;
             ushort hu = 0;
@@ -2813,7 +3778,18 @@ public static class UOLoginNet {
     }
 
     static void SetMobile(uint serial, ushort body, int x, int y, int z, byte dir, List<UOEquipState> equip = null, int notoriety = -1, int flags = -1, int hue = -1) {
-        if (serial == _player) SetPlayer(serial, body, x, y, z, dir, false, notoriety, flags, hue);
+        // ClassicUO UpdateCharacter and UpdateObject ignore the player's packet x, y, z, and direction.
+        if (serial == _player) {
+            int px, py, pz;
+            byte pdir;
+            lock (Gate) {
+                px = _px;
+                py = _py;
+                pz = _pz;
+                pdir = _pdir;
+            }
+            SetPlayer(serial, body, px, py, pz, pdir, false, notoriety, flags, hue);
+        }
         else lock (Gate) {
             var added = !_mobiles.ContainsKey(serial);
             var moved = _mobiles.TryGetValue(serial, out var old) && (old.X != x || old.Y != y);
@@ -2827,6 +3803,7 @@ public static class UOLoginNet {
             if (added && serial > 0 && serial < 0x80000000) {
                 MarkHitsPending(serial);
                 _out.Enqueue(UOGamePackets.StatusRequest(serial));
+                _nameClicks.Enqueue((serial, false));
             }
             _revision++;
         }
@@ -2835,12 +3812,14 @@ public static class UOLoginNet {
 
     static void RemoveActor(uint serial) {
         lock (Gate) {
+            if (_multis.Remove(serial)) _removedHouses.Enqueue((serial, true));
             var changed = _mobiles.Remove(serial);
             if (_items.Remove(serial)) changed = true;
             if (_equip.Remove(serial)) changed = true;
             if (_contents.Remove(serial)) changed = true;
             DropOrder(serial);
             if (_names.Remove(serial)) changed = true;
+            if (_titles.Remove(serial)) changed = true;
             if (_anims.Remove(serial)) changed = true;
             if (_moves.Remove(serial)) changed = true;
             if (_status.Remove(serial)) changed = true;
@@ -2849,6 +3828,7 @@ public static class UOLoginNet {
             if (_oplRev.Remove(serial)) changed = true;
             if (_mobileStatus.Remove(serial)) changed = true;
             if (_corpse.Remove(serial)) changed = true;
+            _opened.Remove(serial);
             List<uint> drop = null;
             foreach (var kv in _equip)
                 if (kv.Value.Parent == serial) (drop ??= new List<uint>()).Add(kv.Key);
@@ -2863,13 +3843,18 @@ public static class UOLoginNet {
             if (drop != null) foreach (var s in drop) { _corpse.Remove(s); changed = true; }
             if (changed) _revision++;
         }
+        if (serial != 0) CloseStatus(serial);
     }
 
     static void ReplaceEquip(uint parent, List<UOEquipState> equip) {
         lock (Gate) {
             List<uint> drop = null;
-            foreach (var kv in _equip)
-                if (kv.Value.Parent == parent) (drop ??= new List<uint>()).Add(kv.Key);
+            foreach (var kv in _equip) {
+                if (kv.Value.Parent != parent) continue;
+                // ClassicUO UpdateObject keeps the backpack and an Opened item the packet omits.
+                if (kv.Value.Layer == 0x15 || _opened.Contains(kv.Key)) continue;
+                (drop ??= new List<uint>()).Add(kv.Key);
+            }
             if (drop != null) foreach (var s in drop) _equip.Remove(s);
             foreach (var e in equip) {
                 _equip[e.Serial] = e;
@@ -2904,15 +3889,39 @@ public static class UOLoginNet {
 
     static void SetStatus(UOStatusState status) {
         lock (Gate) {
+            // ClassicUO CharacterStatus writes IsFemale and the stat block only when type > 0. A hits-only 0x11 leaves those fields.
+            if (!status.HasStats && _status.TryGetValue(status.Serial, out var prev))
+                status = new UOStatusState(status.Serial, status.Name, status.Hits, status.HitsMax, prev.Stam, prev.StamMax, prev.Mana, prev.ManaMax, prev.Str, prev.Dex, prev.Int, prev.HasStats, status.Renamable, prev.Female);
             _status[status.Serial] = status;
             MarkHitsReceived(status.Serial);
-            if (!string.IsNullOrEmpty(status.Name)) _names[status.Serial] = status.Name;
+            // ClassicUO Status assigns the 30-byte name, including an empty name.
+            _names[status.Serial] = status.Name ?? "";
+            _revision++;
+        }
+    }
+
+    static void SetPlayerRace(byte race) {
+        lock (Gate) {
+            _prace = race;
+            _revision++;
+        }
+    }
+
+    static void SetPlayerStats(UOPlayerStats stats) {
+        lock (Gate) {
+            _playerStats = stats;
+            _hasPlayerStats = true;
             _revision++;
         }
     }
 
     static void SetVital(uint serial, int kind, ushort cur, ushort max) {
         lock (Gate) {
+            // ClassicUO 0xA1 returns when world.Get is null. 0xA2 and 0xA3 return when the mobile is missing.
+            if (kind == 0) {
+                if (!_mobiles.ContainsKey(serial) && !_items.ContainsKey(serial) && !_contents.ContainsKey(serial) && !_equip.ContainsKey(serial)) return;
+            }
+            else if (!_mobiles.ContainsKey(serial)) return;
             if (!_status.TryGetValue(serial, out var s))
                 s = new UOStatusState(serial, "", 0, 0, 0, 0, 0, 0, 0, 0, 0, false);
             s = kind switch {
@@ -2929,12 +3938,61 @@ public static class UOLoginNet {
     /// <summary>0x2D. The same hits, mana, and stamina TryStatus already returns.</summary>
     static void SetAttributes(uint serial, ushort hits, ushort hitsMax, ushort mana, ushort manaMax, ushort stam, ushort stamMax) {
         lock (Gate) {
+            // ClassicUO MobileAttributes returns when world.Get is null.
+            if (!_mobiles.ContainsKey(serial) && !_items.ContainsKey(serial) && !_contents.ContainsKey(serial) && !_equip.ContainsKey(serial)) return;
             if (!_status.TryGetValue(serial, out var s))
                 s = new UOStatusState(serial, "", 0, 0, 0, 0, 0, 0, 0, 0, 0, false);
-            _status[serial] = s.WithHits(hits, hitsMax).WithMana(mana, manaMax).WithStam(stam, stamMax);
+            s = s.WithHits(hits, hitsMax);
+            // ClassicUO MobileAttributes writes mana and stamina only when the serial is a mobile and the entity is a Mobile.
+            if (_mobiles.ContainsKey(serial)) s = s.WithMana(mana, manaMax).WithStam(stam, stamMax);
+            _status[serial] = s;
+            MarkHitsReceived(serial);
             _revision++;
         }
     }
+
+    /// <summary>ClassicUO world.Get. A mobile, a ground item, a contained item, or worn equipment.</summary>
+    static bool HasEntity(uint serial) {
+        lock (Gate) return _mobiles.ContainsKey(serial) || _items.ContainsKey(serial) || _contents.ContainsKey(serial) || _equip.ContainsKey(serial);
+    }
+
+    static ushort ContainerGraphicLocked(uint serial) {
+        if (_items.TryGetValue(serial, out var item)) return item.Graphic;
+        if (_contents.TryGetValue(serial, out var row)) return row.Graphic;
+        if (_equip.TryGetValue(serial, out var worn)) return worn.Graphic;
+        return 0;
+    }
+
+    static void ClearContentsLocked(uint container, bool nested) {
+        List<uint> drop = null;
+        foreach (var kv in _contents)
+            if (kv.Value.Container == container) (drop ??= new List<uint>()).Add(kv.Key);
+        if (drop == null) return;
+        if (nested) {
+            for (var i = 0; i < drop.Count; i++) {
+                var parent = drop[i];
+                foreach (var kv in _contents)
+                    if (kv.Value.Container == parent && !drop.Contains(kv.Key))
+                        drop.Add(kv.Key);
+            }
+        }
+        foreach (var s in drop) {
+            _contents.Remove(s);
+            _items.Remove(s);
+            _props.Remove(s);
+            _oplRev.Remove(s);
+            _opened.Remove(s);
+            DropOrder(s);
+        }
+    }
+
+    /// <summary>ClassicUO AddItemToContainer sends the summary request when that BulletinBoardGump is open. The send waits for PacketWindows.</summary>
+    static void NoteBulletinAdd(uint container, uint serial) {
+        if (!SerialHelperItem(container)) return;
+        lock (Gate) _bulletinAdds.Enqueue((container, serial));
+    }
+
+    static bool SerialHelperItem(uint serial) => serial >= 0x40000000 && serial < 0x80000000;
 
     static uint VendorOf(uint serial) {
         lock (Gate) {
@@ -2958,6 +4016,27 @@ public static class UOLoginNet {
         NoteSpeech(new UOSpeechState(0, "", text, 0x03B2), false);
     }
 
+    /// <summary>ClassicUO speech fills an empty entity name. Ascii and unicode use the text when the packet name is empty. Cliloc stores the packet name.</summary>
+    static void FillSpeechName(UOSpeechState line, bool cliloc) {
+        if (cliloc) {
+            if (line.Serial == 0 || line.Serial == 0xFFFFFFFF) return;
+            if (!string.IsNullOrEmpty(line.Name) && line.Name.Equals("system", StringComparison.InvariantCultureIgnoreCase)) return;
+        }
+        else if (line.Type == 1 || line.Serial == 0 || line.Serial == 0xFFFFFFFF) return;
+        lock (Gate) {
+            if (!_mobiles.ContainsKey(line.Serial) && !_items.ContainsKey(line.Serial) && !_contents.ContainsKey(line.Serial) && !_equip.ContainsKey(line.Serial)) return;
+            if (_names.TryGetValue(line.Serial, out var have) && !string.IsNullOrEmpty(have)) return;
+            var fill = cliloc ? line.Name : (string.IsNullOrEmpty(line.Name) ? line.Text : line.Name);
+            if (!string.IsNullOrEmpty(fill)) _names[line.Serial] = fill;
+        }
+    }
+
+    /// <summary>ClassicUO DisplayClilocString returns when the entity is missing and the type is Label.</summary>
+    static bool DropClilocLabel(UOSpeechState line) {
+        if (line.Type != 6) return false;
+        lock (Gate) return !_mobiles.ContainsKey(line.Serial) && !_items.ContainsKey(line.Serial) && !_contents.ContainsKey(line.Serial) && !_equip.ContainsKey(line.Serial);
+    }
+
     static void NoteSpeech(UOSpeechState line, bool probe) {
         if (probe) {
             lock (Gate) _ack = UOGamePackets.SpeechAck();
@@ -2965,14 +4044,18 @@ public static class UOLoginNet {
         }
         if (string.IsNullOrEmpty(line.Text)) {
             if (line.Serial != 0 && !string.IsNullOrEmpty(line.Name))
-                lock (Gate) _names[line.Serial] = line.Name;
+                lock (Gate) {
+                    if (!_names.TryGetValue(line.Serial, out var have) || string.IsNullOrEmpty(have))
+                        _names[line.Serial] = line.Name;
+                }
             return;
         }
         lock (Gate) {
             _speech.Add(line);
             if (_speech.Count > 12) _speech.RemoveAt(0);
             _speechEvents.Enqueue(line);
-            if (line.Serial != 0 && !string.IsNullOrEmpty(line.Name)) _names[line.Serial] = line.Name;
+            if (line.Serial != 0 && !string.IsNullOrEmpty(line.Name) && (!_names.TryGetValue(line.Serial, out var have) || string.IsNullOrEmpty(have)))
+                _names[line.Serial] = line.Name;
             _revision++;
         }
     }
@@ -2991,6 +4074,8 @@ public static class UOLoginNet {
             NoteContent(item.Serial);
             _items.Remove(item.Serial);
             _equip.Remove(item.Serial);
+            // ClassicUO AddItemToContainer calls RemoveMobile when the serial is a mobile.
+            if (IsMobile(item.Serial)) _mobiles.Remove(item.Serial);
             _revision++;
         }
     }
@@ -2999,23 +4084,33 @@ public static class UOLoginNet {
         if (rows.Count == 0) return;
         lock (Gate) {
             var container = rows[0].Container;
-            List<uint> drop = null;
-            foreach (var kv in _contents)
-                if (kv.Value.Container == container) (drop ??= new List<uint>()).Add(kv.Key);
-            if (drop != null) foreach (var s in drop) { _contents.Remove(s); DropOrder(s); }
+            // ClassicUO 0x3C clears when the container exists. A non-corpse clear is recursive. Corpse keep-equipped stays out while contained Layer is missing.
+            ClearContentsLocked(container, ContainerGraphicLocked(container) != 0x2006);
             foreach (var item in rows) {
+                // ClassicUO AddItemToContainer returns when world.Get(container) is null.
+                if (!_mobiles.ContainsKey(item.Container) && !_items.ContainsKey(item.Container) && !_contents.ContainsKey(item.Container) && !_equip.ContainsKey(item.Container)) continue;
                 _contents[item.Serial] = item;
                 NoteContent(item.Serial);
                 _items.Remove(item.Serial);
                 _equip.Remove(item.Serial);
+                if (IsMobile(item.Serial)) _mobiles.Remove(item.Serial);
             }
             _revision++;
         }
     }
 
-    static void SetItem(uint serial, ushort graphic, int x, int y, int z, ushort count, byte direction, ushort hue) {
+    static void SetItem(uint serial, ushort graphic, int x, int y, int z, ushort count, byte direction, ushort hue, byte flags = 0, byte kind = 0) {
         lock (Gate) {
-            _items[serial] = new UOItemState(serial, graphic, x, y, z, count, direction, hue);
+            // ClassicUO UpdateGameObject: an existing Item with a valid Container is removed from that container before the world update.
+            if (_contents.Remove(serial)) DropOrder(serial);
+            _equip.Remove(serial);
+            var added = !_items.ContainsKey(serial);
+            // ClassicUO UpdateGameObject stores 1 when the item count is 0.
+            if (count == 0) count = 1;
+            _items[serial] = new UOItemState(serial, graphic, x, y, z, count, direction, hue, flags);
+            if (kind == 2) _multis.Add(serial);
+            else _multis.Remove(serial);
+            if (added && graphic == 0x2006) _nameClicks.Enqueue((serial, true));
             _revision++;
         }
     }
@@ -3108,6 +4203,7 @@ public static class UOLoginNet {
         lock (Gate) {
             if (!display) _arrows.Remove(serial);
             else _arrows[serial] = (x, y);
+            _questArrows.Enqueue((display, serial, x, y));
             _revision++;
         }
     }
@@ -3116,7 +4212,32 @@ public static class UOLoginNet {
         if (rows == null || rows.Count == 0) return;
         lock (Gate) {
             if (!_items.TryGetValue(serial, out var it) || it.Graphic != 0x2006) return;
-            foreach (var row in rows) _corpse[row.Serial] = row;
+            foreach (var row in rows) {
+                _corpse[row.Serial] = row;
+                // ClassicUO CorpseEquipment parents a known item onto the corpse. A serial with no graphic is left undrawn.
+                ushort graphic = 0, hue = 0;
+                var known = false;
+                if (_equip.TryGetValue(row.Serial, out var worn)) {
+                    graphic = worn.Graphic;
+                    hue = worn.Hue;
+                    known = true;
+                }
+                else if (_items.TryGetValue(row.Serial, out var ground)) {
+                    graphic = ground.Graphic;
+                    hue = ground.Hue;
+                    known = true;
+                    _items.Remove(row.Serial);
+                    _multis.Remove(row.Serial);
+                }
+                else if (_contents.TryGetValue(row.Serial, out var contained)) {
+                    graphic = contained.Graphic;
+                    hue = contained.Hue;
+                    known = true;
+                    _contents.Remove(row.Serial);
+                    DropOrder(row.Serial);
+                }
+                if (known) _equip[row.Serial] = new UOEquipState(row.Serial, graphic, row.Layer, hue, serial);
+            }
             _revision++;
         }
     }
@@ -3166,8 +4287,10 @@ public static class UOLoginNet {
 
     static void DropOrder(uint serial) => _order.Remove(serial);
 
-    /// <summary>Flag 0x20 is CLF_PALADIN_NECROMANCER_TOOLTIPS. 5.0.9.0 selects 0xD6, not 0xBF 0x0010.</summary>
-    static bool TooltipsOn() => (_features & 0x20) != 0 && _clientVersion >= ClientVersion.CV_5090;
+    /// <summary>ClassicUO ClientFeatures.TooltipsEnabled. Called while Gate is held. CV_5090 selects 0xD6 at send time.</summary>
+    static bool TooltipsOn() {
+        return !_clientFlagsSet || ((_clientFlags & 0x20) != 0 && _clientVersion >= ClientVersion.CV_308Z);
+    }
 
     static void QueueCliloc(uint serial) {
         if (!TooltipsOn()) return;
@@ -3182,13 +4305,6 @@ public static class UOLoginNet {
             if (_oplRev.TryGetValue(serial, out var have) && ((revision & ~0x40000000) == have || revision == have))
                 return;
             QueueCliloc(serial);
-        }
-    }
-
-    static byte[] TakeMegaCliloc() {
-        lock (Gate) {
-            if (!TooltipsOn() || _cliloc.Count == 0) return null;
-            return UOGamePackets.MegaClilocRequest(_cliloc);
         }
     }
 

@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Numerics;
+using System.Text;
 
 namespace GameX.Crytek.Formats.Core;
 
@@ -105,7 +106,7 @@ public class Model {
     public Model((string fileName, Stream stream) file) {
         FileName = Path.GetFileName(file.fileName);
         Console.Title = $"Processing {FileName}...";
-        using var r = new BinaryReader(file.stream);
+        using var r = new BinaryReader(file.stream, Encoding.UTF8, leaveOpen: true);
         // Get the header. This isn't essential for .cgam files, but we need this info to find the version and offset to the chunk table
         ReadFileHeader(r);
         ReadChunkHeaders(r);

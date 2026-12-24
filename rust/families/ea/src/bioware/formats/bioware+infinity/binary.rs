@@ -6,7 +6,7 @@ use gamex::binary::{ArcBinary, BinaryArchive, Stream, Task};
 use gamex::meta::{directoryName, FileSource, Tag};
 use openx_vfx::vfx::VfsRead;
 use crate::bioware::formats::binary::{
-    bad, bifPath, readBifc, readExact, readName, readSome, readStored, readU16, readU32, resRef, seekTo, unknownDec,
+    bad, bifPath, inflateBifc, readBifc, readExact, readName, readSome, readStored, readU16, readU32, resRef, seekTo, sliceAt, unknownDec,
     BIFC_MAGIC, BIFF_MAGIC, BIFF_VERSION, KEY_MAGIC, KEY_VERSION,
 };
 
@@ -122,7 +122,7 @@ fn keyOpenBif(source: &BinaryArchive, files: &mut Vec<Arc<FileSource>>, br: &mut
     else { Err(unknownDec(magic)) }
 }
 
-pub(crate) fn keyReadBiff
+pub(crate) fn keyReadBiff(source: &BinaryArchive, r: &mut dyn VfsRead, files: &mut Vec<Arc<FileSource>>, rel: Option<&str>, tagPath: Option<&str>, map: Option<&HashMap<u32, (String, u16)>>, tiles: Option<&HashMap<u32, (String, u16)>>, setVersion: bool) -> io::Result<()> {
     let version = readU32(r)?;
     if version != BIFF_VERSION { return Err(bad("BAD MAGIC")); }
     if setVersion { source.version.store(version, Ordering::Relaxed); }

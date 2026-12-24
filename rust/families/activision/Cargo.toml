@@ -18,6 +18,9 @@ gamex = { path = "../../core/gamex" }
 gamex-filesystems = { path = "../../core/filesystems" }
 gamex-uncore = { path = "../../families/uncore" }
 openx-poly = { path = "../../../OpenX/rust/core/poly" }
+openx-gfx = { path = "../../../OpenX/rust/gfx/gfx" }
 openx-vfx = { path = "../../../OpenX/rust/vfx/vfx" }
+bytemuck = "1"
 flate2 = "1"
 sha1 = "0.10"
+zip = { version = "=4.2.0", default-features = false, features = ["deflate-flate2", "deflate64", "aes-crypto"] }

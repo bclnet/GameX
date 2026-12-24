@@ -3,11 +3,19 @@
 // PORT-STATUS: partial
 //
 // Asset factories. Binary_IW lives in iw+fastfile.
+// Binary_Iwi reads the IWi header, mip offsets, and payload. The other
+// factories stay stubs. MathX.NextPower is inlined: live math_x only has Fit.
 
-use std::io;
-use std::sync::Arc;
+use std::any::Any;
+use std::io::{self, Error, ErrorKind};
+use std::ops::Range;
+use std::sync::{Arc, Weak};
+use bytemuck::{Pod, Zeroable};
 use gamex::binary::{Archive, Stream, Task};
 use gamex::meta::{fileName, FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager, Tag};
+use openx_gfx::gfx::{AnyArc, ITexture, TextureAsBytes};
+use openx_gfx::gfx_texture::{TextureFlags, TextureFormat, TexturePixel};
+use openx_poly::prelude::{BinaryReaderExt, IStruct};
 
 fn fromResult<'a>(value: io::Result<Tag>) -> Task<'a, Tag> { Box::pin(std::future::ready(value)) }
 
@@ -15,25 +23,186 @@ pub use crate::formats::fastfile::binary::Binary_IW;
 
 // Nameless fastfile rows are the index record. These factories do not read it.
 
-// C# Binary_Iwi reads the IWi header. This stub does not.
 // #region Binary_Iwi
+// https://github.com/XLabsProject/img-format-helper - IWI
+// https://github.com/DentonW/DevIL/blob/master/DevIL/src-IL/src/il_iwi.cpp - IWI
+// https://github.com/XLabsProject/img-format-helper - IWI
 
-pub struct Binary_Iwi;
+/// Builds the `Arc` a factory returns, giving the object its `me`.
+fn arc<T: IHaveMetaInfo>(mut s: T, me: fn(&mut T) -> &mut Weak<T>) -> Tag { Tag::Info(Arc::new_cyclic(|w| { *me(&mut s) = w.clone(); s })) }
+/// `Value = this` for a texture: the engine view takes it as `ITexture`.
+fn thisTexture<T: ITexture + 'static>(me: &Weak<T>) -> Tag { me.upgrade().map_or(Tag::None, |s| Tag::Texture(s)) }
+fn name(file: Option<&Arc<FileSource>>) -> String { file.map_or(String::new(), |s| fileName(&s.path)) }
+fn node(name: String) -> MetaInfo { MetaInfo::new(Some(name), Tag::None, vec![], false) }
+fn content(type_: &str, file: Option<&Arc<FileSource>>, value: Tag) -> MetaInfo { MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent { type_: type_.into(), name: name(file), value, ..Default::default() })), vec![], false) }
+
+/// C# `MathX.NextPower(int)`.
+fn nextPower(value: i32) -> i32 {
+    let mut newValue = 1;
+    while newValue < value { newValue <<= 1; }
+    newValue
+}
+
+/// C# `Range` from two ints, including a negative from-end index.
+fn spanOf(start: i32, end: i32, len: i32) -> Range<usize> {
+    let off = |v: i32| if v < 0 { len + v } else { v };
+    (off(start) as usize)..(off(end) as usize)
+}
+
+fn formatName(format: u8) -> String {
+    match format {
+        Binary_Iwi::ARGB32 => "ARGB32".into(),
+        Binary_Iwi::RGB24 => "RGB24".into(),
+        Binary_Iwi::GA16 => "GA16".into(),
+        Binary_Iwi::A8 => "A8".into(),
+        Binary_Iwi::A8b => "A8b".into(),
+        Binary_Iwi::JPG => "JPG".into(),
+        Binary_Iwi::DXT1 => "DXT1".into(),
+        Binary_Iwi::DXT2 => "DXT2".into(),
+        Binary_Iwi::DXT3 => "DXT3".into(),
+        Binary_Iwi::DXT5 => "DXT5".into(),
+        n => n.to_string(),
+    }
+}
+
+fn versionName(version: u8) -> String {
+    match version {
+        Binary_Iwi::COD2 => "COD2".into(),
+        Binary_Iwi::COD4 => "COD4".into(),
+        Binary_Iwi::CODMW2 => "CODMW2".into(),
+        Binary_Iwi::CODBO1 => "CODBO1".into(),
+        Binary_Iwi::CODBO2 => "CODBO2".into(),
+        n => n.to_string(),
+    }
+}
+
+#[repr(C, packed)]
+#[derive(Clone, Copy, Pod, Zeroable)]
+struct HEADER {
+    Format: u8,
+    Flags: u8,
+    Width: u16,
+    Height: u16,
+    Depth: u16,
+}
+impl IStruct for HEADER { const Struct: (&'static str, usize) = ("<2c3H", 8); }
+
+impl HEADER {
+    const MAGIC: u32 = 0x69574900;
+
+    fn verify(&self) -> io::Result<()> {
+        let width = self.Width;
+        let height = self.Height;
+        let format = self.Format;
+        if width == 0 || height == 0 { return Err(Error::new(ErrorKind::InvalidData, "Invalid DDS file header")); }
+        if format >= Binary_Iwi::DXT1 && format <= Binary_Iwi::DXT5 && width as i32 != nextPower(width as i32) && height as i32 != nextPower(height as i32) {
+            return Err(Error::new(ErrorKind::InvalidData, "DXT images must have power-of-2 dimensions.."));
+        }
+        if format > Binary_Iwi::DXT5 { return Err(Error::new(ErrorKind::InvalidData, format!("Unknown Format: {}", formatName(format)))); }
+        Ok(())
+    }
+
+    fn read(r: &mut Stream) -> io::Result<(HEADER, Vec<Range<usize>>, (u8, (TextureFormat, TexturePixel)), Vec<u8>)> {
+        let mut magic = r.readUInt32()?;
+        let version = (magic >> 24) as u8;
+        magic <<= 8;
+        if magic != Self::MAGIC { return Err(Error::new(ErrorKind::InvalidData, format!("Invalid IWI file magic: {magic}."))); }
+        if version == Binary_Iwi::CODMW2 { r.seekTo(8)?; }
+        let header: HEADER = r.readS()?;
+        header.verify()?;
+
+        r.seekTo(match version {
+            Binary_Iwi::COD2 => 0xC,
+            Binary_Iwi::COD4 => 0xC,
+            Binary_Iwi::CODMW2 => 0x10,
+            Binary_Iwi::CODBO1 => 0x10,
+            Binary_Iwi::CODBO2 => 0x20,
+            _ => return Err(Error::new(ErrorKind::InvalidData, format!("Invalid IWI Version: {}.", versionName(version)))),
+        })?;
+
+        let mips = r.readPArray::<i32>("i", if version < Binary_Iwi::CODBO1 { 4 } else { 8 })?;
+        let mipsLength = if mips[0] == mips[1] || mips[0] == mips[mips.len() - 1] { 1 } else { mips.len() - 1 };
+        let mipsBase = if mipsLength == 1 { r.tell()? as i32 } else { mips[mips.len() - 1] };
+        let size = (r.length()? as i64 - mipsBase as i64) as i32;
+        let ranges = if mipsLength > 1 {
+            (0..mipsLength).map(|i| spanOf(mips[i + 1] - mipsBase, mips[i] - mipsBase, size)).collect()
+        } else {
+            vec![spanOf(0, size, size)]
+        };
+        r.seekTo(mipsBase as i64)?;
+        let headerFormat = header.Format;
+        let format = match headerFormat {
+            Binary_Iwi::ARGB32 => (Binary_Iwi::ARGB32, (TextureFormat::ARGB32, TexturePixel::Unknown)),
+            Binary_Iwi::RGB24 => (Binary_Iwi::RGB24, (TextureFormat::RGB24, TexturePixel::Unknown)),
+            Binary_Iwi::DXT1 => (Binary_Iwi::DXT1, (TextureFormat::DXT1, TexturePixel::Unknown)),
+            Binary_Iwi::DXT2 => (Binary_Iwi::DXT2, (TextureFormat::DXT3, TexturePixel::Unknown)),
+            Binary_Iwi::DXT3 => (Binary_Iwi::DXT3, (TextureFormat::DXT3, TexturePixel::Unknown)),
+            Binary_Iwi::DXT5 => (Binary_Iwi::DXT5, (TextureFormat::DXT5, TexturePixel::Unknown)),
+            _ => return Err(Error::new(ErrorKind::InvalidInput, format!("ArgumentOutOfRangeException: Format {}", formatName(headerFormat)))),
+        };
+        if size < 0 { return Err(Error::new(ErrorKind::InvalidInput, "ArgumentOutOfRangeException")); }
+        Ok((header, ranges, format, r.readBytes(size as usize)?))
+    }
+}
+
+pub struct Binary_Iwi {
+    header: HEADER,
+    mips: Vec<Range<usize>>,
+    bytes: Vec<u8>,
+    format: (u8, (TextureFormat, TexturePixel)),
+    me: Weak<Binary_Iwi>,
+}
 
 impl Binary_Iwi {
-    pub fn factory<'a>(_r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
-        fromResult(Ok(Tag::Info(Arc::new(Binary_Iwi))))
+    const COD2: u8 = 0x05;
+    const COD4: u8 = 0x06;
+    const CODMW2: u8 = 0x08;
+    const CODBO1: u8 = 0x0D;
+    const CODBO2: u8 = 0x1B;
+    const ARGB32: u8 = 0x01;
+    const RGB24: u8 = 0x02;
+    const GA16: u8 = 0x03;
+    const A8: u8 = 0x04;
+    const A8b: u8 = 0x05;
+    const JPG: u8 = 0x07;
+    const DXT1: u8 = 0x0B;
+    const DXT2: u8 = 0x0C;
+    const DXT3: u8 = 0x0D;
+    const DXT5: u8 = 0x0E;
+    const CUBEMAP: u8 = 1 << 2;
+
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        fromResult(Binary_Iwi::new(r).map(|s| arc(s, |s| &mut s.me)))
     }
+
+    pub fn new(r: &mut Stream) -> io::Result<Self> {
+        let (header, mips, format, bytes) = HEADER::read(r)?;
+        Ok(Self { header, mips, bytes, format, me: Weak::new() })
+    }
+
+    pub fn create<T>(&self, _platform: &str, func: impl FnOnce(Box<dyn Any>) -> T) -> io::Result<T> {
+        Ok(func(Box::new(TextureAsBytes { bytes: self.bytes.clone(), format: Arc::new(self.format.1) as AnyArc, spans: self.mips.clone() })))
+    }
+}
+
+impl ITexture for Binary_Iwi {
+    fn width(&self) -> i32 { let width = self.header.Width; width as i32 }
+    fn height(&self) -> i32 { let height = self.header.Height; height as i32 }
+    fn depth(&self) -> i32 { 0 }
+    fn mipMaps(&self) -> i32 { self.mips.len() as i32 }
+    fn texFlags(&self) -> TextureFlags { let flags = self.header.Flags; if (flags & Self::CUBEMAP) != 0 { TextureFlags::CUBE_TEXTURE } else { TextureFlags::empty() } }
+    fn create(&self, platform: &str, func: &mut dyn FnMut(&dyn Any)) -> io::Result<()> { Self::create(self, platform, |x| func(&*x)) }
 }
 
 impl IHaveMetaInfo for Binary_Iwi {
     fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> { vec![
-        MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent {
-            type_: "IWI".into(),
-            name: file.map_or(String::new(), |s| fileName(&s.path)),
-            value: Tag::Str("IWI".into()),
-            ..Default::default()
-        })), vec![], false),
+        content("Texture", file, thisTexture(&self.me)),
+        MetaInfo::new(Some("Texture".into()), Tag::None, vec![
+            node(format!("Format: {}", formatName(self.format.0))),
+            node(format!("Width: {}", { let width = self.header.Width; width })),
+            node(format!("Height: {}", { let height = self.header.Height; height })),
+            node(format!("Mipmaps: {}", self.mips.len())),
+        ], false),
     ] }
 }
 

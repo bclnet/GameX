@@ -1,5 +1,6 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using GameX.EA.Netcode.UO;
 using System;
 using System.Collections.Generic;
 
@@ -44,11 +45,85 @@ public class ColorPickerGump : Gump {
     public ushort SelectedHue => _box.SelectedHue;
 
     public override void OnButtonClick(int buttonID) {
-        // 1 is the 0x5669 eyedropper. No local target callback, so it does not send.
-        if (buttonID != 0 || _sent || IsDisposed) return;
+        if (IsDisposed) return;
+        if (buttonID == 1) {
+            // color picker
+            if (World.TargetManager.IsTargeting)
+                World.TargetManager.CancelTarget();
+            World.TargetManager.SetTargeting(EntityTargeted, CursorType.Target, TargetType.Neutral);
+            return;
+        }
+        if (buttonID != 0 || _sent) return;
         _sent = true;
         OnOk(_box.SelectedHue);
         Dispose();
+    }
+
+    void EntityTargeted(uint serial, ushort graphic, int x, int y, sbyte z) {
+        if (serial == 0) return;
+        if (!TryStoredHue(serial, out var hue, out var parent)) return;
+        _box.SelectedHue = hue;
+        if (_box.SelectedHue == hue)
+            _slider.Value = _box.Graduation;
+        else {
+            // If the hue is not valid (rejected by the setter), send a message to the user
+            var badHueMessage = UOGamePackets.ClilocText(1042295);
+            World.MessageManager.HandleMessage(
+                parent,
+                badHueMessage,
+                "System",
+                0,
+                MessageType.Regular,
+                3,
+                1
+            );
+        }
+    }
+
+    bool TryStoredHue(uint serial, out ushort hue, out object parent) {
+        hue = 0;
+        parent = null;
+        if (World.Mobiles.TryGetValue(serial, out var mobObj) && mobObj is Mobile mobile) {
+            parent = mobile;
+            hue = mobile.Hue;
+            return true;
+        }
+        if (World.Items.TryGetValue(serial, out var itemObj) && itemObj is Item item) {
+            parent = item;
+            hue = item.Hue;
+            return true;
+        }
+        var equip = new List<UOEquipState>();
+        foreach (var kv in World.Mobiles) {
+            UOLoginNet.CopyEquip(kv.Key, equip);
+            for (var i = 0; i < equip.Count; i++) {
+                if (equip[i].Serial != serial) continue;
+                hue = equip[i].Hue;
+                if (World.Items.TryGetValue(serial, out var wornObj)) parent = wornObj;
+                return true;
+            }
+        }
+        var contents = new List<UOContainedState>();
+        var pack = UOLoginNet.PlayerBackpack;
+        if (pack != 0 && TryContentsHue(pack, serial, contents, out hue, out parent)) return true;
+        foreach (var gump in UIManager.Gumps) {
+            if (gump.IsDisposed || gump is not ContainerGump bag) continue;
+            if (TryContentsHue(bag.ServerSerial, serial, contents, out hue, out parent)) return true;
+        }
+        return false;
+    }
+
+    bool TryContentsHue(uint container, uint serial, List<UOContainedState> contents, out ushort hue, out object parent) {
+        hue = 0;
+        parent = null;
+        UOLoginNet.CopyContents(container, contents);
+        for (var i = 0; i < contents.Count; i++) {
+            if (contents[i].Serial != serial) continue;
+            hue = contents[i].Hue;
+            if (World.Items.TryGetValue(serial, out var rowObj)) parent = rowObj;
+            return true;
+        }
+        return false;
     }
 
     public override bool Draw(int x, int y) {
@@ -160,7 +235,28 @@ public class ColorPickerGump : Gump {
             }
         }
 
-        public ushort SelectedHue => _selectedIndex < 0 || _selectedIndex >= _hues.Length ? (ushort)0 : _hues[_selectedIndex];
+        public ushort SelectedHue {
+            get => _selectedIndex < 0 || _selectedIndex >= _hues.Length ? (ushort)0 : _hues[_selectedIndex];
+            set => SelectHue(value);
+        }
+
+        void SelectHue(ushort desiredHue) {
+            // revert setting the Graduation later if it does not contain the desired color
+            int previousGraduation = Graduation;
+
+            // When calculating the color from the graduation, it's incremented twice by one in CreateTexture()
+            // To revert this we could subtract two but to avoid negative values, adding 3 does the same thing because of the modulo
+            Graduation = (desiredHue + 3) % 5;
+
+            for (int i = 0; i < _hues.Length; i++) {
+                if (_hues[i] == desiredHue) {
+                    SelectedIndex = i;
+                    return;
+                }
+            }
+
+            Graduation = previousGraduation;
+        }
 
         public override void OnMouseClick(int x, int y) {
             if (Width < Columns || Height < Rows) return;

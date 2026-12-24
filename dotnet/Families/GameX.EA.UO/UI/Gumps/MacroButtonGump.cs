@@ -77,8 +77,8 @@ public class MacroButtonGump : AnchorableGump {
         if (Math.Abs(off.X) < 5 && Math.Abs(off.Y) < 5) RunMacro();
     }
 
-    public override bool OnMouseDoubleClick(int x, int y) {
-        if (CastSpellsByOneClick) return false;
+    public override bool OnMouseDoubleClick(int x, int y, int button) {
+        if (CastSpellsByOneClick || button != 1) return false;
         RunMacro();
         return true;
     }

@@ -23,7 +23,6 @@ public sealed class IgnoreManagerGump : Gump {
         Y = 80;
         CanMove = true;
         CanCloseWithRightClick = true;
-        AcceptMouseInput = true;
         Build();
     }
 
@@ -45,7 +44,7 @@ public sealed class IgnoreManagerGump : Gump {
 
     public override void OnButtonClick(int buttonID) {
         if (buttonID == AddId) {
-            AddName();
+            World.TargetManager.SetTargeting(CursorTarget.IgnorePlayerTarget, CursorType.Target, TargetType.Neutral);
             return;
         }
         var index = buttonID - RemoveBase;
@@ -55,6 +54,17 @@ public sealed class IgnoreManagerGump : Gump {
     }
 
     public override void OnKeyboardReturn(int textID, string text) => AddName();
+
+    /// <summary>Rebuild the ignore rows.</summary>
+    public void Redraw() {
+        Build();
+    }
+
+    public override void Dispose() {
+        if (World.TargetManager.IsTargeting)
+            World.TargetManager.CancelTarget();
+        base.Dispose();
+    }
 
     void AddName() {
         var text = _box != null && !_box.IsDisposed ? _box.Text : _draft;

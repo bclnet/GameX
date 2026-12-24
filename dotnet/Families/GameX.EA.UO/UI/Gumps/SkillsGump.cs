@@ -326,10 +326,12 @@ public sealed class SkillsGump : Gump {
                 return;
             }
             // Half of the 88 by 44 button, the offset StandardSkillsGump uses.
-            UIManager.Add(new SkillButtonGump(_owner.World, index, SkillName(_skill), Mouse.Position.X - 44, Mouse.Position.Y - 22));
+            var gump = new SkillButtonGump(_owner.World, index, SkillName(_skill), Mouse.Position.X - 44, Mouse.Position.Y - 22);
+            UIManager.Add(gump);
+            UIManager.AttemptDragControl(gump, true);
         }
 
-        public override bool OnMouseDoubleClick(int x, int y) {
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
             UOLoginNet.UseSkill(_skill.Id);
             return true;
         }
@@ -346,7 +348,8 @@ public sealed class SkillsGump : Gump {
 
         public IconPic(SkillsGump owner) : base(160, 0, 0x82D, 0) => _owner = owner;
 
-        public override bool OnMouseDoubleClick(int x, int y) {
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            if (button != 1) return base.OnMouseDoubleClick(x, y, button);
             if (!_owner.Minimized) return false;
             _owner.Minimized = false;
             return true;

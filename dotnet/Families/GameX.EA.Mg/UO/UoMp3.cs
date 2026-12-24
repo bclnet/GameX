@@ -27,6 +27,8 @@ static class UoMp3 {
 
     public static void SetEnabled(bool on) => _play?.SetEnabled(on);
 
+    public static void SetVolume(float volume) => _play?.SetVolume(volume);
+
     public static void Stop() {
         var play = _play;
         _play = null;
@@ -69,6 +71,11 @@ static class UoMp3 {
             if (_dead || _inst.IsDisposed) return;
             if (on) _inst.Resume();
             else _inst.Pause();
+        }
+
+        public void SetVolume(float volume) {
+            if (_dead || _inst.IsDisposed) return;
+            _inst.Volume = volume;
         }
 
         void OnNeeded(object sender, EventArgs e) {

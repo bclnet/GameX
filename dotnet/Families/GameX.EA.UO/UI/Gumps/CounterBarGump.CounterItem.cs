@@ -12,15 +12,18 @@ namespace GameX.EA.UO;
 /// ClassicUO CounterItem. Item art is the same ArtOf path as the bar: it is not a gump graphic.
 /// UIManager does not dispatch drag or a context menu. A held left button that moves four pixels lifts the cell.
 /// A left click uses the item when CastSpellsByOneClick is on, and a double-click uses it when that flag is off. The flag defaults off.
-/// Abbreviated counts and the low-amount red border stay off. Those profile flags default that way.
+/// Abbreviated counts read CounterBarDisplayAbbreviatedAmount and CounterBarAbbreviatedAmount. The low-amount red border reads CounterBarHighlightOnAmount and CounterBarHighlightAmount. Those flags default off.
 /// </summary>
 public sealed partial class CounterBarGump {
     const int DragOffset = 22;
     const int DragStart = 4;
     const int MenuKey = 0x57200031;
 
-    /// <summary>ClassicUO ties this to the border. This bar has no border toggle, so the flag stands alone.</summary>
-    public bool ReadOnly { get; set; }
+    /// <summary>ClassicUO ties this to the border. Help text keeps the border shown so a first item can still be dropped.</summary>
+    public bool ReadOnly {
+        get => !ShowBorder;
+        set => ShowBorder = !value || (_help1 != null && _help1.IsVisible);
+    }
 
     void SetupLayout() => Layout();
 
@@ -132,7 +135,7 @@ public sealed partial class CounterBarGump {
         }
 
         void CompareToSelected() {
-            UIManager.Add(new CompareDialog(_gump.World,
+            UIManager.Add(new EntryDialog(_gump.World, 250, 160,
                 "Compare to value\n(leave empty to reset)",
                 CompareToDialogClosed, _amount.ToString()));
         }
@@ -140,7 +143,7 @@ public sealed partial class CounterBarGump {
         void CompareToDialogClosed(string newValue) {
             if (string.IsNullOrEmpty(newValue)) CompareTo = 0;
             else if (int.TryParse(newValue, out var parsed)) CompareTo = parsed;
-            else UIManager.Add(new CompareDialog(_gump.World,
+            else UIManager.Add(new EntryDialog(_gump.World, 250, 180,
                 "Compare to value\n(leave empty to reset)\n\nThe value must be a valid number!",
                 CompareToDialogClosed, newValue));
         }
@@ -156,7 +159,10 @@ public sealed partial class CounterBarGump {
         public void Use() {
             if (Graphic == 0) return;
             var serial = FindSerial(Graphic, Hue ?? 0xFFFF);
-            if (serial != 0) UOLoginNet.Use(serial);
+            if (serial != 0) {
+                UOLoginNet.Use(serial);
+                _gump.World.Macros.NoteLastObject(serial);
+            }
         }
 
         public override void Update() {
@@ -174,15 +180,17 @@ public sealed partial class CounterBarGump {
             }
             var previous = _amount;
             _amount = Total(Graphic, Hue);
-            if (_amount > previous) {
-                _hi = UpHue;
-                _hiTime = GlobalTime.Ticks;
+            if (UOSettings.GetBool("CounterBarHighlightOnChange", true)) {
+                if (_amount > previous) {
+                    _hi = UpHue;
+                    _hiTime = GlobalTime.Ticks;
+                }
+                else if (_amount < previous) {
+                    _hi = DownHue;
+                    _hiTime = GlobalTime.Ticks;
+                }
             }
-            else if (_amount < previous) {
-                _hi = DownHue;
-                _hiTime = GlobalTime.Ticks;
-            }
-            _image.SetAmount(DisplayText());
+            _image.SetAmount(CalculateDisplayAmountText());
         }
 
         public override void OnMouseClick(int x, int y) {
@@ -195,9 +203,15 @@ public sealed partial class CounterBarGump {
             if (UOSettings.GetBool("CastSpellsByOneClick", false)) Use();
         }
 
-        public override bool OnMouseDoubleClick(int x, int y) {
-            if (!UOSettings.GetBool("CastSpellsByOneClick", false)) Use();
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            if (button == 1 && !UOSettings.GetBool("CastSpellsByOneClick", false)) Use();
             return true;
+        }
+
+        public override void OnMouseUp(int x, int y, int button) {
+            if (button == 3 && GameController.Alt && !_gump.ReadOnly) RemoveItem();
+            // ClassicUO right-up with no modifier falls through to Control.OnMouseUp, which shows ContextMenu.
+            else if (button == 3 && !GameController.Alt && !GameController.Shift && !GameController.Ctrl) ShowMenu();
         }
 
         public override bool Draw(int x, int y) {
@@ -219,8 +233,19 @@ public sealed partial class CounterBarGump {
             var drew = base.Draw(x, y);
             if (sink != null) {
                 var hot = UIManager.MouseOverControl == this;
-                Frame(sink, hot ? YellowKey : GrayKey, hot ? YellowPx : GrayPx, x, y, Width, Height);
+                if (hot) Frame(sink, YellowKey, YellowPx, x, y, Width, Height);
+                else if (UOSettings.GetBool("CounterBarHighlightOnAmount", false)
+                    && CalculateDisplayAmount() < UOSettings.GetInt("CounterBarHighlightAmount", 5)
+                    && Graphic != 0)
+                    Frame(sink, RedKey, RedPx, x, y, Width, Height);
+                else Frame(sink, GrayKey, GrayPx, x, y, Width, Height);
             }
+            if (UIManager.MouseOverControl == this && Graphic != 0) {
+                var serial = FindSerial(Graphic, Hue ?? 0xFFFF);
+                if (serial != 0) SetTooltip(serial);
+                else ClearTooltip();
+            }
+            else ClearTooltip();
             return drew;
         }
 
@@ -254,8 +279,8 @@ public sealed partial class CounterBarGump {
             if (!Mouse.LButtonPressed || UIManager.LastControlMouseDown(1) != this) return;
             var d = Mouse.LDragOffset;
             if (d.X > -DragStart && d.X < DragStart && d.Y > -DragStart && d.Y < DragStart) return;
-            var w = Width > 0 ? Width : Cell - Pad * 2;
-            var h = Height > 0 ? Height : Cell - Pad * 2;
+            var w = Width > 0 ? Width : _gump.Cell - Pad * 2;
+            var h = Height > 0 ? Height : _gump.Cell - Pad * 2;
             var host = new DraggableGump(_gump.World) {
                 X = Mouse.LClickPosition.X - DragOffset,
                 Y = Mouse.LClickPosition.Y - DragOffset,
@@ -268,19 +293,37 @@ public sealed partial class CounterBarGump {
             Width = w;
             Height = h;
             UIManager.Add(host);
+            UIManager.AttemptDragControl(host, true);
             _gump.SetupLayout();
         }
 
-        // A lone 1 is blank. ± is the equal mark. Abbreviated counts stay off (profile default).
-        string DisplayText() {
-            var n = _amount - CompareTo;
+        // A lone 1 is blank. ± is the equal mark. Abbreviated counts read CounterBarDisplayAbbreviatedAmount.
+        int CalculateDisplayAmount() => _amount - CompareTo;
+
+        string CalculateDisplayAmountText() {
+            var displayAmount = CalculateDisplayAmount();
+            var prefix = CalculateAmountPrefix(displayAmount);
+            if (prefix.Length == 0 && displayAmount == 1) return "";
+            var displayText = prefix + displayAmount.ToString();
+            if (UOSettings.GetBool("CounterBarDisplayAbbreviatedAmount", false)
+                && Math.Abs(displayAmount) >= UOSettings.GetInt("CounterBarAbbreviatedAmount", 1000))
+                displayText = prefix + IntToAbbreviatedString(displayAmount);
+            return displayText;
+        }
+
+        string CalculateAmountPrefix(int displayAmount) {
             var prefix = "";
             if (CompareTo != 0) {
-                if (n == 0) prefix = "\u00B1";
-                else if (n > 0) prefix = "+";
+                if (displayAmount == 0) prefix = "\u00B1";
+                else if (displayAmount > 0) prefix = "+";
             }
-            if (prefix.Length == 0 && n == 1) return "";
-            return prefix + n.ToString();
+            return prefix;
+        }
+
+        static string IntToAbbreviatedString(int num) {
+            if (num > 999999 || num < -999999) return string.Format("{0}M+", num / 1000000);
+            if (num > 999 || num < -999) return string.Format("{0}K+", num / 1000);
+            return num.ToString();
         }
 
         static bool Partial(ushort graphic) {
@@ -303,7 +346,10 @@ public sealed partial class CounterBarGump {
             if (slot != null) return slot;
             var c = fallback;
             var assets = UltimaOnline.Current?.Assets;
-            if (assets != null && assets.TryHueRamp(hue, out var ramp) && ramp != null && ramp.Length > 0) {
+            // ClassicUO sets AlphaBlendControl.Hue to 1165/1166. GetHueVector subtracts 1 from a nonzero hue.
+            var index = hue & 0x7FFF;
+            if (index != 0) index--;
+            if (index != 0 && assets != null && assets.TryHueRamp(index, out var ramp) && ramp != null && ramp.Length > 0) {
                 var i = ramp.Length > 16 ? 16 : ramp.Length - 1;
                 if (ramp[i] != 0) c = (ushort)(ramp[i] | 0x8000);
             }
@@ -353,58 +399,6 @@ public sealed partial class CounterBarGump {
             public void SetAmount(string amount) {
                 if (_label.Text != amount) _label.Text = amount;
             }
-        }
-    }
-
-    /// <summary>ClassicUO EntryDialog for the compare value. OK and Enter apply it. No packet.</summary>
-    sealed class CompareDialog : Gump {
-        readonly Action<string> _action;
-        readonly TextBox _box;
-
-        public CompareDialog(World world, string message, Action<string> action, string initial) : base(world, 0, 0) {
-            _action = action;
-            CanMove = false;
-            CanCloseWithRightClick = false;
-            CanCloseWithEsc = false;
-            AcceptMouseInput = true;
-            WantUpdateSize = false;
-            LayerOrder = UILayer.Over;
-            Width = 250;
-            var lines = (message ?? "").Split('\n');
-            var boxY = 45 + lines.Length * 16 + 7;
-            Height = boxY + 80;
-            if (Height < 160) Height = 160;
-            var sample = Mouse.Current;
-            var bw = sample.BufW > 0 ? sample.BufW : 640;
-            var bh = sample.BufH > 0 ? sample.BufH : 480;
-            X = (bw - Width) >> 1;
-            Y = (bh - Height) >> 1;
-            Add(new ResizePic(0x0A28) { Width = Width, Height = Height, AcceptMouseInput = false, CanMove = false });
-            for (var i = 0; i < lines.Length; i++)
-                Add(new Label(lines[i], false, 0x0386, 1) { X = 40, Y = 45 + i * 16, AcceptMouseInput = false });
-            Add(new ResizePic(0x0BB8) { X = 40, Y = boxY - 2, Width = Width - 90, Height = 25, AcceptMouseInput = false, CanMove = false });
-            _box = new TextBox { X = 42, Y = boxY, Width = Width - 94, Height = 25, Hue = 0x0481, MaxLength = 12 };
-            _box.Text = initial ?? "";
-            Add(_box);
-            var ok = new Button(0, 0x0481, 0x0482, 0x0483) { ButtonAction = ButtonAction.Activate };
-            if (!ok.IsDisposed) {
-                ok.X = (Width - ok.Width) >> 1;
-                ok.Y = Height - 45;
-                Add(ok);
-            }
-            _box.SetKeyboardFocus();
-        }
-
-        public override void OnButtonClick(int buttonID) {
-            if (buttonID != 0 || IsDisposed) return;
-            _action?.Invoke(_box.Text);
-            Dispose();
-        }
-
-        public override void OnKeyboardReturn(int textID, string text) {
-            if (IsDisposed) return;
-            _action?.Invoke(_box.Text);
-            Dispose();
         }
     }
 

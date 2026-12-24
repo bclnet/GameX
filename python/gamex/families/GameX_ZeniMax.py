@@ -60,6 +60,8 @@ _void = importlib.import_module("gamex.families.ZeniMax.formats.arkane+void.bina
 Binary_Void = _void.Binary_Void
 from gamex.families.Valve.formats.binary import Binary_Vpk
 from gamex.families.Uncore.formats.binary import Binary_Txt
+from gamex.families.Crytek.formats.cryengine.binary import Binary_Cry3
+from gamex.families.GameX_Crytek import CrytekArchive
 from gamex.families.GameX_Valve import ValveArchive
 from gamex.families.GameX_Uncore import UncoreArchive
 
@@ -68,7 +70,7 @@ class ArkaneArchive(BinaryArchive):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         match state.game.engine[0]:
-            # case 'CryEngine': self.assetFactoryFunc = Crytek.CrytekArchive.AssetFactory
+            case 'CryEngine': self.assetFactoryFunc = CrytekArchive.assetFactory
             # case 'Unreal': self.assetFactoryFunc = Epic.EpicArchive.AssetFactory
             case 'Source': self.assetFactoryFunc = ValveArchive.assetFactory
             # case 'idTech7': self.assetFactoryFunc = Id.IdArchive.AssetFactory
@@ -82,7 +84,7 @@ class ArkaneArchive(BinaryArchive):
         match game.engine[0]:
             case 'Danae': return Binary_Danae()
             case 'Void': return Binary_Void()
-            # case 'CryEngine': return Binary_Void()
+            case 'CryEngine': return Binary_Cry3(None)
             # case 'Unreal': return Binary_Void()
             case 'Source': return Binary_Vpk()
             # case 'idTech7': return Binary_Void()

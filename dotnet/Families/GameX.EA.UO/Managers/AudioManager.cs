@@ -26,6 +26,7 @@ public sealed class AudioManager {
     readonly int[] _currentMusicIndices = { 0, 0 };
     static MethodInfo _playEffect;
     static MethodInfo _playScore;
+    static MethodInfo _setVolume;
     static bool _uoMusicLooked;
 
     public int LoginMusicIndex { get; private set; }
@@ -40,7 +41,7 @@ public sealed class AudioManager {
     public bool EnableMusic => UOSettings.GetBool("EnableMusic", true);
     public int MusicVolume => UOSettings.GetInt("MusicVolume", 100);
     public bool EnableCombatMusic => UOSettings.GetBool("EnableCombatMusic", true);
-    public bool ReproduceSoundsInBackground { get; set; }
+    public bool ReproduceSoundsInBackground => UOSettings.GetBool("ReproduceSoundsInBackground", false);
     public bool LoginMusic => UOSettings.GetBool("loginMusic", true);
     public int LoginMusicVolume => UOSettings.GetInt("loginMusicVolume", 70);
 
@@ -243,10 +244,11 @@ public sealed class AudioManager {
     }
 
     // Origin.UO cannot reference GameX.EA.Mg because that project is net10.0. The players live on UoMusic.
-    static void InvokeUoMusic(bool music, int index) {
+    static void InvokeUoMusic(bool music, int index, float volume = 0f) {
         try {
             var method = UoMusicMethod(music);
-            method?.Invoke(null, new object[] { index });
+            if (music) method?.Invoke(null, new object[] { index });
+            else method?.Invoke(null, new object[] { index, volume });
         }
         catch { }
     }
@@ -263,13 +265,23 @@ public sealed class AudioManager {
                     asm = Assembly.LoadFrom(file);
                 }
                 var type = asm.GetType("GameX.EA.Mg.UO.UoMusic");
-                _playEffect = type?.GetMethod("PlayEffect");
+                _playEffect = type?.GetMethod("PlayEffect", new[] { typeof(int), typeof(float) });
                 _playScore = type?.GetMethod("PlayScore");
+                _setVolume = type?.GetMethod("SetVolume");
                 _uoMusicLooked = true;
             }
             catch { _uoMusicLooked = true; }
         }
         return music ? _playScore : _playEffect;
+    }
+
+    // ClassicUO Sound.Volume writes SoundInstance.Volume. Music tracks use Delay 0.
+    static void ApplyMusicVolume(float volume) {
+        try {
+            UoMusicMethod(true);
+            _setVolume?.Invoke(null, new object[] { volume });
+        }
+        catch { }
     }
 
     sealed class Track {
@@ -297,7 +309,8 @@ public sealed class AudioManager {
                 else if (value > 1f) value = 1f;
                 _volume = value;
                 _instanceVolume = Math.Max(value - _volumeFactor, 0f);
-                // device playback stays on UoMp3
+                // ClassicUO Sound.Volume writes the instance. Delay 0 is music.
+                if (Delay == 0) ApplyMusicVolume(_instanceVolume);
             }
         }
 
@@ -316,7 +329,7 @@ public sealed class AudioManager {
             Volume = volume;
             Playing = true;
             if (Volume > 0f) {
-                if (Delay == 250) InvokeUoMusic(false, Index);
+                if (Delay == 250) InvokeUoMusic(false, Index, Volume);
                 else if (Delay == 0) InvokeUoMusic(true, Index);
             }
             return true;

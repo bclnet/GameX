@@ -12,8 +12,8 @@ namespace GameX.EA.UO;
 /// The player bar is 0x0807 in war and 0x0803 in peace. Another mobile is 0x0804, or 0x0807 when flag 0x40 is set.
 /// Hits, mana, and stamina are clipped with GumpArtDraw.Pic the same way the static hits line clips 0x0805.
 /// Poison is 0x0808 and yellow is 0x0809, from TryHealthBar. A party overlay uses hue 63 or 353.
-/// The name is a label. IsRenamable is not stored, and StbTextBox is not given keys, so rename is not sent.
-/// Out of range is Chebyshev distance past ViewRange. CloseHealthBarType 1 disposes an unanchored bar when the mobile is gone, and 2 when a present mobile is dead or a gone mobile's corpse exists.
+/// The name is an StbTextBox. Rename is stored from TryStatus Renamable and sent with Send_RenameRequest.
+/// Out of range is a missing mobile. CloseHealthBarType 1 disposes an unanchored bar when the mobile is gone, and 2 when a present mobile is dead or a gone mobile's corpse exists.
 /// Party members stay open. The first out-of-range frame of a gone mobile calls CloseStatus unless that serial is LastAttack.
 /// </summary>
 public sealed class MobileHealthGump : AnchorableGump {
@@ -30,9 +30,9 @@ public sealed class MobileHealthGump : AnchorableGump {
     const int Heal2 = 2;
 
     GumpPic _background;
-    Label _nameLabel;
+    StbTextBox _textBox;
     Button _heal1, _heal2;
-    bool _inParty, _isDead, _outOfRange, _canChangeName, _seen;
+    bool _inParty, _isDead, _outOfRange, _canChangeName, _seen, _targetBroke;
     bool _triple, _hitsRed, _manaRed, _stamRed;
     string _name = "";
     ushort _red, _blue, _lineHue, _hitsFillGraphic, _hitsFillHue;
@@ -42,12 +42,10 @@ public sealed class MobileHealthGump : AnchorableGump {
     public MobileHealthGump(World world, uint serial) : base(world, serial, serial) {
         GumpType = GameX.EA.UO.GumpType.HealthBar;
         CanMove = true;
-        AcceptMouseInput = true;
         CanCloseWithRightClick = true;
         WantUpdateSize = false;
-        // IsRenamable is not on the mobile or the status block.
-        _canChangeName = false;
-        if (serial != 0) UOLoginNet.Send(OutgoingPackets.Send_StatusRequest(serial));
+        _canChangeName = UOLoginNet.TryStatus(serial, out var renameSt) && renameSt.Renamable;
+        if (serial != 0) UOLoginNet.RequestMobileStatus(serial, true);
         Build();
     }
 
@@ -73,27 +71,89 @@ public sealed class MobileHealthGump : AnchorableGump {
     }
 
     public override void OnMouseClick(int x, int y) {
-        if (UOLoginNet.HasTarget || World.TargetManager.IsTargeting) {
+        if (World.TargetManager.IsTargeting) {
+            if (TryMobile(out var targetMobile))
+                World.TargetManager.Target(LocalSerial, targetMobile.Body, targetMobile.X, targetMobile.Y, (sbyte)targetMobile.Z);
+            Mouse.LastLeftButtonClickTime = 0;
+        }
+        else if (UOLoginNet.HasTarget) {
             UOLoginNet.TargetSerial(LocalSerial);
             Mouse.LastLeftButtonClickTime = 0;
         }
         base.OnMouseClick(x, y);
     }
 
-    public override bool OnMouseDoubleClick(int x, int y) {
+    public override void OnMouseDown(int x, int y, int button) {
+        if (button != 1) return;
+        if (World.TargetManager.IsTargeting || UOLoginNet.HasTarget) {
+            _targetBroke = true;
+            if (World.TargetManager.IsTargeting) {
+                if (TryMobile(out var targetMobile))
+                    World.TargetManager.Target(LocalSerial, targetMobile.Body, targetMobile.X, targetMobile.Y, (sbyte)targetMobile.Z);
+                Mouse.LastLeftButtonClickTime = 0;
+            }
+            else if (UOLoginNet.HasTarget) {
+                UOLoginNet.TargetSerial(LocalSerial);
+                Mouse.LastLeftButtonClickTime = 0;
+            }
+        }
+        else if (_canChangeName) {
+            if (_textBox != null) _textBox.IsEditable = false;
+            RestoreSay();
+        }
+        base.OnMouseDown(x, y, button);
+    }
+
+    public override bool OnMouseDoubleClick(int x, int y, int button) {
+        if (button != 1) return false;
+        if (_canChangeName) {
+            if (_textBox != null) _textBox.IsEditable = false;
+            RestoreSay();
+        }
         if (LocalSerial == UOLoginNet.PlayerSerial) {
-            if (UIManager.GetGump<StatusGump>() == null)
-                UIManager.Add(new StatusGump(World) { X = X, Y = Y });
+            if (StatusGumpOld.FindOpen() == null) {
+                var status = StatusGumpOld.Create(World);
+                status.X = X;
+                status.Y = Y;
+                UIManager.Add(status);
+            }
             if (UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true)) Dispose();
             return true;
         }
-        if (!World.Mobiles.ContainsKey(LocalSerial)) return true;
-        if (UOLoginNet.InWarMode) UOLoginNet.Attack(LocalSerial);
+        // ClassicUO HealthBarGump.OnMouseDoubleClick returns when World.Get is null. The socket map is that presence test.
+        if (!UOLoginNet.HasMobile(LocalSerial)) return true;
+        if (UOLoginNet.InWarMode) {
+            // ClassicUO GameActions.Attack. The question returns before LastAttack is stored.
+            if (UOSettings.GetBool("EnabledCriminalActionQuery", true)
+                && UOLoginNet.HasMobile(LocalSerial)
+                && ((NotorietyFlag)UOLoginNet.Notoriety == NotorietyFlag.Innocent || (NotorietyFlag)UOLoginNet.Notoriety == NotorietyFlag.Ally)
+                && (NotorietyFlag)UOLoginNet.MobileNotoriety(LocalSerial) == NotorietyFlag.Innocent) {
+                UIManager.Add(new QuestionGump(World, "This may flag\nyou criminal!", s => {
+                    if (s) UOLoginNet.Attack(LocalSerial);
+                }));
+            }
+            else {
+                World.TargetManager.NewTargetSystemSerial = LocalSerial;
+                World.TargetManager.LastAttack = LocalSerial;
+                UOLoginNet.Attack(LocalSerial);
+            }
+        }
         else {
-            var corpse = World.CorpseManager.GetCorpseObject(LocalSerial);
-            UOLoginNet.Use(corpse != 0 ? corpse : LocalSerial);
+            // ClassicUO HealthBarGump.OnMouseDoubleClick calls OpenCorpse, then DoubleClick on the bar serial. OpenCorpse returns false for a mobile.
+            UOLoginNet.Use(LocalSerial);
+            World.Macros.NoteLastObject(LocalSerial);
+            if (TryMobile(out var usedMobile) && MacroManager.Human(usedMobile.Body))
+                World.TargetManager.NewTargetSystemSerial = LocalSerial;
         }
         return true;
+    }
+
+    public override void OnKeyboardReturn(int textID, string text) {
+        if (_textBox == null || !_textBox.IsEditable) return;
+        if (!World.Mobiles.ContainsKey(LocalSerial) && LocalSerial != UOLoginNet.PlayerSerial) return;
+        UOLoginNet.Send(OutgoingPackets.Send_RenameRequest(LocalSerial, text));
+        RestoreSay();
+        _textBox.IsEditable = false;
     }
 
     public override void OnButtonClick(int buttonID) {
@@ -110,13 +170,13 @@ public sealed class MobileHealthGump : AnchorableGump {
     void Build() {
         ClearChildren();
         _background = null;
-        _nameLabel = null;
+        _textBox = null;
         _heal1 = _heal2 = null;
         _inParty = World.Party.Contains(LocalSerial);
         var player = LocalSerial == UOLoginNet.PlayerSerial;
         var graphic = BackGraphic();
         var hue = BackHue();
-        _background = new GumpPic(0, 0, graphic, hue) { AcceptMouseInput = false };
+        _background = new BackPic(graphic, hue);
         if (!_background.IsDisposed) Add(_background);
         if (_inParty) {
             ApplySize(115, 55);
@@ -128,8 +188,11 @@ public sealed class MobileHealthGump : AnchorableGump {
             _mx = 18; _my = 33;
             _sx = 18; _sy = 45;
             _name = player ? "[* SELF *]" : CurrentName();
-            _nameLabel = new Label(_name, false, NameHue(), 3) { X = 0, Y = -2 };
-            Add(_nameLabel);
+            var partyWidth = player ? 120 : 109;
+            _textBox = new NameBox(3, 32, partyWidth, false, NameHue()) {
+                X = 0, Y = -2, Width = partyWidth, Height = 50, IsEditable = false, CanMove = true
+            };
+            Add(_textBox);
             _heal1 = new Button(Heal1, 0x0938, 0x093A, 0x0938) { X = 0, Y = 20, ButtonAction = ButtonAction.Activate };
             _heal2 = new Button(Heal2, 0x0939, 0x093A, 0x0939) { X = 0, Y = 33, ButtonAction = ButtonAction.Activate };
             Add(_heal1);
@@ -152,17 +215,23 @@ public sealed class MobileHealthGump : AnchorableGump {
             _triple = false;
             _hx = 34; _hy = 38;
             _name = CurrentName();
-            _nameLabel = new Label(_name, false, NameHue(), 1) { X = 16, Y = 14 };
-            Add(_nameLabel);
+            _canChangeName = UOLoginNet.TryStatus(LocalSerial, out var renameSt) && renameSt.Renamable;
+            _textBox = new NameBox(1, 32, 120, false, NameHue()) {
+                X = 16, Y = 14, Width = 120, Height = 15, IsEditable = false,
+                AcceptMouseInput = _canChangeName, WantUpdateSize = false, CanMove = true
+            };
+            _textBox.AcceptKeyboardInput = _canChangeName;
+            Add(_textBox);
             FitBackground();
         }
+        if (_textBox != null) _textBox.SetText(_name);
         if (AnchorType == ANCHOR_TYPE.NONE) AnchorType = ANCHOR_TYPE.HEALTHBAR;
         Refresh();
     }
 
     void Refresh() {
         var wasOut = _outOfRange;
-        var present = TryMobile(out var mobile);
+        var present = TryMobile(out _);
         var close = UOSettings.GetInt("CloseHealthBarType", 0);
         if (!present) {
             if (LocalSerial != UOLoginNet.PlayerSerial && !World.Party.Contains(LocalSerial) && (close == 1 || (close == 2 && World.CorpseManager.Exists(0, LocalSerial | 0x80000000)))) {
@@ -178,16 +247,23 @@ public sealed class MobileHealthGump : AnchorableGump {
             if (!_isDead && LocalSerial != UOLoginNet.PlayerSerial && !World.Party.Contains(LocalSerial) && UOLoginNet.IsDead(LocalSerial) && close == 2) {
                 if (CheckIfAnchoredElseDispose()) return;
             }
-            var dx = mobile.X - UOLoginNet.PlayerX;
-            var dy = mobile.Y - UOLoginNet.PlayerY;
-            if (dx < 0) dx = -dx;
-            if (dy < 0) dy = -dy;
-            _outOfRange = (dx > dy ? dx : dy) > UOLoginNet.ViewRange;
+            _outOfRange = false;
             _isDead = UOLoginNet.IsDead(LocalSerial);
         }
         var found = UOLoginNet.TryStatus(LocalSerial, out var st);
         if (_seen && wasOut && !_outOfRange && LocalSerial != 0 && (!found || st.HitsMax == 0))
             UOLoginNet.Send(OutgoingPackets.Send_StatusRequest(LocalSerial));
+        var renamable = found && st.Renamable;
+        if (_canChangeName != renamable) {
+            _canChangeName = renamable;
+            if (_textBox != null) {
+                _textBox.AcceptMouseInput = _canChangeName;
+                _textBox.AcceptKeyboardInput = _canChangeName;
+            }
+            if (!_canChangeName && _textBox != null) _textBox.IsEditable = false;
+        }
+        if (wasOut && !_outOfRange)
+            _canChangeName = !_inParty && renamable;
         _seen = true;
 
         var graphic = BackGraphic();
@@ -226,14 +302,15 @@ public sealed class MobileHealthGump : AnchorableGump {
             }
         }
 
-        if (_nameLabel != null) {
+        if (_textBox != null) {
             var name = _inParty && LocalSerial == UOLoginNet.PlayerSerial ? "[* SELF *]" : CurrentName();
             if (!string.IsNullOrEmpty(name) && name != _name) {
                 _name = name;
-                _nameLabel.Text = name;
+                _textBox.SetText(name);
             }
             var hue = NameHue();
-            if (_nameLabel.Hue != hue) _nameLabel.Hue = hue;
+            if (_textBox.Hue != hue) _textBox.Hue = hue;
+            if (_outOfRange && !_inParty) _textBox.IsEditable = false;
         }
     }
 
@@ -253,7 +330,9 @@ public sealed class MobileHealthGump : AnchorableGump {
     }
 
     ushort BackHue() {
-        if (_outOfRange || !TryMobile(out var mobile) || LocalSerial == UOLoginNet.PlayerSerial) return 0;
+        var present = TryMobile(out var mobile);
+        // ClassicUO HealthBarGump.Update: out of range, the player, a missing mobile, Criminal, and Gray use background hue 0.
+        if (_outOfRange || !present || LocalSerial == UOLoginNet.PlayerSerial) return 0;
         var noto = (NotorietyFlag)mobile.Notoriety;
         if (noto == NotorietyFlag.Criminal || noto == NotorietyFlag.Gray) return 0;
         return Notoriety.GetHue(noto);
@@ -263,7 +342,7 @@ public sealed class MobileHealthGump : AnchorableGump {
         if (_outOfRange) return _inParty ? (ushort)912 : (ushort)0x0386;
         if (_inParty && TryMobile(out var mobile)) return Notoriety.GetHue((NotorietyFlag)mobile.Notoriety);
         if (_inParty) return Notoriety.GetHue(NotorietyFlag.Gray);
-        return 0x0386;
+        return _canChangeName ? (ushort)0x000E : (ushort)0x0386;
     }
 
     string CurrentName() {
@@ -310,11 +389,59 @@ public sealed class MobileHealthGump : AnchorableGump {
         return max;
     }
 
+    void TextBoxOnMouseUp(int button) {
+        if (button != 1) return;
+        if (!World.Mobiles.ContainsKey(LocalSerial) && LocalSerial != UOLoginNet.PlayerSerial) return;
+        var p = Mouse.LDragOffset;
+        var ax = p.X < 0 ? -p.X : p.X;
+        var ay = p.Y < 0 ? -p.Y : p.Y;
+        if ((ax > ay ? ax : ay) >= 1) return;
+        if (World.TargetManager.IsTargeting) {
+            if (TryMobile(out var targetMobile))
+                World.TargetManager.Target(LocalSerial, targetMobile.Body, targetMobile.X, targetMobile.Y, (sbyte)targetMobile.Z);
+            Mouse.LastLeftButtonClickTime = 0;
+        }
+        else if (UOLoginNet.HasTarget) {
+            UOLoginNet.TargetSerial(LocalSerial);
+            Mouse.LastLeftButtonClickTime = 0;
+        }
+        else if (_canChangeName && !_targetBroke && _textBox != null) {
+            _textBox.IsEditable = true;
+            _textBox.SetKeyboardFocus();
+        }
+        _targetBroke = false;
+    }
+
+    void RestoreSay() {
+        UIManager.KeyboardFocusControl = null;
+        var say = UIManager.GetGump<WorldGump>()?.Say;
+        if (say != null) say.SetKeyboardFocus();
+    }
+
     void ClearChildren() {
         while (Children.Count > 0) {
             var c = Children[Children.Count - 1];
             c.Parent = null;
             c.Dispose();
+        }
+    }
+
+    sealed class BackPic : GumpPic {
+        public BackPic(ushort graphic, ushort hue) : base(0, 0, graphic, hue) { ContainsByBounds = true; }
+
+        public override void OnMouseClick(int x, int y) => Parent?.OnMouseClick(x, y);
+    }
+
+    sealed class NameBox : StbTextBox {
+        public NameBox(byte font, int maxCharCount, int maxWidth, bool isUnicode, ushort hue)
+            : base(font, maxCharCount, maxWidth, isUnicode, hue) { }
+
+        public override void OnMouseClick(int x, int y) => Parent?.OnMouseClick(x, y);
+
+        public override bool OnMouseDoubleClick(int x, int y, int button) => Parent?.OnMouseDoubleClick(x, y, button) ?? false;
+
+        public override void OnMouseUp(int x, int y, int button) {
+            if (Parent is MobileHealthGump gump) gump.TextBoxOnMouseUp(button);
         }
     }
 }

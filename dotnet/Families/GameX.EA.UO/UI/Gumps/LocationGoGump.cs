@@ -10,17 +10,14 @@ namespace GameX.EA.UO;
 /// ClassicUO parses, such as 100o25'S,40o04'E. The parse path asks ReverseLookup at 0,0, which
 /// is the Britannia center 1323,1624 on a 5120 by 4096 field. Lost Lands is not that path.
 /// Hue 0x40 is a point. Hue 0x33 is not. OK and Enter call the action only for a point.
-/// The 0.7 fill is an opaque dark pixel. No profile file.
+/// The gump itself does not take the mouse. The fill child does. No profile file.
 /// </summary>
 public sealed class LocationGoGump : Gump {
-    const int FillKey = 0x57500001;
     const int XCenter = 1323;
     const int YCenter = 1624;
     const int XWidth = 5120;
     const int YHeight = 4096;
 
-    // r = g = b = 4, opaque. Stand-in for AlphaBlendControl(0.7).
-    static readonly byte[] Dark = { 0x84, 0x90 };
     static readonly Regex PointCoords = new Regex(@"^(?<X>\d+)\s*[,:\s]\s*(?<Y>\d+)$", RegexOptions.CultureInvariant);
     static readonly Regex SextantCoords = new Regex(@"(?<LatDegrees>\d{1,3})[°o\s]*(?<LatMinutes>\d{2})'(?<LatDirection>[NS])[\s,]*(?<LongDegrees>\d{1,3})[°o\s]*(?<LongMinutes>\d{2})'(?<LongDirection>[EW])", RegexOptions.CultureInvariant);
 
@@ -36,11 +33,19 @@ public sealed class LocationGoGump : Gump {
         CanMove = true;
         CanCloseWithRightClick = true;
         CanCloseWithEsc = true;
-        AcceptMouseInput = true;
+        AcceptMouseInput = false;
+        IsModal = true;
         LayerOrder = UILayer.Over;
         WantUpdateSize = false;
         Width = 250;
         Height = 150;
+        Add(new AlphaBlendControl(0.7f) {
+            Width = Width,
+            Height = Height,
+            AcceptMouseInput = true,
+            CanMove = true,
+            Hue = 999,
+        });
         var caption = new Label("Enter Location", true, 0xFFFF, 1) { X = 12, Y = 12 };
         Add(caption);
         var boxW = Width - 94;
@@ -71,13 +76,6 @@ public sealed class LocationGoGump : Gump {
         base.Update();
         if (_box == null || _box.IsDisposed) return;
         Apply(_box.Text);
-    }
-
-    public override bool Draw(int x, int y) {
-        if (IsDisposed || !IsVisible) return false;
-        if (Width > 0 && Height > 0)
-            GumpArt.Sink?.DrawRaw(FillKey, x, y, Width, Height, Dark, 1, 1);
-        return base.Draw(x, y);
     }
 
     public override void OnButtonClick(int buttonID) {

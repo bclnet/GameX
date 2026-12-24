@@ -27,6 +27,7 @@ public sealed class MessageBoxGump : Gump {
         CanCloseWithEsc = false;
         AcceptMouseInput = true;
         AcceptKeyboardInput = true;
+        IsModal = true;
         LayerOrder = UILayer.Over;
         WantUpdateSize = false;
         Width = w;
@@ -97,7 +98,8 @@ public sealed class EntryDialog : Gump {
         CanMove = false;
         CanCloseWithRightClick = false;
         CanCloseWithEsc = false;
-        AcceptMouseInput = true;
+        AcceptMouseInput = false;
+        IsModal = true;
         LayerOrder = UILayer.Over;
         WantUpdateSize = false;
         Width = w;

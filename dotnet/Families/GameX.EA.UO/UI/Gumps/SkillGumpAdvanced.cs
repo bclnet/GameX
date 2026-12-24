@@ -385,7 +385,9 @@ public sealed class SkillGumpAdvanced : Gump {
                 open.Show();
                 return;
             }
-            UIManager.Add(new SkillButtonGump(_owner.World, _skill.Id, SkillName(_skill), Mouse.Position.X - 44, Mouse.Position.Y - 22));
+            var gump = new SkillButtonGump(_owner.World, _skill.Id, SkillName(_skill), Mouse.Position.X - 44, Mouse.Position.Y - 22);
+            UIManager.Add(gump);
+            UIManager.AttemptDragControl(gump, true);
         }
     }
 }

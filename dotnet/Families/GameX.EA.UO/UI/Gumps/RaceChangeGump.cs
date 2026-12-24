@@ -105,15 +105,15 @@ public sealed class RaceChangeGump : Gump {
         Show(state);
     }
 
-    /// <summary>Opens one changer. An invalid race disposes the open one and does not add another.</summary>
+    /// <summary>Opens one changer. A later packet disposes the open one and adds a new one at 50, 50. An invalid race disposes the open one and does not add another.</summary>
     public static void Open(World world, UORaceChange state) {
         var open = UIManager.GetGump<RaceChangeGump>();
         if (state.Race == 0 || state.Race > Gargoyle) {
             open?.Dispose();
             return;
         }
-        if (open == null) UIManager.Add(new RaceChangeGump(world, state));
-        else open.Show(state);
+        open?.Dispose();
+        UIManager.Add(new RaceChangeGump(world, state));
     }
 
     public override void OnButtonClick(int buttonID) {
@@ -615,6 +615,9 @@ public sealed class RaceChangeGump : Gump {
             CanMove = false;
             CanCloseWithRightClick = true;
             AcceptMouseInput = true;
+            // ClassicUO RaceChangeGump opens ColorPickerBox with IsModal and ModalClickOutsideAreaClosesThisControl.
+            IsModal = true;
+            ModalClickOutsideAreaClosesThisControl = true;
             LayerOrder = UILayer.Over;
             WantUpdateSize = false;
         }

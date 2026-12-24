@@ -10,7 +10,9 @@ workspace = true
 
 [dependencies]
 bitflags = { workspace = true }
+bytemuck = { workspace = true }
 gamex = { path = "../../core/gamex" }
 gamex-uncore = { path = "../../families/uncore" }
 gamex-wb-props = { path = "../../families/wb-props" }
 openx-poly = { path = "../../../OpenX/rust/core/poly" }
+openx-vfx = { path = "../../../OpenX/rust/vfx/vfx" }

@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Netcode.UO;
+using GameX.EA.Structs.UO;
 using System.Collections.Generic;
 
 namespace GameX.EA.UO;
@@ -9,12 +10,14 @@ namespace GameX.EA.UO;
 /// Opened for container gump 0xFFFF. Book art, page corners, and circle buttons follow ClassicUO.
 /// A content row is a spell when Amount is the 1-based index, which is ClassicUO Item.Amount.
 /// 0xBF 0x1B bits are ORed onto the content mask. A non-zero packet graphic replaces the 0x0EFA fallback.
-/// Not stored: SpellDefinition reagents, power words, mana, min skill, and tithing,
-/// World.Player.TithingPoints, World.OPL, and ActiveSpellIcons.
+/// Magery reagents are drawn from SpellsMagery. SpecialReagentsChars and the other spell tables stay out.
+/// Not stored: power words, mana, min skill, and World.OPL.
+/// Tithing is stored on UOPlayerStats.
+/// A spell icon hue is 38 while IsSpellActive is true, and 0 otherwise.
 /// Shift-click on a spell icon creates one UseSpellButtonGump for that spell id at the mouse.
 /// A second Shift-click of the same id shows that one. A click without Shift still casts on double-click.
 /// This host has no drag that pulls a child out.
-/// A spell icon shows ClilocText of that book's offset plus the 0-based index, max width 250. A drag clears it.
+/// A spell icon holds ClilocText of that book's offset plus the 0-based index, max width 250.
 /// </summary>
 public sealed class SpellbookGump : Gump {
     readonly BookPic _pic;
@@ -25,22 +28,21 @@ public sealed class SpellbookGump : Gump {
     readonly List<UOItemState> _worldItems = [];
     readonly List<UOMobileState> _mobiles = [];
     readonly List<UOEquipState> _equip = [];
-    readonly Tooltip _tip;
     Button[] _circles;
     BookKind _kind;
     ushort _graphic, _bookGraphic, _minGraphic;
     ulong _bits;
     int _maxPage = 1;
     int _rev = -1;
+    int _enqueuePage = -1;
     bool _ready, _minimized;
 
     public SpellbookGump(uint serial) : base(UIManager.GetGump<WorldGump>()?.World, serial, serial) {
-        _tip = new Tooltip(World);
         X = 64;
         Y = 64;
         CanMove = true;
         CanCloseWithRightClick = true;
-        AcceptMouseInput = true;
+        AcceptMouseInput = false;
         _bookGraphic = 0x08AC;
         _minGraphic = 0x08BA;
         _pic = new BookPic(this, _bookGraphic);
@@ -51,41 +53,34 @@ public sealed class SpellbookGump : Gump {
         Add(_left);
         Add(_right);
         Fill();
+        GameController.PlaySound(0x0055);
+        // ClassicUO World.OPL.Contains requests the book's property list on a miss.
+        if (serial != 0 && !UOLoginNet.TryProperties(serial, out _, out _)) UOLoginNet.RequestProperties(serial);
+    }
+
+    public override void Dispose() {
+        GameController.PlaySound(0x0055);
+        // ClassicUO SpellbookGump.Dispose saves the close point.
+        UIManager.SavePosition(LocalSerial, X, Y);
+        base.Dispose();
     }
 
     public override void Update() {
+        base.Update();
+        // ClassicUO closes when World.Items.Get is null.
+        if (!UOLoginNet.HasItem(ServerSerial)) Dispose();
+        if (IsDisposed) return;
+        if (UOLoginNet.HasItem(ServerSerial)) UOLoginNet.NoteOpened(ServerSerial);
         var rev = UOLoginNet.WorldRevision;
         if (rev != _rev) {
             _rev = rev;
             Fill();
         }
-        base.Update();
-    }
-
-    public override bool Draw(int x, int y) {
-        var drawn = base.Draw(x, y);
-        if (drawn) ShowSpellTip();
-        return drawn;
-    }
-
-    // ClassicUO icon tooltip: offset + the 0-based index, max width 250, while the pointer is over the icon and the mouse is not dragging.
-    void ShowSpellTip() {
-        string text = null;
-        if (!Mouse.IsDragging) {
-            for (var c = UIManager.MouseOverControl; c != null && c != this; c = c.Parent) {
-                if (c is SpellIcon icon) {
-                    var offset = TipOffset(_kind, icon.Index);
-                    if (offset > 0) text = UOGamePackets.ClilocText(offset + icon.Index);
-                    break;
-                }
-            }
+        // ClassicUO waits MOUSE_DELAY_DOUBLE_CLICK after the index click so a double-click can cast.
+        if (_enqueuePage >= 0 && Time.Ticks - Mouse.LastLeftButtonClickTime >= Mouse.MOUSE_DELAY_DOUBLE_CLICK) {
+            SetActivePage(_enqueuePage);
+            _enqueuePage = -1;
         }
-        if (string.IsNullOrEmpty(text)) {
-            _tip.Clear();
-            return;
-        }
-        if (_tip.IsEmpty || _tip.Text != text) _tip.SetText(text, 250);
-        _tip.Draw(UIManager.MouseX, UIManager.MouseY + 24);
     }
 
     public override void OnButtonClick(int buttonID) {
@@ -99,6 +94,7 @@ public sealed class SpellbookGump : Gump {
         UOLoginNet.CopyContents(ServerSerial, _rows);
         ulong bits = 0;
         foreach (var it in _rows) {
+            if (it.Serial == UOLoginNet.HeldSerial) continue;
             var n = it.Amount;
             if (n > 0 && n <= info.Max) bits |= 1UL << (n - 1);
         }
@@ -132,7 +128,7 @@ public sealed class SpellbookGump : Gump {
         WantUpdateSize = true;
     }
 
-    // World.Items, player equipment, and the backpack. A non-zero 0xBF 0x1B graphic replaces the 0x0EFA fallback. A book inside a nested bag is not in those three lists either, so the art stays the magery book 0x08AC unless that packet graphic is set.
+    // World.Items, player equipment, the backpack, and a contained serial. ClassicUO reads World.Items.Get, which includes a book inside a nested bag. A non-zero 0xBF 0x1B graphic replaces the 0x0EFA fallback.
     ushort FindGraphic() {
         if (World != null && World.Items.TryGetValue(LocalSerial, out var obj) && obj is Item item) return item.Graphic;
         UOLoginNet.CopyActors(_mobiles, _worldItems);
@@ -147,6 +143,7 @@ public sealed class SpellbookGump : Gump {
             foreach (var it in _pack)
                 if (it.Serial == LocalSerial) return it.Graphic;
         }
+        if (UOLoginNet.TryContained(LocalSerial, out var row) && row.Graphic != 0) return row.Graphic;
         if (UOLoginNet.TrySpellbook(LocalSerial, out var stored, out _) && stored != 0) return stored;
         return 0x0EFA;
     }
@@ -154,8 +151,8 @@ public sealed class SpellbookGump : Gump {
     static BookKind KindOf(ushort graphic) => graphic switch {
         0x2253 => BookKind.Necromancy,
         0x2252 => BookKind.Chivalry,
-        0x238C => (UOLoginNet.Features & 0x80) != 0 ? BookKind.Bushido : BookKind.Magery,
-        0x23A0 => (UOLoginNet.Features & 0x80) != 0 ? BookKind.Ninjitsu : BookKind.Magery,
+        0x238C => (UOLoginNet.ClientFlags & 0x80) != 0 ? BookKind.Bushido : BookKind.Magery,
+        0x23A0 => (UOLoginNet.ClientFlags & 0x80) != 0 ? BookKind.Ninjitsu : BookKind.Magery,
         0x2D50 => BookKind.Spellweaving,
         0x2D9D => BookKind.Mysticism,
         0x225A or 0x225B => BookKind.Mastery,
@@ -191,9 +188,15 @@ public sealed class SpellbookGump : Gump {
         var names = Names(info.Kind);
         var spell = 0;
         var done = 0;
-        for (var page = 1; page <= info.Pages; page++) {
+            for (var page = 1; page <= info.Pages; page++) {
             for (var j = 0; j < 2; j++) {
                 var right = j % 2 != 0;
+                // ClassicUO adds this label on both j passes of page 1. DrawText does not split newlines, so the two lines are two labels.
+                if (page == 1 && info.Kind == BookKind.Chivalry) {
+                    var tithing = UOLoginNet.TryPlayerStats(out var stats) ? stats.Tithing : 0;
+                    Text("Tithing points", 62, 162, 6, page);
+                    Text("Available: " + tithing, 62, 178, 6, page);
+                }
                 Text("Index", right ? 269 : 106, 10, 6, page);
                 // Mastery abilities are World.OPL plus SpellsMastery.GumpIconID. Neither is stored.
                 if (info.Kind == BookKind.Mastery && j >= 1) break;
@@ -214,7 +217,7 @@ public sealed class SpellbookGump : Gump {
                         if (!On(bits, index)) continue;
                         if ((done & 1) == 0) top++;
                         done++;
-                        Link(NameOf(names, index), dataX, 52 + y, page, info.Pages + index / 2 + 1);
+                        Link(NameOf(names, index), dataX, 52 + y, page, info.Pages + index / 2 + 1, SpellId(info.Kind, index));
                         y += 15;
                     }
                 }
@@ -223,7 +226,7 @@ public sealed class SpellbookGump : Gump {
                         if (!On(bits, spell)) continue;
                         if ((done & 1) == 0) top++;
                         done++;
-                        Link(NameOf(names, spell), dataX, 52 + y, page, top);
+                        Link(NameOf(names, spell), dataX, 52 + y, page, top, SpellId(info.Kind, spell));
                         y += 15;
                     }
                 }
@@ -247,15 +250,34 @@ public sealed class SpellbookGump : Gump {
             placed++;
             var spellId = SpellId(info.Kind, i);
             var pic = new SpellIcon(this, iconX, 40, IconOf(info, i), spellId, i);
+            var offset = TipOffset(info.Kind, i);
+            if (offset > 0) pic.SetTooltip(UOGamePackets.ClilocText(offset + i), 250);
             if (!pic.IsDisposed) Place(pic, page1);
+            if (info.Kind == BookKind.Magery) {
+                var reagents = SpellsMagery.GetSpell(i + 1).CreateReagentListString("\n");
+                if (!string.IsNullOrEmpty(reagents)) {
+                    if (info.Kind != BookKind.Mastery) {
+                        var line = new GumpPicTiled(iconX, 88, 120, 5, 0x0835);
+                        if (!line.IsDisposed) Place(line, page1);
+                    }
+                    Text("Reagents:", iconX, 92, 6, page1);
+                    var ry = 114;
+                    foreach (var reagent in reagents.Split('\n')) {
+                        if (reagent.Length == 0) continue;
+                        var lab = new Label(reagent, false, 0x0288, 9) { X = iconX, Y = ry };
+                        Place(lab, page1);
+                        ry += lab.Height;
+                    }
+                }
+            }
             if (info.Kind == BookKind.Magery) {
                 var circle = i >> 3;
                 if ((uint)circle < (uint)Circles.Length) Text(Circles[circle], topX, 10, 6, page1);
-                CastText(NameOf(names, i), nameX, 34, 6, page1, spellId);
+                Text(NameOf(names, i), nameX, 34, 6, page1);
             }
             else if (info.Kind == BookKind.Mastery) {
                 Text(MasteryGroup(i + 1), topX, 10, 6, page1);
-                Text(NameOf(names, i), nameX, 34, 6, page1);
+                CastText(NameOf(names, i), nameX, 34, 6, page1, spellId);
             }
             else CastText(NameOf(names, i), topX, 6, 6, page1, spellId);
         }
@@ -283,7 +305,7 @@ public sealed class SpellbookGump : Gump {
 
     void CastText(string text, int x, int y, byte font, int page, int spellId) => Place(new SpellName(text, font, spellId) { X = x, Y = y }, page);
 
-    /// <summary>ClassicUO SpellDefinition.ID. Magery starts at 1, necromancy at 101, chivalry at 201, bushido at 401, ninjitsu at 501, spellweaving at 601, mysticism at 678.</summary>
+    /// <summary>ClassicUO SpellDefinition.ID. Magery starts at 1, necromancy at 101, chivalry at 201, bushido at 401, ninjitsu at 501, spellweaving at 601, mysticism at 678, mastery at 701.</summary>
     static int SpellId(BookKind kind, int index) => kind switch {
         BookKind.Necromancy => 101 + index,
         BookKind.Chivalry => 201 + index,
@@ -292,10 +314,11 @@ public sealed class SpellbookGump : Gump {
         BookKind.Spellweaving => 601 + index,
         BookKind.Mysticism => 678 + index,
         BookKind.Magery => 1 + index,
+        BookKind.Mastery => 701 + index,
         _ => 0,
     };
 
-    void Link(string text, int x, int y, int page, int to) => Place(new IndexName(this, text, to) { X = x, Y = y }, page);
+    void Link(string text, int x, int y, int page, int to, int spellId) => Place(new IndexName(this, text, to, spellId) { X = x, Y = y }, page);
 
     void Place(Control c, int page) {
         Add(c, page);
@@ -303,11 +326,13 @@ public sealed class SpellbookGump : Gump {
     }
 
     void SetActivePage(int page) {
+        if (page == ActivePage) return;
         if (page < 1) page = 1;
         else if (page > _maxPage) page = _maxPage;
         ActivePage = page;
         _left.Page = page != 1 ? 0 : int.MaxValue;
         _right.Page = page != _maxPage ? 0 : int.MaxValue;
+        GameController.PlaySound(0x0055);
     }
 
     void ApplyMin() {
@@ -315,7 +340,7 @@ public sealed class SpellbookGump : Gump {
         _pic.IsVisible = true;
     }
 
-    bool Minimized {
+    public bool Minimized {
         get => _minimized;
         set {
             if (_minimized == value) return;
@@ -404,18 +429,27 @@ public sealed class SpellbookGump : Gump {
 
         public int Index { get; }
 
+        public override void Update() {
+            Hue = UOLoginNet.IsSpellActive(_id) ? (ushort)38 : (ushort)0;
+            base.Update();
+        }
+
         public override void OnMouseClick(int x, int y) {
             if (!GameController.Shift || _id <= 0) return;
             if (UseSpellButtonGump.ShowExisting(_id)) return;
-            UIManager.Add(new UseSpellButtonGump(_book.World, _id) {
+            UseSpellButtonGump gump = new UseSpellButtonGump(_book.World, _id) {
                 X = UIManager.MouseX - 22,
                 Y = UIManager.MouseY - 22,
-            });
+            };
+            UIManager.Add(gump);
+            UIManager.AttemptDragControl(gump, true);
         }
 
-        public override bool OnMouseDoubleClick(int x, int y) {
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            if (button != 1) return base.OnMouseDoubleClick(x, y, button);
+            // ClassicUO spell icon does not set Result. The control default still bubbles.
             if (_id > 0) UOLoginNet.CastSpell(_id);
-            return true;
+            return base.OnMouseDoubleClick(x, y, button);
         }
     }
 
@@ -427,7 +461,8 @@ public sealed class SpellbookGump : Gump {
             AcceptMouseInput = true;
         }
 
-        public override bool OnMouseDoubleClick(int x, int y) {
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            if (button != 1) return base.OnMouseDoubleClick(x, y, button);
             if (_id > 0) UOLoginNet.CastSpell(_id);
             return true;
         }
@@ -438,9 +473,11 @@ public sealed class SpellbookGump : Gump {
 
         public BookPic(SpellbookGump owner, ushort graphic) : base(0, 0, graphic, 0) => _owner = owner;
 
-        public override bool OnMouseDoubleClick(int x, int y) {
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            if (button != 1) return base.OnMouseDoubleClick(x, y, button);
+            // ClassicUO spellbook restore does not set Result. The GumpPic default still bubbles.
             if (_owner.Minimized) _owner.Minimized = false;
-            return true;
+            return base.OnMouseDoubleClick(x, y, button);
         }
     }
 
@@ -470,26 +507,42 @@ public sealed class SpellbookGump : Gump {
             _next = next;
         }
 
-        public override void OnMouseClick(int x, int y) => _owner.SetActivePage(_next ? _owner.ActivePage + 1 : _owner.ActivePage - 1);
+        public override void OnMouseClick(int x, int y) {
+            if (Mouse.LDragOffset.X != 0 || Mouse.LDragOffset.Y != 0) return;
+            _owner.SetActivePage(_next ? _owner.ActivePage + 1 : _owner.ActivePage - 1);
+        }
 
-        public override bool OnMouseDoubleClick(int x, int y) {
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            if (button != 1) return base.OnMouseDoubleClick(x, y, button);
+            // ClassicUO spellbook corner does not set Result. The GumpPic default still bubbles.
             _owner.SetActivePage(_next ? int.MaxValue : 1);
-            return true;
+            return base.OnMouseDoubleClick(x, y, button);
         }
     }
 
-    sealed class IndexName : Label {
+    sealed class IndexName : HoveredLabel {
         readonly SpellbookGump _owner;
         readonly int _to;
+        readonly int _id;
 
-        public IndexName(SpellbookGump owner, string text, int to) : base(text, false, 0x0288, 9) {
+        public IndexName(SpellbookGump owner, string text, int to, int id) : base(text, false, 0x0288, 0x33, 0x0288, maxwidth: 130, font: 9, style: FontStyle.Cropped) {
             _owner = owner;
             _to = to;
-            AcceptMouseInput = true;
+            _id = id;
             CanMove = true;
         }
 
-        public override void OnMouseClick(int x, int y) => _owner.SetActivePage(_to);
+        public override void OnMouseClick(int x, int y) {
+            if (Mouse.LDragOffset.X != 0 || Mouse.LDragOffset.Y != 0) return;
+            _owner._enqueuePage = _to;
+        }
+
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            if (button != 1) return base.OnMouseDoubleClick(x, y, button);
+            if (_id > 0) UOLoginNet.CastSpell(_id);
+            _owner._enqueuePage = -1;
+            return true;
+        }
     }
 
     static readonly string[] Circles = {

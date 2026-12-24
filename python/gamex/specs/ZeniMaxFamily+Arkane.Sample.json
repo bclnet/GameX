@@ -60,7 +60,7 @@
     "name": "Dishonored",
     "files": [
       {
-        "path": "TBD",
+        "path": "Abbey_01_Keys_SF.upk",
         "type": "Unknown"
       }
     ]
@@ -69,8 +69,8 @@
     "name": "Dishonored 2",
     "files": [
       {
-        "path": "TBD",
-        "type": "Unknown"
+        "path": "game1_patch.index:strings/english_m.lang",
+        "type": "Text"
       }
     ]
   },
@@ -80,6 +80,10 @@
       {
         "path": "game.cfg",
         "type": "Text"
+      },
+      {
+        "path": "GameData.pak:Materials/User/nbrock/butcher/aristo.cgf",
+        "type": "Model"
       }
     ]
   },

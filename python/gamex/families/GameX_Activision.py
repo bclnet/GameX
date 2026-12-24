@@ -3,7 +3,7 @@ from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Activision.iw import IWArchive
-from gamex.families.Activision.blizzard import BlizzardArchive
+from gamex.families.Activision.blizzard import BlizzardArchive, BlizzardFileSystem
 
 # ActivisionArchive
 class ActivisionArchive(BinaryArchive):

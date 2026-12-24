@@ -46,7 +46,6 @@ public sealed class UserMarkersGump : Gump {
     public UserMarkersGump(World world, int x, int y, List<WMapMarker> markers, string color = "none", string icon = "exit", bool isEdit = false, int markerIdx = -1)
         : base(world, 0, 0) {
         CanMove = true;
-        AcceptMouseInput = true;
         CanCloseWithRightClick = true;
         WantUpdateSize = false;
         Width = W;

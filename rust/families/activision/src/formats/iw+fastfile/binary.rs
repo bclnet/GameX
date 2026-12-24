@@ -2,23 +2,167 @@
 // PORT-SHA: f59ba82df59b0e9c
 // PORT-STATUS: partial
 //
-// PARTIAL PORT: the `.ff` `Read` and `ReadData` for Magic.FF. FastFile
-// readers live in this file. Each asset extension has a factory stub.
-// `Binary_Iwi`'s real decoder stays in C#. Not ported: CASC, `.iwd` zip,
-// `.pak`, `.ipak`, `.xpak`, and the asset bodies.
+// PARTIAL PORT: the `.ff` `Read` and `ReadData` for Magic.FF, the
+// `.pk3` / `.iwd` zip listing and `ReadData` for Magic.IWD, and the
+// `.xpak` listing for Magic.XPAK. FastFile readers live in this file.
+// Each asset extension has a factory stub. `Binary_Iwi` reads the IWi
+// header in `formats/binary.rs`. `.xpak` listing is ported. Not ported:
+// CASC, `.pak`, `.ipak`, and the asset bodies. `.xpak` `ReadData` throws
+// NotImplementedException, matching C#.
 // BO4, BOCW, and Vanguard set magic CASC and list nothing.
+// C# `XPAK_Header.Struct` is `sizeof(XPAK_Body)`, so `readS` consumes 88
+// bytes and keeps the first 16. That quirk is kept.
+// C# `file.Tag` is the `XPAK_HashEntry`. The nearest Tag this file already
+// uses for a held object is `Tag::Any`.
+//
+// `.iwd` zip: the bytes are copied out of the borrowed reader.
+// `zip` 4.2.0 finds the central directory. That crate's `ZipArchive` keeps
+// one row per name, and C# `foreach (ZipEntry entry in arc)` keeps every
+// central-directory record, including a repeated name. The listing walks
+// those records. C# `source.Tag` is the `ZipFile`; here it is `Tag::Any`
+// holding the bytes. C# `file.Tag` is the `ZipEntry`; here it is `Tag::Any`
+// holding that record's local-header offset, method, and packed size.
+// `ReadData` opens that local header. Skip is C# `entry.Size == 0`, not
+// Uncore's directory-name skip. `flags` is the central-directory
+// general-purpose bit flag, the same word SharpZipLib stores.
 
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, LazyLock};
-use openx_poly::prelude::BinaryReaderExt;
+use bytemuck::{Pod, Zeroable};
+use openx_poly::prelude::{BinaryReaderExt, IStruct};
 use openx_vfx::vfx::VfsRead;
 use std::io::{self, Cursor, Error, ErrorKind, Read, Seek, SeekFrom};
 use flate2::read::DeflateDecoder;
 use sha1::{Digest, Sha1};
 use gamex::binary::{ArcBinary, Archive, BinaryArchive, Stream, Task};
 use gamex::meta::{extension, fileName, FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager, Tag};
+use zip::ZipArchive;
 fn reader<'a>(r: Option<&'a mut dyn VfsRead>) -> io::Result<&'a mut dyn VfsRead> { r.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "r")) }
 fn fromResult<'a>(value: io::Result<Tag>) -> Task<'a, Tag> { Box::pin(std::future::ready(value)) }
+fn zipError(err: zip::result::ZipError) -> Error { Error::new(ErrorKind::InvalidData, err.to_string()) }
+
+/// The archive bytes `Read` keeps on `source.Tag` so `ReadData` can open entries after the reader is gone.
+struct ZipHeld {
+    bytes: Vec<u8>,
+}
+
+/// C# `file.Tag` is the `ZipEntry`. This is the local header that entry opens.
+#[derive(Clone, Copy)]
+struct ZipEntryHeld {
+    headerStart: u64,
+    method: u16,
+    packedSize: u64,
+}
+
+fn zipU16(bytes: &[u8], at: usize) -> io::Result<u16> {
+    bytes.get(at..at + 2).and_then(|s| s.try_into().ok()).map(u16::from_le_bytes).ok_or_else(|| Error::new(ErrorKind::InvalidData, "zip"))
+}
+fn zipU32(bytes: &[u8], at: usize) -> io::Result<u32> {
+    bytes.get(at..at + 4).and_then(|s| s.try_into().ok()).map(u32::from_le_bytes).ok_or_else(|| Error::new(ErrorKind::InvalidData, "zip"))
+}
+fn zip64Fix(extra: &[u8], size: &mut u64, packed: &mut u64, headerStart: &mut u64) {
+    let mut at = 0;
+    while at + 4 <= extra.len() {
+        let id = u16::from_le_bytes(extra[at..at + 2].try_into().unwrap());
+        let n = u16::from_le_bytes(extra[at + 2..at + 4].try_into().unwrap()) as usize;
+        at += 4;
+        if at + n > extra.len() { break; }
+        if id == 1 {
+            let mut p = at;
+            let end = at + n;
+            if *size == 0xFFFFFFFF && p + 8 <= end { *size = u64::from_le_bytes(extra[p..p + 8].try_into().unwrap()); p += 8; }
+            if *packed == 0xFFFFFFFF && p + 8 <= end { *packed = u64::from_le_bytes(extra[p..p + 8].try_into().unwrap()); p += 8; }
+            if *headerStart == 0xFFFFFFFF && p + 8 <= end { *headerStart = u64::from_le_bytes(extra[p..p + 8].try_into().unwrap()); }
+            break;
+        }
+        at += n;
+    }
+}
+
+fn listZip(bytes: &[u8], dirStart: u64) -> io::Result<Vec<Arc<FileSource>>> {
+    let mut pos = dirStart as usize;
+    let mut files = Vec::new();
+    while pos + 46 <= bytes.len() {
+        if zipU32(bytes, pos)? != 0x02014b50 { break; }
+        let flags = zipU16(bytes, pos + 8)?;
+        let method = zipU16(bytes, pos + 10)?;
+        let mut packedSize = zipU32(bytes, pos + 20)? as u64;
+        let mut fileSize = zipU32(bytes, pos + 24)? as u64;
+        let nameLen = zipU16(bytes, pos + 28)? as usize;
+        let extraLen = zipU16(bytes, pos + 30)? as usize;
+        let commentLen = zipU16(bytes, pos + 32)? as usize;
+        let mut headerStart = zipU32(bytes, pos + 42)? as u64;
+        let nameAt = pos + 46;
+        let extraAt = nameAt + nameLen;
+        let next = extraAt + extraLen + commentLen;
+        if next > bytes.len() { return Err(Error::new(ErrorKind::InvalidData, "zip")); }
+        zip64Fix(&bytes[extraAt..extraAt + extraLen], &mut fileSize, &mut packedSize, &mut headerStart);
+        let name = String::from_utf8_lossy(&bytes[nameAt..nameAt + nameLen]);
+        pos = next;
+        if fileSize == 0 { continue; }
+        files.push(Arc::new(FileSource {
+            path: name.replace('\\', "/"),
+            flags: flags as i32,
+            packedSize: packedSize as i64,
+            fileSize: fileSize as i64,
+            tag: Tag::Any(Arc::new(ZipEntryHeld { headerStart, method, packedSize })),
+            ..Default::default()
+        }));
+    }
+    Ok(files)
+}
+
+fn readZipEntry(bytes: &[u8], entry: &ZipEntryHeld) -> io::Result<Vec<u8>> {
+    let headerStart = entry.headerStart as usize;
+    if zipU32(bytes, headerStart)? != 0x04034b50 { return Err(Error::new(ErrorKind::InvalidData, "zip")); }
+    let nameLen = zipU16(bytes, headerStart + 26)? as usize;
+    let extraLen = zipU16(bytes, headerStart + 28)? as usize;
+    let start = headerStart + 30 + nameLen + extraLen;
+    let end = start + entry.packedSize as usize;
+    let packed = bytes.get(start..end).ok_or_else(|| Error::new(ErrorKind::InvalidData, "zip"))?;
+    if entry.method == 0 { return Ok(packed.to_vec()); }
+    if entry.method == 8 { return Binary_IW::inflateRaw(packed); }
+    Err(Error::new(ErrorKind::InvalidData, "zip"))
+}
+
+// Headers : XPAK (Black Ops 3)
+const XPAK_MAGIC: u32 = 0x4950414b;
+
+#[repr(C, packed)]
+#[derive(Clone, Copy, Pod, Zeroable)]
+struct XPAK_Header {
+    Magic: u32, // KAPI / IPAK
+    Zero: u16,
+    Version: u16,
+    Unknown2: u64,
+}
+impl IStruct for XPAK_Header { const Struct: (&'static str, usize) = ("<?", std::mem::size_of::<XPAK_Body>()); }
+
+#[repr(C, packed)]
+#[derive(Clone, Copy, Pod, Zeroable)]
+struct XPAK_Body {
+    DataOffset: u64,
+    DataSize: u64,
+    HashCount: u64,
+    HashOffset: u64,
+    HashSize: u64,
+    Unknown3: u64,
+    UnknownOffset: u64,
+    Unknown4: u64,
+    IndexCount: u64,
+    IndexOffset: u64,
+    IndexSize: u64,
+}
+impl IStruct for XPAK_Body { const Struct: (&'static str, usize) = ("<?", std::mem::size_of::<XPAK_Body>()); }
+
+#[repr(C, packed)]
+#[derive(Clone, Copy, Pod, Zeroable)]
+struct XPAK_HashEntry {
+    Key: u64,
+    Offset: u64,
+    Size: u64,
+}
+impl IStruct for XPAK_HashEntry { const Struct: (&'static str, usize) = ("<?", std::mem::size_of::<XPAK_HashEntry>()); }
 
 pub struct Binary_IW;
 
@@ -39,7 +183,64 @@ impl ArcBinary for Binary_IW {
                 source.magic.store(0, Ordering::Relaxed);
                 return Ok(());
             }
-            if !extension(&source.base.binPath).eq_ignore_ascii_case(".ff") { return Ok(()); }
+            let ext = extension(&source.base.binPath);
+            if ext.eq_ignore_ascii_case(".pk3") || ext.eq_ignore_ascii_case(".iwd") {
+                source.useReader.store(false, Ordering::Relaxed);
+                source.magic.store(1, Ordering::Relaxed);
+                r.seek(SeekFrom::Start(0))?;
+                let mut bytes = Vec::new();
+                r.read_to_end(&mut bytes)?;
+                let arc = ZipArchive::new(Cursor::new(bytes.clone())).map_err(zipError)?;
+                let files = listZip(&bytes, arc.central_directory_start())?;
+                *source.base.tag.lock().unwrap_or_else(|p| p.into_inner()) = Tag::Any(Arc::new(ZipHeld { bytes }));
+                source.setFiles(Some(files));
+                return Ok(());
+            }
+            if ext.eq_ignore_ascii_case(".xpak") {
+                source.magic.store(5, Ordering::Relaxed);
+                let header = r.readS::<XPAK_Header>()?;
+                let magic = header.Magic;
+                let version = header.Version;
+                if magic != XPAK_MAGIC { return Err(Error::new(ErrorKind::InvalidData, "Bad magic")); }
+                if version == 0x1 {
+                    let _type = r.readUInt64()?;
+                    let _size = r.readUInt64()?;
+                    let _unknownHashes = r.readBytes(1896)?;
+                } else {
+                    let _size = r.readUInt64()?;
+                }
+                let _fileCount = r.readUInt64()?;
+                if version == 0xD { r.skip(288)?; }
+                let body = r.readS::<XPAK_Body>()?;
+                let hashOffset = body.HashOffset;
+                let indexOffset = body.IndexOffset;
+                let hashCountRaw = body.HashCount;
+                let dataOffset = body.DataOffset;
+                if hashOffset >= r.length()? { return Err(Error::new(ErrorKind::InvalidData, "Bad magic")); }
+                r.seek(SeekFrom::Start(indexOffset))?;
+                r.seek(SeekFrom::Start(hashOffset))?;
+                let hashCount = hashCountRaw as i32;
+                let entries = if hashCount > 0 { r.readSArray::<XPAK_HashEntry>(hashCount as usize, 0)? } else { Vec::new() };
+                let mut files = Vec::new();
+                for i in 0..hashCount {
+                    let entry = entries[i as usize];
+                    let key = entry.Key;
+                    let offset = entry.Offset;
+                    let size = entry.Size;
+                    files.push(Arc::new(FileSource {
+                        id: key as i32,
+                        path: key.to_string(),
+                        offset: (dataOffset + offset) as i64,
+                        packedSize: (size & 0xFFFFFFFFFFFFFF) as i64,
+                        fileSize: 0,
+                        tag: Tag::Any(Arc::new(entry)),
+                        ..Default::default()
+                    }));
+                }
+                source.setFiles(Some(files));
+                return Ok(());
+            }
+            if !ext.eq_ignore_ascii_case(".ff") { return Ok(()); }
             source.magic.store(2, Ordering::Relaxed);
             let magic = r.readUInt32()?;
             let format_ = r.readUInt32()?;
@@ -66,6 +267,24 @@ impl ArcBinary for Binary_IW {
 
     fn readData<'a>(&'a self, source: &'a BinaryArchive, _r: Option<&'a mut dyn VfsRead>, file: &'a Arc<FileSource>, _option: &'a Tag) -> Task<'a, Option<Stream>> {
         Box::pin(async move {
+            if source.magic.load(Ordering::Relaxed) == 5 {
+                return Err(Error::new(ErrorKind::Unsupported, "NotImplementedException"));
+            }
+            if source.magic.load(Ordering::Relaxed) == 1 {
+                let held = {
+                    let tag = source.base.tag.lock().unwrap_or_else(|p| p.into_inner());
+                    match &*tag {
+                        Tag::Any(z) => z.clone().downcast::<ZipHeld>().map_err(|_| Error::new(ErrorKind::InvalidData, "InvalidCastException: Tag"))?,
+                        _ => return Err(Error::new(ErrorKind::InvalidData, "InvalidCastException: Tag")),
+                    }
+                };
+                let entry = match &file.tag {
+                    Tag::Any(z) => z.clone().downcast::<ZipEntryHeld>().map_err(|_| Error::new(ErrorKind::InvalidData, "InvalidCastException: Tag"))?,
+                    _ => return Err(Error::new(ErrorKind::InvalidData, "InvalidCastException: Tag")),
+                };
+                let body = readZipEntry(&held.bytes, &entry)?;
+                return Ok(Some(Box::new(Cursor::new(body)) as Stream));
+            }
             if let Some(data) = &file.data { return Ok(Some(Box::new(Cursor::new(data.clone())) as Stream)); }
             let tag = source.base.tag.lock().unwrap_or_else(|p| p.into_inner()).clone();
             if let Tag::Bytes(zone) = tag {
@@ -831,6 +1050,37 @@ mod tests {
         assert_eq!(load("Call of Duty - Infinite Warfare", "code_pre_gfx.ff").1.len(), 0);
         assert_eq!(load("Call of Duty WWII", "code_post_gfx.ff").1.len(), 0);
         assert_eq!(load("Call of Duty Modern Warfare Remastered", "code_post_gfx.ff").1.len(), 0);
+    }
+
+    #[test]
+    fn iwdListsAndReads() {
+        use std::sync::atomic::Ordering;
+        use gamex::binary::{getResult, BinaryState};
+        use gamex::family::FamilyGame;
+        use openx_vfx::vfx::DirectoryFileSystem;
+        let path = PathBuf::from(r"G:\SteamLibrary\steamapps\common\Call of Duty 4\main\iw_00.iwd");
+        if !path.is_file() { return; }
+        let mut f = File::open(&path).unwrap();
+        let state = BinaryState::new(Arc::new(DirectoryFileSystem::new("", None)), FamilyGame::empty(), None, path.to_str(), Tag::None);
+        let archive = BinaryArchive::new(None, state, Some(Binary_IW::current()));
+        getResult(Binary_IW.read(&archive, Some(&mut f as &mut dyn VfsRead), &Tag::None)).unwrap();
+        assert_eq!(archive.magic.load(Ordering::Relaxed), 1);
+        assert!(!archive.useReader.load(Ordering::Relaxed));
+        let files = archive.files().unwrap();
+        assert_eq!(files.len(), 1052);
+        assert_eq!(files[0].path, "autoexec_dev.cfg");
+        assert!(files.iter().all(|s| s.fileSize != 0));
+        assert!(files.iter().all(|s| !s.path.contains('\\')));
+        let dups: Vec<_> = files.iter().filter(|s| s.path == "avatar_dev.cfg").collect();
+        assert_eq!(dups.len(), 2);
+        assert_eq!(dups[0].fileSize, 2831);
+        assert_eq!(dups[1].fileSize, 1193);
+        for file in [&files[0], dups[0], dups[1]] {
+            let mut data = getResult(Binary_IW.readData(&archive, None, file, &Tag::None)).unwrap().unwrap();
+            let mut got = Vec::new();
+            data.read_to_end(&mut got).unwrap();
+            assert_eq!(got.len() as i64, file.fileSize);
+        }
     }
 }
 

@@ -53,13 +53,25 @@ public static class UOParty {
         }
     }
 
-    public static uint Leader { get { lock (Gate) return _leader; } }
+    public static uint Leader {
+        get { lock (Gate) return _leader; }
+        set { lock (Gate) _leader = value; }
+    }
 
-    public static bool CanLoot { get { lock (Gate) return _canLoot; } }
+    /// <summary>ClassicUO Party.Inviter. TakeInvite clears only the pulse. Accept and decline clear this.</summary>
+    public static uint Inviter {
+        get { lock (Gate) return _inviter; }
+        set { lock (Gate) _inviter = value; }
+    }
+
+    public static bool CanLoot {
+        get { lock (Gate) return _canLoot; }
+        set { lock (Gate) _canLoot = value; }
+    }
 
     public static int Revision { get { lock (Gate) return _revision; } }
 
-    /// <summary>One pending invite, then cleared.</summary>
+    /// <summary>One pending invite pulse. Inviter stays until accept, decline, or the member list.</summary>
     public static bool TakeInvite(out uint inviter) {
         lock (Gate) {
             if (!_invite) {
@@ -67,7 +79,6 @@ public static class UOParty {
                 return false;
             }
             inviter = _inviter;
-            _inviter = 0;
             _invite = false;
             return true;
         }

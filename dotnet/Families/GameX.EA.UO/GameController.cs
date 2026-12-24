@@ -2,6 +2,7 @@
 
 using GameX.EA.Netcode.UO;
 using OpenX.Client;
+using System;
 
 namespace GameX.EA.UO;
 
@@ -13,6 +14,10 @@ public static class GameController {
     static int _x, _y, _scroll;
     static bool _seen, _scrollReady, _ignoreNextText;
     static AudioManager Audio;
+    static readonly Random WarRng = new Random();
+
+    /// <summary>ClassicUO PlayerMobile.DeathScreenTimer. GlobalTime.Ticks plus 1500 while the death text is up. 0 when idle.</summary>
+    public static uint DeathScreenTimer;
 
     /// <summary>SDL shift bits. LoginScene uses this same mask for the run bit.</summary>
     public static bool Shift { get; private set; }
@@ -43,7 +48,14 @@ public static class GameController {
             if (stop) Audio.StopMusic();
             else Audio.PlayMusic(music);
         }
-        if (UOLoginNet.TakeDeathMusic()) Audio.PlayMusic(Audio.DeathMusicIndex, true);
+        if (UOLoginNet.TakeDeathMusic()) {
+            Audio.PlayMusic(Audio.DeathMusicIndex, true);
+            // ClassicUO 0x2C then RequestWarMode(false). UOLoginNet already sent war off.
+            RequestWarMode(false);
+        }
+        // ClassicUO PacketHandlers.DeathScreen sets DeathScreenTimer only when EnableDeathScreen is on.
+        if (UOLoginNet.TakeDeathScreen() && UOSettings.GetBool("EnableDeathScreen", true))
+            DeathScreenTimer = GlobalTime.Ticks + 1500;
         Mouse.Update();
         if (!Mouse.HasSample) return;
 
@@ -77,6 +89,64 @@ public static class GameController {
         Audio.PlaySound(index);
     }
 
+    /// <summary>ClassicUO Weather.PlaySound. Distance is from the player tile. A missing world plays at full volume.</summary>
+    public static void PlaySoundWithDistance(World world, int index, int x, int y) {
+        if (index == 0 || Audio == null) return;
+        if (world != null) Audio.PlaySoundWithDistance(world, index, x, y);
+        else Audio.PlaySound(index);
+    }
+
+    /// <summary>A missing player returns. EnableMusic is read inside PlayMusic.</summary>
+    public static void PlayMusic(int music, bool iswarmode = false, bool is_login = false) {
+        if (Audio == null) return;
+        Audio.PlayMusic(music, iswarmode, is_login);
+    }
+
+    /// <summary>ClassicUO OpenStatusBar and peace war mode stop the combat song.</summary>
+    public static void StopWarMusic() {
+        if (Audio == null) return;
+        Audio.StopWarMusic();
+    }
+
+    /// <summary>ClassicUO Options Apply updates the playing song volume.</summary>
+    public static void UpdateCurrentMusicVolume() {
+        if (Audio == null) return;
+        Audio.UpdateCurrentMusicVolume();
+    }
+
+    /// <summary>ClassicUO Options Apply updates the playing sound volumes.</summary>
+    public static void UpdateCurrentSoundsVolume() {
+        if (Audio == null) return;
+        Audio.UpdateCurrentSoundsVolume();
+    }
+
+    /// <summary>ClassicUO Options Apply stops the song when music is off.</summary>
+    public static void StopMusic() {
+        if (Audio == null) return;
+        Audio.StopMusic();
+    }
+
+    /// <summary>ClassicUO Options Apply stops the sounds when sound is off.</summary>
+    public static void StopSounds() {
+        if (Audio == null) return;
+        Audio.StopSounds();
+    }
+
+    /// <summary>
+    /// ClassicUO RequestWarMode music half. Mobile.IsDead skips it: ghost graphics, or the 0xBF dead flag.
+    /// War plays 38, 39, or 40. Peace stops the combat song. The caller still sends the packet.
+    /// </summary>
+    public static void RequestWarMode(bool war) {
+        if (Audio == null) return;
+        var body = UOLoginNet.PlayerBody;
+        if (body == 0x0192 || body == 0x0193 || (body >= 0x025F && body <= 0x0260) || body == 0x2B6 || body == 0x02B7) return;
+        if (UOLoginNet.IsDead(UOLoginNet.PlayerSerial)) return;
+        if (war) {
+            if (Audio.EnableMusic) Audio.PlayMusic((WarRng.Next(0, 4) % 3) + 38, true);
+        }
+        else Audio.StopWarMusic();
+    }
+
     /// <summary>
     /// ClassicUO KEY_DOWN with no plugin. A handled key suppresses the text event that follows it.
     /// </summary>
@@ -88,9 +158,20 @@ public static class GameController {
         // ClassicUO GameSceneInputHandler. Arms the macro. Macros.Update runs the body.
         Macro macro = null;
         var macros = (scene as LoginScene)?.World?.Macros;
-        if (macros != null) {
+        if (macros != null && CanExecuteMacro()) {
             macro = macros.FindMacro(key, Alt, Ctrl, Shift);
-            if (macro != null) macros.SetMacroToExecute(macro.Items as MacroObject);
+            if (macro != null) {
+                var mac = macro.Items as MacroObject;
+                if (mac != null && mac.Code == MacroType.Walk) {
+                    if (scene is LoginScene login) login.HoldMacroWalk(mac.SubCode, true);
+                }
+                else {
+                    macros.SetMacroToExecute(mac);
+                    macros.WaitingBandageTarget = false;
+                    macros.WaitForTargetTimer = 0;
+                    macros.Update();
+                }
+            }
         }
         _ignoreNextText = macro != null || scene.OnKeyDown(key, mod);
     }
@@ -101,6 +182,16 @@ public static class GameController {
         Alt = (mod & 0x0300) != 0;
         if (scene == null || !scene.IsLoaded || scene.IsDestroyed) return;
         ClearPeek(scene, key, null);
+        var macros = (scene as LoginScene)?.World?.Macros;
+        if (macros != null && CanExecuteMacro()) {
+            var macro = macros.FindMacro(key, Alt, Ctrl, Shift);
+            if (macro != null && macro.Items is MacroObject mac && mac.Code == MacroType.Walk) {
+                ((LoginScene)scene).HoldMacroWalk(mac.SubCode, false);
+                macros.SetMacroToExecute(mac);
+                macros.WaitForTargetTimer = 0;
+                macros.Update();
+            }
+        }
         scene.OnKeyUp(key, mod);
     }
 
@@ -177,11 +268,15 @@ public static class GameController {
 
     static bool ButtonMacro(SceneBase scene, MouseButtonType button) {
         if (button != MouseButtonType.Middle && button != MouseButtonType.XButton1 && button != MouseButtonType.XButton2) return false;
+        if (!CanExecuteMacro()) return false;
         var macros = (scene as LoginScene)?.World?.Macros;
         if (macros == null) return false;
         var macro = macros.FindMacro(button, Alt, Ctrl, Shift);
         if (macro != null && macro.Items is MacroObject mac) {
             macros.SetMacroToExecute(mac);
+            macros.WaitingBandageTarget = false;
+            macros.WaitForTargetTimer = 0;
+            macros.Update();
             return true;
         }
         return false;
@@ -191,14 +286,23 @@ public static class GameController {
         Mouse.Update();
         // ClassicUO OnMouseWheel. A wheel macro is this notch.
         var macros = (scene as LoginScene)?.World?.Macros;
-        if (macros != null) {
+        if (macros != null && CanExecuteMacro()) {
             var macro = macros.FindMacro(up, Alt, Ctrl, Shift);
             if (macro != null && macro.Items is MacroObject mac) {
                 macros.SetMacroToExecute(mac);
+                macros.WaitingBandageTarget = false;
+                macros.WaitForTargetTimer = 0;
+                macros.Update();
                 return;
             }
         }
         if (!scene.OnMouseWheel(up)) UIManager.OnMouseWheel(up);
+    }
+
+    /// <summary>ClassicUO CanExecuteMacro. WorldGump.Say stands in for the unconstructed system chat box.</summary>
+    static bool CanExecuteMacro() {
+        var say = UIManager.GetGump<WorldGump>()?.Say;
+        return say != null && UIManager.KeyboardFocusControl == say;
     }
 
     static uint LastClick(MouseButtonType button) => button switch {

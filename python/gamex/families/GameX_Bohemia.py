@@ -2,6 +2,7 @@ from __future__ import annotations
 import os
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
+from gamex.families.Bohemia.formats.binary import Binary_XXX
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # BohemiaArchive
@@ -14,7 +15,9 @@ class BohemiaArchive(BinaryArchive):
 
     @staticmethod
     def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
-        return None
+        match extension:
+            case '.xxx': return Binary_XXX()
+            case _: raise ValueError(extension)
 
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:

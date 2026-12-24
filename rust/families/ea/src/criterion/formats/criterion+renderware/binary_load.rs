@@ -6,6 +6,7 @@
 // Any other line that is not two tokens throws. Level is -1 when the line has no level.
 // This lists paths. It does not read IDE sections.
 
+use std::any::Any;
 use std::io::{self, Error, ErrorKind, Read};
 use std::sync::Arc;
 use gamex::binary::{Archive, Stream, Task};
@@ -95,7 +96,7 @@ mod tests {
         let archive = <dyn Archive>::empty();
         let tag = getResult(Binary_Load::factory(&mut r, file, archive.as_ref())).unwrap();
         let Tag::Info(info) = tag else { panic!("Binary_Load: factory"); };
-        info.asAny().downcast_ref::<Binary_Load>().unwrap().clone()
+        (info.as_ref() as &dyn Any).downcast_ref::<Binary_Load>().unwrap().clone()
     }
 
     #[test]

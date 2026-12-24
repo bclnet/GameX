@@ -48,7 +48,7 @@ public class CharCreationGump : Gump {
 
     public static string Cliloc(int id, string fallback = null) {
         var text = UOGamePackets.ClilocText(id);
-        if (string.IsNullOrEmpty(text) || text == "#" + id) return fallback ?? text ?? "";
+        if (string.IsNullOrEmpty(text) || text == "#" + id || text.StartsWith("MegaCliloc: missing " + id)) return fallback ?? text ?? "";
         return text;
     }
 
@@ -106,7 +106,9 @@ public class CharCreationGump : Gump {
     public void CreateCharacter(byte profession) {
         var name = _character?.Name;
         if (string.IsNullOrWhiteSpace(name)) return;
-        UOLoginNet.CreateCharacter(name, _character.Female, _scene.Characters?.Length ?? 0);
+        // ClassicUO CreateCharacter saves the last name, then sends the first empty slot.
+        LastCharacterManager.Save(LoginScene.Account, _scene.ServerName, name);
+        UOLoginNet.CreateCharacter(name, _character.Female, _scene.CreateSlot());
         _scene.CurrentLoginStep = LoginSteps.CharacterCreationDone;
     }
 

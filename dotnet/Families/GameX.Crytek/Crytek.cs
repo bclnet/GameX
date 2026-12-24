@@ -57,6 +57,7 @@ public class CrytekArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
             },
             _ => Path.GetExtension(source.Path).ToLowerInvariant() switch {
                 ".xml" => (0, Binary_CryXml.Factory),
+                ".mtl" or ".dlg" or ".node" => (0, Binary_CryXml.Factory),
                 ".cgf" or ".cga" or ".chr" or ".skin" or ".anim" => (0, Binary_CryFile.Factory),
                 _ => UncoreArchive.AssetFactory(source, game, null),
             }

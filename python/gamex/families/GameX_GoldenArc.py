@@ -2,8 +2,9 @@ from __future__ import annotations
 import os
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
-from gamex.families.GoldenArc.formats.binary import Binary_Hogg
+from gamex.families.GoldenArc.formats.binary import Binary_Bin, Binary_Hogg, Binary_MSet, Binary_Tex
 from gamex.families.GameX_Uncore import UncoreArchive
+from gamex.families.Uncore.formats.binary import Binary_Bik, Binary_Fsb
 
 # CrypticArchive
 class CrypticArchive(BinaryArchive):
@@ -20,6 +21,11 @@ class CrypticArchive(BinaryArchive):
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
+            case '.bin': return (0, Binary_Bin.factory)
+            case '.htex' | '.wtex': return (0, Binary_Tex.factory)
+            case '.mset': return (0, Binary_MSet.factory)
+            case '.fsb': return (0, Binary_Fsb.factory)
+            case '.bik': return (0, Binary_Bik.factory)
             case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

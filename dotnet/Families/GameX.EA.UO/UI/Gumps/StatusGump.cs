@@ -9,14 +9,18 @@ namespace GameX.EA.UO;
 /// ClassicUO StatusGumpModern. Client 7.0.113 is past 3.0.8z, so this is not StatusGumpOld (gump 0x0802).
 /// Background 0x2A6C. The gumpartLegacyMUL.uop layout: name 90,50, stats 80, values 150 minus 5.
 /// Hits stay. Str, dex, int, stamina, and mana stay hidden when HasStats is false.
-/// Locks sit beside those three at x 28: up, down, or locked. A click sends Send_StatLockStateRequest and cycles 0, 1, 2.
-/// Not stored: gold, weight, resists, luck, damage, followers, the buff window, and separator lines.
-/// A click in the UOP corner (540, 180) opens one MobileHealthGump when custom bars are off.
+/// Locks sit beside those three at x 28, y 76, 102, and 132: gump 0x0984 up, 0x0986 down, or 0x082C locked.
+/// A missing gumpart keeps the word up, down, or locked. A click sends Send_StatLockStateRequest and cycles 0, 1, 2.
+/// Gold, weight, resists, luck, damage, followers, and the UOP combat rows come from the 0x11 player block.
+/// The buff icon opens BuffGump when none is open.
+/// The UOP corner HitBox is 16 by 16 at 540, 180. A left-up there opens one MobileHealthGump when custom bars are off.
 /// </summary>
 public sealed class StatusGump : Gump {
     const ushort StatHue = 0x0386;
     const int BuffIcon = 0;
     readonly Label _name, _hits, _hitsMax, _str, _dex, _intel, _stam, _stamMax, _mana, _manaMax, _buffs;
+    readonly Label _hitChance, _defense, _lowerMana, _statCap, _luck, _weight, _weightMax, _damageInc, _swing, _gold, _damage, _followers;
+    readonly Label _lowerReagent, _spellDamage, _fasterCast, _fasterRecovery, _ar, _rf, _rc, _rp, _re;
     readonly List<UOBuffState> _buffRows = [];
     readonly StatLock _strLock, _dexLock, _intLock;
     byte _strL, _dexL, _intL, _seenStr, _seenDex, _seenInt;
@@ -24,19 +28,19 @@ public sealed class StatusGump : Gump {
     int _rev = -1;
 
     public StatusGump(World world) : base(world, 0, 0) {
+        if (UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true))
+            UIManager.GetGump<MobileHealthGump>(UOLoginNet.PlayerSerial)?.Dispose();
         CanCloseWithRightClick = true;
         CanMove = true;
-        AcceptMouseInput = true;
-        // The picture is not the click. StatusGumpModern opens the bar from the gump.
-        Add(new GumpPic(0, 0, 0x2A6C, 0) { AcceptMouseInput = false });
+        Add(new GumpPic(0, 0, 0x2A6C, 0));
         Add(new Button(BuffIcon, 0x7538, 0x7539, 0x7539) { X = 40, Y = 50, ButtonAction = ButtonAction.Activate });
         _name = Add(new Label("", false, StatHue, 1) { X = 90, Y = 50 });
         _str = Add(Slot(80, 77));
         _dex = Add(Slot(80, 105));
         _intel = Add(Slot(80, 133));
-        _strLock = Add(new StatLock(this, 0, 28, 77));
-        _dexLock = Add(new StatLock(this, 1, 28, 105));
-        _intLock = Add(new StatLock(this, 2, 28, 133));
+        _strLock = Add(new StatLock(this, 0, 28, 76));
+        _dexLock = Add(new StatLock(this, 1, 28, 102));
+        _intLock = Add(new StatLock(this, 2, 28, 132));
         var valueX = 150 - 5;
         _hits = Add(Slot(valueX, 70));
         _hitsMax = Add(Slot(valueX, 83));
@@ -44,18 +48,86 @@ public sealed class StatusGump : Gump {
         _stamMax = Add(Slot(valueX, 111));
         _mana = Add(Slot(valueX, 126));
         _manaMax = Add(Slot(valueX, 139));
+        // ClassicUO StatusGumpModern, UseUOPGumps. Label has no center align, so the value sits on the ClassicUO x.
+        Add(new Line(150, 82, 35, 1, 0xFF383838));
+        Add(new Line(150, 110, 35, 1, 0xFF383838));
+        Add(new Line(150, 138, 35, 1, 0xFF383838));
+        _hitChance = Add(Slot(80, 161));
+        _defense = Add(Slot(150, 161));
+        _lowerMana = Add(Slot(240, 162));
+        _statCap = Add(Slot(240, 77));
+        _luck = Add(Slot(240, 105));
+        _weight = Add(Slot(230, 126));
+        _weightMax = Add(Slot(230, 139));
+        Add(new Line(236, 138, 34, 1, 0xFF383838));
+        _damageInc = Add(Slot(320, 105));
+        _swing = Add(Slot(320, 161));
+        _damage = Add(Slot(320, 77));
+        _followers = Add(Slot(320, 133));
+        _lowerReagent = Add(Slot(400, 77));
+        _spellDamage = Add(Slot(400, 105));
+        _fasterCast = Add(Slot(400, 133));
+        _fasterRecovery = Add(Slot(400, 161));
+        _gold = Add(Slot(480, 161));
+        _ar = Add(Slot(475, 74));
+        _rf = Add(Slot(475, 92));
+        _rc = Add(Slot(475, 106));
+        _rp = Add(Slot(475, 120));
+        _re = Add(Slot(475, 134));
+        Tip(58, 70, 59, 24, 1061146, "Strength");
+        Tip(58, 98, 59, 24, 1061147, "Dexterity");
+        Tip(58, 126, 59, 24, 1061148, "Intelligence");
+        Tip(58, 154, 59, 24, 1075616, "Hit Chance Increase");
+        Tip(124, 70, 59, 24, 1061149, "Hit Points");
+        Tip(124, 98, 59, 24, 1061150, "Stamina");
+        Tip(124, 126, 59, 24, 1061151, "Mana");
+        Tip(124, 154, 59, 24, 1075620, "Defense Chance Increase");
+        Tip(205, 70, 65, 24, 1061152, "Maximum Stats");
+        Tip(205, 98, 65, 24, 1061153, "Luck");
+        Tip(205, 126, 65, 24, 1061154, "Weight");
+        Tip(205, 154, 65, 24, 1075621, "Lower Mana Cost");
+        Tip(285, 70, 69, 24, 1061155, "Damage");
+        Tip(285, 98, 69, 24, 1075619, "Weapon Damage Increase");
+        Tip(285, 126, 69, 24, 1061157, "Followers");
+        Tip(285, 154, 69, 24, 1075629, "Swing Speed Increase");
+        Tip(365, 70, 55, 24, 1075625, "Lower Reagent Cost");
+        Tip(365, 98, 55, 24, 1075628, "Spell Damage Increase");
+        Tip(365, 126, 55, 24, 1075617, "Faster Casting");
+        Tip(365, 154, 55, 24, 1075618, "Faster Cast Recovery");
+        Tip(445, 154, 55, 24, 1061156, "Gold");
+        Tip(445, 76, 40, 14, 1061158, "Physical Resistance");
+        Tip(445, 92, 40, 14, 1061159, "Fire Resistance");
+        Tip(445, 106, 40, 14, 1061160, "Cold Resistance");
+        Tip(445, 120, 40, 14, 1061161, "Poison Resistance");
+        Tip(445, 134, 40, 14, 1061162, "Energy Resistance");
+        // ClassicUO StatusGumpModern, UseUOPGumps. Alpha 0. The tooltip is Minimize or Open Health Bar.
+        var cornerTip = UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true) ? "Minimize" : "Open Health Bar";
+        Add(new HitBox(540, 180, 16, 16, cornerTip, 0) { CanMove = true });
         _buffs = Add(new Label("", false, StatHue, 1) { X = 40, Y = 170, IsVisible = false });
     }
 
-    public override void OnMouseClick(int x, int y) {
+    void Tip(int x, int y, int w, int h, int cliloc, string fallback) {
+        var text = UOGamePackets.ClilocText(cliloc);
+        if (string.IsNullOrEmpty(text) || text == "#" + cliloc || text.StartsWith("MegaCliloc: missing " + cliloc)) text = fallback;
+        // ClassicUO StatusGumpModern HitBox alpha is 0.
+        Add(new HitBox(x, y, w, h, text, 0) { CanMove = true });
+    }
+
+    public override void OnMouseUp(int x, int y, int button) {
+        if (button != 1) return;
         var lx = x - X;
         var ly = y - Y;
-        if (UOLoginNet.HasTarget || World.TargetManager.IsTargeting) {
+        if (World.TargetManager.IsTargeting) {
+            World.TargetManager.Target(UOLoginNet.PlayerSerial, UOLoginNet.PlayerBody, UOLoginNet.PlayerX, UOLoginNet.PlayerY, (sbyte)UOLoginNet.PlayerZ);
+            Mouse.LastLeftButtonClickTime = 0;
+            return;
+        }
+        else if (UOLoginNet.HasTarget) {
             UOLoginNet.TargetSerial(UOLoginNet.PlayerSerial);
             Mouse.LastLeftButtonClickTime = 0;
             return;
         }
-        // StatusGumpModern, UseUOPGumps. The corner is the open-bar hit.
+        // StatusGumpModern, UseUOPGumps. The corner is the open-bar hit. ClassicUO opens from OnMouseUp.
         if (lx < 540 || ly < 180 || lx > Width + 16 || ly > Height + 16) return;
         var off = Mouse.LDragOffset;
         var ax = off.X < 0 ? -off.X : off.X;
@@ -66,6 +138,23 @@ public sealed class StatusGump : Gump {
         UIManager.GetGump<MobileHealthGump>(player)?.Dispose();
         UIManager.Add(new MobileHealthGump(World, player) { X = X, Y = Y });
         if (UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true)) Dispose();
+    }
+
+    public override void OnMouseDown(int x, int y, int button) {
+        if (World.TargetManager.IsTargeting) {
+            World.TargetManager.Target(UOLoginNet.PlayerSerial, UOLoginNet.PlayerBody, UOLoginNet.PlayerX, UOLoginNet.PlayerY, (sbyte)UOLoginNet.PlayerZ);
+            Mouse.LastLeftButtonClickTime = 0;
+        }
+        else if (UOLoginNet.HasTarget) {
+            UOLoginNet.TargetSerial(UOLoginNet.PlayerSerial);
+            Mouse.LastLeftButtonClickTime = 0;
+        }
+    }
+
+    public override void OnButtonClick(int buttonID) {
+        if (buttonID != BuffIcon) return;
+        var gump = UIManager.GetGump<BuffGump>();
+        if (gump == null) UIManager.Add(new BuffGump(World));
     }
 
     static Label Slot(int x, int y) => new Label("", false, StatHue, 1) { X = x, Y = y, IsVisible = false };
@@ -112,9 +201,36 @@ public sealed class StatusGump : Gump {
             _mana.IsVisible = false;
             _manaMax.IsVisible = false;
         }
+        UOPlayerStats stats = default;
+        var rows = extra && UOLoginNet.TryPlayerStats(out stats);
+        if (rows) {
+            ShowText(_hitChance, stats.HitChance.ToString());
+            ShowText(_defense, stats.Defense + "/" + stats.MaxDefense);
+            ShowText(_lowerMana, stats.LowerMana.ToString());
+            ShowText(_statCap, stats.StatsCap.ToString());
+            ShowText(_luck, stats.Luck.ToString());
+            ShowText(_weight, stats.Weight.ToString());
+            ShowText(_weightMax, stats.WeightMax.ToString());
+            ShowText(_damageInc, stats.DamageInc.ToString());
+            ShowText(_swing, stats.Swing.ToString());
+            ShowText(_gold, stats.Gold.ToString());
+            ShowText(_damage, stats.DamageMin + "-" + stats.DamageMax);
+            ShowText(_followers, stats.Followers + "/" + stats.FollowersMax);
+            ShowText(_lowerReagent, stats.LowerReagent.ToString());
+            ShowText(_spellDamage, stats.SpellDamage.ToString());
+            ShowText(_fasterCast, stats.FasterCast.ToString());
+            ShowText(_fasterRecovery, stats.FasterRecovery.ToString());
+            ShowText(_ar, stats.Physical + "/" + stats.MaxPhys);
+            ShowText(_rf, stats.Fire + "/" + stats.MaxFire);
+            ShowText(_rc, stats.Cold + "/" + stats.MaxCold);
+            ShowText(_rp, stats.Poison + "/" + stats.MaxPoison);
+            ShowText(_re, stats.Energy + "/" + stats.MaxEnergy);
+        }
+        else HideRows();
         _buffRows.Clear();
         UOLoginNet.CopyBuffs(_buffRows);
-        if (_buffRows.Count == 0) _buffs.IsVisible = false;
+        // The UOP combat row sits on y 161. The buff name line stays only while those rows are hidden.
+        if (rows || _buffRows.Count == 0) _buffs.IsVisible = false;
         else {
             var text = "";
             foreach (var buff in _buffRows) {
@@ -130,6 +246,35 @@ public sealed class StatusGump : Gump {
     static void Show(Label label, ushort value) {
         label.Text = value.ToString();
         label.IsVisible = true;
+    }
+
+    static void ShowText(Label label, string text) {
+        label.Text = text;
+        label.IsVisible = true;
+    }
+
+    void HideRows() {
+        _hitChance.IsVisible = false;
+        _defense.IsVisible = false;
+        _lowerMana.IsVisible = false;
+        _statCap.IsVisible = false;
+        _luck.IsVisible = false;
+        _weight.IsVisible = false;
+        _weightMax.IsVisible = false;
+        _damageInc.IsVisible = false;
+        _swing.IsVisible = false;
+        _gold.IsVisible = false;
+        _damage.IsVisible = false;
+        _followers.IsVisible = false;
+        _lowerReagent.IsVisible = false;
+        _spellDamage.IsVisible = false;
+        _fasterCast.IsVisible = false;
+        _fasterRecovery.IsVisible = false;
+        _ar.IsVisible = false;
+        _rf.IsVisible = false;
+        _rc.IsVisible = false;
+        _rp.IsVisible = false;
+        _re.IsVisible = false;
     }
 
     void ShowLocks() {
@@ -165,23 +310,49 @@ public sealed class StatusGump : Gump {
         else _intLock.ShowState(next);
     }
 
+    static ushort LockGraphic(byte state) => state == 1 ? (ushort)0x0986 : state == 2 ? (ushort)0x082C : (ushort)0x0984;
+
     static string LockWord(byte state) => state == 1 ? "down" : state == 2 ? "locked" : "up";
 
-    sealed class StatLock : Label {
+    sealed class StatLock : Control {
         readonly StatusGump _owner;
         readonly byte _stat;
+        readonly GumpPic _pic;
+        readonly Label _word;
 
-        public StatLock(StatusGump owner, byte stat, int x, int y) : base("", false, StatHue, 1) {
+        public StatLock(StatusGump owner, byte stat, int x, int y) {
             _owner = owner;
             _stat = stat;
             X = x;
             Y = y;
             AcceptMouseInput = true;
             IsVisible = false;
+            var graphic = LockGraphic(0);
+            // GumpPic disposes when GumpMetrics.TrySize fails.
+            if (GumpMetrics.TrySize(graphic, out _, out _)) {
+                var pic = new GumpPic(0, 0, graphic, 0) { AcceptMouseInput = false, CanMove = false };
+                if (!pic.IsDisposed) {
+                    _pic = pic;
+                    Width = pic.Width;
+                    Height = pic.Height;
+                    Add(pic);
+                }
+            }
+            if (_pic == null) {
+                _word = new Label("", false, StatHue, 1);
+                Add(_word);
+            }
         }
 
         public void ShowState(byte state) {
-            Text = LockWord(state);
+            if (_pic != null && !_pic.IsDisposed) {
+                _pic.Graphic = LockGraphic(state);
+                if (!_pic.IsDisposed) {
+                    Width = _pic.Width;
+                    Height = _pic.Height;
+                }
+            }
+            else if (_word != null) _word.Text = LockWord(state);
             IsVisible = true;
         }
 

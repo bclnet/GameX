@@ -23,7 +23,7 @@ class Lzo1xDecompressor:
         if self.peek() > 17:
             t = self.read() - 17
             if t >= 4: gotoFirst = True
-            copyBytes(max(1, t))
+            self.copyBytes(max(1, t))
         while True:
             if gotoFirst: gotoFirst = False #goto _first
             else:

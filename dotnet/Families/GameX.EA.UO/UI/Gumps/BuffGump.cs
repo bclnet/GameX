@@ -9,7 +9,7 @@ namespace GameX.EA.UO;
 /// ClassicUO BuffGump. Icons are UOLoginNet.CopyBuffs. One gump, not one per icon.
 /// Background starts at 0x7580. The button is 0x7585 / 0x7589 and cycles 0x757F through 0x7582.
 /// Opened at 100, 100, which is where ClassicUO adds it from the status button.
-/// A buff-icon hover is Plain(text) + "\nID: " + type while the pointer is over that pic and the mouse is not dragging. The buff text is a line under the bar. Timer text stays off, matching BuffBarTime.
+/// A buff icon tooltip is the stored text plus "\nID: " and the BuffIconType name. When remaining time is > 0 the tooltip uses ClassicUO TimeLeft on a 1000 ms gate. Hours are TimeSpan.Hours. The buff text is a line under the bar. Timer text on the icon follows UOSettings BuffBarTime.
 /// </summary>
 public sealed class BuffGump : Gump {
     static readonly List<UOBuffState> Copy = [];
@@ -20,12 +20,16 @@ public sealed class BuffGump : Gump {
     readonly List<UOBuffState> _shown = [];
     // One slot per _shown row, in Rebuild's loop order. A missing graphic is null.
     readonly List<GumpPic> _pics = [];
-    readonly Tooltip _tip;
+    readonly List<Label> _timers = [];
+    readonly Dictionary<ushort, ushort> _packet = [];
+    readonly Dictionary<ushort, uint> _expire = [];
     Dir _direction;
     ushort _graphic;
+    int _shiftX, _shiftY;
+    uint _nextTimerText;
+    uint _updateTooltipTime;
 
     public BuffGump(World world) : base(world, 0, 0) {
-        _tip = new Tooltip(world);
         X = 100;
         Y = 100;
         CanMove = true;
@@ -71,9 +75,36 @@ public sealed class BuffGump : Gump {
 
     void Apply(List<UOBuffState> rows) {
         if (Same(rows)) return;
+        NoteExpire(rows);
         _shown.Clear();
         foreach (var row in rows) _shown.Add(row);
         Rebuild();
+    }
+
+    // Packet Timer <= 0 is no countdown. Otherwise the expire tick is Time.Ticks + packetTimer * 1000.
+    // An unchanged packet Timer keeps the expire already stored, so the countdown does not freeze.
+    void NoteExpire(List<UOBuffState> rows) {
+        foreach (var row in rows) {
+            if (_packet.TryGetValue(row.Type, out var prev) && prev == row.Timer) continue;
+            _packet[row.Type] = row.Timer;
+            _expire[row.Type] = row.Timer <= 0 ? 0xFFFF_FFFFu : Time.Ticks + (uint)row.Timer * 1000u;
+        }
+        var drop = new List<ushort>();
+        foreach (var type in _packet.Keys) {
+            var keep = false;
+            foreach (var row in rows) if (row.Type == type) { keep = true; break; }
+            if (!keep) drop.Add(type);
+        }
+        foreach (var type in drop) {
+            _packet.Remove(type);
+            _expire.Remove(type);
+        }
+    }
+
+    int Remaining(ushort type) {
+        if (!_expire.TryGetValue(type, out var expire) || expire == 0xFFFF_FFFFu) return 0;
+        if (Time.Ticks >= expire) return 0;
+        return (int)(expire - Time.Ticks);
     }
 
     bool Same(List<UOBuffState> rows) {
@@ -102,12 +133,19 @@ public sealed class BuffGump : Gump {
     }
 
     void Rebuild() {
+        // Undo previous shift to restore anchor position
+        X -= _shiftX;
+        Y -= _shiftY;
+        _shiftX = 0;
+        _shiftY = 0;
+        PlaceChrome();
         foreach (var icon in _icons) {
             icon.Parent = null;
             icon.Dispose();
         }
         _icons.Clear();
         _pics.Clear();
+        _timers.Clear();
         WantUpdateSize = true;
         var textY = (_back == null || _back.IsDisposed ? 48 : _back.Height) + 8;
         for (var i = 0; i < _shown.Count; i++) {
@@ -118,8 +156,10 @@ public sealed class BuffGump : Gump {
                 Add(pic);
                 _icons.Add(pic);
                 _pics.Add(pic);
+                pic.SetTooltip(buff.Text + "\nID: " + BuffId(buff.Type));
             }
             else _pics.Add(null);
+            _timers.Add(null);
             var plain = Plain(buff.Text);
             if (plain.Length == 0) plain = buff.Type.ToString();
             var parts = plain.Replace("\r", "").Split('\n');
@@ -131,33 +171,98 @@ public sealed class BuffGump : Gump {
                 textY += 16;
             }
         }
+        ShiftIcons();
+        for (var i = 0; i < _pics.Count; i++) {
+            var pic = _pics[i];
+            if (pic == null || pic.IsDisposed) continue;
+            var timer = new Label("", true, 0xFFFF, 2) { X = pic.X - 3, Y = pic.Y + pic.Height / 2 - 3, IsVisible = false };
+            Add(timer);
+            _icons.Add(timer);
+            _timers[i] = timer;
+        }
+        _nextTimerText = 0;
+        _updateTooltipTime = 0;
+        TickTimers();
     }
 
-    public override bool Draw(int x, int y) {
-        var drawn = base.Draw(x, y);
-        if (drawn) ShowBuffTip();
-        return drawn;
+    void ShiftIcons() {
+        int minX = 0, minY = 0;
+        foreach (var pic in _pics) {
+            if (pic == null || pic.IsDisposed) continue;
+            if (pic.X < minX) minX = pic.X;
+            if (pic.Y < minY) minY = pic.Y;
+        }
+        if (minX >= 0 && minY >= 0) return;
+        int shiftX = minX < 0 ? -minX : 0;
+        int shiftY = minY < 0 ? -minY : 0;
+        foreach (var pic in _pics) {
+            if (pic == null || pic.IsDisposed) continue;
+            pic.X += shiftX;
+            pic.Y += shiftY;
+        }
+        if (_back != null && !_back.IsDisposed) {
+            _back.X += shiftX;
+            _back.Y += shiftY;
+        }
+        if (_button != null && !_button.IsDisposed) {
+            _button.X += shiftX;
+            _button.Y += shiftY;
+        }
+        _shiftX = -shiftX;
+        _shiftY = -shiftY;
+        X += _shiftX;
+        Y += _shiftY;
     }
 
-    // ClassicUO BuffControlEntry: icon text, then "ID: " and the type. No countdown digits.
-    void ShowBuffTip() {
-        string text = null;
-        if (!Mouse.IsDragging) {
-            for (var c = UIManager.MouseOverControl; c != null && c != this; c = c.Parent) {
-                if (c is not GumpPic pic) continue;
-                var row = _pics.IndexOf(pic);
-                if (row < 0 || row >= _shown.Count) break;
-                var buff = _shown[row];
-                text = Plain(buff.Text) + "\nID: " + buff.Type;
-                break;
+    public override void Update() {
+        base.Update();
+        TickTimers();
+        if (_updateTooltipTime < Time.Ticks) {
+            _updateTooltipTime = Time.Ticks + 1000;
+            for (var i = 0; i < _shown.Count && i < _pics.Count; i++) {
+                var pic = _pics[i];
+                if (pic == null || pic.IsDisposed) continue;
+                var buff = _shown[i];
+                var remain = Remaining(buff.Type);
+                var head = buff.Text + "\nID: " + BuffId(buff.Type);
+                if (remain <= 0) continue;
+                var hours = remain / 3600000 % 24;
+                var minutes = remain / 60000 % 60;
+                var seconds = remain / 1000 % 60;
+                pic.SetTooltip(string.Format("{0}\nTime left: {1:00}:{2:00}:{3:00}", head, hours, minutes, seconds));
             }
         }
-        if (string.IsNullOrEmpty(text)) {
-            _tip.Clear();
-            return;
+    }
+
+    void TickTimers() {
+        var show = UOSettings.GetBool("BuffBarTime", false);
+        var refresh = Time.Ticks >= _nextTimerText;
+        if (refresh) _nextTimerText = Time.Ticks + 1000;
+        for (var i = 0; i < _shown.Count && i < _timers.Count; i++) {
+            var label = _timers[i];
+            if (label == null || label.IsDisposed) continue;
+            var pic = i < _pics.Count ? _pics[i] : null;
+            if (pic != null && !pic.IsDisposed) {
+                label.X = pic.X - 3;
+                label.Y = pic.Y + pic.Height / 2 - 3;
+            }
+            var remain = Remaining(_shown[i].Type);
+            if (!show || remain <= 0) {
+                label.IsVisible = false;
+                continue;
+            }
+            label.IsVisible = true;
+            if (refresh || label.Text.Length == 0) label.Text = TimerText(remain);
         }
-        if (_tip.IsEmpty || _tip.Text != text) _tip.SetText(text);
-        _tip.Draw(UIManager.MouseX, UIManager.MouseY + 24);
+    }
+
+    static string TimerText(int remain) {
+        var hours = remain / 3600000 % 24;
+        var minutes = remain / 60000 % 60;
+        var seconds = remain / 1000 % 60;
+        if (hours > 0) return string.Format("+{0}hr", hours);
+        if (minutes > 0) return minutes + ":" + seconds.ToString("00");
+        return seconds.ToString("00") + "s";
     }
 
     void PlaceIcon(GumpPic pic, int index) {
@@ -186,6 +291,9 @@ public sealed class BuffGump : Gump {
         if (string.IsNullOrEmpty(text)) return "";
         return text.Replace("<left>", "").Replace("</left>", "");
     }
+
+    // ClassicUO prints icon.Type, which is BuffIconType. An undefined value prints the number.
+    static string BuffId(ushort type) => ((BuffIconType)type).ToString();
 
     enum Dir { LeftVertical, LeftHorizontal, RightVertical, RightHorizontal }
 }

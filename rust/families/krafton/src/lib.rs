@@ -2,3 +2,4 @@
 
 pub mod krafton;
 pub mod tango;
+pub mod formats;

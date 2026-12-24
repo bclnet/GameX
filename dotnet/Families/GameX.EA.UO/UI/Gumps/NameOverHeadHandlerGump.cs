@@ -7,13 +7,13 @@ namespace GameX.EA.UO;
 /// <summary>
 /// ClassicUO NameOverHeadHandlerGump. Stay Active writes NameOverHeadManager.IsToggled.
 /// All sets every flag or none. Each other box sets one NameOverheadTypeAllowed bit.
-/// The fill is the opaque dark pixel. The boxes are 0x00D2 and 0x00D3.
+/// The fill is the opaque dark pixel, hued 34. The boxes are 0x00D2 and 0x00D3.
 /// Right-click does not close this gump. There is no drag, so the last position is the last X and Y.
 /// </summary>
 public class NameOverHeadHandlerGump : Gump {
     const ushort BoxOff = 0x00D2;
     const ushort BoxOn = 0x00D3;
-    const ushort Hue = 0x0481;
+    const ushort Hue = 34;
     const int FillKey = 0x57410010;
 
     // r = g = b = 4, opaque. Stand-in for AlphaBlendControl(0.7).
@@ -151,13 +151,23 @@ public class NameOverHeadHandlerGump : Gump {
 
     public override bool Draw(int x, int y) {
         if (IsDisposed || !IsVisible) return false;
-        if (Width > 0 && Height > 0)
-            GumpArt.Sink?.DrawRaw(FillKey, x, y, Width, Height, Dark, 1, 1);
+        if (Width > 0 && Height > 0) {
+            var fill = Dark;
+            var key = FillKey;
+            var rampIndex = Hue & 0x3FFF;
+            if (rampIndex != 0) rampIndex--;
+            if (rampIndex != 0 && UltimaOnline.Current != null && UltimaOnline.Current.TryHueRamp(rampIndex, out var ramp) && ramp != null && ramp.Length > 4) {
+                var c = (ushort)(ramp[4] | 0x8000);
+                fill = new[] { (byte)c, (byte)(c >> 8) };
+                key = FillKey + Hue;
+            }
+            GumpArt.Sink?.DrawRaw(key, x, y, Width, Height, fill, 1, 1);
+        }
         return base.Draw(x, y);
     }
 
     static Checkbox Box(string label, bool on, int y) {
-        var cb = new Checkbox(BoxOff, BoxOn, label, 1, Hue, true) { IsChecked = on, X = 2, Y = y };
+        var cb = new Checkbox(BoxOff, BoxOn, label, 1, 0xFFFF, true) { IsChecked = on, X = 2, Y = y };
         return cb.IsDisposed ? null : cb;
     }
 }

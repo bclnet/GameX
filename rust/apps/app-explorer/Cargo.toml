@@ -29,6 +29,16 @@ gamex-frictional = { path = "../../families/frictional" }
 gamex-ea = { path = "../../families/ea" }
 gamex-zenimax = { path = "../../families/zenimax" }
 gamex-uncore = { path = "../../families/uncore" }
+gamex-cyanide = { path = "../../families/cyanide" }
+gamex-io = { path = "../../families/io" }
+gamex-creativeassembly = { path = "../../families/creativeassembly" }
+gamex-x4a = { path = "../../families/x4a" }
+gamex-frontier = { path = "../../families/frontier" }
+gamex-valve = { path = "../../families/valve" }
+gamex-goldenarc = { path = "../../families/goldenarc" }
+gamex-iw = { path = "../../families/iw" }
+gamex-lucas = { path = "../../families/lucas" }
+gamex-capcom = { path = "../../families/capcom" }
 openx = { path = "../../../OpenX/rust/core/openx" }
 openx-poly = { path = "../../../OpenX/rust/core/poly" }
 openx-engine-bgfx = { path = "../../../OpenX/rust/engines/bgfx" }

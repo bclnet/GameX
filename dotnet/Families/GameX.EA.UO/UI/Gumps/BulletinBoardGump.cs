@@ -1,20 +1,25 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
+using System;
 using System.Collections.Generic;
 
 namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO BulletinBoardGump. Command 0 is the board, 0x087A, name centered at 159, 36.
-/// Command 1 is a summary row, 0x1523, under the list at 127, 159. A row is 18 tall.
+/// Command 1 is a summary row, 0x1523, in a ScrollArea at 127, 159, nine rows of 18.
 /// Command 2 is the message. The hit at 15, 170 opens a new post.
 /// Remove sends 0x71 command 6 and closes. A row double-click sends command 3.
-/// Post is not sent: the message body is not stored. Reply only opens the local composer.
+/// Post sends 0x71 command 5 from the subject and the multiline body, then closes.
+/// Reply only opens the local composer. A second board open disposes the open gump and adds a new one.
 /// The scroll on a message is 0x0820 at height 408. Author, Date, and Title use the ClassicUO words.
+/// Closing the board disposes every BulletinBoardItem.
 /// </summary>
 public sealed class BulletinBoardGump : Gump {
     readonly Label _name;
+    readonly DataBox _databox;
     readonly List<BoardRow> _rows = [];
 
     public BulletinBoardGump(World world, uint serial, string name) : base(world, serial, serial) {
@@ -23,12 +28,16 @@ public sealed class BulletinBoardGump : Gump {
         Y = cy - 205;
         CanMove = true;
         CanCloseWithRightClick = true;
-        AcceptMouseInput = true;
         Add(new GumpPic(0, 0, 0x087A, 0));
         _name = new Label("", true, 1, 1) { Y = 36 };
         Add(_name);
         SetName(name);
         Add(new PostHit(this));
+        var area = new ScrollArea(127, 159, 241, 18 * 9, false);
+        Add(area);
+        _databox = new DataBox(0, 0, 1, 1);
+        _databox.WantUpdateSize = true;
+        area.Add(_databox);
     }
 
     public static void Open(World world, UOBulletin row) {
@@ -48,18 +57,23 @@ public sealed class BulletinBoardGump : Gump {
     }
 
     public void Compose() {
-        if (UIManager.GetGump<BulletinBoardItem>(0) != null) return;
+        // ClassicUO GetGump matches LocalSerial. The item stores the board there and the message on ServerSerial.
+        for (var n = UIManager.Gumps.First; n != null; n = n.Next) {
+            if (n.Value.IsDisposed || n.Value is not BulletinBoardItem item || item.LocalSerial != ServerSerial) continue;
+            item.Dispose();
+            break;
+        }
         var name = UOLoginNet.NameOf(UOLoginNet.PlayerSerial);
         UIManager.Add(new BulletinBoardItem(World, ServerSerial, 0, name, "", "Date/Time", "", 0) { X = 400, Y = 335 });
     }
 
     static void OpenBoard(World world, UOBulletin row) {
+        // ClassicUO opens the board only when world.Items.Get finds that serial.
+        if (!UOLoginNet.HasItem(row.Board)) return;
         var open = UIManager.GetGump<BulletinBoardGump>(row.Board);
-        if (open == null) UIManager.Add(new BulletinBoardGump(world, row.Board, row.Name));
-        else {
-            open.SetName(row.Name);
-            open.ClearRows();
-        }
+        open?.Dispose();
+        UIManager.Add(new BulletinBoardGump(world, row.Board, row.Name));
+        UOLoginNet.NoteOpened(row.Board);
     }
 
     static void Summary(UOBulletin row) {
@@ -71,27 +85,17 @@ public sealed class BulletinBoardGump : Gump {
     static void Message(World world, UOBulletin row) {
         if (UIManager.GetGump<BulletinBoardGump>(row.Board) == null) return;
         var body = row.Lines == null || row.Lines.Length == 0 ? "" : string.Join("\n", row.Lines);
+        if (body.Length > 0 && body[body.Length - 1] != '\n') body += "\n";
+        body = body.TrimStart();
         var mine = UOLoginNet.NameOf(UOLoginNet.PlayerSerial);
         var variant = (byte)(1 + (row.Poster == mine ? 1 : 0));
-        var open = UIManager.GetGump<BulletinBoardItem>(row.Serial);
-        if (open == null) {
-            UIManager.Add(new BulletinBoardItem(world, row.Board, row.Serial, row.Poster, row.Subject, row.Time, body, variant) { X = 40, Y = 40 });
-        }
-        else open.Show(row.Poster, row.Subject, row.Time, body, variant);
+        UIManager.Add(new BulletinBoardItem(world, row.Board, row.Serial, row.Poster, row.Subject, row.Time, body, variant) { X = 40, Y = 40 });
     }
 
     void SetName(string name) {
         _name.Text = name ?? "";
         _name.X = 159 + (170 - _name.Width) / 2;
         _name.Y = 36;
-    }
-
-    void ClearRows() {
-        foreach (var row in _rows) {
-            row.Parent = null;
-            row.Dispose();
-        }
-        _rows.Clear();
     }
 
     void AddObject(uint serial, string text) {
@@ -104,15 +108,24 @@ public sealed class BulletinBoardGump : Gump {
         }
         var row = new BoardRow(serial, text);
         _rows.Add(row);
-        Add(row);
+        _databox.Add(row);
         Reflow();
     }
 
-    void Reflow() {
+    public void RemoveBulletinObject(uint serial) {
         for (var i = 0; i < _rows.Count; i++) {
-            _rows[i].X = 127;
-            _rows[i].Y = 159 + i * 18;
+            if (_rows[i].Serial != serial) continue;
+            _rows[i].Parent = null;
+            _rows[i].Dispose();
+            _rows.RemoveAt(i);
+            Reflow();
+            return;
         }
+    }
+
+    void Reflow() {
+        _databox.WantUpdateSize = true;
+        _databox.ReArrangeChildren();
     }
 
     sealed class PostHit : Control {
@@ -140,13 +153,17 @@ public sealed class BulletinBoardGump : Gump {
             WantUpdateSize = false;
             var pic = new GumpPic(0, 0, 0x1523, 0) { AcceptMouseInput = false };
             if (!pic.IsDisposed) Add(pic);
-            Add(new Label(text ?? "", true, 0, 1) { X = 23, Y = 1 });
+            var useUnicode = (UltimaOnline.Current?.Version ?? default) >= ClientVersion.CV_305D;
+            Add(new Label(text ?? "", useUnicode, useUnicode ? (ushort)0 : (ushort)0x0386, useUnicode ? (byte)1 : (byte)9) { X = 23, Y = 1 });
         }
 
         public uint Serial { get; }
 
-        public override bool OnMouseDoubleClick(int x, int y) {
-            if (Parent is not BulletinBoardGump board) return false;
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            if (button != (int)MouseButtonType.Left) return false;
+            Control root = this;
+            while (root.Parent != null) root = root.Parent;
+            if (root is not BulletinBoardGump board) return false;
             UOLoginNet.Send(OutgoingPackets.Send_BulletinBoardRequestMessage(board.LocalSerial, Serial));
             return true;
         }
@@ -161,10 +178,14 @@ public sealed class BulletinBoardItem : Gump {
     const ushort Scroll = 0x0820;
     const int Special = 408;
 
-    readonly GumpPic _top, _bottom, _head;
-    readonly GumpPicTiled _right, _mid, _rule;
-    readonly Button _expander, _post, _reply, _remove;
-    readonly TextBox _subject;
+    readonly ExpandableScroll _articleContainer;
+    readonly ScrollArea _area;
+    readonly DataBox _databox;
+    readonly GumpPic _head;
+    readonly GumpPicTiled _rule;
+    readonly Button _post, _reply, _remove;
+    readonly StbTextBox _subject;
+    readonly StbTextBox _textBox;
     readonly List<Label> _lines = [];
     readonly string _time;
     string _subjectText;
@@ -177,24 +198,36 @@ public sealed class BulletinBoardItem : Gump {
         AcceptKeyboardInput = true;
         CanMove = true;
         CanCloseWithRightClick = true;
-        _top = new GumpPic(0, 0, Scroll, 0);
-        _right = new GumpPicTiled((ushort)(Scroll + 1));
-        _mid = new GumpPicTiled((ushort)(Scroll + 2));
-        _bottom = new GumpPic(0, 0, (ushort)(Scroll + 3), 0);
-        _expander = new Button(0x7FBEEF, 0x082E, 0x082F) { ButtonAction = ButtonAction.Activate };
+        _articleContainer = new ExpandableScroll(0, 0, Special, Scroll) {
+            TitleGumpID = Scroll,
+            AcceptMouseInput = true
+        };
+        Keep(_articleContainer);
+        _area = new ScrollArea(0, 120, 272, 224, false);
+        Add(_area);
+        _databox = new DataBox(0, 0, 1, 1);
+        _area.Add(_databox);
         _head = new GumpPic(97, 12, 0x0883, 0);
-        Keep(_top);
-        Keep(_right);
-        Keep(_mid);
-        Keep(_bottom);
-        Keep(_expander);
         _rule = new GumpPicTiled(30, 106, 235, 4, 0x0835);
         if (!_rule.IsDisposed) Add(_rule);
-        _subject = new TextBox { Width = 150, Height = 16, MaxLength = -1 };
+        var useUnicode = (UltimaOnline.Current?.Version ?? default) >= ClientVersion.CV_305D;
+        _subject = new StbTextBox(useUnicode ? (byte)1 : (byte)9, -1, 150, useUnicode, 0) { Width = 150 };
         Add(_subject);
-        _post = new Button((int)ItemButton.Post, 0x0886, 0x0886) { X = 37, Y = Special - 50, ButtonAction = ButtonAction.Activate };
-        _reply = new Button((int)ItemButton.Reply, 0x0884, 0x0884) { X = 37, Y = Special - 50, ButtonAction = ButtonAction.Activate };
-        _remove = new Button((int)ItemButton.Remove, 0x0885, 0x0885) { X = 235, Y = Special - 50, ButtonAction = ButtonAction.Activate };
+        ushort textColor = useUnicode ? (ushort)0 : (ushort)0x0386;
+        _textBox = new StbTextBox(useUnicode ? (byte)1 : (byte)9, -1, 220, useUnicode, textColor) {
+            X = 40,
+            Y = 0,
+            Width = 220,
+            Height = 300,
+            Multiline = true
+        };
+        _textBox.TextChanged += TextBoxChanged;
+        _databox.Add(_textBox);
+        _databox.WantUpdateSize = true;
+        _databox.ReArrangeChildren();
+        _post = new Button((int)ItemButton.Post, 0x0886, 0x0886) { X = 37, Y = Special - 50, ButtonAction = ButtonAction.Activate, ContainsByBounds = true };
+        _reply = new Button((int)ItemButton.Reply, 0x0884, 0x0884) { X = 37, Y = Special - 50, ButtonAction = ButtonAction.Activate, ContainsByBounds = true };
+        _remove = new Button((int)ItemButton.Remove, 0x0885, 0x0885) { X = 235, Y = Special - 50, ButtonAction = ButtonAction.Activate, ContainsByBounds = true };
         Keep(_post);
         Keep(_reply);
         Keep(_remove);
@@ -216,6 +249,8 @@ public sealed class BulletinBoardItem : Gump {
         if (_subject == null) return;
         switch ((ItemButton)buttonID) {
             case ItemButton.Post:
+                UOLoginNet.Send(OutgoingPackets.Send_BulletinBoardPostMessage(BoardSerial, ServerSerial, _subject.Text ?? "", _textBox?.Text ?? ""));
+                Dispose();
                 break;
             case ItemButton.Remove:
                 UOLoginNet.Send(OutgoingPackets.Send_BulletinBoardRemoveMessage(BoardSerial, ServerSerial));
@@ -238,36 +273,34 @@ public sealed class BulletinBoardItem : Gump {
             line.Dispose();
         }
         _lines.Clear();
-        const ushort hue = 0;
-        var author = new Label("Author:", true, hue, 1) { X = 30, Y = 40 };
+        var useUnicode = (UltimaOnline.Current?.Version ?? default) >= ClientVersion.CV_305D;
+        var offset = useUnicode ? -6 : 0;
+        ushort hue = useUnicode ? (ushort)0 : (ushort)0x0386;
+        byte headFont = useUnicode ? (byte)1 : (byte)6;
+        byte valueFont = useUnicode ? (byte)1 : (byte)9;
+        var author = new Label("Author:", useUnicode, hue, headFont) { X = 30, Y = 40 };
         Add(author);
         _lines.Add(author);
-        var who = new Label(poster ?? "", true, hue, 1) { X = 30 + author.Width, Y = 40 };
+        var who = new Label(poster ?? "", useUnicode, hue, valueFont) { X = 30 + author.Width, Y = 46 + offset };
         Add(who);
         _lines.Add(who);
-        var date = new Label("Date:", true, hue, 1) { X = 30, Y = 58 };
+        var date = new Label("Date:", useUnicode, hue, headFont) { X = 30, Y = 58 };
         Add(date);
         _lines.Add(date);
-        var when = new Label(time ?? "", true, hue, 1) { X = 32 + date.Width, Y = 58 };
+        var when = new Label(time ?? "", useUnicode, hue, valueFont) { X = 32 + date.Width, Y = 64 + offset };
         Add(when);
         _lines.Add(when);
-        var title = new Label("Title:", true, hue, 1) { X = 30, Y = 77 };
+        var title = new Label("Title:", useUnicode, hue, headFont) { X = 30, Y = 77 };
         Add(title);
         _lines.Add(title);
         _subject.Hue = variant == 0 ? (ushort)0x0008 : hue;
         _subject.X = 30 + title.Width;
-        _subject.Y = 77;
-        _subject.Text = _subjectText;
-        _subject.AcceptKeyboardInput = variant == 0;
-        var text = (body ?? "").Replace("\r", "");
-        if (text.Length > 0) {
-            var y = 120;
-            foreach (var part in text.Split('\n')) {
-                var label = new Label(part, true, hue, 1) { X = 40, Y = y };
-                Add(label);
-                _lines.Add(label);
-                y += 16;
-            }
+        _subject.Y = 83 + offset;
+        _subject.SetText(_subjectText);
+        _subject.IsEditable = variant == 0;
+        if (_textBox != null && !_textBox.IsDisposed) {
+            _textBox.IsEditable = variant == 0;
+            _textBox.SetText((body ?? "").Replace("\r", ""));
         }
         var post = variant == 0;
         var reply = variant == 1;
@@ -288,42 +321,23 @@ public sealed class BulletinBoardItem : Gump {
         if (c != null && !c.IsDisposed) Add(c);
     }
 
+    void TextBoxChanged(object sender, EventArgs e) {
+        if (_textBox == null || _textBox.IsDisposed) return;
+        var text = _textBox.Text ?? "";
+        var lines = 1;
+        for (var i = 0; i < text.Length; i++) if (text[i] == '\n') lines++;
+        var h = lines * 16 + 5;
+        _textBox.Height = h < 20 ? 20 : h;
+        _databox.WantUpdateSize = true;
+        _databox.ReArrangeChildren();
+    }
+
     void Place() {
-        GumpMetrics.TrySize(Scroll, out var w0, out var h0);
-        GumpMetrics.TrySize((ushort)(Scroll + 1), out var w1, out _);
-        GumpMetrics.TrySize((ushort)(Scroll + 2), out var w2, out _);
-        GumpMetrics.TrySize((ushort)(Scroll + 3), out var w3, out var h3);
-        GumpMetrics.TrySize(0x082E, out var ew, out var eh);
-        var width = w0;
-        if (w1 > width) width = w1;
-        if (w2 > width) width = w2;
-        if (w3 > width) width = w3;
-        var midH = Special - h0 - h3 - eh;
-        if (midH < 0) midH = 0;
-        var midY = h0;
-        if (_top != null && !_top.IsDisposed) { _top.X = 0; _top.Y = 0; }
-        if (_right != null && !_right.IsDisposed) {
-            _right.X = (width - w1) / 2;
-            _right.Y = midY;
-            if (w1 > 0) _right.Width = w1;
-            _right.Height = midH;
-        }
-        if (_mid != null && !_mid.IsDisposed) {
-            _mid.X = (width - w1) / 2;
-            _mid.Y = midY;
-            if (w2 > 0) _mid.Width = w2;
-            _mid.Height = midH;
-        }
-        if (_bottom != null && !_bottom.IsDisposed) {
-            var off = w0 - w3;
-            _bottom.X = off / 2 + off / 4;
-            _bottom.Y = Special - h3 - eh;
-        }
-        if (_expander != null && !_expander.IsDisposed) {
-            var scrollW = w2 > 0 ? w2 : width;
-            _expander.X = (scrollW - ew) >> 1;
-            _expander.Y = Special - eh - 2;
-        }
+        // ClassicUO OnPageChanged. ExpandableScroll.Update does not call the parent, so this runs from Update.
+        if (_articleContainer == null || _articleContainer.IsDisposed) return;
+        Height = _articleContainer.SpecialHeight;
+        if (_area != null && !_area.IsDisposed) _area.Height = _articleContainer.SpecialHeight - 184;
+        if (_databox != null && !_databox.IsDisposed) _databox.Height = _articleContainer.SpecialHeight - 184;
     }
 
     enum ItemButton { Post, Remove, Reply }

@@ -50,14 +50,21 @@ public abstract class Control {
     public bool IsEnabled { get; set; }
     public bool IsFocused { get; set; }
     public bool CanMove { get; set; }
+    /// <summary>ClassicUO Control.IsModal. UIManager skips every other gump while a modal gump is open.</summary>
+    public bool IsModal { get; set; }
+    /// <summary>ClassicUO Control.ModalClickOutsideAreaClosesThisControl.</summary>
+    public bool ModalClickOutsideAreaClosesThisControl { get; set; }
     public bool CanCloseWithRightClick { get; set; }
     public bool CanCloseWithEsc { get; set; }
     public float Alpha { get; set; }
     public bool WantUpdateSize { get; set; } = true;
+    public int TooltipMaxLength { get; private set; }
     public UILayer LayerOrder { get; set; } = UILayer.Default;
     public virtual ClickPriority Priority { get; set; } = ClickPriority.Default;
     public List<Control> Children { get; }
     public bool HasKeyboardFocus => UIManager.KeyboardFocusControl == this;
+    public object Tooltip { get; private set; }
+    public bool HasTooltip => Tooltip != null;
 
     public virtual bool AcceptKeyboardInput {
         get => IsEnabled && !IsDisposed && IsVisible && _acceptKeyboardInput;
@@ -65,6 +72,9 @@ public abstract class Control {
     }
 
     public virtual bool AcceptMouseInput { get; set; }
+
+    /// <summary>ClassicUO Control.Contains. Local coordinates. Default is the control is not disposed.</summary>
+    public virtual bool Contains(int x, int y) => !IsDisposed;
 
     public Control Parent {
         get => _parent;
@@ -119,6 +129,23 @@ public abstract class Control {
         return true;
     }
 
+    public void SetTooltip(string text, int maxWidth = 0) {
+        ClearTooltip();
+        if (!string.IsNullOrEmpty(text)) {
+            Tooltip = text;
+            TooltipMaxLength = maxWidth;
+        }
+    }
+
+    public void SetTooltip(uint entity) {
+        ClearTooltip();
+        Tooltip = entity;
+    }
+
+    public void ClearTooltip() {
+        Tooltip = null;
+    }
+
     public void SetKeyboardFocus() {
         if (AcceptKeyboardInput && !HasKeyboardFocus)
             UIManager.KeyboardFocusControl = this;
@@ -128,7 +155,12 @@ public abstract class Control {
     public virtual void OnFocusLost() => IsFocused = false;
     public virtual void OnButtonClick(int buttonID) => Parent?.OnButtonClick(buttonID);
     public virtual void OnMouseClick(int x, int y) { }
-    public virtual bool OnMouseDoubleClick(int x, int y) => false;
+    public virtual void OnMouseDown(int x, int y, int button) { }
+    public virtual void OnMouseUp(int x, int y, int button) { }
+    /// <summary>ClassicUO Control.OnMouseDoubleClick bubbles to the parent.</summary>
+    public virtual bool OnMouseDoubleClick(int x, int y, int button) => Parent?.OnMouseDoubleClick(x, y, button) ?? false;
+    public virtual void OnMouseWheel(bool up) => Parent?.OnMouseWheel(up);
+    public virtual bool OnKeyUp(int key, int mod) => Parent?.OnKeyUp(key, mod) ?? false;
     public virtual void OnKeyboardReturn(int textID, string text) => Parent?.OnKeyboardReturn(textID, text);
     protected virtual void OnChildAdded() { }
     protected virtual void OnChildRemoved() { }

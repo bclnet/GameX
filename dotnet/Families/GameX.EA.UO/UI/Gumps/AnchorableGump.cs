@@ -14,7 +14,7 @@ public enum ANCHOR_TYPE {
 /// <summary>
 /// ClassicUO AnchorableGump. UIManager has no AnchorManager, so <see cref="Anchors"/> is the one list.
 /// A gump is anchorable only after SetAnchorId, and only when AnchorType is not none.
-/// UIManager.OnMouseDragging is empty, so a pressed CanMove gump applies Mouse.LDragOffset here.
+/// UIManager.DoDragControl moves the gump. This Update keeps the anchor side effects and does not add LDragOffset.
 /// HoldAltToMoveGumps, HoldDownKeyAltToCloseAnchored, and CloseAllAnchoredGumpsInGroupWithRightClick
 /// are read from UOSettings. Alt is GameController.Alt.
 /// </summary>
@@ -82,22 +82,19 @@ public abstract class AnchorableGump : Gump {
 
     public override void Update() {
         if (IsDisposed) return;
-        var mine = CanMove && Mouse.LButtonPressed && UIManager.LastControlMouseDown(1) == this;
+        // ClassicUO drag starts on the pressed child and moves the root. DraggingControl is that root.
+        var mine = UIManager.DraggingControl == this;
         if (mine) {
             if (!_down) {
                 _down = true;
-                _grabX = X;
-                _grabY = Y;
                 Anchors[this]?.MakeTopMost();
             }
-            var off = Mouse.LDragOffset;
-            var nx = _grabX + off.X;
-            var ny = _grabY + off.Y;
-            if (nx != X || ny != Y) {
+            // UIManager already wrote X/Y. Keep the grab from the last idle frame so the first move still counts.
+            if (X != _grabX || Y != _grabY) {
                 if (Alt && !HoldAltToMoveGumps) Anchors.DetachControl(this);
-                else Anchors[this]?.UpdateLocation(this, nx - X, ny - Y);
-                X = nx;
-                Y = ny;
+                else Anchors[this]?.UpdateLocation(this, X - _grabX, Y - _grabY);
+                _grabX = X;
+                _grabY = Y;
                 var under = Anchors.GetAnchorableControlUnder(this);
                 _anchorCandidate = under == this ? null : under;
             }
@@ -105,6 +102,10 @@ public abstract class AnchorableGump : Gump {
         else if (_down) {
             _down = false;
             Attache();
+        }
+        else {
+            _grabX = X;
+            _grabY = Y;
         }
         base.Update();
     }

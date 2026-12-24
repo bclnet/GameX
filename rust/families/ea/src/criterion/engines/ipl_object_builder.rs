@@ -6,6 +6,7 @@
 // v' = right * v.x + up * v.y + at * v.z + pos. Normals use the same rotation without the scale.
 // Cargo is not on this machine, so this file was not compiled. Status stays partial. C# live_loc is 87.
 
+use std::any::Any;
 use std::collections::{HashMap, HashSet};
 
 use glam::{Vec2, Vec3, Vec4};
@@ -53,7 +54,7 @@ fn model(source: &dyn Archive, name: &str, map: &HashMap<String, String>) -> Opt
     if !source.contains(&path).unwrap_or(false) { return None; }
     let Ok(asset) = getResult(source.getAsset(&path, &Tag::None, false)) else { return None };
     let Tag::Info(info) = asset else { return None };
-    let dff = info.asAny().downcast_ref::<Binary_Dff>()?;
+    let dff = (info.as_ref() as &dyn Any).downcast_ref::<Binary_Dff>()?;
     let mut mesh = toGeometry(dff);
     stamp(&mut mesh, &forModel(map, name));
     Some(mesh)

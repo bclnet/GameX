@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using System;
+using System.IO;
 using SeasonId = GameX.EA.UO.Season;
 
 namespace GameX.EA.UO;
@@ -47,8 +48,26 @@ public static class SeasonManager {
         _winterGraphic = new ushort[MaxStaticDataIndexCount];
         _desolationGraphic = new ushort[MaxStaticDataIndexCount];
 
-        for (int i = 0; i < DefaultLines.Length; i++)
-            ApplyLine(DefaultLines[i]);
+        var path = Path.Combine(AppContext.BaseDirectory, "Data", "Client");
+        if (!Directory.Exists(path)) Directory.CreateDirectory(path);
+        path = Path.Combine(path, "seasons.txt");
+        if (!File.Exists(path)) {
+            using (var writer = new StreamWriter(path)) {
+                for (int i = 0; i < DefaultLines.Length; i++)
+                    writer.WriteLine(DefaultLines[i]);
+            }
+        }
+        using (var reader = new StreamReader(path)) {
+            while (!reader.EndOfStream) {
+                string line = reader.ReadLine();
+                if (string.IsNullOrEmpty(line) || line.StartsWith("#") || line.StartsWith("//"))
+                    continue;
+                string[] seasonLine = line.Split(',');
+                if (seasonLine.Length < 4)
+                    continue;
+                ApplyLine(line);
+            }
+        }
     }
 
     public static ushort GetSeasonGraphic(SeasonId season, ushort graphic) {
@@ -93,7 +112,7 @@ public static class SeasonManager {
         ChangeSeason((SeasonId)season, music);
     }
 
-    /// <summary>Death selects desolation. A raise returns OldSeason. Music is not played.</summary>
+    /// <summary>Death selects desolation. A raise returns OldSeason. WorldGump plays the music index after this call.</summary>
     public static void SetDead(bool dead) {
         if (dead) ChangeSeason(SeasonId.Desolation, 42);
         else ChangeSeason(OldSeason, OldMusicIndex);

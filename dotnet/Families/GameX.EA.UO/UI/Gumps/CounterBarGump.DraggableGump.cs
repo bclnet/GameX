@@ -14,9 +14,6 @@ public sealed partial class CounterBarGump {
 
         public DraggableGump(World world) : base(world, 0, 0) {
             CanMove = true;
-            CanCloseWithRightClick = false;
-            AcceptMouseInput = true;
-            WantUpdateSize = false;
         }
 
         public override void Update() {

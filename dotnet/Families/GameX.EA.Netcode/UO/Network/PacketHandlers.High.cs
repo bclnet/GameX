@@ -350,7 +350,7 @@ public readonly struct UOPacketNote {
 }
 
 /// <summary>
-/// ClassicUO handlers that were not on the login stream. Each keeps the latest snapshot. Take returns it once.
+/// ClassicUO handlers that were not on the login stream. Each queues snapshots. Take returns one.
 /// Version defaults to 7.0.104.0 so hue, 0xF3, 0xE6, and 0xFD match that table.
 /// </summary>
 public static partial class PacketHandlers {
@@ -360,24 +360,33 @@ public static partial class PacketHandlers {
     static PacketsTable _table = new PacketsTable(ClientVersion.CV_7010400);
     static readonly Queue<byte[]> _subs = new Queue<byte[]>();
 
-    static UOMapState? _displayMap;
-    static UOBookState? _openBook;
-    static UOMultiTarget? _multi;
-    static UOUrlState? _url;
-    static UOTipState? _tip;
-    static UODeathState? _death;
-    static UORaceChange? _race;
-    static UOChatMessage? _chat;
-    static UOProfileState? _profile;
-    static UOObjectState? _object;
-    static UOCustomHouse? _house;
+    static readonly Queue<UOMapState> _displayMap = new Queue<UOMapState>();
+    static readonly Queue<UOBookState> _openBook = new Queue<UOBookState>();
+    static readonly Queue<UOMultiTarget> _multi = new Queue<UOMultiTarget>();
+    static readonly Queue<UOUrlState> _url = new Queue<UOUrlState>();
+    static readonly Queue<UOTipState> _tip = new Queue<UOTipState>();
+    static readonly Queue<UODeathState> _death = new Queue<UODeathState>();
+    static readonly Queue<UORaceChange> _race = new Queue<UORaceChange>();
+    static readonly Queue<UOChatMessage> _chat = new Queue<UOChatMessage>();
+    static readonly Queue<UOProfileState> _profile = new Queue<UOProfileState>();
+    static readonly Queue<UOObjectState> _object = new Queue<UOObjectState>();
+    static readonly Queue<UOCustomHouse> _house = new Queue<UOCustomHouse>();
     static readonly Dictionary<uint, uint> _customRevision = new Dictionary<uint, uint>();
-    static UOWaypoint? _waypoint;
-    static UOWaypointRemove? _waypointRemove;
-    static UOBoatMove? _boat;
-    static UOLoginRejection? _reject;
-    static UOLoginDelay? _delay;
-    static UOPacketNote? _help, _messenger, _semivisible, _invalidMap, _ping, _queue, _config, _aos, _transfer, _kr;
+    static readonly Queue<UOWaypoint> _waypoint = new Queue<UOWaypoint>();
+    static readonly Queue<UOWaypointRemove> _waypointRemove = new Queue<UOWaypointRemove>();
+    static readonly Queue<UOBoatMove> _boat = new Queue<UOBoatMove>();
+    static readonly Queue<UOLoginRejection> _reject = new Queue<UOLoginRejection>();
+    static readonly Queue<UOLoginDelay> _delay = new Queue<UOLoginDelay>();
+    static readonly Queue<UOPacketNote> _help = new Queue<UOPacketNote>();
+    static readonly Queue<UOPacketNote> _messenger = new Queue<UOPacketNote>();
+    static readonly Queue<UOPacketNote> _semivisible = new Queue<UOPacketNote>();
+    static readonly Queue<UOPacketNote> _invalidMap = new Queue<UOPacketNote>();
+    static readonly Queue<UOPacketNote> _ping = new Queue<UOPacketNote>();
+    static readonly Queue<UOPacketNote> _queue = new Queue<UOPacketNote>();
+    static readonly Queue<UOPacketNote> _config = new Queue<UOPacketNote>();
+    static readonly Queue<UOPacketNote> _aos = new Queue<UOPacketNote>();
+    static readonly Queue<UOPacketNote> _transfer = new Queue<UOPacketNote>();
+    static readonly Queue<UOPacketNote> _kr = new Queue<UOPacketNote>();
 
     /// <summary>Sets the ClassicUO packet-length table and the 7.0.33.1 hue rule.</summary>
     public static void UseVersion(ClientVersion version) {
@@ -398,7 +407,7 @@ public static partial class PacketHandlers {
         var height = r.U16();
         ushort facet = 0;
         if (p[o] == 0xF5) facet = r.U16();
-        _displayMap = new UOMapState(p[o], serial, gump, startX, startY, endX, endY, width, height, facet);
+        _displayMap.Enqueue(new UOMapState(p[o], serial, gump, startX, startY, endX, endY, width, height, facet));
     }
 
     /// <summary>0x93 and 0xD4. Shared OpenBook. The second flag byte is editable only on 0xD4.</summary>
@@ -419,7 +428,7 @@ public static partial class PacketHandlers {
             title = r.Utf8(r.U16(), true);
             author = r.Utf8(r.U16(), true);
         }
-        _openBook = new UOBookState(p[o], serial, editable, pages, title, author);
+        _openBook.Enqueue(new UOBookState(p[o], serial, editable, pages, title, author));
     }
 
     /// <summary>0x99. allowGround, target, flags, then Seek(18), then multi and offsets.</summary>
@@ -429,13 +438,13 @@ public static partial class PacketHandlers {
         var target = r.U32();
         var flags = r.U8();
         r.Seek(r.Origin + 18);
-        _multi = new UOMultiTarget(allow, target, flags, r.U16(), r.U16(), r.U16(), r.U16(), r.U16());
+        _multi.Enqueue(new UOMultiTarget(allow, target, flags, r.U16(), r.U16(), r.U16(), r.U16(), r.U16()));
     }
 
     /// <summary>0xA5. Null-terminated URL.</summary>
     public static void OpenUrl(byte[] p, int o, int len) {
         if (!Open(p, o, len, out var r)) return;
-        _url = new UOUrlState(r.AsciiZ());
+        _url.Enqueue(new UOUrlState(r.AsciiZ()));
     }
 
     /// <summary>0xA6. Flag 1 returns before the tip id and the text.</summary>
@@ -443,25 +452,25 @@ public static partial class PacketHandlers {
         if (!Open(p, o, len, out var r)) return;
         var flag = r.U8();
         if (flag == 1) {
-            _tip = new UOTipState(flag, 0, "");
+            _tip.Enqueue(new UOTipState(flag, 0, ""));
             return;
         }
         var tip = r.U32();
         var text = r.Ascii(r.U16()).Replace('\r', '\n');
-        _tip = new UOTipState(flag, tip, text);
+        _tip.Enqueue(new UOTipState(flag, tip, text));
     }
 
     /// <summary>0xAF. Serial, corpse serial, and the running uint.</summary>
     public static void DisplayDeath(byte[] p, int o, int len) {
         if (!Open(p, o, len, out var r)) return;
-        _death = new UODeathState(r.U32(), r.U32(), r.U32());
+        _death.Enqueue(new UODeathState(r.U32(), r.U32(), r.U32()));
     }
 
     /// <summary>0xBF subcommand 0x2A. Female then race. Any other subcommand is not stored.</summary>
     public static void RaceChange(byte[] p, int o, int len) {
         if (!Open(p, o, len, out var r)) return;
         if (r.U16() != 0x2A) return;
-        _race = new UORaceChange(r.U8() != 0, r.U8());
+        _race.Enqueue(new UORaceChange(r.U8() != 0, r.U8()));
     }
 
     /// <summary>0xB2. Command switch in ClassicUO's order. Chat.enu sentences are not looked up.</summary>
@@ -471,7 +480,7 @@ public static partial class PacketHandlers {
         switch (cmd) {
             case 0x03E8:
                 r.Skip(4);
-                _chat = new UOChatMessage(cmd, r.Utf16Z(Encoding.BigEndianUnicode), "", 0, 0, r.U16() == 0x31);
+                _chat.Enqueue(new UOChatMessage(cmd, r.Utf16Z(Encoding.BigEndianUnicode), "", 0, 0, r.U16() == 0x31));
                 return;
             case 0x03E9:
             case 0x03ED:
@@ -479,17 +488,17 @@ public static partial class PacketHandlers {
             case 0x03F1:
             case 0x03F4:
                 r.Skip(4);
-                _chat = new UOChatMessage(cmd, r.Utf16Z(Encoding.BigEndianUnicode), "", 0, 0, false);
+                _chat.Enqueue(new UOChatMessage(cmd, r.Utf16Z(Encoding.BigEndianUnicode), "", 0, 0, false));
                 return;
             case 0x03EB:
             case 0x03EC:
             case 0x03F0:
-                _chat = new UOChatMessage(cmd, "", "", 0, 0, false);
+                _chat.Enqueue(new UOChatMessage(cmd, "", "", 0, 0, false));
                 return;
             case 0x03EE:
                 r.Skip(4);
                 var userType = r.U16();
-                _chat = new UOChatMessage(cmd, r.Utf16Z(Encoding.BigEndianUnicode), "", userType, 0, false);
+                _chat.Enqueue(new UOChatMessage(cmd, r.Utf16Z(Encoding.BigEndianUnicode), "", userType, 0, false));
                 return;
             case 0x0025:
             case 0x0026:
@@ -497,45 +506,45 @@ public static partial class PacketHandlers {
                 r.Skip(4);
                 var msgType = r.U16();
                 var name = r.Utf16Z(Encoding.BigEndianUnicode);
-                _chat = new UOChatMessage(cmd, name, StripBrace(r.Utf16Z(Encoding.BigEndianUnicode)), 0, msgType, false);
+                _chat.Enqueue(new UOChatMessage(cmd, name, StripBrace(r.Utf16Z(Encoding.BigEndianUnicode)), 0, msgType, false));
                 return;
             default:
                 if (((cmd >= 0x0001 && cmd <= 0x0024) || (cmd >= 0x0028 && cmd <= 0x002C)) && cmd - 1 < ChatMessages) {
                     r.Skip(4);
-                    _chat = new UOChatMessage(cmd, "", r.Utf16Z(Encoding.BigEndianUnicode), 0, 0, false);
+                    _chat.Enqueue(new UOChatMessage(cmd, "", r.Utf16Z(Encoding.BigEndianUnicode), 0, 0, false));
                     return;
                 }
-                _chat = new UOChatMessage(cmd, "", "", 0, 0, false);
+                _chat.Enqueue(new UOChatMessage(cmd, "", "", 0, 0, false));
                 return;
         }
     }
 
     /// <summary>0xB7. ClassicUO reads nothing.</summary>
-    public static void Help(byte[] p, int o, int len) => Note(p, o, len, ref _help);
+    public static void Help(byte[] p, int o, int len) => Note(p, o, len, _help);
 
     /// <summary>0xB8. Serial, CP1252 header, UTF-16BE footer, UTF-16BE body.</summary>
     public static void CharacterProfile(byte[] p, int o, int len) {
         if (!Open(p, o, len, out var r)) return;
-        _profile = new UOProfileState(r.U32(), r.AsciiZ(), r.Utf16Z(Encoding.BigEndianUnicode), r.Utf16Z(Encoding.BigEndianUnicode));
+        _profile.Enqueue(new UOProfileState(r.U32(), r.AsciiZ(), r.Utf16Z(Encoding.BigEndianUnicode), r.Utf16Z(Encoding.BigEndianUnicode)));
     }
 
     /// <summary>0xBB. ClassicUO reads nothing.</summary>
-    public static void UltimaMessengerR(byte[] p, int o, int len) => Note(p, o, len, ref _messenger);
+    public static void UltimaMessengerR(byte[] p, int o, int len) => Note(p, o, len, _messenger);
 
     /// <summary>0xC4. ClassicUO reads nothing.</summary>
-    public static void Semivisible(byte[] p, int o, int len) => Note(p, o, len, ref _semivisible);
+    public static void Semivisible(byte[] p, int o, int len) => Note(p, o, len, _semivisible);
 
     /// <summary>0xC6. ClassicUO reads nothing.</summary>
-    public static void InvalidMapEnable(byte[] p, int o, int len) => Note(p, o, len, ref _invalidMap);
+    public static void InvalidMapEnable(byte[] p, int o, int len) => Note(p, o, len, _invalidMap);
 
     /// <summary>0xCA. ClassicUO reads nothing.</summary>
-    public static void GetUserServerPingGodClientR(byte[] p, int o, int len) => Note(p, o, len, ref _ping);
+    public static void GetUserServerPingGodClientR(byte[] p, int o, int len) => Note(p, o, len, _ping);
 
     /// <summary>0xCB. ClassicUO reads nothing.</summary>
-    public static void GlobalQueCount(byte[] p, int o, int len) => Note(p, o, len, ref _queue);
+    public static void GlobalQueCount(byte[] p, int o, int len) => Note(p, o, len, _queue);
 
     /// <summary>0xD0. ClassicUO reads nothing.</summary>
-    public static void ConfigurationFileR(byte[] p, int o, int len) => Note(p, o, len, ref _config);
+    public static void ConfigurationFileR(byte[] p, int o, int len) => Note(p, o, len, _config);
 
     /// <summary>0x78 and 0xD3. Same fields. From 7.0.33.1 every item has a hue, otherwise only when graphic has 0x8000.</summary>
     public static void UpdateObject(byte[] p, int o, int len) {
@@ -564,11 +573,11 @@ public static partial class PacketHandlers {
             equip.Add(new UOObjectEquip(itemSerial, itemGraphic, layer, itemHue));
             itemSerial = r.U32();
         }
-        _object = new UOObjectState(p[o], serial, graphic, x, y, z, direction, hue, flags, notoriety, equip.ToArray());
+        _object.Enqueue(new UOObjectState(p[o], serial, graphic, x, y, z, direction, hue, flags, notoriety, equip.ToArray()));
     }
 
     /// <summary>0xD7. ClassicUO reads nothing.</summary>
-    public static void GenericAOSCommandsR(byte[] p, int o, int len) => Note(p, o, len, ref _aos);
+    public static void GenericAOSCommandsR(byte[] p, int o, int len) => Note(p, o, len, _aos);
 
     /// <summary>0xD8. Compression flag, response, serial, revision, skip 4, then zlib planes.</summary>
     public static void CustomHouse(byte[] p, int o, int len) {
@@ -577,6 +586,8 @@ public static partial class PacketHandlers {
         var enable = r.U8() != 0;
         var serial = r.U32();
         var revision = r.U32();
+        // ClassicUO CustomHouse returns when the foundation is missing or is not a multi. MultiInfo is not stored.
+        if (!UOLoginNet.HasItem(serial) || !UOLoginNet.IsMulti(serial)) return;
         r.Skip(4);
         var count = r.U8();
         var planes = new List<UOHousePlane>();
@@ -593,26 +604,26 @@ public static partial class PacketHandlers {
             r.Skip(clen);
             planes.Add(new UOHousePlane(planeMode, planeZ, dlen, clen, ReadHouse(raw, dlen, planeMode, planeZ)));
         }
-        _house = new UOCustomHouse(compressed, enable, serial, revision, planes.ToArray());
+        _house.Enqueue(new UOCustomHouse(compressed, enable, serial, revision, planes.ToArray()));
         lock (_customRevision) _customRevision[serial] = revision;
     }
 
     /// <summary>0xDB. ClassicUO reads nothing.</summary>
-    public static void CharacterTransferLog(byte[] p, int o, int len) => Note(p, o, len, ref _transfer);
+    public static void CharacterTransferLog(byte[] p, int o, int len) => Note(p, o, len, _transfer);
 
     /// <summary>0xE3. ClassicUO reads nothing.</summary>
-    public static void KREncryptionResponse(byte[] p, int o, int len) => Note(p, o, len, ref _kr);
+    public static void KREncryptionResponse(byte[] p, int o, int len) => Note(p, o, len, _kr);
 
     /// <summary>0xE5. Serial, position, map, type, ignore, cliloc, UTF-16LE name.</summary>
     public static void DisplayWaypoint(byte[] p, int o, int len) {
         if (!Open(p, o, len, out var r)) return;
-        _waypoint = new UOWaypoint(r.U32(), r.U16(), r.U16(), r.I8(), r.U8(), r.U16(), r.U16() != 0, r.U32(), r.Utf16Z(Encoding.Unicode));
+        _waypoint.Enqueue(new UOWaypoint(r.U32(), r.U16(), r.U16(), r.I8(), r.U8(), r.U16(), r.U16() != 0, r.U32(), r.Utf16Z(Encoding.Unicode)));
     }
 
     /// <summary>0xE6. The serial only.</summary>
     public static void RemoveWaypoint(byte[] p, int o, int len) {
         if (!Open(p, o, len, out var r)) return;
-        _waypointRemove = new UOWaypointRemove(r.U32());
+        _waypointRemove.Enqueue(new UOWaypointRemove(r.U32()));
     }
 
     /// <summary>0xF6. Boat pose, then count, then each entity serial and position.</summary>
@@ -631,7 +642,7 @@ public static partial class PacketHandlers {
             if (r.Remain < 10) break;
             rows.Add(new UOBoatEntity(r.U32(), r.U16(), r.U16(), r.U16()));
         }
-        _boat = new UOBoatMove(serial, speed, moving, facing, x, y, z, rows.ToArray());
+        _boat.Enqueue(new UOBoatMove(serial, speed, moving, facing, x, y, z, rows.ToArray()));
     }
 
     /// <summary>0xF7. Count, then each 0xF3 subpacket's raw bytes. Any other id stops the list.</summary>
@@ -657,34 +668,34 @@ public static partial class PacketHandlers {
     /// <summary>0x53 and 0x85. One reason byte. Does not handle 0x82.</summary>
     public static void ReceiveLoginRejection(byte[] p, int o, int len) {
         if (!Open(p, o, len, out var r)) return;
-        _reject = new UOLoginRejection(p[o], r.U8());
+        _reject.Enqueue(new UOLoginRejection(p[o], r.U8()));
     }
 
     /// <summary>0xFD. One delay byte.</summary>
     public static void LoginDelay(byte[] p, int o, int len) {
         if (!Open(p, o, len, out var r)) return;
-        _delay = new UOLoginDelay(r.U8());
+        _delay.Enqueue(new UOLoginDelay(r.U8()));
     }
 
-    public static bool TakeDisplayMap(out UOMapState value) => Take(ref _displayMap, out value);
-    public static bool TakeOpenBook(out UOBookState value) => Take(ref _openBook, out value);
-    public static bool TakeMultiPlacement(out UOMultiTarget value) => Take(ref _multi, out value);
-    public static bool TakeOpenUrl(out UOUrlState value) => Take(ref _url, out value);
-    public static bool TakeTipWindow(out UOTipState value) => Take(ref _tip, out value);
-    public static bool TakeDisplayDeath(out UODeathState value) => Take(ref _death, out value);
-    public static bool TakeRaceChange(out UORaceChange value) => Take(ref _race, out value);
-    public static bool TakeChatMessage(out UOChatMessage value) => Take(ref _chat, out value);
-    public static bool TakeHelp(out UOPacketNote value) => Take(ref _help, out value);
-    public static bool TakeCharacterProfile(out UOProfileState value) => Take(ref _profile, out value);
-    public static bool TakeUltimaMessengerR(out UOPacketNote value) => Take(ref _messenger, out value);
-    public static bool TakeSemivisible(out UOPacketNote value) => Take(ref _semivisible, out value);
-    public static bool TakeInvalidMapEnable(out UOPacketNote value) => Take(ref _invalidMap, out value);
-    public static bool TakeGetUserServerPingGodClientR(out UOPacketNote value) => Take(ref _ping, out value);
-    public static bool TakeGlobalQueCount(out UOPacketNote value) => Take(ref _queue, out value);
-    public static bool TakeConfigurationFileR(out UOPacketNote value) => Take(ref _config, out value);
-    public static bool TakeUpdateObject(out UOObjectState value) => Take(ref _object, out value);
-    public static bool TakeGenericAOSCommandsR(out UOPacketNote value) => Take(ref _aos, out value);
-    public static bool TakeCustomHouse(out UOCustomHouse value) => Take(ref _house, out value);
+    public static bool TakeDisplayMap(out UOMapState value) => Take(_displayMap, out value);
+    public static bool TakeOpenBook(out UOBookState value) => Take(_openBook, out value);
+    public static bool TakeMultiPlacement(out UOMultiTarget value) => Take(_multi, out value);
+    public static bool TakeOpenUrl(out UOUrlState value) => Take(_url, out value);
+    public static bool TakeTipWindow(out UOTipState value) => Take(_tip, out value);
+    public static bool TakeDisplayDeath(out UODeathState value) => Take(_death, out value);
+    public static bool TakeRaceChange(out UORaceChange value) => Take(_race, out value);
+    public static bool TakeChatMessage(out UOChatMessage value) => Take(_chat, out value);
+    public static bool TakeHelp(out UOPacketNote value) => Take(_help, out value);
+    public static bool TakeCharacterProfile(out UOProfileState value) => Take(_profile, out value);
+    public static bool TakeUltimaMessengerR(out UOPacketNote value) => Take(_messenger, out value);
+    public static bool TakeSemivisible(out UOPacketNote value) => Take(_semivisible, out value);
+    public static bool TakeInvalidMapEnable(out UOPacketNote value) => Take(_invalidMap, out value);
+    public static bool TakeGetUserServerPingGodClientR(out UOPacketNote value) => Take(_ping, out value);
+    public static bool TakeGlobalQueCount(out UOPacketNote value) => Take(_queue, out value);
+    public static bool TakeConfigurationFileR(out UOPacketNote value) => Take(_config, out value);
+    public static bool TakeUpdateObject(out UOObjectState value) => Take(_object, out value);
+    public static bool TakeGenericAOSCommandsR(out UOPacketNote value) => Take(_aos, out value);
+    public static bool TakeCustomHouse(out UOCustomHouse value) => Take(_house, out value);
 
     /// <summary>Revision stored by 0xD8. False when that house has not arrived.</summary>
     public static bool TryCustomRevision(uint serial, out uint revision) {
@@ -699,11 +710,11 @@ public static partial class PacketHandlers {
     public static void ClearCustomRevision() {
         lock (_customRevision) _customRevision.Clear();
     }
-    public static bool TakeCharacterTransferLog(out UOPacketNote value) => Take(ref _transfer, out value);
-    public static bool TakeKREncryptionResponse(out UOPacketNote value) => Take(ref _kr, out value);
-    public static bool TakeDisplayWaypoint(out UOWaypoint value) => Take(ref _waypoint, out value);
-    public static bool TakeRemoveWaypoint(out UOWaypointRemove value) => Take(ref _waypointRemove, out value);
-    public static bool TakeBoatMoving(out UOBoatMove value) => Take(ref _boat, out value);
+    public static bool TakeCharacterTransferLog(out UOPacketNote value) => Take(_transfer, out value);
+    public static bool TakeKREncryptionResponse(out UOPacketNote value) => Take(_kr, out value);
+    public static bool TakeDisplayWaypoint(out UOWaypoint value) => Take(_waypoint, out value);
+    public static bool TakeRemoveWaypoint(out UOWaypointRemove value) => Take(_waypointRemove, out value);
+    public static bool TakeBoatMoving(out UOBoatMove value) => Take(_boat, out value);
 
     /// <summary>The next 0xF7 subpacket, including its id byte. False when the queue is empty.</summary>
     public static bool TakeSubPacket(out byte[] packet) {
@@ -715,8 +726,8 @@ public static partial class PacketHandlers {
         return true;
     }
 
-    public static bool TakeReceiveLoginRejection(out UOLoginRejection value) => Take(ref _reject, out value);
-    public static bool TakeLoginDelay(out UOLoginDelay value) => Take(ref _delay, out value);
+    public static bool TakeReceiveLoginRejection(out UOLoginRejection value) => Take(_reject, out value);
+    public static bool TakeLoginDelay(out UOLoginDelay value) => Take(_delay, out value);
 
     static bool Open(byte[] p, int o, int len, out R r) {
         r = default;
@@ -729,15 +740,14 @@ public static partial class PacketHandlers {
         return true;
     }
 
-    static void Note(byte[] p, int o, int len, ref UOPacketNote? slot) {
+    static void Note(byte[] p, int o, int len, Queue<UOPacketNote> slot) {
         if (p == null || len < 1 || o < 0 || o >= p.Length) return;
-        slot = new UOPacketNote(p[o]);
+        slot.Enqueue(new UOPacketNote(p[o]));
     }
 
-    static bool Take<T>(ref T? slot, out T value) where T : struct {
-        if (slot.HasValue) {
-            value = slot.Value;
-            slot = null;
+    static bool Take<T>(Queue<T> slot, out T value) where T : struct {
+        if (slot.Count != 0) {
+            value = slot.Dequeue();
             return true;
         }
         value = default;

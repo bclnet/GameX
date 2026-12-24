@@ -1,5 +1,7 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using GameX.EA.Netcode.UO;
+using System;
 using System.Collections.Generic;
 
 namespace GameX.EA.UO;
@@ -16,7 +18,9 @@ public sealed class IgnoreManager {
     /// <summary>Set of char names.</summary>
     public HashSet<string> IgnoredCharsList = new HashSet<string>();
 
-    public IgnoreManager(World world) { }
+    readonly World _world;
+
+    public IgnoreManager(World world) { _world = world; }
 
     /// <summary>Initialize the ignore list.</summary>
     public void Initialize() {
@@ -31,6 +35,30 @@ public sealed class IgnoreManager {
         if (!IgnoredCharsList.Add(name)) return false;
         SaveIgnoreList();
         return true;
+    }
+
+    /// <summary>Adds the stored name of a mobile that is not the player and not yellow hits.</summary>
+    public void AddIgnoredTarget(uint serial) {
+        UOLoginNet.TryHealthBar(serial, out _, out var yellow);
+        if (UOLoginNet.IsMobile(serial) && !yellow && serial != UOLoginNet.PlayerSerial) {
+            var charName = UOLoginNet.NameOf(serial) ?? "";
+            if (Instance.IgnoredCharsList.Contains(charName)) {
+                Print(string.Format("Character {0} already exist in a list.", charName));
+                return;
+            }
+            Instance.IgnoredCharsList.Add(charName);
+            Instance.SaveIgnoreList();
+            UIManager.GetGump<IgnoreManagerGump>()?.Redraw();
+            Print(string.Format("Added {0} to ignore list.", charName));
+            return;
+        }
+        Print("This is not a player.");
+    }
+
+    void Print(string message) {
+        var world = _world;
+        if (world == null) world = UIManager.GetGump<IgnoreManagerGump>()?.World;
+        if (world != null) world.MessageManager.HandleMessage(null, message, "System", 946, MessageType.Regular, 3, 1, true);
     }
 
     /// <summary>Remove a char from the ignored list.</summary>

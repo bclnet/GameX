@@ -9,8 +9,8 @@ using System.IO;
 namespace GameX.EA.UO;
 
 /// <summary>
-/// Opened by 0x88. ClassicUO 7.0.113 paperdoll: background 0x07D0 or 0x07D1, the six side slots, and worn art.
-/// Client 7.0 uses the quests button, not journal. Flag 0x02 is the lift bit and is shown in the title line.
+/// Opened by 0x88. ClassicUO 7.0.113 paperdoll: background 0x07D0 or 0x07D1, the left and right equipment slots, and worn art.
+/// Client 7.0 uses the quests button, not journal. Flag 0x02 is the lift bit. The title label is the stored packet text.
 /// Double-click sends 0x06. Right-click closes.
 /// Feature 0x20 draws the combat book 0x2B34 and the racial book 0x2B28. Double-click opens one of each.
 /// A drag is a UseLabel, the same hit a container uses, so mouse up calls Lift. Hair, beard, and the backpack are not one.
@@ -31,8 +31,9 @@ public sealed class PaperdollGump : Gump {
     static Binary_TileData.ItemData[] _items;
     static Dictionary<ushort, Dictionary<ushort, ushort>> _conv;
     static bool _tables;
-    // EquipmentSlot order: helmet, earrings, necklace, ring, bracelet, tunic. Y is 75 + 21 * index.
-    static readonly byte[] SlotLayers = [0x06, 0x12, 0x0A, 0x08, 0x0E, 0x11];
+    // EquipmentSlot order: left helmet, earrings, necklace, ring, bracelet, tunic, one-handed, two-handed, talisman;
+    // then right robe, gloves, pants, arms, cloak, shoes. Left X=2, right X=162, Y starts at 70 and steps by 21.
+    static readonly byte[] SlotLayers = [0x06, 0x12, 0x0A, 0x08, 0x0E, 0x11, 0x01, 0x02, 0x09, 0x16, 0x07, 0x04, 0x13, 0x14, 0x03];
     static readonly ushort[] PeaceMode = [0x07E5, 0x07E6, 0x07E7];
     static readonly ushort[] WarMode = [0x07E8, 0x07E9, 0x07EA];
     static readonly (ushort id, string text)[] EmptyEntries = [];
@@ -43,12 +44,15 @@ public sealed class PaperdollGump : Gump {
     readonly DollHost _doll;
     readonly EquipSlot[] _slots;
     readonly List<UOEquipState> _equip = [];
+    readonly List<UOEquipState> _holdEquip = [];
     GumpPic _pic;
     Button _warBtn;
     string _titleText;
     byte _flags;
     bool _minimized, _war;
     int _rev = -1;
+    // GameX UIManager sends OnMouseUp, then OnButtonClick. A hold drop clears Holding before the button runs.
+    bool _holdUp;
 
     enum Buttons {
         Help,
@@ -65,9 +69,8 @@ public sealed class PaperdollGump : Gump {
     public PaperdollGump(World world, uint serial, string title, byte flags) : base(world, serial, serial) {
         CanCloseWithRightClick = true;
         CanMove = true;
-        AcceptMouseInput = true;
-        X = 80;
-        Y = 40;
+        X = 100;
+        Y = 100;
         _player = serial == UOLoginNet.PlayerSerial;
         _baseGraphic = _player ? (ushort)0x07D0 : (ushort)0x07D1;
         _titleText = title;
@@ -79,10 +82,11 @@ public sealed class PaperdollGump : Gump {
         Add(_doll);
         _slots = new EquipSlot[SlotLayers.Length];
         for (var i = 0; i < SlotLayers.Length; i++) {
-            _slots[i] = new EquipSlot(this, SlotLayers[i], 75 + 21 * i);
+            var left = i < 9;
+            _slots[i] = new EquipSlot(this, SlotLayers[i], left ? 2 : 162, 70 + 21 * (left ? i : i - 9));
             Add(_slots[i]);
         }
-        var books = _player && (UOLoginNet.Features & 0x20) != 0;
+        var books = _player && UOLoginNet.PaperdollBooks;
         if (_player) {
             AddButton(Buttons.Help, 0x07EF, 0x07F0, 0x07F1, 0);
             AddButton(Buttons.Options, 0x07D6, 0x07D7, 0x07D8, 1);
@@ -95,7 +99,8 @@ public sealed class PaperdollGump : Gump {
             var war = _war ? WarMode : PeaceMode;
             _warBtn = AddButton(Buttons.PeaceWarToggle, war[0], war[1], war[2], 6);
             var profileX = 25;
-            if (books) profileX += 14;
+            // ClassicUO showRacialAbilitiesBook: PaperdollBooks and CV_7000.
+            if (books && (UltimaOnline.Current?.Version ?? 0) >= ClientVersion.CV_7000) profileX += 14;
             Add(new ProfilePic(profileX, serial));
             profileX += 14;
             Add(new PartyPic(this, profileX));
@@ -106,9 +111,10 @@ public sealed class PaperdollGump : Gump {
         Add(new VirtuePic(serial));
         if (books) {
             Add(new CombatBookPic(this));
-            Add(new RacialBookPic(this));
+            // ClassicUO showRacialAbilitiesBook also requires CV_7000.
+            if ((UltimaOnline.Current?.Version ?? 0) >= ClientVersion.CV_7000) Add(new RacialBookPic(this));
         }
-        _title = new Label(Line(_titleText, _flags), false, 0x0386, 1) { X = 39, Y = 262 };
+        _title = new Label(Line(_titleText), false, 0x0386, 1) { X = 39, Y = 262 };
         Add(_title);
         Refresh();
         _rev = UOLoginNet.WorldRevision;
@@ -118,15 +124,17 @@ public sealed class PaperdollGump : Gump {
         get => _titleText;
         set {
             _titleText = value;
-            if (_title != null) _title.Text = Line(value, _flags);
+            if (_title != null) _title.Text = Line(value);
         }
     }
 
     public byte Flags {
         get => _flags;
         set {
+            var liftChanged = ((_flags ^ value) & 0x02) != 0;
             _flags = value;
-            if (_title != null) _title.Text = Line(_titleText, value);
+            if (_title != null) _title.Text = Line(_titleText);
+            if (liftChanged) Refresh();
         }
     }
 
@@ -135,7 +143,16 @@ public sealed class PaperdollGump : Gump {
     // ClassicUO does not pick up hair, beard, or the backpack. The backpack still opens on 0x06.
     bool AllowsDrag(byte layer) {
         if (layer == 0x0B || layer == 0x10 || layer == 0x15) return false;
+        // ClassicUO PaperDollInteractable.CanLift is false while World.Player.IsDead.
+        if (PlayerDead()) return false;
         return _player || CanLift;
+    }
+
+    /// <summary>ClassicUO Mobile.IsDead. Ghost graphics, or the 0xBF dead flag.</summary>
+    static bool PlayerDead() {
+        var body = UOLoginNet.PlayerBody;
+        if (body == 0x0192 || body == 0x0193 || body == 0x025F || body == 0x0260 || body == 0x02B6 || body == 0x02B7) return true;
+        return UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
     }
 
     public bool IsMinimized {
@@ -152,21 +169,40 @@ public sealed class PaperdollGump : Gump {
         }
     }
 
+    public override void Dispose() {
+        // ClassicUO PaperDollGump.Dispose saves the close point.
+        UIManager.SavePosition(LocalSerial, X, Y);
+        base.Dispose();
+    }
+
     public override void Update() {
         var rev = UOLoginNet.WorldRevision;
         if (rev != _rev) {
             _rev = rev;
-            _title.Text = Line(_titleText, _flags);
+            _title.Text = Line(_titleText);
             Refresh();
         }
         if (_player && _warBtn != null && !_warBtn.IsDisposed && _war != UOLoginNet.InWarMode) {
             _war = UOLoginNet.InWarMode;
-            _warBtn.ButtonGraphicNormal = (_war ? WarMode : PeaceMode)[0];
+            var btngumps = _war ? WarMode : PeaceMode;
+            // ButtonGraphicPressed and ButtonGraphicOver are get-only. Rebuild so Draw uses all three graphics.
+            var visible = _warBtn.IsVisible;
+            _warBtn.Parent = null;
+            _warBtn.Dispose();
+            _warBtn = AddButton(Buttons.PeaceWarToggle, btngumps[0], btngumps[1], btngumps[2], 6);
+            _warBtn.IsVisible = visible;
         }
         base.Update();
     }
 
     public override void OnButtonClick(int buttonID) {
+        // ClassicUO OnButtonClick: a hold calls OnMouseUp(0, 0, Left) and returns, so Help/Options/war/status do not run.
+        // GameX has no IsFixedPosition. Mouse 0,0 leaves the hit as UIManager.MouseOverControl.
+        if (UOLoginNet.Holding || _holdUp) {
+            _holdUp = false;
+            if (UOLoginNet.Holding) OnMouseUp(0, 0, 1);
+            return;
+        }
         switch ((Buttons)buttonID) {
             case Buttons.Help:
                 UOLoginNet.Send(OutgoingPackets.Send_HelpRequest());
@@ -176,34 +212,37 @@ public sealed class PaperdollGump : Gump {
                 if (UIManager.GetGump<OptionsGump>() == null) UIManager.Add(new OptionsGump(World));
                 break;
             case Buttons.LogOut:
-                if (UIManager.GetGump<QuestionGump>() == null)
-                    UIManager.Add(new QuestionGump(World, "Quit\nUltima Online?", yes => {
-                        if (!yes) return;
-                        UOLoginNet.RequestQuit();
-                    }));
+                // ClassicUO RequestQuitGame always adds the quit question.
+                UIManager.Add(new QuestionGump(World, "Quit\nUltima Online?", yes => {
+                    if (!yes) return;
+                    UOLoginNet.RequestQuit();
+                }));
                 break;
             case Buttons.Quests:
                 UOLoginNet.Send(OutgoingPackets.Send_QuestMenuRequest(UOLoginNet.PlayerSerial));
                 break;
             case Buttons.Skills:
-                // ClassicUO OpenSkills. Profile StandardSkillsGump defaults to true.
-                if (UOSettings.GetBool("StandardSkillsGump", true)) {
-                    if (UIManager.GetGump<StandardSkillsGump>() == null)
-                        UIManager.Add(new StandardSkillsGump(World) { X = 100, Y = 100 });
-                }
-                else if (UIManager.GetGump<SkillGumpAdvanced>() == null)
-                    UIManager.Add(new SkillGumpAdvanced(World) { X = 100, Y = 100 });
+                // ClassicUO OpenSkills. A minimized StandardSkillsGump restores; otherwise RequestSkillsWindow.
+                StandardSkillsGump skills = UIManager.GetGump<StandardSkillsGump>();
+                if (skills != null && skills.Minimized) skills.Minimized = false;
+                else UOLoginNet.RequestSkillsWindow();
                 break;
             case Buttons.Guild:
                 UOLoginNet.Send(OutgoingPackets.Send_GuildMenuRequest(UOLoginNet.PlayerSerial));
                 break;
             case Buttons.PeaceWarToggle:
+                GameController.RequestWarMode(!UOLoginNet.InWarMode);
                 UOLoginNet.ToggleWar();
                 break;
             case Buttons.Status:
                 if (_player) {
                     UIManager.GetGump<MobileHealthGump>(LocalSerial)?.Dispose();
-                    if (UIManager.GetGump<StatusGump>() == null) UIManager.Add(new StatusGump(World));
+                    if (StatusGumpOld.FindOpen() == null) {
+                        var status = StatusGumpOld.Create(World);
+                        status.X = Mouse.Position.X - 100;
+                        status.Y = Mouse.Position.Y - 25;
+                        UIManager.Add(status);
+                    }
                 }
                 else if (UIManager.GetGump<MobileHealthGump>(LocalSerial) == null && !UOSettings.GetBool("CustomBarsToggled", false)) {
                     GumpMetrics.TrySize(0x0804, out var w, out _);
@@ -216,6 +255,154 @@ public sealed class PaperdollGump : Gump {
         }
     }
 
+    // ClassicUO OnMouseUp while ItemHold.Enabled. GameX UIManager sends mouse-up to the pressed control and its gump.
+    public override void OnMouseUp(int x, int y, int button) {
+        if (button != 1) { _holdUp = false; return; }
+        if (!UOLoginNet.Holding) { _holdUp = false; return; }
+        _holdUp = true;
+        DropOrEquipHeld();
+    }
+
+    // ClassicUO PaperdollGump.OnMouseUp. CanLift or the player doll. A backpack or container drops into that item. A wearable equips an empty layer.
+    void DropOrEquipHeld() {
+        if (!CanLift && ServerSerial != UOLoginNet.PlayerSerial) return;
+        var serial = HitSerial(UIManager.MouseOverControl);
+        if (serial != 0 && TryHitItem(serial, out var layer, out var graphic) && (layer == 0x15 || TileContainer(graphic))) {
+            UOLoginNet.DropHeld(0xFFFF, 0xFFFF, 0, serial);
+            Mouse.CancelDoubleClick = true;
+            return;
+        }
+        if (!LookupHeld(UOLoginNet.HeldSerial, out var held) || !TryTile(held, out var data) || !data.IsWearable) return;
+        var wear = data.Quality < 0 || data.Quality > byte.MaxValue ? (byte)0 : (byte)data.Quality;
+        if (LayerTaken(wear)) return;
+        var container = ServerSerial != UOLoginNet.PlayerSerial ? ServerSerial : UOLoginNet.PlayerSerial;
+        UOLoginNet.EquipHeld(wear, container);
+        Mouse.CancelDoubleClick = true;
+    }
+
+    uint HitSerial(Control hit) {
+        if (hit is UseLabel label) return label.Serial;
+        if (hit == null || hit == this) return 0;
+        var serial = hit.LocalSerial;
+        return serial == 0 || serial == ServerSerial ? 0 : serial;
+    }
+
+    bool TryHitItem(uint serial, out byte layer, out ushort graphic) {
+        layer = 0;
+        graphic = 0;
+        if (serial == 0) return false;
+        UOLoginNet.CopyEquip(ServerSerial, _holdEquip);
+        for (var i = 0; i < _holdEquip.Count; i++) {
+            if (_holdEquip[i].Serial != serial) continue;
+            layer = _holdEquip[i].Layer;
+            graphic = (ushort)(_holdEquip[i].Graphic & 0x7FFF);
+            return graphic != 0;
+        }
+        if (World != null && World.Items.TryGetValue(serial, out var obj) && obj is Item item) {
+            layer = item.Layer;
+            graphic = (ushort)(item.Graphic & 0x7FFF);
+            return graphic != 0;
+        }
+        return LookupHeld(serial, out graphic);
+    }
+
+    bool LayerTaken(byte layer) {
+        UOLoginNet.CopyEquip(ServerSerial, _holdEquip);
+        // ClassicUO FindItemByLayer misses the lifted item after World.RemoveItem. CopyEquip still returns that row.
+        var held = UOLoginNet.HeldSerial;
+        for (var i = 0; i < _holdEquip.Count; i++)
+            if (_holdEquip[i].Layer == layer && _holdEquip[i].Serial != 0 && _holdEquip[i].Serial != held) return true;
+        return false;
+    }
+
+    // World.Items first, then the contained and worn rows UIManager.LookupHeld walks.
+    bool LookupHeld(uint serial, out ushort graphic) {
+        graphic = 0;
+        if (serial == 0) return false;
+        if (World != null && World.Items.TryGetValue(serial, out var obj) && obj is Item item) {
+            graphic = (ushort)(item.Graphic & 0x7FFF);
+            return graphic != 0;
+        }
+        if (InContents(serial, out graphic)) return true;
+        return InEquip(serial, out graphic);
+    }
+
+    bool InContents(uint serial, out ushort graphic) {
+        graphic = 0;
+        var bags = new List<uint>();
+        var seen = new HashSet<uint>();
+        var rows = new List<UOContainedState>();
+        for (var n = UIManager.Gumps.First; n != null; n = n.Next)
+            if (!n.Value.IsDisposed && n.Value is ContainerGump bag) Seed(bags, seen, bag.ServerSerial);
+        Seed(bags, seen, UOLoginNet.PlayerBackpack);
+        SeedWorn(bags, seen, UOLoginNet.PlayerSerial);
+        if (World != null)
+            foreach (var kv in World.Mobiles) SeedWorn(bags, seen, kv.Key);
+        for (var n = UIManager.Gumps.First; n != null; n = n.Next)
+            if (!n.Value.IsDisposed && n.Value is PaperdollGump doll) SeedWorn(bags, seen, doll.ServerSerial);
+        if (World != null)
+            foreach (var kv in World.Items) Seed(bags, seen, kv.Key);
+        for (var i = 0; i < bags.Count; i++) {
+            UOLoginNet.CopyContents(bags[i], rows);
+            foreach (var it in rows) {
+                if (it.Serial == serial) {
+                    graphic = (ushort)(it.Graphic & 0x7FFF);
+                    return graphic != 0;
+                }
+                Seed(bags, seen, it.Serial);
+            }
+        }
+        return false;
+    }
+
+    bool InEquip(uint serial, out ushort graphic) {
+        graphic = 0;
+        if (MatchEquip(UOLoginNet.PlayerSerial, serial, out graphic)) return true;
+        if (World != null)
+            foreach (var kv in World.Mobiles)
+                if (kv.Key != UOLoginNet.PlayerSerial && MatchEquip(kv.Key, serial, out graphic)) return true;
+        for (var n = UIManager.Gumps.First; n != null; n = n.Next)
+            if (!n.Value.IsDisposed && n.Value is PaperdollGump doll && MatchEquip(doll.ServerSerial, serial, out graphic))
+                return true;
+        return false;
+    }
+
+    bool MatchEquip(uint parent, uint serial, out ushort graphic) {
+        graphic = 0;
+        if (parent == 0) return false;
+        UOLoginNet.CopyEquip(parent, _holdEquip);
+        foreach (var e in _holdEquip)
+            if (e.Serial == serial) {
+                graphic = (ushort)(e.Graphic & 0x7FFF);
+                return graphic != 0;
+            }
+        return false;
+    }
+
+    void SeedWorn(List<uint> bags, HashSet<uint> seen, uint parent) {
+        if (parent == 0) return;
+        UOLoginNet.CopyEquip(parent, _holdEquip);
+        for (var i = 0; i < _holdEquip.Count; i++) Seed(bags, seen, _holdEquip[i].Serial);
+    }
+
+    static void Seed(List<uint> bags, HashSet<uint> seen, uint id) {
+        if (id == 0 || !seen.Add(id)) return;
+        bags.Add(id);
+    }
+
+    bool TileContainer(ushort graphic) => TryTile(graphic, out var data) && data.IsContainer;
+
+    bool TryTile(ushort graphic, out Binary_TileData.ItemData data) {
+        var tiles = Items();
+        graphic = (ushort)(graphic & 0x7FFF);
+        if (tiles == null || graphic >= tiles.Length) {
+            data = default;
+            return false;
+        }
+        data = tiles[graphic];
+        return true;
+    }
+
     Button AddButton(Buttons id, ushort normal, ushort pressed, ushort over, int index) {
         var b = new Button((int)id, normal, pressed, over) {
             X = 185,
@@ -225,9 +412,17 @@ public sealed class PaperdollGump : Gump {
         return Add(b);
     }
 
+    public void RequestUpdateContents() => Refresh();
+
     void Refresh() {
         UOLoginNet.CopyEquip(ServerSerial, _equip);
-        for (var i = 0; i < _slots.Length; i++) _slots[i].Show(Find(_equip, _slots[i].Layer));
+        // ClassicUO RemoveItem then RequestUpdateContents. CopyEquip still returns the worn row.
+        var held = UOLoginNet.HeldSerial;
+        for (var i = 0; i < _slots.Length; i++) {
+            var slot = Find(_equip, _slots[i].Layer);
+            if (held != 0 && slot.Serial == held) slot = default;
+            _slots[i].Show(slot);
+        }
         var kids = _doll.Children;
         for (var i = kids.Count - 1; i >= 0; i--) {
             var c = kids[i];
@@ -236,7 +431,8 @@ public sealed class PaperdollGump : Gump {
         }
         var mobile = MobileBody();
         var mobileHue = MobileHue();
-        var body = DollGump(mobile, mobileHue, out var hue, out var extra);
+        var female = Female(ServerSerial, mobile);
+        var body = DollGump(mobile, female, mobileHue, out var hue, out var extra);
         var pic = new GumpPic(0, 0, body, hue) { IsPartialHue = true, AcceptMouseInput = false, CanMove = false };
         _doll.Add(pic);
         if (extra != 0) {
@@ -245,23 +441,22 @@ public sealed class PaperdollGump : Gump {
         }
         // Action 4 stand, under the worn gumps. Each gump is drawn at (0, 0); the art is already placed on the body.
         _doll.Add(new BodyArt(mobile, body));
-        var female = Female(mobile);
         var gfx = LayerGfx(_equip);
         var order = new byte[25];
         var count = PaintOrder(gfx, female || Gargoyle(mobile), order);
         for (var i = 0; i < count; i++) {
             var layer = order[i];
             var item = Find(_equip, layer);
-            if (item.Serial == 0 || IsCovered(_equip, layer)) continue;
+            if (item.Serial == 0 || (held != 0 && item.Serial == held) || IsCovered(_equip, layer)) continue;
             if (!TryWearGump(mobile, female, item.Graphic, out var gump)) continue;
-            var worn = new Worn(item.Serial, 0, 0, gump, (ushort)(item.Hue & 0x3FFF), AllowsDrag(layer));
+            var worn = new Worn(this, item.Serial, 0, 0, gump, (ushort)(item.Hue & 0x3FFF), AllowsDrag(layer), Partial(item.Graphic));
             if (!worn.IsDisposed) _doll.Add(worn);
         }
         var pack = Find(_equip, 0x15);
-        if (pack.Serial != 0 && TryPackGump(_player, pack.Graphic, out var pg)) {
+        if (pack.Serial != 0 && (held == 0 || pack.Serial != held) && TryPackGump(_player, pack.Graphic, out var pg)) {
             // PaperdollBooks (feature 0x20) shifts the backpack six pixels left.
-            var bx = (UOLoginNet.Features & 0x20) != 0 ? -6 : 0;
-            var worn = new Worn(pack.Serial, bx, 0, pg, (ushort)(pack.Hue & 0x3FFF), false);
+            var bx = UOLoginNet.PaperdollBooks ? -6 : 0;
+            var worn = new Worn(this, pack.Serial, bx, 0, pg, (ushort)(pack.Hue & 0x3FFF), false);
             if (!worn.IsDisposed) _doll.Add(worn);
         }
     }
@@ -277,9 +472,9 @@ public sealed class PaperdollGump : Gump {
         return 0;
     }
 
-    // PaperDollInteractable body gump. No IsFemale flag, so an unlisted body is the male gump 0x000C.
+    // PaperDollInteractable body gump. Female human bodies stay 0x000D. After the special bodies, Female selects 0x000D.
     // UpdateUI starts hue at Mobile.Hue. Body 0x03DB replaces that with 0x03EA and keeps the gump 0x000C.
-    static ushort DollGump(ushort mobile, ushort mobileHue, out ushort hue, out ushort extra) {
+    static ushort DollGump(ushort mobile, bool female, ushort mobileHue, out ushort hue, out ushort extra) {
         hue = mobileHue;
         extra = 0;
         if (mobile == 0x0191 || mobile == 0x0193) return 0x000D;
@@ -293,11 +488,14 @@ public sealed class PaperdollGump : Gump {
             extra = 0xC72B;
             return 0x000C;
         }
-        return 0x000C;
+        return female ? (ushort)0x000D : (ushort)0x000C;
     }
 
-    // CheckGraphicChange. An unlisted body, including a dead gargoyle, is not female.
-    static bool Female(ushort body) => body == 0x0191 || body == 0x0193 || body == 0x025E || body == 0x029B;
+    // 0x11 stores Female only when the stat block is present. A hits-only status keeps CheckGraphicChange.
+    static bool Female(uint serial, ushort body) {
+        if (UOLoginNet.TryStatus(serial, out var status) && status.HasStats) return status.Female;
+        return body == 0x0191 || body == 0x0193 || body == 0x025E || body == 0x029B;
+    }
 
     static bool Gargoyle(ushort body) => body == 0x029A || body == 0x029B || body == 0x02B6 || body == 0x02B7;
 
@@ -415,15 +613,24 @@ public sealed class PaperdollGump : Gump {
         return true;
     }
 
-    // Backpack is always the male offset. The player's default skin is 0xC4F6 when that gump exists.
+    // Backpack is always the male offset. The player skin is BackpackStyle 1/2/3 as 0x777B/0x777C/0x777D, else 0xC4F6, when that gump exists.
     static bool TryPackGump(bool player, ushort graphic, out ushort gump) {
         gump = 0;
         var anim = AnimOf(graphic);
         if (anim == 0) return false;
         var assets = UltimaOnline.Current?.Assets;
-        if (player && assets != null && assets.TryGumpPixels(0xC4F6, out _, out var sw, out var sh) && sw > 0 && sh > 0) {
-            gump = 0xC4F6;
-            return true;
+        if (player && assets != null) {
+            ushort skin;
+            switch (UOSettings.GetInt("BackpackStyle", 0)) {
+                case 1: skin = 0x777B; break;
+                case 2: skin = 0x777C; break;
+                case 3: skin = 0x777D; break;
+                default: skin = 0xC4F6; break;
+            }
+            if (assets.TryGumpPixels(skin, out _, out var sw, out var sh) && sw > 0 && sh > 0) {
+                gump = skin;
+                return true;
+            }
         }
         if (!GumpAt(anim, MaleGump)) return false;
         gump = (ushort)(anim + MaleGump);
@@ -442,6 +649,12 @@ public sealed class PaperdollGump : Gump {
         if (items == null || graphic >= items.Length) return 0;
         var anim = items[graphic].AnimID;
         return anim == 0 ? (ushort)0 : (ushort)anim;
+    }
+
+    static bool Partial(ushort graphic) {
+        var items = Items();
+        graphic = (ushort)(graphic & 0x7FFF);
+        return items != null && graphic < items.Length && items[graphic].IsPartialHue;
     }
 
     static Binary_TileData.ItemData[] Items() {
@@ -506,35 +719,97 @@ public sealed class PaperdollGump : Gump {
         return default;
     }
 
-    static bool TryArt(ushort graphic, out int key, out byte[] px, out int w, out int h) {
+    static bool TryArt(ushort graphic, ushort hue, bool partial, out int key, out byte[] px, out int w, out int h) {
         key = w = h = 0;
         px = null;
         var id = (graphic & 0x7FFF) + 0x4000;
         if (id > 0xFFFF) return false;
         var assets = UltimaOnline.Current?.Assets;
         if (assets == null || !assets.TryArtPixels(id, out px, out w, out h)) return false;
-        key = unchecked((int)(0x51000000 + graphic));
+        var index = (ushort)(hue & 0x7FFF);
+        if (index != 0) index--;
+        var onlyGray = partial || (hue & 0x8000) != 0;
+        key = unchecked((int)(0x51000000 + (graphic & 0x7FFF)));
+        if (index != 0 && px != null && w > 0 && h > 0 && px.Length >= w * h * 2 && assets.TryHueRamp(index, out var ramp) && ramp != null) {
+            px = Tint(px, w, h, ramp, onlyGray);
+            key = unchecked((int)(0x51000000 + (graphic & 0x7FFF) + (index << 16) + (onlyGray ? 0x4000 : 0)));
+        }
         return true;
     }
 
-    static void ClickItem(uint serial) {
-        if (serial != 0 && UOLoginNet.HasTarget) UOLoginNet.TargetSerial(serial);
+    /// <summary>Same remap as ItemGump. Partial hue, or hue bit 0x8000, recolors a gray pixel only.</summary>
+    static byte[] Tint(byte[] src, int width, int height, ushort[] ramp, bool onlyGray) {
+        var count = width * height;
+        var dest = new byte[count * 2];
+        for (var i = 0; i < count; i++) {
+            var c = (ushort)(src[i * 2] | (src[i * 2 + 1] << 8));
+            if (c != 0) {
+                var r = (c >> 10) & 31;
+                var g = (c >> 5) & 31;
+                var b = c & 31;
+                if (!onlyGray || (r == g && g == b)) {
+                    c = ramp[Math.Max(r, Math.Max(g, b))];
+                    if (c != 0) c |= 0x8000;
+                }
+            }
+            dest[i * 2] = (byte)c;
+            dest[i * 2 + 1] = (byte)(c >> 8);
+        }
+        return dest;
     }
 
-    static bool DoubleItem(uint serial) {
+    internal void ClickWorn(uint serial) => ClickItem(this, serial);
+
+    static void ClickItem(PaperdollGump gump, uint serial) {
+        if (serial == 0) return;
+        var world = gump?.World;
+        if (world != null && world.TargetManager.IsTargeting) {
+            // Target clears IsTargeting. SetTargetClientSide does not send a packet.
+            var state = world.TargetManager.TargetingState;
+            Item item = null;
+            if (world.Items.TryGetValue(serial, out var raw) && raw is Item stored) item = stored;
+            ushort graphic = 0;
+            int x = 0, y = 0;
+            sbyte z = 0;
+            if (item != null) {
+                graphic = item.Graphic;
+                x = item.X;
+                y = item.Y;
+                z = (sbyte)item.Z;
+            }
+            else {
+                for (var i = 0; i < gump._equip.Count; i++)
+                    if (gump._equip[i].Serial == serial) { graphic = gump._equip[i].Graphic; break; }
+                if (world.Mobiles.TryGetValue(gump.ServerSerial, out var mob) && mob is Mobile m) {
+                    x = m.X;
+                    y = m.Y;
+                    z = (sbyte)m.Z;
+                }
+            }
+            world.TargetManager.Target(serial, graphic, x, y, z);
+            Mouse.CancelDoubleClick = true;
+            Mouse.LastLeftButtonClickTime = 0;
+            if (state == CursorTarget.SetTargetClientSide && item != null) UIManager.Add(new InspectorGump(world, item));
+            return;
+        }
+        if (UOLoginNet.HasTarget) UOLoginNet.TargetSerial(serial);
+        else if (world != null && !world.DelayedObjectClickManager.IsEnabled)
+            world.DelayedObjectClickManager.Set(serial, Mouse.Position.X, Mouse.Position.Y, Time.Ticks + Mouse.MOUSE_DELAY_DOUBLE_CLICK);
+    }
+
+    static bool DoubleItem(PaperdollGump gump, uint serial) {
         if (serial == 0) return true;
         if (UOLoginNet.HasTarget || UOLoginNet.TargetedJustNow) {
             if (UOLoginNet.HasTarget) UOLoginNet.TargetSerial(serial);
             return true;
         }
+        // ClassicUO ItemGump.OnMouseDoubleClick calls GameActions.DoubleClick, which stores LastObject for an item.
         UOLoginNet.Use(serial);
+        gump.World.Macros.NoteLastObject(serial);
         return true;
     }
 
-    static string Line(string title, byte flags) {
-        var text = string.IsNullOrEmpty(title) ? "Paperdoll" : title;
-        return (flags & 0x02) != 0 ? text + "  lift" : text;
-    }
+    static string Line(string title) => title ?? "";
 
     // MobileView.IsCovered. A missing layer is serial 0.
     static bool IsCovered(List<UOEquipState> equip, byte layer) {
@@ -652,9 +927,10 @@ public sealed class PaperdollGump : Gump {
 
         public BasePic(PaperdollGump owner, ushort graphic) : base(0, 0, graphic, 0) => _owner = owner;
 
-        public override bool OnMouseDoubleClick(int x, int y) {
-            if (_owner.IsMinimized) _owner.IsMinimized = false;
-            return true;
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            // ClassicUO paperdoll base MouseDoubleClick restores only on Left. The GumpPic default still bubbles.
+            if (button == 1 && _owner.IsMinimized) _owner.IsMinimized = false;
+            return base.OnMouseDoubleClick(x, y, button);
         }
     }
 
@@ -663,9 +939,11 @@ public sealed class PaperdollGump : Gump {
 
         public VirtuePic(uint serial) : base(80, 4, 0x0071, 0) => _serial = serial;
 
-        public override bool OnMouseDoubleClick(int x, int y) {
-            UOLoginNet.ReplyGump(UOLoginNet.PlayerSerial, 0x000001CD, 0x00000001, new[] { _serial }, EmptyEntries);
-            return true;
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            // ClassicUO virtue MouseDoubleClick replies only on Left. The GumpPic default still bubbles.
+            if (button == 1)
+                UOLoginNet.ReplyGump(UOLoginNet.PlayerSerial, 0x000001CD, 0x00000001, new[] { _serial }, EmptyEntries);
+            return base.OnMouseDoubleClick(x, y, button);
         }
     }
 
@@ -674,9 +952,10 @@ public sealed class PaperdollGump : Gump {
 
         public ProfilePic(int x, uint serial) : base(x, 196, 0x07D2, 0) => _serial = serial;
 
-        public override bool OnMouseDoubleClick(int x, int y) {
-            UOLoginNet.Send(OutgoingPackets.Send_ProfileRequest(_serial));
-            return true;
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            // ClassicUO profile MouseDoubleClick requests only on Left. The GumpPic default still bubbles.
+            if (button == 1) UOLoginNet.Send(OutgoingPackets.Send_ProfileRequest(_serial));
+            return base.OnMouseDoubleClick(x, y, button);
         }
     }
 
@@ -685,9 +964,18 @@ public sealed class PaperdollGump : Gump {
 
         public PartyPic(PaperdollGump owner, int x) : base(x, 196, 0x07D2, 0) => _owner = owner;
 
-        public override bool OnMouseDoubleClick(int x, int y) {
-            if (UIManager.GetGump<PartyGump>() == null) UIManager.Add(new PartyGump(_owner.World));
-            return true;
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            // ClassicUO party MouseDoubleClick opens only on Left. The GumpPic default still bubbles. BringOnTop is not in this tree.
+            if (button == 1 && UIManager.GetGump<PartyGump>() == null) {
+                var party = new PartyGump(_owner.World);
+                var s = Mouse.Current;
+                var bw = s.BufW > 0 ? s.BufW : 640;
+                var bh = s.BufH > 0 ? s.BufH : 480;
+                party.X = bw / 2 - 272;
+                party.Y = bh / 2 - 240;
+                UIManager.Add(party);
+            }
+            return base.OnMouseDoubleClick(x, y, button);
         }
     }
 
@@ -715,11 +1003,13 @@ public sealed class PaperdollGump : Gump {
         readonly UseLabel _lift;
         int _key, _w, _h;
         byte[] _px;
+        ushort _hue;
+        bool _partial;
 
-        public EquipSlot(PaperdollGump owner, byte layer, int y) {
+        public EquipSlot(PaperdollGump owner, byte layer, int x, int y) {
             _owner = owner;
             Layer = layer;
-            X = 2;
+            X = x;
             Y = y;
             Width = 19;
             Height = 20;
@@ -739,10 +1029,43 @@ public sealed class PaperdollGump : Gump {
             var drag = item.Serial != 0 && _owner.AllowsDrag(Layer);
             _lift.Serial = drag ? item.Serial : 0;
             _lift.IsVisible = drag;
+            if (item.Serial == 0) {
+                SetTooltip(LayerName(Layer) + " slot");
+                _lift.ClearTooltip();
+            }
+            else if (_lift.IsVisible) {
+                _lift.SetTooltip(item.Serial);
+                ClearTooltip();
+            }
+            else {
+                SetTooltip(item.Serial);
+                _lift.ClearTooltip();
+            }
             _px = null;
-            if (item.Serial != 0 && TryArt(item.Graphic, out _key, out _px, out _w, out _h)) return;
+            _hue = item.Hue;
+            _partial = item.Serial != 0 && Partial(item.Graphic);
+            if (item.Serial != 0 && TryArt(item.Graphic, _hue, _partial, out _key, out _px, out _w, out _h)) return;
             _px = null;
         }
+
+        static string LayerName(byte layer) => layer switch {
+            0x01 => "OneHanded",
+            0x02 => "TwoHanded",
+            0x03 => "Shoes",
+            0x04 => "Pants",
+            0x06 => "Helmet",
+            0x07 => "Gloves",
+            0x08 => "Ring",
+            0x09 => "Talisman",
+            0x0A => "Necklace",
+            0x0E => "Bracelet",
+            0x11 => "Tunic",
+            0x12 => "Earrings",
+            0x13 => "Arms",
+            0x14 => "Cloak",
+            0x16 => "Robe",
+            _ => "",
+        };
 
         public override bool Draw(int x, int y) {
             if (IsDisposed || !IsVisible) return false;
@@ -755,20 +1078,24 @@ public sealed class PaperdollGump : Gump {
             return ok;
         }
 
-        public override void OnMouseClick(int x, int y) => ClickItem(LocalSerial);
+        public override void OnMouseClick(int x, int y) => ClickItem(_owner, LocalSerial);
 
-        public override bool OnMouseDoubleClick(int x, int y) => DoubleItem(LocalSerial);
+        public override bool OnMouseDoubleClick(int x, int y, int button) => button != 1 ? false : DoubleItem(_owner, LocalSerial);
     }
 
     sealed class Worn : Control {
+        readonly PaperdollGump _owner;
         readonly ushort _graphic, _hue;
+        readonly bool _partial;
 
-        public Worn(uint serial, int x, int y, ushort graphic, ushort hue, bool drag) {
+        public Worn(PaperdollGump owner, uint serial, int x, int y, ushort graphic, ushort hue, bool drag, bool partial = false) {
+            _owner = owner;
             LocalSerial = serial;
             X = x;
             Y = y;
             _graphic = graphic;
             _hue = hue;
+            _partial = partial;
             AcceptMouseInput = true;
             CanMove = false;
             WantUpdateSize = false;
@@ -778,18 +1105,26 @@ public sealed class PaperdollGump : Gump {
             }
             Width = w;
             Height = h;
-            if (drag) Add(new UseLabel("", 0) { Serial = serial, Width = w, Height = h });
+            if (SerialHelper.IsValid(serial)) SetTooltip(serial);
+            if (drag) {
+                var lift = new UseLabel("", 0) { Serial = serial, Width = w, Height = h };
+                if (SerialHelper.IsValid(serial)) lift.SetTooltip(serial);
+                Add(lift);
+            }
         }
 
         public override bool Draw(int x, int y) {
             if (IsDisposed || !IsVisible) return false;
-            GumpArtDraw.Pic(_graphic, x, y, Width, Height, false, _hue);
+            // GumpPic.Draw passes Hue only. UoGumpArt treats partial as hue bit 0x8000.
+            var hue = _hue;
+            if (_partial && hue != 0) hue = (ushort)(hue | 0x8000);
+            GumpArtDraw.Pic(_graphic, x, y, Width, Height, false, hue);
             return base.Draw(x, y);
         }
 
-        public override void OnMouseClick(int x, int y) => ClickItem(LocalSerial);
+        public override void OnMouseClick(int x, int y) => ClickItem(_owner, LocalSerial);
 
-        public override bool OnMouseDoubleClick(int x, int y) => DoubleItem(LocalSerial);
+        public override bool OnMouseDoubleClick(int x, int y, int button) => button != 1 ? false : DoubleItem(_owner, LocalSerial);
     }
 
     sealed class CombatBookPic : GumpPic {
@@ -797,9 +1132,10 @@ public sealed class PaperdollGump : Gump {
 
         public CombatBookPic(PaperdollGump owner) : base(156, 200, 0x2B34, 0) => _owner = owner;
 
-        public override bool OnMouseDoubleClick(int x, int y) {
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            // ClassicUO paperdoll combat-book MouseDoubleClick opens the book and does not test the button. The GumpPic default still bubbles.
             CombatBookGump.Open(_owner.World);
-            return true;
+            return base.OnMouseDoubleClick(x, y, button);
         }
     }
 
@@ -808,10 +1144,11 @@ public sealed class PaperdollGump : Gump {
 
         public RacialBookPic(PaperdollGump owner) : base(23, 200, 0x2B28, 0) => _owner = owner;
 
-        public override bool OnMouseDoubleClick(int x, int y) {
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            // ClassicUO paperdoll racial-book MouseDoubleClick opens the book and does not test the button. The GumpPic default still bubbles.
             if (UIManager.GetGump<RacialAbilitiesBookGump>() == null)
                 UIManager.Add(new RacialAbilitiesBookGump(_owner.World, 100, 100));
-            return true;
+            return base.OnMouseDoubleClick(x, y, button);
         }
     }
 }

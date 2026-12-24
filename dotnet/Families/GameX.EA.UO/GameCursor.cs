@@ -14,6 +14,7 @@ namespace GameX.EA.UO;
 /// A 1px border is cropped. Draw sits at the mouse minus that hotspot.
 /// A held item is drawn after that pointer and is not cropped. It is centered on the mouse.
 /// Its sink key starts at 0x54000000 so it is not the pointer (0x40000000) or a paperdoll (0x51000000).
+/// A control tooltip draws at the mouse plus 24. A uint serial uses stored properties. World property tips stay out while SelectedObject is not stored.
 /// </summary>
 public static class GameCursor {
     // Peace 0x206A..0x2079, war 0x2053..0x2062. Index 9 is the pointer.
@@ -38,12 +39,15 @@ public static class GameCursor {
     static int HeldRev = -1;
     static bool HeldOk;
     static ushort HeldGraphic, HeldHue, HeldAmount;
+    static Tooltip _tooltip;
 
     readonly struct Art {
         public readonly byte[] Px;
         public readonly int W, H, X, Y;
         public Art(byte[] px, int w, int h, int x, int y) { Px = px; W = w; H = h; X = x; Y = y; }
     }
+
+    public static bool IsLoading { get; set; }
 
     public static void Draw(bool inWorld) {
         var sink = GumpArt.Sink;
@@ -53,6 +57,39 @@ public static class GameCursor {
         if (TryArt(graphic, hue, out var used, out var px, out var w, out var h, out var hotX, out var hotY))
             sink.DrawRaw(RawKey | (used << 16) | graphic, UIManager.MouseX - hotX, UIManager.MouseY - hotY, w, h, px, w, h);
         if (UOLoginNet.Holding) DrawHeld(sink);
+        DrawToolTip(inWorld);
+    }
+
+    // ClassicUO GameCursor.DrawToolTip control branches. World OPL tips stay out while SelectedObject is not stored.
+    // A uint serial draws in the world when tooltips are enabled and TryProperties succeeds. A miss requests properties and does not draw. Empty name and data still draw.
+    // ClassicUO skips those control tips while ItemHold is enabled and not fixed. GameX has no IsFixedPosition; UOLoginNet.Holding is the live hold.
+    static void DrawToolTip(bool inWorld) {
+        var over = UIManager.MouseOverControl;
+        // ClassicUO skips the uint tip while ItemHold is enabled and not fixed. String tips still draw.
+        if (inWorld && !UOLoginNet.Holding && UOLoginNet.TooltipsEnabled && over != null && over.Tooltip is uint serial) {
+            if (SerialHelper.IsValid(serial)) {
+                // ClassicUO OPL.Contains requests the list on a miss and returns false, so the tip waits.
+                if (!UOLoginNet.TryProperties(serial, out _, out _)) UOLoginNet.RequestProperties(serial);
+                else {
+                    var world = WorldOf();
+                    if (world == null) return;
+                    if (_tooltip == null) _tooltip = new Tooltip(world);
+                    if (_tooltip.IsEmpty || serial != _tooltip.Serial) _tooltip.SetGameObject(serial);
+                    _tooltip.Draw(UIManager.MouseX, UIManager.MouseY + 24);
+                    return;
+                }
+            }
+        }
+        if (over != null && over.HasTooltip && !Mouse.IsDragging) {
+            if (over.Tooltip is string text) {
+                var world = WorldOf();
+                if (world == null) return;
+                if (_tooltip == null) _tooltip = new Tooltip(world);
+                if (_tooltip.IsEmpty || _tooltip.Text != text) _tooltip.SetText(text, over.TooltipMaxLength);
+                _tooltip.Draw(UIManager.MouseX, UIManager.MouseY + 24);
+            }
+        }
+        else if (_tooltip != null && !_tooltip.IsEmpty) _tooltip.Clear();
     }
 
     /// <summary>
@@ -99,6 +136,8 @@ public static class GameCursor {
         var world = WorldOf();
         if (world != null && world.Items.TryGetValue(serial, out var obj) && obj is Item item) {
             graphic = (ushort)(item.Graphic & 0x7FFF);
+            hue = item.Hue;
+            amount = item.Amount;
             return true;
         }
         if (InContents(serial, world, out graphic, out hue, out amount)) return true;
@@ -183,7 +222,9 @@ public static class GameCursor {
         var assets = UltimaOnline.Current?.Assets;
         if (assets == null) return false;
         ushort used = 0;
-        if ((hue & 0x3FFF) != 0 && assets.TryHueRamp(hue & 0x3FFF, out _)) used = hue;
+        var rampIndex = hue & 0x3FFF;
+        if (rampIndex != 0) rampIndex--;
+        if (rampIndex != 0 && assets.TryHueRamp(rampIndex, out _)) used = hue;
         key = HeldKey(graphic, used);
         if (Cache.TryGetValue(key, out var hit)) {
             pixels = hit.Px;
@@ -195,7 +236,9 @@ public static class GameCursor {
         }
         if (!assets.TryArtPixels(graphic + 0x4000, out var src, out var sw, out var sh) || sw <= 0 || sh <= 0) return false;
         if (src == null || src.Length < sw * sh * 2) return false;
-        if (used != 0 && assets.TryHueRamp(used & 0x3FFF, out var ramp))
+        var usedRamp = used & 0x3FFF;
+        if (usedRamp != 0) usedRamp--;
+        if (usedRamp != 0 && assets.TryHueRamp(usedRamp, out var ramp))
             pixels = Hue(src, sw, sh, ramp, (used & 0x8000) != 0);
         else pixels = src;
         width = sw;
@@ -218,6 +261,7 @@ public static class GameCursor {
         var war = inWorld && UOLoginNet.InWarMode;
         if (UOLoginNet.HasTarget) return At(war, 12);
         if (UOLoginNet.Holding) return At(war, 8);
+        if (IsLoading) return At(war, 13);
         var over = UIManager.MouseOverControl;
         if (over is TextBox && over.AcceptKeyboardInput) return At(war, 14);
         if (!inWorld || over != null) return At(war, 9);
@@ -232,7 +276,9 @@ public static class GameCursor {
         pixels = null;
         width = height = hotX = hotY = 0;
         var assets = UltimaOnline.Current?.Assets;
-        if (hue != 0 && assets != null && assets.TryHueRamp(hue & 0x3FFF, out _)) used = hue;
+        var rampIndex = hue & 0x3FFF;
+        if (rampIndex != 0) rampIndex--;
+        if (hue != 0 && assets != null && rampIndex != 0 && assets.TryHueRamp(rampIndex, out _)) used = hue;
         var key = (used << 16) | graphic;
         if (Cache.TryGetValue(key, out var hit)) {
             pixels = hit.Px;
@@ -274,7 +320,9 @@ public static class GameCursor {
             width = sw;
             height = sh;
         }
-        if (used != 0 && assets.TryHueRamp(used & 0x3FFF, out var ramp))
+        var usedRamp = used & 0x3FFF;
+        if (usedRamp != 0) usedRamp--;
+        if (usedRamp != 0 && assets.TryHueRamp(usedRamp, out var ramp))
             pixels = Hue(pixels, width, height, ramp);
         Cache[key] = new Art(pixels, width, height, hotX, hotY);
         return true;

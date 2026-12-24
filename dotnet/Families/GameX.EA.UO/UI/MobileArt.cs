@@ -80,7 +80,7 @@ public static class MobileArt {
     /// Worn pieces keep ord and take seq 1 and up, so they paint over the body.
     /// A nonzero overridedHue tints the mount and every layer. Zero uses FixHue on that item.
     /// </summary>
-    public static void Draw(Assets assets, List<UOEquipState> worn, int body, int action, int direction, int frame, bool moving, bool run, bool war, bool twoHanded, int anchorX, int anchorY, int ord, List<Sprite> dest, ushort overridedHue) {
+    public static void Draw(Assets assets, List<UOEquipState> worn, int body, int action, int direction, int frame, bool moving, bool run, bool war, bool twoHanded, int anchorX, int anchorY, int ord, List<Sprite> dest, ushort overridedHue, uint serial = 0, bool corpse = false) {
         if (assets == null || worn == null || dest == null || !Human(body)) return;
         var dir = direction & 7;
         var mount = Find(worn, 0x19);
@@ -99,7 +99,8 @@ public static class MobileArt {
         }
         var built = new byte[N];
         var layers = new byte[N];
-        Build(gfx, Female(body) || Gargoyle(body), built);
+        // ClassicUO ItemView.DrawCorpse passes altTorsoTable false. Living MobileView uses IsFemale || isGargoyle.
+        Build(gfx, corpse ? false : FemaleOf(serial, body) || Gargoyle(body), built);
         var count = Cloak(layers, Filter(built, layers), (byte)dir);
         var dead = Dead(body);
         var seq = 1;
@@ -111,8 +112,9 @@ public static class MobileArt {
             if (item.Serial == 0) continue;
             var anim = AnimId(item.Graphic);
             if (anim == 0) continue;
-            var graphic = Gargoyle(body) ? GargoyleFix(anim) : anim;
-            graphic = Conv(body, anim, graphic);
+            // ClassicUO ItemView corpse equipment does not call FixGargoyleEquipments. MobileView does.
+            var graphic = !corpse && Gargoyle(body) ? GargoyleFix(anim) : anim;
+            graphic = Conv(corpse ? anim : body, anim, graphic);
             if (Put(assets, graphic, action, dir, frame, anchorX, anchorY, ord, seq, overridedHue, item.Hue, item.Graphic, false, dest)) seq++;
         }
     }
@@ -147,7 +149,9 @@ public static class MobileArt {
         if (w <= 0 || h <= 0 || src.Length < count * 2) return src;
         var uo = UltimaOnline.Current;
         ushort[] ramp = null;
-        var useRamp = uo != null && uo.TryHueRamp(hue & 0x3FFF, out ramp) && ramp != null && ramp.Length >= 32;
+        var index = hue & 0x7FFF;
+        if (index != 0) index--;
+        var useRamp = index != 0 && uo != null && uo.TryHueRamp(index, out ramp) && ramp != null && ramp.Length >= 32;
         var scale = hue & 31;
         var dest = new byte[count * 2];
         for (var i = 0; i < count; i++) {
@@ -233,6 +237,12 @@ public static class MobileArt {
     static bool Dead(int g) => g == 0x0192 || g == 0x0193 || g >= 0x025F && g <= 0x0260 || g == 0x02B6 || g == 0x02B7;
 
     static bool Female(int g) => g == 0x0191 || g == 0x0193 || g == 0x025E || g == 0x029B;
+
+    // MobileView.BuildInWorld uses IsFemale. 0x11 stores Female only when the stat block is present.
+    static bool FemaleOf(uint serial, int body) {
+        if (serial != 0 && UOLoginNet.TryStatus(serial, out var status) && status.HasStats) return status.Female;
+        return Female(body);
+    }
 
     // MobileView's draw-path gargoyle, not the property. Client 7.0 or newer.
     static bool Gargoyle(int g) {

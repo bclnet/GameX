@@ -129,7 +129,7 @@ public class Binary_CryXml : XmlDocument, IHaveMetaInfo, IStream {
         else if (peek != 'C') throw new Exception("Unknown File Format"); // Unknown file format
 
         var header = r.ReadFWString(7);
-        if (header == "CryXml" || header == "CryXmlB") r.ReadVWString();
+        if (header == "CryXml" || header == "CryXmlB") r.ReadVAString();
         else if (header == "CRY3SDK") r.ReadBytes(2);
         else throw new FormatException("Unknown File Format");
 
@@ -216,7 +216,7 @@ public class Binary_CryXml : XmlDocument, IHaveMetaInfo, IStream {
         r.BaseStream.Seek(stringTableOffset, SeekOrigin.Begin);
         while (r.BaseStream.Position < r.BaseStream.Length) {
             var position = r.BaseStream.Position;
-            var value = (Offset: (int)position - stringTableOffset, Value: r.ReadVWString());
+            var value = (Offset: (int)position - stringTableOffset, Value: r.ReadVAString());
             dataTable.Add(value);
             if (writeLog) Console.WriteLine($"0x{position:X6}: {value.Offset:X8} {value.Value}");
         }
@@ -312,7 +312,8 @@ public partial class Binary_CryFile {
             Log.Info($"Found geometry file {Path.GetFileName(mFilePath)}");
             files.Add((mFilePath, File.Open(mFilePath, FileMode.Open))); // Add to list of files to process
         }
-        LoadAsync(null, files, FindMaterialFromFile, path => Task.FromResult<(string, Stream)>((path, File.Open(path, FileMode.Open)))).Wait();
+        try { LoadAsync(null, files, FindMaterialFromFile, path => Task.FromResult<(string, Stream)>((path, File.Open(path, FileMode.Open)))).Wait(); }
+        finally { foreach (var file in files) file.Item2.Dispose(); }
     }
 
     public void LoadFromPak(Stream stream, FileSource metadata, Archive arc) {

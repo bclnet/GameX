@@ -1,6 +1,7 @@
-# FRES .ovl. read lists the file table. readData returns that file's buffers.
+# Cobra OVL. Magic FRES, 144-byte header, then names, mimes, file entries, and archive streams.
+# user_version selects the codec. STATIC follows the tables. Any other archive is a sibling .ovs.
 from __future__ import annotations
-import os, struct, zlib
+import os, zlib
 from io import BytesIO
 from openx.core import BinaryReader
 from gamex import ArcBinaryT, BinaryArchive, FileSource
@@ -13,218 +14,380 @@ _SIG_B = 16909320
 # Binary_Frontier
 class Binary_Frontier(ArcBinaryT):
     def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
-        magic = bytes(r.readBytes(4))
-        if magic != b'FRES': raise Exception(f'Binary_Frontier: unknown magic {int.from_bytes(magic, "little"):08X}')
-        r.skip(1)
-        version = r.readByte()
-        if r.readByte() != 0: raise Exception('Binary_Frontier: bitswap')
-        r.skip(1)
-        user = r.readUInt32()
-        comp = (user >> 7) & 7
-        djb = (user >> 14) & 1
-        r.skip(4)
-        lenNames = r.readUInt32()
-        r.skip(4)
-        numAux = r.readUInt32()
-        numInc = r.readUInt16()
-        numMimes = r.readUInt16()
-        numFiles = r.readUInt32()
-        r.skip(4)
-        numDeps = r.readUInt32()
-        numArch = r.readUInt32()
-        r.skip(16)
-        numStreams = r.readUInt32()
-        r.skip(12)
-        lenArch = r.readUInt32()
-        r.skip(8)
-        numTrip = r.readUInt32()
-        r.skip(48)
-        names = self._take(r, lenNames)
-        # The extra name pad is version 15. Version 14 is not aligned and has no pad.
-        if version == 15: r.skip((8 - (lenNames % 8)) % 8)
-        mimeSize = 32 if version >= 20 else 24
-        exts = []
-        for _ in range(numMimes):
-            off = r.readUInt32()
-            r.skip(mimeSize - 4)
-            exts.append(self._ext(names, off))
-        if version >= 20:
-            trip = numTrip * 3
-            r.skip(trip + (4 - (trip % 4)) % 4)
-        # Version 14's count includes one slot that is not a FileEntry.
-        if version < 15:
-            r.skip((8 - (r.tell() % 8)) % 8)
-            if numFiles: numFiles -= 1
-        files = []
-        for i in range(numFiles):
-            off = r.readUInt32()
-            fhash = r.readUInt32()
-            r.skip(2)
-            exti = r.readUInt16()
-            if exti >= len(exts): raise Exception('Binary_Frontier: extension')
-            base = self._z(names, off).replace('"', '')
-            ext = exts[exti]
-            files.append(FileSource(path=f'{base}.{ext}' if ext else base, id=i, hash=fhash))
-        archNames = self._take(r, lenArch)
-        archives = []
-        for _ in range(numArch):
-            name = self._z(archNames, r.readUInt32())
-            r.skip(8)
-            pools = r.readUInt32()
-            datas = r.readUInt16()
-            groups = r.readUInt16()
-            bgroups = r.readUInt32()
-            buffers = r.readUInt32()
-            frags = r.readUInt32()
-            roots = r.readUInt32()
-            readStart = r.readUInt32()
-            r.skip(4)
-            compSize = r.readUInt32()
-            r.skip(8)
-            r.skip(12)
-            archives.append(_Arc(name, pools, groups, datas, bgroups, buffers, frags, roots, readStart, compSize))
-        r.skip(numInc * 4 + numDeps * 20 + numAux * 12 + numStreams * 12)
-        if version >= 15: r.skip(numArch * 8)
-        source.files = files
-        source.tag = _Ovl(version, comp, djb, r.tell(), archives)
+        source.files = self.load(source, r, -1)[0]
 
     def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None) -> BytesIO:
-        header: _Ovl = source.tag
-        if header is None or file is None: return BytesIO()
-        out = bytearray()
-        for arc in header.archives:
-            if arc.buffers == 0 or arc.datas == 0: continue
-            raw = self._raw(source, r, header, arc)
-            out += self._fileBytes(raw, header.version, arc, file.id, file.hash, header.djb)
-        return BytesIO(out)
+        if file.compressed != 0 and file.compressed != 1:
+            raise Exception('Binary_Frontier: Oodle' if file.compressed == 4 else f'Binary_Frontier: codec {file.compressed}')
+        return BytesIO(self.load(source, r, file.id)[1])
 
-    def _raw(self, source: BinaryArchive, r: BinaryReader, header: _Ovl, arc: _Arc) -> bytes:
-        if arc.raw is None:
-            blob = self._slice(source, r, header, arc)
-            if header.comp == 0: arc.raw = blob
-            elif header.comp == 1: arc.raw = zlib.decompress(blob)
-            elif header.comp == 4: raise NotImplementedError('Oodle')
-            else: raise Exception(f'Binary_Frontier: compression {header.comp}')
-        return arc.raw
+    def load(self, source: BinaryArchive, r: BinaryReader, only: int) -> tuple[list, bytes]:
+        r.seek(0)
+        if r.length < 4: raise Exception('Binary_Frontier: unknown magic')
+        head = bytes(r.readBytes(144))
+        if len(head) < 4 or head[0] != ord('F') or head[1] != ord('R') or head[2] != ord('E') or head[3] != ord('S'):
+            raise Exception('Binary_Frontier: unknown magic' if len(head) < 4 else f'Binary_Frontier: unknown magic {self.u32(head, 0):08X}')
+        if len(head) < 144: raise self.bad()
+        version = head[5]
+        user = self.u32(head, 8)
+        codec = (user >> 7) & 7
+        djb = ((user >> 14) & 1) != 0
+        lenNames = self.fit(self.u32(head, 16))
+        numAux = self.u32(head, 24)
+        numIncluded = self.u16(head, 28)
+        numMimes = self.u16(head, 30)
+        numFiles = self.fit(self.u32(head, 32))
+        numDeps = self.u32(head, 40)
+        numArchives = self.fit(self.u32(head, 44))
+        numStreams = self.u32(head, 64)
+        lenArchiveNames = self.fit(self.u32(head, 80))
+        numTriplets = self.u32(head, 92)
 
-    def _slice(self, source: BinaryArchive, r: BinaryReader, header: _Ovl, arc: _Arc) -> bytes:
-        if arc.name == 'STATIC':
-            r.seek(header.eof)
-            return self._take(r, arc.compSize)
-        base, _ = os.path.splitext(source.binPath or '')
-        path = f'{base}.ovs.{arc.name.lower()}' if header.djb else f'{base}.ovs'
-        with open(path, 'rb') as f:
-            f.seek(arc.readStart)
-            blob = f.read(arc.compSize)
-        if len(blob) != arc.compSize: raise Exception('Binary_Frontier: truncated')
-        return blob
-
-    def _fileBytes(self, raw: bytes, version: int, arc: _Arc, fileId: int, fileHash: int, djb: int) -> bytes:
-        at = arc.groups * 4
-        for _ in range(arc.pools):
-            at += 32 if version >= 19 else 24
-        dataSize = 32 if version >= 19 else 24
-        datas = []
-        for _ in range(arc.datas):
-            datas.append((self._u32(raw, at), self._u16(raw, at + (10 if version >= 19 else 6)), []))
-            at += dataSize
-        bufs = []
-        for _ in range(arc.buffers):
-            if version >= 20: bufs.append((self._u32(raw, at), self._u32(raw, at + 4)))
-            else: bufs.append((self._u32(raw, at + 4), self._u32(raw, at)))
-            at += 8
-        groups = []
-        for _ in range(arc.bgroups):
-            groups.append((self._u32(raw, at), self._u32(raw, at + 4), self._u32(raw, at + 24), self._u32(raw, at + 28)))
-            at += 32
-        at += arc.roots * (16 if version >= 19 else 12) + arc.frags * 16
-        setCount = self._u32(raw, at)
-        assetCount = self._u32(raw, at + 4)
-        if self._u32(raw, at + 8) != _SIG_A or self._u32(raw, at + 12) != _SIG_B: raise Exception('Binary_Frontier: bad set')
-        at += 16 + setCount * (12 if version >= 19 else 8) + assetCount * (24 if version >= 19 else 16)
-        # Pool structs were skipped above. Their data sizes sit at the front of each struct.
-        poolAt = arc.groups * 4
-        for _ in range(arc.pools):
-            at += self._u32(raw, poolAt + (8 if version >= 17 else 0))
-            poolAt += 32 if version >= 19 else 24
-        io = self._io(version, datas, bufs, groups)
-        key = fileHash if djb else fileId
-        parts = []
-        for size, owner in io:
-            if owner == key: parts.append(raw[at:at + size])
-            at += size
-        return b''.join(parts)
-
-    def _io(self, version: int, datas: list, bufs: list, groups: list) -> list:
+        names = self.take(r, lenNames)
+        mimeBytes = 16 if version < 15 else 24 if version < 20 else 32
+        exts = [''] * numMimes
+        for i in range(numMimes):
+            off = r.readUInt32()
+            self.skip(r, mimeBytes - 4)
+            exts[i] = self.ext(self.z(names, off))
         if version >= 20:
-            io = []
-            for off, count, dataOff, dataCount in groups:
-                for bi in range(off, off + count):
-                    size, bhash = bufs[bi]
-                    owner = None
-                    for i in range(dataOff, dataOff + dataCount):
-                        if bhash == datas[i][0]:
-                            owner = datas[i][0]
+            n = numTriplets * 3
+            self.skip(r, n + (4 - n % 4) % 4)
+        files = []
+        extHash = [0] * numFiles
+        map_ = {} if djb else None
+        for i in range(numFiles):
+            nameOff = r.readUInt32()
+            hash = r.readUInt32()
+            r.readByte()
+            r.readByte()
+            extIndex = r.readUInt16()
+            if extIndex >= len(exts): raise self.bad()
+            ext = exts[extIndex]
+            path = self.z(names, nameOff) if len(ext) == 0 else self.z(names, nameOff) + '.' + ext
+            path = path.replace('"', '')
+            extHash[i] = self.djb(ext)
+            files.append(FileSource(id=i, path=path, hash=hash, compressed=codec, fileSize=0))
+            if djb:
+                key = (hash << 32) | extHash[i]
+                if key not in map_: map_[key] = i
+        archiveNames = self.take(r, lenArchiveNames)
+        arcs = [None] * numArchives
+        for i in range(numArchives):
+            b = self.take(r, 68)
+            name = self.z(archiveNames, self.u32(b, 0))
+            arcs[i] = _Arc(name, name == 'STATIC', self.fit(self.u32(b, 12)), self.u16(b, 16), self.u16(b, 18), self.fit(self.u32(b, 20)), self.fit(self.u32(b, 24)), self.fit(self.u32(b, 28)), self.fit(self.u32(b, 32)), self.u32(b, 36), self.fit(self.u32(b, 44)))
+        tail = numIncluded * 4 + numAux * 12 + numDeps * 20 + numStreams * 12
+        if version >= 15: tail += numArchives * 8
+        self.skip(r, tail)
+        eof = r.tell()
+        bytes_ = b''
+        if codec != 0 and codec != 1: return files, bytes_
+
+        claimed = [False] * numFiles
+        bodies = [None] * numArchives
+        for a in range(numArchives):
+            arc = arcs[a]
+            if arc.comp == 0: continue
+            if arc.static:
+                r.seek(eof)
+                packed = self.take(r, arc.comp)
+            else:
+                stem = os.path.splitext(source.binPath or '')[0]
+                side = stem + '.ovs.' + arc.name.lower() if djb else stem + '.ovs'
+                stream = source.vfx.open(side, None) if source.vfx is not None else None
+                if stream is None: raise FileNotFoundError(side)
+                try:
+                    length = stream.seek(0, os.SEEK_END)
+                    if arc.readStart > length: raise self.bad()
+                    stream.seek(arc.readStart, os.SEEK_SET)
+                    packed = self.readAll(stream, arc.comp)
+                finally:
+                    stream.close()
+            raw = self.inflate(packed) if codec == 1 else packed
+            bodies[a] = self.walk(raw, version, arc, files, djb, map_, claimed)
+        ms = BytesIO() if only >= 0 else None
+        for a in range(numArchives):
+            if bodies[a] is not None: bodies[a].write(files, only, ms, True, claimed)
+        for a in range(numArchives):
+            if bodies[a] is not None: bodies[a].write(files, only, ms, False, claimed)
+        bytes_ = ms.getvalue() if ms is not None else b''
+        return files, bytes_
+
+    @staticmethod
+    def index(files: list, djb: bool, map_: dict, hash: int, ext: int) -> int:
+        if not djb: return hash if hash < len(files) else -1
+        return map_.get((hash << 32) | ext, -1)
+
+    def walk(self, raw: bytes, version: int, arc: '_Arc', files: list, djb: bool, map_: dict, claimed: list) -> '_Body':
+        cur = _Cur(raw)
+        cur.skip(arc.poolGroups * 4)
+        poolBytes = 32 if version >= 19 else 24 if version >= 17 else 24 if version >= 15 else 20
+        sizeAt = 8 if version >= 17 else 0
+        poolSize = [0] * arc.pools
+        poolOff = [0] * arc.pools
+        acc = 0
+        for i in range(arc.pools):
+            poolSize[i] = self.u32(raw, cur.p + sizeAt)
+            poolOff[i] = acc
+            acc = (acc + poolSize[i]) & 0xFFFFFFFF
+            cur.skip(poolBytes)
+        dataBytes = 32 if version >= 19 else 24
+        bufAt = 10 if version >= 19 else 6
+        datas = [_Data() for _ in range(arc.datas)]
+        for i in range(arc.datas):
+            datas[i].hash = cur.u32()
+            datas[i].ext = cur.u32() if version >= 19 else 0
+            cur.skip(bufAt - (8 if version >= 19 else 4))
+            datas[i].count = cur.u16()
+            cur.skip(dataBytes - (bufAt + 2))
+            datas[i].first = -1
+        buffers = [_Buf() for _ in range(arc.buffers)]
+        for i in range(arc.buffers):
+            if version >= 20: buffers[i].size = self.fit(cur.u32()); buffers[i].hash = cur.u32()
+            else: cur.u32(); buffers[i].size = self.fit(cur.u32())
+        groups = [_Group() for _ in range(arc.bufferGroups)]
+        for i in range(arc.bufferGroups):
+            groups[i].bufferOffset = self.fit(cur.u32())
+            groups[i].bufferCount = self.fit(cur.u32())
+            cur.u32()
+            cur.u32()
+            cur.skip(8)
+            groups[i].dataOffset = self.fit(cur.u32())
+            groups[i].dataCount = self.fit(cur.u32())
+        roots = [_Root() for _ in range(arc.roots)]
+        for i in range(arc.roots):
+            roots[i].hash = cur.u32()
+            roots[i].ext = cur.u32() if version >= 19 else 0
+            roots[i].pool = cur.i32()
+            roots[i].offset = cur.u32()
+            roots[i].file = self.index(files, djb, map_, roots[i].hash, roots[i].ext)
+        cur.skip(arc.fragments * 16)
+        setCount = self.fit(self.u32(raw, cur.p))
+        assetCount = self.fit(self.u32(raw, cur.p + 4))
+        if self.u32(raw, cur.p + 8) != _SIG_A or self.u32(raw, cur.p + 12) != _SIG_B: raise self.bad()
+        cur.skip(16)
+        cur.skip(setCount * (12 if version >= 19 else 8))
+        cur.skip(assetCount * (24 if version >= 19 else 16))
+        poolStart = cur.p
+        payload = poolStart + acc
+        if payload > len(raw): raise self.bad()
+        chunks = [None] * len(files)
+        if version >= 20:
+            cursor = payload
+            for i in range(len(buffers)):
+                buffers[i].at = cursor
+                cursor += buffers[i].size
+                if cursor > len(raw): raise self.bad()
+            if len(groups) == 0:
+                for i in range(len(buffers)): self.push(chunks, claimed, self.indexHash(files, djb, buffers[i].hash), buffers[i].at, buffers[i].size)
+            else:
+                for g in groups:
+                    if g.bufferOffset + g.bufferCount > len(buffers) or g.dataOffset + g.dataCount > len(datas): raise self.bad()
+                    for b in range(g.bufferCount):
+                        buf = buffers[g.bufferOffset + b]
+                        found = False
+                        for d in range(g.dataCount):
+                            data = datas[g.dataOffset + d]
+                            if buf.hash != data.hash: continue
+                            self.push(chunks, claimed, self.index(files, djb, map_, data.hash, data.ext), buf.at, buf.size)
+                            found = True
                             break
-                    if owner is None: raise Exception('Binary_Frontier: buffer')
-                    io.append((size, owner))
-            return io
-        i = 0
-        owned = []
-        for _, bcount, _ in datas:
-            owned.append(bufs[i:i + bcount])
-            i += bcount
-        if i != len(bufs): raise Exception('Binary_Frontier: buffer')
-        maxb = max((len(z) for z in owned), default=0)
-        io = []
-        for k in range(maxb):
-            for di, row in enumerate(owned):
-                if k < len(row): io.append((row[k][0], datas[di][0]))
-        return io
+                        if not found: raise self.bad()
+        else:
+            attached = 0
+            max_ = 0
+            for i in range(len(datas)):
+                datas[i].first = attached
+                attached += datas[i].count
+                if datas[i].count > max_: max_ = datas[i].count
+            if attached != len(buffers): raise self.bad()
+            cursor = payload
+            for k in range(max_):
+                for d in range(len(datas)):
+                    if k >= datas[d].count: continue
+                    b = datas[d].first + k
+                    buffers[b].at = cursor
+                    cursor += buffers[b].size
+                    if cursor > len(raw): raise self.bad()
+            for d in range(len(datas)):
+                index = self.index(files, djb, map_, datas[d].hash, datas[d].ext)
+                if index < 0: continue
+                claimed[index] = True
+                for k in range(datas[d].count):
+                    b = buffers[datas[d].first + k]
+                    if chunks[index] is None: chunks[index] = []
+                    chunks[index].append((b.at, b.size))
+        return _Body(raw, poolStart, poolOff, poolSize, roots, chunks)
 
     @staticmethod
-    def _take(r: BinaryReader, n: int) -> bytes:
-        buf = bytes(r.readBytes(n))
-        if len(buf) != n: raise Exception('Binary_Frontier: truncated')
-        return buf
+    def indexHash(files: list, djb: bool, hash: int) -> int:
+        if not djb: return hash if hash < len(files) else -1
+        for i in range(len(files)):
+            if files[i].hash == hash: return i
+        return -1
 
     @staticmethod
-    def _z(buf: bytes, off: int) -> str:
-        if off < 0 or off >= len(buf): raise Exception('Binary_Frontier: name')
-        end = buf.find(b'\x00', off)
-        if end < 0: end = len(buf)
-        return buf[off:end].decode('utf-8', 'replace')
-
-    def _ext(self, buf: bytes, off: int) -> str:
-        name = self._z(buf, off)
-        return name.split(':')[-1] if name else ''
+    def push(chunks: list, claimed: list, index: int, at: int, size: int) -> None:
+        if index < 0 or index >= len(claimed): return
+        claimed[index] = True
+        if size <= 0: return
+        if chunks[index] is None: chunks[index] = []
+        chunks[index].append((at, size))
 
     @staticmethod
-    def _u32(b: bytes, o: int) -> int: return struct.unpack_from('<I', b, o)[0]
+    def inflate(packed: bytes) -> bytes:
+        return zlib.decompress(packed)
+
+    def readAll(self, s, n: int) -> bytes:
+        b = bytearray()
+        while len(b) < n:
+            k = s.read(n - len(b))
+            if not k: raise self.bad()
+            b += k
+        return bytes(b)
 
     @staticmethod
-    def _u16(b: bytes, o: int) -> int: return struct.unpack_from('<H', b, o)[0]
+    def z(buf: bytes, off: int) -> str:
+        if off >= len(buf): return ''
+        n = off
+        while n < len(buf) and buf[n] != 0: n += 1
+        return ''.join(chr(c) if c < 128 else '?' for c in buf[off:n])
 
-class _Ovl:
-    def __init__(self, version: int, comp: int, djb: int, eof: int, archives: list):
-        self.version = version
-        self.comp = comp
-        self.djb = djb
-        self.eof = eof
-        self.archives = archives
+    @staticmethod
+    def ext(mime: str) -> str:
+        if len(mime) == 0: return ''
+        i = mime.rfind(':')
+        return mime if i < 0 else mime[i + 1:]
+
+    @staticmethod
+    def djb(s: str) -> int:
+        h = 5381
+        for ch in s: h = ((h * 33) + ord(ch)) & 0xFFFFFFFF
+        return h
+
+    def u32(self, b: bytes, o: int) -> int:
+        if o < 0 or o > len(b) - 4: raise self.bad()
+        return b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)
+
+    @staticmethod
+    def u16(b: bytes, o: int) -> int:
+        return b[o] | (b[o + 1] << 8)
+
+    def fit(self, n: int) -> int:
+        if n > 0x7FFFFFFF: raise self.bad()
+        return n
+
+    def skip(self, r: BinaryReader, n: int) -> None:
+        if n < 0 or n > r.length - r.tell(): raise self.bad()
+        r.skip(n)
+
+    def take(self, r: BinaryReader, n: int) -> bytes:
+        if n < 0: raise self.bad()
+        b = bytes(r.readBytes(n))
+        if len(b) != n: raise self.bad()
+        return b
+
+    @staticmethod
+    def bad() -> Exception:
+        return Exception('Binary_Frontier: bad archive')
+
+    def emit(self, files: list, only: int, ms: BytesIO, index: int, src: bytes, at: int, len_: int) -> None:
+        if index < 0 or index >= len(files) or len_ <= 0: return
+        if at < 0 or at > len(src) - len_: raise self.bad()
+        if only < 0: files[index].fileSize += len_
+        elif index == only: ms.write(src[at:at + len_])
 
 class _Arc:
-    def __init__(self, name: str, pools: int, groups: int, datas: int, bgroups: int, buffers: int, frags: int, roots: int, readStart: int, compSize: int):
+    def __init__(self, name: str, static: bool, pools: int, datas: int, poolGroups: int, bufferGroups: int, buffers: int, fragments: int, roots: int, readStart: int, comp: int):
         self.name = name
+        self.static = static
         self.pools = pools
-        self.groups = groups
         self.datas = datas
-        self.bgroups = bgroups
+        self.poolGroups = poolGroups
+        self.bufferGroups = bufferGroups
         self.buffers = buffers
-        self.frags = frags
+        self.fragments = fragments
         self.roots = roots
         self.readStart = readStart
-        self.compSize = compSize
-        self.raw = None
+        self.comp = comp
+
+class _Data:
+    def __init__(self):
+        self.hash = 0
+        self.ext = 0
+        self.count = 0
+        self.first = -1
+
+class _Buf:
+    def __init__(self):
+        self.size = 0
+        self.at = 0
+        self.hash = 0
+
+class _Group:
+    def __init__(self):
+        self.bufferOffset = 0
+        self.bufferCount = 0
+        self.dataOffset = 0
+        self.dataCount = 0
+
+class _Root:
+    def __init__(self):
+        self.hash = 0
+        self.ext = 0
+        self.offset = 0
+        self.pool = 0
+        self.file = -1
+
+class _Cur:
+    def __init__(self, b: bytes):
+        self.b = b
+        self.p = 0
+    def u32(self) -> int:
+        v = Binary_Frontier().u32(self.b, self.p)
+        self.p += 4
+        return v
+    def u16(self) -> int:
+        if self.p < 0 or self.p > len(self.b) - 2: raise Binary_Frontier.bad()
+        v = self.b[self.p] | (self.b[self.p + 1] << 8)
+        self.p += 2
+        return v
+    def i32(self) -> int:
+        v = self.u32()
+        return v - 0x100000000 if v >= 0x80000000 else v
+    def skip(self, n: int) -> None:
+        if n < 0 or self.p > len(self.b) - n: raise Binary_Frontier.bad()
+        self.p += n
+
+class _Body:
+    def __init__(self, raw: bytes, poolStart: int, poolOff: list, poolSize: list, roots: list, chunks: list):
+        self.raw = raw
+        self.poolStart = poolStart
+        self.poolOff = poolOff
+        self.poolSize = poolSize
+        self.roots = roots
+        self.chunks = chunks
+
+    def write(self, files: list, only: int, ms: BytesIO, buffers: bool, claimed: list) -> None:
+        emit = Binary_Frontier().emit
+        if buffers:
+            for i in range(len(self.chunks)):
+                if self.chunks[i] is None: continue
+                for c in self.chunks[i]: emit(files, only, ms, i, self.raw, c[0], c[1])
+            return
+        for i in range(len(self.roots)):
+            root = self.roots[i]
+            if root.pool < 0 or root.file < 0 or claimed[root.file]: continue
+            if root.pool >= len(self.poolSize): raise Binary_Frontier.bad()
+            end = self.poolSize[root.pool]
+            for j in range(len(self.roots)):
+                other = self.roots[j]
+                if other.pool == root.pool and other.offset > root.offset and other.offset < end: end = other.offset
+            if root.offset > end: raise Binary_Frontier.bad()
+            len_ = end - root.offset
+            at = self.poolStart + self.poolOff[root.pool] + root.offset
+            if at > 0x7FFFFFFF: raise Binary_Frontier.bad()
+            emit(files, only, ms, root.file, self.raw, at, len_)
 
 #endregion

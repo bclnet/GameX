@@ -1,1 +1,2 @@
 // LithTech
+pub mod binary;

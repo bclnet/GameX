@@ -2,7 +2,9 @@ from __future__ import annotations
 import os
 from openx.core import _pathExtension
 from gamex import ArcBinary, Archive, BinaryArchive
+from gamex.families.EA.formats.binary_bioware import Binary_Gff
 from gamex.families.GameX_Uncore import UncoreArchive
+from gamex.families.Red.formats.redengine.binary import Binary_Red
 
 # RedArchive
 class RedArchive(BinaryArchive):
@@ -14,11 +16,13 @@ class RedArchive(BinaryArchive):
 
     @staticmethod
     def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
-        pass
+        return Binary_Red()
 
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
+            # witcher 1
+            case '.dlg' | '.qdb' | '.qst': return (0, Binary_Gff.factory)
             case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

@@ -9,25 +9,58 @@ namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO WorldMapGump. This client has no facet texture, so the window is
-/// MiniMapGump's radarcol land and statics on a 400 by 400 field.
+/// MiniMapGump's radarcol land and statics. The start size is 400 by 400 and the grip resizes it.
 /// Zoom is ClassicUO's ten steps. Index 4 is 1, which is the minimap pixel step
 /// (sx - sy, sx + sy). The center is the player tile. A drag pans until the button
-/// comes up, then the center returns to the player. Wheel over the gump changes the step.
-/// User markers are MarkerFiles, plotted with the player dot when the file is shown and MapId is this facet.
-/// Pins, zones, and Profile are not read. Marker icons are not loaded.
+/// comes up, then the center returns to the player unless free view is on. Wheel over the gump changes the step.
+/// User markers are MarkerFiles, plotted in the marker color when the file is shown and MapId is this facet.
+/// Guild rows that are not party members stamp lime. A party member stamps yellow when WorldMapShowParty is on,
+/// the mobile is in the copied nearby list, and GetEntity returns a row. Another facet stamps gray.
+/// Pins, zones, and Profile are not read. Marker icons are not loaded. House bounds are not drawn.
+/// Ctrl+left opens UserMarkersGump on the userMarkers file. Holding skips that click.
 /// The sink key is 0x56100000, beside MiniMapGump's 0x55000000. DrawRaw keeps the first upload.
 /// </summary>
-public sealed class WorldMapGump : Gump {
+public sealed class WorldMapGump : ResizableGump {
     const int CacheKey = 0x56100000;
     const int PlayerDot = CacheKey | 0x00FFFFFE;
     const int MobileDot = CacheKey | 0x00FFFFFF;
-    const int Size = 400;
+    const int GuildDot = CacheKey | 0x00FFFFFD;
+    const int PartyDot = CacheKey | 0x00FFFFFC;
+    const int OtherFacetDot = CacheKey | 0x00FFFFFB;
+    const int MarkerRed = CacheKey | 0x00FFFFFA;
+    const int MarkerGreen = CacheKey | 0x00FFFFF9;
+    const int MarkerBlue = CacheKey | 0x00FFFFF8;
+    const int MarkerPurple = CacheKey | 0x00FFFFF7;
+    const int MarkerBlack = CacheKey | 0x00FFFFF6;
+    const int MarkerYellow = CacheKey | 0x00FFFFF5;
+    const int MarkerWhite = CacheKey | 0x00FFFFF4;
+    const int HpBlack = CacheKey | 0x00FFFFF3;
+    const int HpRed = CacheKey | 0x00FFFFF2;
+    const int HpBlue = CacheKey | 0x00FFFFF1;
     const int Margin = 4;
     const int Dot = 4;
+    const int FontH = 16;
+    const int BarMax = 25;
 
     static readonly float[] Zooms = [0.125f, 0.25f, 0.5f, 0.75f, 1f, 1.5f, 2f, 4f, 6f, 8f];
     static readonly byte[] WhiteDot = [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF];
     static readonly byte[] RedDot = [0x00, 0xFC, 0x00, 0xFC, 0x00, 0xFC, 0x00, 0xFC];
+    // ClassicUO Color.LimeGreen 50,205,50, Color.Yellow 255,255,0, Color.DarkGray 169,169,169. BGRA1555, bit 15 opaque.
+    static readonly byte[] LimeDot = [0x26, 0x9B, 0x26, 0x9B, 0x26, 0x9B, 0x26, 0x9B];
+    static readonly byte[] YellowDot = [0xE0, 0xFF, 0xE0, 0xFF, 0xE0, 0xFF, 0xE0, 0xFF];
+    static readonly byte[] GrayDot = [0xB5, 0xD6, 0xB5, 0xD6, 0xB5, 0xD6, 0xB5, 0xD6];
+    // ClassicUO GetColor: Green 0,128,0, Blue 0,0,255, Purple 128,0,128, Black. BGRA1555, bit 15 opaque.
+    static readonly byte[] GreenDot = [0x00, 0x82, 0x00, 0x82, 0x00, 0x82, 0x00, 0x82];
+    static readonly byte[] BlueDot = [0x1F, 0x80, 0x1F, 0x80, 0x1F, 0x80, 0x1F, 0x80];
+    static readonly byte[] PurpleDot = [0x10, 0xC0, 0x10, 0xC0, 0x10, 0xC0, 0x10, 0xC0];
+    static readonly byte[] BlackDot = [0x00, 0x80, 0x00, 0x80, 0x00, 0x80, 0x00, 0x80];
+    static readonly byte[] BlackPx = [0x00, 0x80];
+    static readonly byte[] RedPx = [0x00, 0xFC];
+    // ClassicUO Color.CornflowerBlue 100,149,237. BGRA1555, bit 15 opaque.
+    static readonly byte[] CornflowerPx = [0x5D, 0xB2];
+    // ClassicUO Color.Aquamarine 127,255,212. BGRA1555, bit 15 opaque.
+    static readonly byte[] AquaDot = [0xFA, 0xBF, 0xFA, 0xBF, 0xFA, 0xBF, 0xFA, 0xBF];
+    const int GotoDot = CacheKey | 0x00FFFFF0;
 
     readonly List<UOMobileState> _mobiles = [];
     readonly List<UOItemState> _items = [];
@@ -37,39 +70,64 @@ public sealed class WorldMapGump : Gump {
     readonly Label _mouse;
     byte[] _pixels;
     int _centerX, _centerY, _lastX, _lastY, _playerX, _playerY, _playerZ, _lastPaintX, _lastPaintY;
-    int _facet = -1, _zoomIndex = 4, _zoomPainted = -1, _wheel, _slotCount;
-    bool _hasPlayer, _centered, _scrolling, _hover, _painted;
+    int _facet = -1, _zoomIndex = 4, _zoomPainted = -1, _wheel, _slotCount, _paintW, _paintH;
+    bool _hasPlayer, _centered, _scrolling, _hover, _painted, _leftDown, _freeView;
+    WMapMarker _gotoMarker;
+    WMapMarker _lastMarker;
 
-    public WorldMapGump(World world) : base(world, 0, 0) {
+    public WorldMapGump(World world) : base(world, 400, 400, 100, 100, 0, 0) {
         CanMove = true;
         AcceptMouseInput = true;
-        CanCloseWithRightClick = true;
-        WantUpdateSize = false;
-        Width = Size;
-        Height = Size;
+        CanCloseWithRightClick = false;
         X = 100;
         Y = 100;
         _coords = new Label("", false, 0, 1) { X = 6, Y = 6 };
         Add(_coords);
-        _mouse = new Label("", false, 0, 1) { X = 6, Y = Size - 22, IsVisible = false };
+        _mouse = new Label("", false, 0, 1) { X = 6, Y = Height - 22, IsVisible = false };
         Add(_mouse);
+        World?.WMapManager.SetEnable(UOSettings.GetBool("WorldMapShowParty", true));
     }
 
-    /// <summary>One gump. A second call disposes it and does not add another. World may be null.</summary>
+    /// <summary>ClassicUO OpenWorldMap. An open map stays. SetInScreen and BringOnTop stay out.</summary>
     public static void Toggle(World world) {
-        var open = UIManager.GetGump<WorldMapGump>();
-        if (open != null) {
-            open.Dispose();
-            return;
-        }
+        if (UIManager.GetGump<WorldMapGump>() != null) return;
         UIManager.Add(new WorldMapGump(world));
     }
 
     public override void Update() {
         base.Update();
+        World?.WMapManager.RequestServerPartyGuildInfo();
         SyncCenter();
         Wheel();
         Coords();
+        MarkerClick();
+    }
+
+    public override void Dispose() {
+        World?.WMapManager.SetEnable(false);
+        base.Dispose();
+    }
+
+    public override void OnResize() {
+        base.OnResize();
+        _pixels = null;
+        _painted = false;
+        _slots?.Clear();
+    }
+
+    /// <summary>ClassicUO GoToMarker. Free view stays on. The map is not opened from here.</summary>
+    public void GoToMarker(int x, int y, bool isManualType) {
+        _freeView = true;
+        _gotoMarker = new WMapMarker {
+            MapId = UOLoginNet.MapIndex,
+            Name = isManualType ? $"Go to: {x}, {y}" : "",
+            X = x,
+            Y = y,
+            ZoomIndex = 1
+        };
+        _centerX = x;
+        _centerY = y;
+        _centered = true;
     }
 
     public override bool Draw(int x, int y) {
@@ -86,10 +144,15 @@ public sealed class WorldMapGump : Gump {
         SyncCenter();
         var assets = UltimaOnline.Current?.Assets;
         if (assets == null || !_hasPlayer) return false;
-        if (_pixels == null) _pixels = new byte[Width * Height * 2];
+        if (_pixels == null || _pixels.Length != Width * Height * 2) {
+            _pixels = new byte[Width * Height * 2];
+            _painted = false;
+        }
         var facet = UOLoginNet.MapIndex;
-        if (_painted && _centerX == _lastPaintX && _centerY == _lastPaintY && _facet == facet && _zoomPainted == _zoomIndex)
+        if (_painted && _centerX == _lastPaintX && _centerY == _lastPaintY && _facet == facet && _zoomPainted == _zoomIndex && _paintW == Width && _paintH == Height)
             return true;
+        _paintW = Width;
+        _paintH = Height;
         _lastPaintX = _centerX;
         _lastPaintY = _centerY;
         _facet = facet;
@@ -110,10 +173,13 @@ public sealed class WorldMapGump : Gump {
         _playerY = py;
         _playerZ = pz;
         var drag = Drag();
+        if (drag == 2) _freeView = true;
         if (drag == 0) {
             _scrolling = false;
-            _centerX = px;
-            _centerY = py;
+            if (!_freeView) {
+                _centerX = px;
+                _centerY = py;
+            }
             _centered = true;
             CanMove = true;
             return;
@@ -137,6 +203,9 @@ public sealed class WorldMapGump : Gump {
         _centerY = _lastY - (int)Math.Round((v - u) / 2.0);
         if (_centerX < 0) _centerX = 0;
         if (_centerY < 0) _centerY = 0;
+        UserMarkerGump.MapSize(UOLoginNet.MapIndex, out var mapW, out var mapH);
+        if (_centerX > mapW) _centerX = mapW;
+        if (_centerY > mapH) _centerY = mapH;
     }
 
     bool Player(out int x, out int y, out int z) {
@@ -155,7 +224,12 @@ public sealed class WorldMapGump : Gump {
     }
 
     int Drag() {
-        if (Mouse.LButtonPressed && UIManager.LastControlMouseDown(1) == this) return 1;
+        // ClassicUO WorldMapGump.OnMouseDown starts a pan only when ItemHold is not enabled.
+        if (UOLoginNet.Holding) return 0;
+        var lx = UIManager.MouseX - X;
+        var ly = UIManager.MouseY - Y;
+        if (lx <= 4 || lx >= Width - 8 || ly <= 4 || ly >= Height - 8) return 0;
+        if (Mouse.LButtonPressed && (GameController.Alt || _freeView) && UIManager.LastControlMouseDown(1) == this) return 1;
         if (Mouse.MButtonPressed && UIManager.LastControlMouseDown(2) == this) return 2;
         return 0;
     }
@@ -214,6 +288,31 @@ public sealed class WorldMapGump : Gump {
         wy = _centerY + (int)Math.Round((v - u) / 2.0);
     }
 
+    /// <summary>Ctrl+left on this gump. Drag still starts from Drag. World is required by UserMarkersGump.</summary>
+    void MarkerClick() {
+        var down = Mouse.LButtonPressed && UIManager.LastControlMouseDown(1) == this;
+        if (!down) {
+            _leftDown = false;
+            return;
+        }
+        if (_leftDown) return;
+        _leftDown = true;
+        if (!GameController.Ctrl) return;
+        if (UOLoginNet.Holding) return;
+        var lx = UIManager.MouseX - X;
+        var ly = UIManager.MouseY - Y;
+        ScreenToWorld(lx, ly, out var wx, out var wy);
+        WMapMarkerFile userFile = null;
+        var files = MarkersManagerGump.MarkerFiles;
+        for (var i = 0; i < files.Count; i++)
+            if (files[i].Name == MarkersManagerGump.UserFileName) { userFile = files[i]; break; }
+        if (userFile == null) return;
+        if (World == null) return;
+        var existing = UIManager.GetGump<UserMarkersGump>();
+        existing?.Dispose();
+        UIManager.Add(new UserMarkersGump(World, wx, wy, userFile.Markers));
+    }
+
     void Fill() {
         var pixels = _pixels;
         for (var i = 0; i < pixels.Length; i += 2) {
@@ -252,12 +351,13 @@ public sealed class WorldMapGump : Gump {
                 sbyte topZ = sbyte.MinValue;
                 ushort top = 0;
                 _statics.Clear();
-                if (!MapPatches.CopyStatics(wx, wy, _statics)) assets.CopyStatics(wx, wy, _statics);
-                HouseManager.CopyPieces(wx, wy, _statics);
+                if (!MapPatches.CopyPathStatics(wx, wy, _statics)) assets.CopyStatics(wx, wy, _statics);
+                HouseManager.CopyDrawnPieces(wx, wy, _statics);
                 for (var s = 0; s < _statics.Count; s++) {
                     var graphic = _statics[s].graphic;
                     var z = _statics[s].z;
-                    if (graphic == 0 || graphic == 0xFFFF || !Drawn(graphic)) continue;
+                    // ClassicUO LoadMap keeps a static when Color is not 0 or 0xFFFF and GameObject.CanBeDrawn.
+                    if (graphic == 0 || graphic == 0xFFFF || !WorldGump.CanBeDrawn(graphic)) continue;
                     if (topZ < z) {
                         topZ = z;
                         top = graphic;
@@ -296,41 +396,289 @@ public sealed class WorldMapGump : Gump {
         for (var i = 0; i < _mobiles.Count; i++) {
             var m = _mobiles[i];
             if (m.Serial == serial) continue;
-            Stamp(sink, MobileDot, RedDot, m.X, m.Y, x, y);
+            if (m.Notoriety != (byte)NotorietyFlag.Ally) Stamp(sink, MobileDot, RedDot, m.X, m.Y, x, y);
+            else {
+                var dx = Math.Abs(m.X - UOLoginNet.RangeX);
+                var dy = Math.Abs(m.Y - UOLoginNet.RangeY);
+                if ((dx > dy ? dx : dy) <= UOLoginNet.ViewRange && World != null) {
+                    var wme = World.WMapManager.GetEntity(m.Serial);
+                    var mobName = UOLoginNet.NameOf(m.Serial);
+                    if (wme != null) {
+                        if (string.IsNullOrEmpty(wme.Name) && !string.IsNullOrEmpty(mobName)) wme.Name = mobName;
+                    }
+                    else {
+                        Stamp(sink, GuildDot, LimeDot, m.X, m.Y, x, y);
+                        DrawMobileLabel(sink, m.Serial, m.X, m.Y, m.Notoriety, true, x, y);
+                    }
+                }
+            }
         }
+        DrawEntities(sink, x, y);
         DrawMarkers(sink, x, y);
         Stamp(sink, PlayerDot, WhiteDot, _playerX, _playerY, x, y);
+        DrawMobileLabel(sink, serial, _playerX, _playerY, UOLoginNet.Notoriety, false, x, y);
+    }
+
+    void DrawEntities(IGumpArt sink, int x, int y) {
+        if (World == null) return;
+        var facet = _facet < 0 ? UOLoginNet.MapIndex : _facet;
+        foreach (var entity in World.WMapManager.Entities.Values) {
+            if (!entity.IsGuild || World.Party.Contains(entity.Serial)) continue;
+            StampEntity(sink, entity, entity.X, entity.Y, true, facet, x, y);
+            DrawEntityLabel(sink, entity, entity.X, entity.Y, facet, x, y);
+        }
+        if (!UOSettings.GetBool("WorldMapShowParty", true)) return;
+        var members = World.Party.Members;
+        for (var i = 0; i < members.Length; i++) {
+            var partyMember = members[i];
+            if (partyMember == null || !SerialHelper.IsValid(partyMember.Serial)) continue;
+            if (TryNearby(partyMember.Serial, out var mob)) {
+                var dx = Math.Abs(mob.X - UOLoginNet.RangeX);
+                var dy = Math.Abs(mob.Y - UOLoginNet.RangeY);
+                if ((dx > dy ? dx : dy) <= UOLoginNet.ViewRange) {
+                    var wme = World.WMapManager.GetEntity(mob.Serial);
+                    if (wme != null && string.IsNullOrEmpty(wme.Name) && !string.IsNullOrEmpty(partyMember.Name)) wme.Name = partyMember.Name;
+                    Stamp(sink, PartyDot, YellowDot, mob.X, mob.Y, x, y);
+                    DrawMobileLabel(sink, mob.Serial, mob.X, mob.Y, mob.Notoriety, true, x, y);
+                    continue;
+                }
+            }
+            var far = World.WMapManager.GetEntity(partyMember.Serial);
+            if (far == null || far.IsGuild) continue;
+            StampEntity(sink, far, far.X, far.Y, false, facet, x, y);
+            DrawEntityLabel(sink, far, far.X, far.Y, facet, x, y);
+        }
+    }
+
+    void StampEntity(IGumpArt sink, WMapEntity entity, int wx, int wy, bool guild, int facet, int x, int y) {
+        if (entity.Map != facet) Stamp(sink, OtherFacetDot, GrayDot, wx, wy, x, y);
+        else if (guild) Stamp(sink, GuildDot, LimeDot, wx, wy, x, y);
+        else Stamp(sink, PartyDot, YellowDot, wx, wy, x, y);
+    }
+
+    bool TryNearby(uint serial, out UOMobileState mob) {
+        for (var i = 0; i < _mobiles.Count; i++) {
+            if (_mobiles[i].Serial != serial) continue;
+            mob = _mobiles[i];
+            return true;
+        }
+        UOLoginNet.CopyActors(_mobiles, _items);
+        for (var i = 0; i < _mobiles.Count; i++) {
+            if (_mobiles[i].Serial != serial) continue;
+            mob = _mobiles[i];
+            return true;
+        }
+        mob = default;
+        return false;
     }
 
     void DrawMarkers(IGumpArt sink, int x, int y) {
+        _lastMarker = null;
         var files = MarkersManagerGump.MarkerFiles;
         for (var i = 0; i < files.Count; i++) {
             var file = files[i];
             if (file.Hidden) continue;
             var markers = file.Markers;
             for (var j = 0; j < markers.Count; j++) {
-                var marker = markers[j];
-                if (marker.MapId != _facet) continue;
-                Stamp(sink, PlayerDot, WhiteDot, marker.X, marker.Y, x, y);
+                if (DrawMarker(sink, markers[j], x, y, false)) _lastMarker = markers[j];
             }
+        }
+        if (_lastMarker != null) DrawMarkerName(sink, _lastMarker, x, y);
+        if (_gotoMarker != null) DrawMarker(sink, _gotoMarker, x, y, true);
+    }
+
+    /// <summary>ClassicUO DrawMarker. A marker outside the map rect is skipped. none draws no dot.</summary>
+    bool DrawMarker(IGumpArt sink, WMapMarker marker, int ox, int oy, bool gotoMark) {
+        if (marker.MapId != _facet) return false;
+        var colorName = marker.ColorName ?? "";
+        if (!gotoMark && _zoomIndex < marker.ZoomIndex && colorName == "none") return false;
+        DotCenter(marker.X, marker.Y, ox, oy, out var cx, out var cy);
+        if (cx < ox + Margin || cx > ox + Width - 8 || cy < oy + Margin || cy > oy + Height - 8) return false;
+        if (gotoMark || colorName != "none") {
+            if (gotoMark) sink.DrawRaw(GotoDot, cx - (Dot >> 1), cy - (Dot >> 1), Dot, Dot, AquaDot, 2, 2);
+            else {
+                MarkerPx(colorName, out var key, out var px);
+                sink.DrawRaw(key, cx - (Dot >> 1), cy - (Dot >> 1), Dot, Dot, px, 2, 2);
+            }
+        }
+        var name = marker.Name ?? "";
+        var showMarkerName = name.Length != 0 && _zoomIndex > 5;
+        var drawSingleName = false;
+        var mx = UIManager.MouseX;
+        var my = UIManager.MouseY;
+        if (mx >= cx - Dot && mx <= cx + (Dot >> 1) && my >= cy - Dot && my <= cy + (Dot >> 1))
+            drawSingleName = true;
+        if (showMarkerName) {
+            DrawMarkerName(sink, marker, ox, oy);
+            drawSingleName = false;
+        }
+        return drawSingleName;
+    }
+
+    void DrawMarkerName(IGumpArt sink, WMapMarker marker, int ox, int oy) {
+        var name = marker.Name ?? "";
+        if (name.Length == 0) return;
+        DotCenter(marker.X, marker.Y, ox, oy, out var cx, out var cy);
+        var tw = sink.MeasureText(name, 1);
+        ClampName(ox, oy, tw, ref cx, ref cy);
+        var xx = cx - (tw >> 1);
+        var yy = cy - FontH - 5;
+        sink.DrawText(xx + 1, yy + 1, name, 0, 1);
+        sink.DrawText(xx, yy, name, 0, 1);
+    }
+
+    void DrawMobileLabel(IGumpArt sink, uint serial, int wx, int wy, byte notoriety, bool isparty, int ox, int oy) {
+        MobileCenter(wx, wy, ox, oy, out var cx, out var cy);
+        ClampDot(ox, oy, ref cx, ref cy);
+        var name = UOLoginNet.NameOf(serial);
+        if (!string.IsNullOrEmpty(name)) {
+            var tw = sink.MeasureText(name, 1);
+            ClampName(ox, oy, tw, ref cx, ref cy);
+            var xx = cx - (tw >> 1);
+            var yy = cy - FontH;
+            var hue = isparty ? (ushort)0x0034 : Notoriety.GetHue((NotorietyFlag)notoriety);
+            sink.DrawText(xx + 1, yy + 1, name, 0, 1);
+            sink.DrawText(xx, yy, name, hue, 1);
+        }
+        var hp = 0;
+        if (UOLoginNet.TryStatus(serial, out var st) && st.HitsMax > 0) {
+            hp = st.Hits * 100 / st.HitsMax;
+            if (hp > 100) hp = 100;
+            else if (hp < 1) hp = 0;
+        }
+        DrawHpBar(sink, cx, cy + Dot + 1, hp);
+    }
+
+    void DrawEntityLabel(IGumpArt sink, WMapEntity entity, int wx, int wy, int facet, int ox, int oy) {
+        MobileCenter(wx, wy, ox, oy, out var cx, out var cy);
+        ClampDot(ox, oy, ref cx, ref cy);
+        var name = entity.Name ?? "Out of range";
+        var tw = sink.MeasureText(entity.Name ?? name, 1);
+        ClampName(ox, oy, tw, ref cx, ref cy);
+        var xx = cx - (tw >> 1);
+        var yy = cy - FontH;
+        ushort hue;
+        if (entity.IsGuild) hue = 0x0044;
+        else hue = 0x0034;
+        if (entity.Map != facet) hue = 992;
+        sink.DrawText(xx + 1, yy + 1, name, 0, 1);
+        sink.DrawText(xx, yy, name, hue, 1);
+        DrawHpBar(sink, cx, cy + Dot + 1, entity.HP);
+    }
+
+    void DrawHpBar(IGumpArt sink, int x, int y, int hp) {
+        sink.DrawRaw(HpBlack, x - BarMax / 2 - 1, y - 1 - 1, BarMax + 2, 3 + 2, BlackPx, 1, 1);
+        sink.DrawRaw(HpRed, x - BarMax / 2, y - 1, BarMax, 3, RedPx, 1, 1);
+        var max = 100;
+        var current = hp;
+        if (max > 0) {
+            max = current * 100 / max;
+            if (max > 100) max = 100;
+            if (max > 1) max = BarMax * max / 100;
+        }
+        if (max > 0) sink.DrawRaw(HpBlue, x - BarMax / 2, y - 1, max, 3, CornflowerPx, 1, 1);
+    }
+
+    void DotCenter(int wx, int wy, int ox, int oy, out int cx, out int cy) {
+        Rotated(wx, wy, out var px, out var py);
+        var hx = (Width - 8) / 2;
+        var hy = (Height - 8) / 2;
+        cx = ox + Margin + hx + px;
+        cy = oy + Margin + hy + py;
+    }
+
+    void MobileCenter(int wx, int wy, int ox, int oy, out int cx, out int cy) {
+        Rotated(wx, wy, out var px, out var py);
+        var hx = (Width - 8) / 2;
+        var hy = (Height - 8) / 2;
+        AdjustPosition(px, py, hx - 4, hy - 4, out px, out py);
+        cx = ox + Margin + hx + px;
+        cy = oy + Margin + hy + py;
+    }
+
+    void Rotated(int wx, int wy, out int px, out int py) {
+        var zoom = Zooms[_zoomIndex];
+        var rx = wx - _centerX;
+        var ry = wy - _centerY;
+        px = (int)((rx - ry) * zoom);
+        py = (int)((rx + ry) * zoom);
+    }
+
+    /// <summary>ClassicUO WorldMapGump.AdjustPosition. Pulls a dot onto the map rect.</summary>
+    static void AdjustPosition(int x, int y, int centerX, int centerY, out int newX, out int newY) {
+        var offset = GetOffset(x, y, centerX, centerY);
+        var currX = x;
+        var currY = y;
+        while (offset != 0) {
+            if ((offset & 1) != 0) {
+                currY = centerY;
+                currX = x * currY / y;
+            }
+            else if ((offset & 2) != 0) {
+                currY = -centerY;
+                currX = x * currY / y;
+            }
+            else if ((offset & 4) != 0) {
+                currX = centerX;
+                currY = y * currX / x;
+            }
+            else if ((offset & 8) != 0) {
+                currX = -centerX;
+                currY = y * currX / x;
+            }
+            x = currX;
+            y = currY;
+            offset = GetOffset(x, y, centerX, centerY);
+        }
+        newX = x;
+        newY = y;
+    }
+
+    static int GetOffset(int x, int y, int centerX, int centerY) {
+        if (y > centerY) return 1;
+        if (y < -centerY) return 2;
+        if (x > centerX) return 4;
+        if (x >= -centerX) return 0;
+        return 8;
+    }
+
+    void ClampDot(int ox, int oy, ref int cx, ref int cy) {
+        var minX = ox + Margin;
+        var minY = oy + Margin;
+        var maxX = ox + Width - 8;
+        var maxY = oy + Height - 8;
+        if (cx < minX) cx = minX;
+        if (cy < minY) cy = minY;
+        if (cx > maxX) cx = maxX;
+        if (cy > maxY) cy = maxY;
+    }
+
+    void ClampName(int ox, int oy, int tw, ref int cx, ref int cy) {
+        var x = ox + Margin;
+        var y = oy + Margin;
+        if (cx + tw / 2 > x + Width - 8) cx = x + Width - 8 - tw / 2;
+        else if (cx - tw / 2 < x) cx = x + tw / 2;
+        if (cy + FontH > y + Height) cy = y + Height - FontH;
+        else if (cy - FontH < y) cy = y + FontH;
+    }
+
+    static void MarkerPx(string name, out int key, out byte[] px) {
+        switch (name) {
+            case "red": key = MarkerRed; px = RedDot; return;
+            case "green": key = MarkerGreen; px = GreenDot; return;
+            case "blue": key = MarkerBlue; px = BlueDot; return;
+            case "purple": key = MarkerPurple; px = PurpleDot; return;
+            case "black": key = MarkerBlack; px = BlackDot; return;
+            case "yellow": key = MarkerYellow; px = YellowDot; return;
+            case "white": key = MarkerWhite; px = WhiteDot; return;
+            default: key = MarkerWhite; px = WhiteDot; return;
         }
     }
 
     void Stamp(IGumpArt sink, int key, byte[] px, int wx, int wy, int ox, int oy) {
-        var zoom = Zooms[_zoomIndex];
-        var rx = wx - _centerX;
-        var ry = wy - _centerY;
-        var sx = ox + (Width >> 1) + (int)((rx - ry) * zoom) - (Dot >> 1);
-        var sy = oy + (Height >> 1) + (int)((rx + ry) * zoom) - (Dot >> 1);
-        var minX = ox + Margin;
-        var minY = oy + Margin;
-        var maxX = ox + Width - Margin - Dot;
-        var maxY = oy + Height - Margin - Dot;
-        if (sx < minX) sx = minX;
-        if (sy < minY) sy = minY;
-        if (sx > maxX) sx = maxX;
-        if (sy > maxY) sy = maxY;
-        sink.DrawRaw(key, sx, sy, Dot, Dot, px, 2, 2);
+        MobileCenter(wx, wy, ox, oy, out var cx, out var cy);
+        ClampDot(ox, oy, ref cx, ref cy);
+        sink.DrawRaw(key, cx - (Dot >> 1), cy - (Dot >> 1), Dot, Dot, px, 2, 2);
     }
 
     int Slot() {
@@ -343,18 +691,4 @@ public sealed class WorldMapGump : Gump {
         return n;
     }
 
-    /// <summary>Same graphic skip as MiniMapGump.Drawn.</summary>
-    static bool Drawn(ushort g) {
-        switch (g) {
-            case 0x0001:
-            case 0x21BC:
-            case 0x63D3:
-            case 0xA1FE:
-            case 0xA1FF:
-            case 0xA200:
-            case 0xA201:
-                return false;
-        }
-        return g < 0x2198 || g > 0x21A4;
-    }
 }

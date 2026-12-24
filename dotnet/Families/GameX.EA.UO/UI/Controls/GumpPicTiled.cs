@@ -53,7 +53,7 @@ public class GumpPicTiled : Control {
         return base.Draw(x, y);
     }
 
-    public bool Contains(int x, int y) {
+    public override bool Contains(int x, int y) {
         var width = Width;
         var height = Height;
         var assets = UltimaOnline.Current?.Assets;

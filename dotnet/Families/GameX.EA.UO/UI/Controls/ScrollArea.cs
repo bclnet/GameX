@@ -77,7 +77,7 @@ public class ScrollArea : Control {
         return true;
     }
 
-    public void OnMouseWheel(bool up) {
+    public override void OnMouseWheel(bool up) {
         if (up) _scrollBar.Value -= _scrollBar.ScrollStep;
         else _scrollBar.Value += _scrollBar.ScrollStep;
     }

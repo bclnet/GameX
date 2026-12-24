@@ -2,17 +2,24 @@
 // PORT-STATUS: partial
 //
 // Moved from `Formats/Binary.cs`. Ported: `Binary_Cry3`'s constructors and
-// `current`. `read` sets `useReader` false and assigns an empty file list,
-// then fails: the listing is `ZipArchiveX(..., ZipKind.Cry3)`, still not
-// ported. `readData` fails the same way. `Binary_CryXml` and `Binary_CryFile`
-// are factory slots. Commented `Write` / `WriteData` stay commented.
+// `current`, and `Binary_CryXml`. `read` sets `useReader` false and assigns
+// an empty file list, then fails: the listing is `ZipArchiveX(..., ZipKind.Cry3)`,
+// still not ported. `readData` fails the same way. `Binary_CryFile` is a
+// factory slot. Commented `Write` / `WriteData` stay commented.
+// A file that already starts with `<` is kept as text. There is no XML
+// document type in this crate.
 
-use std::io::{Error, ErrorKind};
+use std::collections::HashMap;
+use std::fmt;
+use std::io::{Error, ErrorKind, Read, Seek, SeekFrom};
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, LazyLock};
 use gamex::binary::{ArcBinary, Archive, BinaryArchive, Stream, Task};
-use gamex::meta::{FileSource, Tag};
+use gamex::meta::{fileName, FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager, Tag};
+use openx_poly::prelude::BinaryReaderExt;
 use openx_vfx::vfx::VfsRead;
+
+fn fromResult<'a>(value: std::io::Result<Tag>) -> Task<'a, Tag> { Box::pin(std::future::ready(value)) }
 
 macro_rules! unportedFactory {
     ($name:ident) => {
@@ -25,7 +32,6 @@ macro_rules! unportedFactory {
     };
 }
 
-unportedFactory!(Binary_CryXml);
 unportedFactory!(Binary_CryFile);
 
 /// Binary_Cry3
@@ -58,6 +64,182 @@ impl ArcBinary for Binary_Cry3 {
         Box::pin(async { Err(Error::new(ErrorKind::Unsupported, "ZipArchiveX ZipKind.Cry3 isn't ported")) })
     }
 }
+
+// #region Binary_CryXml
+
+struct CryXmlNode {
+    nodeId: i32,
+    nodeNameOffset: i32,
+    attributeCount: i16,
+    parentNodeId: i32,
+}
+
+/// One element of a `Binary_CryXml` document.
+#[derive(Clone, Debug, Default)]
+pub struct CryXmlElement {
+    pub name: String,
+    pub attributes: Vec<(String, String)>,
+    pub children: Vec<CryXmlElement>,
+}
+
+/// Binary_CryXml
+pub struct Binary_CryXml {
+    pub documentElement: Option<CryXmlElement>,
+    text: Option<String>,
+}
+
+impl Binary_CryXml {
+    pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
+        fromResult(Self::new(r, false).map(|s| Tag::Info(Arc::new(s))))
+    }
+
+    pub fn new(r: &mut Stream, writeLog: bool) -> std::io::Result<Self> {
+        let peek = peekChar(r)?;
+        if peek == Some('<') {
+            let mut bytes = Vec::new();
+            r.read_to_end(&mut bytes)?;
+            return Ok(Self { documentElement: None, text: Some(String::from_utf8_lossy(&bytes).into_owned()) });
+        }
+        if peek != Some('C') { return Err(Error::new(ErrorKind::InvalidData, "Unknown File Format")); }
+
+        let header = r.readFWString(7)?.unwrap_or_default();
+        if header == "CryXml" || header == "CryXmlB" { r.readVAString(usize::MAX, 0, None)?; }
+        else if header == "CRY3SDK" { r.readBytes(2)?; }
+        else { return Err(Error::new(ErrorKind::InvalidData, "Unknown File Format")); }
+
+        let fileLength = r.readInt32()?;
+        let position = r.stream_position()?;
+        let length = r.seek(SeekFrom::End(0))? as i32;
+        r.seek(SeekFrom::Start(position))?;
+        if fileLength != length { return Err(Error::new(ErrorKind::InvalidData, "Invalid byte order")); }
+
+        let nodeTableOffset = r.readInt32()?;
+        let nodeTableCount = r.readInt32()?;
+        let nodeTableSize = 28;
+
+        let attributeTableOffset = r.readInt32()?;
+        let attributeTableCount = r.readInt32()?;
+        let attributeTableSize = 8;
+
+        let childTableOffset = r.readInt32()?;
+        let childTableCount = r.readInt32()?;
+        let childTableSize = 4;
+
+        let stringTableOffset = r.readInt32()?;
+        let stringTableCount = r.readInt32()?;
+        let _ = stringTableCount;
+
+        if writeLog {
+            println!("Header");
+            println!("header {header}");
+            println!("fileLength {fileLength}");
+            println!("nodeTable {nodeTableOffset} {nodeTableCount}");
+            println!("attributeTable {attributeTableOffset} {attributeTableCount}");
+            println!("childTable {childTableOffset} {childTableCount}");
+            println!("stringTable {stringTableOffset} {stringTableCount}");
+        }
+
+        let mut nodeTable = Vec::new();
+        r.seek(SeekFrom::Start(nodeTableOffset as u64))?;
+        let mut nodeId = 0;
+        while (r.stream_position()? as i32) < nodeTableOffset + nodeTableCount * nodeTableSize {
+            let nodeNameOffset = r.readInt32()?;
+            let _itemType = r.readInt32()?;
+            let attributeCount = r.readInt16()?;
+            let _childCount = r.readInt16()?;
+            let parentNodeId = r.readInt32()?;
+            let _firstAttributeIndex = r.readInt32()?;
+            let _firstChildIndex = r.readInt32()?;
+            let _reserved = r.readInt32()?;
+            let _ = (_itemType, _childCount, _firstAttributeIndex, _firstChildIndex, _reserved);
+            nodeTable.push(CryXmlNode { nodeId, nodeNameOffset, attributeCount, parentNodeId });
+            nodeId += 1;
+        }
+
+        let mut attributeTable = Vec::new();
+        r.seek(SeekFrom::Start(attributeTableOffset as u64))?;
+        while (r.stream_position()? as i32) < attributeTableOffset + attributeTableCount * attributeTableSize {
+            attributeTable.push((r.readInt32()?, r.readInt32()?));
+        }
+
+        r.seek(SeekFrom::Start(childTableOffset as u64))?;
+        while (r.stream_position()? as i32) < childTableOffset + childTableCount * childTableSize {
+            r.readInt32()?;
+        }
+
+        let mut dataTable = Vec::new();
+        r.seek(SeekFrom::Start(stringTableOffset as u64))?;
+        while (r.stream_position()? as i32) < length {
+            let position = r.stream_position()? as i32;
+            dataTable.push((position - stringTableOffset, r.readVAString(usize::MAX, 0, None)?));
+        }
+
+        let dataMap: HashMap<i32, String> = dataTable.into_iter().collect();
+        let mut attributeIndex = 0usize;
+        let mut built: HashMap<i32, CryXmlElement> = HashMap::new();
+        let mut childIds: HashMap<i32, Vec<i32>> = HashMap::new();
+        let mut roots = Vec::new();
+        for node in &nodeTable {
+            let mut element = CryXmlElement { name: dataMap[&node.nodeNameOffset].clone(), attributes: Vec::new(), children: Vec::new() };
+            for _ in 0..node.attributeCount {
+                let (nameOffset, valueOffset) = attributeTable[attributeIndex];
+                let value = dataMap.get(&valueOffset).cloned().unwrap_or_else(|| "BUGGED".into());
+                element.attributes.push((dataMap[&nameOffset].clone(), value));
+                attributeIndex += 1;
+            }
+            built.insert(node.nodeId, element);
+            if built.contains_key(&node.parentNodeId) { childIds.entry(node.parentNodeId).or_default().push(node.nodeId); }
+            else { roots.push(node.nodeId); }
+        }
+        let documentElement = roots.first().map(|id| materialize(*id, &built, &childIds));
+        Ok(Self { documentElement, text: None })
+    }
+}
+
+fn materialize(id: i32, built: &HashMap<i32, CryXmlElement>, childIds: &HashMap<i32, Vec<i32>>) -> CryXmlElement {
+    let mut element = built[&id].clone();
+    if let Some(children) = childIds.get(&id) {
+        element.children = children.iter().map(|child| materialize(*child, built, childIds)).collect();
+    }
+    element
+}
+
+fn peekChar(r: &mut Stream) -> std::io::Result<Option<char>> {
+    let position = r.stream_position()?;
+    let mut byte = [0u8; 1];
+    let read = r.read(&mut byte)?;
+    r.seek(SeekFrom::Start(position))?;
+    Ok(if read == 0 { None } else { Some(byte[0] as char) })
+}
+
+impl fmt::Display for Binary_CryXml {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        if let Some(text) = &self.text { return write!(f, "{text}"); }
+        if let Some(root) = &self.documentElement { writeElement(f, root, 0) } else { Ok(()) }
+    }
+}
+
+fn writeElement(f: &mut fmt::Formatter<'_>, element: &CryXmlElement, depth: usize) -> fmt::Result {
+    write!(f, "{:indent$}<{}", "", element.name, indent = depth * 2)?;
+    for (name, value) in &element.attributes { write!(f, " {name}=\"{value}\"")?; }
+    if element.children.is_empty() { return writeln!(f, " />"); }
+    writeln!(f, ">")?;
+    for child in &element.children { writeElement(f, child, depth + 1)?; }
+    writeln!(f, "{:indent$}</{}>", "", element.name, indent = depth * 2)
+}
+
+impl IHaveMetaInfo for Binary_CryXml {
+    fn getInfoNodes(&self, _resource: Option<&dyn MetaManager>, file: Option<&Arc<FileSource>>, _tag: &Tag) -> Vec<MetaInfo> {
+        vec![MetaInfo::new(None, Tag::MetaContent(Arc::new(MetaContent {
+            type_: "Text".into(),
+            name: file.map(|f| fileName(&f.path)).unwrap_or_default(),
+            value: Tag::Str(self.to_string()),
+            ..Default::default()
+        })), vec![], false)]
+    }
+}
+
+// #endregion
 
 #[cfg(test)]
 mod tests {

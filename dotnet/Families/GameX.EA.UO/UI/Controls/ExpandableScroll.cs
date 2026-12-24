@@ -100,7 +100,7 @@ public class ExpandableScroll : Control {
         base.Dispose();
     }
 
-    public bool Contains(int x, int y) =>
+    public override bool Contains(int x, int y) =>
         Hits(_gumpTop, x, y) || Hits(_gumpMiddle, x, y) || Hits(_gumpRight, x, y) ||
         Hits(_gumpBottom, x, y) || Hits(_gumpExpander, x, y);
 
@@ -159,7 +159,16 @@ public class ExpandableScroll : Control {
     }
 
     static bool Hits(Control c, int x, int y) {
-        if (c == null || c.IsDisposed || !c.IsVisible) return false;
-        return x >= c.X && y >= c.Y && x < c.X + c.Width && y < c.Y + c.Height;
+        // ClassicUO Contains calls HitTest. A piece hits only after its own Contains, and only when that piece or a child accepts the mouse.
+        if (c == null || c.IsDisposed || !c.IsVisible || !c.IsEnabled) return false;
+        if (x < c.X || y < c.Y || x >= c.X + c.Width || y >= c.Y + c.Height) return false;
+        var lx = x - c.X;
+        var ly = y - c.Y;
+        if (!c.Contains(lx, ly)) return false;
+        if (c.AcceptMouseInput) return true;
+        var kids = c.Children;
+        for (var i = 0; i < kids.Count; i++)
+            if (Hits(kids[i], lx, ly)) return true;
+        return false;
     }
 }

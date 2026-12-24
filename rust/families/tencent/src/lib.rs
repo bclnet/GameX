@@ -5,3 +5,4 @@ pub mod grindinggear;
 pub mod riot;
 pub mod supercell;
 pub mod techland;
+pub mod formats;

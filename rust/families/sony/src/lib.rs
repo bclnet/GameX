@@ -8,3 +8,4 @@ pub mod mediamolecule;
 pub mod nixxes;
 pub mod polyphony;
 pub mod teamasobi;
+pub mod formats;

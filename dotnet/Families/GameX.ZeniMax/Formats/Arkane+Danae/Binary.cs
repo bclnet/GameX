@@ -1,5 +1,4 @@
 ﻿using GameX.ZeniMax.Engines;
-using GameX.EA;
 using GameX.Uncore.Formats;
 using System;
 using System.Collections.Generic;

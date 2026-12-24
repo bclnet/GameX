@@ -146,10 +146,10 @@ public sealed class MessageManager {
                 if (parent == null) break;
                 if (Ignore(ignored, ParentName(parent), type)) break;
                 CreateMessage(text, hue, font, unicode, type, textType);
-                // OnGround is World.Items. Contained text is stored here and no gump is opened.
-                var textGump = parent is Item it && _world != null && !_world.Items.ContainsKey(it.Serial);
-                var x = textGump ? Mouse.Position.X : 0;
-                var y = textGump ? Mouse.Position.Y : 0;
+                // ClassicUO Item.OnGround is Container == 0. Contained text is stored here and no gump is opened.
+                var textGump = parent is Item it && !it.OnGround && _world != null;
+                var x = textGump ? _world.DelayedObjectClickManager.X : 0;
+                var y = textGump ? _world.DelayedObjectClickManager.Y : 0;
                 Bind(parent, name, x, y, textGump);
                 break;
         }
@@ -180,7 +180,6 @@ public sealed class MessageManager {
         var fixedColor = FixHue(hue);
         var createHue = fixedColor;
         if (!isunicode && textType == TextObject) createHue = 0x7FFF;
-        createHue = fixedColor;
 
         _lines.Add(new Line {
             Text = msg,

@@ -1,78 +1,64 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
-using GameX.EA.Netcode.UO;
 using System;
-using System.Collections.Generic;
 
 namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO JournalGump, the gump OpenJournal adds. ResizableJournal is the other journal and is not used here.
-/// Scroll art is 0x1F40 through 0x1F43, title 0x82A, minimize 0x82D or 0x830, expander 0x082E / 0x082F, flag 0x0828.
-/// A speech row is UOSpeechState. An empty name is the text. Any other name is "Name: text".
-/// Dark mode is not drawn. System, Objects, Client, and Guild sit on the filter row and hide while minimized.
-/// The flag sits at the bottom when a line does not fit. This host has no drag, so the flag does not move and the expander does not resize.
+/// Scroll art is ExpandableScroll 0x1F40 with title 0x82A, minimize 0x82D or 0x830, and ScrollFlag 0x0828.
+/// A journal row is JournalManager.Entries. An empty name is the text. Any other name is "Name: text".
+/// Dark mode is the Dark mode checkbox. JournalDarkMode tints the scroll hue 903. System, Objects, Client, and Guild sit on the filter row and hide while minimized.
+/// Label rows stay one unwrapped line. The list height follows Height - (98 + DiffY). The wheel calls ScrollFlag.
 /// </summary>
 public sealed class JournalGump : Gump {
     const int DiffY = 22;
     const int ViewH = 300;
-    const int Special = ViewH - DiffY;
     const int TextX = 25;
     const int TextY = DiffY + 36;
-    const int TextH = ViewH - (98 + DiffY);
-    // Filter row is Special - box - DiffY + 10. Twelve labels of 16 end on that line. The speech list holds twelve.
-    const int Rows = 12;
+    const int RowH = 16;
+    // JournalManager caps Entries at 100. Each passing line is one Label.
+    const int Rows = 100;
     const ushort ScrollGraphic = 0x1F40;
     const ushort TitleGraphic = 0x82A;
     const ushort OpenGraphic = 0x82D;
     const ushort ClosedGraphic = 0x830;
-    const ushort FlagGraphic = 0x0828;
-    const int ExpanderId = 0x7FBEEF;
+    const ushort DarkModeHue = 903;
+    const string DarkModeText = "Dark mode";
 
     readonly MinPic _minPic;
     readonly MinHit _minHit;
-    readonly GumpPic _top;
-    readonly GumpPicTiled _right;
-    readonly GumpPicTiled _middle;
-    readonly GumpPic _bottom;
-    readonly GumpPic _title;
-    readonly GumpPic _flag;
-    readonly Button _expander;
+    readonly ExpandableScroll _background;
+    readonly ScrollFlag _scrollBar;
     readonly Label[] _rows;
     readonly Checkbox[] _filters = new Checkbox[4];
-    readonly List<UOSpeechState> _lines = [];
+    readonly Checkbox _darkMode;
     int _rev = -1;
-    bool _more;
+    int _pass;
+    int _textH = ViewH - (98 + DiffY);
     bool _minimized;
 
     public JournalGump(World world) : base(world, 0, 0) {
         Height = ViewH;
         CanMove = true;
         CanCloseWithRightClick = true;
-        AcceptMouseInput = true;
         X = 64;
         Y = 64;
         _minPic = new MinPic(this);
         Keep(_minPic);
-        _top = new GumpPic(0, DiffY, ScrollGraphic, 0);
-        Keep(_top);
-        _right = new GumpPicTiled(0, 0, 0, 0, (ushort)(ScrollGraphic + 1));
-        Keep(_right);
-        _middle = new GumpPicTiled(0, 0, 0, 0, (ushort)(ScrollGraphic + 2));
-        Keep(_middle);
-        _bottom = new GumpPic(0, 0, (ushort)(ScrollGraphic + 3), 0);
-        Keep(_bottom);
-        _expander = new Button(ExpanderId, 0x082E, 0x082F) { ButtonAction = ButtonAction.Activate };
-        Keep(_expander);
-        _title = new GumpPic(0, DiffY, TitleGraphic, 0);
-        Keep(_title);
-        _flag = new GumpPic(-25, TextY, FlagGraphic, 0);
-        Keep(_flag);
+        // ClassicUO JournalGump adds ExpandableScroll at 0, DiffY, Height - DiffY, 0x1F40, title 0x82A.
+        _background = new ExpandableScroll(0, DiffY, Height - DiffY, ScrollGraphic) {
+            TitleGumpID = TitleGraphic
+        };
+        Keep(_background);
         _rows = new Label[Rows];
         for (var i = 0; i < Rows; i++) {
-            _rows[i] = new Label("", false, 0, 3) { X = TextX, Y = TextY + i * 16, IsVisible = false };
+            _rows[i] = new Label("", false, 0, 3) { X = TextX, Y = TextY + i * RowH, IsVisible = false };
             Add(_rows[i]);
         }
+        // ClassicUO JournalGump ScrollFlag at -25, DiffY + 36, Height - DiffY, true.
+        _scrollBar = new ScrollFlag(-25, TextY, Height - DiffY, true);
+        Keep(_scrollBar);
         var cx = 43;
         var dist = 75;
         _filters[0] = new Checkbox(0x00D2, 0x00D3, "System", 6, 0x0386, false) {
@@ -99,13 +85,31 @@ public sealed class JournalGump : Gump {
             _filters[i].ValueChanged += OnFilter;
             Keep(_filters[i]);
         }
+        var darkTextW = GumpArt.Sink?.MeasureText(DarkModeText, 6) ?? DarkModeText.Length * 6;
+        var backW = _background != null && !_background.IsDisposed ? _background.Width : 0;
+        if (backW <= 0) GumpMetrics.TrySize((ushort)(ScrollGraphic + 2), out backW, out _);
+        _darkMode = new Checkbox(0x00D2, 0x00D3, DarkModeText, 6, 0x0288, false) {
+            X = backW - darkTextW - 2,
+            Y = DiffY + 7,
+            IsChecked = UOSettings.GetBool("JournalDarkMode", false)
+        };
+        _darkMode.ValueChanged += OnDarkMode;
+        Keep(_darkMode);
+        Hue = (ushort)(UOSettings.GetBool("JournalDarkMode", false) ? DarkModeHue : 0);
         _minHit = new MinHit(this);
         Add(_minHit);
         Place();
     }
 
+    public ushort Hue {
+        get => _background == null || _background.IsDisposed ? (ushort)0 : _background.Hue;
+        set {
+            if (_background != null && !_background.IsDisposed) _background.Hue = value;
+        }
+    }
+
     public override void Update() {
-        var rev = UOLoginNet.WorldRevision;
+        var rev = Stamp();
         if (rev != _rev) {
             _rev = rev;
             Fill();
@@ -113,6 +117,22 @@ public sealed class JournalGump : Gump {
         Place();
         WantUpdateSize = true;
         base.Update();
+        // ClassicUO JournalGump.Update. ExpandableScroll.Update does not call the parent, so Height follows SpecialHeight here.
+        if (_background != null && !_background.IsDisposed) {
+            Height = DiffY + _background.SpecialHeight;
+            _textH = Height - (98 + DiffY);
+            if (_textH < 0) _textH = 0;
+            for (var i = 0; i < _filters.Length; i++) {
+                var box = _filters[i];
+                if (box.IsDisposed) continue;
+                box.Y = _background.Height - box.Height - DiffY + 10;
+            }
+        }
+        PlaceRows();
+    }
+
+    public override void OnMouseWheel(bool up) {
+        if (_scrollBar != null && !_scrollBar.IsDisposed) _scrollBar.OnMouseWheel(up);
     }
 
     void Keep(Control c) {
@@ -120,99 +140,95 @@ public sealed class JournalGump : Gump {
     }
 
     void Fill() {
-        UOLoginNet.CopySpeech(_lines);
-        var pass = 0;
-        for (var i = 0; i < _lines.Count; i++)
-            if (Passes(_lines[i])) pass++;
-        _more = pass > Rows;
-        var skip = _more ? pass - Rows : 0;
         var n = 0;
-        for (var i = 0; i < _lines.Count && n < Rows; i++) {
-            var line = _lines[i];
-            if (!Passes(line)) continue;
-            if (skip > 0) { skip--; continue; }
+        foreach (var entry in JournalManager.Entries) {
+            if (n >= Rows) break;
+            if (entry == null) continue;
+            if (!string.IsNullOrEmpty(entry.Name) && IgnoreManager.Instance.IgnoredCharsList.Contains(entry.Name)) continue;
+            if (!CanBeDrawn(entry.TextType)) continue;
             var row = _rows[n];
-            row.Text = string.IsNullOrEmpty(line.Name) ? line.Text : $"{line.Name}: {line.Text}";
-            row.Hue = line.Hue;
-            row.IsVisible = !_minimized;
+            row.Text = string.IsNullOrEmpty(entry.Name) ? entry.Text : $"{entry.Name}: {entry.Text}";
+            row.Hue = entry.Hue;
             n++;
         }
+        _pass = n;
         for (; n < Rows; n++) _rows[n].IsVisible = false;
-        ShowFlag();
+        PlaceRows();
+    }
+
+    static int Stamp() {
+        var hash = JournalManager.Entries.Count;
+        foreach (var entry in JournalManager.Entries) {
+            if (entry == null) continue;
+            hash = unchecked(hash * 31 + (entry.Text != null ? entry.Text.GetHashCode() : 0));
+            hash = unchecked(hash * 31 + (entry.Name != null ? entry.Name.GetHashCode() : 0));
+            hash = unchecked(hash * 31 + entry.Time.GetHashCode());
+            hash = unchecked(hash * 31 + entry.Hue);
+            hash = unchecked(hash * 31 + entry.TextType);
+            hash = unchecked(hash * 31 + (int)entry.MessageType);
+        }
+        return hash;
     }
 
     void Place() {
-        GumpMetrics.TrySize(ScrollGraphic, out var w0, out var h0);
-        GumpMetrics.TrySize((ushort)(ScrollGraphic + 1), out var w1, out _);
-        GumpMetrics.TrySize((ushort)(ScrollGraphic + 2), out var w2, out _);
-        GumpMetrics.TrySize((ushort)(ScrollGraphic + 3), out var w3, out var h3);
-        GumpMetrics.TrySize(0x082E, out var ew, out var eh);
-        GumpMetrics.TrySize(TitleGraphic, out var tw, out var th);
-        GumpMetrics.TrySize(FlagGraphic, out var fw, out var fh);
-        var width = w0;
-        if (w1 > width) width = w1;
-        if (w2 > width) width = w2;
-        if (w3 > width) width = w3;
-        var midH = Special - h0 - h3 - eh;
-        if (midH < 0) midH = 0;
-        var midY = DiffY + h0;
-        var scrollW = w2 > 0 ? w2 : width;
-        // Both tiles use graphic + 1's width. Bottom x is (w0 - w3) / 2 + that / 4.
-        if (!_top.IsDisposed) {
-            _top.X = 0;
-            _top.Y = DiffY;
-        }
-        if (!_right.IsDisposed) {
-            _right.X = (width - w1) / 2;
-            _right.Y = midY;
-            if (w1 > 0) _right.Width = w1;
-            _right.Height = midH;
-        }
-        if (!_middle.IsDisposed) {
-            _middle.X = (width - w1) / 2;
-            _middle.Y = midY;
-            if (w2 > 0) _middle.Width = w2;
-            _middle.Height = midH;
-        }
-        if (!_bottom.IsDisposed) {
-            var off = w0 - w3;
-            _bottom.X = off / 2 + off / 4;
-            _bottom.Y = DiffY + Special - h3 - eh;
-        }
-        if (!_expander.IsDisposed) {
-            _expander.X = (scrollW - ew) >> 1;
-            _expander.Y = DiffY + Special - eh - 2;
-        }
-        if (!_title.IsDisposed) {
-            _title.X = (w0 - tw) >> 1;
-            _title.Y = DiffY + ((h0 - th) >> 1);
-        }
-        if (!_flag.IsDisposed) {
-            var listW = scrollW - (fw >> 1) - 5;
-            _flag.X = TextX + listW - (fw >> 1) + 5;
-            _flag.Y = TextY + TextH - fh;
-            if (_flag.Y < TextY) _flag.Y = TextY;
-        }
+        var backH = _background != null && !_background.IsDisposed ? _background.Height : Height - DiffY;
+        if (backH <= 0) backH = Height - DiffY;
         for (var i = 0; i < _filters.Length; i++) {
             var box = _filters[i];
             if (box.IsDisposed) continue;
-            box.Y = Special - box.Height - DiffY + 10;
+            box.Y = backH - box.Height - DiffY + 10;
         }
+        if (_darkMode != null && !_darkMode.IsDisposed) {
+            var darkTextW = GumpArt.Sink?.MeasureText(DarkModeText, 6) ?? DarkModeText.Length * 6;
+            var darkBackW = _background != null && !_background.IsDisposed && _background.Width > 0 ? _background.Width : 0;
+            if (darkBackW <= 0) GumpMetrics.TrySize((ushort)(ScrollGraphic + 2), out darkBackW, out _);
+            _darkMode.X = darkBackW - darkTextW - 2;
+            _darkMode.Y = DiffY + 7;
+        }
+        PlaceRows();
         if (_minimized) HideForMin();
         else ShowChrome();
     }
 
+    void PlaceRows() {
+        // ClassicUO RenderedTextList.Update places the flag from the list width. Label rows stay 16 tall and are not clipped.
+        var textH = _textH;
+        if (textH < 0) textH = 0;
+        var backW = _background != null && !_background.IsDisposed ? _background.Width : 0;
+        if (_scrollBar != null && !_scrollBar.IsDisposed) {
+            var listW = backW - (_scrollBar.Width >> 1) - 5;
+            _scrollBar.X = TextX + listW - (_scrollBar.Width >> 1) + 5;
+            _scrollBar.Y = TextY;
+            _scrollBar.Height = textH;
+            var atEnd = _scrollBar.Value >= _scrollBar.MaxValue;
+            var content = _pass * RowH;
+            var max = content - textH;
+            if (max > 0) {
+                _scrollBar.MaxValue = max;
+                if (atEnd) _scrollBar.Value = _scrollBar.MaxValue;
+            }
+            else {
+                _scrollBar.MaxValue = 0;
+                _scrollBar.Value = 0;
+            }
+            _scrollBar.IsVisible = !_minimized && _scrollBar.MaxValue > _scrollBar.MinValue;
+        }
+        var scroll = _scrollBar != null && !_scrollBar.IsDisposed ? _scrollBar.Value : 0;
+        for (var i = 0; i < _pass && i < Rows; i++) {
+            var row = _rows[i];
+            var y = TextY + i * RowH - scroll;
+            row.Y = y;
+            row.IsVisible = !_minimized && y >= TextY && y + RowH <= TextY + textH;
+        }
+    }
+
     void ShowChrome() {
-        Show(_top);
-        Show(_right);
-        Show(_middle);
-        Show(_bottom);
-        Show(_title);
-        Show(_expander);
+        if (_background != null) Show(_background);
         Show(_minPic);
         Show(_minHit);
         for (var i = 0; i < _filters.Length; i++) Show(_filters[i]);
-        ShowFlag();
+        if (_darkMode != null) Show(_darkMode);
+        PlaceRows();
     }
 
     void HideForMin() {
@@ -223,11 +239,6 @@ public sealed class JournalGump : Gump {
 
     void Show(Control c) {
         if (!c.IsDisposed) c.IsVisible = true;
-    }
-
-    void ShowFlag() {
-        if (_flag.IsDisposed) return;
-        _flag.IsVisible = !_minimized && _more;
     }
 
     void OnFilter(object sender, EventArgs e) {
@@ -241,26 +252,13 @@ public sealed class JournalGump : Gump {
         Fill();
     }
 
-    bool Passes(UOSpeechState line) => CanBeDrawn(LineType(line));
-
-    byte LineType(UOSpeechState line) {
-        object parent = null;
-        if (World.Mobiles.TryGetValue(line.Serial, out var mobile)) parent = mobile;
-        else if (World.Items.TryGetValue(line.Serial, out var item)) parent = item;
-        return SpeechTextType(line.Kind == 1, (MessageType)line.Type, line.Serial, line.Name, parent);
+    void OnDarkMode(object sender, EventArgs e) {
+        if (sender is not Checkbox box) return;
+        UOSettings.Set("JournalDarkMode", box.IsChecked);
+        Hue = (ushort)(box.IsChecked ? DarkModeHue : 0);
     }
 
-    /// <summary>ClassicUO text type. SYSTEM is 1, OBJECT is 2, GUILD_ALLY is 3. The guild check is unicode talk only.</summary>
-    static byte SpeechTextType(bool guildCheck, MessageType type, uint serial, string name, object parent) {
-        if (guildCheck && (type == MessageType.Alliance || type == MessageType.Guild)) return 3;
-        if (type == MessageType.System || serial == 0xFFFFFFFF || serial == 0
-            || (string.Equals(name, "system", StringComparison.OrdinalIgnoreCase) && parent == null))
-            return 1;
-        if (parent != null) return 2;
-        return 1;
-    }
-
-    // CLIENT 0, SYSTEM 1, OBJECT 2, GUILD_ALLY 3. LineType never returns 0.
+    // CLIENT 0, SYSTEM 1, OBJECT 2, GUILD_ALLY 3. The stored JournalEntry.TextType is the filter.
     static bool CanBeDrawn(byte type) {
         if (type == 0 && !UOSettings.GetBool("ShowJournalClient", true)) return false;
         if (type == 1 && !UOSettings.GetBool("ShowJournalSystem", true)) return false;
@@ -269,7 +267,7 @@ public sealed class JournalGump : Gump {
         return true;
     }
 
-    bool Minimized {
+    public bool Minimized {
         get => _minimized;
         set {
             if (_minimized == value) return;
@@ -292,10 +290,13 @@ public sealed class JournalGump : Gump {
 
         public MinPic(JournalGump owner) : base(160, 0, OpenGraphic, 0) => _owner = owner;
 
-        public override bool OnMouseDoubleClick(int x, int y) {
-            if (!_owner.Minimized) return false;
-            _owner.Minimized = false;
-            return true;
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            // ClassicUO journal restore sets Result. A miss leaves the GumpPic default bubble.
+            if (button == 1 && _owner.Minimized) {
+                _owner.Minimized = false;
+                return true;
+            }
+            return base.OnMouseDoubleClick(x, y, button);
         }
     }
 

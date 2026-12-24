@@ -1,14 +1,16 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Netcode.UO;
+using System;
 using System.Collections.Generic;
+using System.Drawing;
 
 namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO CounterBarGump. The slot list lives on this gump. No profile and no settings file.
-/// Border is 0x0A8C and 0x0A8D at 4 pixels. The 0x0837 grip is drawn and does not resize.
-/// Cell size is the profile default 40. An empty bar is six cells wide and shows the drop help.
+/// ResizableGump draws the 0x0A8C and 0x0A8D border and the hittable 0x0837 grip.
+/// Cell size is CounterBarCellSize, clamped from 30 through 80. An empty bar is six cells wide and shows the drop help.
 /// Count walks layers 1 through 0x18 (ClassicUO OneHanded through Legs). A non-empty container,
 /// and the backpack, are CopyContents trees. AmountOf supplies each row. A worn non-container counts as 1.
 /// A click while Holding, whose container row is still public and whose graphic is not 0, records that graphic unless the bar is read-only, and DropHeld puts it back.
@@ -17,25 +19,27 @@ namespace GameX.EA.UO;
 /// A drop on a cell inserts, a drop on the bar appends, and a drop outside disposes that cell.
 /// There is no context-menu host and no profile file. Compare, hue, and read-only stay on that menu.
 /// Highlight on change is the profile default: an opaque hue for five seconds. Right-click closes.
+/// Amount text follows CompareTo, and abbreviated counts and the red low-amount frame read the saved counter keys.
 /// BGRA1555 has no partial alpha, so the 0.7 black fill is an opaque dark pixel.
 /// </summary>
-public sealed partial class CounterBarGump : Gump {
-    const int Cell = 40;
-    const int Edge = 4;
+public sealed partial class CounterBarGump : ResizableGump {
+    const int MIN_SIZE = 30;
+    const int MAX_SIZE = 80;
+    int Cell;
     const int Pad = 2;
     const int Columns = 6;
-    const ushort HBorder = 0x0A8C;
-    const ushort VBorder = 0x0A8D;
     const ushort HelpHue = 0x32;
     const int FillKey = 0x57200011;
     const int GrayKey = 0x57200012;
     const int YellowKey = 0x57200013;
+    const int RedKey = 0x57200014;
     const int ArtBase = 0x57300000;
 
     // r = g = b = 4, opaque. Stand-in for AlphaBlendControl(0.7).
     static readonly byte[] Dark = { 0x84, 0x90 };
     static readonly byte[] GrayPx = { 0x10, 0xC2 };
     static readonly byte[] YellowPx = { 0xE0, 0xFF };
+    static readonly byte[] RedPx = { 0x00, 0xFC };
 
     static readonly List<UOEquipState> Equip = new List<UOEquipState>();
     static readonly List<UOContainedState> Rows = new List<UOContainedState>();
@@ -50,27 +54,55 @@ public sealed partial class CounterBarGump : Gump {
     readonly List<Slot> _slots = new List<Slot>();
     readonly Label _help1;
     readonly Label _help2;
-    readonly Button _grip;
+    CounterMenu _barMenu;
 
-    public CounterBarGump(World world) : base(world, 0, 0) {
+    public CounterBarGump(World world) : base(world, 50, 50, 0, 0, 0, 0) {
         CanMove = true;
-        CanCloseWithRightClick = true;
+        CanCloseWithRightClick = false;
         AcceptMouseInput = true;
+        AcceptKeyboardInput = false;
         WantUpdateSize = false;
         X = 200;
         Y = 200;
-        Width = Columns * Cell + Edge * 2;
-        Height = Cell + Edge * 2;
-        _help1 = new Label("Drop an item here to", true, HelpHue, 1) { X = Edge * 2, Y = Edge * 2 };
-        _help2 = new Label("start your first counter", true, HelpHue, 1) { X = Edge * 2, Y = Edge * 2 + 16 };
+        ResizeCompleted += CounterBarGump_ResizeCompleted;
+        _help1 = new Label("Drop an item here to", true, HelpHue, 1) { X = Pad * 4, Y = Pad * 4 };
+        _help2 = new Label("start your first counter", true, HelpHue, 1) { X = Pad * 4, Y = Pad * 4 + 16 };
         Add(_help1);
         Add(_help2);
-        var grip = new Button(0, 0x0837, 0x0838, 0x0838) { AcceptMouseInput = false, CanMove = false };
-        if (grip.IsDisposed) _grip = null;
-        else {
-            _grip = grip;
-            Add(_grip);
+        SetCellSize(UOSettings.GetInt("CounterBarCellSize", 40));
+        ResizeWindow(new Point(Width, Height));
+        SnapToGrid();
+        OnResize();
+        IsEnabled = IsVisible = UOSettings.GetBool("CounterBarEnabled", false);
+    }
+
+    void CounterBarGump_ResizeCompleted(object sender, ResizeCompletedEventArgs e) => SnapToGrid();
+
+    void SnapToGrid() {
+        if (Cell < 1) return;
+        var desiredWidth = Width;
+        var desiredHeight = Height;
+        if (_help1 != null && _help1.IsVisible)
+            desiredWidth = Math.Max(desiredWidth, Columns * Cell + Pad + Pad);
+        var tooWide = (desiredWidth - BoderSize * 2) % Cell;
+        var tooHigh = (desiredHeight - BoderSize * 2) % Cell;
+        if (tooWide > 0 || tooHigh > 0) {
+            var size = ResizeWindow(new Point(desiredWidth - tooWide, desiredHeight - tooHigh));
+            Width = size.X;
+            Height = size.Y;
         }
+    }
+
+    /// <summary>ClassicUO SetCellSize. Clamps 30 through 80, sets MinW and MinH, then snaps and lays out the cells.</summary>
+    public void SetCellSize(int size) {
+        if (size == Cell) return;
+        if (size < MIN_SIZE) size = MIN_SIZE;
+        else if (size > MAX_SIZE) size = MAX_SIZE;
+        Cell = size;
+        MinH = size + BoderSize * 2;
+        MinW = size + BoderSize * 2;
+        SnapToGrid();
+        SetupLayout();
     }
 
     /// <summary>One gump. A second call disposes it and does not add another. World may be null.</summary>
@@ -86,19 +118,20 @@ public sealed partial class CounterBarGump : Gump {
     public override void Update() {
         Layout();
         base.Update();
+        for (var i = 0; i < Children.Count; i++) {
+            if (Children[i] is not CounterItem item || item.IsDisposed) continue;
+            var text = item.Graphic == 0 ? "" : CalculateDisplayAmountText(Total(item.Graphic, item.Hue), item.CompareTo);
+            SetAmountLabel(item, text);
+        }
     }
 
     public override bool Draw(int x, int y) {
         if (IsDisposed || !IsVisible) return false;
         var sink = GumpArt.Sink;
-        var innerW = Width - Edge * 2;
-        var innerH = Height - Edge * 2;
+        var innerW = Width - BoderSize * 2;
+        var innerH = Height - BoderSize * 2;
         if (sink != null && innerW > 0 && innerH > 0)
-            sink.DrawRaw(FillKey, x + Edge, y + Edge, innerW, innerH, Dark, 1, 1);
-        GumpArtDraw.Pic(HBorder, x, y, Width, Edge, true);
-        GumpArtDraw.Pic(HBorder, x, y + Height - Edge, Width, Edge, true);
-        GumpArtDraw.Pic(VBorder, x, y, Edge, Height, true);
-        GumpArtDraw.Pic(VBorder, x + Width - Edge, y, Edge, Height, true);
+            sink.DrawRaw(FillKey, x + BoderSize, y + BoderSize, innerW, innerH, Dark, 1, 1);
         if (sink != null) {
             for (var i = 0; i < _slots.Count; i++) {
                 var s = _slots[i];
@@ -106,18 +139,46 @@ public sealed partial class CounterBarGump : Gump {
                 var sx = x + s.X;
                 var sy = y + s.Y;
                 var hot = UIManager.MouseOverControl == s;
-                Frame(sink, hot ? YellowKey : GrayKey, hot ? YellowPx : GrayPx, sx, sy, s.Width, s.Height);
+                var low = !hot && LowAmount(s.Graphic, s.Graphic == 0 ? 0 : Total(s.Graphic, s.Hue), s.CompareTo);
+                Frame(sink, hot ? YellowKey : low ? RedKey : GrayKey, hot ? YellowPx : low ? RedPx : GrayPx, sx, sy, s.Width, s.Height);
                 if (s.Graphic != 0 && ArtOf(s.Graphic, s.Hue ?? 0, out var key, out var px, out var w, out var h))
                     Blit(sink, key, px, w, h, sx, sy, s.Width, s.Height);
             }
         }
-        return base.Draw(x, y);
+        var drew = base.Draw(x, y);
+        if (sink != null) {
+            for (var i = 0; i < Children.Count; i++) {
+                if (Children[i] is not CounterItem item || item.IsDisposed || !item.IsVisible) continue;
+                var hot = UIManager.MouseOverControl == item;
+                if (hot || !LowAmount(item.Graphic, item.Graphic == 0 ? 0 : Total(item.Graphic, item.Hue), item.CompareTo)) continue;
+                Frame(sink, RedKey, RedPx, x + item.X, y + item.Y, item.Width, item.Height);
+            }
+        }
+        return drew;
     }
 
     public override void OnMouseClick(int x, int y) {
         if (!UOLoginNet.Holding || !TryHeld(out var graphic, out var hue, out var px, out var py, out var container) || graphic == 0) return;
         if (!ReadOnly) AddSlot(graphic, hue);
         UOLoginNet.DropHeld(px, py, 0, container);
+    }
+
+    public override bool OnMouseDoubleClick(int x, int y, int button) {
+        if (button == 1) {
+            ToggleReadOnly();
+            return true;
+        }
+        return false;
+    }
+
+    public override void OnMouseUp(int x, int y, int button) {
+        // ClassicUO right-up with no modifier shows the bar menu. A cell already opened its own menu.
+        if (button != 3 || GameController.Alt || GameController.Shift || GameController.Ctrl) return;
+        if (UIManager.MouseOverControl is CounterItem) return;
+        if (_barMenu != null && !_barMenu.IsDisposed) _barMenu.Dispose();
+        _barMenu = new CounterMenu(World);
+        ConfigureContextMenu(_barMenu);
+        _barMenu.Open(UIManager.MouseX, UIManager.MouseY);
     }
 
     /// <summary>ClassicUO UseSlot. The index is 1-based. A hit calls the same Use a click calls.</summary>
@@ -147,20 +208,22 @@ public sealed partial class CounterBarGump : Gump {
         Layout();
     }
 
+    public override void OnResize() {
+        base.OnResize();
+        if (_help1 != null) SetupLayout();
+    }
+
     void Layout() {
+        if (_help1 == null || Cell < 1) return;
         var count = _slots.Count;
         for (var i = 0; i < Children.Count; i++)
             if (Children[i] is CounterItem item && !item.IsDisposed) count++;
-        var inner = Width - Edge * 2;
-        var cols = inner / Cell;
-        if (cols < 1) cols = 1;
-        var rows = count == 0 ? 1 : (count + cols - 1) / cols;
-        Height = rows * Cell + Edge * 2;
+        var inner = Width - BoderSize * 2;
         var x = 0;
         var y = 0;
         void Place(Control s) {
-            s.X = Edge + x + Pad;
-            s.Y = Edge + y + Pad;
+            s.X = BoderSize + x + Pad;
+            s.Y = BoderSize + y + Pad;
             s.Width = Cell - Pad * 2;
             s.Height = Cell - Pad * 2;
             x += Cell;
@@ -173,13 +236,50 @@ public sealed partial class CounterBarGump : Gump {
         for (var i = 0; i < Children.Count; i++)
             if (Children[i] is CounterItem item && !item.IsDisposed) Place(item);
         var empty = count == 0;
+        var helpShown = _help1.IsVisible;
         _help1.IsVisible = empty;
         _help2.IsVisible = empty;
-        if (_grip != null && !_grip.IsDisposed) {
-            _grip.X = Width - _grip.Width + 2;
-            _grip.Y = Height - _grip.Height + 2;
-            Children.Remove(_grip);
-            Children.Add(_grip);
+        if (empty && !helpShown) SnapToGrid();
+    }
+
+    static string CalculateDisplayAmountText(int amount, int compareTo) {
+        var displayAmount = amount - compareTo;
+        var prefix = CalculateAmountPrefix(displayAmount, compareTo);
+        if (string.IsNullOrEmpty(prefix) && displayAmount == 1) return "";
+        var displayText = prefix + displayAmount.ToString();
+        if (UOSettings.GetBool("CounterBarDisplayAbbreviatedAmount", false)
+            && Math.Abs(displayAmount) >= UOSettings.GetInt("CounterBarAbbreviatedAmount", 1000))
+            displayText = prefix + IntToAbbreviatedString(displayAmount);
+        return displayText;
+    }
+
+    static string CalculateAmountPrefix(int displayAmount, int compareTo) {
+        if (compareTo == 0) return "";
+        if (displayAmount == 0) return "\u00B1";
+        if (displayAmount > 0) return "+";
+        return "";
+    }
+
+    /// <summary>ClassicUO StringHelper.IntToAbbreviatedString. GameX has no equivalent.</summary>
+    static string IntToAbbreviatedString(int num) {
+        if (num > 999999 || num < -999999) return string.Format("{0}M+", num / 1000000);
+        if (num > 999 || num < -999) return string.Format("{0}K+", num / 1000);
+        return num.ToString();
+    }
+
+    static bool LowAmount(ushort graphic, int amount, int compareTo) =>
+        graphic != 0
+        && UOSettings.GetBool("CounterBarHighlightOnAmount", false)
+        && amount - compareTo < UOSettings.GetInt("CounterBarHighlightAmount", 5);
+
+    static void SetAmountLabel(Control root, string text) {
+        for (var i = 0; i < root.Children.Count; i++) {
+            var c = root.Children[i];
+            if (c is Label label) {
+                if (label.Text != text) label.Text = text;
+                return;
+            }
+            SetAmountLabel(c, text);
         }
     }
 
@@ -249,18 +349,28 @@ public sealed partial class CounterBarGump : Gump {
         container = 0;
         var serial = UOLoginNet.HeldSerial;
         if (serial == 0) return false;
-        Ensure();
-        for (var i = 0; i < Bag.Count; i++) {
-            var it = Bag[i];
-            if (it.Serial != serial || it.Container == 0) continue;
-            graphic = it.Graphic;
-            hue = it.Hue;
-            x = it.X;
-            y = it.Y;
-            container = it.Container;
+        if (UOLoginNet.TryContained(serial, out var row)) {
+            graphic = row.Graphic;
+            hue = row.Hue;
+            x = row.X;
+            y = row.Y;
+            container = row.Container;
             return true;
         }
-        return false;
+        UOLoginNet.CopyEquip(UOLoginNet.PlayerSerial, Equip);
+        for (var i = 0; i < Equip.Count; i++) {
+            var e = Equip[i];
+            if (e.Serial != serial) continue;
+            graphic = e.Graphic;
+            hue = e.Hue;
+            return true;
+        }
+        if (!UOLoginNet.TryGroundItem(serial, out var item)) return false;
+        graphic = item.Graphic;
+        hue = item.Hue;
+        x = item.X;
+        y = item.Y;
+        return true;
     }
 
     /// <summary>Layers 1..0x18. Backpack is 0x15. Shop and mount layers are above Legs and stay out.</summary>
@@ -277,6 +387,8 @@ public sealed partial class CounterBarGump : Gump {
         for (var i = 0; i < equip.Length; i++) {
             var e = equip[i];
             if (e.Layer < 1 || e.Layer > 0x18) continue;
+            // ClassicUO GetTotalAmountOfItem walks Player.Items. PickUp removes the held item from that list.
+            if (e.Serial == UOLoginNet.HeldSerial) continue;
             if (e.Serial == pack) sawPack = true;
             UOLoginNet.CopyContents(e.Serial, Rows);
             if (Rows.Count == 0 && e.Layer != 0x15) {
@@ -290,7 +402,8 @@ public sealed partial class CounterBarGump : Gump {
             }
             Collect(e.Serial);
         }
-        if (!sawPack) Collect(pack);
+        // A held backpack is off Player.Items, so its contents leave the count with it.
+        if (!sawPack && pack != UOLoginNet.HeldSerial) Collect(pack);
     }
 
     static void Collect(uint root) {
@@ -305,6 +418,7 @@ public sealed partial class CounterBarGump : Gump {
             var batch = Rows.ToArray();
             for (var i = 0; i < batch.Length; i++) {
                 var it = batch[i];
+                if (it.Serial == UOLoginNet.HeldSerial) continue;
                 Bag.Add(new SeenItem {
                     Serial = it.Serial,
                     Graphic = it.Graphic,
@@ -330,7 +444,9 @@ public sealed partial class CounterBarGump : Gump {
         if (src == null || w <= 0 || h <= 0 || src.Length < w * h * 2) return false;
         var index = hue & 0x3FFF;
         var onlyGray = (hue & 0x8000) != 0;
-        if (index != 0 && assets.TryHueRamp(index, out var ramp)) {
+        var rampIndex = index;
+        if (rampIndex != 0) rampIndex--;
+        if (rampIndex != 0 && assets.TryHueRamp(rampIndex, out var ramp)) {
             var id = (long)graphic | ((long)index << 16) | (onlyGray ? 1L << 32 : 0);
             if (!Hued.TryGetValue(id, out pixels)) Hued[id] = pixels = Tint(src, w, h, ramp, onlyGray);
             key = ArtKey(id);
@@ -395,13 +511,11 @@ public sealed partial class CounterBarGump : Gump {
 
         public ushort Graphic { get; private set; }
         public ushort? Hue { get; private set; }
+        public int CompareTo { get; private set; }
 
         public override void Update() {
             var text = "";
-            if (Graphic != 0) {
-                var n = Total(Graphic, Hue);
-                if (n != 1) text = n.ToString();
-            }
+            if (Graphic != 0) text = CalculateDisplayAmountText(Total(Graphic, Hue), CompareTo);
             if (_count.Text != text) _count.Text = text;
             _count.X = 2;
             _count.Y = Height > 15 ? Height - 15 : 0;
@@ -417,8 +531,8 @@ public sealed partial class CounterBarGump : Gump {
             UOLoginNet.DropHeld(px, py, 0, container);
         }
 
-        public override bool OnMouseDoubleClick(int x, int y) {
-            if (Graphic != 0) {
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            if (button == 1 && !UOSettings.GetBool("CastSpellsByOneClick", false) && Graphic != 0) {
                 var serial = FindSerial(Graphic, Hue ?? 0xFFFF);
                 if (serial != 0) UOLoginNet.Use(serial);
             }

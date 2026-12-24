@@ -34,7 +34,7 @@ pub struct Binary_Ped {
 impl Binary_Ped {
     pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
         Box::pin(async move {
-            let mut data = Vec::new();
+            let mut data: Vec<u8> = Vec::new();
             r.read_to_end(&mut data)?;
             Ok(Tag::Info(Arc::new(Self::read(&data)?)))
         })
@@ -42,7 +42,7 @@ impl Binary_Ped {
 
     pub fn read(data: &[u8]) -> io::Result<Self> {
         let text: String = data.iter().map(|b| *b as char).collect();
-        let mut peds = Vec::new();
+        let mut peds: Vec<Ped> = Vec::new();
         for raw in text.split('\n') {
             let line = raw.strip_suffix('\r').unwrap_or(raw);
             if line.is_empty() || line.starts_with('#') { continue; }
@@ -103,7 +103,7 @@ pub struct Binary_PedGrp {
 impl Binary_PedGrp {
     pub fn factory<'a>(r: &'a mut Stream, _f: Arc<FileSource>, _s: &'a dyn Archive) -> Task<'a, Tag> {
         Box::pin(async move {
-            let mut data = Vec::new();
+            let mut data: Vec<u8> = Vec::new();
             r.read_to_end(&mut data)?;
             Ok(Tag::Info(Arc::new(Self::read(&data)?)))
         })

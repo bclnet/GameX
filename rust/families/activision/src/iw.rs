@@ -3,10 +3,9 @@
 // PORT-STATUS: partial
 //
 // PARTIAL PORT: `IWArchive` constructs `Binary_IW`. `assetFactory` has one
-// line per fastfile extension. Those factories are stubs. `Binary_Iwi`'s
-// real decoder stays in C#. `ITransformAsset` is not ported.
-// `register` is not called from the Explorer, so opening IW there still
-// fails with "unknown ArchiveType".
+// line per fastfile extension. Those factories are stubs. `Binary_Iwi`
+// reads the IWi header in `formats/binary.rs`. `ITransformAsset` is not ported.
+// The Explorer calls `register()`.
 
 use std::io;
 use std::sync::Arc;

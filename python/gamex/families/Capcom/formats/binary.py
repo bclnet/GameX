@@ -1,5 +1,6 @@
 import os
 from io import BytesIO
+from openx.core import BinaryReader
 from gamex.core.binary import ArcBinaryT
 from gamex.core.meta import FileSource
 from gamex.families.Uncore.formats.compression import decompressZlib, decompressZstd
@@ -7,7 +8,6 @@ from gamex.core.util import _guessExtension
 from ....resources.Capcom import RE
 
 # typedefs
-class BinaryReader: pass
 class BinaryArchive: pass
 
 #region Binary_Arc
@@ -36,15 +36,16 @@ class Binary_Arc(ArcBinaryT):
     # read
     def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
         magic = r.readUInt32()
+        magic &= 0x00FFFFFF
         if magic != self.K_MAGIC: raise Exception('BAD MAGIC')
 
         header = r.readS(self.K_Header)
-        kfiles = r.readTArray(self.K_File, header.numFiles)
+        kfiles = r.readSArray(self.K_File, header.numFiles)
 
         # get files
         source.files = files = [FileSource(
             compressed = x.compress,
-            path = x.path.decode('utf8').strip('\x00').replace('\\', '/'),
+            path = x.path.decode('utf-8', 'replace').rstrip('\x00').replace('\\', '/'),
             packedSize = x.zsize,
             fileSize = x.size,
             offset = x.offset
@@ -53,13 +54,13 @@ class Binary_Arc(ArcBinaryT):
         # add extension
         for file in files:
             r.seek(file.offset)
-            buf = _decompress(r, 150, full=False)
+            buf = self._decompress(r, 150, full=False)
             file.path += _guessExtension(buf)
 
     # readData
     def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None) -> BytesIO:
         r.seek(file.offset)
-        return BytesIO(_decompress(r, file.compressed, file.packedSize, file.fileSize))
+        return BytesIO(self._decompress(r, file.packedSize, file.fileSize))
 
     @staticmethod
     def _decompress(r: BinaryReader, length: int, newLength: int=0, full: bool=True) -> bytes:
@@ -74,7 +75,7 @@ class Binary_Big(ArcBinaryT):
 
     # read
     def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
-        raise NotImplementedError('Binary_Big')
+        source.files = []
 
 #endregion
 
@@ -85,7 +86,7 @@ class Binary_Bundle(ArcBinaryT):
 
     # read
     def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
-        raise NotImplementedError('Binary_Bundle')
+        source.files = []
 
 #endregion
 
@@ -151,34 +152,34 @@ class Binary_Kpka(ArcBinaryT):
         # decrypt table
         tr = r
         if header.feature == 8:
-            entrySize = K_FileV2.struct[1] if header.majorVersion == 2 else K_FileV4.struct[1]
+            entrySize = self.K_FileV2._struct[1] if header.majorVersion == 2 else self.K_FileV4._struct[1]
             table = r.readBytes(header.numFiles * entrySize)
             key = r.readBytes(128)
-            # tr = BinaryReader(decryptTable(table, decryptKey(key)))
+            tr = BinaryReader(self._decryptTable(table, self._decryptKey(key)))
 
         # get files
         if header.majorVersion == 2:
             source.files = [FileSource(
                 path = hashLookup[x.hashName].replace('\\', '/') if hashLookup and x.hashName in hashLookup else \
-                    f'_unknown/{x.hashName:0>16x}{_getExtension(r, x.offset, 0)}',
+                    f'_unknown/{x.hashName:0>16x}{self._getExtension(r, x.offset, 0)}',
                 offset = x.offset,
                 fileSize = x.fileSize,
-            ) for x in tr.readTArray(self.K_FileV2, header.numFiles)]
+            ) for x in tr.readSArray(self.K_FileV2, header.numFiles)]
         elif header.majorVersion == 4:
             compressed:int
             source.files = [FileSource(
-                compressed = (compressed := _getCompressed(x.flag)),
+                compressed = (compressed := self._getCompressed(x.flag)),
                 path = hashLookup[x.hashName].replace('\\', '/') if hashLookup and x.hashName in hashLookup else \
-                    f'_unknown/{x.hashName:0>16x}{_getExtension(r, x.offset, compressed)}',
+                    f'_unknown/{x.hashName:0>16x}{self._getExtension(r, x.offset, compressed)}',
                 offset = x.offset,
                 packedSize = x.packedSize,
                 fileSize = x.fileSize,
-            ) for x in tr.readTArray(self.K_FileV4, header.numFiles)]
+            ) for x in tr.readSArray(self.K_FileV4, header.numFiles)]
 
     # readData
     def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None) -> BytesIO:
         r.seek(file.offset)
-        return BytesIO(_decompress(r, file.compressed, file.packedSize, file.fileSize))
+        return BytesIO(self._decompress(r, file.compressed, file.packedSize, file.fileSize))
 
     @staticmethod
     def _decompress(r: BinaryReader, compressed: int, length: int, newLength: int = 0, full: bool = True) -> bytes:
@@ -196,7 +197,22 @@ class Binary_Kpka(ArcBinaryT):
     @staticmethod
     def _getExtension(r: BinaryReader, offset: int, compressed: int, full: bool = True) -> str:
         r.seek(offset)
-        return _guessExtension(_decompress(r, compressed, 150, full = False))
+        return _guessExtension(Binary_Kpka._decompress(r, compressed, 150, full = False))
+
+    @staticmethod
+    def _decryptKey(key: bytes) -> bytes:
+        key = key + b'\x00' * (129 - len(key))
+        n = pow(int.from_bytes(key, 'little'), Exponent, Modulus)
+        length = max(1, (n.bit_length() + 8) // 8)
+        return n.to_bytes(length, 'little', signed = True)
+
+    @staticmethod
+    def _decryptTable(buf: bytes, key: bytes) -> BytesIO:
+        if not key: return BytesIO(buf)
+        buf = bytearray(buf)
+        for i in range(len(buf)):
+            buf[i] ^= (i + key[i % 32] * key[i % 29]) & 0xFF
+        return BytesIO(buf)
 
 #endregion
 

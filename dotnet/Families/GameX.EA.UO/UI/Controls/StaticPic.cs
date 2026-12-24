@@ -20,6 +20,7 @@ public class StaticPic : Control {
         Hue = hue;
         Graphic = graphic;
         CanMove = true;
+        AcceptMouseInput = true;
         WantUpdateSize = false;
     }
 
@@ -68,7 +69,7 @@ public class StaticPic : Control {
         return base.Draw(x, y);
     }
 
-    public bool Contains(int x, int y) {
+    public override bool Contains(int x, int y) {
         var assets = UltimaOnline.Current?.Assets;
         if (assets == null || !assets.TryArtPixels(ArtFile(Graphic), out var px, out var w, out var h) || px == null) return false;
         if ((uint)x >= (uint)w || (uint)y >= (uint)h) return false;
@@ -91,7 +92,9 @@ public class StaticPic : Control {
         if (w <= 0 || h <= 0 || src.Length < count * 2) return src;
         var uo = UltimaOnline.Current;
         ushort[] ramp = null;
-        var useRamp = uo != null && uo.TryHueRamp(hue & 0x3FFF, out ramp) && ramp != null && ramp.Length >= 32;
+        var index = hue & 0x3FFF;
+        if (index != 0) index--;
+        var useRamp = index != 0 && uo != null && uo.TryHueRamp(index, out ramp) && ramp != null && ramp.Length >= 32;
         var scale = hue & 31;
         var dest = new byte[count * 2];
         for (var i = 0; i < count; i++) {

@@ -27,6 +27,8 @@ public static class MapPatches {
 
     static readonly Dictionary<int, byte[]>[] _land = new Dictionary<int, byte[]>[MapsCount];
     static readonly Dictionary<int, byte[]>[] _statics = new Dictionary<int, byte[]>[MapsCount];
+    static readonly byte[][] _pathStaidx = new byte[MapsCount][];
+    static readonly byte[][] _pathStatics = new byte[MapsCount][];
     static readonly object _gate = new();
 
     static MapPatches() {
@@ -165,6 +167,66 @@ public static class MapPatches {
             }
             return true;
         }
+    }
+
+    /// <summary>
+    /// Appends the statics ClassicUO Chunk.Load would add on this tile.
+    /// Skips graphic 0 and 0xFFFF. Keeps 0x0C45 through 0x0DAF.
+    /// A patched block uses the patch. An unpatched block reads staidx and statics.
+    /// False only when the tile cannot be read. dest is not cleared.
+    /// </summary>
+    public static bool CopyPathStatics(int wx, int wy, List<(ushort graphic, sbyte z)> dest) {
+        if (wx < 0 || wy < 0) return false;
+        var map = UOLoginNet.MapIndex;
+        if ((uint)map >= MapsCount) return false;
+        var cx = wx >> 3;
+        var cy = wy >> 3;
+        if (cx >= BlockWidth[map] || cy >= BlockHeight[map]) return false;
+        var block = cx * BlockHeight[map] + cy;
+        byte[] recs;
+        lock (_gate) {
+            if (_statics[map].TryGetValue(block, out recs)) {
+                AppendPathStatics(recs, wx, wy, dest);
+                return true;
+            }
+            recs = ReadPathBlock(map, cx, cy);
+        }
+        if (recs == null) return false;
+        AppendPathStatics(recs, wx, wy, dest);
+        return true;
+    }
+
+    static void AppendPathStatics(byte[] recs, int wx, int wy, List<(ushort graphic, sbyte z)> dest) {
+        if (dest == null || recs == null) return;
+        var lx = wx & 7;
+        var ly = wy & 7;
+        for (var i = 0; i + StaticSize <= recs.Length; i += StaticSize) {
+            if (recs[i + 2] != lx || recs[i + 3] != ly) continue;
+            var graphic = (ushort)(recs[i] | (recs[i + 1] << 8));
+            if (graphic == 0 || graphic == 0xFFFF) continue;
+            dest.Add((graphic, (sbyte)recs[i + 4]));
+        }
+    }
+
+    // staidx{map}.mul: 12-byte records, Position at 0, Size at 4. statics{map}.mul: 7-byte StaticsBlock.
+    static byte[] ReadPathBlock(int map, int cx, int cy) {
+        if (_pathStaidx[map] == null) _pathStaidx[map] = ReadMul($"staidx{map}.mul");
+        if (_pathStatics[map] == null) _pathStatics[map] = ReadMul($"statics{map}.mul");
+        var idx = _pathStaidx[map];
+        var stat = _pathStatics[map];
+        if (idx == null || stat == null) return null;
+        var at = (cx * BlockHeight[map] + cy) * StaidxSize;
+        if (at < 0 || at + 8 > idx.Length) return null;
+        var position = U32(idx, at);
+        var size = U32(idx, at + 4);
+        if (size == 0 || position == 0xFFFFFFFF) return [];
+        var count = (int)Math.Min(1024u, size / 7u);
+        var bytes = count * StaticSize;
+        var start = (long)position;
+        if (bytes <= 0 || start < 0 || start + bytes > stat.Length) return null;
+        var recs = new byte[bytes];
+        Buffer.BlockCopy(stat, (int)start, recs, 0, bytes);
+        return recs;
     }
 
     static byte[] StaticBytes(byte[] dif, uint position, uint size) {

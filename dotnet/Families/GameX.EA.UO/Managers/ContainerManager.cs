@@ -43,8 +43,14 @@ public sealed class ContainerManager {
     }
 
     public void CalculateContainerPosition(uint serial, ushort g) {
+        // ClassicUO returns the cached point first and does not fall through to the override.
+        if (UIManager.GetGumpCachePosition(serial, out var cachedX, out var cachedY)) {
+            X = cachedX;
+            Y = cachedY;
+            return;
+        }
         if (!GumpMetrics.TrySize(g, out var gw, out var gh) || gw <= 0 || gh <= 0) return;
-        var scale = 1f;
+        var scale = UIManager.ContainerScale;
         var width = (int)(gw * scale);
         var height = (int)(gh * scale);
         ClientSize(out var boundsW, out var boundsH);
@@ -270,10 +276,11 @@ public sealed class ContainerManager {
         x = y = z = 0;
         parent = 0;
         if (_world.Items.TryGetValue(serial, out var obj) && obj is Item item) {
-            onGround = true;
+            onGround = item.OnGround;
             x = item.X;
             y = item.Y;
             z = item.Z;
+            if (!item.OnGround) parent = item.Container;
             return true;
         }
         var player = UOLoginNet.PlayerSerial;

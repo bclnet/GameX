@@ -6,7 +6,7 @@ from gamex import Archive, BinaryArchive, ITransformAsset, ArcBinary, Family, Fa
 from gamex.families.Embracer.formats.binary_beamdog import Binary_Asar, Binary_Dat, Binary_Mod, Binary_Tar
 _infinity = importlib.import_module("gamex.families.Embracer.formats.beamdog+infinity.binary")
 Binary_Bam, Binary_Mos, Binary_Pvrz = _infinity.Binary_Bam, _infinity.Binary_Mos, _infinity.Binary_Pvrz
-from gamex.families.Uncore.formats.binary import Binary_Iso, Binary_Txt, Binary_Zip
+from gamex.families.Uncore.formats.binary import Binary_Iso, Binary_Pal, Binary_Txt, Binary_Zip
 _aurora = importlib.import_module("gamex.families.EA.formats.bioware+aurora.binary")
 Binary_Aurora = _aurora.Binary_Aurora
 Binary_Key = importlib.import_module("gamex.families.EA.formats.bioware+infinity.binary").Binary_Key
@@ -22,6 +22,13 @@ from gamex.families.Crytek.formats.binary import Binary_Cry3
 from gamex.families.GameX_Crytek import CrytekArchive
 _foura = importlib.import_module("gamex.families.Embracer.formats.x4a+4a.binary")
 Binary_Vfx = _foura.Binary_Vfx
+_descent = importlib.import_module("gamex.families.Embracer.formats.volition+descent.binary")
+Binary_Descent = _descent.Binary_Descent
+Binary_Mvl = _descent.Binary_Mvl
+_ctg = importlib.import_module("gamex.families.Embracer.formats.volition+ctg.binary")
+Binary_Ctg = _ctg.Binary_Ctg
+_geomod = importlib.import_module("gamex.families.Embracer.formats.volition+geomod.binary")
+Binary_GeoMod = _geomod.Binary_GeoMod
 
 # BeamdogArchive
 class BeamdogArchive(BinaryArchive, ITransformAsset):
@@ -141,13 +148,25 @@ class VolitionArchive(BinaryArchive):
 
     #region Factories
 
+    ArcBinarys = {}
+
     @staticmethod
-    def getArcBinary(game: FamilyGame, extension: str) -> object:
-        pass
+    def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
+        cached = VolitionArchive.ArcBinarys.get(game.id)
+        if cached is not None: return cached
+        match game.engine[0]:
+            case 'Descent': cached = Binary_Descent()
+            case 'CTG': cached = Binary_Ctg()
+            case 'Geo-Mod' | 'Geo-Mod2': cached = Binary_GeoMod()
+            case _: raise ValueError(game.engine[0])
+        VolitionArchive.ArcBinarys[game.id] = cached
+        return cached
 
     @staticmethod
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
+            case '.256': return 0, Binary_Pal.factory_3
+            case '.mvl': return 0, Binary_Mvl.factory
             case _: return UncoreArchive.assetFactory(source, game, None)
 
     #endregion

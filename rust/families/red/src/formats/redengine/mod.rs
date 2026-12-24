@@ -1,1 +1,2 @@
 // RedEngine
+pub mod binary;

@@ -10,7 +10,7 @@ namespace GameX.EA.UO;
 /// <summary>
 /// ClassicUO OptionsGump. The left column is the twelve pages plus Ignore List.
 /// Cancel, Apply, Default, and OK sit on the bottom. Apply copies the controls
-/// into the fields below and writes them to UOSettings. Info bars and macros keep their own stores.
+/// into the fields below and writes them to UOSettings. Info bars keep their own store. Apply saves World.Macros.
 /// ShowPublicHouseContent is sent when that checkbox changes. The host window, camera zoom, and world light are not changed.
 /// ClassicUO draws these rows with font 0xFF (its unicode sentinel). DrawText here is fonts.mul, so the rows use font 1.
 /// </summary>
@@ -237,8 +237,6 @@ public sealed class OptionsGump : Gump {
 
     readonly List<OptionsTextButton> _pageButtons = new List<OptionsTextButton>();
     readonly List<InfoBarRow> _infoRows = new List<InfoBarRow>();
-    int _selectedMacro = -1;
-
     Checkbox _autoOpenDoors, _autoOpenCorpse, _skipEmptyCorpse, _disableTabBtn, _disableCtrlQWBtn;
     Checkbox _disableDefaultHotkeys, _disableArrowBtn, _disableAutoMove, _overrideContainerLocation, _smoothDoors;
     Checkbox _showTargetRangeIndicator, _customBars, _customBarsBBG, _saveHealthbars;
@@ -271,7 +269,7 @@ public sealed class OptionsGump : Gump {
     Checkbox _spellFormatCheckbox, _enableFastSpellsAssign, _newTargetSystem, _showDPS;
     Combobox _overrideAllFontsIsUnicode, _overrideContainerLocationSetting;
     Checkbox _overrideAllFonts, _restoreZoom, _zoomCheckbox, _scaleSpeechDelay, _saveJournalCheckBox;
-    OptionsInput _highlightAmount, _abbreviatedAmount, _rows, _columns, _autoOpenCorpseRange, _spellFormatBox, _macroName;
+    OptionsInput _highlightAmount, _abbreviatedAmount, _rows, _columns, _autoOpenCorpseRange, _spellFormatBox;
     Checkbox _showHouseContent, _showInfoBar, _ignoreAllianceMessages, _ignoreGuildMessages;
     Checkbox _useAlternateJournal, _partyMessagesOverhead;
     HSliderBar _sliderFPS, _circleOfTranspRadius, _sliderSpeechDelay, _sliderScreenZoom, _sliderZoom;
@@ -286,6 +284,8 @@ public sealed class OptionsGump : Gump {
     Checkbox _useTooltip, _useStandardSkillsGump, _showMobileNameIncoming, _showCorpseNameIncoming;
     Checkbox _showStatsMessage, _showSkillsMessage;
     ScrollArea _macroList;
+    DataBox _macroBox;
+    MacroControl _macroControl;
     OptionsStack _infoStack;
 
     public OptionsGump(World world, int page = 1) : base(world, 0, 0) {
@@ -323,12 +323,9 @@ public sealed class OptionsGump : Gump {
             X = 503, Y = 465, ButtonAction = ButtonAction.Activate,
         });
 
-        var macros = new MacroManager(World);
-        macros.Load();
-        var loaded = macros.GetAllMacros();
+        var loaded = World.Macros.GetAllMacros();
         for (var i = 0; i < loaded.Count; i++)
             if (!string.IsNullOrEmpty(loaded[i].Name)) MacroNames.Add(loaded[i].Name);
-        if (MacroNames.Count > 0) _selectedMacro = 0;
 
         BuildGeneral();
         BuildSounds();
@@ -403,6 +400,9 @@ public sealed class OptionsGump : Gump {
                 break;
             case Buttons.DeleteMacro:
                 AskDeleteMacro();
+                break;
+            default:
+                if (buttonID > (int)Buttons.DeleteMacro) SelectMacro();
                 break;
         }
     }
@@ -606,23 +606,21 @@ public sealed class OptionsGump : Gump {
     }
 
     void BuildMacros() {
-        var add = new OptionsTextButton(190, 20, 130, 20, "New macro", (int)Buttons.NewMacro, false);
+        // ClassicUO NiceButton.MouseUp is not an event here. ButtonParameter reaches OnButtonClick.
+        var add = new NiceButton(190, 20, 130, 20, ButtonAction.Activate, "New macro", font: FontIndex) {
+            IsSelectable = false, ButtonParameter = (int)Buttons.NewMacro,
+        };
         Add(add, 4);
-        var del = new OptionsTextButton(190, 52, 130, 20, "Delete macro", (int)Buttons.DeleteMacro, false);
+        var del = new NiceButton(190, 52, 130, 20, ButtonAction.Activate, "Delete macro", font: FontIndex) {
+            IsSelectable = false, ButtonParameter = (int)Buttons.DeleteMacro,
+        };
         Add(del, 4);
         _macroList = new ScrollArea(190, 81, 150, 360, true) { WantUpdateSize = false };
         if (_macroList.Width < 1) _macroList.Width = 150;
         if (_macroList.Height < 1) _macroList.Height = 360;
         Add(_macroList, 4);
-        var name = Caption("Macro name:");
-        name.X = 360;
-        name.Y = 20;
-        Add(name, 4);
-        _macroName = Input(160, "", 32, false);
-        _macroName.X = 360;
-        _macroName.Y = 40;
-        Add(_macroName, 4);
-        // MacroControl is not in this gump. The list is the name of each macro.
+        _macroBox = new DataBox(5, 5, 1, 1) { WantUpdateSize = true };
+        _macroList.Add(_macroBox);
         FillMacros();
     }
 
@@ -675,6 +673,7 @@ public sealed class OptionsGump : Gump {
         Place(area, _sliderSpeechDelay = Slider(0, 1000, SpeechDelay, 180), 5 + _scaleSpeechDelay.Width + 5, y);
         y += Row(_scaleSpeechDelay) + 2;
         Place(area, _saveJournalCheckBox = Check("Save Journal to file in game folder", SaveJournalToFile), 5, y);
+        if (!SaveJournalToFile && World?.Journal != null) World.Journal.CloseWriter();
         y += Row(_saveJournalCheckBox) + 2;
         var x = 45;
         Place(area, _maxJournalFilesEnabled = Check("Keep at most this many journal files:", MaxJournalFiles >= 0), x, y);
@@ -815,6 +814,15 @@ public sealed class OptionsGump : Gump {
         y += 38;
         _infoStack = new OptionsStack { X = 5, Y = y, Width = 460 };
         area.Add(_infoStack);
+        // ClassicUO BuildInfoBar fills the builder from World.InfoBars.GetInfoBars(), including an empty list.
+        var stored = World?.InfoBars?.GetInfoBars();
+        if (stored != null) {
+            InfoBars.Clear();
+            for (var i = 0; i < stored.Count; i++) {
+                var item = stored[i];
+                InfoBars.Add(new InfoBarEntry(item.label, (int)item.var, item.hue));
+            }
+        }
         for (var i = 0; i < InfoBars.Count; i++) AddInfoRow(InfoBars[i]);
     }
 
@@ -923,6 +931,20 @@ public sealed class OptionsGump : Gump {
         CircleOfTransparencyRadius = Val(_circleOfTranspRadius, CircleOfTransparencyRadius);
         CircleOfTransparencyType = Index(_cotType, CircleOfTransparencyType);
         StandardSkillsGump = On(_useStandardSkillsGump, StandardSkillsGump);
+        if (StandardSkillsGump) {
+            var advanced = UIManager.GetGump<SkillGumpAdvanced>();
+            if (advanced != null) {
+                UIManager.Add(new StandardSkillsGump(World) { X = advanced.X, Y = advanced.Y });
+                advanced.Dispose();
+            }
+        }
+        else {
+            var standard = UIManager.GetGump<StandardSkillsGump>();
+            if (standard != null) {
+                UIManager.Add(new SkillGumpAdvanced(World) { X = standard.X, Y = standard.Y });
+                standard.Dispose();
+            }
+        }
         ShowNewMobileNameIncoming = On(_showMobileNameIncoming, ShowNewMobileNameIncoming);
         ShowNewCorpseNameIncoming = On(_showCorpseNameIncoming, ShowNewCorpseNameIncoming);
         GridLootType = Index(_gridLoot, GridLootType);
@@ -945,6 +967,14 @@ public sealed class OptionsGump : Gump {
         MusicVolume = Val(_musicVolume, MusicVolume);
         LoginMusicVolume = Val(_loginMusicVolume, LoginMusicVolume);
         LoginMusic = On(_loginMusic, LoginMusic);
+        UOSettings.Set(nameof(EnableSound), EnableSound);
+        UOSettings.Set(nameof(EnableMusic), EnableMusic);
+        UOSettings.Set(nameof(SoundVolume), SoundVolume);
+        UOSettings.Set(nameof(MusicVolume), MusicVolume);
+        GameController.UpdateCurrentMusicVolume();
+        GameController.UpdateCurrentSoundsVolume();
+        if (!EnableMusic) GameController.StopMusic();
+        if (!EnableSound) GameController.StopSounds();
 
         ScaleSpeechDelay = On(_scaleSpeechDelay, ScaleSpeechDelay);
         SpeechDelay = Val(_sliderSpeechDelay, SpeechDelay);
@@ -974,8 +1004,27 @@ public sealed class OptionsGump : Gump {
         if (ZoomIndex == 0) DefaultScale = 1f;
         EnableMousewheelScaleZoom = On(_zoomCheckbox, EnableMousewheelScaleZoom);
         RestoreScaleAfterUnpressCtrl = On(_restoreZoom, RestoreScaleAfterUnpressCtrl);
-        UseOldStatusGump = On(_useOldStatus, UseOldStatusGump);
-        StatusGumpBarMutuallyExclusive = On(_statusGumpBarMutuallyExclusive, StatusGumpBarMutuallyExclusive);
+        if (On(_useOldStatus, UseOldStatusGump) != UseOldStatusGump) {
+            var status = StatusGumpOld.FindOpen();
+            var statusX = status == null ? 0 : status.X;
+            var statusY = status == null ? 0 : status.Y;
+            UseOldStatusGump = On(_useOldStatus, UseOldStatusGump);
+            UOSettings.Set(nameof(UseOldStatusGump), UseOldStatusGump);
+            if (status != null) {
+                if (StatusGumpBarMutuallyExclusive) status.Dispose();
+                var created = StatusGumpOld.Create(World);
+                created.X = statusX;
+                created.Y = statusY;
+                UIManager.Add(created);
+            }
+        }
+        else UseOldStatusGump = On(_useOldStatus, UseOldStatusGump);
+        if (_statusGumpBarMutuallyExclusive != null && _statusGumpBarMutuallyExclusive.IsChecked != StatusGumpBarMutuallyExclusive) {
+            StatusGumpBarMutuallyExclusive = _statusGumpBarMutuallyExclusive.IsChecked;
+            if (StatusGumpBarMutuallyExclusive && StatusGumpOld.FindOpen() != null)
+                UIManager.GetGump<MobileHealthGump>(UOLoginNet.PlayerSerial)?.Dispose();
+        }
+        else StatusGumpBarMutuallyExclusive = On(_statusGumpBarMutuallyExclusive, StatusGumpBarMutuallyExclusive);
         if (_gameWindowWidth != null && int.TryParse(_gameWindowWidth.Text, out var gw)) GameWindowWidth = gw;
         if (_gameWindowHeight != null && int.TryParse(_gameWindowHeight.Text, out var gh)) GameWindowHeight = gh;
         if (_gameWindowPositionX != null && int.TryParse(_gameWindowPositionX.Text, out var gx)) GameWindowX = gx;
@@ -1030,10 +1079,7 @@ public sealed class OptionsGump : Gump {
         ShowJournalGuildAlly = On(_showJournalGuildAlly, ShowJournalGuildAlly);
 
         ForceUnicodeJournal = On(_forceUnicodeJournal, ForceUnicodeJournal);
-        if (_fontSelectorChat != null) {
-            var font = _fontSelectorChat.GetSelectedFont();
-            if (font != 0xFF) ChatFont = font;
-        }
+        if (_fontSelectorChat != null) ChatFont = _fontSelectorChat.GetSelectedFont();
         OverrideAllFonts = On(_overrideAllFonts, OverrideAllFonts);
         OverrideAllFontsIsUnicode = _overrideAllFontsIsUnicode != null && _overrideAllFontsIsUnicode.SelectedIndex == 1;
 
@@ -1075,13 +1121,21 @@ public sealed class OptionsGump : Gump {
         var counter = UIManager.GetGump<CounterBarGump>();
         if (countersWere != CounterBarEnabled) {
             if (counter == null) {
-                if (CounterBarEnabled) UIManager.Add(new CounterBarGump(World) { X = 200, Y = 200 });
+                if (CounterBarEnabled) {
+                    // ClassicUO writes the profile, then constructs with that cell size. The constructor here reads yaml, and SaveSettings runs last.
+                    UOSettings.Set(nameof(CounterBarEnabled), CounterBarEnabled);
+                    UOSettings.Set(nameof(CounterBarCellSize), CounterBarCellSize);
+                    var bar = new CounterBarGump(World) { X = 200, Y = 200 };
+                    bar.SetCellSize(CounterBarCellSize);
+                    UIManager.Add(bar);
+                }
             }
             else {
                 counter.IsEnabled = CounterBarEnabled;
                 counter.IsVisible = CounterBarEnabled;
             }
         }
+        else if (counter != null) counter.SetCellSize(CounterBarCellSize);
 
         if (_disableDefaultHotkeys != null && !_disableDefaultHotkeys.IsChecked) {
             if (_disableArrowBtn != null) _disableArrowBtn.IsChecked = false;
@@ -1122,36 +1176,56 @@ public sealed class OptionsGump : Gump {
         ShowInfoBar = On(_showInfoBar, ShowInfoBar);
         InfoBarHighlightType = Index(_infoBarHighlightType, InfoBarHighlightType);
         InfoBars.Clear();
+        World.InfoBars.Clear();
         for (var i = 0; i < _infoRows.Count; i++) {
             var row = _infoRows[i];
-            if (row != null && !row.IsDisposed)
+            if (row != null && !row.IsDisposed) {
                 InfoBars.Add(new InfoBarEntry(row.LabelText, row.Var, row.Hue));
+                World.InfoBars.AddItem(new InfoBarItem(row.LabelText, (InfoBarVars)row.Var, row.Hue));
+            }
         }
+        World.InfoBars.Save();
         var info = UIManager.GetGump<InfoBarGump>();
         if (ShowInfoBar) {
             if (info == null) UIManager.Add(new InfoBarGump(World) { X = 300, Y = 300 });
+            else info.ResetItems();
         }
         else info?.Dispose();
 
-        ContainersScale = Val(_containersScale, ContainersScale);
-        ScaleItemsInsideContainers = On(_containerScaleItems, ScaleItemsInsideContainers);
+        var containerScale = Val(_containersScale, ContainersScale);
+        var scaleItems = On(_containerScaleItems, ScaleItemsInsideContainers);
+        if (containerScale != ContainersScale || scaleItems != ScaleItemsInsideContainers) {
+            ContainersScale = containerScale;
+            ScaleItemsInsideContainers = scaleItems;
+            UIManager.ContainerScale = ContainersScale / 100f;
+            UOSettings.Set(nameof(ContainersScale), ContainersScale);
+            UOSettings.Set(nameof(ScaleItemsInsideContainers), ScaleItemsInsideContainers);
+            for (var n = UIManager.Gumps.First; n != null; n = n.Next) {
+                if (!n.Value.IsDisposed && n.Value is ContainerGump bag) bag.RequestUpdateContents();
+            }
+        }
         UseLargeContainerGumps = On(_useLargeContainers, UseLargeContainerGumps);
         DoubleClickToLootInsideContainers = On(_containerDoubleClickToLoot, DoubleClickToLootInsideContainers);
         RelativeDragAndDropItems = On(_relativeDragAndDropItems, RelativeDragAndDropItems);
         HighlightContainerWhenSelected = On(_highlightContainersWhenMouseIsOver, HighlightContainerWhenSelected);
         HueContainerGumps = On(_hueContainerGumps, HueContainerGumps);
-        BackpackStyle = Index(_backpackStyle, BackpackStyle);
+        if (BackpackStyle != Index(_backpackStyle, BackpackStyle)) {
+            BackpackStyle = Index(_backpackStyle, BackpackStyle);
+            // ClassicUO writes the profile, then refreshes the paperdoll. TryPackGump reads yaml, and SaveSettings runs last.
+            UOSettings.Set(nameof(BackpackStyle), BackpackStyle);
+            UIManager.GetGump<PaperdollGump>(UOLoginNet.PlayerSerial)?.RequestUpdateContents();
+            var backpack = UOLoginNet.PlayerBackpack;
+            if (backpack != 0) UOLoginNet.Send(OutgoingPackets.Send_DoubleClick(backpack));
+        }
 
         UseTooltip = On(_useTooltip, UseTooltip);
         TooltipTextHue = HueOf(_tooltipFontHue, TooltipTextHue);
         TooltipDelayBeforeDisplay = Val(_delayBeforeTooltip, TooltipDelayBeforeDisplay);
         TooltipBackgroundOpacity = Val(_tooltipOpacity, TooltipBackgroundOpacity);
         TooltipDisplayZoom = Val(_tooltipZoom, TooltipDisplayZoom);
-        if (_tooltipFontSelector != null) {
-            var font = _tooltipFontSelector.GetSelectedFont();
-            if (font != 0xFF) TooltipFont = font;
-        }
+        if (_tooltipFontSelector != null) TooltipFont = _tooltipFontSelector.GetSelectedFont();
         Fps = Val(_sliderFPS, Fps);
+        World.Macros.Save();
         SaveSettings();
     }
 
@@ -1748,45 +1822,90 @@ public sealed class OptionsGump : Gump {
     }
 
     void AddMacro() {
-        var name = _macroName == null ? "" : (_macroName.Text ?? "").Trim();
-        if (name.Length == 0) return;
-        for (var i = 0; i < MacroNames.Count; i++)
-            if (MacroNames[i] == name) return;
-        MacroNames.Add(name);
-        _selectedMacro = MacroNames.Count - 1;
-        _macroName.SetText("");
-        FillMacros();
+        // ClassicUO addButton.MouseUp. NiceButton click arrives as Buttons.NewMacro.
+        var dialog = new EntryDialog(World, 250, 150, "Macro name:", name => {
+            if (string.IsNullOrWhiteSpace(name)) return;
+            var manager = World.Macros;
+            if (manager.FindMacro(name) != null) return;
+            if (_macroBox == null) return;
+            var nb = new NiceButton(0, 0, 130, 25, ButtonAction.Activate, name, font: FontIndex) {
+                ButtonParameter = (int)Buttons.DeleteMacro + 1 + (_macroList == null ? 0 : _macroList.Children.Count),
+                // ClassicUO CanMove = true starts DragBegin. Control has no DragBegin, and CanMove would drag this gump.
+                CanMove = false,
+            };
+            _macroBox.Add(nb);
+            _macroBox.ReArrangeChildren();
+            nb.IsSelected = true;
+            _macroControl?.Dispose();
+            // ClassicUO MacroControl looks up World.Macros.FindMacro, then CreateEmptyMacro.
+            _macroControl = new MacroControl(this, name) { X = 400, Y = 20 };
+            manager.PushToBack(_macroControl.Macro);
+            Add(_macroControl, 4);
+            MacroNames.Add(name);
+            // ClassicUO nb.DragBegin opens MacroButtonGump and UIManager.AttemptDragControl. DragBegin is not on Control.
+            // ClassicUO nb.MouseUp rebuilds MacroControl. SelectMacro runs from OnButtonClick.
+        }) { CanCloseWithRightClick = true };
+        UIManager.Add(dialog);
     }
 
     void AskDeleteMacro() {
-        if (_selectedMacro < 0 || _selectedMacro >= MacroNames.Count) return;
-        var index = _selectedMacro;
+        // ClassicUO delButton.MouseUp and databox.FindControls<NiceButton>(). Control has no FindControls.
+        var nb = SelectedMacroButton();
+        if (nb == null) return;
         UIManager.Add(new QuestionGump(World, "Do you want\ndelete it?", yes => {
-            if (!yes || index < 0 || index >= MacroNames.Count) return;
-            MacroNames.RemoveAt(index);
-            _selectedMacro = MacroNames.Count == 0 ? -1 : Math.Min(index, MacroNames.Count - 1);
-            FillMacros();
+            if (!yes) return;
+            if (_macroControl != null) {
+                // ClassicUO World.Macros.Remove(_macroControl.Macro).
+                DisposeMacroButton(_macroControl.Macro);
+                World.Macros.Remove(_macroControl.Macro);
+                if (_macroControl.Macro != null) MacroNames.Remove(_macroControl.Macro.Name);
+                _macroControl.Dispose();
+                _macroControl = null;
+            }
+            nb.Dispose();
+            _macroBox?.ReArrangeChildren();
         }));
     }
 
     void FillMacros() {
-        if (_macroList == null) return;
-        while (_macroList.Children.Count > 0) {
-            var child = _macroList.Children[0];
-            child.Parent = null;
-            child.Dispose();
-        }
-        for (var i = 0; i < MacroNames.Count; i++) {
-            var index = i;
-            var button = new OptionsTextButton(0, i * 26, 130, 25, MacroNames[i], -1, false) {
-                IsSelected = i == _selectedMacro,
+        if (_macroBox == null) return;
+        // ClassicUO walks World.Macros.Items. NiceButton.Tag is not on Control, so the name stays on the label.
+        for (var macro = (Macro)World.Macros.Items; macro != null; macro = (Macro)macro.Next) {
+            var nb = new NiceButton(0, 0, 130, 25, ButtonAction.Activate, macro.Name, font: FontIndex) {
+                ButtonParameter = (int)Buttons.DeleteMacro + 1 + (_macroList == null ? 0 : _macroList.Children.Count),
+                CanMove = false,
             };
-            button.Clicked = () => {
-                _selectedMacro = index;
-                FillMacros();
-            };
-            _macroList.Add(button);
+            _macroBox.Add(nb);
+            nb.IsSelected = true;
+            // ClassicUO nb.DragBegin and nb.MouseUp. DragBegin is not on Control. SelectMacro runs from OnButtonClick.
         }
+        _macroBox.ReArrangeChildren();
+    }
+
+    void SelectMacro() {
+        var nb = SelectedMacroButton();
+        if (nb == null) return;
+        var name = nb.TextLabel == null ? "" : nb.TextLabel.Text;
+        _macroControl?.Dispose();
+        // ClassicUO MacroControl(this, m.Name) loads World.Macros.FindMacro.
+        _macroControl = new MacroControl(this, name) { X = 400, Y = 20 };
+        Add(_macroControl, 4);
+    }
+
+    NiceButton SelectedMacroButton() {
+        if (_macroBox == null) return null;
+        foreach (var c in _macroBox.Children)
+            if (c is NiceButton b && !b.IsDisposed && b.IsSelected) return b;
+        return null;
+    }
+
+    void DisposeMacroButton(Macro macro) {
+        if (macro == null) return;
+        for (var n = UIManager.Gumps.First; n != null; n = n.Next)
+            if (n.Value is MacroButtonGump button && (button._macro == macro || (button._macro != null && button._macro.Name == macro.Name))) {
+                button.Dispose();
+                return;
+            }
     }
 
     void AddInfoRow(InfoBarEntry item) {
@@ -1826,6 +1945,10 @@ public sealed class OptionsGump : Gump {
         SetHue(_emoteColor, EmoteHue);
         SetHue(_yellColor, YellHue);
         SetHue(_whisperColor, WhisperHue);
+        UOSettings.Set(nameof(SpeechHue), (int)SpeechHue);
+        UOSettings.Set(nameof(EmoteHue), (int)EmoteHue);
+        UOSettings.Set(nameof(YellHue), (int)YellHue);
+        UOSettings.Set(nameof(WhisperHue), (int)WhisperHue);
     }
 
     static ushort NextHue() => (ushort)HueRandom.Next(2, 0x03B2);
@@ -1972,9 +2095,9 @@ public sealed class OptionsGump : Gump {
         int _bottom;
 
         public SettingsSection(string title, int width) {
-            CanMove = false;
-            AcceptMouseInput = false;
-            WantUpdateSize = false;
+            CanMove = true;
+            AcceptMouseInput = true;
+            WantUpdateSize = true;
             Width = width;
             var label = new Label(title, true, HueFont, FontIndex) { X = 5, Y = 0 };
             base.Add(label);

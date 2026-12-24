@@ -6,6 +6,7 @@
 // A missing row uses the model name. open reports that a dictionary was found.
 // There is no GL upload here. Cargo is not on this machine, so this file was not compiled.
 
+use std::any::Any;
 use std::collections::HashMap;
 
 use gamex::binary::{getResult, Archive};
@@ -38,7 +39,7 @@ pub fn models(source: &dyn Archive) -> HashMap<String, String> {
         if !source.contains(&tag).unwrap_or(false) { continue; }
         let Ok(asset) = getResult(source.getAsset(&tag, &Tag::None, false)) else { continue };
         let Tag::Info(info) = asset else { continue };
-        let Some(ide) = info.asAny().downcast_ref::<Binary_Ide>() else { continue };
+        let Some(ide) = (info.as_ref() as &dyn Any).downcast_ref::<Binary_Ide>() else { continue };
         for section in &ide.Sections {
             if !isModel(&section.Name) { continue; }
             for row in &section.Rows {
@@ -67,7 +68,7 @@ pub fn open(source: &dyn Archive, name: &str) -> bool {
         if !source.contains(&tag).unwrap_or(false) { continue; }
         let Ok(asset) = getResult(source.getAsset(&tag, &Tag::None, false)) else { continue };
         let Tag::Info(info) = asset else { continue };
-        if info.asAny().downcast_ref::<Binary_Txd>().is_some() { return true; }
+        if (info.as_ref() as &dyn Any).downcast_ref::<Binary_Txd>().is_some() { return true; }
     }
     false
 }

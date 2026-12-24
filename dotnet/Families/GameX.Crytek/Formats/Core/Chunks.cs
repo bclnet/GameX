@@ -98,11 +98,11 @@ public abstract class Chunk : IBinaryChunk {
         if (!_chunkFactoryCache.TryGetValue(typeof(T), out var versionMap)) _chunkFactoryCache[typeof(T)] = versionMap = new Dictionary<uint, Func<dynamic>> { };
         if (!versionMap.TryGetValue(version, out var factory)) {
             var targetType = typeof(T).Assembly.GetTypes()
-                .FirstOrDefault(type => !type.IsAbstract && type.IsClass && !type.IsGenericType && typeof(T).IsAssignableFrom(type) && type.Name == $"{typeof(T).Name}_{version:Center}");
+                .FirstOrDefault(type => !type.IsAbstract && type.IsClass && !type.IsGenericType && typeof(T).IsAssignableFrom(type) && type.Name == $"{typeof(T).Name}_{version:X}");
             if (targetType != null) factory = () => Activator.CreateInstance(targetType) as T;
             _chunkFactoryCache[typeof(T)][version] = factory;
         }
-        return (factory?.Invoke() as T) ?? throw new NotSupportedException($"Version {version:Center} of {typeof(T).Name} is not supported");
+        return (factory?.Invoke() as T) ?? throw new NotSupportedException($"Version {version:X} of {typeof(T).Name} is not supported");
     }
 
     public void Load(Model model, ChunkHeader header) {

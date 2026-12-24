@@ -1,5 +1,6 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using GameX.EA.Clients.UO;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -10,7 +11,8 @@ namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO SkillsGroup. Names stay the strings ClassicUO writes.
-/// Sort uses skill index order. skills.mul name order is not in this file.
+/// Sort walks CharSkillNames.Names in InvariantCulture order, the same index GetSortedIndex returns.
+/// An index past that name table stays after the named skills, in index order.
 /// </summary>
 public sealed class SkillsGroup {
     // FileManager.Skills.SkillsCount is not in this file. The list holds 60.
@@ -64,9 +66,18 @@ public sealed class SkillsGroup {
     public unsafe void Sort() {
         byte* table = stackalloc byte[60];
         var index = 0;
+        var names = CharSkillNames.Names;
+        var named = names.Length;
+        var order = new int[SkillsCount];
+        for (var i = 0; i < named; i++)
+            order[i] = i;
+        Array.Sort(order, 0, named, Comparer<int>.Create((a, b) => string.Compare(names[a], names[b], StringComparison.InvariantCulture)));
+        for (var i = named; i < SkillsCount; i++)
+            order[i] = i;
         for (var i = 0; i < SkillsCount; i++) {
+            var sorted = order[i];
             for (var j = 0; j < Count; j++) {
-                if (i == _list[j]) {
+                if (sorted == _list[j]) {
                     table[index++] = _list[j];
                     break;
                 }
@@ -106,9 +117,10 @@ public sealed class SkillsGroup {
 public sealed class SkillsGroupManager {
     // FileManager.Skills.SkillsCount is not in this file. The group list holds 60.
     const int SkillsCount = 60;
+    readonly World _world;
     string _xml;
 
-    public SkillsGroupManager(World world) => _ = world;
+    public SkillsGroupManager(World world) => _world = world;
 
     public readonly List<SkillsGroup> Groups = new List<SkillsGroup>();
 
@@ -116,7 +128,8 @@ public sealed class SkillsGroupManager {
 
     public bool Remove(SkillsGroup g) {
         if (Groups[0] == g) {
-            // MessageBoxGump is not in this file.
+            var messageBox = new MessageBoxGump(_world, 200, 125, "Cannot delete this group.", null);
+            UIManager.Add(messageBox);
             return false;
         }
         Groups.Remove(g);
@@ -174,8 +187,10 @@ public sealed class SkillsGroupManager {
 
     public void MakeDefault() {
         Groups.Clear();
-        // skillgrp.mul is not opened. A missing file uses the in-memory groups.
-        if (!LoadMULFile(null)) {
+        // ClassicUO MakeDefault LoadMULFile(skillgrp.mul). A missing file uses the in-memory groups.
+        var root = UltimaOnline.Current?.ClientPath;
+        var skillgrp = string.IsNullOrEmpty(root) ? null : Path.Combine(root, "skillgrp.mul");
+        if (!LoadMULFile(skillgrp)) {
             MakeDefaultMiscellaneous();
             MakeDefaultCombat();
             MakeDefaultTradeSkills();

@@ -51,8 +51,7 @@ public sealed class AnimatedStaticsManager {
 
         uint delay = ItemEffectAnimationDelay * 2;
         uint nextTime = Time.Ticks + 250;
-        // No profile is stored. FieldsType 0 keeps field animation.
-        bool noAnimatedField = false;
+        bool noAnimatedField = UOSettings.GetInt("FieldsType", 0) != 0;
 
         for (int i = 0; i < _staticInfos.Length; i++) {
             ref StaticAnimationInfo o = ref _staticInfos[i];
@@ -68,7 +67,8 @@ public sealed class AnimatedStaticsManager {
                 byte offset = o.AnimIndex;
                 byte frameInterval = 0;
                 byte frameCount = 0;
-                if (_animdata != null && _animdata.Records.TryGetValue(o.Index, out var record)) {
+                Binary_Animdata.Record record = null;
+                if (_animdata != null && _animdata.Records.TryGetValue(o.Index, out record)) {
                     frameInterval = record.FrameInterval;
                     frameCount = record.FrameCount;
                 }
@@ -77,6 +77,9 @@ public sealed class AnimatedStaticsManager {
                 else
                     o.Time = Time.Ticks + delay;
                 if (offset < frameCount) {
+                    // ClassicUO writes FrameData[AnimIndex] as AnimOffset, then increments AnimIndex.
+                    if (record != null && record.Frames != null && offset < record.Frames.Length)
+                        o.AnimOffset = record.Frames[offset];
                     _ = art;
                     _ = addr;
                     offset++;
@@ -91,6 +94,13 @@ public sealed class AnimatedStaticsManager {
         _processTime = nextTime;
     }
 
+    /// <summary>ClassicUO art AnimOffset. The written frame, or 0 when the graphic is not animated or has not been processed.</summary>
+    public sbyte AnimOffset(ushort graphic) {
+        for (int i = 0; i < _staticInfos.Length; i++)
+            if (_staticInfos[i].Index == graphic) return _staticInfos[i].AnimOffset;
+        return 0;
+    }
+
     static bool IsField(ushort g) {
         return g >= 0x398C && g <= 0x399F || g >= 0x3967 && g <= 0x397A || g >= 0x3946 && g <= 0x3964 || g >= 0x3914 && g <= 0x3929;
     }
@@ -99,6 +109,7 @@ public sealed class AnimatedStaticsManager {
         public uint Time;
         public ushort Index;
         public byte AnimIndex;
+        public sbyte AnimOffset;
         public bool IsField;
     }
 }

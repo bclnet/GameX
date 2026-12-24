@@ -54,8 +54,6 @@ public class ButtonTileArt : Button {
         }
     }
 
-    public bool ContainsByBounds { get; set; }
-
     /// <summary>ClassicUO Control.IsFromServer. This tree keeps that flag on Gump, so the value stays here.</summary>
     public bool IsFromServer { get; set; }
 

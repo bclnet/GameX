@@ -112,8 +112,8 @@ public sealed class AuraManager {
     readonly Aura _aura;
     int _saveAuraUnderFeetType;
 
-    // ClassicUO Keyboard.Ctrl. Mouse is GameX.EA.UO.Mouse and has no key state.
-    static bool Ctrl => false;
+    // ClassicUO Keyboard.Ctrl. GameController.Ctrl is the live modifier.
+    static bool Ctrl => GameController.Ctrl;
 
     public AuraManager(World world) {
         _world = world;

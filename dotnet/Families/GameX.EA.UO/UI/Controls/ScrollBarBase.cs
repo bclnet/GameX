@@ -95,7 +95,7 @@ public abstract class ScrollBarBase : Control {
         }
     }
 
-    public virtual void OnMouseWheel(bool up) {
+    public override void OnMouseWheel(bool up) {
         Value += up ? -ScrollStep : ScrollStep;
     }
 

@@ -11,7 +11,7 @@ namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO LoginGump for the main login step.
-/// No StbTextBox, no HTML links, no music slider.
+/// No StbTextBox, no HTML links. Music checkbox and volume slider match ClassicUO.
 /// Next arrow reads FamilyGame.Options and calls UOLoginNet.Begin. Autologin is uo-settings.json.
 /// </summary>
 public class LoginGump : Gump {
@@ -20,6 +20,7 @@ public class LoginGump : Gump {
     readonly TextBox _account, _password;
     readonly Checkbox _auto;
     Checkbox _save;
+    HSliderBar _loginMusic;
     readonly Button _nextArrow0;
     uint _time;
 
@@ -154,7 +155,7 @@ public class LoginGump : Gump {
         var uo = UltimaOnline.Current;
         if (uo == null || string.IsNullOrEmpty(uo.Host) || uo.Port <= 0) return;
         _scene.CurrentLoginStep = LoginSteps.Connecting;
-        UOLoginNet.Begin(uo.Host, uo.Port, _account.Text, _password?.Text, uo.Version, uo.VersionText, uo.Plain);
+        UOLoginNet.Begin(uo.Host, uo.Port, _account.Text, _password?.Text, uo.Version, uo.VersionText, uo.Plain, UOSettings.Get("Language", "ENU"));
     }
 
     static void FocusHue(TextBox box) {
@@ -165,29 +166,71 @@ public class LoginGump : Gump {
 
     void AddMusic(byte font, ushort hue, int x) {
         var music = new Checkbox(0x00D2, 0x00D3, "Music", font, hue, false) { X = x, Y = 417 };
-        music.IsChecked = true;
+        music.IsChecked = UOSettings.GetBool("loginMusic", true);
         music.ValueChanged += OnMusicChanged;
         Add(music);
+        _loginMusic = new HSliderBar(
+            music.X + music.Width + 10,
+            music.Y + 4,
+            80,
+            0,
+            100,
+            UOSettings.GetInt("loginMusicVolume", 70),
+            HSliderBarStyle.MetalWidgetRecessedBar,
+            true,
+            font,
+            hue,
+            false
+        );
+        Add(_loginMusic);
+        _loginMusic.IsVisible = music.IsChecked;
+        _loginMusic.ValueChanged += OnLoginMusicVolume;
+        TrySetVolume(LoginVolume());
     }
 
-    static void OnMusicChanged(object sender, EventArgs e) {
-        if (sender is Checkbox box) TrySetMusic(box.IsChecked);
+    void OnMusicChanged(object sender, EventArgs e) {
+        if (sender is Checkbox box) {
+            UOSettings.Set("loginMusic", box.IsChecked);
+            if (_loginMusic != null && !_loginMusic.IsDisposed) _loginMusic.IsVisible = box.IsChecked;
+            TrySetMusic(box.IsChecked);
+            TrySetVolume(LoginVolume());
+        }
     }
+
+    void OnLoginMusicVolume(object sender, EventArgs e) {
+        if (sender is HSliderBar bar) {
+            UOSettings.Set("loginMusicVolume", bar.Value);
+            TrySetVolume(LoginVolume());
+        }
+    }
+
+    // AudioManager.SOUND_DELTA is 250. Login volume is LoginMusicVolume / SOUND_DELTA, or 0 when login music is off.
+    static float LoginVolume() =>
+        UOSettings.GetBool("loginMusic", true) ? UOSettings.GetInt("loginMusicVolume", 70) / 250f : 0f;
 
     // Origin.UO cannot reference GameX.EA.Mg. Same lookup UOLogin uses for Attach.
     static void TrySetMusic(bool on) {
         try {
-            Assembly asm = null;
-            foreach (var loaded in AppDomain.CurrentDomain.GetAssemblies())
-                if (loaded.GetName().Name == "GameX.EA.Mg") { asm = loaded; break; }
-            if (asm == null) {
-                var file = Path.Combine(AppContext.BaseDirectory, "GameX.EA.Mg.dll");
-                if (!File.Exists(file)) return;
-                asm = Assembly.LoadFrom(file);
-            }
-            asm.GetType("GameX.EA.Mg.UO.UoMusic")?.GetMethod("SetEnabled")?.Invoke(null, new object[] { on });
+            Assembly asm = FindMg();
+            asm?.GetType("GameX.EA.Mg.UO.UoMusic")?.GetMethod("SetEnabled")?.Invoke(null, new object[] { on });
         }
         catch { }
+    }
+
+    static void TrySetVolume(float volume) {
+        try {
+            Assembly asm = FindMg();
+            asm?.GetType("GameX.EA.Mg.UO.UoMusic")?.GetMethod("SetVolume")?.Invoke(null, new object[] { volume });
+        }
+        catch { }
+    }
+
+    static Assembly FindMg() {
+        foreach (var loaded in AppDomain.CurrentDomain.GetAssemblies())
+            if (loaded.GetName().Name == "GameX.EA.Mg") return loaded;
+        var file = Path.Combine(AppContext.BaseDirectory, "GameX.EA.Mg.dll");
+        if (!File.Exists(file)) return null;
+        return Assembly.LoadFrom(file);
     }
 
     enum Buttons { NextArrow, Quit, Credits }

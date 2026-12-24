@@ -23,6 +23,9 @@ public sealed class ModernBookGump : Gump {
     readonly Label[] _left, _right;
     readonly List<Control> _numbers = [];
     string[] _lines = [];
+    readonly HashSet<int> _knownPages = [];
+    bool[] _pagesChanged = [];
+    string _seenTitle = "", _seenAuthor = "";
     bool _editable;
 
     public ModernBookGump(World world, UOBookState state) : base(world, state.Serial, state.Serial) {
@@ -54,6 +57,9 @@ public sealed class ModernBookGump : Gump {
 
     public ushort BookPageCount { get; private set; }
 
+    // ClassicUO UseNewHeader: true after 0xD4, false after 0x93.
+    public bool UseNewHeader { get; private set; } = true;
+
     int MaxPage => (BookPageCount >> 1) + 1;
 
     public static void Open(World world, UOBookState state) {
@@ -65,23 +71,37 @@ public sealed class ModernBookGump : Gump {
     public static void OnPages(UOBookData data) => UIManager.GetGump<ModernBookGump>(data.Serial)?.SetPages(data.Pages);
 
     public override void Update() {
+        NoteHeaderChange();
         ShowTurns();
         ShowSpread();
         base.Update();
     }
 
+    public override void CloseWithRightClick() {
+        if (!CanCloseWithRightClick || IsDisposed) return;
+        // ClassicUO SetActivePage(0) clamps to page 1, then the base close disposes.
+        SetActivePage(0);
+        base.CloseWithRightClick();
+    }
+
     void Apply(UOBookState state, bool fresh) {
         _editable = state.Editable;
+        UseNewHeader = state.Packet != 0x93;
         _title.Text = state.Title ?? "";
         _author.Text = state.Author ?? "";
         _title.AcceptKeyboardInput = _editable;
         _author.AcceptKeyboardInput = _editable;
+        _seenTitle = _title.Text;
+        _seenAuthor = _author.Text;
+        if (_pagesChanged.Length > 0) _pagesChanged[0] = false;
         if (!fresh) return;
         BookPageCount = state.Pages;
         _lines = new string[BookPageCount * MaxLines];
+        _pagesChanged = new bool[BookPageCount + 1];
         BuildNumbers();
         ActivePage = 1;
         RequestPages(ActivePage);
+        GameController.PlaySound(0x0055);
         ShowTurns();
         ShowSpread();
     }
@@ -89,6 +109,8 @@ public sealed class ModernBookGump : Gump {
     void SetPages(UOBookPage[] pages) {
         if (pages == null || _lines == null) return;
         foreach (var page in pages) {
+            // ClassicUO BookData marks the page known before the range check.
+            _knownPages.Add(page.Page);
             if (page.Page < 0 || page.Page >= BookPageCount) continue;
             var src = page.Lines;
             var count = src == null ? 0 : src.Length;
@@ -119,14 +141,41 @@ public sealed class ModernBookGump : Gump {
         }
     }
 
-    void Turn(int page) {
+    void Turn(int page) => SetActivePage(page);
+
+    // ClassicUO SetActivePage. Page 0 clamps to 1. An editable book flushes changed pages first.
+    void SetActivePage(int page) {
+        NoteHeaderChange();
         if (page < 1) page = 1;
         var max = MaxPage;
         if (page > max) page = max;
-        if (page != ActivePage) RequestPages(page);
+        if (page != ActivePage) GameController.PlaySound(0x0055);
+        if (!_editable) RequestPages(page);
+        else FlushChanged();
         ActivePage = page;
         ShowTurns();
         ShowSpread();
+    }
+
+    // TextBox has no TextChanged. A title or author edit is the ClassicUO _pagesChanged[0] mark.
+    void NoteHeaderChange() {
+        if (!_editable || _pagesChanged.Length < 1) return;
+        if (_title.Text == _seenTitle && _author.Text == _seenAuthor) return;
+        _pagesChanged[0] = true;
+        _seenTitle = _title.Text;
+        _seenAuthor = _author.Text;
+    }
+
+    void FlushChanged() {
+        for (var i = 0; i < _pagesChanged.Length; i++) {
+            if (!_pagesChanged[i]) continue;
+            _pagesChanged[i] = false;
+            if (i < 1) {
+                if (UseNewHeader) UOLoginNet.Send(OutgoingPackets.Send_BookHeaderChanged(LocalSerial, _title.Text, _author.Text));
+                else UOLoginNet.Send(OutgoingPackets.Send_BookHeaderChanged_Old(LocalSerial, _title.Text, _author.Text));
+            }
+            // Later indexes would send Send_BookPageData. The spread is Labels, and _lines is the server copy.
+        }
     }
 
     // ClassicUO SetActivePage. Packet pages are (page - 1) << 1 and the next one. Page 0 is skipped.
@@ -134,8 +183,8 @@ public sealed class ModernBookGump : Gump {
         if (_editable) return;
         var leftPage = (page - 1) << 1;
         var rightPage = leftPage + 1;
-        if (leftPage > 0) UOLoginNet.Send(OutgoingPackets.Send_BookPageDataRequest(LocalSerial, (ushort)leftPage));
-        if (rightPage < MaxPage * 2) UOLoginNet.Send(OutgoingPackets.Send_BookPageDataRequest(LocalSerial, (ushort)rightPage));
+        if (leftPage > 0 && !_knownPages.Contains(leftPage)) UOLoginNet.Send(OutgoingPackets.Send_BookPageDataRequest(LocalSerial, (ushort)leftPage));
+        if (rightPage < MaxPage * 2 && !_knownPages.Contains(rightPage)) UOLoginNet.Send(OutgoingPackets.Send_BookPageDataRequest(LocalSerial, (ushort)rightPage));
     }
 
     void ShowTurns() {
@@ -182,9 +231,10 @@ public sealed class ModernBookGump : Gump {
 
         public override void OnMouseClick(int x, int y) => _owner.Turn(_next ? _owner.ActivePage + 1 : _owner.ActivePage - 1);
 
-        public override bool OnMouseDoubleClick(int x, int y) {
-            _owner.Turn(_next ? _owner.MaxPage : 1);
-            return true;
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            // ClassicUO book corner MouseDoubleClick turns only on Left. The GumpPic default still bubbles.
+            if (button == (int)MouseButtonType.Left) _owner.Turn(_next ? _owner.MaxPage : 1);
+            return base.OnMouseDoubleClick(x, y, button);
         }
     }
 }

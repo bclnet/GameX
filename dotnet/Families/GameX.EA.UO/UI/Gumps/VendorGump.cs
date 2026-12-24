@@ -30,7 +30,6 @@ public sealed class VendorGump : Gump {
     public VendorGump(uint serial) : base(null, serial, serial) {
         CanCloseWithRightClick = true;
         CanMove = true;
-        AcceptMouseInput = true;
         X = 150;
         Y = 5;
         Add(new ResizePic(0x0A28) { X = 0, Y = 0, Width = 260, Height = 420 });
@@ -125,6 +124,6 @@ public sealed class VendorGump : Gump {
 
         public override void OnMouseClick(int x, int y) => _owner.Buy();
 
-        public override bool OnMouseDoubleClick(int x, int y) => true;
+        public override bool OnMouseDoubleClick(int x, int y, int button) => true;
     }
 }

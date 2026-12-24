@@ -174,7 +174,7 @@ public class HotkeyBox : Control {
         SetLabel(name);
     }
 
-    public void OnMouseWheel(bool up) => SetMouseWheel(up, HeldMod());
+    public override void OnMouseWheel(bool up) => SetMouseWheel(up, HeldMod());
 
     public void SetMouseWheel(bool wheelUp, int mod) {
         var name = KeyNamePrefix(mod) + (wheelUp ? "WheelUp" : "WheelDown");

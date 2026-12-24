@@ -8,7 +8,7 @@ namespace GameX.EA.UO;
 /// <summary>
 /// ClassicUO Combobox. Language is ENU, so the label uses the requested font rather than the CHT/KOR/JPN font.
 /// A left click opens the list. The list is modal: a press that is not on it, or on this box, closes it.
-/// Rows taller than the view scroll. UIManager does not block other gumps, so IsModal is only stored.
+/// Rows taller than the view scroll. The open list is a Control, so UIManager modal blocking stays on gumps.
 /// </summary>
 public class Combobox : Control {
     const int ELEMENT_HEIGHT = 15;
@@ -158,9 +158,6 @@ public class Combobox : Control {
             Add(_thumb);
             Place();
         }
-
-        public bool IsModal { get; set; }
-        public bool ModalClickOutsideAreaClosesThisControl { get; set; }
 
         public override void Update() {
             if (IsDisposed) return;

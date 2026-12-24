@@ -1,16 +1,16 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Netcode.UO;
+using System.Collections.Generic;
 
 namespace GameX.EA.UO;
 
 /// <summary>
-/// ClassicUO InfoBarGump default rows: name, hits, mana, stamina, then weight.
-/// Weight, gold, luck, resists, damage, and followers are skipped. UOLoginNet has no getter for them.
-/// Str, dex, and int are shown because UOStatusState exposes them. Mana, stamina, and those three
-/// stay hidden unless HasStats, so a missing stat block is not drawn as zero. Hits need TryStatus.
-/// The name hue is Notoriety.GetHue at the profile defaults. Meter hues are InfoBarHighlightType 0.
-/// BGRA1555 has no partial alpha, so the 0.7 black fill is an opaque dark pixel. Right-click closes.
+/// ClassicUO InfoBarGump. Rows come from World.InfoBars, or the five CreateDefault rows when World is null.
+/// HP, mana, and stamina read TryStatus. Weight and the other player rows read TryPlayerStats.
+/// InfoBarHighlightType 0, and NameNotoriety, use GetVarHue. Any other type leaves data hue 0x0481.
+/// Highlight type 1 draws two 2px warning lines in the meter hue. DrawRaw cannot take a hue, so the line pixel is baked from hues.mul.
+/// BGRA1555 has no partial alpha, so the 0.7 black fill is an opaque dark pixel. Right-click does not close.
 /// </summary>
 public sealed class InfoBarGump : Gump {
     const int FillKey = 0x57200001;
@@ -19,27 +19,44 @@ public sealed class InfoBarGump : Gump {
     // r = g = b = 4, opaque. Stand-in for AlphaBlendControl(0.7).
     static readonly byte[] Dark = { 0x84, 0x90 };
 
-    readonly StatRow[] _rows;
+    readonly List<InfoBarControl> _infobarControls = new List<InfoBarControl>();
+    long _refreshTime;
 
     public InfoBarGump(World world) : base(world, 0, 0) {
         CanMove = true;
-        CanCloseWithRightClick = true;
         AcceptMouseInput = true;
+        AcceptKeyboardInput = false;
+        CanCloseWithRightClick = false;
         WantUpdateSize = false;
         X = 300;
         Y = 300;
         Width = 40;
         Height = 20;
-        _rows = new[] {
-            new StatRow(Stat.Name, "", 0x3D2),
-            new StatRow(Stat.Hits, "Hits", 0x1B6),
-            new StatRow(Stat.Mana, "Mana", 0x1ED),
-            new StatRow(Stat.Stam, "Stam", 0x22E),
-            new StatRow(Stat.Str, "Str", 0x3D2),
-            new StatRow(Stat.Dex, "Dex", 0x3D2),
-            new StatRow(Stat.Int, "Int", 0x3D2),
-        };
-        for (var i = 0; i < _rows.Length; i++) Add(_rows[i]);
+        ResetItems();
+    }
+
+    /// <summary>ClassicUO ResetItems. Disposes the current rows and rebuilds from World.InfoBars.</summary>
+    public void ResetItems() {
+        for (var i = 0; i < _infobarControls.Count; i++)
+            _infobarControls[i].Dispose();
+        _infobarControls.Clear();
+        List<InfoBarItem> infoBarItems;
+        if (World?.InfoBars != null) infoBarItems = World.InfoBars.GetInfoBars();
+        else {
+            infoBarItems = new List<InfoBarItem> {
+                new InfoBarItem("", InfoBarVars.NameNotoriety, 0x3D2),
+                new InfoBarItem("Hits", InfoBarVars.HP, 0x1B6),
+                new InfoBarItem("Mana", InfoBarVars.Mana, 0x1ED),
+                new InfoBarItem("Stam", InfoBarVars.Stamina, 0x22E),
+                new InfoBarItem("Weight", InfoBarVars.Weight, 0x3D2),
+            };
+        }
+        for (var i = 0; i < infoBarItems.Count; i++) {
+            var item = infoBarItems[i];
+            var info = new InfoBarControl(this, item.label, item.var, item.hue);
+            _infobarControls.Add(info);
+            Add(info);
+        }
     }
 
     /// <summary>One gump. A second call disposes it and does not add another. World may be null.</summary>
@@ -53,9 +70,22 @@ public sealed class InfoBarGump : Gump {
     }
 
     public override void Update() {
-        Apply();
+        if (IsDisposed) return;
+        if (_refreshTime < Time.Ticks) {
+            _refreshTime = (long)Time.Ticks + 125;
+            var x = 5;
+            for (var i = 0; i < _infobarControls.Count; i++) {
+                var c = _infobarControls[i];
+                c.X = x;
+                x += c.Width + 5;
+            }
+        }
         base.Update();
-        Place();
+        InfoBarControl last = null;
+        for (var i = 0; i < _infobarControls.Count; i++)
+            if (!_infobarControls[i].IsDisposed) last = _infobarControls[i];
+        if (last != null) Width = last.X + last.Width;
+        Height = 20;
     }
 
     public override bool Draw(int x, int y) {
@@ -65,78 +95,7 @@ public sealed class InfoBarGump : Gump {
         return base.Draw(x, y);
     }
 
-    void Apply() {
-        var serial = UOLoginNet.PlayerSerial;
-        var found = UOLoginNet.TryStatus(serial, out var st);
-        var extra = found && st.HasStats;
-        var name = found && !string.IsNullOrEmpty(st.Name) ? st.Name : UOLoginNet.NameOf(serial);
-        for (var i = 0; i < _rows.Length; i++) {
-            var row = _rows[i];
-            switch (row.Kind) {
-                case Stat.Name:
-                    row.Show(name, NotorietyHue(UOLoginNet.Notoriety));
-                    break;
-                case Stat.Hits:
-                    if (found) row.Show($"{st.Hits}/{st.HitsMax}", MeterHue(st.Hits, st.HitsMax));
-                    else row.IsVisible = false;
-                    break;
-                case Stat.Mana:
-                    if (extra) row.Show($"{st.Mana}/{st.ManaMax}", MeterHue(st.Mana, st.ManaMax));
-                    else row.IsVisible = false;
-                    break;
-                case Stat.Stam:
-                    if (extra) row.Show($"{st.Stam}/{st.StamMax}", MeterHue(st.Stam, st.StamMax));
-                    else row.IsVisible = false;
-                    break;
-                case Stat.Str:
-                    if (extra) row.Show(st.Str.ToString(), DataHue);
-                    else row.IsVisible = false;
-                    break;
-                case Stat.Dex:
-                    if (extra) row.Show(st.Dex.ToString(), DataHue);
-                    else row.IsVisible = false;
-                    break;
-                case Stat.Int:
-                    if (extra) row.Show(st.Int.ToString(), DataHue);
-                    else row.IsVisible = false;
-                    break;
-            }
-        }
-    }
-
-    void Place() {
-        var x = 5;
-        var n = 0;
-        for (var i = 0; i < _rows.Length; i++) {
-            var row = _rows[i];
-            if (!row.IsVisible) continue;
-            if (n > 0) x += 5;
-            row.X = x;
-            row.Y = 2;
-            x += row.Width;
-            n++;
-        }
-        Width = n == 0 ? 40 : x + 5;
-        if (Width < 40) Width = 40;
-        Height = 20;
-    }
-
-    /// <summary>ClassicUO Notoriety.GetHue. Values are the profile defaults. Invulnerable is 0x0034.</summary>
-    static ushort NotorietyHue(byte flag) {
-        switch (flag) {
-            case 1: return 0x005A;
-            case 2: return 0x0044;
-            case 3: return 0x03B2;
-            case 4: return 0x03B2;
-            case 5: return 0x0031;
-            case 6: return 0x0023;
-            case 7: return 0x0034;
-            default: return 0;
-        }
-    }
-
     static ushort MeterHue(int cur, int max) {
-        if (max <= 0) return DataHue;
         var percent = cur / (float)max;
         if (percent <= 0.25f) return 0x0021;
         if (percent <= 0.5f) return 0x0030;
@@ -144,31 +103,156 @@ public sealed class InfoBarGump : Gump {
         return DataHue;
     }
 
-    enum Stat { Name, Hits, Mana, Stam, Str, Dex, Int }
+    static ushort WeightHue(int cur, int max) {
+        var percent = cur / (float)max;
+        if (percent >= 1f) return 0x0021;
+        if (percent >= 0.75f) return 0x0030;
+        if (percent >= 0.5f) return 0x0035;
+        return DataHue;
+    }
 
-    sealed class StatRow : Control {
-        public readonly Stat Kind;
-        public readonly Label Caption;
-        public readonly Label Value;
+    /// <summary>ClassicUO InfoBarControl. Data refreshes every 125 ms.</summary>
+    sealed class InfoBarControl : Control {
+        readonly Label _data;
+        readonly Label _label;
+        ushort _warningLinesHue;
+        long _refreshTime;
 
-        public StatRow(Stat kind, string caption, ushort hue) {
-            Kind = kind;
+        public InfoBarControl(InfoBarGump gump, string label, InfoBarVars var, ushort hue) {
             AcceptMouseInput = false;
-            CanMove = false;
             WantUpdateSize = false;
-            Height = 16;
-            Caption = new Label(caption, true, hue, 1);
-            Value = new Label("", true, DataHue, 1);
-            Add(Caption);
-            Add(Value);
+            CanMove = false;
+            Height = 20;
+            _label = new Label(label ?? "", true, hue, 1) { Height = 20 };
+            Var = var;
+            _data = new Label("", true, DataHue, 1) { Height = 20, X = _label.Width };
+            Add(_label);
+            Add(_data);
+            Width = _data.X + _data.Width;
         }
 
-        public void Show(string text, ushort hue) {
-            IsVisible = true;
-            Value.X = Caption.Width;
-            Value.Hue = hue;
-            Value.Text = text ?? "";
-            Width = Value.X + Value.Width;
+        public InfoBarVars Var { get; }
+
+        public override void Update() {
+            if (IsDisposed) return;
+            if (_refreshTime < Time.Ticks) {
+                _refreshTime = (long)Time.Ticks + 125;
+                _data.Text = GetVarData(Var);
+                var highlight = UOSettings.GetInt("InfoBarHighlightType", 0);
+                if (highlight == 0 || Var == InfoBarVars.NameNotoriety)
+                    _data.Hue = GetVarHue(Var);
+                else {
+                    _data.Hue = DataHue;
+                    _warningLinesHue = GetVarHue(Var);
+                }
+                _data.X = _label.Width;
+                _data.Height = 20;
+                _label.Height = 20;
+                Width = _data.X + _data.Width;
+            }
+            Height = 20;
+            base.Update();
+        }
+
+        public override bool Draw(int x, int y) {
+            if (IsDisposed || !IsVisible) return false;
+            var drawn = base.Draw(x, y);
+            var highlight = UOSettings.GetInt("InfoBarHighlightType", 0);
+            if (Var != InfoBarVars.NameNotoriety && highlight == 1 && _warningLinesHue != DataHue && _data.Width > 0) {
+                var px = LinePx(_warningLinesHue);
+                var key = unchecked(0x57210000 + _warningLinesHue);
+                var sink = GumpArt.Sink;
+                sink?.DrawRaw(key, x + _data.X, y + _data.Y, _data.Width, 2, px, 1, 1);
+                sink?.DrawRaw(key, x + _data.X, y + Height - 2, _data.Width, 2, px, 1, 1);
+            }
+            return drawn;
+        }
+
+        string GetVarData(InfoBarVars var) {
+            switch (var) {
+                case InfoBarVars.HP:
+                    return UOLoginNet.TryStatus(UOLoginNet.PlayerSerial, out var hp) ? $"{hp.Hits}/{hp.HitsMax}" : "";
+                case InfoBarVars.Mana:
+                    return UOLoginNet.TryStatus(UOLoginNet.PlayerSerial, out var mana) ? $"{mana.Mana}/{mana.ManaMax}" : "";
+                case InfoBarVars.Stamina:
+                    return UOLoginNet.TryStatus(UOLoginNet.PlayerSerial, out var stam) ? $"{stam.Stam}/{stam.StamMax}" : "";
+                case InfoBarVars.Weight:
+                    return UOLoginNet.TryPlayerStats(out var weight) ? $"{weight.Weight}/{weight.WeightMax}" : "";
+                case InfoBarVars.Followers:
+                    return UOLoginNet.TryPlayerStats(out var followers) ? $"{followers.Followers}/{followers.FollowersMax}" : "";
+                case InfoBarVars.Gold:
+                    return UOLoginNet.TryPlayerStats(out var gold) ? gold.Gold.ToString() : "";
+                case InfoBarVars.Damage:
+                    return UOLoginNet.TryPlayerStats(out var damage) ? $"{damage.DamageMin}-{damage.DamageMax}" : "";
+                case InfoBarVars.Armor:
+                    return UOLoginNet.TryPlayerStats(out var armor) ? armor.Physical.ToString() : "";
+                case InfoBarVars.Luck:
+                    return UOLoginNet.TryPlayerStats(out var luck) ? luck.Luck.ToString() : "";
+                case InfoBarVars.FireResist:
+                    return UOLoginNet.TryPlayerStats(out var fire) ? fire.Fire.ToString() : "";
+                case InfoBarVars.ColdResist:
+                    return UOLoginNet.TryPlayerStats(out var cold) ? cold.Cold.ToString() : "";
+                case InfoBarVars.PoisonResist:
+                    return UOLoginNet.TryPlayerStats(out var poison) ? poison.Poison.ToString() : "";
+                case InfoBarVars.EnergyResist:
+                    return UOLoginNet.TryPlayerStats(out var energy) ? energy.Energy.ToString() : "";
+                case InfoBarVars.LowerReagentCost:
+                    return UOLoginNet.TryPlayerStats(out var reagent) ? reagent.LowerReagent.ToString() : "";
+                case InfoBarVars.SpellDamageInc:
+                    return UOLoginNet.TryPlayerStats(out var spell) ? spell.SpellDamage.ToString() : "";
+                case InfoBarVars.FasterCasting:
+                    return UOLoginNet.TryPlayerStats(out var cast) ? cast.FasterCast.ToString() : "";
+                case InfoBarVars.FasterCastRecovery:
+                    return UOLoginNet.TryPlayerStats(out var recover) ? recover.FasterRecovery.ToString() : "";
+                case InfoBarVars.HitChanceInc:
+                    return UOLoginNet.TryPlayerStats(out var hit) ? hit.HitChance.ToString() : "";
+                case InfoBarVars.DefenseChanceInc:
+                    return UOLoginNet.TryPlayerStats(out var defense) ? defense.Defense.ToString() : "";
+                case InfoBarVars.LowerManaCost:
+                    return UOLoginNet.TryPlayerStats(out var lowerMana) ? lowerMana.LowerMana.ToString() : "";
+                case InfoBarVars.DamageChanceInc:
+                    return UOLoginNet.TryPlayerStats(out var damageInc) ? damageInc.DamageInc.ToString() : "";
+                case InfoBarVars.SwingSpeedInc:
+                    return UOLoginNet.TryPlayerStats(out var swing) ? swing.Swing.ToString() : "";
+                case InfoBarVars.StatsCap:
+                    return UOLoginNet.TryPlayerStats(out var cap) ? cap.StatsCap.ToString() : "";
+                case InfoBarVars.NameNotoriety:
+                    if (UOLoginNet.TryStatus(UOLoginNet.PlayerSerial, out var named) && !string.IsNullOrEmpty(named.Name))
+                        return named.Name;
+                    return UOLoginNet.NameOf(UOLoginNet.PlayerSerial) ?? "";
+                case InfoBarVars.TithingPoints:
+                    return UOLoginNet.TryPlayerStats(out var tithing) ? tithing.Tithing.ToString() : "";
+                default: return "";
+            }
+        }
+
+        ushort GetVarHue(InfoBarVars var) {
+            switch (var) {
+                case InfoBarVars.HP:
+                    return UOLoginNet.TryStatus(UOLoginNet.PlayerSerial, out var hp) ? MeterHue(hp.Hits, hp.HitsMax) : DataHue;
+                case InfoBarVars.Mana:
+                    return UOLoginNet.TryStatus(UOLoginNet.PlayerSerial, out var mana) ? MeterHue(mana.Mana, mana.ManaMax) : DataHue;
+                case InfoBarVars.Stamina:
+                    return UOLoginNet.TryStatus(UOLoginNet.PlayerSerial, out var stam) ? MeterHue(stam.Stam, stam.StamMax) : DataHue;
+                case InfoBarVars.Weight:
+                    return UOLoginNet.TryPlayerStats(out var weight) ? WeightHue(weight.Weight, weight.WeightMax) : DataHue;
+                case InfoBarVars.NameNotoriety:
+                    return Notoriety.GetHue((NotorietyFlag)UOLoginNet.Notoriety);
+                default: return DataHue;
+            }
+        }
+
+        static byte[] LinePx(ushort hue) {
+            ushort c;
+            var index = hue & 0x3FFF;
+            if (index != 0) index--;
+            if (index != 0 && UltimaOnline.Current != null && UltimaOnline.Current.TryHueRamp(index, out var ramp) && ramp != null && ramp.Length > 31)
+                c = (ushort)(ramp[31] | 0x8000);
+            else {
+                var g = hue == 0 ? 31 : 31 * (hue & 31) / 31;
+                c = (ushort)(0x8000 | (g << 10) | (g << 5) | g);
+            }
+            return new[] { (byte)c, (byte)(c >> 8) };
         }
     }
 }

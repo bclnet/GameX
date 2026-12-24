@@ -6,9 +6,9 @@ using System.Collections.Generic;
 namespace GameX.EA.UO;
 
 /// <summary>
-/// ClassicUO PartyGump. Poll keeps one gump while a leader or a member is stored.
-/// Tell and the party line call Send_PartyMessage. Kick and leave call Send_PartyRemoveRequest.
-/// Add calls Send_PartyInviteRequest. The loot button calls Send_PartyChangeLootTypeRequest.
+/// ClassicUO PartyGump. Poll refreshes an open gump and drains party messages and invites.
+/// Send and Tell fill WorldGump.Say with "/" or "/{slot} " and focus that box. The party line still calls Send_PartyMessage. Kick and leave call Send_PartyRemoveRequest.
+/// Add calls Send_PartyInviteRequest. The loot button flips the local loot flag. OK sends Send_PartyChangeLootTypeRequest when that flag differs.
 /// A party message is a label on this gump, or a PartyNote when the party is empty.
 /// A filled slot has the party heal buttons: 0x0938 casts 29 and 0x0939 casts 11.
 /// Each one stores PartyHealTimer and PartyHealTarget before the cast.
@@ -25,25 +25,18 @@ public sealed class PartyGump : Gump {
     const int HealId = 27;
     const int CureId = 37;
 
-    static readonly List<(uint serial, string name)> Seen = [];
-    static bool _lootKnown;
-    static bool _lootShown;
-
     readonly List<(uint serial, string name)> _members = [];
     readonly List<string> _notes = [];
     TextBox _box;
     string _draft = "";
+    bool _lootShown;
     int _rev;
 
     public static void Poll() {
         var world = UIManager.GetGump<WorldGump>()?.World;
         if (world == null) return;
         var open = UIManager.GetGump<PartyGump>();
-        if (!InParty()) {
-            if (open != null && !open.IsDisposed) open.Dispose();
-        }
-        else if (open == null || open.IsDisposed) UIManager.Add(new PartyGump(world));
-        else open.Apply();
+        if (open != null && !open.IsDisposed) open.Apply();
         while (UOParty.TakeMessage(out var serial, out var text)) {
             var g = UIManager.GetGump<PartyGump>();
             if (g != null && !g.IsDisposed) g.ShowMessage(serial, text);
@@ -57,10 +50,7 @@ public sealed class PartyGump : Gump {
     }
 
     public PartyGump(World world) : base(world, 0, 0) {
-        if (!_lootKnown) {
-            _lootShown = UOParty.CanLoot;
-            _lootKnown = true;
-        }
+        _lootShown = UOParty.CanLoot;
         _rev = UOParty.Revision;
         X = 32;
         Y = 32;
@@ -71,22 +61,36 @@ public sealed class PartyGump : Gump {
     }
 
     public override void OnButtonClick(int buttonID) {
-        if (buttonID == OkId || buttonID == CancelId) {
+        if (buttonID == OkId) {
+            if (UOParty.Leader != 0 && UOParty.CanLoot != _lootShown) {
+                UOParty.CanLoot = _lootShown;
+                UOLoginNet.Send(OutgoingPackets.Send_PartyChangeLootTypeRequest(_lootShown));
+            }
+            Dispose();
+            return;
+        }
+        if (buttonID == CancelId) {
             Dispose();
             return;
         }
         if (buttonID == SendId) {
-            SendText(0);
+            if (UOParty.Leader == 0) World.MessageManager.HandleMessage(null, "You are not in a party.", "System", 0, MessageType.System, 3, 1, false);
+            else {
+                var say = UIManager.GetGump<WorldGump>()?.Say;
+                if (say != null && !say.IsDisposed) {
+                    say.Text = "/";
+                    say.SetKeyboardFocus();
+                }
+            }
             return;
         }
         if (buttonID == LootId) {
             _lootShown = !_lootShown;
-            UOLoginNet.Send(OutgoingPackets.Send_PartyChangeLootTypeRequest(_lootShown));
             Build();
             return;
         }
         if (buttonID == LeaveId) {
-            if (UOParty.Leader == 0) ShowMessage(0, "You are not in a party.");
+            if (UOParty.Leader == 0) World.MessageManager.HandleMessage(null, "You are not in a party.", "System", 0, MessageType.System, 3, 1, false);
             else UOLoginNet.Send(OutgoingPackets.Send_PartyRemoveRequest(UOLoginNet.PlayerSerial));
             return;
         }
@@ -97,14 +101,21 @@ public sealed class PartyGump : Gump {
             return;
         }
         if (buttonID >= TellId && buttonID < TellId + 10) {
-            var serial = Slot(buttonID - TellId);
-            if (serial == 0) ShowMessage(0, "There is no one in that party slot.");
-            else SendText(serial);
+            var index = buttonID - TellId;
+            var serial = Slot(index);
+            if (serial == 0) World.MessageManager.HandleMessage(null, "There is no one in that party slot.", "System", 0, MessageType.System, 3, 1, false);
+            else {
+                var say = UIManager.GetGump<WorldGump>()?.Say;
+                if (say != null && !say.IsDisposed) {
+                    say.Text = $"/{index + 1} ";
+                    say.SetKeyboardFocus();
+                }
+            }
             return;
         }
         if (buttonID >= KickId && buttonID < KickId + 10) {
             var serial = Slot(buttonID - KickId);
-            if (serial == 0) ShowMessage(0, "There is no one in that party slot.");
+            if (serial == 0) World.MessageManager.HandleMessage(null, "There is no one in that party slot.", "System", 0, MessageType.System, 3, 1, false);
             else UOLoginNet.Send(OutgoingPackets.Send_PartyRemoveRequest(serial));
             return;
         }
@@ -116,14 +127,6 @@ public sealed class PartyGump : Gump {
     }
 
     public override void OnKeyboardReturn(int textID, string text) => SendText(0);
-
-    static bool InParty() {
-        if (UOParty.Leader != 0) return true;
-        UOParty.CopyMembers(Seen);
-        for (var i = 0; i < Seen.Count; i++)
-            if (Seen[i].serial != 0) return true;
-        return false;
-    }
 
     static string Format(uint serial, string text) {
         var line = (text ?? "").Replace("\r", " ").Replace("\n", " ");
@@ -147,7 +150,7 @@ public sealed class PartyGump : Gump {
 
     void SendText(uint to) {
         if (UOParty.Leader == 0) {
-            ShowMessage(0, "You are not in a party.");
+            World.MessageManager.HandleMessage(null, "You are not in a party.", "System", 0, MessageType.System, 3, 1, false);
             return;
         }
         var text = _box != null && !_box.IsDisposed ? _box.Text : _draft;

@@ -7,7 +7,6 @@ namespace GameX.EA.UO;
 /// <summary>
 /// ClassicUO ColorPickerBox. The cells store hue ids: start at Graduation + 1, each cell keeps that plus one, then start steps by 5.
 /// A custom palette replaces the start. A nonzero cell is hues.mul at hue - 1, ramp index 31, drawn raw. Hue 0 is white. A missing ramp stays the white pixel the sink hues.
-/// IsModal is stored. UIManager does not block other gumps. A later press outside closes it when that flag is set.
 /// </summary>
 public class ColorPickerBox : Gump {
     // Not a gump id. The sink hues this one white pixel. Hue 0 uses DrawRaw so gump 0xEFEF is not cached.
@@ -55,11 +54,7 @@ public class ColorPickerBox : Gump {
 
     public bool ShowLivePreview { get; set; }
 
-    /// <summary>Stored for the caller. This client does not skip non-modal gumps.</summary>
-    public bool IsModal { get; set; }
-
     /// <summary>After the opening press ends, a left press that is not on this box disposes it.</summary>
-    public bool ModalClickOutsideAreaClosesThisControl { get; set; }
 
     public ushort[] Hues {
         get {

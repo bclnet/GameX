@@ -1,15 +1,17 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
+using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 
 namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO InspectorGump. Rows are the fields this client stores: world actors, worn items,
-/// the player backpack, status, and the property text. Land, static, and multi are not stored.
+/// the player backpack, status, the 0x88 title, and the property text. Land, static, and multi are not stored.
 /// PriorityZ, AlphaHue, and AllowedToDraw are not on these records. Dump writes a trace, not a file.
 /// SDL clipboard is not used. No profile file.
 /// </summary>
@@ -150,6 +152,8 @@ public sealed class InspectorGump : Gump {
                 seen.Hue = it.Hue;
                 seen.HasAmount = true;
                 seen.Amount = it.Count;
+                seen.HasFlags = true;
+                seen.Flags = it.Flags;
                 break;
             case UOContainedState contained:
                 seen.HasSerial = true;
@@ -284,7 +288,7 @@ public sealed class InspectorGump : Gump {
         }
     }
 
-    static void Emit(object obj, Seen seen, List<(string Key, string Value)> rows) {
+    void Emit(object obj, Seen seen, List<(string Key, string Value)> rows) {
         Put(rows, "Type", obj.GetType().Name);
         if (seen.HasGraphic) Put(rows, "Graphics", $"0x{seen.Graphic:X4}");
         if (seen.HasHue) Put(rows, "Hue", $"0x{seen.Hue:X4}");
@@ -309,10 +313,27 @@ public sealed class InspectorGump : Gump {
         }
         if (!string.IsNullOrEmpty(named)) Put(rows, "Name", named);
         if (seen.Mobile) {
+            Put(rows, "Title", UOLoginNet.TitleOf(seen.Serial));
             if (!seen.HasFlags) { seen.HasFlags = true; seen.Flags = UOLoginNet.MobileFlags(seen.Serial); }
             if (!seen.HasNoto) { seen.HasNoto = true; seen.Noto = UOLoginNet.MobileNotoriety(seen.Serial); }
             Put(rows, "IsDead", UOLoginNet.IsDead(seen.Serial).ToString());
+            UOLoginNet.CopyEquip(seen.Serial, _equip);
+            var driving = false;
+            var mounted = false;
+            for (var i = 0; i < _equip.Count; i++) {
+                var worn = _equip[i];
+                if (worn.Serial == 0 || worn.Layer != 0x19) continue;
+                driving = worn.Graphic == 0x3E96;
+                // ClassicUO Mobile.IsMounted: not the boat, and Item.GetGraphicForAnimation is not 0xFFFF.
+                mounted = !driving && MountAnim(worn.Graphic) != 0xFFFF;
+                break;
+            }
+            Put(rows, "IsDrivingABoat", driving.ToString());
+            Put(rows, "IsMounted", mounted.ToString());
             if (seen.Serial == UOLoginNet.PlayerSerial) Put(rows, "SpeedMode", UOLoginNet.SpeedMode.ToString());
+            var renamable = false;
+            if (UOLoginNet.TryStatus(seen.Serial, out var status)) renamable = status.Renamable;
+            Put(rows, "IsRenamable", renamable.ToString());
         }
         if (seen.HasFlags) Put(rows, "Flags", $"0x{seen.Flags:X2}");
         if (seen.HasNoto) Put(rows, "Notoriety", seen.Noto.ToString());
@@ -329,12 +350,129 @@ public sealed class InspectorGump : Gump {
         if (seen.HasLayer) Put(rows, "Layer", $"0x{seen.Layer:X2}");
         if (seen.HasPrice) Put(rows, "Price", seen.Price.ToString());
         if (seen.HasPos && UOLoginNet.PlayerSerial != 0) {
-            var dx = seen.X - UOLoginNet.PlayerX;
-            var dy = seen.Y - UOLoginNet.PlayerY;
+            var dx = seen.X - UOLoginNet.RangeX;
+            var dy = seen.Y - UOLoginNet.RangeY;
             if (dx < 0) dx = -dx;
             if (dy < 0) dy = -dy;
             Put(rows, "Distance", (dx > dy ? dx : dy).ToString());
         }
+    }
+
+    // ClassicUO Item.GetGraphicForAnimation for layer Mount. Ethereal ids return before the table. AnimID wins after it.
+    static ushort MountAnim(ushort graphic) {
+        if (graphic == 0x3E9B || graphic == 0x3E9D) return 0x00C0;
+        if (graphic == 0x3E9C) return 0x00BF;
+        var body = graphic;
+        if (TryMount(graphic, out var anim)) body = anim;
+        var id = AnimId(graphic);
+        if (id != 0) body = id;
+        return body;
+    }
+
+    static ushort AnimId(ushort graphic) {
+        var items = Tiles();
+        if (items == null || graphic >= items.Length) return 0;
+        return (ushort)items[graphic].AnimID;
+    }
+
+    static bool TryMount(ushort graphic, out ushort anim) {
+        anim = 0;
+        switch (graphic) {
+            case 0x3E90: anim = 0x0114; return true;
+            case 0x3E91: anim = 0x0115; return true;
+            case 0x3E92: anim = 0x011C; return true;
+            case 0x3E94: anim = 0x00F3; return true;
+            case 0x3E95: anim = 0x00A9; return true;
+            case 0x3E97: anim = 0x00C3; return true;
+            case 0x3E98: anim = 0x00C2; return true;
+            case 0x3E9A: anim = 0x00C1; return true;
+            case 0x3E9B: anim = 0x00C0; return true;
+            case 0x3E9C: anim = 0x00BF; return true;
+            case 0x3E9D: anim = 0x00C0; return true;
+            case 0x3E9E: anim = 0x00BE; return true;
+            case 0x3EA0: anim = 0x00E2; return true;
+            case 0x3EA1: anim = 0x00E4; return true;
+            case 0x3EA2: anim = 0x00CC; return true;
+            case 0x3EA3: anim = 0x00D2; return true;
+            case 0x3EA4: anim = 0x00DA; return true;
+            case 0x3EA5: anim = 0x00DB; return true;
+            case 0x3EA6: anim = 0x00DC; return true;
+            case 0x3EA7: anim = 0x0074; return true;
+            case 0x3EA8: anim = 0x0075; return true;
+            case 0x3EA9: anim = 0x0072; return true;
+            case 0x3EAA: anim = 0x0073; return true;
+            case 0x3EAB: anim = 0x00AA; return true;
+            case 0x3EAC: anim = 0x00AB; return true;
+            case 0x3EAD: anim = 0x0084; return true;
+            case 0x3EAF: anim = 0x0078; return true;
+            case 0x3EB0: anim = 0x0079; return true;
+            case 0x3EB1: anim = 0x0077; return true;
+            case 0x3EB2: anim = 0x0076; return true;
+            case 0x3EB3: anim = 0x0090; return true;
+            case 0x3EB4: anim = 0x007A; return true;
+            case 0x3EB5: anim = 0x00B1; return true;
+            case 0x3EB6: anim = 0x00B2; return true;
+            case 0x3EB7: anim = 0x00B3; return true;
+            case 0x3EB8: anim = 0x00BC; return true;
+            case 0x3EBA: anim = 0x00BB; return true;
+            case 0x3EBB: anim = 0x0319; return true;
+            case 0x3EBC: anim = 0x0317; return true;
+            case 0x3EBD: anim = 0x031A; return true;
+            case 0x3EBE: anim = 0x031F; return true;
+            case 0x3EC3: anim = 0x02D4; return true;
+            case 0x3EC5: anim = 0x00D5; return true;
+            case 0x3EC6: anim = 0x01B0; return true;
+            case 0x3EC7: anim = 0x04E6; return true;
+            case 0x3EC8: anim = 0x04E7; return true;
+            case 0x3EC9: anim = 0x042D; return true;
+            case 0x3ECA: anim = 0x0579; return true;
+            case 0x3ECB: anim = 0x057F; return true;
+            case 0x3ECC: anim = 0x0582; return true;
+            case 0x3ECD: anim = 0x0580; return true;
+            case 0x3ECE: anim = 0x059A; return true;
+            case 0x3ECF: anim = 0x05A0; return true;
+            case 0x3ED0: anim = 0x05A1; return true;
+            case 0x3ED1: anim = 0x05E6; return true;
+            case 0x3ED2: anim = 0x05F6; return true;
+            case 0x3ED3: anim = 0x05F7; return true;
+            case 0x3ED4: anim = 0x060A; return true;
+            case 0x3ED5: anim = 0x060B; return true;
+            case 0x3ED6: anim = 0x060C; return true;
+            case 0x3ED7: anim = 0x060D; return true;
+            case 0x3ED8: anim = 0x060F; return true;
+            case 0x3ED9: anim = 0x0610; return true;
+            case 0x3EDA: anim = 0x0590; return true;
+            case 0x3EDB: anim = 0x0611; return true;
+            case 0x3EDC: anim = 0x0666; return true;
+            case 0x3EDD: anim = 0x0581; return true;
+            case 0x3EDE: anim = 0x0673; return true;
+            case 0x3EDF: anim = 0x0674; return true;
+            case 0x3EE0: anim = 0x0675; return true;
+            case 0x3EE1: anim = 0x0678; return true;
+            case 0x3EE2: anim = 0x0679; return true;
+            case 0x3EE4: anim = 0x06C1; return true;
+            case 0x3F3A: anim = 0x00D5; return true;
+            default: return false;
+        }
+    }
+
+    static Binary_TileData.ItemData[] _tiles;
+    static bool _tilesMiss;
+
+    static Binary_TileData.ItemData[] Tiles() {
+        if (_tiles != null || _tilesMiss) return _tiles;
+        var root = UltimaOnline.Current?.ClientPath;
+        if (string.IsNullOrEmpty(root)) return null;
+        _tilesMiss = true;
+        try {
+            var path = Path.Combine(root, "tiledata.mul");
+            if (!File.Exists(path)) return null;
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using var r = new BinaryReader(fs);
+            _tiles = new Binary_TileData(r).ItemDatas;
+        }
+        catch { _tiles = null; }
+        return _tiles;
     }
 
     static void Put(List<(string Key, string Value)> rows, string key, string value) {

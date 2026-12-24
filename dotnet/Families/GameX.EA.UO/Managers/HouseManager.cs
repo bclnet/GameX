@@ -10,17 +10,19 @@ namespace GameX.EA.UO;
 
 public sealed class HouseManager {
     readonly struct Piece {
-        public Piece(ushort graphic, int x, int y, sbyte z) {
+        public Piece(ushort graphic, int x, int y, sbyte z, ushort hue) {
             Graphic = graphic;
             X = x;
             Y = y;
             Z = z;
+            Hue = hue;
         }
 
         public ushort Graphic { get; }
         public int X { get; }
         public int Y { get; }
         public sbyte Z { get; }
+        public ushort Hue { get; }
     }
 
     private sealed class House {
@@ -30,10 +32,14 @@ public sealed class HouseManager {
 
         public void ClearComponents() {
             _pieces.Remove(Serial);
+            _loaded.Remove(Serial);
+            _placedAt.Remove(Serial);
         }
     }
 
     static readonly Dictionary<uint, List<Piece>> _pieces = new Dictionary<uint, List<Piece>>();
+    static readonly Dictionary<uint, UOCustomHouse> _loaded = new Dictionary<uint, UOCustomHouse>();
+    static readonly Dictionary<uint, (int X, int Y, int Z)> _placedAt = new Dictionary<uint, (int X, int Y, int Z)>();
     readonly Dictionary<uint, House> _houses = new Dictionary<uint, House>();
     readonly World _world;
 
@@ -72,8 +78,8 @@ public sealed class HouseManager {
 
     public bool IsHouseInRange(uint serial, int distance) {
         if (TryGetHouse(serial, out _)) {
-            int currX = UOLoginNet.PlayerX;
-            int currY = UOLoginNet.PlayerY;
+            int currX = UOLoginNet.RangeX;
+            int currY = UOLoginNet.RangeY;
 
             //if (World.Player.IsMoving)
             //{
@@ -92,7 +98,9 @@ public sealed class HouseManager {
                 return true;
             }
 
-            // no MultiDistanceBonus
+            // ClassicUO LoadMulti: MultiDistanceBonus is the farthest multi extent.
+            if (TryMultiRect(found.Graphic, out short minX, out short minY, out short maxX, out short maxY))
+                distance += Math.Max(Math.Max(Math.Abs(minX), maxX), Math.Max(Math.Abs(minY), maxY));
             return Math.Abs(found.X - currX) <= distance && Math.Abs(found.Y - currY) <= distance;
         }
 
@@ -141,10 +149,12 @@ public sealed class HouseManager {
         }
 
         _houses.Clear();
+        _loaded.Clear();
+        _placedAt.Clear();
     }
 
-    /// <summary>Places one 0xD8 house. A missing foundation leaves the previous pieces. Mode 2 waits on the multi rectangle.</summary>
-    public static void Load(UOCustomHouse house) {
+    /// <summary>Places one 0xD8 house. False when the foundation is missing or MultiInfo is the zero rectangle. Mode 2 waits on the multi rectangle.</summary>
+    public static bool Load(UOCustomHouse house) {
         var mobiles = new List<UOMobileState>();
         var items = new List<UOItemState>();
         UOLoginNet.CopyActors(mobiles, items);
@@ -154,15 +164,23 @@ public sealed class HouseManager {
             foundation = items[i];
             break;
         }
-        if (foundation == null) return;
+        if (foundation == null) return false;
         var fx = foundation.Value.X;
         var fy = foundation.Value.Y;
         var fz = foundation.Value.Z;
+        var fh = foundation.Value.Hue;
         var placed = new List<Piece>();
         var planes = house.Planes ?? Array.Empty<UOHousePlane>();
         var sawRect = false;
         var haveRect = false;
-        short minX = 0, minY = 0, maxY = 0;
+        short minX = 0, minY = 0, maxX = 0, maxY = 0;
+        // ClassicUO CustomHouse returns when MultiInfo is the zero rectangle. A missing multi.mul is not that rectangle.
+        if (TryMultiRect(foundation.Value.Graphic, out minX, out minY, out maxX, out maxY) && minX == 0 && minY == 0 && maxX == 0 && maxY == 0) {
+            _pieces[house.Serial] = placed;
+            _loaded[house.Serial] = house;
+            _placedAt[house.Serial] = (fx, fy, fz);
+            return false;
+        }
         for (var p = 0; p < planes.Length; p++) {
             var plane = planes[p];
             var rows = plane.Components;
@@ -179,20 +197,100 @@ public sealed class HouseManager {
                     }
                     if (!haveRect || !TryMode2(plane.PlaneZ, tile.Index, minX, minY, maxY, out ox, out oy)) continue;
                 }
-                placed.Add(new Piece(tile.Id, fx + ox, fy + oy, (sbyte)(fz + tile.Z)));
+                placed.Add(new Piece(tile.Id, fx + ox, fy + oy, (sbyte)(fz + tile.Z), fh));
             }
         }
         _pieces[house.Serial] = placed;
+        _loaded[house.Serial] = house;
+        _placedAt[house.Serial] = (fx, fy, fz);
+        return true;
+    }
+
+    /// <summary>ClassicUO House.Generate after a boat tile move. Reloads stored 0xD8 pieces at the foundation's current tile.</summary>
+    public static void ReloadMoved() {
+        if (_loaded.Count == 0) return;
+        var mobiles = new List<UOMobileState>();
+        var items = new List<UOItemState>();
+        UOLoginNet.CopyActors(mobiles, items);
+        var moved = new List<UOCustomHouse>();
+        foreach (var kv in _loaded) {
+            UOItemState? foundation = null;
+            for (var i = 0; i < items.Count; i++) {
+                if (items[i].Serial != kv.Key) continue;
+                foundation = items[i];
+                break;
+            }
+            if (foundation == null) continue;
+            if (_placedAt.TryGetValue(kv.Key, out var at) && at.X == foundation.Value.X && at.Y == foundation.Value.Y && at.Z == foundation.Value.Z) continue;
+            moved.Add(kv.Value);
+        }
+        for (var i = 0; i < moved.Count; i++) Load(moved[i]);
     }
 
     /// <summary>Appends tiles on this cell. Graphic is the multi id. Does not clear dest.</summary>
-    public static void CopyPieces(int wx, int wy, List<(ushort graphic, sbyte z)> dest) {
+    public static void CopyPieces(int wx, int wy, List<(ushort graphic, sbyte z)> dest) => CopyPieces(wx, wy, dest, false);
+
+    /// <summary>ClassicUO SetOtherHousesState. A draw skips every house except the open editor.</summary>
+    public static void CopyDrawnPieces(int wx, int wy, List<(ushort graphic, sbyte z)> dest) => CopyPieces(wx, wy, dest, true);
+
+    /// <summary>ClassicUO Pathfinder CreateItemList. While the editor is open, another house keeps its piece and drops the impassable bit.</summary>
+    public static void CopyWalkPieces(int wx, int wy, List<(ushort graphic, sbyte z, bool drop)> dest) {
+        var hide = UIManager.GetGump<HouseCustomizationGump>();
         foreach (var kv in _pieces) {
+            var drop = hide != null && kv.Key != hide.LocalSerial;
+            var list = kv.Value;
+            for (var i = 0; i < list.Count; i++) {
+                var piece = list[i];
+                if (piece.X != wx || piece.Y != wy) continue;
+                dest.Add((piece.Graphic, piece.Z, drop));
+            }
+        }
+    }
+
+    static void CopyPieces(int wx, int wy, List<(ushort graphic, sbyte z)> dest, bool drawn) {
+        var hide = drawn ? UIManager.GetGump<HouseCustomizationGump>() : null;
+        foreach (var kv in _pieces) {
+            if (hide != null && kv.Key != hide.LocalSerial) continue;
             var list = kv.Value;
             for (var i = 0; i < list.Count; i++) {
                 var piece = list[i];
                 if (piece.X != wx || piece.Y != wy) continue;
                 dest.Add((piece.Graphic, piece.Z));
+            }
+        }
+    }
+
+    /// <summary>ClassicUO House.Generate sets each custom piece hue from the foundation item.</summary>
+    public static void RecopyHue(uint serial) {
+        if (!_pieces.TryGetValue(serial, out var list)) return;
+        var mobiles = new List<UOMobileState>();
+        var items = new List<UOItemState>();
+        UOLoginNet.CopyActors(mobiles, items);
+        ushort hue = 0;
+        var found = false;
+        for (var i = 0; i < items.Count; i++) {
+            if (items[i].Serial != serial) continue;
+            hue = items[i].Hue;
+            found = true;
+            break;
+        }
+        if (!found) return;
+        for (var i = 0; i < list.Count; i++) {
+            var piece = list[i];
+            list[i] = new Piece(piece.Graphic, piece.X, piece.Y, piece.Z, hue);
+        }
+    }
+
+    /// <summary>Appends piece hues on this cell in the same order CopyDrawnPieces appends graphics. Does not clear dest.</summary>
+    public static void CopyPieceHues(int wx, int wy, List<ushort> dest) {
+        var hide = UIManager.GetGump<HouseCustomizationGump>();
+        foreach (var kv in _pieces) {
+            if (hide != null && kv.Key != hide.LocalSerial) continue;
+            var list = kv.Value;
+            for (var i = 0; i < list.Count; i++) {
+                var piece = list[i];
+                if (piece.X != wx || piece.Y != wy) continue;
+                dest.Add(piece.Hue);
             }
         }
     }

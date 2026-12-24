@@ -6,6 +6,7 @@ namespace GameX.EA.UO;
 public class ColorBox : Control {
     public ColorBox(int width, int height, ushort hue) {
         CanMove = false;
+        AcceptMouseInput = true;
         Width = width;
         Height = height;
         Hue = hue;
@@ -25,7 +26,9 @@ public class ColorBox : Control {
 
     static byte[] Solid(ushort hue) {
         ushort c;
-        if (hue != 0 && UltimaOnline.Current != null && UltimaOnline.Current.TryHueRamp(hue & 0x3FFF, out var ramp) && ramp != null && ramp.Length > 31)
+        var index = hue & 0x3FFF;
+        if (index != 0) index--;
+        if (index != 0 && UltimaOnline.Current != null && UltimaOnline.Current.TryHueRamp(index, out var ramp) && ramp != null && ramp.Length > 31)
             c = (ushort)(ramp[31] | 0x8000);
         else if (hue == 0) c = 0xFFFF;
         else {

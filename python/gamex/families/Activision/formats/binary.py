@@ -2,20 +2,147 @@
 # Binary_IW lives in iw+fastfile.
 from __future__ import annotations
 import os
+from enum import IntEnum
 from openx.core import BinaryReader
-from gamex import Archive, FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager
+from openx.gfx import TextureAsBytes, ITexture, TextureFlags, TextureFormat, TexturePixel
+from gamex import ArcBinaryT, Archive, BinaryArchive, FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager
+import importlib
+CascContext = importlib.import_module('gamex.families.Activision.formats.blizzard+casc.cascContext').CascContext
 
 # Nameless fastfile rows are the index record. These factories do not read it.
 
 #region Binary_Iwi
+# https://github.com/XLabsProject/img-format-helper - IWI
+# https://github.com/DentonW/DevIL/blob/master/DevIL/src-IL/src/il_iwi.cpp - IWI
+# https://github.com/XLabsProject/img-format-helper - IWI
 
-# C# Binary_Iwi reads the IWi header. This stub does not.
-class Binary_Iwi(IHaveMetaInfo):
+# C# MathX.NextPower. Python MathX has no twin.
+def _nextPower(value: int, power: int = 2) -> int:
+    newValue = 1
+    if (power % 2) != 0: raise NotImplementedError()
+    shift = power // 2
+    while newValue < value: newValue <<= shift
+    return newValue
+
+class Binary_Iwi(IHaveMetaInfo, ITexture):
     @staticmethod
-    async def factory(r: BinaryReader, f: FileSource, s: Archive): return Binary_Iwi()
+    async def factory(r: BinaryReader, f: FileSource, s: Archive): return Binary_Iwi(r)
+
+    #region Headers
+
+    class VERSION(IntEnum):
+        COD2 = 0x05
+        COD4 = 0x06
+        COD5 = 0x06
+        CODMW2 = 0x08
+        CODMW3 = 0x08
+        CODBO1 = 0x0D
+        CODBO2 = 0x1B
+
+    class FORMAT(IntEnum):
+        ARGB32 = 0x01
+        RGB24 = 0x02
+        GA16 = 0x03
+        A8 = 0x04
+        A8b = 0x05
+        JPG = 0x07
+        DXT1 = 0x0B
+        DXT2 = 0x0C
+        DXT3 = 0x0D
+        DXT5 = 0x0E
+
+    class FLAGS(IntEnum):
+        NOPICMIP = 1 << 0
+        NOMIPMAPS = 1 << 1
+        CUBEMAP = 1 << 2
+        VOLMAP = 1 << 3
+        STREAMING = 1 << 4
+        LEGACY_NORMALS = 1 << 5
+        CLAMP_U = 1 << 6
+        CLAMP_V = 1 << 7
+
+    class FLAGS_EXT(IntEnum):
+        DYNAMIC = 1 << 16
+        RENDER_TARGET = 1 << 17
+        SYSTEMMEM = 1 << 18
+
+    class HEADER:
+        MAGIC = 0x69574900
+        _struct = ('<2c3H', 8)
+        def __init__(self, t):
+            fmt, flags, self.width, self.height, self.depth = t
+            self.format = fmt[0]
+            self.flags = flags[0]
+
+        def verify(self) -> None:
+            if self.width == 0 or self.height == 0: raise Exception('Invalid DDS file header')
+            if self.format >= Binary_Iwi.FORMAT.DXT1 and self.format <= Binary_Iwi.FORMAT.DXT5 and self.width != _nextPower(self.width) and self.height != _nextPower(self.height): raise Exception('DXT images must have power-of-2 dimensions..')
+            if self.format > Binary_Iwi.FORMAT.DXT5: raise Exception(f'Unknown Format: {self.format}')
+
+        @staticmethod
+        def read(r: BinaryReader):
+            magic = r.readUInt32()
+            version = magic >> 24
+            magic <<= 8
+            magic &= 0xFFFFFFFF
+            if magic != Binary_Iwi.HEADER.MAGIC: raise Exception(f'Invalid IWI file magic: {magic}.')
+            if version == Binary_Iwi.VERSION.CODMW2: r.seek(8)
+            header = r.readS(Binary_Iwi.HEADER)
+            header.verify()
+
+            # read mips offsets
+            match version:
+                case Binary_Iwi.VERSION.COD2: r.seek(0xC)
+                case Binary_Iwi.VERSION.COD4: r.seek(0xC)
+                case Binary_Iwi.VERSION.CODMW2: r.seek(0x10)
+                case Binary_Iwi.VERSION.CODBO1: r.seek(0x10)
+                case Binary_Iwi.VERSION.CODBO2: r.seek(0x20)
+                case _: raise Exception(f'Invalid IWI Version: {version}.')
+
+            mips = r.readPArray(None, 'i', 4 if version < Binary_Iwi.VERSION.CODBO1 else 8)
+            mipsLength = 1 if mips[0] == mips[1] or mips[0] == mips[-1] else len(mips) - 1
+            mipsBase = r.tell() if mipsLength == 1 else mips[-1]
+            size = r.length - mipsBase
+            ranges = [range(mips[i + 1] - mipsBase, mips[i] - mipsBase) for i in range(mipsLength)] if mipsLength > 1 else [range(0, size)]
+            r.seek(mipsBase)
+            FORMAT = Binary_Iwi.FORMAT
+            match header.format:
+                case FORMAT.ARGB32: format = (FORMAT.ARGB32, (TextureFormat.ARGB32, TexturePixel.Unknown))
+                case FORMAT.RGB24: format = (FORMAT.RGB24, (TextureFormat.RGB24, TexturePixel.Unknown))
+                case FORMAT.DXT1: format = (FORMAT.DXT1, (TextureFormat.DXT1, TexturePixel.Unknown))
+                case FORMAT.DXT2: format = (FORMAT.DXT2, (TextureFormat.DXT3, TexturePixel.Unknown))
+                case FORMAT.DXT3: format = (FORMAT.DXT3, (TextureFormat.DXT3, TexturePixel.Unknown))
+                case FORMAT.DXT5: format = (FORMAT.DXT5, (TextureFormat.DXT5, TexturePixel.Unknown))
+                case _: raise Exception(f'Format: {FORMAT(header.format).name if header.format in FORMAT._value2member_map_ else header.format}')
+            return r.readBytes(size), header, ranges, format
+
+    #endregion
+
+    def __init__(self, r: BinaryReader):
+        self.bytes, self.header, self.mips, self.format = self.HEADER.read(r)
+        self.width = self.header.width
+        self.height = self.header.height
+        self.depth = 0
+        self.mipMaps = len(self.mips)
+        self.texFlags = TextureFlags.CUBE_TEXTURE if (self.header.flags & self.FLAGS.CUBEMAP) != 0 else 0
+
+    #region ITexture
+    width: int = 0
+    height: int = 0
+    depth: int = 0
+    mipMaps: int = 1
+    texFlags: TextureFlags = 0
+    def create(self, platform: str, func: callable): return func(TextureAsBytes(self.bytes, self.format[1], self.mips))
+    #endregion
 
     def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]: return [
-        MetaInfo(None, MetaContent(type='IWI', name=os.path.basename(file.path), value=self))
+        MetaInfo(None, MetaContent(type='Texture', name=os.path.basename(file.path), value=self)),
+        MetaInfo('Texture', items=[
+            MetaInfo(f'Format: {self.format[0].name}'),
+            MetaInfo(f'Width: {self.header.width}'),
+            MetaInfo(f'Height: {self.header.height}'),
+            MetaInfo(f'Mipmaps: {len(self.mips)}'),
+            ])
         ]
 
 #endregion
@@ -605,5 +732,24 @@ class Binary_Sfx(IHaveMetaInfo):
     def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]: return [
         MetaInfo(None, MetaContent(type='SFX', name=os.path.basename(file.path), value=self))
         ]
+
+#endregion
+
+#region Binary_Blizzard
+
+class Binary_Blizzard(ArcBinaryT):
+    casc = None
+
+    def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
+        files = source.files = []
+
+        # load casc
+        editions = source.game.editions
+        product = next(iter(editions))
+        self.casc = CascContext()
+        self.casc.read(source.binPath, product, files)
+
+    def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None):
+        return self.casc.readData(file)
 
 #endregion

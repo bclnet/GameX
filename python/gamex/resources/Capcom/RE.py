@@ -13,7 +13,7 @@ class MurmurHash3:
     def hash2(data: bytes) -> int:
         h = MurmurHash3.Seed; k = 0; l = 0
         r = BytesIO(data)
-        chunk = r.readBytes(4)
+        chunk = r.read(4)
         while (chunkLength := len(chunk)) > 0:
             l += chunkLength
             match chunkLength:
@@ -23,7 +23,7 @@ class MurmurHash3:
                 case 3: k = (chunk[0] | chunk[1] << 8 | chunk[2] << 16); k = k*MurmurHash3.C1&0xffffffff; k = MurmurHash3._rotl32(k, 15); k = k*MurmurHash3.C2&0xffffffff; h ^= k
                 case 2: k = (chunk[0] | chunk[1] << 8); k = k*MurmurHash3.C1&0xffffffff; k = MurmurHash3._rotl32(k, 15); k = k*MurmurHash3.C2&0xffffffff; h ^= k
                 case 1: k = (chunk[0]); k = k*MurmurHash3.C1&0xffffffff; k = MurmurHash3._rotl32(k, 15); k = k*MurmurHash3.C2&0xffffffff; h ^= k
-            chunk = r.readBytes(4)
+            chunk = r.read(4)
         h ^= l
         h = MurmurHash3._fmix(h)
         return h
@@ -37,7 +37,7 @@ class MurmurHash3:
         h ^= h >> 16
         return h
 
-file = resources.files().joinpath('resources', 'Capcom/RE.zip').open('rb')
+file = resources.files().joinpath('RE.zip').open('rb')
 arc: ZipFile = ZipFile(file, 'r')
 files: dict[str, object] = { x.filename:x for x in arc.infolist() }
 hashLookup: dict[str, dict[int, str]] = {}
@@ -55,4 +55,5 @@ def getHashLookup(path: str) -> dict[int, str]:
             if hash in value:
                 print(f'[COLLISION]: {value[hash]} <-> {line}')
             value[hash] = line
+    hashLookup[path] = value
     return value

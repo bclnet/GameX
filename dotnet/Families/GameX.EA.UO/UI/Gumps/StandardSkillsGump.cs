@@ -12,8 +12,8 @@ namespace GameX.EA.UO;
 /// Show Real prints BaseValue, Show Caps prints Cap, and the total is every stored skill.
 /// The total uses BaseValue only while Show Real is on. Lock art is 0x0984, 0x0986, and 0x082C.
 /// A lock click cycles 0, 1, 2 and sends 0x3A. Clickable stores the action flag, and a clickable skill adds the use button.
-/// Shift-click opens one SkillButtonGump. Double-click calls UseSkill. Delete is not forwarded, and a
-/// skill is not dragged between groups. The scroll is 0x1F40 and grows from 274 to 800.
+/// Shift-click opens one SkillButtonGump. A left-up of a clickable skill outside this gump opens one SkillButtonGump. Delete removes the selected
+/// group. A skill dragged onto another group moves into that group. The scroll is 0x1F40 and grows from 274 to 800.
 /// </summary>
 public sealed class StandardSkillsGump : Gump {
     const int DiffY = 22;
@@ -27,8 +27,6 @@ public sealed class StandardSkillsGump : Gump {
     static readonly byte[] Beige = { 0xDB, 0xFB };
     static readonly byte[] Bisque = { 0x98, 0xFF };
     static readonly byte[] Wheat = { 0x76, 0xFB };
-
-    static SkillsGroupManager _manager;
 
     readonly List<UOSkillState> _src = new List<UOSkillState>();
     readonly Dictionary<ushort, UOSkillState> _map = new Dictionary<ushort, UOSkillState>();
@@ -81,7 +79,7 @@ public sealed class StandardSkillsGump : Gump {
         var expander = new Button(0x7FBEEF, 0x082E, 0x082F) { ButtonAction = ButtonAction.Activate };
         _expander = expander.IsDisposed ? null : expander;
         if (_expander != null) Add(_expander);
-        var newer = new Button(0, 0x083A, 0x083A, 0x083A) { X = 60, ButtonAction = ButtonAction.Activate };
+        var newer = new Button(0, 0x083A, 0x083A, 0x083A) { X = 60, ButtonAction = ButtonAction.Activate, ContainsByBounds = true };
         _newGroup = newer.IsDisposed ? null : newer;
         if (_newGroup != null) Add(_newGroup);
         var real = new Checkbox(0x938, 0x939, " - Show Real", 1, 0x0386, false);
@@ -120,6 +118,7 @@ public sealed class StandardSkillsGump : Gump {
 
     public override void Update() {
         Drag();
+        MoveSkill();
         var rev = UOLoginNet.WorldRevision;
         if (rev != _rev) {
             _rev = rev;
@@ -141,12 +140,7 @@ public sealed class StandardSkillsGump : Gump {
         Sum();
     }
 
-    static SkillsGroupManager Manager(World world) {
-        if (_manager != null) return _manager;
-        _manager = new SkillsGroupManager(world);
-        _manager.Load();
-        return _manager;
-    }
+    static SkillsGroupManager Manager(World world) => world.SkillsGroupManager;
 
     void AddGroup() {
         var group = new SkillsGroup { Name = "New Group" };
@@ -159,7 +153,7 @@ public sealed class StandardSkillsGump : Gump {
     }
 
     void ConfirmReset() {
-        UIManager.Add(new QuestionGump(World, "Skills will be placed in default groups.\nDo you want reset all groups?", yes => {
+        UIManager.Add(new MessageBoxGump(World, 300, 200, "Skills will be placed in default groups.\nDo you want reset all groups?", yes => {
             if (!yes || IsDisposed) return;
             var manager = Manager(World);
             manager.Groups.Clear();
@@ -172,7 +166,7 @@ public sealed class StandardSkillsGump : Gump {
             LoadSkills();
             Sum();
             Arrange();
-        }));
+        }, false, MessageButtonType.OK_CANCEL));
     }
 
     void LoadSkills() {
@@ -268,6 +262,18 @@ public sealed class StandardSkillsGump : Gump {
             if (_h > MaxH) _h = MaxH;
         }
         else _dragging = false;
+    }
+
+    void MoveSkill() {
+        if (!Mouse.LButtonPressed) return;
+        GroupControl group = null;
+        for (var c = UIManager.MouseOverControl; c != null; c = c.Parent) {
+            if (c is GroupControl g && !g.IsDisposed) {
+                group = g;
+                break;
+            }
+        }
+        group?.TakeDragged();
     }
 
     void Layout() {
@@ -391,7 +397,7 @@ public sealed class StandardSkillsGump : Gump {
         _icon.X = _minimized ? 0 : 160;
     }
 
-    bool Minimized {
+    public bool Minimized {
         get => _minimized;
         set {
             if (_minimized == value) return;
@@ -421,10 +427,10 @@ public sealed class StandardSkillsGump : Gump {
 
         public IconPic(StandardSkillsGump owner) : base(160, 0, 0x82D, 0) => _owner = owner;
 
-        public override bool OnMouseDoubleClick(int x, int y) {
-            if (!_owner.Minimized) return false;
-            _owner.Minimized = false;
-            return true;
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            // ClassicUO skills restore does not set Result. The GumpPic default still bubbles.
+            if (button == 1 && _owner.Minimized) _owner.Minimized = false;
+            return base.OnMouseDoubleClick(x, y, button);
         }
     }
 
@@ -505,14 +511,16 @@ public sealed class StandardSkillsGump : Gump {
             _owner = owner;
             _group = group;
             X = 3;
-            Width = 255;
+            Width = 200;
             Height = 20;
             CanMove = false;
             AcceptMouseInput = true;
-            WantUpdateSize = false;
+            AcceptKeyboardInput = true;
+            WantUpdateSize = true;
             var button = new Button(1000, 0x0827, 0x0827, 0x0827) {
                 ButtonAction = ButtonAction.Activate,
                 IsVisible = false,
+                ContainsByBounds = true,
             };
             _button = button.IsDisposed ? null : button;
             if (_button != null) Add(_button);
@@ -577,6 +585,72 @@ public sealed class StandardSkillsGump : Gump {
             return false;
         }
 
+        internal void TakeDragged() {
+            if (UIManager.LastControlMouseDown(1) is SkillItem skillControl) {
+                if (skillControl.Parent != this) {
+                    var originalGroup = skillControl.Parent as GroupControl;
+                    if (originalGroup != null) {
+                        if (!_group.Contains((byte)skillControl.Index)) {
+                            byte index = (byte)skillControl.Index;
+                            originalGroup._skills.Remove(skillControl);
+                            originalGroup._group.Remove(index);
+                            _group.Add(index);
+                            _group.Sort();
+                            if (originalGroup._button != null && !originalGroup._button.IsDisposed)
+                                originalGroup._button.IsVisible = originalGroup._skills.Count != 0;
+                            var itemCount = _group.Count;
+                            for (var i = 0; i < itemCount; i++) {
+                                if (_group.GetSkill(i) == index) {
+                                    _skills.Insert(i, skillControl);
+                                    skillControl.Parent = this;
+                                    skillControl.IsVisible = !_minimized;
+                                    if (_button != null && !_button.IsDisposed && !_button.IsVisible)
+                                        _button.IsVisible = true;
+                                    break;
+                                }
+                            }
+                            UpdateSkillsPosition();
+                            originalGroup.UpdateSkillsPosition();
+                        }
+                    }
+                }
+            }
+        }
+
+        public override bool OnKeyUp(int key, int mod) {
+            var handled = base.OnKeyUp(key, mod);
+            if (key == 127 && _status == 1) {
+                if (_owner.World.SkillsGroupManager.Remove(_group)) {
+                    var first = _owner._groups[0];
+                    while (true) {
+                        SkillItem skillControl = null;
+                        for (var n = 0; n < Children.Count; n++) {
+                            if (Children[n] is SkillItem item) {
+                                skillControl = item;
+                                break;
+                            }
+                        }
+                        if (skillControl == null) break;
+                        var itemCount = first._group.Count;
+                        for (var i = 0; i < itemCount; i++) {
+                            if (first._group.GetSkill(i) == skillControl.Index) {
+                                first._skills.Insert(i, skillControl);
+                                skillControl.Parent = first;
+                                skillControl.IsVisible = !first._minimized;
+                                if (first._button != null && !first._button.IsDisposed && !first._button.IsVisible)
+                                    first._button.IsVisible = true;
+                                break;
+                            }
+                        }
+                    }
+                    _skills.Clear();
+                    Dispose();
+                    first.UpdateSkillsPosition();
+                }
+            }
+            return handled;
+        }
+
         public override void OnButtonClick(int buttonID) {
             if (buttonID == 1000) IsMinimized = !IsMinimized;
         }
@@ -615,6 +689,9 @@ public sealed class StandardSkillsGump : Gump {
             _status++;
             if (_status >= 3) _status = 0;
             if (was == 2) Commit(_box.Text);
+            if (was == 1 && UIManager.KeyboardFocusControl == this)
+                UIManager.KeyboardFocusControl = null;
+            if (_status == 1) UIManager.KeyboardFocusControl = this;
             ApplyStatus();
         }
 
@@ -653,6 +730,15 @@ public sealed class StandardSkillsGump : Gump {
 
         void Measure() {
             Height = _minimized || _skills.Count == 0 ? 20 : 17 + _skills.Count * 17;
+        }
+
+        void UpdateSkillsPosition() {
+            var currY = 17;
+            for (var i = 0; i < _skills.Count; i++) {
+                _skills[i].Y = currY;
+                currY += 17;
+            }
+            Measure();
         }
 
         sealed class EditHit : Control {
@@ -722,6 +808,7 @@ public sealed class StandardSkillsGump : Gump {
             var button = new Button(1, graphic, graphic, graphic) {
                 X = 251,
                 ButtonAction = ButtonAction.Activate,
+                ContainsByBounds = true,
             };
             if (button.IsDisposed) _lock = null;
             else {
@@ -763,12 +850,28 @@ public sealed class StandardSkillsGump : Gump {
                 return;
             }
             var skill = _owner.State(Index);
+            var gump = new SkillButtonGump(_owner.World, Index, SkillName(skill), Mouse.Position.X - 44, Mouse.Position.Y - 22);
+            UIManager.Add(gump);
+            UIManager.AttemptDragControl(gump, true);
+        }
+
+        public override void OnMouseUp(int x, int y, int button) {
+            if (button != 1) return;
+            // GameX UIManager clears the pressed control before OnMouseUp. ClassicUO still holds it, so a null last control is this row.
+            var last = UIManager.LastControlMouseDown(1);
+            if (last != null && last != this) return;
+            if (!_owner.State(Index).Clickable) return;
+            var over = UIManager.MouseOverControl;
+            if (over != null && GumpOf(over) == GumpOf(this)) return;
+            SkillButtonGump.Find(Index)?.Dispose();
+            var skill = _owner.State(Index);
             UIManager.Add(new SkillButtonGump(_owner.World, Index, SkillName(skill), Mouse.Position.X - 44, Mouse.Position.Y - 22));
         }
 
-        public override bool OnMouseDoubleClick(int x, int y) {
-            UOLoginNet.UseSkill(Index);
-            return true;
+        static Gump GumpOf(Control c) {
+            for (var p = c; p != null; p = p.Parent)
+                if (p is Gump g) return g;
+            return null;
         }
 
         public override bool Draw(int x, int y) {

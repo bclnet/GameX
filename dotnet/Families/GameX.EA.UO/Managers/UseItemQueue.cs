@@ -39,7 +39,23 @@ public sealed class UseItemQueue {
                     serial |= 0x8000_0000;
                 }
 
+                // ClassicUO GameActions.DoubleClick. The mobile bit is already set, so this serial is not a mobile.
                 UOLoginNet.Send(OutgoingPackets.Send_DoubleClick(serial));
+
+                _world.Macros.NoteLastObject(serial);
+                ushort body = 0;
+                if (_world.Mobiles.TryGetValue(serial, out object raw) && raw is Mobile mobile) {
+                    body = mobile.Body;
+                }
+                else if (serial == UOLoginNet.PlayerSerial) {
+                    body = UOLoginNet.PlayerBody;
+                }
+
+                if (SerialHelper.IsItem(serial) || (SerialHelper.IsMobile(serial) && MacroManager.Human(body))) {
+                    if (SerialHelper.IsMobile(serial)) {
+                        _world.TargetManager.NewTargetSystemSerial = serial;
+                    }
+                }
             }
         }
     }

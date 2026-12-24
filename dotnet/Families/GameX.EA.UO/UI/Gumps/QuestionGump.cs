@@ -15,7 +15,7 @@ public sealed class QuestionGump : Gump {
         _result = result;
         CanCloseWithRightClick = true;
         CanMove = false;
-        AcceptMouseInput = true;
+        IsModal = true;
         WantUpdateSize = false;
         Add(new GumpPic(0, 0, 0x0816, 0));
         Add(new Label(message, false, 0x0386, 1) { X = 33, Y = 30 });

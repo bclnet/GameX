@@ -1,7 +1,8 @@
-# Twin of Families/GameX.Activision/Formats/IW+FastFile/Binary.cs for the .ff read, ReadData, and FastFile readers.
-# CASC, .iwd, .pak, .ipak, and .xpak are not ported. Binary_Iwi here does not decode; the C# reader does.
+# Twin of Families/GameX.Activision/Formats/IW+FastFile/Binary.cs for the .ff, .iwd/.pk3, and .xpak listing, ReadData, and FastFile readers.
+# .iwd/.pk3 and .xpak listing are ported. CASC, .pak, and .ipak are still not ported. .pak and .ipak list nothing in C#. Binary_Iwi decodes in formats/binary.py.
 from __future__ import annotations
 from io import BytesIO
+from zipfile import ZipFile
 from openx.core import _pathExtension, BinaryReader
 import hashlib, os, struct, zlib
 from gamex import ArcBinaryT, Archive, BinaryArchive, FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager
@@ -31,13 +32,81 @@ COD_MW2 = 0x0017
 GhostsNil = int.from_bytes(bytes.fromhex('FFFFFFFFFFFDFDFD'), 'little', signed=True)
 Bo2Key = bytes.fromhex('641D8A2FE31D3AA63622BBC9CE8587229D42B0F8ED9B924130BF88B65EDC50BE')
 
+XPAK_MAGIC = 0x4950414b
+
 class Binary_IW(ArcBinaryT):
+    # Headers : XPAK (Black Ops 3)
+    # C# XPAK_Header.Struct is ("<?", sizeof(XPAK_Body)). ReadS consumes that 88-byte size.
+    class XPAK_Header:
+        _struct = ('<IHHQ72x', 88)
+        def __init__(self, t):
+            self.Magic, self.Zero, self.Version, self.Unknown2 = t
+
+    class XPAK_Body:
+        _struct = ('<11Q', 88)
+        def __init__(self, t):
+            (self.DataOffset, self.DataSize, self.HashCount, self.HashOffset, self.HashSize,
+             self.Unknown3, self.UnknownOffset, self.Unknown4, self.IndexCount, self.IndexOffset,
+             self.IndexSize) = t
+
+    class XPAK_HashEntry:
+        _struct = ('<3Q', 24)
+        def __init__(self, t):
+            self.Key, self.Offset, self.Size = t
+
     def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
         source.files = []
         if source.game is not None and source.game.id in ('BO4', 'BOCW', 'Vanguard'):
             source.magic = 0
             return
-        if _pathExtension(source.binPath).lower() != '.ff': return
+        ext = _pathExtension(source.binPath).lower()
+        if ext in ('.pk3', '.iwd'):
+            source.useReader = False
+            source.magic = 1
+            # The reader pool closes the stream. ZipFile still reads it.
+            r.leaveOpen = True
+            arc = source.tag = ZipFile(r.f)
+            # C# skips Size == 0. Directory names are not a separate skip.
+            source.files = [FileSource(
+                path=s.orig_filename.replace('\\', '/'),
+                flags=s.flag_bits,
+                packedSize=s.compress_size,
+                fileSize=s.file_size,
+                tag=s) for s in arc.infolist() if s.file_size != 0]
+            return
+        # XPAK
+        if ext == '.xpak':
+            source.magic = 5
+            header = r.readS(Binary_IW.XPAK_Header)
+            # Verify the magic and offset
+            if header.Magic != XPAK_MAGIC: raise Exception('Bad magic')
+            type_ = r.readUInt64() if header.Version == 0x1 else 0
+            size = r.readUInt64()
+            unknownHashes = r.readBytes(1896) if header.Version == 0x1 else None
+            fileCount = r.readUInt64()
+            if header.Version == 0xD: r.skip(288) # If MW4 we need to skip the new bytes
+            body = r.readS(Binary_IW.XPAK_Body)
+            # Verify the magic and offset
+            if body.HashOffset >= r.length: raise Exception('Bad magic')
+            # Jump to hash offset
+            r.seek(body.IndexOffset)
+            # Read hash entries
+            r.seek(body.HashOffset)
+            hashCount = body.HashCount & 0xFFFFFFFF
+            if hashCount >= 0x80000000: hashCount -= 0x100000000
+            entries = r.readSArray(Binary_IW.XPAK_HashEntry, hashCount)
+            for i in range(hashCount):
+                entry = entries[i]
+                key32 = entry.Key & 0xFFFFFFFF
+                source.files.append(FileSource(
+                    id=key32 - 0x100000000 if key32 >= 0x80000000 else key32,
+                    path=str(entry.Key),
+                    offset=body.DataOffset + entry.Offset,
+                    packedSize=entry.Size & 0xFFFFFFFFFFFFFF,
+                    fileSize=0,
+                    tag=entry))
+            return
+        if ext != '.ff': return
         source.magic = 2
         magic = r.readUInt32()
         format_ = r.readUInt32()
@@ -51,6 +120,18 @@ class Binary_IW(ArcBinaryT):
         source.files = [FileSource(id=asset.id, path=asset.path, offset=asset.position, fileSize=asset.fileSize, data=asset.data) for asset in headers]
 
     def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None) -> BytesIO:
+        if source.magic == 5: raise NotImplementedError()
+        if source.magic == 1 or isinstance(source.tag, ZipFile):
+            arc = source.tag
+            entry = file.tag
+            input = arc.open(entry)
+            try:
+                if not input.readable(): return BytesIO()
+                s = BytesIO(input.read())
+                s.seek(0)
+                return s
+            finally:
+                input.close()
         if file.data is not None: return BytesIO(bytes(file.data))
         zone = source.tag
         if isinstance(zone, (bytes, bytearray)) and file.fileSize and file.fileSize > 0:

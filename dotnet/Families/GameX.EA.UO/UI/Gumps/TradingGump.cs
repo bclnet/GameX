@@ -134,8 +134,6 @@ public sealed class TradingGump : Gump {
         }
     }
 
-    public void RequestUpdateContents() => InvalidateContents = true;
-
     public override void Update() {
         if (IsDisposed) return;
         if (Width == 0 && GumpMetrics.TrySize(_back, out var w, out var h) && w > 0) {

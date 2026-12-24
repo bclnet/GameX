@@ -246,28 +246,28 @@ public static partial class PacketHandlers {
     }
 
     /// <summary>The next 0x03, once.</summary>
-    public static bool TakeTalk(out UOTalk value) => Take(_talk, out value);
+    public static bool TakeTalk(out UOTalk value) => TakeLocked(_talk, out value);
 
     /// <summary>The next 0x15, once.</summary>
-    public static bool TakeFollow(out UOFollow value) => Take(_follow, out value);
+    public static bool TakeFollow(out UOFollow value) => TakeLocked(_follow, out value);
 
     /// <summary>The next 0x56, once.</summary>
-    public static bool TakeMapData(out UOMapData value) => Take(_map, out value);
+    public static bool TakeMapData(out UOMapData value) => TakeLocked(_map, out value);
 
     /// <summary>The next 0x66, once.</summary>
-    public static bool TakeBookData(out UOBookData value) => Take(_book, out value);
+    public static bool TakeBookData(out UOBookData value) => TakeLocked(_book, out value);
 
     /// <summary>The next 0x71, once.</summary>
-    public static bool TakeBulletin(out UOBulletin value) => Take(_bulletin, out value);
+    public static bool TakeBulletin(out UOBulletin value) => TakeLocked(_bulletin, out value);
 
     /// <summary>The next 0x86, once.</summary>
-    public static bool TakeCharacterList(out UOCharacterList value) => Take(_characters, out value);
+    public static bool TakeCharacterList(out UOCharacterList value) => TakeLocked(_characters, out value);
 
     static void Keep<T>(Queue<T> slot, T value) where T : struct {
         lock (Sync) slot.Enqueue(value);
     }
 
-    static bool Take<T>(Queue<T> slot, out T value) where T : struct {
+    static bool TakeLocked<T>(Queue<T> slot, out T value) where T : struct {
         lock (Sync) {
             if (slot.Count == 0) {
                 value = default;

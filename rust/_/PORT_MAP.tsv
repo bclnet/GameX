@@ -340,8 +340,8 @@ partial	43	1a96aec5f4207802	Families/GameX.Tencent/Riot.cs	families/tencent/src/
 partial	43	7a557785b3ec5f50	Families/GameX.Tencent/Supercell.cs	families/tencent/src/supercell.rs	gamex-tencent
 partial	43	1364640c58f69b54	Families/GameX.Tencent/Techland.cs	families/tencent/src/techland.rs	gamex-tencent
 todo	38	700b3547e48a7b5b	Core/GameX.Resource/Algorithms/MurmurHash3.cs	core/resource/src/algorithms/murmur_hash3.rs	gamex-resource
-todo	31	f0c08cb2f2c8ea43	Core/GameX.Resource/Bioware/TOR.cs	core/resource/src/bioware/tor.rs	gamex-resource
-todo	31	c92c34b0e218ae94	Core/GameX.Resource/Bioware/WAR.cs	core/resource/src/bioware/war.rs	gamex-resource
+done	31	1e487ac48e3c188f	Core/GameX.Resource/Bioware/TOR.cs	core/resource/src/bioware/tor.rs	gamex-resource
+done	31	64435033e533cb0f	Core/GameX.Resource/Bioware/WAR.cs	core/resource/src/bioware/war.rs	gamex-resource
 todo	42	869d3230e9b65174	Core/GameX.Resource/Bullfrog/S.cs	core/resource/src/bullfrog/s.rs	gamex-resource
 todo	32	b969c37e093444f7	Core/GameX.Resource/Capcom/RE.cs	core/resource/src/capcom/re.rs	gamex-resource
 todo	2	f8e5181cbc884922	Core/GameX.Resource/Core/Icons.cs	core/resource/src/core/icons.rs	gamex-resource

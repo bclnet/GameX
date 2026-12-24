@@ -540,9 +540,9 @@ public sealed class ContainerGump : Gump {
                 // ClassicUO CheckItemControlPosition. UOContainedState X,Y are read-only, so the clamp is on the drawn point.
                 ClampItem(ref ix, ref iy, artW, artH, chess, scale);
                 // ClassicUO ItemsOnAdded: chess subtracts 20 before the scale.
-                var x = (int)(ix * scale);
-                var y = (int)((iy - (chess ? 20 : 0)) * scale);
-                var pic = new GumpPic(x, y, (ushort)(shown - ItemGumpOffset), it.Hue) { LocalSerial = it.Serial };
+                var px = (int)(ix * scale);
+                var py = (int)((iy - (chess ? 20 : 0)) * scale);
+                var pic = new GumpPic(px, py, (ushort)(shown - ItemGumpOffset), it.Hue) { LocalSerial = it.Serial };
                 if (pic.IsDisposed) continue;
                 if (scaleItems) {
                     pic.Width = (int)(pic.Width * scale);
@@ -551,7 +551,7 @@ public sealed class ContainerGump : Gump {
                 pic.IsVisible = !_minimized;
                 Add(pic);
                 _added.Add(pic);
-                AddHit(it.Serial, x, y, pic.Width, pic.Height);
+                AddHit(it.Serial, px, py, pic.Width, pic.Height);
                 continue;
             }
             // ClassicUO ItemGump.IsPartialHue is tiledata. ShaderHueTranslator still forces partial when hue bit 0x8000 is set.

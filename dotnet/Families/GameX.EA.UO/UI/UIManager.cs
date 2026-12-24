@@ -18,6 +18,8 @@ public static class UIManager {
     static Control _keyboardFocus;
     // ClassicUO UIManager._lastFocus. Mouse down focuses the enabled visible control under the mouse.
     static Control _lastFocus;
+    // ClassicUO UIManager.MouseOverControl. Enter and exit compare this with the control under the pointer.
+    static Control _mouseOver;
     static Mouse.Point _dragOrigin;
     static bool _isDraggingControl;
     static Binary_TileData.ItemData[] _tiles;
@@ -84,6 +86,8 @@ public static class UIManager {
             }
             node = next;
         }
+        // ClassicUO UIManager.Update ends with HandleMouseInput.
+        HandleMouseInput();
     }
 
     /// <summary>Back to front: Under, Default, Over. Returns how many gumps drew.</summary>
@@ -100,6 +104,7 @@ public static class UIManager {
         Gumps.Clear();
         _keyboardFocus = null;
         _lastFocus = null;
+        _mouseOver = null;
         _pressed[1] = _pressed[2] = _pressed[3] = null;
         DraggingControl = null;
         _isDraggingControl = false;
@@ -108,11 +113,14 @@ public static class UIManager {
     public static void OnMouseMove(int x, int y) {
         MouseX = x;
         MouseY = y;
+        HandleMouseInput();
     }
 
     public static bool OnMouseDown(int button, int x, int y) {
         MouseX = x;
         MouseY = y;
+        // ClassicUO OnMouseButtonDown runs HandleMouseInput before the press.
+        HandleMouseInput();
         var hit = HitTest(x, y);
         if ((uint)button < 4) _pressed[button] = hit;
         if (hit != null) {
@@ -173,6 +181,8 @@ public static class UIManager {
         EndDragControl();
         MouseX = x;
         MouseY = y;
+        // ClassicUO OnMouseButtonUp runs HandleMouseInput after the drag ends.
+        HandleMouseInput();
         var hit = HitTest(x, y);
         var down = TakePressed(button);
         // ClassicUO OnMouseButtonUp: mouse-up goes to MouseOverControl when the down control is that control, or an item is held. Otherwise it goes to the down control.
@@ -412,6 +422,8 @@ public static class UIManager {
     public static bool OnMouseDoubleClick(int button, int x, int y) {
         MouseX = x;
         MouseY = y;
+        // ClassicUO OnMouseDoubleClick runs HandleMouseInput before the control.
+        HandleMouseInput();
         var hit = HitTest(x, y);
         if (hit == null) return false;
         // ClassicUO UIManager.OnMouseDoubleClick invokes the control for any button. Control bubbles to the parent.
@@ -424,6 +436,8 @@ public static class UIManager {
     public static Control LastControlMouseDown(int button) => (uint)button < 4 ? _pressed[button] : null;
 
     public static void OnMouseDragging() {
+        // ClassicUO OnMouseDragging runs HandleMouseInput first.
+        HandleMouseInput();
         // ClassicUO OnMouseDragging. HoldAltToMoveGumps is off, or Alt is held.
         if (_pressed[1] != null && (!UOSettings.GetBool("HoldAltToMoveGumps", false) || GameController.Alt))
             AttemptDragControl(_pressed[1], true);
@@ -562,6 +576,24 @@ public static class UIManager {
         for (var node = Gumps.First; node != null; node = node.Next)
             if (node.Value.IsModal) return true;
         return false;
+    }
+
+    // ClassicUO UIManager.HandleMouseInput. Exit the old control, then enter the new one, including each root when the root changes.
+    static void HandleMouseInput() {
+        var gump = HitTest(MouseX, MouseY);
+        if (_mouseOver != null && gump != _mouseOver) {
+            if (!_mouseOver.IsDisposed) _mouseOver.OnMouseExit(MouseX, MouseY);
+            var oldRoot = _mouseOver.RootParent;
+            if (oldRoot != null && (gump == null || gump.RootParent != oldRoot) && !oldRoot.IsDisposed)
+                oldRoot.OnMouseExit(MouseX, MouseY);
+        }
+        if (gump != null && gump != _mouseOver) {
+            gump.OnMouseEnter(MouseX, MouseY);
+            var root = gump.RootParent;
+            if (root != null && (_mouseOver == null || root != _mouseOver.RootParent))
+                root.OnMouseEnter(MouseX, MouseY);
+        }
+        _mouseOver = gump;
     }
 
     static Control HitLayer(UILayer layer, int x, int y) {

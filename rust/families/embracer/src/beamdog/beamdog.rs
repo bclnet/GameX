@@ -44,7 +44,7 @@ impl BeamdogArchive {
     pub fn new(parent: Option<Arc<dyn Archive>>, state: BinaryState) -> io::Result<Arc<BinaryArchive>> {
         let arcBinary = Self::getArcBinary(&state.game, &extension(&state.path).to_lowercase())?;
         let engine = state.game.engine.0.clone();
-        let mut s = BinaryArchive::new(parent, state, Some(arcBinary));
+        let mut s = BinaryArchive::new(parent, state, arcBinary);
         s.base.assetFactoryFunc = Some(match engine.as_deref() {
             Some("Unreal") => EpicArchive::assetFactory,
             _ => Self::assetFactory,
@@ -54,14 +54,15 @@ impl BeamdogArchive {
 
     // #region Factories
 
-    fn getArcBinary(game: &FamilyGame, extension: &str) -> io::Result<Arc<dyn ArcBinary>> {
+    fn getArcBinary(game: &FamilyGame, extension: &str) -> io::Result<Option<Arc<dyn ArcBinary>>> {
         Ok(match (game.engine.0.as_deref(), extension) {
-            (Some("Unreal"), _) => Binary_Pck::current(),
-            (Some("Infinity"), ".key" | ".bif") => Binary_Key::current(),
-            (Some("Aurora"), ".key" | ".bif") => Binary_Aurora::current(),
-            (Some("Electron"), ".asar") => Binary_Asar::current(),
-            (_, ".tar") => Binary_Tar::current(),
-            (_, ".dat") => Binary_Dat::current(),
+            (Some("Unreal"), _) => Some(Binary_Pck::current()),
+            (Some("Infinity"), ".key" | ".bif") => Some(Binary_Key::current()),
+            (Some("Aurora"), ".key" | ".bif") => Some(Binary_Aurora::current()),
+            (Some("Electron"), ".asar") => Some(Binary_Asar::current()),
+            (_, ".tar") => Some(Binary_Tar::current()),
+            (_, ".dat") => Some(Binary_Dat::current()),
+            (_, "") => None,
             _ => return Err(Error::new(ErrorKind::InvalidInput, "ArgumentOutOfRangeException")),
         })
     }
@@ -167,6 +168,23 @@ mod tests {
         let state = BinaryState::new(Arc::new(DirectoryFileSystem::new("", None)), game("old", None), None, Some("a.gob"), Tag::None);
         let err = BeamdogArchive::new(None, state).err().unwrap();
         assert!(err.to_string().contains("ArgumentOutOfRangeException"), "{err}");
+    }
+
+    #[test]
+    fn emptyExtensionOpensAndUnrealStillUsesPak() {
+        let state = BinaryState::new(Arc::new(DirectoryFileSystem::new("", None)), game("BG:EE", Some("Infinity")), None, Some("folder"), Tag::None);
+        let arc = BeamdogArchive::new(None, state).unwrap();
+        assert!(arc.arcBinary.is_none());
+
+        let state = BinaryState::new(Arc::new(DirectoryFileSystem::new("", None)), game("old", None), None, Some(""), Tag::None);
+        let arc = BeamdogArchive::new(None, state).unwrap();
+        assert!(arc.arcBinary.is_none());
+
+        let (_game, arc) = open("M", Some("Unreal"), "");
+        let binary = arc.arcBinary.clone().unwrap();
+        let mut cursor = Cursor::new(vec![0u8; 16]);
+        let err = getResult(binary.read(&arc, Some(&mut cursor as &mut dyn VfsRead), &Tag::None)).unwrap_err();
+        assert!(err.to_string().contains("UPackage"), "{err}");
     }
 
     #[test]

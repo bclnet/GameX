@@ -203,7 +203,7 @@ public sealed class WorldMapGump : ResizableGump {
         _centerY = _lastY - (int)Math.Round((v - u) / 2.0);
         if (_centerX < 0) _centerX = 0;
         if (_centerY < 0) _centerY = 0;
-        UserMarkerGump.MapSize(UOLoginNet.MapIndex, out var mapW, out var mapH);
+        UserMarkersGump.MapSize(UOLoginNet.MapIndex, out var mapW, out var mapH);
         if (_centerX > mapW) _centerX = mapW;
         if (_centerY > mapH) _centerY = mapH;
     }

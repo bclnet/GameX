@@ -157,6 +157,19 @@ public abstract class Control {
     public virtual void OnMouseClick(int x, int y) { }
     public virtual void OnMouseDown(int x, int y, int button) { }
     public virtual void OnMouseUp(int x, int y, int button) { }
+    /// <summary>ClassicUO Control.OnMouseEnter. Coordinates stay screen, the same as OnMouseDown.</summary>
+    public virtual void OnMouseEnter(int x, int y) { }
+    /// <summary>ClassicUO Control.OnMouseExit. Coordinates stay screen, the same as OnMouseDown.</summary>
+    public virtual void OnMouseExit(int x, int y) { }
+    /// <summary>ClassicUO Control.RootParent. Null when this control has no parent.</summary>
+    public Control RootParent {
+        get {
+            if (Parent == null) return null;
+            var p = Parent;
+            while (p.Parent != null) p = p.Parent;
+            return p;
+        }
+    }
     /// <summary>ClassicUO Control.OnMouseDoubleClick bubbles to the parent.</summary>
     public virtual bool OnMouseDoubleClick(int x, int y, int button) => Parent?.OnMouseDoubleClick(x, y, button) ?? false;
     public virtual void OnMouseWheel(bool up) => Parent?.OnMouseWheel(up);

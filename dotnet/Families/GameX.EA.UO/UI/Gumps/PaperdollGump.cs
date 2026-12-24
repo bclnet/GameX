@@ -412,7 +412,7 @@ public sealed class PaperdollGump : Gump {
         return Add(b);
     }
 
-    public void RequestUpdateContents() => Refresh();
+    public new void RequestUpdateContents() => Refresh();
 
     void Refresh() {
         UOLoginNet.CopyEquip(ServerSerial, _equip);

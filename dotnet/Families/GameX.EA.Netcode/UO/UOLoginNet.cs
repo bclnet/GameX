@@ -170,6 +170,7 @@ public static class UOLoginNet {
     static readonly Dictionary<uint, (byte flags, bool sa)> _health = new();
     static readonly Dictionary<uint, (string name, string data)> _props = new();
     static readonly Dictionary<uint, uint> _oplRev = new();
+    static readonly Dictionary<uint, int> _oplNameCliloc = new();
     static readonly List<uint> _cliloc = new();
     static readonly Dictionary<uint, (byte status, uint attacker)> _mobileStatus = new();
     static readonly List<UOPathPoint> _path = new();
@@ -209,7 +210,6 @@ public static class UOLoginNet {
     static byte _seq;
     static bool _inWorld;
     static bool _gameStream;
-    static bool _sawCharacters;
     static bool _postedWorld, _chatSent, _loginComplete;
     static volatile bool _gameReady;
     static UOHuffman _huff = new();
@@ -363,6 +363,7 @@ public static class UOLoginNet {
             _health.Clear();
             _props.Clear();
             _oplRev.Clear();
+            _oplNameCliloc.Clear();
             _cliloc.Clear();
             _mobileStatus.Clear();
             _path.Clear();
@@ -1001,6 +1002,14 @@ public static class UOLoginNet {
         }
         revision = 0;
         return false;
+    }
+
+    /// <summary>ClassicUO ObjectPropertiesListManager.GetNameCliloc. Zero when the 0xD6 arrived before the item existed, or the serial is a mobile.</summary>
+    public static int NameClilocOf(uint serial) {
+        lock (Gate) {
+            if (_oplNameCliloc.TryGetValue(serial, out var cliloc)) return cliloc;
+        }
+        return 0;
     }
 
     /// <summary>0xD6. Name is the first cliloc line. Data is the rest, one line each.</summary>
@@ -1913,7 +1922,6 @@ public static class UOLoginNet {
         _inWorld = false;
         _gameReady = false;
         _gameStream = false;
-        _sawCharacters = false;
         _postedWorld = _chatSent = _loginComplete = false;
         _seq = 0;
         _huff = new UOHuffman();
@@ -2004,7 +2012,6 @@ public static class UOLoginNet {
                     used = 0;
                     break;
                 }
-                if (acc[used] == 0xA9) _sawCharacters = true;
                 used += need;
             }
             if (used > 0 && accLen > used) {
@@ -2531,7 +2538,8 @@ public static class UOLoginNet {
                     _skillClickable[row.Id] = row.Clickable;
                     continue;
                 }
-                var changed = single && _skills.TryGetValue(row.Id, out var prev) && prev.Value != row.Value;
+                var had = _skills.TryGetValue(row.Id, out var prev);
+                var changed = single && had && prev.Value != row.Value;
                 _skills[row.Id] = row;
                 if (!changed) continue;
                 var name = _skillNames.TryGetValue(row.Id, out var known) && known.Length > 0 ? known : "skill " + row.Id;
@@ -3191,11 +3199,15 @@ public static class UOLoginNet {
                 lock (Gate) {
                     if (_status.TryGetValue(_player, out var st) && st.HasStats) strength = st.Str;
                 }
-                if (UOGamePackets.MegaCliloc(p, o, len, strength, out serial, out var pname, out var pdata))
+                if (UOGamePackets.MegaCliloc(p, o, len, strength, out serial, out var pname, out var pdata, out var namecliloc))
                     lock (Gate) {
                         _props[serial] = (pname ?? "", pdata ?? "");
-                        // ClassicUO MegaCliloc sets entity.Name from the first OPL line for a non-mobile.
-                        if (!IsMobile(serial) && HasEntity(serial)) _names[serial] = pname ?? "";
+                        // ClassicUO MegaCliloc sets entity.Name and namecliloc from the first OPL line for a non-mobile that exists.
+                        if (!IsMobile(serial) && HasEntity(serial)) {
+                            _names[serial] = pname ?? "";
+                            _oplNameCliloc[serial] = namecliloc;
+                        }
+                        else _oplNameCliloc[serial] = 0;
                         _oplRev[serial] = ReadU32(p, o + 11);
                         _revision++;
                     }
@@ -3227,7 +3239,6 @@ public static class UOLoginNet {
                     Fail("bad character list", id);
                     return HandleResult.Stop;
                 }
-                _sawCharacters = true;
                 Post(UOLoginPhase.CharactersReady, characters: names);
                 return HandleResult.Continue;
             }
@@ -3258,9 +3269,9 @@ public static class UOLoginNet {
                         if (iserial == _player) {
                             // ClassicUO UpdatePlayer sets Graphic from the packet graphic and does not add the increment.
                             // UpdatePlayer also calls Walker.DenyWalk, which clears the walk.
-                            var body = (ushort)((sub[8] << 8) | sub[9]);
+                            var playerBody = (ushort)((sub[8] << 8) | sub[9]);
                             ResetWalker();
-                            SetPlayer(iserial, body, x, y, z, dir, false, flags: objFlags, hue: objHue);
+                            SetPlayer(iserial, playerBody, x, y, z, dir, false, flags: objFlags, hue: objHue);
                             lock (Gate) { _weather = _wcount = _wtemp = 0; _weatherEvents.Enqueue((true, 0, 0, 0)); _closeBank = true; }
                             NoteAbilityRefresh();
                         }
@@ -3826,6 +3837,7 @@ public static class UOLoginNet {
             if (_health.Remove(serial)) changed = true;
             if (_props.Remove(serial)) changed = true;
             if (_oplRev.Remove(serial)) changed = true;
+            if (_oplNameCliloc.Remove(serial)) changed = true;
             if (_mobileStatus.Remove(serial)) changed = true;
             if (_corpse.Remove(serial)) changed = true;
             _opened.Remove(serial);
@@ -3981,6 +3993,7 @@ public static class UOLoginNet {
             _items.Remove(s);
             _props.Remove(s);
             _oplRev.Remove(s);
+            _oplNameCliloc.Remove(s);
             _opened.Remove(s);
             DropOrder(s);
         }

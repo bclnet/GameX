@@ -119,7 +119,7 @@ public abstract class ScrollBarBase : Control {
         _stepChanger = _stepsDone = 1;
     }
 
-    public virtual bool Contains(int x, int y) => x >= 0 && x <= Width && y >= 0 && y <= Height;
+    public override bool Contains(int x, int y) => x >= 0 && x <= Width && y >= 0 && y <= Height;
 
     protected int GetSliderYPosition() {
         if (MaxValue == MinValue) return 0;

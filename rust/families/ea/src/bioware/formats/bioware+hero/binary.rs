@@ -94,9 +94,15 @@ impl ArcBinary for Binary_Myp {
     }
 }
 
-// TOR.HashLookup and WAR.HashLookup are not ported.
-fn mypHashes(gameId: &str) -> HashMap<u64, String> {
-    match gameId { "SWTOR" | "WAR" | _ => HashMap::new() }
+fn mypHashes(gameId: &str) -> &'static HashMap<u64, String> {
+    match gameId {
+        "SWTOR" => gamex_resource::bioware::tor::hashLookup(),
+        "WAR" => gamex_resource::bioware::war::hashLookup(),
+        _ => {
+            static EMPTY: LazyLock<HashMap<u64, String>> = LazyLock::new(HashMap::new);
+            &EMPTY
+        }
+    }
 }
 
 fn mypZstd(packed: &[u8], fileSize: i64) -> io::Result<Vec<u8>> {

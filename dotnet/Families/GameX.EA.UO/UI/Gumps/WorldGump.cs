@@ -987,7 +987,8 @@ public class WorldGump : Gump {
         var body = it.Amount;
         if (body == 0) return;
         var dir = (it.Layer & 0x7F) & 7;
-        var action = assets.DeathGroup(body, (it.Layer & 0x80) != 0);
+        // ClassicUO DrawCorpse leaves GetDeathAction isRunning false. A sea monster is group 8.
+        var action = IdleAnimation.CorpseDeathGroup(body, (it.Layer & 0x80) != 0);
         if (!assets.TryFrameCount(body, action, dir, out var count) || count <= 0) return;
         var frame = count - 1;
         if (!assets.TryBodyFrame(body, action, dir, frame, out var pix, out var w, out var h, out var bx, out var by)) return;
@@ -1131,7 +1132,8 @@ public class WorldGump : Gump {
         if (UOLoginNet.Holding) mark += "  hold";
         if (UOLoginNet.HasPrompt) mark += "  prompt";
         // ClassicUO EnterWorld: UseCustomLightLevel replaces Overall with LightLevel, or Math.Min(packet overall, LightLevel) when LightLevelType is 1.
-        var overall = UOLoginNet.OverallLight;
+        // ClassicUO Light.Overall is an int. The packet byte widens before the custom level replaces it.
+        int overall = UOLoginNet.OverallLight;
         if (UOSettings.GetBool("UseCustomLightLevel", false))
             overall = UOSettings.GetInt("LightLevelType", 0) == 1
                 ? Math.Min(overall, UOSettings.GetInt("LightLevel", 0))
@@ -1482,7 +1484,8 @@ public class WorldGump : Gump {
     /// Personal at or above overall skips the darkness pass. Otherwise the multiply is max(personal, 32 - overall) / 32.
     /// </summary>
     static int LightScale() {
-        var overall = UOLoginNet.OverallLight;
+        // ClassicUO Light.Overall is an int. The packet byte widens before the custom level replaces it.
+        int overall = UOLoginNet.OverallLight;
         // ClassicUO EnterWorld: UseCustomLightLevel replaces Overall with LightLevel, or Math.Min(packet overall, LightLevel) when LightLevelType is 1.
         if (UOSettings.GetBool("UseCustomLightLevel", false))
             overall = UOSettings.GetInt("LightLevelType", 0) == 1

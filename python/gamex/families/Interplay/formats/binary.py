@@ -339,7 +339,7 @@ class MapLevel:
         self.roof = roof
 
 # Binary_Map. Fallout 1 and 2. Header is 0xEC bytes, big-endian.
-class Binary_Map:
+class Binary_Map(IHaveMetaInfo):
     @staticmethod
     async def factory(r: BinaryReader, f: FileSource, s: Archive) -> Binary_Map: return Binary_Map(r, f, s)
 
@@ -384,10 +384,19 @@ class Binary_Map:
         self.mapIndex = header.mapIndex
         self.levels = levels
 
+    def getInfoNodes(self, resource: MetaManager = None, file: FileSource = None, tag: object = None) -> list[MetaInfo]: return [
+        MetaInfo(None, MetaContent(type = 'Object', name = os.path.basename(file.path), value = self)),
+        MetaInfo('Binary_Map', items = [
+            MetaInfo(f'Version: {self.version}'),
+            MetaInfo(f'Name: {self.name}'),
+            MetaInfo(f'Levels: {len(self.levels)}'),
+            ])
+        ]
+
 def _mapName(raw: bytes) -> str:
     end = raw.find(0)
     if end >= 0: raw = raw[:end]
-    return ''.join(chr(b) if b < 128 else '?' for b in raw)
+    return ''.join(chr(b) if b < 128 else '?' for b in raw).rstrip(' ')
 
 #endregion - end::Binary_Map[]
 

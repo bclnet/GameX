@@ -740,7 +740,7 @@ fn asciiName(bytes: &[u8]) -> String {
         if c == 0 { break; }
         s.push(if c > 127 { '?' } else { c as char });
     }
-    s
+    s.trim_end_matches(' ').to_string()
 }
 
 fn skipCount(r: &mut dyn VfsRead, count: i32) -> io::Result<()> {
@@ -780,6 +780,16 @@ mod tests {
         assert_eq!(map.Flags, 0xE);
         assert!(map.Levels.is_empty());
         assert_eq!(ok.position(), 0xEC);
+        assert_eq!(map.Name, "");
+    }
+
+    #[test]
+    fn mapNameTrimsTrailingSpaces() {
+        let mut header = mapHeader(19, 0xE);
+        header[4..20].copy_from_slice(b"BRODEAD.MAP     ");
+        let mut ok = Cursor::new(header);
+        let map = Binary_Map::read(&mut ok).unwrap();
+        assert_eq!(map.Name, "BRODEAD.MAP");
     }
 
     fn mapHeader(version: i32, flags: i32) -> Vec<u8> {

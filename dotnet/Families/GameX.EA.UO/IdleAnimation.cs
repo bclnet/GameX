@@ -159,6 +159,33 @@ public static class IdleAnimation {
 
     static uint AnimFlags(int body) => Types.TryGetValue(body, out var row) ? row.flags : 0;
 
+    /// <summary>
+    /// ClassicUO ItemView.DrawCorpse calls GetDeathAction without isRunning, so that argument stays false.
+    /// A sea monster returns 8. Assets.DeathGroup keeps isRunning true for the 0xAF path.
+    /// Flag 0x40 forces animal, then flag 0x20 forces monster. The result is not run through ReplacedAction.
+    /// </summary>
+    public static byte CorpseDeathGroup(int body, bool second) {
+        EnsureTypes();
+        var flags = AnimFlags(body);
+        var type = AnimType(body);
+        if ((flags & 0x40) != 0) type = 2;
+        if ((flags & 0x20) != 0) type = 0;
+        switch (type) {
+            case 2:
+                if ((flags & 0x02) != 0 || (flags & 0x08) != 0) return 2;
+                if ((flags & 0x10000) != 0) return second ? (byte)3 : (byte)2;
+                return second ? (byte)12 : (byte)8;
+            case 1:
+                return 8;
+            case 0:
+                return second ? (byte)3 : (byte)2;
+            case 3:
+            case 4:
+                return second ? (byte)22 : (byte)21;
+        }
+        return 0;
+    }
+
     // Assets.LoadMobTypes. The same mobtypes.txt rows, including the found bit.
     static void EnsureTypes() {
         if (TypesLoaded) return;

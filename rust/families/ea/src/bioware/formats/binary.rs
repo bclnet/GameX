@@ -5,9 +5,8 @@
 // Ported: Binary_Gff. Binary_Myp is formats/bioware+hero/binary.rs.
 // Binary_Key is formats/bioware+infinity/binary.rs.
 // Binary_Aurora lives in formats/bioware+aurora/binary.rs.
-// Not ported: TOR.HashLookup and WAR.HashLookup. gamex-resource leaves both as
-// stubs, so the lookup is an empty map and every row is named {hash:02X}.bin.
-// No hash dictionary is invented.
+// TOR.HashLookup and WAR.HashLookup are gamex-resource. Binary_Myp names a
+// SWTOR or WAR row from those tables, and a miss stays {hash:02X}.bin.
 
 use std::collections::HashMap;
 use std::io::{self, Cursor, Error, ErrorKind, Read, Seek, SeekFrom};

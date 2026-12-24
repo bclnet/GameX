@@ -2,6 +2,7 @@
 
 using GameX.EA.Clients.UO;
 using GameX.EA.Netcode.UO;
+using System;
 using System.Collections.Generic;
 
 namespace GameX.EA.UO;
@@ -24,12 +25,23 @@ public class WorldTextManager : TextRenderer {
 
     private sealed class Overhead {
         public object Parent;
+        public uint Serial;
+        public WorldTextManager Owner;
+        // ClassicUO OverheadDamage keeps the World it was constructed with.
+        public World World;
         public readonly Deque<TextObject> Messages = new();
         public int RectX, RectY;
         public bool IsEmpty => Messages.Count == 0;
 
         public void Add(int damage) {
+            // ClassicUO EntityTextContainer.Add: Parent?.AddDamage, then the DPS suffix when the option is on.
+            uint key = 0;
+            if (Parent is Mobile live) key = live.Serial;
+            else if (Parent is Item worn) key = worn.Serial;
+            if (Parent != null) Owner.NoteDamage(key, damage);
             string text = damage.ToString();
+            if (UOSettings.GetBool("ShowDPSWithDamageNumbers", true) && Parent != null)
+                text += $" (DPS: {Owner.CurrentDPS(key)})";
             MeasureLine(text, 3, out int width, out int height);
             ushort hue = 0x0021;
             if (Parent is Mobile mobile && mobile.Serial == UOLoginNet.PlayerSerial) hue = 0x0034;
@@ -119,6 +131,7 @@ public class WorldTextManager : TextRenderer {
     }
 
     private readonly Dictionary<uint, Overhead> _damages = [];
+    private readonly Dictionary<uint, AverageOverTime> _averages = [];
     private readonly List<(uint From, uint To)> _subst = [];
     private readonly List<uint> _toRemoveDamages = [];
 
@@ -147,7 +160,11 @@ public class WorldTextManager : TextRenderer {
                         overheadDamage.Value.Parent = item;
                     }
                 }
-                else continue;
+                else {
+                    // ClassicUO GameObject.Destroy clears the damage average.
+                    _averages.Remove(overheadDamage.Key);
+                    continue;
+                }
             }
             else overheadDamage.Value.Parent = mob;
             overheadDamage.Value.Draw(startX, startY);
@@ -172,7 +189,7 @@ public class WorldTextManager : TextRenderer {
 
     public void AddDamage(uint obj, int dmg) {
         if (!_damages.TryGetValue(obj, out Overhead dm) || dm == null) {
-            dm = new Overhead { Parent = Find(obj) };
+            dm = new Overhead { Parent = Find(obj), World = World };
             _damages[obj] = dm;
         }
         dm.Add(dmg);

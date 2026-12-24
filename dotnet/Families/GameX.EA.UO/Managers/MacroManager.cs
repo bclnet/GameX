@@ -1328,11 +1328,11 @@ public sealed class MacroManager : LinkedObject {
 
     uint FindCliloc(uint container, int cliloc) {
         if (container == 0) return 0;
-        string want = UOGamePackets.ClilocText(cliloc);
         List<UOContainedState> rows = new List<UOContainedState>();
         UOLoginNet.CopyContents(container, rows);
         for (int i = 0; i < rows.Count; i++) {
-            if (UOLoginNet.TryProperties(rows[i].Serial, out string name, out _) && name == want)
+            // ClassicUO FindItemByClilocInContainerRecursive matches World.OPL.GetNameCliloc.
+            if (UOLoginNet.NameClilocOf(rows[i].Serial) == cliloc)
                 return rows[i].Serial;
             uint nested = FindCliloc(rows[i].Serial, cliloc);
             if (nested != 0) return nested;

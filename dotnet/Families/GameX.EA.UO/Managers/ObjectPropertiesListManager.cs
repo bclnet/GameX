@@ -31,7 +31,7 @@ public sealed class ObjectPropertiesListManager {
         // if we don't have the OPL of this item, let's request it to the server.
         // Original client seems asking for OPL when character is not running.
         // We'll ask OPL when mouse is over an object.
-        UOLoginNet.Send(OutgoingPackets.Send_MegaClilocRequest_Old(serial));
+        UOLoginNet.RequestProperties(serial);
 
         return false;
     }

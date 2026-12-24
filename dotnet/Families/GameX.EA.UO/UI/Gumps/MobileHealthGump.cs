@@ -46,6 +46,7 @@ public sealed class MobileHealthGump : AnchorableGump {
         WantUpdateSize = false;
         _canChangeName = UOLoginNet.TryStatus(serial, out var renameSt) && renameSt.Renamable;
         if (serial != 0) UOLoginNet.RequestMobileStatus(serial, true);
+        _isDead = DeadOf();
         Build();
     }
 
@@ -244,11 +245,12 @@ public sealed class MobileHealthGump : AnchorableGump {
             }
         }
         else {
-            if (!_isDead && LocalSerial != UOLoginNet.PlayerSerial && !World.Party.Contains(LocalSerial) && UOLoginNet.IsDead(LocalSerial) && close == 2) {
+            if (!_isDead && LocalSerial != UOLoginNet.PlayerSerial && !World.Party.Contains(LocalSerial) && DeadOf() && close == 2) {
                 if (CheckIfAnchoredElseDispose()) return;
             }
             _outOfRange = false;
-            _isDead = UOLoginNet.IsDead(LocalSerial);
+            // ClassicUO HealthBarGump.Update clears _isDead when the mobile is no longer dead. It does not set it again.
+            if (!DeadOf()) _isDead = false;
         }
         var found = UOLoginNet.TryStatus(LocalSerial, out var st);
         if (_seen && wasOut && !_outOfRange && LocalSerial != 0 && (!found || st.HitsMax == 0))
@@ -360,6 +362,14 @@ public sealed class MobileHealthGump : AnchorableGump {
         }
         mobile = null;
         return false;
+    }
+
+    /// <summary>ClassicUO Mobile.IsDead. Ghost graphics, or the 0xBF dead flag.</summary>
+    bool DeadOf() {
+        if (UOLoginNet.IsDead(LocalSerial)) return true;
+        if (!TryMobile(out var mobile)) return false;
+        var body = mobile.Body;
+        return body == 0x0192 || body == 0x0193 || (body >= 0x025F && body <= 0x0260) || body == 0x2B6 || body == 0x02B7;
     }
 
     void FitBackground() {

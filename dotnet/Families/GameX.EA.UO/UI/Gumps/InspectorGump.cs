@@ -152,6 +152,8 @@ public sealed class InspectorGump : Gump {
                 seen.Hue = it.Hue;
                 seen.HasAmount = true;
                 seen.Amount = it.Count;
+                seen.HasDirection = true;
+                seen.Direction = it.Direction;
                 seen.HasFlags = true;
                 seen.Flags = it.Flags;
                 break;
@@ -219,15 +221,17 @@ public sealed class InspectorGump : Gump {
             if (!seen.HasHue) { seen.HasHue = true; seen.Hue = mob.Hue; }
             break;
         }
-        if (!seen.HasGraphic) {
+        // A GameX Item already carries the graphic. Ground Direction and Flags still come from the stored row.
+        if (!seen.Mobile && (!seen.HasGraphic || !seen.HasDirection || !seen.HasFlags)) {
             for (var i = 0; i < _items.Count; i++) {
                 var it = _items[i];
                 if (it.Serial != seen.Serial) continue;
-                seen.HasGraphic = true;
-                seen.Graphic = it.Graphic;
+                if (!seen.HasGraphic) { seen.HasGraphic = true; seen.Graphic = it.Graphic; }
                 if (!seen.HasPos) { seen.HasPos = true; seen.X = it.X; seen.Y = it.Y; seen.Z = it.Z; }
                 if (!seen.HasHue) { seen.HasHue = true; seen.Hue = it.Hue; }
                 if (!seen.HasAmount) { seen.HasAmount = true; seen.Amount = it.Count; }
+                if (!seen.HasDirection) { seen.HasDirection = true; seen.Direction = it.Direction; }
+                if (!seen.HasFlags) { seen.HasFlags = true; seen.Flags = it.Flags; }
                 break;
             }
         }
@@ -316,7 +320,13 @@ public sealed class InspectorGump : Gump {
             Put(rows, "Title", UOLoginNet.TitleOf(seen.Serial));
             if (!seen.HasFlags) { seen.HasFlags = true; seen.Flags = UOLoginNet.MobileFlags(seen.Serial); }
             if (!seen.HasNoto) { seen.HasNoto = true; seen.Noto = UOLoginNet.MobileNotoriety(seen.Serial); }
-            Put(rows, "IsDead", UOLoginNet.IsDead(seen.Serial).ToString());
+            // ClassicUO Mobile.IsDead. Ghost graphics, or the 0xBF dead flag.
+            var dead = UOLoginNet.IsDead(seen.Serial);
+            if (!dead && seen.HasGraphic) {
+                var body = seen.Graphic;
+                dead = body == 0x0192 || body == 0x0193 || (body >= 0x025F && body <= 0x0260) || body == 0x2B6 || body == 0x02B7;
+            }
+            Put(rows, "IsDead", dead.ToString());
             UOLoginNet.CopyEquip(seen.Serial, _equip);
             var driving = false;
             var mounted = false;
@@ -346,6 +356,12 @@ public sealed class InspectorGump : Gump {
             if (amount != 0) { seen.HasAmount = true; seen.Amount = amount; }
         }
         if (seen.HasAmount) Put(rows, "Amount", seen.Amount.ToString());
+        // ClassicUO Inspector item dump. IsCoin is the three gold graphics. IsMulti is the kind-2 set. MultiGraphic stays out.
+        if (!seen.Mobile && seen.HasGraphic) {
+            var coin = seen.Graphic == 0x0EEA || seen.Graphic == 0x0EED || seen.Graphic == 0x0EF0;
+            Put(rows, "IsCoins", coin.ToString());
+            Put(rows, "IsMulti", UOLoginNet.IsMulti(seen.Serial).ToString());
+        }
         if (seen.HasContainer) Put(rows, "Container", $"0x{seen.Container:X8}");
         if (seen.HasLayer) Put(rows, "Layer", $"0x{seen.Layer:X2}");
         if (seen.HasPrice) Put(rows, "Price", seen.Price.ToString());

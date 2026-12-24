@@ -2476,17 +2476,18 @@ public static class UOGamePackets {
         return true;
     }
 
-    /// <summary>0xD6. Name is the first cliloc line. Data is the rest, separated by newlines.</summary>
-    public static bool MegaCliloc(byte[] p, int o, int len, int playerStr, out uint serial, out string name, out string data) {
+    /// <summary>0xD6. Name is the first cliloc line. Data is the rest, separated by newlines. NameCliloc is the first line's argument cliloc when that argument has one #, otherwise the first line cliloc.</summary>
+    public static bool MegaCliloc(byte[] p, int o, int len, int playerStr, out uint serial, out string name, out string data, out int namecliloc) {
         serial = 0;
         name = "";
         data = "";
+        namecliloc = 0;
         if (len < 15 || o + 15 > p.Length || o + len > p.Length) return false;
         if (ReadU16(p, o + 3) > 1) return false;
         serial = ReadU32(p, o + 5);
         var end = o + len;
         var i = o + 15;
-        var list = new List<(int cliloc, string text)>();
+        var list = new List<(int cliloc, string text, int argcliloc)>();
         while (i + 4 <= end) {
             var cliloc = (int)ReadU32(p, i);
             i += 4;
@@ -2496,6 +2497,9 @@ public static class UOGamePackets {
             i += 2;
             var argument = "";
             if (length != 0) argument = ReadUtf16LeCount(p, ref i, end, length / 2);
+            var argcliloc = 0;
+            var argcheck = argument.Split(new[] { '#' }, StringSplitOptions.RemoveEmptyEntries);
+            if (argcheck.Length == 2) int.TryParse(argcheck[1], out argcliloc);
             var str = Capitalize(ClilocText(cliloc, argument));
             if (cliloc == 1080418 && _version >= ClientVersion.CV_60143)
                 str = "<basefont color=#40a4fe>" + str + "</basefont>";
@@ -2511,10 +2515,11 @@ public static class UOGamePackets {
                     break;
                 }
             }
-            list.Add((cliloc, str));
+            list.Add((cliloc, str, argcliloc));
         }
         if (list.Count == 0) return true;
         name = list[0].text;
+        namecliloc = list[0].argcliloc > 0 ? list[0].argcliloc : list[0].cliloc;
         if (list.Count == 1) return true;
         var sb = new StringBuilder();
         for (var n = 1; n < list.Count; n++) {

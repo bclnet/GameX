@@ -16,6 +16,7 @@ public class TextBox : Control {
 
     public bool IsPassword { get; set; }
     public ushort Hue { get; set; }
+    public byte Font { get; set; } = 1;
     public int MaxLength { get; set; } = 16;
 
     public string Text {
@@ -29,7 +30,7 @@ public class TextBox : Control {
 
     public override bool Draw(int x, int y) {
         if (IsDisposed || !IsVisible) return false;
-        GumpArt.Sink?.DrawText(x, y, IsPassword ? new string('*', Text.Length) : Text, Hue);
+        GumpArt.Sink?.DrawText(x, y, IsPassword ? new string('*', Text.Length) : Text, Hue, Font);
         return base.Draw(x, y);
     }
 }

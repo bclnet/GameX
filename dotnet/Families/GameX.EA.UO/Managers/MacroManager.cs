@@ -64,9 +64,6 @@ public sealed class MacroManager : LinkedObject {
     long _nextTimer;
     uint _lastObject;
     uint _selected;
-    byte _range;
-    bool _rangeSet;
-
     // Missing keys keep the defaults this file already used. UseNewTargetSystem defaults to true, matching ClassicUO Profile.
     public bool CircleOfTransparency {
         get => UOSettings.GetBool("UseCircleOfTransparency", false);
@@ -305,9 +302,9 @@ public sealed class MacroManager : LinkedObject {
                     dt = (byte)((int)macro.SubCode - 2);
                     if (dt > 7) dt = 0;
                 }
-                // ClassicUO Walk skips while Pathfinder.AutoWalking.
+                // ClassicUO Walk skips while Pathfinder.AutoWalking. LoginScene owns the walker.
                 if (_world.Pathfinder == null || !_world.Pathfinder.Active)
-                    UOLoginNet.Walk(dt);
+                    LoginScene.WalkHook?.Invoke(dt);
                 break;
 
             case MacroType.WarPeace:
@@ -679,7 +676,6 @@ public sealed class MacroManager : LinkedObject {
                 break;
 
             case MacroType.ToggleTreeStumps:
-                // StaticFilters is not in this tree
                 TreeToStumps = !TreeToStumps;
                 break;
 
@@ -688,7 +684,6 @@ public sealed class MacroManager : LinkedObject {
                 break;
 
             case MacroType.ToggleCaveTiles:
-                // StaticFilters is not in this tree
                 EnableCaveBorder = !EnableCaveBorder;
                 break;
 
@@ -1004,7 +999,7 @@ public sealed class MacroManager : LinkedObject {
     }
 
     int Bandage(MacroObject macro) {
-        if (Version < ClientVersion.CV_5020 || UOSettings.GetBool("BandageSelfOld", false)) {
+        if (Version < ClientVersion.CV_5020 || UOSettings.GetBool("BandageSelfOld", true)) {
             if (WaitingBandageTarget) {
                 if (WaitForTargetTimer == 0)
                     WaitForTargetTimer = (long)Time.Ticks + WaitForTargetDelay;
@@ -1260,15 +1255,11 @@ public sealed class MacroManager : LinkedObject {
         CombatBookGump.Toggle(primary);
     }
 
-    byte View() {
-        if (!_rangeSet) return UOLoginNet.ViewRange;
-        return _range;
-    }
+    byte View() => UOLoginNet.ViewRange;
 
     void SetView(byte value) {
-        _range = value;
-        _rangeSet = true;
-        UOLoginNet.Send(OutgoingPackets.Send_ClientViewRange(value));
+        // ClassicUO MacroManager writes World.ClientViewRange and prints. It does not send 0xC8.
+        UOLoginNet.SetClientViewRange(value);
         Note(string.Format("ClientViewRange is now {0}.", value));
     }
 

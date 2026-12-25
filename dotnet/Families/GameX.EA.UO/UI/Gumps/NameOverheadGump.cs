@@ -16,11 +16,11 @@ namespace GameX.EA.UO;
 /// Notoriety.GetHue and an item is 0x0481. Text is clipped to 100 pixels.
 /// The hit bar is drawn when NameOverheadShowHpBar is on and a status has HitsMax.
 /// A mobile plate uses ClassicUO GetAnimationDimensions of group 0, direction 0, frame 0.
-/// An item plate still sits 36 pixels above the tile center. GetRealArtBounds is the opaque rect, and TryArtPixels is the full art size.
+/// An item plate uses ClassicUO GetRealArtBounds Height >> 1. A scan with no opaque pixel keeps the 36-pixel fallback.
 /// An item name is the property text, otherwise the tiledata name with ClassicUO plural and capital words, otherwise cliloc 1020000 plus the graphic.
 /// A mobile plate locks its place while the pointer stays on it.
 /// A right-click closes that serial until the handles turn off. 0xD6 is not requested.
-/// A mobile drag opens MobileHealthGump. An item drag does not pick the item up.
+/// A mobile drag opens MobileHealthGump. A damageable item drag opens that same bar. Any other item drag lifts that serial the same way LoginScene.PickUpWorld does.
 /// </summary>
 public class NameOverheadGump : Gump {
     const int PlateW = 104;
@@ -59,6 +59,7 @@ public class NameOverheadGump : Gump {
     ushort _hue;
     int _hp;
     int _ax, _ay, _az;
+    int _adir;
     bool _showHp;
     Mouse.Point _lastLeftMousePositionDown;
     bool _leftMouseIsDown;
@@ -137,6 +138,12 @@ public class NameOverheadGump : Gump {
         }
     }
 
+    internal static bool ShowingPlate(uint serial) {
+        for (var i = 0; i < Live.Count; i++)
+            if (!Live[i].IsDisposed && Live[i].LocalSerial == serial) return true;
+        return false;
+    }
+
     public override void Update() {
         if (IsDisposed) return;
         Sync(World);
@@ -152,8 +159,10 @@ public class NameOverheadGump : Gump {
         if (!over) _positionLocked = false;
         if (IsVisible) Place();
         if (IsVisible && over && !_positionLocked && UOLoginNet.IsMobile(LocalSerial)) {
-            _lockX = X + (Width >> 1);
-            _lockY = Y + (Height >> 1);
+            // ClassicUO stores the live screen point before Camera.WorldToScreen. Place already subtracted peek.
+            WorldGump.PeekOffset(out var lockPeekX, out var lockPeekY);
+            _lockX = X + (Width >> 1) + lockPeekX;
+            _lockY = Y + (Height >> 1) + lockPeekY;
             _positionLocked = true;
         }
         if (IsVisible && OutsideView()) IsVisible = false;
@@ -207,7 +216,32 @@ public class NameOverheadGump : Gump {
         if (Math.Abs(delta.X) <= 0 && Math.Abs(delta.Y) <= 0) return;
         _leftMouseIsDown = false;
         _positionLocked = false;
-        if (!UOLoginNet.IsMobile(LocalSerial)) return;
+        if (!UOLoginNet.IsMobile(LocalSerial) && !UOLoginNet.IsDamageable(LocalSerial)) {
+            // ClassicUO NameOverheadGump.DoDrag: GameActions.PickUp(World, LocalSerial, 0, 0). LoginScene.PickUpWorld is the world drag lift.
+            if (PlayerDead() || UOLoginNet.Holding) return;
+            if (!UOLoginNet.HasItem(LocalSerial) || UOLoginNet.IsMulti(LocalSerial)) return;
+            ushort graphic = 0;
+            var onGround = UOLoginNet.TryGroundItem(LocalSerial, out var ground);
+            if (onGround) graphic = (ushort)(ground.Graphic & 0x7FFF);
+            else if (World != null && World.Items.TryGetValue(LocalSerial, out var raw) && raw is Item item) graphic = (ushort)(item.Graphic & 0x7FFF);
+            var tiles = TargetTiles();
+            if (onGround) {
+                var weight = tiles != null && graphic < tiles.Length ? tiles[graphic].Weight : 0;
+                if ((ground.Flags & 0x20) == 0 && weight > 90) return;
+                if (Math.Max(Math.Abs(ground.X - UOLoginNet.RangeX), Math.Abs(ground.Y - UOLoginNet.RangeY)) > 3) return;
+            }
+            var generic = tiles != null && graphic < tiles.Length && tiles[graphic].IsGeneric;
+            if (UOSettings.GetBool("HoldShiftToSplitStack", false) == GameController.Shift && UOLoginNet.AmountOf(LocalSerial) > 1 && generic) {
+                if (UIManager.GetGump<SplitMenuGump>(LocalSerial) != null) return;
+                var split = new SplitMenuGump(LocalSerial);
+                UIManager.Add(split);
+                // ClassicUO GameActions.PickUp calls AttemptDragControl(gump, true) after Add.
+                UIManager.AttemptDragControl(split, true);
+                return;
+            }
+            UOLoginNet.Lift(LocalSerial);
+            return;
+        }
         // ClassicUO UIManager.IsDragging. GameX has no public IsDragging; DraggingControl is the open drag.
         if (UIManager.DraggingControl != null) return;
         // Custom bars stay out. LoginScene leaves the existing bar when that flag is on.
@@ -220,6 +254,13 @@ public class NameOverheadGump : Gump {
         bar.Y = Mouse.LClickPosition.Y - (bar.Height >> 1);
         UIManager.Add(bar);
         UIManager.AttemptDragControl(bar, true);
+    }
+
+    /// <summary>ClassicUO Mobile.IsDead. Ghost graphics, or the 0xBF dead flag.</summary>
+    static bool PlayerDead() {
+        var body = UOLoginNet.PlayerBody;
+        if (body == 0x0192 || body == 0x0193 || body == 0x025F || body == 0x0260 || body == 0x02B6 || body == 0x02B7) return true;
+        return UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
     }
 
     public override void OnMouseClick(int x, int y) {
@@ -406,18 +447,27 @@ public class NameOverheadGump : Gump {
         WorldGump.ViewCenter(out var cx, out var cy);
         var sx = cx + (dx - dy) * 22;
         var sy = cy + (dx + dy) * 22 - dz * 4;
-        // BoatMovingManager.TryOffset is the stored boat slide. Walk StepSlide stays private.
+        // BoatMovingManager.TryOffset is the stored boat slide. WalkSlide is the walk offset AddBody already applies.
+        if (mobile) {
+            var sox = 0;
+            var soy = 0;
+            var worldGump = UIManager.GetGump<WorldGump>();
+            if (worldGump != null) worldGump.WalkSlide(LocalSerial, _adir, _ax, _ay, out sox, out soy);
+            sx += sox;
+            sy += soy;
+        }
         if (World != null) {
             World.BoatMovingManager.TryOffset(LocalSerial, out var box, out var boy, out var boz);
             sx += box;
             sy += boy - boz;
         }
+        WorldGump.PeekOffset(out var peekX, out var peekY);
         if (mobile) {
             // ClassicUO NameOverheadGump.AddToRenderLists. GameX sx/sy are RealScreen + 22 at zoom 1 and Offset 0.
             // GetAnimationDimensions dir 0 remaps to anim slot 3. GameX direction 3 is that slot. Mirror does not change height or centerY.
             if (_positionLocked) {
-                X = _lockX - (Width >> 1);
-                Y = _lockY - (Height >> 1);
+                X = _lockX - (Width >> 1) - peekX;
+                Y = _lockY - (Height >> 1) - peekY;
                 return;
             }
             var mounted = Mounted();
@@ -429,13 +479,20 @@ public class NameOverheadGump : Gump {
                 height = frameH;
                 centerY = frameCy;
             }
-            X = sx + 5 - (Width >> 1);
-            Y = sy - (height + centerY + 40) + (mounted ? 0 : 22) - (Height >> 1);
+            // ClassicUO: -22 when IsGargoyle && IsFlying, else 22 when not mounted, else 0.
+            var ver = UltimaOnline.Current?.Version ?? default;
+            var gargoyle = (ver >= ClientVersion.CV_7000 && graphic == 0x029A) || graphic == 0x029B;
+            var flying = ver >= ClientVersion.CV_7000 && (UOLoginNet.MobileFlags(LocalSerial) & 0x04) != 0;
+            var lift = gargoyle && flying ? -22 : !mounted ? 22 : 0;
+            X = sx + 5 - (Width >> 1) - peekX;
+            Y = sy - (height + centerY + 40) + lift - (Height >> 1) - peekY;
             return;
         }
         // ClassicUO item plate: RealScreen.X + 22 + 5, then minus half the width. GameX sx is RealScreen.X + 22.
-        X = sx + 5 - (Width >> 1);
-        Y = sy - Height - Above;
+        // ClassicUO item Y is RealScreen.Y + Offset.Y - Offset.Z + (bounds.Height >> 1). GameX sy is RealScreen.Y + 22.
+        X = sx + 5 - (Width >> 1) - peekX;
+        if (TryRealArtHeight(graphic, out var realHeight)) Y = sy - 22 + (realHeight >> 1) - (Height >> 1) - peekY;
+        else Y = sy - Height - Above - peekY;
     }
 
     // ClassicUO AddToRenderLists returns false when the plate is outside Camera.Bounds. GameX world is the backbuffer.
@@ -444,6 +501,29 @@ public class NameOverheadGump : Gump {
         var w = s.BufW > 0 ? s.BufW : 640;
         var h = s.BufH > 0 ? s.BufH : 480;
         return X < 0 || Y < 0 || X + Width > w || Y + Height > h;
+    }
+
+    // ClassicUO Arts.GetRealArtBounds: opaque min/max, Height is maxY - minY. BGRA1555 is opaque when (c & 0x8000) != 0.
+    static bool TryRealArtHeight(ushort graphic, out int height) {
+        height = 0;
+        var assets = UltimaOnline.Current?.Assets;
+        if (assets == null || !assets.TryArtPixels(graphic + 0x4000, out var px, out var w, out var h) || px == null || w <= 0 || h <= 0 || px.Length < w * h * 2) return false;
+        var minY = h;
+        var maxY = 0;
+        var found = false;
+        for (var y = 0; y < h; y++) {
+            for (var x = 0; x < w; x++) {
+                var i = (y * w + x) * 2;
+                var c = (ushort)(px[i] | (px[i + 1] << 8));
+                if ((c & 0x8000) == 0) continue;
+                found = true;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+            }
+        }
+        if (!found) return false;
+        height = maxY - minY;
+        return true;
     }
 
     // ClassicUO Mobile.GetGraphicForAnimation remaps ghosts before the anim lookup.
@@ -577,6 +657,7 @@ public class NameOverheadGump : Gump {
             _ax = Mobiles[i].X;
             _ay = Mobiles[i].Y;
             _az = Mobiles[i].Z;
+            _adir = Mobiles[i].Direction;
             return true;
         }
         for (var i = 0; i < Items.Count; i++) {

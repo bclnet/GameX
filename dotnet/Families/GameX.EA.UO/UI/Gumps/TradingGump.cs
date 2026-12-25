@@ -14,7 +14,7 @@ namespace GameX.EA.UO;
 /// Each side is a 110 by 80 box. A row is a UseLabel, the same click ContainerGump uses.
 /// ClassicUO draws each trade row as ItemGump, whose constructor SetTooltip(serial). Hover paints hue 0x0035.
 /// </summary>
-public sealed class TradingGump : Gump {
+public sealed class TradingGump : TextContainerGump {
     const int BoxW = 110;
     const int BoxH = 80;
     const int ArtBase = 0x57400000;
@@ -173,6 +173,7 @@ public sealed class TradingGump : Gump {
             }
         var drawn = base.Draw(x, y);
         GumpArtDraw.Pic(_hisGraphic, x + _hisX, y + _hisY, 0, 0, false);
+        DrawTextLines(x, y);
         return drawn;
     }
 

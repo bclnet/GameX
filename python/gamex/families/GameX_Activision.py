@@ -1,12 +1,12 @@
 from __future__ import annotations
 from openx.core import _pathExtension
-from gamex import ArcBinary, Archive, BinaryArchive
+from gamex import ArcBinary, Archive, BinaryArchive, ITransformAsset
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Activision.iw import IWArchive
 from gamex.families.Activision.blizzard import BlizzardArchive, BlizzardFileSystem
 
 # ActivisionArchive
-class ActivisionArchive(BinaryArchive):
+class ActivisionArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -23,5 +23,12 @@ class ActivisionArchive(BinaryArchive):
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion

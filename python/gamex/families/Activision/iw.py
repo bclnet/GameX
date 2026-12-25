@@ -1,14 +1,14 @@
 from __future__ import annotations
 import os
 from openx.core import _pathExtension
-from gamex import ArcBinary, Archive, BinaryArchive
+from gamex import ArcBinary, Archive, BinaryArchive, ITransformAsset
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Activision.formats import binary as iwbin
 import importlib
 Binary_IW = importlib.import_module("gamex.families.Activision.formats.iw+fastfile.binary").Binary_IW
 
 # IWArchive
-class IWArchive(BinaryArchive):
+class IWArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -76,4 +76,11 @@ class IWArchive(BinaryArchive):
             case '.att': return (0, iwbin.Binary_Att.factory)
             case '.sfx': return (0, iwbin.Binary_Sfx.factory)
             case _: return UncoreArchive.assetFactory(source, game, None)
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
     #endregion

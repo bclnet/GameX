@@ -40,6 +40,19 @@ public static class GameCursor {
     static bool HeldOk;
     static ushort HeldGraphic, HeldHue, HeldAmount;
     static Tooltip _tooltip;
+    static uint _offsetSerial;
+    static int _holdOffsetX, _holdOffsetY;
+
+    /// <summary>ClassicUO ItemHold.MouseOffset. Zero when this hold did not store a relative grab.</summary>
+    public static int HoldOffsetX => UOLoginNet.Holding && UOLoginNet.HeldSerial == _offsetSerial ? _holdOffsetX : 0;
+    public static int HoldOffsetY => UOLoginNet.Holding && UOLoginNet.HeldSerial == _offsetSerial ? _holdOffsetY : 0;
+
+    /// <summary>Stores the relative grab for the current hold. A later lift with another serial ignores it.</summary>
+    public static void SetHoldOffset(int x, int y) {
+        _offsetSerial = UOLoginNet.HeldSerial;
+        _holdOffsetX = x;
+        _holdOffsetY = y;
+    }
 
     readonly struct Art {
         public readonly byte[] Px;
@@ -94,15 +107,15 @@ public static class GameCursor {
 
     /// <summary>
     /// ClassicUO ItemHold: art at graphic + 0x4000, centered with width/2 and height/2.
-    /// No grab offset is stored, so that mouse offset is 0. A stack is the same art at +5, +5.
+    /// The hotspot subtracts HoldOffset, matching ClassicUO GetDraggedItemOffset. A stack is the same art at +5, +5.
     /// Coins with a count use the pile graphic instead, and then the extra stamp is skipped.
     /// </summary>
     static void DrawHeld(IGumpArt sink) {
         if (!TryHeld(UOLoginNet.HeldSerial, out var graphic, out var hue, out var amount)) return;
         var shown = Shown(graphic, amount);
         if (!TryHeldArt(shown, hue, out var px, out var w, out var h, out var hotX, out var hotY, out var key)) return;
-        var x = UIManager.MouseX - hotX;
-        var y = UIManager.MouseY - hotY;
+        var x = UIManager.MouseX - (hotX - HoldOffsetX);
+        var y = UIManager.MouseY - (hotY - HoldOffsetY);
         sink.DrawRaw(key, x, y, w, h, px, w, h);
         if (amount > 1 && shown == graphic)
             sink.DrawRaw(key, x + 5, y + 5, w, h, px, w, h);

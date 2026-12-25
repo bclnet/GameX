@@ -119,6 +119,20 @@ public static class UoMusic {
         UoMp3.SetVolume(volume);
     }
 
+    /// <summary>ClassicUO Audio.StopMusic. Login mp3 is started unindexed, so StopIndexed alone leaves it playing.</summary>
+    public static void Stop() {
+        StopIndexed();
+        UoMp3.Stop();
+        StopSong();
+        _indexed = false;
+    }
+
+    /// <summary>Lets Attach start the login song again after logout.</summary>
+    public static void AllowLogin() {
+        _done = false;
+        _tries = 0;
+    }
+
     // AudioManager.SOUND_DELTA is 250. Login volume is LoginMusicVolume / SOUND_DELTA, or 0 when login music is off.
     static float LoginVolume() =>
         UOSettings.GetBool("loginMusic", true) ? UOSettings.GetInt("loginMusicVolume", 70) / 250f : 0f;

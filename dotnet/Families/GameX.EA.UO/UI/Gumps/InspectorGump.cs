@@ -11,9 +11,12 @@ namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO InspectorGump. Rows are the fields this client stores: world actors, worn items,
-/// the player backpack, status, the 0x88 title, and the property text. Land, static, and multi are not stored.
-/// PriorityZ, AlphaHue, and AllowedToDraw are not on these records. Dump writes a trace, not a file.
-/// SDL clipboard is not used. No profile file.
+/// the player backpack, status, the 0x88 title, the property text, and the stored pick fields
+/// for land, static, and multi. Distance is Chebyshev from RangeX/RangeY. Land, static, and multi
+/// Graphics are the season graphic. Race prints for every mobile: the player uses PlayerRace, and another mobile uses CheckGraphicChange on the body. Land IsFlat, normals, MinZ,
+/// AvgZ, and YOffsets are computed from ApplyStretch. PriorityZ follows Chunk.AddGameObject for land, statics, mobiles, corpses, and non-multi items. AllowedToDraw follows ClassicUO: land season graphic greater than 2, static and house multi CanBeDrawn, mobile true, corpse true, and a non-multi item CanBeDrawn. ClassicUO AlphaHue,
+/// Multi.State, a house multi PriorityZ, and a multi item AllowedToDraw and PriorityZ stay out. House multi IsMovable comes from StaticFilters.IsMultiMovable on the foundation graphic. Map static hue comes from MapPatches, the same skip as the static copy.
+/// Dump writes dump_gameobject.txt under AppContext.BaseDirectory. SDL clipboard is not used. No profile file.
 /// </summary>
 public sealed class InspectorGump : Gump {
     const int WidthPx = 500;
@@ -65,7 +68,6 @@ public sealed class InspectorGump : Gump {
     }
 
     void Dump() {
-        // dump_gameobject.txt is not written.
         var rows = new List<(string Key, string Value)>();
         Read(_obj, rows);
         rows.Sort((a, b) => string.Compare(a.Key, b.Key, StringComparison.Ordinal));
@@ -74,6 +76,23 @@ public sealed class InspectorGump : Gump {
         for (var i = 0; i < rows.Count; i++)
             Trace.WriteLine(rows[i].Key + " = " + rows[i].Value);
         Trace.WriteLine("###################################################");
+        try {
+            var version = "";
+            var current = UltimaOnline.Current;
+            if (current != null) {
+                version = current.VersionText;
+                if (string.IsNullOrEmpty(version)) version = current.Version.ToString();
+            }
+            using var writer = new StreamWriter(Path.Combine(AppContext.BaseDirectory, "dump_gameobject.txt"), false);
+            writer.WriteLine("###################################################");
+            writer.WriteLine("CUO version: " + version);
+            writer.WriteLine("OBJECT TYPE: " + (_obj == null ? "null" : _obj.GetType().ToString()));
+            for (var i = 0; i < rows.Count; i++)
+                writer.WriteLine(rows[i].Key + " = " + rows[i].Value);
+            writer.WriteLine("###################################################");
+            writer.WriteLine();
+        }
+        catch { }
     }
 
     void Read(object obj, List<(string Key, string Value)> rows) {
@@ -194,6 +213,26 @@ public sealed class InspectorGump : Gump {
                 seen.HasSerial = true;
                 seen.Serial = serial;
                 break;
+            case WorldGump.WorldPickHit hit:
+                if (hit.Kind == 0 || hit.Kind == 1) {
+                    ReadPick(hit, rows);
+                    return;
+                }
+                if ((hit.Kind == 2 || hit.Kind == 3) && hit.Serial != 0) {
+                    seen.HasSerial = true;
+                    seen.Serial = hit.Serial;
+                    seen.HasGraphic = true;
+                    seen.Graphic = hit.Graphic;
+                    seen.HasPos = true;
+                    seen.X = hit.X;
+                    seen.Y = hit.Y;
+                    seen.Z = hit.Z;
+                    if (hit.Kind == 3) seen.Mobile = true;
+                    break;
+                }
+                Put(rows, "Type", obj.GetType().Name);
+                Put(rows, "Value", obj.ToString());
+                return;
             default:
                 Put(rows, "Type", obj.GetType().Name);
                 Put(rows, "Value", obj.ToString());
@@ -204,6 +243,103 @@ public sealed class InspectorGump : Gump {
             Fill(seen);
         }
         Emit(obj, seen, rows);
+    }
+
+    void ReadPick(WorldGump.WorldPickHit hit, List<(string Key, string Value)> rows) {
+        if (hit.Kind == 0) {
+            var mapGraphic = hit.Graphic;
+            var landZ = (sbyte)hit.Z;
+            var assets = UltimaOnline.Current?.Assets;
+            if (MapPatches.TryLand(hit.X, hit.Y, out var tile, out var tz) || (assets != null && assets.TryLandTile(hit.X, hit.Y, out tile, out tz))) {
+                mapGraphic = tile;
+                landZ = tz;
+            }
+            var seasonGraphic = SeasonManager.GetLandSeasonGraphic(SeasonManager.Season, mapGraphic);
+            Put(rows, "Type", "Land");
+            Put(rows, "Graphics", $"0x{seasonGraphic:X4}");
+            Put(rows, "Hue", "0x0000");
+            Put(rows, "Position", $"X={hit.X}, Y={hit.Y}, Z={hit.Z}");
+            PutPickDistance(hit, rows);
+            // ClassicUO Land.UpdateGraphicBySeason: AllowedToDraw = Graphic > 2.
+            Put(rows, "AllowedToDraw", (seasonGraphic > 2).ToString());
+            PutLandStretch(hit.X, hit.Y, landZ, mapGraphic, seasonGraphic, rows);
+            return;
+        }
+        var pieces = new List<(ushort graphic, sbyte z)>();
+        HouseManager.CopyDrawnPieces(hit.X, hit.Y, pieces);
+        var hues = new List<ushort>();
+        HouseManager.CopyPieceHues(hit.X, hit.Y, hues);
+        var serials = new List<uint>();
+        HouseManager.CopyDrawnPieceSerials(hit.X, hit.Y, serials);
+        for (var i = 0; i < pieces.Count; i++) {
+            if (pieces[i].z != hit.Z) continue;
+            // The stamp graphic is the season graphic. Match the stored piece by the raw graphic or that season graphic.
+            if (pieces[i].graphic != hit.Graphic && SeasonManager.GetSeasonGraphic(SeasonManager.Season, pieces[i].graphic) != hit.Graphic) continue;
+            var pieceGraphic = pieces[i].graphic;
+            var pieceSeason = SeasonManager.GetSeasonGraphic(SeasonManager.Season, pieceGraphic);
+            Put(rows, "Type", "Multi");
+            Put(rows, "Graphics", $"0x{pieceSeason:X4}");
+            Put(rows, "Position", $"X={hit.X}, Y={hit.Y}, Z={hit.Z}");
+            if (i < hues.Count) Put(rows, "Hue", $"0x{hues[i]:X4}");
+            PutPickDistance(hit, rows);
+            // ClassicUO Multi.Create: AllowedToDraw = CanBeDrawn on the season graphic.
+            Put(rows, "AllowedToDraw", WorldGump.CanBeDrawn(pieceSeason).ToString());
+            // ClassicUO Multi.IsMovable comes from the foundation tiledata IsMultiMovable. Multi.State stays out.
+            ushort foundationGraphic = 0;
+            if (i < serials.Count) HouseManager.TryPlacedGraphic(serials[i], out foundationGraphic);
+            Put(rows, "IsMovable", StaticFilters.IsMultiMovable(foundationGraphic).ToString());
+            return;
+        }
+        Put(rows, "Type", "Static");
+        Put(rows, "Position", $"X={hit.X}, Y={hit.Y}, Z={hit.Z}");
+        // ClassicUO Static.UpdateGraphicBySeason sets IsVegetation from the season graphic. A TreeToStumps stamp is 0x0E59; the map static keeps its hue.
+        var staticGraphic = hit.Graphic;
+        var mapStatics = new List<(ushort graphic, sbyte z)>();
+        var staticHues = new List<ushort>();
+        if (!MapPatches.CopyPathStatics(hit.X, hit.Y, mapStatics)) {
+            UltimaOnline.Current?.Assets?.CopyStatics(hit.X, hit.Y, mapStatics);
+            MapPatches.CopyStaticHues(hit.X, hit.Y, staticHues);
+        }
+        else MapPatches.CopyPathStaticHues(hit.X, hit.Y, staticHues);
+        var hueIndex = -1;
+        if (hit.Graphic == 0x0E59 && UOSettings.GetBool("TreeToStumps", false)) {
+            for (var i = 0; i < mapStatics.Count; i++) {
+                if (mapStatics[i].z != hit.Z) continue;
+                var season = SeasonManager.GetSeasonGraphic(SeasonManager.Season, mapStatics[i].graphic);
+                if (!StaticFilters.IsTree(season, out _)) continue;
+                staticGraphic = mapStatics[i].graphic;
+                hueIndex = i;
+                break;
+            }
+        }
+        if (hueIndex < 0) {
+            for (var i = 0; i < mapStatics.Count; i++) {
+                if (mapStatics[i].z != hit.Z) continue;
+                // The stamp graphic is the season graphic. Match the map row by the raw graphic or that season graphic.
+                if (mapStatics[i].graphic != hit.Graphic && SeasonManager.GetSeasonGraphic(SeasonManager.Season, mapStatics[i].graphic) != hit.Graphic) continue;
+                staticGraphic = mapStatics[i].graphic;
+                hueIndex = i;
+                break;
+            }
+        }
+        var staticSeason = SeasonManager.GetSeasonGraphic(SeasonManager.Season, staticGraphic);
+        Put(rows, "Graphics", $"0x{staticSeason:X4}");
+        Put(rows, "Hue", hueIndex >= 0 && hueIndex < staticHues.Count ? $"0x{staticHues[hueIndex]:X4}" : "0x0000");
+        Put(rows, "IsVegetation", StaticFilters.IsVegetation(staticSeason).ToString());
+        PutPickDistance(hit, rows);
+        // ClassicUO Chunk.AddGameObject default static PriorityZ uses the season graphic.
+        Put(rows, "PriorityZ", WorldGump.StaticPriorityZ(staticSeason, (sbyte)hit.Z).ToString());
+        // ClassicUO Static.UpdateGraphicBySeason: AllowedToDraw = CanBeDrawn on the season graphic.
+        Put(rows, "AllowedToDraw", WorldGump.CanBeDrawn(staticSeason).ToString());
+    }
+
+    static void PutPickDistance(WorldGump.WorldPickHit hit, List<(string Key, string Value)> rows) {
+        if (UOLoginNet.PlayerSerial == 0) return;
+        var dx = hit.X - UOLoginNet.RangeX;
+        var dy = hit.Y - UOLoginNet.RangeY;
+        if (dx < 0) dx = -dx;
+        if (dy < 0) dy = -dy;
+        Put(rows, "Distance", (dx > dy ? dx : dy).ToString());
     }
 
     void Fill(Seen seen) {
@@ -310,6 +446,8 @@ public sealed class InspectorGump : Gump {
                 Put(rows, "Stamina", $"{st.Stam}/{st.StamMax}");
             }
         }
+        // ClassicUO prints HP for every item and mobile. A missing status row is 0/0.
+        else Put(rows, "HP", "0/0");
         if (UOLoginNet.TryProperties(seen.Serial, out var propName, out var data)) {
             if (!string.IsNullOrEmpty(propName) && string.IsNullOrEmpty(named)) named = propName;
             if (!string.IsNullOrEmpty(data))
@@ -340,7 +478,11 @@ public sealed class InspectorGump : Gump {
             }
             Put(rows, "IsDrivingABoat", driving.ToString());
             Put(rows, "IsMounted", mounted.ToString());
-            if (seen.Serial == UOLoginNet.PlayerSerial) Put(rows, "SpeedMode", UOLoginNet.SpeedMode.ToString());
+            if (seen.Serial == UOLoginNet.PlayerSerial) {
+                Put(rows, "SpeedMode", UOLoginNet.SpeedMode.ToString());
+                Put(rows, "Race", RaceName(UOLoginNet.PlayerRace));
+            }
+            else Put(rows, "Race", RaceName(RaceOf(seen.Graphic)));
             var renamable = false;
             if (UOLoginNet.TryStatus(seen.Serial, out var status)) renamable = status.Renamable;
             Put(rows, "IsRenamable", renamable.ToString());
@@ -371,6 +513,16 @@ public sealed class InspectorGump : Gump {
             if (dx < 0) dx = -dx;
             if (dy < 0) dy = -dy;
             Put(rows, "Distance", (dx > dy ? dx : dy).ToString());
+        }
+        // ClassicUO Chunk.AddGameObject: a mobile or corpse is Z plus 1. A non-multi item uses the default static formula. A multi item uses MultiGraphic, which stays out.
+        if (seen.HasPos && seen.Mobile) Put(rows, "PriorityZ", WorldGump.LiftPriorityZ((sbyte)seen.Z).ToString());
+        else if (seen.HasPos && seen.HasGraphic && seen.Graphic == 0x2006) Put(rows, "PriorityZ", WorldGump.LiftPriorityZ((sbyte)seen.Z).ToString());
+        else if (seen.HasPos && seen.HasGraphic && !seen.Mobile && !UOLoginNet.IsMulti(seen.Serial)) Put(rows, "PriorityZ", WorldGump.StaticPriorityZ(seen.Graphic, (sbyte)seen.Z).ToString());
+        // ClassicUO View.AllowedToDraw defaults true. Mobile never clears it. Item.CheckGraphicChange sets a corpse true and a non-multi item from CanBeDrawn. A multi item uses MultiGraphic, which stays out.
+        if (seen.Mobile) Put(rows, "AllowedToDraw", true.ToString());
+        else if (seen.HasGraphic) {
+            if (seen.Graphic == 0x2006) Put(rows, "AllowedToDraw", true.ToString());
+            else if (!UOLoginNet.IsMulti(seen.Serial)) Put(rows, "AllowedToDraw", WorldGump.CanBeDrawn(seen.Graphic).ToString());
         }
     }
 
@@ -473,7 +625,11 @@ public sealed class InspectorGump : Gump {
     }
 
     static Binary_TileData.ItemData[] _tiles;
+    static Binary_TileData.LandData[] _lands;
     static bool _tilesMiss;
+    static byte[] _texidx;
+    static int[] _texTerr;
+    static bool _texMiss;
 
     static Binary_TileData.ItemData[] Tiles() {
         if (_tiles != null || _tilesMiss) return _tiles;
@@ -485,10 +641,193 @@ public sealed class InspectorGump : Gump {
             if (!File.Exists(path)) return null;
             using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
             using var r = new BinaryReader(fs);
-            _tiles = new Binary_TileData(r).ItemDatas;
+            var data = new Binary_TileData(r);
+            _tiles = data.ItemDatas;
+            _lands = data.LandDatas;
         }
-        catch { _tiles = null; }
+        catch { _tiles = null; _lands = null; }
         return _tiles;
+    }
+
+    static Binary_TileData.LandData LandRow(ushort graphic) {
+        Tiles();
+        if (_lands != null && graphic < _lands.Length) return _lands[graphic];
+        return default;
+    }
+
+    static string RaceName(byte race) {
+        if (race == 1) return "HUMAN";
+        if (race == 2) return "ELF";
+        if (race == 3) return "GARGOYLE";
+        return race.ToString();
+    }
+
+    /// <summary>ClassicUO Mobile.CheckGraphicChange. A body outside the racial graphics leaves Race at 0.</summary>
+    static byte RaceOf(ushort body) {
+        if (body == 0x0190 || body == 0x0191 || body == 0x0192 || body == 0x0193) return 1;
+        if (body == 0x025D || body == 0x025E) return 2;
+        if (body == 0x029A || body == 0x029B) return 3;
+        return 0;
+    }
+
+    static void PutLandStretch(int x, int y, sbyte z, ushort mapGraphic, ushort seasonGraphic, List<(string Key, string Value)> rows) {
+        var created = LandRow(mapGraphic);
+        var createdStretched = created.TextureID == 0 && created.IsWet;
+        var season = LandRow(seasonGraphic);
+        ApplyStretch(x, y, z, createdStretched, season.TextureID,
+            out var isStretched, out var minZ, out var averageZ,
+            out var yTop, out var yRight, out var yLeft, out var yBottom,
+            out var nTopX, out var nTopY, out var nTopZ,
+            out var nRightX, out var nRightY, out var nRightZ,
+            out var nLeftX, out var nLeftY, out var nLeftZ,
+            out var nBottomX, out var nBottomY, out var nBottomZ);
+        Put(rows, "IsFlat", (!isStretched).ToString());
+        Put(rows, "NormalLeft", $"{nLeftX}, {nLeftY}, {nLeftZ}");
+        Put(rows, "NormalRight", $"{nRightX}, {nRightY}, {nRightZ}");
+        Put(rows, "NormalTop", $"{nTopX}, {nTopY}, {nTopZ}");
+        Put(rows, "NormalBottom", $"{nBottomX}, {nBottomY}, {nBottomZ}");
+        Put(rows, "MinZ", minZ.ToString());
+        Put(rows, "AvgZ", averageZ.ToString());
+        Put(rows, "YOffsets", $"Top={yTop}, Right={yRight}, Left={yLeft}, Bottom={yBottom}");
+        // ClassicUO Chunk.AddGameObject land PriorityZ uses AverageZ when the tile is stretched.
+        Put(rows, "PriorityZ", WorldGump.LandPriorityZ(z, averageZ, isStretched).ToString());
+    }
+
+    static void ApplyStretch(int x, int y, sbyte z, bool createdStretched, short texId,
+        out bool isStretched, out sbyte minZ, out sbyte averageZ,
+        out int yTop, out int yRight, out int yLeft, out int yBottom,
+        out float nTopX, out float nTopY, out float nTopZ,
+        out float nRightX, out float nRightY, out float nRightZ,
+        out float nLeftX, out float nLeftY, out float nLeftZ,
+        out float nBottomX, out float nBottomY, out float nBottomZ) {
+        yTop = yRight = yLeft = yBottom = 0;
+        nTopX = nTopY = nTopZ = 0;
+        nRightX = nRightY = nRightZ = 0;
+        nLeftX = nLeftY = nLeftZ = 0;
+        nBottomX = nBottomY = nBottomZ = 0;
+        if (createdStretched || TexmapLength(texId) <= 0) {
+            isStretched = false;
+            averageZ = z;
+            minZ = z;
+            return;
+        }
+        sbyte zTop = z;
+        sbyte zRight = GetTileZ(x + 1, y);
+        sbyte zLeft = GetTileZ(x, y + 1);
+        sbyte zBottom = GetTileZ(x + 1, y + 1);
+        yTop = zTop * 4;
+        yRight = zRight * 4;
+        yLeft = zLeft * 4;
+        yBottom = zBottom * 4;
+        if (Math.Abs(zTop - zBottom) <= Math.Abs(zLeft - zRight)) averageZ = (sbyte)((zTop + zBottom) >> 1);
+        else averageZ = (sbyte)((zLeft + zRight) >> 1);
+        minZ = (sbyte)Math.Min(zTop, Math.Min(zRight, Math.Min(zLeft, zBottom)));
+        sbyte t10 = GetTileZ(x, y - 1);
+        sbyte t20 = GetTileZ(x + 1, y - 1);
+        sbyte t01 = GetTileZ(x - 1, y);
+        sbyte t21 = zRight;
+        sbyte t31 = GetTileZ(x + 2, y);
+        sbyte t02 = GetTileZ(x - 1, y + 1);
+        sbyte t12 = zLeft;
+        sbyte t22 = zBottom;
+        sbyte t32 = GetTileZ(x + 2, y + 1);
+        sbyte t13 = GetTileZ(x, y + 2);
+        sbyte t23 = GetTileZ(x + 1, y + 2);
+        isStretched = false;
+        isStretched |= CalculateNormal(z, t10, t21, t12, t01, out nTopX, out nTopY, out nTopZ);
+        isStretched |= CalculateNormal(t21, t20, t31, t22, z, out nRightX, out nRightY, out nRightZ);
+        isStretched |= CalculateNormal(t22, t21, t32, t23, t12, out nBottomX, out nBottomY, out nBottomZ);
+        isStretched |= CalculateNormal(t12, z, t22, t13, t02, out nLeftX, out nLeftY, out nLeftZ);
+    }
+
+    static bool CalculateNormal(sbyte tile, sbyte top, sbyte right, sbyte bottom, sbyte left, out float nx, out float ny, out float nz) {
+        if (tile == top && tile == right && tile == bottom && tile == left) {
+            nx = 0;
+            ny = 0;
+            nz = 1f;
+            return false;
+        }
+        float ux, uy, uz, vx, vy, vz, rx, ry, rz, cx, cy, cz;
+        ux = -22; uy = -22; uz = (left - tile) * 4;
+        vx = -22; vy = 22; vz = (bottom - tile) * 4;
+        rx = vy * uz - vz * uy;
+        ry = vz * ux - vx * uz;
+        rz = vx * uy - vy * ux;
+        ux = -22; uy = 22; uz = (bottom - tile) * 4;
+        vx = 22; vy = 22; vz = (right - tile) * 4;
+        cx = vy * uz - vz * uy;
+        cy = vz * ux - vx * uz;
+        cz = vx * uy - vy * ux;
+        rx += cx; ry += cy; rz += cz;
+        ux = 22; uy = 22; uz = (right - tile) * 4;
+        vx = 22; vy = -22; vz = (top - tile) * 4;
+        cx = vy * uz - vz * uy;
+        cy = vz * ux - vx * uz;
+        cz = vx * uy - vy * ux;
+        rx += cx; ry += cy; rz += cz;
+        ux = 22; uy = -22; uz = (top - tile) * 4;
+        vx = -22; vy = -22; vz = (left - tile) * 4;
+        cx = vy * uz - vz * uy;
+        cy = vz * ux - vx * uz;
+        cz = vx * uy - vy * ux;
+        rx += cx; ry += cy; rz += cz;
+        var len = (float)Math.Sqrt(rx * rx + ry * ry + rz * rz);
+        if (len > 0) { nx = rx / len; ny = ry / len; nz = rz / len; }
+        else { nx = rx; ny = ry; nz = rz; }
+        return true;
+    }
+
+    static sbyte GetTileZ(int x, int y) {
+        if (x < 0 || y < 0) return -125;
+        if (MapPatches.TryLand(x, y, out _, out var z)) return z;
+        var assets = UltimaOnline.Current?.Assets;
+        if (assets != null && assets.TryLandTile(x, y, out _, out z)) return z;
+        return -125;
+    }
+
+    static int TexmapLength(int texId) {
+        EnsureTex();
+        if (_texidx == null || texId < 0) return 0;
+        if (_texTerr != null && texId < _texTerr.Length && _texTerr[texId] >= 0) texId = _texTerr[texId];
+        var at = texId * 12;
+        if (at < 0 || at + 8 > _texidx.Length) return 0;
+        var offset = (uint)(_texidx[at] | (_texidx[at + 1] << 8) | (_texidx[at + 2] << 16) | (_texidx[at + 3] << 24));
+        var length = _texidx[at + 4] | (_texidx[at + 5] << 8) | (_texidx[at + 6] << 16) | (_texidx[at + 7] << 24);
+        if (length <= 0 || offset == 0xFFFFFFFF) return 0;
+        return length;
+    }
+
+    static void EnsureTex() {
+        if (_texidx != null || _texMiss) return;
+        _texMiss = true;
+        var root = UltimaOnline.Current?.ClientPath;
+        if (string.IsNullOrEmpty(root)) return;
+        try {
+            var path = Path.Combine(root, "texidx.mul");
+            if (!File.Exists(path)) return;
+            _texidx = File.ReadAllBytes(path);
+            _texTerr = new int[0x4000];
+            for (var i = 0; i < _texTerr.Length; i++) _texTerr[i] = -1;
+            var def = Path.Combine(root, "TexTerr.def");
+            if (!File.Exists(def)) return;
+            foreach (var raw in File.ReadAllLines(def)) {
+                var line = raw.Trim();
+                if (line.Length <= 0 || line[0] == '#' || !char.IsNumber(line[0])) continue;
+                var comment = line.IndexOf('#');
+                if (comment >= 0) line = line.Substring(0, comment);
+                var brace = line.IndexOf('{');
+                var end = line.IndexOf('}');
+                if (brace < 0 || end <= brace) continue;
+                var head = line.Substring(0, brace).Trim();
+                if (!int.TryParse(head, out var index) || index < 0 || index >= _texTerr.Length) continue;
+                var group = line.Substring(brace + 1, end - brace - 1).Split([',', ' ', '\t'], StringSplitOptions.RemoveEmptyEntries);
+                for (var g = 0; g < group.Length; g++) {
+                    if (!int.TryParse(group[g], out var check) || check < 0 || check >= _texTerr.Length) continue;
+                    _texTerr[index] = check;
+                }
+            }
+        }
+        catch { _texidx = null; _texTerr = null; }
     }
 
     static void Put(List<(string Key, string Value)> rows, string key, string value) {

@@ -3,6 +3,8 @@
 using GameX.EA.Netcode.UO;
 using OpenX.Client;
 using System;
+using System.IO;
+using System.Reflection;
 
 namespace GameX.EA.UO;
 
@@ -81,6 +83,125 @@ public static class GameController {
     public static void StopAudio() {
         Audio?.StopMusic();
         Audio?.StopSounds();
+    }
+
+    /// <summary>ClassicUO AudioManager subscribes to Game.Activated. The Mg host calls this.</summary>
+    public static void OnWindowActivated() {
+        if (Audio == null) {
+            Audio = new AudioManager();
+            Audio.Initialize();
+        }
+        Audio.OnWindowActivated();
+    }
+
+    /// <summary>ClassicUO AudioManager subscribes to Game.Deactivated. The Mg host calls this.</summary>
+    public static void OnWindowDeactivated() {
+        if (Audio == null) {
+            Audio = new AudioManager();
+            Audio.Initialize();
+        }
+        Audio.OnWindowDeactivated();
+    }
+
+    /// <summary>ClassicUO GameScene constructor and Options Apply. GameX.EA.UO cannot reference MonoGame.</summary>
+    public static void ApplyHostVideo() {
+        try {
+            Assembly asm = FindMg();
+            var t = asm?.GetType("GameX.EA.Mg.UO.UoGumpArt");
+            t?.GetMethod("SetRefreshRate")?.Invoke(null, new object[] { UOSettings.GetInt("Fps", 60) });
+            t?.GetMethod("SetWindowBorderless")?.Invoke(null, new object[] { UOSettings.GetBool("WindowBorderless", false) });
+            t?.GetMethod("SetReduceFPSWhenInactive")?.Invoke(null, new object[] { UOSettings.GetBool("ReduceFPSWhenInactive", true) });
+            t?.GetMethod("SetMouseVisible")?.Invoke(null, new object[] { UOSettings.GetBool("RunMouseInSeparateThread", true) });
+        }
+        catch { }
+    }
+
+    /// <summary>ClassicUO GameController.SetWindowTitle. GameX.EA.UO cannot reference MonoGame. An empty name leaves the host title.</summary>
+    public static void SetWindowTitle(string title) {
+        if (string.IsNullOrEmpty(title)) return;
+        try {
+            Assembly asm = FindMg();
+            asm?.GetType("GameX.EA.Mg.UO.UoGumpArt")?.GetMethod("SetWindowTitle")?.Invoke(null, new object[] { title });
+        }
+        catch { }
+    }
+
+    /// <summary>ClassicUO GameScene.Unload clears borderless.</summary>
+    public static void ClearHostBorderless() {
+        try {
+            Assembly asm = FindMg();
+            asm?.GetType("GameX.EA.Mg.UO.UoGumpArt")?.GetMethod("SetWindowBorderless")?.Invoke(null, new object[] { false });
+        }
+        catch { }
+    }
+
+    /// <summary>ClassicUO LoginScene.Load and GameScene.Load set Window.AllowUserResizing. GameX.EA.UO cannot reference MonoGame.</summary>
+    public static void SetAllowUserResizing(bool allow) {
+        try {
+            Assembly asm = FindMg();
+            asm?.GetType("GameX.EA.Mg.UO.UoGumpArt")?.GetMethod("SetAllowUserResizing")?.Invoke(null, new object[] { allow });
+        }
+        catch { }
+    }
+
+    /// <summary>ClassicUO LoginScene.Load restores a maximized host window.</summary>
+    public static void RestoreHostWindowIfMaximized() {
+        try {
+            Assembly asm = FindMg();
+            var t = asm?.GetType("GameX.EA.Mg.UO.UoGumpArt");
+            if (t?.GetMethod("IsWindowMaximized")?.Invoke(null, null) is true)
+                t.GetMethod("RestoreWindow")?.Invoke(null, null);
+        }
+        catch { }
+    }
+
+    /// <summary>ClassicUO GameScene.Unload stores IsWindowMaximized from the live host window.</summary>
+    public static void SaveHostMaximized() {
+        try {
+            Assembly asm = FindMg();
+            var t = asm?.GetType("GameX.EA.Mg.UO.UoGumpArt");
+            if (t?.GetMethod("IsWindowMaximized")?.Invoke(null, null) is bool maximized)
+                UOSettings.Set("is_win_maximized", maximized);
+        }
+        catch { }
+    }
+
+    /// <summary>ClassicUO GameScene.Load maximizes when the saved flag is set and the window is not borderless. The default matches ClassicUO.</summary>
+    public static void MaximizeHostWindowIfSaved() {
+        if (UOSettings.GetBool("WindowBorderless", false)) return;
+        if (!UOSettings.GetBool("is_win_maximized", true)) return;
+        try {
+            Assembly asm = FindMg();
+            asm?.GetType("GameX.EA.Mg.UO.UoGumpArt")?.GetMethod("MaximizeWindow")?.Invoke(null, null);
+        }
+        catch { }
+    }
+
+    /// <summary>ClassicUO LoginScene.Unload and GameScene.Unload call Audio.StopMusic.</summary>
+    public static void StopHostMusic() {
+        try {
+            Assembly asm = FindMg();
+            asm?.GetType("GameX.EA.Mg.UO.UoMusic")?.GetMethod("Stop")?.Invoke(null, null);
+        }
+        catch { }
+    }
+
+    /// <summary>ClassicUO LoginScene.Load plays the login song again after logout.</summary>
+    public static void AllowLoginMusic() {
+        try {
+            Assembly asm = FindMg();
+            asm?.GetType("GameX.EA.Mg.UO.UoMusic")?.GetMethod("AllowLogin")?.Invoke(null, null);
+        }
+        catch { }
+    }
+
+    // Origin.UO cannot reference GameX.EA.Mg. Same lookup LoginGump uses for UoMusic.
+    static Assembly FindMg() {
+        foreach (var loaded in AppDomain.CurrentDomain.GetAssemblies())
+            if (loaded.GetName().Name == "GameX.EA.Mg") return loaded;
+        var file = Path.Combine(AppContext.BaseDirectory, "GameX.EA.Mg.dll");
+        if (!File.Exists(file)) return null;
+        return Assembly.LoadFrom(file);
     }
 
     /// <summary>WorldGump plays a sound by index. Zero and a missing player return.</summary>

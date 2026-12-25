@@ -44,9 +44,13 @@ public class WorldGump : Gump {
     readonly int[] _overUntil;
     readonly List<UOSpeechState> _prevSpeech = [];
     readonly TextBox _say;
+    readonly List<string> _sayHistory = [];
+    int _sayHistoryIndex = -1;
     readonly List<Stamp> _stamps = [];
     readonly List<(ushort graphic, sbyte z)> _statics = [];
+    readonly List<ushort> _staticHues = [];
     readonly List<ushort> _pieceHues = [];
+    readonly List<uint> _pieceSerials = [];
     bool _playerDead;
     readonly List<UOEquipState> _worn = [];
     readonly List<MobileArt.Sprite> _art = [];
@@ -71,6 +75,24 @@ public class WorldGump : Gump {
     static Binary_TileData.ItemData[] _tiles;
     static Binary_TileData.LandData[] _lands;
     static bool _tilesMiss;
+    static byte[] _texidx;
+    static int[] _texTerr;
+    static bool _texMiss;
+    static int _maxZ = 127;
+    static readonly bool[] _nearAccess = new bool[64 * 64];
+    static readonly List<(ushort graphic, sbyte z)> _nearStatics = [];
+    static readonly List<NearObj> _nearObjs = [];
+
+    // ClassicUO tile list. Kind 0 land, 1 static, 2 multi, 3 item, 4 mobile. Graphic is the season graphic for land, static, and multi.
+    struct NearObj {
+        public byte Kind;
+        public ushort Graphic;
+        public sbyte Z;
+        public sbyte AverageZ;
+        public short PriorityZ;
+        public bool Stretched;
+        public bool Corpse;
+    }
     // ClassicUO Camera.CalculatePeek. Zoom stays 1. PeekBackwards reflects through the view center.
     const float MaxPeekDistance = 250f;
     const float MinPeekSpeed = 0.01f;
@@ -86,6 +108,7 @@ public class WorldGump : Gump {
         public uint Serial;
         public ushort Graphic;
         public int Wx, Wy, Wz;
+        public bool IsPiece;
     }
 
     struct Drop {
@@ -128,7 +151,7 @@ public class WorldGump : Gump {
             Add(_over[i]);
         }
         Add(new ResizePic(0x0BB8) { X = 16, Y = 448, Width = 420, Height = 24 });
-        Add(_say = new TextBox { X = 22, Y = 450, Width = 400, Height = 20, Hue = (ushort)UOSettings.GetInt("SpeechHue", 0x02B2), MaxLength = 100 });
+        Add(_say = new TextBox { X = 22, Y = 450, Width = 400, Height = 20, Hue = (ushort)UOSettings.GetInt("SpeechHue", 0x02B2), Font = (byte)UOSettings.GetInt("ChatFont", 1), MaxLength = 100 });
         _say.SetKeyboardFocus();
         if (!UOSettings.GetBool("TopbarGumpIsDisabled", false) && UIManager.GetGump<TopBarGump>() == null) UIManager.Add(new TopBarGump(World));
     }
@@ -154,6 +177,49 @@ public class WorldGump : Gump {
             var assets = UltimaOnline.Current?.Assets;
             if (assets == null) continue;
             var group = assets.ObjectNewAnimation(body, type, action, mode);
+            // Bound ObjectNewAnimation keeps Flying() false. ClassicUO flying returns: type 0 is 71, or 72 when action is 7, and type 4 is 77, each only when the group has frames; type 11 is 76 when action is 1 or 2, otherwise 75, with no AnimationExists check. Type 0 and type 11 check mount first. Type 4 returns 77 before the mount test. Mount stays the grounded group that method returned.
+            var verAnim = UltimaOnline.Current?.Version ?? default;
+            var gargoyleAnim = (verAnim >= ClientVersion.CV_7000 && body == 0x029A) || body == 0x029B;
+            var flyingAnim = verAnim >= ClientVersion.CV_7000 && (UOLoginNet.MobileFlags(serial) & 0x04) != 0;
+            if (gargoyleAnim && flyingAnim) {
+                var flyGroup = -1;
+                if (type == 0 && action <= 10 && !Mounted(serial)) {
+                    if (action == 7) flyGroup = 72;
+                    else if (action != 1 && action != 2 && action != 3 && action != 4 && action != 5 && action != 6 && action != 8) flyGroup = 71;
+                }
+                else if (type == 4) flyGroup = 77;
+                else if (type == 11 && !Mounted(serial)) flyGroup = action == 1 || action == 2 ? 76 : 75;
+                if (type == 11 && flyGroup >= 0) group = (byte)flyGroup;
+                else if (flyGroup >= 0 && assets.TryFrameCount(body, flyGroup, 0, out _)) group = (byte)flyGroup;
+            }
+            // Bound ObjectNewAnimation keeps Mounted() false. After the flying override, a mounted mobile takes ClassicUO's mounted returns. Type 4 flying 77 already won.
+            // 0xFF is stored. LiveGroup treats a server 0xFF as ClassicUO's no-animation and uses the walk group, because GroupFor would ReplacedAction 0xFF into a bad group.
+            if (Mounted(serial)) {
+                var mountFlags = IdleAnimation.FlagsOf(body);
+                byte mountType = 0;
+                if ((mountFlags & 0x80000000) != 0) mountType = IdleAnimation.TypeOf(body);
+                if (type == 0 && action <= 10 && mountType != 0 && mountType != 1 && mountType != 2) {
+                    if (action > 0) {
+                        if (action == 1) group = 27;
+                        else if (action == 2) group = 28;
+                        else group = 26;
+                    }
+                    else group = 29;
+                }
+                else if (type == 4 && mountType != 0 && mountType > 2 && group != 77) group = 0xFF;
+                else if (type == 5 && mountType > 1 && mountType != 2) group = 0xFF;
+                else if ((type == 6 || type == 14) && mountType != 0 && mountType != 1 && mountType != 2) group = 0xFF;
+                else if (type == 7) group = 0xFF;
+                else if (type == 8 && mountType != 0 && mountType != 1 && mountType != 2) group = 0xFF;
+                else if (type == 11 && mountType != 0 && mountType >= 2) group = 0xFF;
+            }
+            // Bound ObjectNewAnimationType1_2 returns 30 for people because Mounted() is false. ClassicUO returns 0xFF when the mobile is mounted and the anim type is not Monster.
+            if ((type == 1 || type == 2) && Mounted(serial)) {
+                var hitFlags = IdleAnimation.FlagsOf(body);
+                byte hitType = 0;
+                if ((hitFlags & 0x80000000) != 0) hitType = IdleAnimation.TypeOf(body);
+                if (hitType != 0) group = 0xFF;
+            }
             UOLoginNet.SetServerAnim(serial, group, (type == 1 || type == 2) && body == 0x0015);
         }
         while (UOLoginNet.TakeDeathAnim(out var dserial, out var dbody, out var drunning)) {
@@ -191,11 +257,10 @@ public class WorldGump : Gump {
             for (var i = 0; i < _gridMobs.Count; i++)
                 if (_gridMobs[i].Serial == vendor) { present = true; break; }
             if (!present) continue;
-            // ClassicUO OpenContainer disposes this vendor's ShopGump, then adds a new one. VendorGump is the 0x24 stand-in.
+            // ClassicUO OpenContainer disposes this vendor's ShopGump, then adds a new buy window at 150,5. ShopGump fills from the vendor layers.
             foreach (var oldShop in Shops(vendor)) oldShop.Dispose();
-            var open = UIManager.GetGump<VendorGump>(vendor);
-            if (open != null) open.Dispose();
-            UIManager.Add(new VendorGump(vendor));
+            UIManager.GetGump<VendorGump>(vendor)?.Dispose();
+            UIManager.Add(new ShopGump(World, vendor, true));
         }
         while (UOLoginNet.TakePaperdoll(out var serial, out var title, out var flags)) {
             // ClassicUO OpenPaperdoll returns when World.Mobiles.Get is null. World.Mobiles can lag one frame because LoginScene calls UIManager.Update before World.Update, so the socket map is the presence test. The player serial counts when CopyActors includes it.
@@ -283,16 +348,24 @@ public class WorldGump : Gump {
         while (UOLoginNet.TakeGump(out var ev)) {
             if (ev.Open) {
                 if (ev.Gump == null) continue;
-                foreach (var old in Match(ev.Gump.Sender, ev.Gump.Id, bySender: true)) old.Dispose();
-                // ClassicUO CreateGump uses the cached gump id, else stores the packet point.
+                // ClassicUO CreateGump uses the cached gump id, else stores the packet point. A cache hit clears a live gump with the same LocalSerial and ServerSerial and does not add it again.
                 var gx = ev.Gump.X;
                 var gy = ev.Gump.Y;
+                ServerGump kept = null;
                 if (UIManager.GetGumpCachePosition(ev.Gump.Id, out var cx, out var cy)) {
                     gx = cx;
                     gy = cy;
+                    // ClassicUO walks Gumps from Last to First and keeps the last live match.
+                    var hits = Match(ev.Gump.Sender, ev.Gump.Id, bySender: true);
+                    if (hits.Count > 0) kept = hits[hits.Count - 1];
                 }
                 else UIManager.SavePosition(ev.Gump.Id, gx, gy);
-                UIManager.Add(new ServerGump(World, ev.Gump) { X = gx, Y = gy });
+                if (kept != null) {
+                    kept.X = gx;
+                    kept.Y = gy;
+                    kept.Rebuild(ev.Gump);
+                }
+                else UIManager.Add(new ServerGump(World, ev.Gump) { X = gx, Y = gy });
             }
             else foreach (var old in Match(0, ev.Id, bySender: false)) old.ServerClose(ev.Button);
         }
@@ -305,7 +378,7 @@ public class WorldGump : Gump {
             UIManager.Add(dialog);
         }
         while (UOLoginNet.TakeShop(out var shop)) {
-            // ClassicUO CloseVendorInterface, BuyList, and SellList dispose this vendor's ShopGump. 0x24 still opens VendorGump as the stand-in until that ShopGump exists.
+            // ClassicUO CloseVendorInterface, BuyList, and SellList dispose this vendor's ShopGump. 0x24 opens the same buy window.
             UIManager.GetGump<VendorGump>(shop.Serial)?.Dispose();
             if (!shop.Open) {
                 // ClassicUO CloseVendorInterface disposes this vendor's ShopGump.
@@ -387,12 +460,14 @@ public class WorldGump : Gump {
             Paint();
         }
         _say.Hue = (ushort)UOSettings.GetInt("SpeechHue", 0x02B2);
+        _say.Font = (byte)UOSettings.GetInt("ChatFont", 1);
         base.Update();
     }
 
     public override void OnKeyboardReturn(int textID, string text) {
         if (UOLoginNet.HasPrompt) {
             UOLoginNet.ReplyPrompt(text ?? "", false);
+            NoteSay(text ?? "");
             _say.Text = "";
             return;
         }
@@ -402,6 +477,7 @@ public class WorldGump : Gump {
         if (said.StartsWith("-") && !said.StartsWith("--")) {
             var tokens = said.Substring(1).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             if (tokens.Length != 0) World.CommandManager.Execute(tokens[0], tokens);
+            NoteSay(text ?? "");
             _say.Text = "";
             return;
         }
@@ -412,6 +488,7 @@ public class WorldGump : Gump {
                 case ';':
                     if (raw.Length > 1 && raw[1] == ' ') {
                         Speech(raw.Substring(2), MessageType.Whisper, (ushort)UOSettings.GetInt("WhisperHue", 0x0033));
+                        NoteSay(raw);
                         _say.Text = "";
                         return;
                     }
@@ -419,6 +496,7 @@ public class WorldGump : Gump {
                 case '!':
                     if (raw.Length > 1 && raw[1] == ' ') {
                         Speech(raw.Substring(2), MessageType.Yell, (ushort)UOSettings.GetInt("YellHue", 0x0021));
+                        NoteSay(raw);
                         _say.Text = "";
                         return;
                     }
@@ -426,25 +504,30 @@ public class WorldGump : Gump {
                 case ':':
                     if (raw.Length > 1 && raw[1] == ' ') {
                         Speech("*" + raw.Substring(2) + "*", MessageType.Emote, (ushort)UOSettings.GetInt("EmoteHue", 0x0021));
+                        NoteSay(raw);
                         _say.Text = "";
                         return;
                     }
                     break;
                 case '/':
                     Party(raw.Substring(1));
+                    NoteSay(raw);
                     _say.Text = "";
                     return;
                 case '\\':
                     Speech(raw.Substring(1), MessageType.Guild, (ushort)UOSettings.GetInt("GuildMessageHue", 0x0044));
+                    NoteSay(raw);
                     _say.Text = "";
                     return;
                 case '|':
                     Speech(raw.Substring(1), MessageType.Alliance, (ushort)UOSettings.GetInt("AllyMessageHue", 0x0057));
+                    NoteSay(raw);
                     _say.Text = "";
                     return;
                 case ',':
                     if (World.ChatManager.ChatIsEnabled == ChatStatus.Enabled) {
                         UOLoginNet.Send(OutgoingPackets.Send_ChatMessageCommand("ENU", raw.Substring(1)));
+                        NoteSay(raw);
                         _say.Text = "";
                         return;
                     }
@@ -452,7 +535,33 @@ public class WorldGump : Gump {
             }
         }
         UOLoginNet.Say(said, (ushort)UOSettings.GetInt("SpeechHue", 0x02B2));
+        NoteSay(text ?? "");
         _say.Text = "";
+    }
+
+    /// <summary>ClassicUO SystemChatControl.HandleMessageSend stores the box text and sets the index to Count.</summary>
+    public void NoteSay(string raw) {
+        _sayHistory.Add(raw ?? "");
+        _sayHistoryIndex = _sayHistory.Count;
+    }
+
+    /// <summary>ClassicUO SystemChatControl Ctrl+Q. Index and SetText only. LoginScene owns the key guards.</summary>
+    public bool HistoryBack() {
+        if (_sayHistoryIndex < 0 || _sayHistory.Count == 0) return false;
+        if (_sayHistoryIndex > 0) _sayHistoryIndex--;
+        if (_sayHistoryIndex >= _sayHistory.Count) return false;
+        _say.Text = _sayHistory[_sayHistoryIndex];
+        return true;
+    }
+
+    /// <summary>ClassicUO SystemChatControl Ctrl+W. Past the last row, ClearText.</summary>
+    public bool HistoryForward() {
+        if (_sayHistoryIndex < _sayHistory.Count - 1) {
+            _sayHistoryIndex++;
+            _say.Text = _sayHistory[_sayHistoryIndex];
+        }
+        else _say.Text = "";
+        return true;
     }
 
     /// <summary>GameX SystemChatControl.Speech. Font 3, language ENU, matching MacroManager.Say unicode.</summary>
@@ -578,18 +687,25 @@ public class WorldGump : Gump {
         z = step != null ? step(x, y, UOLoginNet.PlayerZ) : UOLoginNet.PlayerZ;
     }
 
+    /// <summary>The smoothed peek PaintGround already subtracts. Name plates sit outside that paint and subtract the same pixels.</summary>
+    internal static void PeekOffset(out int ox, out int oy) {
+        ox = _peekOx;
+        oy = _peekOy;
+    }
+
     /// <summary>ClassicUO Camera.PeekingToMouse. LookAtMouse sets it. The key-up clear is GameController.</summary>
     public static bool PeekingToMouse;
 
     /// <summary>ClassicUO Camera.PeekBackwards. LookBackwards sets it. ClearPeek clears it with the peek.</summary>
     public static bool PeekBackwards;
 
-    /// <summary>Kind 0 land, 1 static, 2 item, 3 mobile. Land and statics keep serial 0.</summary>
+    /// <summary>Kind 0 land, 1 static, 2 item, 3 mobile. Land and statics keep serial 0. IsPiece is a house or multi piece, ClassicUO's place is Multi.</summary>
     public struct WorldPickHit {
         public byte Kind;
         public uint Serial;
         public ushort Graphic;
         public int X, Y, Z;
+        public bool IsPiece;
     }
 
     /// <summary>Topmost sprite from the last paint whose rectangle contains the point. Transparent pixels are skipped when the stamp has them.</summary>
@@ -598,7 +714,7 @@ public class WorldGump : Gump {
             var s = _picked[i];
             if (mouseX < s.X || mouseY < s.Y || mouseX >= s.X + s.W || mouseY >= s.Y + s.H) continue;
             if (s.Px != null && s.W > 0 && s.H > 0 && s.Px.Length >= s.W * s.H * 2 && !Opaque(s.Px, s.W, mouseX - s.X, mouseY - s.Y)) continue;
-            hit = new WorldPickHit { Kind = s.Kind, Serial = s.Serial, Graphic = s.Graphic, X = s.Wx, Y = s.Wy, Z = s.Wz };
+            hit = new WorldPickHit { Kind = s.Kind, Serial = s.Serial, Graphic = s.Graphic, X = s.Wx, Y = s.Wy, Z = s.Wz, IsPiece = s.IsPiece };
             return true;
         }
         hit = default;
@@ -711,8 +827,9 @@ public class WorldGump : Gump {
         var pz = UOLoginNet.PlayerZ;
         // GameSceneDrawingSorting._noDrawRoofs is !Profile.DrawRoofs. The Z roof fade is not applied.
         var drawRoofs = UOSettings.GetBool("DrawRoofs", true);
-        // AddTileToRenderList skips IsFoliage when TreeToStumps is set. StaticFilters.IsVegetation is not in the ClassicUO tree, so HideVegetation is not applied.
+        // GameSceneDrawingSorting: statics skip IsFoliage when TreeToStumps; multis and items skip foliage only when !IsMultiMovable. HideVegetation skips a non-MultiMovable vegetation graphic. IsFoliageVisibleAtSeason hides foliage that is not MultiMovable from Winter.
         var treeToStumps = UOSettings.GetBool("TreeToStumps", false);
+        var hideVegetation = UOSettings.GetBool("HideVegetation", false);
         // LandView and View.DrawStaticAnimated. Default is off.
         var animatedWater = UOSettings.GetBool("AnimatedWaterEffect", false);
         var radius = DrawRadius();
@@ -740,19 +857,26 @@ public class WorldGump : Gump {
                         landKey = HueKey(landKey, 0x038E, false);
                         landPx = TintOf(landKey, pix, w, h, 0x038E, false);
                     }
-                    _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, Px = landPx, Ord = (dx + dy + 32) * 1000 + tz, Kind = 0, Serial = 0, Graphic = tile, Wx = wx, Wy = wy, Wz = tz });
+                    _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, Px = landPx, Ord = (dx + dy + 32) * 1000 + tz, Kind = 0, Serial = 0, Graphic = land, Wx = wx, Wy = wy, Wz = tz });
                     // LandView draws the wet tile again at the water scale. The pick stamp stays the unscaled art.
                     if (animatedWater && LandWet(land)) {
                         WaterDest(w, h, out var dw, out var dh);
-                        _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, DestW = dw, DestH = dh, Px = landPx, Ord = (dx + dy + 32) * 1000 + tz, Seq = 1, Kind = 0, Serial = 0, Graphic = tile, Wx = wx, Wy = wy, Wz = tz });
+                        _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, DestW = dw, DestH = dh, Px = landPx, Ord = (dx + dy + 32) * 1000 + tz, Seq = 1, Kind = 0, Serial = 0, Graphic = land, Wx = wx, Wy = wy, Wz = tz });
                     }
                 }
                 _statics.Clear();
-                if (!MapPatches.CopyPathStatics(wx, wy, _statics)) assets.CopyStatics(wx, wy, _statics);
+                _staticHues.Clear();
+                if (!MapPatches.CopyPathStatics(wx, wy, _statics)) {
+                    assets.CopyStatics(wx, wy, _statics);
+                    MapPatches.CopyStaticHues(wx, wy, _staticHues);
+                }
+                else MapPatches.CopyPathStaticHues(wx, wy, _staticHues);
                 var mapStatics = _statics.Count;
                 HouseManager.CopyDrawnPieces(wx, wy, _statics);
                 _pieceHues.Clear();
                 HouseManager.CopyPieceHues(wx, wy, _pieceHues);
+                _pieceSerials.Clear();
+                HouseManager.CopyDrawnPieceSerials(wx, wy, _pieceSerials);
                 for (var si = 0; si < _statics.Count; si++) {
                     var (graphic, z) = _statics[si];
                     // ClassicUO Chunk.Load skips a static whose Color is 0 or 0xFFFF.
@@ -764,19 +888,42 @@ public class WorldGump : Gump {
                     // GameSceneDrawingSorting skips a static whose ItemData.IsInternal. A missing tiledata row still draws.
                     if (TryTile(tileGraphic, out var internalStatic) && (internalStatic.Flags & TileFlag.Internal) != 0) continue;
                     if (!drawRoofs && TryTile(tileGraphic, out var roof) && roof.IsRoof) continue;
-                    if (treeToStumps && TryTile(tileGraphic, out var leaf) && leaf.IsFoliage) continue;
+                    // ClassicUO GameSceneDrawingSorting.IsFoliageVisibleAtSeason. Statics call it. Multis do not. Season graphic is Static.Graphic.
+                    if (si < mapStatics && TryTile(tileGraphic, out var seasonLeaf) && seasonLeaf.IsFoliage && !StaticFilters.IsMultiMovable(tileGraphic) && SeasonManager.Season >= Season.Winter) continue;
+                    // Static case skips IsFoliage && TreeToStumps. Multi case skips foliage only when !IsMultiMovable.
+                    if (treeToStumps && TryTile(tileGraphic, out var leaf) && leaf.IsFoliage && (si < mapStatics || !StaticFilters.IsMultiMovable(tileGraphic))) continue;
+                    // ClassicUO GameSceneDrawingSorting static 969-975 and Multi 1004-1014. Season graphic is the vegetation id.
+                    if (hideVegetation && !StaticFilters.IsMultiMovable(tileGraphic) && StaticFilters.IsVegetation(tileGraphic)) continue;
                     var staticShown = tileGraphic;
-                    if (TryTile(tileGraphic, out var staticTile) && staticTile.IsAnimation)
-                        staticShown = (ushort)(tileGraphic + World.AnimatedStatics.AnimOffset(tileGraphic));
+                    var stampGraphic = tileGraphic;
+                    // ClassicUO Static.Graphic and Multi.Graphic are the season graphic. StaticView.Draw tests IsTree on Graphic, then draws TREE_REPLACE_GRAPHIC 0x0E59. The stamp keeps the season graphic, and CheckMouseSelection only swaps the art it tests. MultiView does not replace trees.
+                    if (si < mapStatics && treeToStumps && StaticFilters.IsTree(tileGraphic, out _))
+                        staticShown = 0x0E59;
+                    if (TryTile(staticShown, out var staticTile) && staticTile.IsAnimation)
+                        staticShown = (ushort)(staticShown + World.AnimatedStatics.AnimOffset(staticShown));
                     var id = staticShown + 0x4000;
                     if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah)) continue;
+                    var ssx = sx;
                     var ssy = cy + (dx + dy) * 22 - (z - pz) * 4;
+                    // ClassicUO MultiView adds Offset.Y + Offset.Z. BoatMovingManager copies the foundation Offset onto house.Components. Map statics stay unoffset.
+                    if (si >= mapStatics) {
+                        var pi = si - mapStatics;
+                        if (pi < _pieceSerials.Count) {
+                            World.BoatMovingManager.TryOffset(_pieceSerials[pi], out var pbox, out var pboy, out var pboz);
+                            ssx += pbox;
+                            ssy += pboy + pboz;
+                        }
+                    }
                     var staticKey = 0x20000 | id;
                     var staticPx = ap;
-                    // MultiView starts from the stored piece hue. Map statics stay hue 0. Incorrect place and SelectedObject stay out.
+                    // ClassicUO Chunk.Load stores sb.Hue on the static. StaticView.Draw uses that Hue and ItemData.IsPartialHue. MultiView starts from the stored piece hue. Incorrect place and SelectedObject stay out.
                     ushort staticHue = 0;
                     var staticPartial = false;
-                    if (si >= mapStatics) {
+                    if (si < mapStatics) {
+                        if (si < _staticHues.Count) staticHue = _staticHues[si];
+                        staticPartial = TryTile(tileGraphic, out var mapTile) && mapTile.IsPartialHue;
+                    }
+                    else {
                         var hi = si - mapStatics;
                         if (hi < _pieceHues.Count) staticHue = _pieceHues[hi];
                         staticPartial = TryTile(tileGraphic, out var houseTile) && houseTile.IsPartialHue;
@@ -797,20 +944,23 @@ public class WorldGump : Gump {
                         staticKey = HueKey(staticKey, staticHue, staticPartial);
                         staticPx = TintOf(staticKey, ap, aw, ah, staticHue, staticPartial);
                     }
-                    _stamps.Add(new Stamp { Key = staticKey, X = ox + sx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, Px = staticPx, Ord = (dx + dy + 32) * 1000 + z + 1, Kind = 1, Serial = 0, Graphic = graphic, Wx = wx, Wy = wy, Wz = z });
+                    _stamps.Add(new Stamp { Key = staticKey, X = ox + ssx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, Px = staticPx, Ord = (dx + dy + 32) * 1000 + z + 1, Kind = 1, Serial = 0, Graphic = stampGraphic, Wx = wx, Wy = wy, Wz = z, IsPiece = si >= mapStatics });
                     // View.DrawStaticAnimated. House pieces stay on MultiView, which leaves isWet false.
                     if (si < mapStatics && animatedWater && TryTile(tileGraphic, out var wetStatic) && wetStatic.IsWet) {
                         WaterDest(aw, ah, out var dw, out var dh);
-                        _stamps.Add(new Stamp { Key = staticKey, X = ox + sx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, DestW = dw, DestH = dh, Px = staticPx, Ord = (dx + dy + 32) * 1000 + z + 1, Seq = 1, Kind = 1, Serial = 0, Graphic = graphic, Wx = wx, Wy = wy, Wz = z });
+                        _stamps.Add(new Stamp { Key = staticKey, X = ox + ssx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, DestW = dw, DestH = dh, Px = staticPx, Ord = (dx + dy + 32) * 1000 + z + 1, Seq = 1, Kind = 1, Serial = 0, Graphic = stampGraphic, Wx = wx, Wy = wy, Wz = z });
                     }
                 }
             }
+        UpdateMaxDrawZ(assets, px, py, pz);
         AddBody(assets, ox, oy, UOLoginNet.PlayerSerial, UOLoginNet.PlayerBody, UOLoginNet.PlayerDirection, 0, 0, pz, UOLoginNet.MobileHue(UOLoginNet.PlayerSerial));
         foreach (var entry in World.Mobiles) {
             if (entry.Value is not Mobile m || m.Serial == UOLoginNet.PlayerSerial) continue;
             var dx = m.X - px;
             var dy = m.Y - py;
             if (dx > radius || dx < -radius || dy > radius || dy < -radius) continue;
+            // ClassicUO GameSceneDrawingSorting.HasSurfaceOverhead. The player is never hidden.
+            if (HasSurfaceOverhead(assets, m)) continue;
             AddBody(assets, ox, oy, m.Serial, m.Body, m.Direction, dx, dy, m.Z, m.Hue);
         }
         NoteHeld();
@@ -831,7 +981,10 @@ public class WorldGump : Gump {
             if (it.Graphic < 0x4000 && !UOLoginNet.IsMulti(it.Serial) && !CanBeDrawn(it.Graphic)) continue;
             // GameSceneDrawingSorting skips a non-corpse item whose tiledata IsInternal. Corpses already returned.
             if (TryTile((ushort)(it.Graphic & 0x7FFF), out var itemInternal) && (itemInternal.Flags & TileFlag.Internal) != 0) continue;
-            if (treeToStumps && TryTile((ushort)(it.Graphic & 0x7FFF), out var itemLeaf) && itemLeaf.IsFoliage) continue;
+            // ClassicUO item case: IsFoliageVisibleAtSeason only when !item.IsMulti. MultiMovable is the raw 64-bit tiledata bit.
+            if (!UOLoginNet.IsMulti(it.Serial) && TryTile((ushort)(it.Graphic & 0x7FFF), out var seasonItem) && seasonItem.IsFoliage && !StaticFilters.IsMultiMovable((ushort)(it.Graphic & 0x7FFF)) && SeasonManager.Season >= Season.Winter) continue;
+            // GameSceneDrawingSorting item case: skip foliage only when !IsMultiMovable && IsFoliage && TreeToStumps.
+            if (treeToStumps && TryTile((ushort)(it.Graphic & 0x7FFF), out var itemLeaf) && itemLeaf.IsFoliage && !StaticFilters.IsMultiMovable((ushort)(it.Graphic & 0x7FFF))) continue;
             var shown = (ushort)(it.Graphic & 0x7FFF);
             var coin = shown == 0x0EEA || shown == 0x0EED || shown == 0x0EF0;
             if (coin) {
@@ -839,17 +992,49 @@ public class WorldGump : Gump {
                 else if (it.Amount > 1) shown = (ushort)(shown + 1);
             }
             var hasTile = TryTile((ushort)(it.Graphic & 0x7FFF), out var itemTile);
-            if (hasTile && itemTile.IsAnimation)
+            // ClassicUO ItemView.Draw: FieldsType 2 replaces an animated field graphic. AnimOffset stays on the else branch.
+            ushort fieldHue = 0;
+            var fieldReplaced = false;
+            if (hasTile && itemTile.IsAnimation && UOSettings.GetInt("FieldsType", 0) == 2) {
+                var fieldGraphic = (ushort)(it.Graphic & 0x7FFF);
+                if (StaticFilters.IsFireField(fieldGraphic)) {
+                    shown = 0x1826;
+                    fieldHue = 0x0020;
+                    fieldReplaced = true;
+                }
+                else if (StaticFilters.IsParalyzeField(fieldGraphic)) {
+                    shown = 0x1826;
+                    fieldHue = 0x0058;
+                    fieldReplaced = true;
+                }
+                else if (StaticFilters.IsEnergyField(fieldGraphic)) {
+                    shown = 0x1826;
+                    fieldHue = 0x0070;
+                    fieldReplaced = true;
+                }
+                else if (StaticFilters.IsPoisonField(fieldGraphic)) {
+                    shown = 0x1826;
+                    fieldHue = 0x0044;
+                    fieldReplaced = true;
+                }
+                else if (StaticFilters.IsWallOfStone(fieldGraphic)) {
+                    shown = 0x1826;
+                    fieldHue = 0x038A;
+                    fieldReplaced = true;
+                }
+            }
+            if (!fieldReplaced && hasTile && itemTile.IsAnimation)
                 shown = (ushort)(shown + World.AnimatedStatics.AnimOffset(shown));
             var id = shown + 0x4000;
             if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah)) continue;
             World.BoatMovingManager.TryOffset(it.Serial, out var box, out var boy, out var boz);
             var sx = cx + (dx - dy) * 22 + box;
-            var sy = cy + (dx + dy) * 22 - (it.Z - pz) * 4 - boz + boy;
+            // ClassicUO ItemView.Draw adds Offset.Y + Offset.Z. MobileView subtracts Offset.Z.
+            var sy = cy + (dx + dy) * 22 - (it.Z - pz) * 4 + boz + boy;
             var itemKey = 0x20000 | id;
             var itemPx = ap;
             // ItemView. Hue starts at Item.Hue. Out of range is 0x038B. A dead player with EnableBlackWhiteEffect is 0x038E.
-            ushort itemHue = it.Hue;
+            ushort itemHue = fieldReplaced ? fieldHue : it.Hue;
             var itemPartial = hasTile && itemTile.IsPartialHue;
             // ItemView: SelectedContainer paints the ground bag 0x0035 with partial off.
             // ContainerGump sets that only while the pointer is over the gump and HighlightContainerWhenSelected is on.
@@ -879,9 +1064,11 @@ public class WorldGump : Gump {
             var itemX = ox + sx - aw / 2;
             var itemY = oy + sy - ah + 22;
             var itemOrd = (dx + dy + 32) * 1000 + it.Z + 1;
+            // ItemView.CheckMouseSelection uses the FieldsType 2 replacement graphic for the pixel test.
+            var itemStampGraphic = fieldReplaced ? shown : it.Graphic;
             if (!coin && it.Amount > 1 && hasTile && itemTile.IsGeneric)
-                _stamps.Add(new Stamp { Key = itemKey, X = itemX - 5, Y = itemY - 5, W = aw, H = ah, Px = itemPx, Ord = itemOrd, Seq = 0, Kind = 2, Serial = it.Serial, Graphic = it.Graphic, Wx = it.X, Wy = it.Y, Wz = it.Z });
-            _stamps.Add(new Stamp { Key = itemKey, X = itemX, Y = itemY, W = aw, H = ah, Px = itemPx, Ord = itemOrd, Seq = 1, Kind = 2, Serial = it.Serial, Graphic = it.Graphic, Wx = it.X, Wy = it.Y, Wz = it.Z });
+                _stamps.Add(new Stamp { Key = itemKey, X = itemX - 5, Y = itemY - 5, W = aw, H = ah, Px = itemPx, Ord = itemOrd, Seq = 0, Kind = 2, Serial = it.Serial, Graphic = itemStampGraphic, Wx = it.X, Wy = it.Y, Wz = it.Z });
+            _stamps.Add(new Stamp { Key = itemKey, X = itemX, Y = itemY, W = aw, H = ah, Px = itemPx, Ord = itemOrd, Seq = 1, Kind = 2, Serial = it.Serial, Graphic = itemStampGraphic, Wx = it.X, Wy = it.Y, Wz = it.Z });
         }
         _stamps.Sort((a, b) => {
             var c = a.Ord - b.Ord;
@@ -919,43 +1106,83 @@ public class WorldGump : Gump {
         int action;
         byte frame;
         int count;
+        var sitGroup = 0;
         if (UOLoginNet.TryDirectAnim(serial, out var directGroup, out frame) && assets.TryFrameCount(animBody, directGroup, dir, out count) && count > 0) {
             IdleAnimation.ServerAnim(serial);
             action = directGroup;
+            sitGroup = action;
             frame = (byte)(frame % count);
         }
         else {
             UOLoginNet.TryServerAnim(serial, out var fromServer, out var raw, out frame);
+            // ClassicUO GetGroupForAnimation treats AnimationFromServer && group != 0xFF. A stored 0xFF is no animation.
+            if (fromServer && raw == 0xFF) fromServer = false;
             if (fromServer) IdleAnimation.ServerAnim(serial);
             else {
                 IdleAnimation.ClearServer(serial);
                 UOLoginNet.CopyEquip(serial, _worn);
-                var mounted = false;
-                foreach (var e in _worn)
-                    if (e.Layer == 0x19) { mounted = true; break; }
+                var mounted = Mounted(_worn);
                 IdleAnimation.Consider(assets, serial, animBody, war, mounted);
             }
-            action = assets.GroupFor((ushort)animBody, moving, run, war, two, fromServer, raw);
+            action = LiveGroup(assets, serial, body, animBody, moving, run, war, two, fromServer, raw);
+            // ClassicUO TryGetSittingInfo reads GetGroupForAnimation, before the idle group replaces it.
+            sitGroup = action;
             var idleGroup = -1;
             if (!moving && UOLoginNet.TryIdle(serial, out var idle)) {
                 action = idle;
                 idleGroup = idle;
             }
             if (!assets.TryFrameCount(animBody, action, dir, out count)) {
-                if (action == 0 || !assets.TryFrameCount(animBody, 0, dir, out count)) return;
-                action = 0;
+                if (action == 0 || !assets.TryFrameCount(animBody, 0, dir, out count)) {
+                    if (!TryGetSittingInfo(assets, serial, body, UOLoginNet.PlayerX + dx, UOLoginNet.PlayerY + dy, z, sitGroup, out _)) return;
+                }
+                else action = 0;
             }
-            if (count <= 0) return;
-            frame = (byte)(frame % count);
+            if (count <= 0 && !TryGetSittingInfo(assets, serial, body, UOLoginNet.PlayerX + dx, UOLoginNet.PlayerY + dy, z, sitGroup, out _)) return;
+            if (count > 0) frame = (byte)(frame % count);
             if (idleGroup >= 0 && action == idleGroup) IdleAnimation.Saw(serial, frame, count);
+        }
+        var hx = UOLoginNet.PlayerX + dx;
+        var hy = UOLoginNet.PlayerY + dy;
+        var sitting = false;
+        var charSitting = false;
+        var sitMirror = false;
+        var sitFileDir = dir;
+        var sitOffX = 0;
+        var sitOffY = 0;
+        // ClassicUO MobileView sitting replaces the group after TryGetSittingInfo.
+        if (TryGetSittingInfo(assets, serial, body, hx, hy, z, sitGroup, out var seat)) {
+            sitting = true;
+            action = 4;
+            frame = 0;
+            var sitDir = (byte)(direction & 7);
+            sitMirror = false;
+            ChairTable.FixSittingDirection(ref sitDir, ref sitMirror, ref sitOffX, ref sitOffY, ref seat);
+            sitOffY += 4;
+            var verSit = UltimaOnline.Current?.Version ?? default;
+            // ClassicUO MobileView sitting reads Mobile.IsGargoyle. The || binds after &&, so 0x029B matches on any client.
+            var sitGargoyle = (verSit >= ClientVersion.CV_7000 && body == 0x029A) || body == 0x029B;
+            if (sitDir == 3) {
+                if (sitGargoyle) {
+                    sitOffY -= 30 - 4;
+                    action = 42;
+                }
+                else action = 25;
+            }
+            else if (sitGargoyle) action = 42;
+            else charSitting = true;
+            // FixSittingDirection leaves ClassicUO's file direction. GameX TryBodyFrame takes that same 0-4 index and does not flip it.
+            sitFileDir = sitDir;
+            dir = sitDir;
+            if (!assets.TryFrameCount(animBody, action, dir, out count) || count <= 0) return;
         }
         if (!assets.TryBodyFrame(animBody, action, dir, frame, out var pix, out var w, out var h, out var cx, out var cy)) return;
         World.HealthLines.NoteBody(serial, w);
         if (UOLoginNet.StepAnim(serial, count)) World.CorpseManager.Remove(0, serial);
         ViewCenter(out var vx, out var vy);
         World.BoatMovingManager.TryOffset(serial, out var box, out var boy, out var boz);
-        var sx = vx + (dx - dy) * 22 + sox + box;
-        var sy = vy + (dx + dy) * 22 - (z - UOLoginNet.PlayerZ) * 4 - boz + soy + boy - 3;
+        var sx = vx + (dx - dy) * 22 + sox + box + sitOffX;
+        var sy = vy + (dx + dy) * 22 - (z - UOLoginNet.PlayerZ) * 4 - boz + soy + boy - 3 + sitOffY;
         var overrided = OverrideHue(serial, body, UOLoginNet.PlayerX + dx, UOLoginNet.PlayerY + dy);
         // Body passes a null entity, so tile partial stays false.
         MobileArt.ResolveHue(overrided, storedHue, false, out var hue, out var partial);
@@ -963,13 +1190,32 @@ public class WorldGump : Gump {
         var key = HueKey(frameKey, hue, partial);
         var shown = TintOf(key, pix, w, h, hue, partial);
         var ord = (dx + dy + 32) * 1000 + z + 2;
-        var hx = UOLoginNet.PlayerX + dx;
-        var hy = UOLoginNet.PlayerY + dy;
         var hg = (ushort)body;
-        _stamps.Add(new Stamp { Key = key, X = ox + sx - cx, Y = oy + sy - cy - h, W = w, H = h, Px = shown, Ord = ord, Kind = 3, Serial = serial, Graphic = hg, Wx = hx, Wy = hy, Wz = z });
+        var stampX = ox + sx - (sitting && sitMirror ? w - cx : cx);
+        var stampY = oy + sy - cy - h;
+        var stampW = w;
+        var stampH = h;
+        var stampPx = shown;
+        var stampKey = key;
+        // ClassicUO DrawInternal mirrors file directions 1 and 3 when FixSittingDirection set IsFlipped. TryBodyFrame does not flip those directions.
+        if (sitting && sitMirror && !charSitting) {
+            stampPx = MobileArt.Flip(shown, w, h);
+            stampKey = key ^ 0x20000000;
+        }
+        if (charSitting) {
+            // DrawInternal y is the unsheared sprite top. CalculateSitAnimation records the body waist from that y.
+            MobileArt.BeginSit(stampY, h);
+            if (MobileArt.SitRaster(pix, w, h, sitMirror, true, out var sitPx, out stampW, out stampH, out var sitDx, out var sitDy)) {
+                stampX = ox + sx - (sitMirror ? w - cx : cx) + sitDx;
+                stampY = oy + sy - cy - h + sitDy;
+                stampKey = key ^ 0x40000000 ^ (sitMirror ? 0x20000000 : 0);
+                stampPx = TintOf(stampKey, sitPx, stampW, stampH, hue, partial);
+            }
+        }
+        _stamps.Add(new Stamp { Key = stampKey, X = stampX, Y = stampY, W = stampW, H = stampH, Px = stampPx, Ord = ord, Kind = 3, Serial = serial, Graphic = hg, Wx = hx, Wy = hy, Wz = z });
         UOLoginNet.CopyEquip(serial, _worn);
         _art.Clear();
-        MobileArt.Draw(assets, _worn, animBody, action, dir, frame, moving, run, war, two, ox + sx, oy + sy, ord, _art, overrided, serial);
+        MobileArt.Draw(assets, _worn, animBody, action, direction & 7, frame, moving, run, war, two, ox + sx, oy + sy, ord, _art, overrided, serial, false, charSitting, sitting ? sitFileDir : -1, sitMirror);
         foreach (var s in _art) {
             var k = HueKey(s.Key, s.Hue, s.Partial);
             var p = TintOf(k, s.Px, s.W, s.H, s.Hue, s.Partial);
@@ -994,7 +1240,8 @@ public class WorldGump : Gump {
         if (!assets.TryBodyFrame(body, action, dir, frame, out var pix, out var w, out var h, out var bx, out var by)) return;
         World.BoatMovingManager.TryOffset(it.Serial, out var box, out var boy, out var boz);
         var sx = cx + (dx - dy) * 22 + box;
-        var sy = cy + (dx + dy) * 22 - (it.Z - pz) * 4 - boz + boy;
+        // ClassicUO ItemView.Draw adds Offset.Y + Offset.Z. DrawCorpse uses that same item offset.
+        var sy = cy + (dx + dy) * 22 - (it.Z - pz) * 4 + boz + boy;
         // ItemView.Draw passes posY - 3. DrawCorpse's +22 is this tile center.
         var anchorX = ox + sx;
         var anchorY = oy + sy - 3;
@@ -1100,6 +1347,600 @@ public class WorldGump : Gump {
         return false;
     }
 
+    /// <summary>ClassicUO Mobile.IsMounted. The boat graphic 0x3E96 is not a mount, and a mount anim graphic of 0xFFFF is not mounted.</summary>
+    internal static bool Mounted(uint serial) {
+        UOLoginNet.CopyEquip(serial, MountWorn);
+        return Mounted(MountWorn);
+    }
+
+    static readonly List<UOEquipState> MountWorn = [];
+
+    static bool Mounted(List<UOEquipState> worn) {
+        for (var i = 0; i < worn.Count; i++) {
+            var e = worn[i];
+            if (e.Layer != 0x19 || e.Graphic == 0xFFFF || e.Graphic == 0x3E96) continue;
+            return MountAnim(e.Graphic) != 0xFFFF;
+        }
+        return false;
+    }
+
+    // ClassicUO Item.GetGraphicForAnimation for layer Mount. Ethereal ids return before the table. AnimID wins after it.
+    static ushort MountAnim(ushort graphic) {
+        if (graphic == 0x3E9B || graphic == 0x3E9D) return 0x00C0;
+        if (graphic == 0x3E9C) return 0x00BF;
+        var body = graphic;
+        if (TryMount(graphic, out var anim)) body = anim;
+        if (TryTile(graphic, out var tile) && tile.AnimID != 0) body = (ushort)tile.AnimID;
+        return body;
+    }
+
+    static bool TryMount(ushort graphic, out ushort anim) {
+        anim = 0;
+        switch (graphic) {
+            case 0x3E90: anim = 0x0114; return true;
+            case 0x3E91: anim = 0x0115; return true;
+            case 0x3E92: anim = 0x011C; return true;
+            case 0x3E94: anim = 0x00F3; return true;
+            case 0x3E95: anim = 0x00A9; return true;
+            case 0x3E97: anim = 0x00C3; return true;
+            case 0x3E98: anim = 0x00C2; return true;
+            case 0x3E9A: anim = 0x00C1; return true;
+            case 0x3E9B: anim = 0x00C0; return true;
+            case 0x3E9C: anim = 0x00BF; return true;
+            case 0x3E9D: anim = 0x00C0; return true;
+            case 0x3E9E: anim = 0x00BE; return true;
+            case 0x3EA0: anim = 0x00E2; return true;
+            case 0x3EA1: anim = 0x00E4; return true;
+            case 0x3EA2: anim = 0x00CC; return true;
+            case 0x3EA3: anim = 0x00D2; return true;
+            case 0x3EA4: anim = 0x00DA; return true;
+            case 0x3EA5: anim = 0x00DB; return true;
+            case 0x3EA6: anim = 0x00DC; return true;
+            case 0x3EA7: anim = 0x0074; return true;
+            case 0x3EA8: anim = 0x0075; return true;
+            case 0x3EA9: anim = 0x0072; return true;
+            case 0x3EAA: anim = 0x0073; return true;
+            case 0x3EAB: anim = 0x00AA; return true;
+            case 0x3EAC: anim = 0x00AB; return true;
+            case 0x3EAD: anim = 0x0084; return true;
+            case 0x3EAF: anim = 0x0078; return true;
+            case 0x3EB0: anim = 0x0079; return true;
+            case 0x3EB1: anim = 0x0077; return true;
+            case 0x3EB2: anim = 0x0076; return true;
+            case 0x3EB3: anim = 0x0090; return true;
+            case 0x3EB4: anim = 0x007A; return true;
+            case 0x3EB5: anim = 0x00B1; return true;
+            case 0x3EB6: anim = 0x00B2; return true;
+            case 0x3EB7: anim = 0x00B3; return true;
+            case 0x3EB8: anim = 0x00BC; return true;
+            case 0x3EBA: anim = 0x00BB; return true;
+            case 0x3EBB: anim = 0x0319; return true;
+            case 0x3EBC: anim = 0x0317; return true;
+            case 0x3EBD: anim = 0x031A; return true;
+            case 0x3EBE: anim = 0x031F; return true;
+            case 0x3EC3: anim = 0x02D4; return true;
+            case 0x3EC5: anim = 0x00D5; return true;
+            case 0x3EC6: anim = 0x01B0; return true;
+            case 0x3EC7: anim = 0x04E6; return true;
+            case 0x3EC8: anim = 0x04E7; return true;
+            case 0x3EC9: anim = 0x042D; return true;
+            case 0x3ECA: anim = 0x0579; return true;
+            case 0x3ECB: anim = 0x057F; return true;
+            case 0x3ECC: anim = 0x0582; return true;
+            case 0x3ECD: anim = 0x0580; return true;
+            case 0x3ECE: anim = 0x059A; return true;
+            case 0x3ECF: anim = 0x05A0; return true;
+            case 0x3ED0: anim = 0x05A1; return true;
+            case 0x3ED1: anim = 0x05E6; return true;
+            case 0x3ED2: anim = 0x05F6; return true;
+            case 0x3ED3: anim = 0x05F7; return true;
+            case 0x3ED4: anim = 0x060A; return true;
+            case 0x3ED5: anim = 0x060B; return true;
+            case 0x3ED6: anim = 0x060C; return true;
+            case 0x3ED7: anim = 0x060D; return true;
+            case 0x3ED8: anim = 0x060F; return true;
+            case 0x3ED9: anim = 0x0610; return true;
+            case 0x3EDA: anim = 0x0590; return true;
+            case 0x3EDB: anim = 0x0611; return true;
+            case 0x3EDC: anim = 0x0666; return true;
+            case 0x3EDD: anim = 0x0581; return true;
+            case 0x3EDE: anim = 0x0673; return true;
+            case 0x3EDF: anim = 0x0674; return true;
+            case 0x3EE0: anim = 0x0675; return true;
+            case 0x3EE1: anim = 0x0678; return true;
+            case 0x3EE2: anim = 0x0679; return true;
+            case 0x3EE4: anim = 0x06C1; return true;
+            case 0x3F3A: anim = 0x00D5; return true;
+            default: return false;
+        }
+    }
+
+    /// <summary>
+    /// ClassicUO GetGroupForAnimation. GroupFor is the play-path group. People, UOP animal, mount, and flying gargoyle follow.
+    /// ConvertBodyIfNeeded stays out. A stored server group skips those overrides.
+    /// </summary>
+    internal int LiveGroup(Assets assets, uint serial, int body, int animBody, bool moving, bool run, bool war, bool two, bool fromServer, ushort raw) {
+        var group = assets.GroupFor((ushort)animBody, moving, run, war, two, fromServer, raw);
+        // ClassicUO GetGroupForAnimation people and UOP animal. ConvertBodyIfNeeded stays out.
+        if (!fromServer) group = (byte)PeopleOrAnimalGroup(assets, serial, animBody, body, moving, run, war, group);
+        // ClassicUO GetGroupForAnimation: a mounted person stands on 25, or 28 when the two-hand light AnimID is the body, walks on 23, and runs on 24.
+        if (!fromServer && IdleAnimation.People(animBody) && Mounted(serial)) {
+            if (!moving) return LightHand(serial, animBody) ? 28 : 25;
+            return run ? 24 : 23;
+        }
+        // ClassicUO GetGroupForAnimation: a flying gargoyle person stands on 65 in war and 64 in peace, walks on 62, and runs on 63. CalculateHight sets 19 while flying for a monster, and for an animal only with CalculateOffsetLowGroupExtended, when neither CalculateOffsetByPeopleGroup nor CalculateOffsetByLowGroup is set. Gargoyle uses the mobile body, not the ghost remap.
+        if (!fromServer) {
+            var ver = UltimaOnline.Current?.Version ?? default;
+            var flying = ver >= ClientVersion.CV_7000 && (UOLoginNet.MobileFlags(serial) & 0x04) != 0;
+            if (flying) {
+                var type = IdleAnimation.TypeOf(animBody);
+                var animFlags = IdleAnimation.FlagsOf(animBody);
+                if ((animFlags & 0x20) != 0) type = 0;
+                else if ((animFlags & 0x40) != 0) type = 2;
+                if ((type == 0 || (type == 2 && (animFlags & 0x20) != 0)) && (animFlags & 0x400) == 0 && (animFlags & 0x40) == 0) return 19;
+                var gargoyle = (ver >= ClientVersion.CV_7000 && body == 0x029A) || body == 0x029B;
+                if (gargoyle && !Mounted(serial)) {
+                    if (!moving) return war ? 65 : 64;
+                    // ClassicUO GetGroupForAnimation: peace walk and run return 62/63 only inside UseUopAnimation. War walk that is not a run returns 62 outside that test. A dead mobile stays on the walk arm.
+                    var dead = body == 0x0192 || body == 0x0193 || (body >= 0x025F && body <= 0x0260) || body == 0x02B6 || body == 0x02B7 || UOLoginNet.IsDead(serial);
+                    if (run || !war || dead) {
+                        // ClassicUO GetGroupForAnimation: a two-hand AnimID outside 0x0240..0x03E1, or one in HAND2_BASE_ANIMID, returns 62/63 for a flying gargoyle even outside UseUopAnimation.
+                        var hand2 = false;
+                        ushort hand2Anim = 0;
+                        UOLoginNet.CopyEquip(serial, _worn);
+                        for (var i = 0; i < _worn.Count; i++) {
+                            if (_worn[i].Layer != 0x02) continue;
+                            hand2 = true;
+                            if (TryTile(_worn[i].Graphic, out var t2)) hand2Anim = (ushort)t2.AnimID;
+                            break;
+                        }
+                        if (hand2) {
+                            if (hand2Anim < 0x0240 || hand2Anim > 0x03E1) return run ? 63 : 62;
+                            for (var i = 0; i < Hand2BaseAnimId.Length; i++) {
+                                if (Hand2BaseAnimId[i] == hand2Anim) return run ? 63 : 62;
+                            }
+                        }
+                        if ((animFlags & 0x10000) != 0) return run ? 63 : 62;
+                    }
+                    else return 62;
+                }
+            }
+        }
+        return group;
+    }
+
+    /// <summary>ClassicUO GetGroupForAnimation mounted stand: two-hand light whose AnimID is the body is 28, otherwise 25.</summary>
+    bool LightHand(uint serial, int body) {
+        UOLoginNet.CopyEquip(serial, _worn);
+        foreach (var e in _worn) {
+            if (e.Layer != 0x02) continue;
+            return TryTile(e.Graphic, out var tile) && tile.IsLightSource && tile.AnimID == body;
+        }
+        return false;
+    }
+
+    // ClassicUO MobileAnimation HANDS_BASE_ANIMID and HAND2_BASE_ANIMID. The trailing 0 is the table end.
+    static readonly ushort[] HandsBaseAnimId = [
+        0x0263, 0x0264, 0x0265, 0x0266, 0x0267, 0x0268, 0x0269, 0x026D, 0x0270, 0x0272,
+        0x0274, 0x027A, 0x027C, 0x027F, 0x0281, 0x0286, 0x0288, 0x0289, 0x028B, 0,
+    ];
+    static readonly ushort[] Hand2BaseAnimId = [
+        0x0240, 0x0241, 0x0242, 0x0243, 0x0244, 0x0245, 0x0246, 0x03E0, 0x03E1, 0,
+    ];
+
+    /// <summary>
+    /// ClassicUO GetGroupForAnimation people stand, war walk, bow tables, and UOP fallbacks, plus the animal UOP path that is not CalculateOffsetLowGroupExtended.
+    /// Mount and flying gargoyle stay on the callers. ConvertBodyIfNeeded stays out. TryFrameCount is AnimationExists.
+    /// </summary>
+    int PeopleOrAnimalGroup(Assets assets, uint serial, int animBody, int body, bool moving, bool run, bool war, int group) {
+        var flags = IdleAnimation.FlagsOf(animBody);
+        var type = IdleAnimation.TypeOf(animBody);
+        var uop = (flags & 0x10000) != 0;
+        bool Exists(int g) => assets != null && assets.TryFrameCount(animBody, g, 0, out _);
+        var dead = body == 0x0192 || body == 0x0193 || (body >= 0x025F && body <= 0x0260) || body == 0x02B6 || body == 0x02B7 || UOLoginNet.IsDead(serial);
+        if (type == 2 && (flags & 0x20) == 0 && uop) {
+            if (!moving) {
+                if (war && Exists(1)) return 1;
+                return 25;
+            }
+            if (run) return 24;
+            if (!war || !Exists(0)) return 22;
+            return 0;
+        }
+        if (!IdleAnimation.People(animBody) || Mounted(serial)) return group;
+        ushort hand1Anim = 0, hand2Anim = 0;
+        var hand1 = false;
+        var hand2 = false;
+        var light = false;
+        UOLoginNet.CopyEquip(serial, _worn);
+        for (var i = 0; i < _worn.Count; i++) {
+            var e = _worn[i];
+            if (e.Layer == 0x01) {
+                hand1 = true;
+                if (TryTile(e.Graphic, out var t1)) hand1Anim = (ushort)t1.AnimID;
+            }
+            else if (e.Layer == 0x02) {
+                hand2 = true;
+                if (TryTile(e.Graphic, out var t2)) {
+                    hand2Anim = (ushort)t2.AnimID;
+                    light = t2.IsLightSource && t2.AnimID == animBody;
+                }
+            }
+        }
+        if (!moving) {
+            if (!war || dead) {
+                if (light) return 0;
+                if (uop && type == 4 && Exists(37)) return 37;
+                return 4;
+            }
+            if (light) return 2;
+            if (!hand1) {
+                if (hand2) {
+                    var stand = uop && type == 4 && !Exists(7) ? 8 : 7;
+                    for (var i = 0; i < 2; i++) {
+                        var id = i == 0 ? hand1Anim : hand2Anim;
+                        if (id < 0x0263 || id > 0x028B) continue;
+                        for (var k = 0; k < HandsBaseAnimId.Length; k++) {
+                            if (id == HandsBaseAnimId[k]) { stand = 8; i = 2; break; }
+                        }
+                    }
+                    return stand;
+                }
+                return 7;
+            }
+            return 7;
+        }
+        if (run || !war || dead) {
+            int walk;
+            if (uop) {
+                if (run && Exists(24)) walk = 24;
+                else if (run) {
+                    walk = uop && type == 4 && !Exists(2) ? 3 : 2;
+                    // ClassicUO MobileAnimation UOP run: after group 24 is missing and the missing-group-2 test fails, result is 2 and a living gargoyle assigns hand2 from Layer.OneHanded. A missing one-hand item clears hand2.
+                    if (walk == 2) {
+                        var verGarg = UltimaOnline.Current?.Version ?? default;
+                        if ((verGarg >= ClientVersion.CV_7000 && body == 0x029A) || body == 0x029B) {
+                            hand2 = hand1;
+                            hand2Anim = hand1 ? hand1Anim : (ushort)0;
+                        }
+                    }
+                }
+                else walk = uop && type == 4 && !Exists(0) ? 1 : 0;
+            }
+            else walk = run ? (hand2 ? 3 : 2) : (hand2 ? 1 : 0);
+            if (hand2) {
+                if (hand2Anim < 0x0240 || hand2Anim > 0x03E1) walk = run ? 3 : 1;
+                else {
+                    for (var i = 0; i < Hand2BaseAnimId.Length; i++) {
+                        if (Hand2BaseAnimId[i] == hand2Anim) { walk = run ? 3 : 1; break; }
+                    }
+                }
+            }
+            return walk;
+        }
+        return 15;
+    }
+
+    /// <summary>
+    /// ClassicUO GameSceneDrawingSorting.UpdateMaxDrawZ. The tile walk is GetHeadObject order.
+    /// Each next-tile roof that lowers _maxZ clears block access and calls CalculateNearZ. The last of those results is _maxGroundZ.
+    /// Land AverageZ uses the same corner average as Pathfinder. Stretch needs texidx.mul entry length and TexTerr.def, not texmap pixels.
+    /// </summary>
+    void UpdateMaxDrawZ(Assets assets, int playerX, int playerY, int playerZ) {
+        _maxZ = 127;
+        var pz14 = playerZ + 14;
+        var pz16 = playerZ + 16;
+        FillNear(assets, playerX, playerY);
+        for (var i = 0; i < _nearObjs.Count; i++) {
+            var obj = _nearObjs[i];
+            if (obj.Kind == 0) {
+                var tileZ = obj.Stretched ? obj.AverageZ : obj.Z;
+                if (pz16 <= tileZ) {
+                    _maxZ = pz16;
+                    break;
+                }
+                continue;
+            }
+            if (obj.Kind == 4) continue;
+            if (obj.Z <= pz14 || _maxZ <= obj.Z) continue;
+            if (!TryTile(obj.Graphic, out var data)) continue;
+            var flags = (ulong)data.Flags;
+            if ((flags & 0x20004) == 0 && (!data.IsRoof || data.IsSurface)) _maxZ = obj.Z;
+        }
+        var maxGroundZ = _maxZ;
+        // ClassicUO breaks only the player-tile loop when land is at or above playerZ+16. The next tile still runs.
+        var nextX = playerX + 1;
+        var nextY = playerY + 1;
+        FillNear(assets, nextX, nextY);
+        for (var i = 0; i < _nearObjs.Count; i++) {
+            var obj = _nearObjs[i];
+            if (obj.Kind == 0 || obj.Kind == 4) continue;
+            if (obj.Z <= pz14 || _maxZ <= obj.Z) continue;
+            if (!TryTile(obj.Graphic, out var data)) continue;
+            var flags = (ulong)data.Flags;
+            if ((flags & 0x204) == 0 && data.IsRoof) {
+                _maxZ = obj.Z;
+                for (var a = 0; a < _nearAccess.Length; a++) _nearAccess[a] = false;
+                maxGroundZ = CalculateNearZ(obj.Z, nextX, nextY, obj.Z);
+            }
+        }
+        _maxZ = maxGroundZ;
+        if (maxGroundZ < pz16) _maxZ = pz16;
+    }
+
+    /// <summary>
+    /// ClassicUO Chunk.AddGameObject order. Land is added first, so chunk.Tiles stays that land.
+    /// Statics follow in file order, then house pieces, ground items, and mobiles.
+    /// Multi.State stays out: HouseManager.Piece does not store CUSTOM_HOUSE_MULTI_OBJECT_FLAGS.
+    /// Item.MultiGraphic stays out. GameEffect stays out.
+    /// </summary>
+    void FillNear(Assets assets, int wx, int wy) {
+        _nearObjs.Clear();
+        if (TryLandRoof(assets, wx, wy, out var landGraphic, out var landZ, out var averageZ, out var stretched))
+            InsertNear(new NearObj { Kind = 0, Graphic = landGraphic, Z = landZ, AverageZ = averageZ, Stretched = stretched });
+        _nearStatics.Clear();
+        if (!MapPatches.CopyPathStatics(wx, wy, _nearStatics) && assets != null) assets.CopyStatics(wx, wy, _nearStatics);
+        for (var i = 0; i < _nearStatics.Count; i++) {
+            var graphic = _nearStatics[i].graphic;
+            if (graphic == 0 || graphic == 0xFFFF) continue;
+            InsertNear(new NearObj { Kind = 1, Graphic = SeasonManager.GetSeasonGraphic(SeasonManager.Season, graphic), Z = _nearStatics[i].z });
+        }
+        var houseFrom = _nearStatics.Count;
+        HouseManager.CopyDrawnPieces(wx, wy, _nearStatics);
+        for (var i = houseFrom; i < _nearStatics.Count; i++) {
+            var graphic = _nearStatics[i].graphic;
+            if (graphic == 0 || graphic == 0xFFFF) continue;
+            InsertNear(new NearObj { Kind = 2, Graphic = SeasonManager.GetSeasonGraphic(SeasonManager.Season, graphic), Z = _nearStatics[i].z });
+        }
+        foreach (var entry in World.Items) {
+            if (entry.Value is not Item it || !it.OnGround || it.X != wx || it.Y != wy) continue;
+            InsertNear(new NearObj { Kind = 3, Graphic = (ushort)(it.Graphic & 0x7FFF), Z = (sbyte)it.Z, Corpse = it.IsCorpse });
+        }
+        foreach (var entry in World.Mobiles) {
+            if (entry.Value is not Mobile m || m.X != wx || m.Y != wy) continue;
+            InsertNear(new NearObj { Kind = 4, Z = (sbyte)m.Z });
+        }
+        var you = UOLoginNet.PlayerSerial;
+        if (you != 0 && !World.Mobiles.ContainsKey(you) && UOLoginNet.PlayerX == wx && UOLoginNet.PlayerY == wy)
+            InsertNear(new NearObj { Kind = 4, Z = (sbyte)UOLoginNet.PlayerZ });
+    }
+
+    static void InsertNear(NearObj obj) {
+        short priorityZ = obj.Z;
+        sbyte state = -1;
+        switch (obj.Kind) {
+            case 0:
+                if (obj.Stretched) priorityZ = (short)(obj.AverageZ - 1);
+                else priorityZ--;
+                priorityZ -= 1;
+                state = 0;
+                break;
+            case 4:
+                priorityZ++;
+                break;
+            case 3:
+                if (obj.Corpse) {
+                    priorityZ++;
+                    break;
+                }
+                goto default;
+            case 2:
+                state = 1;
+                goto default;
+            default:
+                if (TryTile(obj.Graphic, out var data)) {
+                    if (data.IsBackground) priorityZ--;
+                    if (data.Height != 0) priorityZ++;
+                }
+                if (StaticFilters.IsMultiMovable(obj.Graphic)) priorityZ++;
+                break;
+        }
+        obj.PriorityZ = priorityZ;
+        if (_nearObjs.Count == 0) {
+            _nearObjs.Add(obj);
+            return;
+        }
+        var found = -1;
+        for (var i = 0; i < _nearObjs.Count; i++) {
+            var test = _nearObjs[i].PriorityZ;
+            if (test > priorityZ || test == priorityZ && (state == 0 || state == 1 && _nearObjs[i].Kind != 0)) break;
+            found = i;
+        }
+        if (found >= 0) _nearObjs.Insert(found + 1, obj);
+        else _nearObjs.Insert(0, obj);
+    }
+
+    /// <summary>ClassicUO Map.CalculateNearZ. The walk starts at chunk.Tiles, the first object added, and follows TNext. Objects linked before that node are skipped. Only Static and Multi are tested.</summary>
+    sbyte CalculateNearZ(sbyte defaultZ, int x, int y, int z) {
+        ref var access = ref _nearAccess[(x & 0x3F) + ((y & 0x3F) << 6)];
+        if (access) return defaultZ;
+        access = true;
+        FillNear(UltimaOnline.Current?.Assets, x, y);
+        var start = 0;
+        for (var i = 0; i < _nearObjs.Count; i++) {
+            if (_nearObjs[i].Kind != 0) continue;
+            start = i;
+            break;
+        }
+        var found = false;
+        sbyte tileZ = 0;
+        for (var i = start; i < _nearObjs.Count; i++) {
+            var obj = _nearObjs[i];
+            if (obj.Kind != 1 && obj.Kind != 2) continue;
+            if (!TryTile(obj.Graphic, out var data) || !data.IsRoof || Math.Abs(z - obj.Z) > 6) continue;
+            found = true;
+            tileZ = obj.Z;
+            break;
+        }
+        if (!found) return defaultZ;
+        if (tileZ < defaultZ) defaultZ = tileZ;
+        defaultZ = CalculateNearZ(defaultZ, x - 1, y, tileZ);
+        defaultZ = CalculateNearZ(defaultZ, x + 1, y, tileZ);
+        defaultZ = CalculateNearZ(defaultZ, x, y - 1, tileZ);
+        defaultZ = CalculateNearZ(defaultZ, x, y + 1, tileZ);
+        return defaultZ;
+    }
+
+    bool TryLandRoof(Assets assets, int x, int y, out ushort graphic, out sbyte z, out sbyte averageZ, out bool stretched) {
+        graphic = 0;
+        z = 0;
+        averageZ = 0;
+        stretched = false;
+        ushort tile;
+        if (!MapPatches.TryLand(x, y, out tile, out z) && (assets == null || !assets.TryLandTile(x, y, out tile, out z))) return false;
+        graphic = SeasonManager.GetLandSeasonGraphic(SeasonManager.Season, tile);
+        averageZ = z;
+        Tiles();
+        if (_lands == null || graphic >= _lands.Length) return true;
+        var row = _lands[graphic];
+        // ClassicUO Land.Create marks wet tex0 on the original graphic. ApplyStretch then reads the season graphic's TexID and keeps AverageZ at z when the texmap length is 0.
+        if (LandCreatedWet(tile) || !TexmapValid(row.TextureID)) return true;
+        var zTop = z;
+        var zRight = LandZAt(assets, x + 1, y);
+        var zLeft = LandZAt(assets, x, y + 1);
+        var zBottom = LandZAt(assets, x + 1, y + 1);
+        averageZ = (sbyte)(Math.Abs(zTop - zBottom) <= Math.Abs(zLeft - zRight) ? (zTop + zBottom) >> 1 : (zLeft + zRight) >> 1);
+        stretched = LandStretched(assets, x, y, z);
+        return true;
+    }
+
+    /// <summary>ClassicUO GameSceneDrawingSorting.HasSurfaceOverhead. The player is never hidden.</summary>
+    bool HasSurfaceOverhead(Assets assets, Mobile mob) {
+        if (mob.Serial == UOLoginNet.PlayerSerial) return false;
+        var found = false;
+        for (var y = -1; y <= 2; y++) {
+            for (var x = -1; x <= 2; x++) {
+                found = false;
+                _nearStatics.Clear();
+                var wx = mob.X + x;
+                var wy = mob.Y + y;
+                if (!MapPatches.CopyPathStatics(wx, wy, _nearStatics) && assets != null) assets.CopyStatics(wx, wy, _nearStatics);
+                HouseManager.CopyDrawnPieces(wx, wy, _nearStatics);
+                for (var i = 0; i < _nearStatics.Count; i++) {
+                    var graphic = _nearStatics[i].graphic;
+                    if (graphic == 0 || graphic == 0xFFFF) continue;
+                    var tileZ = _nearStatics[i].z;
+                    if (tileZ <= mob.Z) continue;
+                    var shown = SeasonManager.GetSeasonGraphic(SeasonManager.Season, graphic);
+                    if (!TryTile(shown, out var data)) continue;
+                    if ((data.Flags & TileFlag.NoShoot) == 0 && (data.Flags & TileFlag.Window) == 0) continue;
+                    if (_maxZ - tileZ + 5 >= tileZ - mob.Z) {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) return false;
+            }
+        }
+        return found;
+    }
+
+    bool TryLandDrawZ(Assets assets, int x, int y, out int tileZ) {
+        tileZ = 0;
+        ushort tile;
+        sbyte z;
+        if (!MapPatches.TryLand(x, y, out tile, out z) && (assets == null || !assets.TryLandTile(x, y, out tile, out z))) return false;
+        tileZ = z;
+        var land = SeasonManager.GetLandSeasonGraphic(SeasonManager.Season, tile);
+        Tiles();
+        if (_lands == null || land >= _lands.Length) return true;
+        var row = _lands[land];
+        // ClassicUO Land.Create wet flag is the original graphic. TexID is the season graphic.
+        if (LandCreatedWet(tile) || !TexmapValid(row.TextureID)) return true;
+        var zTop = z;
+        var zRight = LandZAt(assets, x + 1, y);
+        var zLeft = LandZAt(assets, x, y + 1);
+        var zBottom = LandZAt(assets, x + 1, y + 1);
+        var averageZ = Math.Abs(zTop - zBottom) <= Math.Abs(zLeft - zRight) ? (zTop + zBottom) >> 1 : (zLeft + zRight) >> 1;
+        if (LandStretched(assets, x, y, z)) tileZ = averageZ;
+        return true;
+    }
+
+    static sbyte LandZAt(Assets assets, int x, int y) {
+        if (x < 0 || y < 0) return -125;
+        if (MapPatches.TryLand(x, y, out _, out var z)) return z;
+        if (assets != null && assets.TryLandTile(x, y, out _, out z)) return z;
+        return -125;
+    }
+
+    static bool LandUneven(sbyte tile, sbyte top, sbyte right, sbyte bottom, sbyte left) =>
+        !(tile == top && tile == right && tile == bottom && tile == left);
+
+    static bool LandStretched(Assets assets, int x, int y, sbyte z) {
+        sbyte zRight = LandZAt(assets, x + 1, y);
+        sbyte zLeft = LandZAt(assets, x, y + 1);
+        sbyte zBottom = LandZAt(assets, x + 1, y + 1);
+        sbyte t10 = LandZAt(assets, x, y - 1);
+        sbyte t20 = LandZAt(assets, x + 1, y - 1);
+        sbyte t01 = LandZAt(assets, x - 1, y);
+        sbyte t31 = LandZAt(assets, x + 2, y);
+        sbyte t02 = LandZAt(assets, x - 1, y + 1);
+        sbyte t32 = LandZAt(assets, x + 2, y + 1);
+        sbyte t13 = LandZAt(assets, x, y + 2);
+        sbyte t23 = LandZAt(assets, x + 1, y + 2);
+        return LandUneven(z, t10, zRight, zLeft, t01)
+            || LandUneven(zRight, t20, t31, zBottom, z)
+            || LandUneven(zBottom, zRight, t32, t23, zLeft)
+            || LandUneven(zLeft, z, zBottom, t13, t02);
+    }
+
+    /// <summary>ClassicUO Land.Create: IsStretched starts true only when the original land is wet and TexID is 0.</summary>
+    internal static bool LandCreatedWet(ushort original) {
+        Tiles();
+        return _lands != null && original < _lands.Length && _lands[original].TextureID == 0 && _lands[original].IsWet;
+    }
+
+    /// <summary>ClassicUO ApplyStretch keeps the tile flat when the season texmap entry length is 0.</summary>
+    internal static bool LandTexmapValid(int texId) => TexmapValid(texId);
+
+    static bool TexmapValid(int texId) {
+        EnsureTex();
+        if (_texidx == null || texId < 0) return false;
+        if (_texTerr != null && texId < _texTerr.Length && _texTerr[texId] >= 0) texId = _texTerr[texId];
+        var at = texId * 12;
+        if (at < 0 || at + 8 > _texidx.Length) return false;
+        var offset = (uint)(_texidx[at] | (_texidx[at + 1] << 8) | (_texidx[at + 2] << 16) | (_texidx[at + 3] << 24));
+        var length = _texidx[at + 4] | (_texidx[at + 5] << 8) | (_texidx[at + 6] << 16) | (_texidx[at + 7] << 24);
+        return length > 0 && offset != 0xFFFFFFFF;
+    }
+
+    static void EnsureTex() {
+        if (_texidx != null || _texMiss) return;
+        _texMiss = true;
+        var root = UltimaOnline.Current?.ClientPath;
+        if (string.IsNullOrEmpty(root)) return;
+        try {
+            var path = Path.Combine(root, "texidx.mul");
+            if (!File.Exists(path)) return;
+            _texidx = File.ReadAllBytes(path);
+            _texTerr = new int[0x4000];
+            for (var i = 0; i < _texTerr.Length; i++) _texTerr[i] = -1;
+            var def = Path.Combine(root, "TexTerr.def");
+            if (!File.Exists(def)) return;
+            foreach (var raw in File.ReadAllLines(def)) {
+                var line = raw.Trim();
+                if (line.Length <= 0 || line[0] == '#' || !char.IsNumber(line[0])) continue;
+                var comment = line.IndexOf('#');
+                if (comment >= 0) line = line.Substring(0, comment);
+                var brace = line.IndexOf('{');
+                var end = line.IndexOf('}');
+                if (brace < 0 || end <= brace) continue;
+                var head = line.Substring(0, brace).Trim();
+                if (!int.TryParse(head, out var index) || index < 0 || index >= _texTerr.Length) continue;
+                var group = line.Substring(brace + 1, end - brace - 1).Split([',', ' ', '\t'], StringSplitOptions.RemoveEmptyEntries);
+                for (var g = 0; g < group.Length; g++) {
+                    if (!int.TryParse(group[g], out var check) || check < 0 || check >= _texTerr.Length) continue;
+                    _texTerr[index] = check;
+                }
+            }
+        }
+        catch { _texidx = null; _texTerr = null; }
+    }
+
+    /// <summary>The walk slide AddBody already applies. Health bars, name plates, and damage text use the same offset.</summary>
+    internal void WalkSlide(uint serial, int direction, int tileX, int tileY, out int ox, out int oy) =>
+        StepSlide(serial, direction, tileX, tileY, out _, out ox, out oy);
+
     /// <summary>A serial in CopyEquip is worn, so the ground-item loop must not stamp it again. Corpse rows are included.</summary>
     void NoteHeld() {
         _held.Clear();
@@ -1151,6 +1992,8 @@ public class WorldGump : Gump {
             var line = _lines[i];
             if (HideSpeech(line)) continue;
             var who = string.IsNullOrEmpty(line.Name) ? " " : line.Name;
+            _journal[j].Font = SpeechFont(line);
+            _journal[j].IsUnicode = SpeechUnicode(line);
             _journal[j].Text = $"{who}: {line.Text}";
             _journal[j].Hue = line.Hue == 0 ? (ushort)0x03B2 : line.Hue;
             _journal[j].IsVisible = true;
@@ -1168,6 +2011,21 @@ public class WorldGump : Gump {
         return IgnoreManagerGump.Ignored(name);
     }
 
+    /// <summary>ChatFont when OverrideAllFonts is on or the line is unicode talk. Otherwise the packet font. Matches World.DrainSpeech plus MessageManager.</summary>
+    static byte SpeechFont(UOSpeechState line) {
+        if (UOSettings.GetBool("OverrideAllFonts", false) || line.Kind == 1)
+            return (byte)UOSettings.GetInt("ChatFont", 1);
+        return (byte)line.Font;
+    }
+
+    /// <summary>Unicode talk and cliloc are unicode. Otherwise the packet flag. OverrideAllFonts replaces that with OverrideAllFontsIsUnicode. Matches World.DrainSpeech plus MessageManager.</summary>
+    static bool SpeechUnicode(UOSpeechState line) {
+        if (UOSettings.GetBool("OverrideAllFonts", false))
+            return UOSettings.GetBool("OverrideAllFontsIsUnicode", true);
+        if (line.Kind == 1 || line.Kind == 2) return true;
+        return line.Unicode;
+    }
+
     /// <summary>ClassicUO MessageManager.HandleMessage. Guild and alliance break without AddMessage. Command, encoded, system, and party stay off the overhead when OverheadPartyMessages is off.</summary>
     static bool HideOverhead(UOSpeechState line) {
         var type = (MessageType)line.Type;
@@ -1175,6 +2033,13 @@ public class WorldGump : Gump {
         if (type == MessageType.Command || type == MessageType.Encoded || type == MessageType.System || type == MessageType.Party)
             return !UOSettings.GetBool("OverheadPartyMessages", false);
         return false;
+    }
+
+    /// <summary>ClassicUO AddMessage keeps a contained item on its TextContainer and does not call WorldTextManager.AddMessage.</summary>
+    bool ContainedSpeech(uint serial) {
+        if (serial == 0) return false;
+        if (World.Items.TryGetValue(serial, out var obj) && obj is Item it && !it.OnGround) return true;
+        return UOLoginNet.TryContained(serial, out _);
     }
 
     /// <summary>New 0x1C and 0xAE lines. The list drops from the front once it holds 12.</summary>
@@ -1198,10 +2063,19 @@ public class WorldGump : Gump {
             if (line.Serial == 0 || string.IsNullOrEmpty(line.Text)) continue;
             if (HideSpeech(line)) continue;
             if (HideOverhead(line)) continue;
+            // ClassicUO GameObject.AddMessage leaves a contained item off WorldTextManager.
+            if (ContainedSpeech(line.Serial)) continue;
             ShowOver(line);
         }
         _prevSpeech.Clear();
         foreach (var line in _lines) _prevSpeech.Add(line);
+    }
+
+    /// <summary>ClassicUO party overhead. The speech queue does not carry party lines, so the party journal calls this when the option is on.</summary>
+    public void ShowPartyOver(uint serial, string text, ushort hue) {
+        if (serial == 0 || string.IsNullOrEmpty(text)) return;
+        if (!UOSettings.GetBool("OverheadPartyMessages", false)) return;
+        ShowOver(new UOSpeechState(serial, "", text, hue, (byte)MessageType.Party, 3));
     }
 
     void ShowOver(UOSpeechState line) {
@@ -1216,6 +2090,8 @@ public class WorldGump : Gump {
         if (slot < 0) slot = oldest;
         _overSerial[slot] = line.Serial;
         _overUntil[slot] = unchecked(now + SpeechLifetime());
+        _over[slot].Font = SpeechFont(line);
+        _over[slot].IsUnicode = SpeechUnicode(line);
         _over[slot].Text = line.Text;
         _over[slot].Hue = line.Hue == 0 ? (ushort)0x03B2 : line.Hue;
         _over[slot].IsVisible = true;
@@ -1234,12 +2110,15 @@ public class WorldGump : Gump {
                 row.IsVisible = false;
                 continue;
             }
-            int dx, dy, dz, dir, tileX, tileY;
+            int dx, dy, dz, dir, tileX, tileY, body;
+            var itemSpeech = false;
+            ushort itemGraphic = 0;
             if (_overSerial[i] == you) {
                 dx = dy = dz = 0;
                 dir = UOLoginNet.PlayerDirection;
                 tileX = px;
                 tileY = py;
+                body = UOLoginNet.PlayerBody;
             }
             else if (World.Mobiles.TryGetValue(_overSerial[i], out var obj) && obj is Mobile m) {
                 dx = m.X - px;
@@ -1248,6 +2127,7 @@ public class WorldGump : Gump {
                 dir = m.Direction;
                 tileX = m.X;
                 tileY = m.Y;
+                body = m.Body;
             }
             else if (World.Items.TryGetValue(_overSerial[i], out var iobj) && iobj is Item it) {
                 dx = it.X - px;
@@ -1256,6 +2136,9 @@ public class WorldGump : Gump {
                 dir = 0;
                 tileX = it.X;
                 tileY = it.Y;
+                body = 0;
+                itemSpeech = true;
+                itemGraphic = it.Graphic;
             }
             else {
                 row.IsVisible = false;
@@ -1267,8 +2150,41 @@ public class WorldGump : Gump {
             for (var k = 0; k < i; k++)
                 if (_overSerial[k] == _overSerial[i] && _over[k].IsVisible) stack++;
             ViewCenter(out var cx, out var cy);
-            row.X = cx + (dx - dy) * 22 - 20 + ox + box - _peekOx;
-            row.Y = cy + (dx + dy) * 22 - dz * 4 - boz + oy + boy - 16 - stack * 14 - _peekOy;
+            // GameX sx/sy are RealScreen + 22. ClassicUO speech then adds Offset and the text height.
+            var sx = cx + (dx - dy) * 22;
+            var sy = cy + (dx + dy) * 22 - dz * 4;
+            row.X = sx - 20 + ox + box - _peekOx;
+            if (itemSpeech) {
+                // ClassicUO Item.UpdateTextCoordsV: RealScreen.Y -= bounds.Height >> 1, then Offset.Y - Offset.Z + 22.
+                var artH = 0;
+                TryRealArtHeight((ushort)(itemGraphic & 0x7FFF), out artH);
+                row.Y = sy - (artH >> 1) + oy + boy - boz - row.Height - stack * 14 - _peekOy;
+            }
+            else {
+                // ClassicUO Mobile.UpdateTextCoordsV. GetAnimationDimensions dir 0 remaps to anim slot 3.
+                var mounted = Mounted(_overSerial[i]);
+                var height = mounted ? 100 : 60;
+                var centerY = 0;
+                var assets = UltimaOnline.Current?.Assets;
+                var animBody = body;
+                if (animBody == 0x0192 || animBody == 0x0193) animBody -= 2;
+                else if (animBody == 0x02B6) animBody = 667;
+                else if (animBody == 0x02B7) animBody = 666;
+                if (assets != null && assets.TryBodyFrame(animBody, 0, 3, 0, out _, out _, out var frameH, out _, out var frameCy) && frameH > 0) {
+                    height = frameH;
+                    centerY = frameCy;
+                }
+                var ver = UltimaOnline.Current?.Version ?? default;
+                var gargoyle = (ver >= ClientVersion.CV_7000 && body == 0x029A) || body == 0x029B;
+                var flying = ver >= ClientVersion.CV_7000 && (UOLoginNet.MobileFlags(_overSerial[i]) & 0x04) != 0;
+                var lift = gargoyle && flying ? -22 : !mounted ? 22 : 0;
+                row.Y = sy - 22 + lift + oy + boy - boz - (height + centerY + 8) - row.Height - stack * 14 - _peekOy;
+                // ClassicUO Mobile.UpdateTextCoordsV after the flying or mount lift. The handle shift runs only while ObjectHandlesStatus is DISPLAYING, which is a plate for that serial. Item speech stays on Item.UpdateTextCoordsV.
+                if (NameOverheadGump.ShowingPlate(_overSerial[i]))
+                    row.Y -= 18 + (UOSettings.GetBool("NameOverheadShowHpBar", true) ? 3 + 1 : 0);
+                if (UOSettings.GetBool("ShowMobilesHP", false) && UOLoginNet.TryStatus(_overSerial[i], out var speechHits) && UOSettings.GetInt("MobileHPType", 0) != 1 && ((UOSettings.GetInt("MobileHPShowWhen", 0) >= 1 && speechHits.Hits != speechHits.HitsMax) || UOSettings.GetInt("MobileHPShowWhen", 0) == 0))
+                    row.Y -= 16;
+            }
             row.IsVisible = true;
         }
     }
@@ -1373,6 +2289,49 @@ public class WorldGump : Gump {
         }
         long delayUnscaled = (5497558140000 * UOSettings.GetInt("SpeechDelay", 100)) >> 32 >> 5;
         return (int)((delayUnscaled >> 31) + delayUnscaled);
+    }
+
+    // ClassicUO Arts.GetRealArtBounds: opaque min/max, Height is maxY - minY. BGRA1555 is opaque when (c & 0x8000) != 0.
+    static bool TryRealArtHeight(ushort graphic, out int height) {
+        height = 0;
+        var assets = UltimaOnline.Current?.Assets;
+        if (assets == null || !assets.TryArtPixels(graphic + 0x4000, out var px, out var w, out var h) || px == null || w <= 0 || h <= 0 || px.Length < w * h * 2) return false;
+        var minY = h;
+        var maxY = 0;
+        var found = false;
+        for (var y = 0; y < h; y++) {
+            for (var x = 0; x < w; x++) {
+                var i = (y * w + x) * 2;
+                var c = (ushort)(px[i] | (px[i + 1] << 8));
+                if ((c & 0x8000) == 0) continue;
+                found = true;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+            }
+        }
+        if (!found) return false;
+        height = maxY - minY;
+        return true;
+    }
+
+    /// <summary>ClassicUO Chunk.AddGameObject land PriorityZ. Stretched land uses AverageZ minus 1, otherwise Z minus 1, then minus 1 again.</summary>
+    internal static short LandPriorityZ(sbyte z, sbyte averageZ, bool stretched) {
+        short priorityZ = stretched ? (short)(averageZ - 1) : (short)(z - 1);
+        return (short)(priorityZ - 1);
+    }
+
+    /// <summary>ClassicUO Chunk.AddGameObject mobile and corpse PriorityZ is Z plus 1.</summary>
+    internal static short LiftPriorityZ(sbyte z) => (short)(z + 1);
+
+    /// <summary>ClassicUO Chunk.AddGameObject default static PriorityZ. Background lowers it, a nonzero Height raises it, and MultiMovable raises it. Multi.State stays out.</summary>
+    internal static short StaticPriorityZ(ushort graphic, sbyte z) {
+        short priorityZ = z;
+        if (TryTile(graphic, out var data)) {
+            if (data.IsBackground) priorityZ--;
+            if (data.Height != 0) priorityZ++;
+        }
+        if (StaticFilters.IsMultiMovable(graphic)) priorityZ++;
+        return priorityZ;
     }
 
     /// <summary>ClassicUO GameObject.CanBeDrawn. A missing tiledata file does not hide the hardcoded cases.</summary>
@@ -1759,6 +2718,125 @@ public class WorldGump : Gump {
         if (audio == null) return;
         var playing = audio.GetCurrentMusic();
         if (playing < 0 || playing == audio.LoginMusicIndex) audio.PlayMusic(music);
+    }
+
+
+    /// <summary>
+    /// ClassicUO Mobile.TryGetSittingInfo. Human, not mounted, not flying, and not mid-step on a walk or run group.
+    /// The tile list is rebuilt with Chunk.AddToTile PriorityZ. Land is not a chair.
+    /// </summary>
+    bool TryGetSittingInfo(Assets assets, uint serial, int body, int wx, int wy, int z, int group, out SittingInfoData data) {
+        data = SittingInfoData.Empty;
+        var ver = UltimaOnline.Current?.Version ?? default;
+        var flying = ver >= ClientVersion.CV_7000 && (UOLoginNet.MobileFlags(serial) & 0x04) != 0;
+        if (!MobileArt.IsHuman(body) || Mounted(serial) || flying || TestStepNoChangeDirection(serial, group)) return false;
+        var tiles = new List<SitTile>();
+        if (MapPatches.TryLand(wx, wy, out _, out var landZ) || assets != null && assets.TryLandTile(wx, wy, out _, out landZ))
+            InsertSit(tiles, new SitTile { Kind = 0, Graphic = 0, Z = landZ });
+        _statics.Clear();
+        if (!MapPatches.CopyPathStatics(wx, wy, _statics) && assets != null) assets.CopyStatics(wx, wy, _statics);
+        for (var i = 0; i < _statics.Count; i++) {
+            var graphic = SeasonManager.GetSeasonGraphic(SeasonManager.Season, _statics[i].graphic);
+            InsertSit(tiles, new SitTile { Kind = 1, Graphic = graphic, Z = _statics[i].z });
+        }
+        var house = new List<(ushort graphic, sbyte z)>();
+        HouseManager.CopyDrawnPieces(wx, wy, house);
+        for (var i = 0; i < house.Count; i++)
+            InsertSit(tiles, new SitTile { Kind = 2, Graphic = house[i].graphic, Z = house[i].z });
+        foreach (var entry in World.Items) {
+            if (entry.Value is not Item it || !it.OnGround || it.X != wx || it.Y != wy) continue;
+            InsertSit(tiles, new SitTile { Kind = 3, Graphic = it.Graphic, Z = it.Z, Corpse = it.IsCorpse, Multi = it.Graphic >= 0x4000 || UOLoginNet.IsMulti(it.Serial) });
+        }
+        InsertSit(tiles, new SitTile { Kind = 4, Graphic = (ushort)body, Z = z });
+        foreach (var entry in World.Mobiles) {
+            if (entry.Value is not Mobile mob || mob.Serial == serial || mob.X != wx || mob.Y != wy) continue;
+            InsertSit(tiles, new SitTile { Kind = 4, Graphic = mob.Body, Z = mob.Z });
+        }
+        for (var i = 0; i < tiles.Count; i++) {
+            var tile = tiles[i];
+            if (tile.Kind != 1 && tile.Kind != 2 && tile.Kind != 3) continue;
+            if (Math.Abs(z - tile.Z) > 1) continue;
+            if (ChairTable.Table.TryGetValue(tile.Graphic, out data)) return true;
+        }
+        data = SittingInfoData.Empty;
+        return false;
+    }
+
+    /// <summary>
+    /// ClassicUO MobileAnimation.TestStepNoChangeDirection. Those people groups sit only when the front step is not a different tile.
+    /// GameX Predict stores the destination when the step starts, and MobileMoving stays true until that step ends. A turn does not set MobileMoving.
+    /// </summary>
+    static bool TestStepNoChangeDirection(uint serial, int group) {
+        switch (group) {
+            case 0: // WalkUnarmed
+            case 1: // WalkArmed
+            case 2: // RunUnarmed
+            case 3: // RunArmed
+            case 17: // WalkWarmode
+            case 25: // OnmountRideSlow
+            case 26: // OnmountRideFast
+                return UOLoginNet.MobileMoving(serial, out _);
+            default:
+                return false;
+        }
+    }
+
+    struct SitTile {
+        public byte Kind;
+        public ushort Graphic;
+        public int Z;
+        public short PriorityZ;
+        public sbyte State;
+        public bool Corpse, Multi;
+    }
+
+    // ClassicUO Chunk.AddToTile. Sitting chair pick skips land, so land AverageZ does not change which chair is found. Land PriorityZ here uses raw Z.
+    // Multi.State stays out: HouseManager.Piece does not store CUSTOM_HOUSE_MULTI_OBJECT_FLAGS.
+    // Item.MultiGraphic stays out: the item row does not store it, so a multi item uses Graphic for tiledata.
+    static void InsertSit(List<SitTile> tiles, SitTile obj) {
+        short priorityZ = (short)obj.Z;
+        sbyte state = -1;
+        var graphic = obj.Graphic;
+        switch (obj.Kind) {
+            case 0:
+                priorityZ--;
+                priorityZ -= 1;
+                state = 0;
+                break;
+            case 4:
+                priorityZ++;
+                break;
+            case 3:
+                if (obj.Corpse) {
+                    priorityZ++;
+                    break;
+                }
+                goto default;
+            case 2:
+                state = 1;
+                goto default;
+            default:
+                if (TryTile(graphic, out var data)) {
+                    if (data.IsBackground) priorityZ--;
+                    if (data.Height != 0) priorityZ++;
+                }
+                if (StaticFilters.IsMultiMovable(graphic)) priorityZ++;
+                break;
+        }
+        obj.PriorityZ = priorityZ;
+        obj.State = state;
+        if (tiles.Count == 0) {
+            tiles.Add(obj);
+            return;
+        }
+        var found = -1;
+        for (var i = 0; i < tiles.Count; i++) {
+            var test = tiles[i].PriorityZ;
+            if (test > priorityZ || test == priorityZ && (state == 0 || state == 1 && tiles[i].Kind != 0)) break;
+            found = i;
+        }
+        if (found >= 0) tiles.Insert(found + 1, obj);
+        else tiles.Insert(0, obj);
     }
 
     static string DirName(byte d) => d switch {

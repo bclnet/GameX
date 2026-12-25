@@ -80,11 +80,12 @@ public static class MobileArt {
     /// Worn pieces keep ord and take seq 1 and up, so they paint over the body.
     /// A nonzero overridedHue tints the mount and every layer. Zero uses FixHue on that item.
     /// </summary>
-    public static void Draw(Assets assets, List<UOEquipState> worn, int body, int action, int direction, int frame, bool moving, bool run, bool war, bool twoHanded, int anchorX, int anchorY, int ord, List<Sprite> dest, ushort overridedHue, uint serial = 0, bool corpse = false) {
+    public static void Draw(Assets assets, List<UOEquipState> worn, int body, int action, int direction, int frame, bool moving, bool run, bool war, bool twoHanded, int anchorX, int anchorY, int ord, List<Sprite> dest, ushort overridedHue, uint serial = 0, bool corpse = false, bool charSitting = false, int sitDir = -1, bool sitMirror = false) {
         if (assets == null || worn == null || dest == null || !Human(body)) return;
         var dir = direction & 7;
         var mount = Find(worn, 0x19);
-        if (mount.Serial != 0 && mount.Graphic != 0x3E96) {
+        // ClassicUO MobileView sitting is the unmounted branch. Corpses stay unsitted.
+        if (sitDir < 0 && mount.Serial != 0 && mount.Graphic != 0x3E96) {
             var id = MountBody(mount.Graphic);
             var act = id > 0 && id <= 0xFFFF ? assets.GroupFor((ushort)id, moving, run, war, twoHanded, false, 0) : action;
             if (!Put(assets, id, act, dir, frame, anchorX, anchorY - MountOff(mount.Graphic), ord - 1, 1, overridedHue, mount.Hue, mount.Graphic, true, dest) && act != action)
@@ -99,8 +100,8 @@ public static class MobileArt {
         }
         var built = new byte[N];
         var layers = new byte[N];
-        // ClassicUO ItemView.DrawCorpse passes altTorsoTable false. Living MobileView uses IsFemale || isGargoyle.
-        Build(gfx, corpse ? false : FemaleOf(serial, body) || Gargoyle(body), built);
+        // ClassicUO ItemView.DrawCorpse passes altTorsoTable false. Living MobileView uses IsFemale || isGargoyle. isGargoyle is the ghost set, and AddBody passes the remapped anim body.
+        Build(gfx, corpse ? false : FemaleOf(serial, body) || GhostGargoyle(body), built);
         var count = Cloak(layers, Filter(built, layers), (byte)dir);
         var dead = Dead(body);
         var seq = 1;
@@ -112,10 +113,16 @@ public static class MobileArt {
             if (item.Serial == 0) continue;
             var anim = AnimId(item.Graphic);
             if (anim == 0) continue;
-            // ClassicUO ItemView corpse equipment does not call FixGargoyleEquipments. MobileView does.
-            var graphic = !corpse && Gargoyle(body) ? GargoyleFix(anim) : anim;
+            // ClassicUO ItemView corpse equipment does not call FixGargoyleEquipments. MobileView does, when the local isGargoyle ghost set matches.
+            var graphic = !corpse && GhostGargoyle(body) ? GargoyleFix(anim) : anim;
             graphic = Conv(corpse ? anim : body, anim, graphic);
-            if (Put(assets, graphic, action, dir, frame, anchorX, anchorY, ord, seq, overridedHue, item.Hue, item.Graphic, false, dest)) seq++;
+            // ClassicUO equipment DrawInternal uses the direction FixSittingDirection left, including the dir 3 pose that is not charSitting.
+            var frameDir = sitDir >= 0 ? sitDir : dir;
+            // ClassicUO MobileView calls GetGroupForAnimation(this, graphic, true) when the local isGargoyle ghost set matches and seatData.Graphic is 0. Corpses stay on the body action. ConvertBodyIfNeeded stays out.
+            var layerAction = action;
+            if (!corpse && GhostGargoyle(body) && sitDir < 0)
+                layerAction = EquipGroup(assets, worn, serial, body, graphic, moving, run, war, twoHanded);
+            if (Put(assets, graphic, layerAction, frameDir, frame, anchorX, anchorY, ord, seq, overridedHue, item.Hue, item.Graphic, false, dest, charSitting, sitMirror, sitDir >= 0)) seq++;
         }
     }
 
@@ -181,15 +188,350 @@ public static class MobileArt {
         return dest;
     }
 
-    static bool Put(Assets assets, int id, int action, int dir, int frame, int anchorX, int anchorY, int ord, int seq, ushort overridedHue, ushort rawHue, ushort itemGraphic, bool mount, List<Sprite> dest) {
+    // ClassicUO MobileAnimation HANDS_BASE_ANIMID and HAND2_BASE_ANIMID. The trailing 0 is the table end.
+    static readonly ushort[] HandsBaseAnimId = [
+        0x0263, 0x0264, 0x0265, 0x0266, 0x0267, 0x0268, 0x0269, 0x026D, 0x0270, 0x0272,
+        0x0274, 0x027A, 0x027C, 0x027F, 0x0281, 0x0286, 0x0288, 0x0289, 0x028B, 0,
+    ];
+    static readonly ushort[] Hand2BaseAnimId = [
+        0x0240, 0x0241, 0x0242, 0x0243, 0x0244, 0x0245, 0x0246, 0x03E0, 0x03E1, 0,
+    ];
+    static readonly Random EquipRng = new();
+
+    /// <summary>
+    /// ClassicUO GetGroupForAnimation(mobile, graphic, true) for one gargoyle equipment graphic.
+    /// Type and flags come from that graphic. ConvertBodyIfNeeded stays out. TryFrameCount is AnimationExists.
+    /// </summary>
+    static int EquipGroup(Assets assets, List<UOEquipState> worn, uint serial, int body, int graphic, bool moving, bool run, bool war, bool twoHanded) {
+        if (graphic <= 0 || graphic > 0xFFFF) return 0;
+        var flags = IdleAnimation.FlagsOf(graphic);
+        var type = IdleAnimation.TypeOf(graphic);
+        UOLoginNet.TryServerAnim(serial, out var fromServer, out var raw, out _);
+        if (fromServer && raw != 0xFF) return ServerEquip(assets, graphic, flags, type, raw, war);
+        var uop = (flags & 0x10000) != 0;
+        bool Exists(int g) => assets.TryFrameCount(graphic, g, 0, out _);
+        var mounted = serial != 0 && WorldGump.Mounted(serial);
+        var ver = UltimaOnline.Current?.Version ?? default;
+        var flying = ver >= ClientVersion.CV_7000 && serial != 0 && (UOLoginNet.MobileFlags(serial) & 0x04) != 0;
+        // ClassicUO GetGroupForAnimation reads Mobile.IsGargoyle, the living bodies, not MobileView's ghost set.
+        var gargoyle = LivingGargoyle(body);
+        var dead = Dead(body) || serial != 0 && UOLoginNet.IsDead(serial);
+        if (type == 2) {
+            if ((flags & 0x20) != 0) return HighEquip(assets, graphic, flags, moving, run, war, flying);
+            if (!moving) {
+                if (uop) {
+                    if (war && Exists(1)) return 1;
+                    return 25;
+                }
+                return 2;
+            }
+            if (run) return uop ? 24 : (Exists(1) ? 1 : 2);
+            if (uop && (!war || !Exists(0))) return 22;
+            return 0;
+        }
+        if (type == 0) return HighEquip(assets, graphic, flags, moving, run, war, flying);
+        if (type == 1) {
+            if (!moving) return 2;
+            return run ? 1 : 0;
+        }
+        ushort hand1Anim = 0, hand2Anim = 0;
+        var hand1 = false;
+        var hand2 = false;
+        var light = false;
+        if (worn != null) {
+            for (var i = 0; i < worn.Count; i++) {
+                var e = worn[i];
+                if (e.Layer == 0x01) {
+                    hand1 = true;
+                    hand1Anim = (ushort)AnimId(e.Graphic);
+                }
+                else if (e.Layer == 0x02) {
+                    hand2 = true;
+                    hand2Anim = (ushort)AnimId(e.Graphic);
+                    var tiles = Tiles();
+                    light = tiles != null && e.Graphic < tiles.Length && tiles[e.Graphic].IsLightSource && tiles[e.Graphic].AnimID == graphic;
+                }
+            }
+        }
+        if (!moving) {
+            if (mounted) return light ? 28 : 25;
+            if (gargoyle && flying) return war ? 65 : 64;
+            if (!war || dead) {
+                if (light) return 0;
+                if (uop && type == 4 && Exists(37)) return 37;
+                return 4;
+            }
+            if (light) return 2;
+            if (!hand1) {
+                if (hand2) {
+                    var stand = uop && type == 4 && !Exists(7) ? 8 : 7;
+                    for (var i = 0; i < 2; i++) {
+                        var id = i == 0 ? hand1Anim : hand2Anim;
+                        if (id < 0x0263 || id > 0x028B) continue;
+                        for (var k = 0; k < HandsBaseAnimId.Length; k++) {
+                            if (id == HandsBaseAnimId[k]) { stand = 8; i = 2; break; }
+                        }
+                    }
+                    return stand;
+                }
+                if (gargoyle && flying) return 64;
+                return 7;
+            }
+            return 7;
+        }
+        if (mounted) return run ? 24 : 23;
+        if (run || !war || dead) {
+            int walk;
+            if (uop) {
+                if (gargoyle && flying) walk = run ? 63 : 62;
+                else if (run && Exists(24)) walk = 24;
+                else if (run) walk = type == 4 && !Exists(2) ? 3 : 2;
+                else walk = type == 4 && !Exists(0) ? 1 : 0;
+            }
+            else walk = run ? (hand2 ? 3 : 2) : (hand2 ? 1 : 0);
+            // ClassicUO MobileAnimation assigns hand2 from Layer.OneHanded. A missing one-hand item clears the two-hand item.
+            if (uop && gargoyle && !flying && run && walk == 2) {
+                hand2 = false;
+                hand2Anim = 0;
+                if (worn != null) {
+                    for (var i = 0; i < worn.Count; i++) {
+                        var e = worn[i];
+                        if (e.Layer != 0x01) continue;
+                        hand2 = true;
+                        hand2Anim = (ushort)AnimId(e.Graphic);
+                        break;
+                    }
+                }
+            }
+            if (hand2) {
+                if (hand2Anim < 0x0240 || hand2Anim > 0x03E1) {
+                    if (gargoyle && flying) walk = run ? 63 : 62;
+                    else walk = run ? 3 : 1;
+                }
+                else {
+                    for (var i = 0; i < Hand2BaseAnimId.Length; i++) {
+                        if (Hand2BaseAnimId[i] != hand2Anim) continue;
+                        if (gargoyle && flying) walk = run ? 63 : 62;
+                        else walk = run ? 3 : 1;
+                        break;
+                    }
+                }
+            }
+            return walk;
+        }
+        if (gargoyle && flying) return 62;
+        return 15;
+    }
+
+    /// <summary>
+    /// ClassicUO GetGroupForAnimation AnimationFromServer path. ConvertBodyIfNeeded stays out, so originalType is the graphic type.
+    /// GroupReplaces is not readable here, so IsReplacedObjectAnimation stays out. LABEL_190 still runs for Human and Equipment.
+    /// </summary>
+    static int ServerEquip(Assets assets, int graphic, uint flags, byte type, ushort raw, bool war) {
+        ushort v13 = raw;
+        if (v13 == 12) {
+            if (!(type == 3 || type == 4 || (flags & 0x1000) != 0)) {
+                if (type != 0) {
+                    if (type == 3 || type == 4) v13 = 16;
+                    else v13 = 5;
+                }
+                else v13 = 4;
+            }
+        }
+        if (type != 0) {
+            if (type != 1) {
+                if (type == 2) {
+                    if (v13 > 12) {
+                        switch (v13) {
+                            case 23: v13 = 0; break;
+                            case 24: v13 = 1; break;
+                            case 26:
+                                if (!assets.TryFrameCount(graphic, 26, 0, out _) || (war && assets.TryFrameCount(graphic, 9, 0, out _))) v13 = 9;
+                                break;
+                            case 28: v13 = (ushort)(assets.TryFrameCount(graphic, 10, 0, out _) ? 10 : 5); break;
+                            default: v13 = 2; break;
+                        }
+                    }
+                }
+            }
+            else if (v13 > 8) v13 = 2;
+        }
+        else {
+            if (!assets.TryFrameCount(graphic, (byte)v13, 0, out _)) v13 = 1;
+            if ((flags & 0x10000) == 0 && v13 > 21) v13 = 1;
+        }
+        if (type == 3 || type == 4) {
+            switch (v13) {
+                case 0: v13 = 0; break;
+                case 2: v13 = 21; break;
+                case 3: v13 = 22; break;
+                case 4:
+                case 9: v13 = 9; break;
+                case 5: v13 = 11; break;
+                case 6: v13 = 13; break;
+                case 7: v13 = 18; break;
+                case 8: v13 = 19; break;
+                case 10:
+                case 21: v13 = 20; break;
+                case 12:
+                case 14: v13 = 16; break;
+                case 13: v13 = 17; break;
+                case 15:
+                case 16: v13 = 30; break;
+                case 17: v13 = 5; return Label190(flags, v13);
+                case 18: v13 = 6; return Label190(flags, v13);
+                case 19: v13 = 1; return Label190(flags, v13);
+                default: v13 = 4; break;
+            }
+            return Label190(flags, v13);
+        }
+        return v13 & 0x7F;
+    }
+
+    // ClassicUO MobileAnimation.LABEL_190 then LABEL_222.
+    static int Label190(uint flags, ushort v13) {
+        if ((flags & 0x80) != 0 && v13 == 4) v13 = 5;
+        if ((flags & 0x200) != 0) {
+            if (v13 - 7 > 9) {
+                if (v13 == 19) v13 = 0;
+                else if (v13 > 19) v13 = 1;
+                return Label222(flags, v13);
+            }
+        }
+        else {
+            if ((flags & 0x100) != 0) {
+                switch (v13) {
+                    case 10:
+                    case 15:
+                    case 16: v13 = 1; return Label222(flags, v13);
+                    case 11: v13 = 17; return Label222(flags, v13);
+                }
+                return Label222(flags, v13);
+            }
+            if ((flags & 0x1) != 0) {
+                if (v13 == 21) v13 = 10;
+                return Label222(flags, v13);
+            }
+            if ((flags & 0x400) == 0) return Label222(flags, v13);
+            switch (v13) {
+                case 0: v13 = 0; break;
+                case 2: v13 = 21; return Label222(flags, v13);
+                case 3: v13 = 22; return Label222(flags, v13);
+                case 4:
+                case 9: v13 = 9; return Label222(flags, v13);
+                case 5: v13 = 11; return Label222(flags, v13);
+                case 6: v13 = 13; return Label222(flags, v13);
+                case 7: v13 = 18; return Label222(flags, v13);
+                case 8: v13 = 19; return Label222(flags, v13);
+                case 10:
+                case 21: v13 = 20; return Label222(flags, v13);
+                case 11: v13 = 3; return Label222(flags, v13);
+                case 12:
+                case 14: v13 = 16; return Label222(flags, v13);
+                case 13: v13 = 17; return Label222(flags, v13);
+                case 15:
+                case 16: v13 = 30; return Label222(flags, v13);
+                case 17: v13 = 5; return Label222(flags, v13);
+                case 18: v13 = 6; return Label222(flags, v13);
+                case 19: v13 = 1; return Label222(flags, v13);
+                default: v13 = 4; break;
+            }
+        }
+        return Label222(flags, v13);
+    }
+
+    static int Label222(uint flags, ushort v13) {
+        if ((flags & 0x20) != 0) {
+            switch (v13) {
+                case 0: v13 = 0; break;
+                case 1: v13 = 19; break;
+                case 5:
+                case 6:
+                    if ((flags & 0x4) != 0) v13 = 4;
+                    else v13 = (ushort)(6 - (EquipRng.Next() % 2 != 0 ? 1 : 0));
+                    break;
+                case 8: v13 = 2; break;
+                case 9: v13 = 17; break;
+                case 10:
+                    v13 = 18;
+                    if ((flags & 0x4) != 0) v13--;
+                    break;
+                case 12: v13 = 3; break;
+                default: v13 = 1; break;
+            }
+        }
+        else if ((flags & 0x40) != 0) {
+            switch (v13) {
+                case 0: v13 = 0; break;
+                case 2: v13 = 8; break;
+                case 3: v13 = 12; break;
+                case 4:
+                case 6:
+                case 7:
+                case 8:
+                case 9:
+                case 12:
+                case 13:
+                case 14: v13 = 5; break;
+                case 5: v13 = 6; break;
+                case 10:
+                case 21: v13 = 7; break;
+                case 11: v13 = 3; break;
+                case 17: v13 = 9; break;
+                case 18: v13 = 10; break;
+                case 19: v13 = 1; break;
+                default: v13 = 2; break;
+            }
+        }
+        return v13 & 0x7F;
+    }
+
+    // ClassicUO CalculateHight for a monster, or an animal with CalculateOffsetLowGroupExtended.
+    static int HighEquip(Assets assets, int graphic, uint flags, bool moving, bool run, bool war, bool flying) {
+        if ((flags & 0x400) != 0) return 0;
+        if ((flags & 0x40) != 0) {
+            if (!moving) return 2;
+            return run ? 1 : 0;
+        }
+        if (flying) return 19;
+        if (!moving) {
+            if ((flags & 0x4) != 0 && assets.TryFrameCount(graphic, 8, 0, out _)) return 8;
+            if ((flags & 0x10000) != 0 && !war) return 25;
+            return 1;
+        }
+        if (run) {
+            if ((flags & 0x8) != 0 && assets.TryFrameCount(graphic, 19, 0, out _)) return 19;
+            if ((flags & 0x10000) != 0) return 24;
+            return 0;
+        }
+        if ((flags & 0x10000) != 0 && !war) return 22;
+        return 0;
+    }
+
+    static bool Put(Assets assets, int id, int action, int dir, int frame, int anchorX, int anchorY, int ord, int seq, ushort overridedHue, ushort rawHue, ushort itemGraphic, bool mount, List<Sprite> dest, bool charSitting = false, bool sitMirror = false, bool sitting = false) {
         if (id <= 0 || id > 0xFFFF) return false;
         if (assets.TryFrameCount(id, action, dir, out var count) && count > 0 && frame >= count) frame = count - 1;
         if (!assets.TryBodyFrame(id, action, dir, frame, out var px, out var w, out var h, out var cx, out var cy)) return false;
         ResolveHue(overridedHue, UOMobileState.FixHue(rawHue), !mount && PartialGraphic(itemGraphic), out var hue, out var partial);
+        var x = anchorX - (sitting && sitMirror ? w - cx : cx);
+        var y = anchorY - cy - h;
+        var key = FrameKey(id, action, dir, frame);
+        if (sitting && sitMirror && !charSitting) {
+            px = Flip(px, w, h);
+            key ^= 0x20000000;
+        }
+        if (charSitting && SitRaster(px, w, h, sitMirror, false, out var sitPx, out var sitW, out var sitH, out var sitDx, out var sitDy, y)) {
+            px = sitPx;
+            w = sitW;
+            h = sitH;
+            x += sitDx;
+            y += sitDy;
+            key ^= 0x40000000 ^ (sitMirror ? 0x20000000 : 0);
+        }
         dest.Add(new Sprite {
-            Key = FrameKey(id, action, dir, frame),
-            X = anchorX - cx,
-            Y = anchorY - cy - h,
+            Key = key,
+            X = x,
+            Y = y,
             W = w,
             H = h,
             Px = px,
@@ -199,6 +541,139 @@ public static class MobileArt {
             Partial = partial,
         });
         return true;
+    }
+
+    /// <summary>Horizontal mirror of a BGRA1555 frame. Sitting file directions 1 and 3 are stored unflipped.</summary>
+    public static byte[] Flip(byte[] src, int w, int h) {
+        if (src == null || w <= 0 || h <= 0 || src.Length < w * h * 2) return src;
+        var dest = new byte[w * h * 2];
+        for (var y = 0; y < h; y++) {
+            for (var x = 0; x < w; x++) {
+                var si = (y * w + (w - 1 - x)) * 2;
+                var di = (y * w + x) * 2;
+                dest[di] = src[si];
+                dest[di + 1] = src[si + 1];
+            }
+        }
+        return dest;
+    }
+
+    static int _sitStartY, _sitHeight, _sitWaistY, _sitKneesY, _sitFeetY;
+
+    /// <summary>ClassicUO CalculateSitAnimation body branch. y is DrawInternal's sprite top.</summary>
+    public static void BeginSit(int y, int frameHeight) {
+        if (frameHeight == 0) frameHeight = 61;
+        _sitStartY = y;
+        _sitHeight = frameHeight;
+        _sitWaistY = (int)(frameHeight * 0.35f) + _sitStartY;
+        _sitKneesY = (int)(frameHeight * 0.60f) + _sitStartY;
+        _sitFeetY = (int)(frameHeight * 0.94f) + _sitStartY;
+    }
+
+    /// <summary>
+    /// ClassicUO DrawCharacterSitted. Three sections, +/- 8 pixel shift, flip, and UV height scale modValue.
+    /// GameX TryBodyFrame already flips directions 5-7. Sitting loads file directions 1 or 3 unflipped, then this raster applies ClassicUO IsFlipped.
+    /// </summary>
+    public static bool SitRaster(byte[] src, int w, int h, bool flip, bool body, out byte[] dest, out int dw, out int dh, out int ox, out int oy, int drawY = 0) {
+        dest = null;
+        dw = dh = ox = oy = 0;
+        if (src == null || w <= 0 || h <= 0 || src.Length < w * h * 2) return false;
+        float modX = 0.35f, modY = 0.60f, modZ = 0.94f;
+        if (!body) SitMods(drawY, h, out modX, out modY, out modZ);
+        var h03 = h * modX;
+        var h06 = h * modY;
+        var h09 = h * modZ;
+        var sitOff = flip ? -8f : 8f;
+        var minX = (int)Math.Floor(Math.Min(0f, sitOff));
+        var maxX = (int)Math.Ceiling(Math.Max(w, w + sitOff));
+        var minY = 0;
+        var maxY = (int)Math.Ceiling(Math.Max(h09, Math.Max(h06, h03)));
+        if (maxY < h) maxY = h;
+        dw = maxX - minX;
+        dh = maxY - minY;
+        if (dw <= 0 || dh <= 0) return false;
+        dest = new byte[dw * dh * 2];
+        ox = minX;
+        oy = minY;
+        if (modX != 0f) SitSection(src, w, h, dest, dw, dh, minX, minY, flip, modX, sitOff, 0f, w + sitOff, 0f, sitOff, h03, w + sitOff, h03, 0f);
+        if (modY != 0f) SitSection(src, w, h, dest, dw, dh, minX, minY, flip, modY, sitOff, h03, w + sitOff, h03, 0f, h06, w, h06, h03);
+        if (modZ != 0f) SitSection(src, w, h, dest, dw, dh, minX, minY, flip, modZ, 0f, h06, w, h06, 0f, h09, w, h09, h06);
+        return true;
+    }
+
+    // ClassicUO CalculateSitAnimation equipment branch. y is this layer's DrawInternal top. The body call already stored the waist rows.
+    static void SitMods(int y, int frameHeight, out float modX, out float modY, out float modZ) {
+        modX = 0.35f;
+        modY = 0.60f;
+        modZ = 0.94f;
+        var itemsEndY = y + frameHeight;
+        if (y >= _sitWaistY) modX = 0f;
+        else if (itemsEndY <= _sitWaistY) modX = 1f;
+        else {
+            modX = (_sitWaistY - y) / (float)frameHeight;
+            if (modX < 0f) modX = 0f;
+        }
+        if (_sitWaistY >= itemsEndY || y >= _sitKneesY) modY = 0f;
+        else if (_sitWaistY <= y && itemsEndY <= _sitKneesY) modY = 1f;
+        else {
+            float mid;
+            if (y >= _sitWaistY) mid = _sitKneesY - y;
+            else if (itemsEndY <= _sitKneesY) mid = itemsEndY - _sitWaistY;
+            else mid = _sitKneesY - _sitWaistY;
+            modY = modX + mid / frameHeight;
+            if (modY < 0f) modY = 0f;
+        }
+        if (itemsEndY <= _sitKneesY) modZ = 0f;
+        else if (y >= _sitKneesY) modZ = 1f;
+        else {
+            modZ = modY + (itemsEndY - _sitKneesY) / (float)frameHeight;
+            if (modZ < 0f) modZ = 0f;
+        }
+    }
+
+    static void SitSection(byte[] src, int sw, int sh, byte[] dest, int dw, int dh, int minX, int minY, bool flip, float modValue,
+        float x0, float y0, float x1, float y1, float x2, float y2, float x3, float y3, float uvYOffset) {
+        var invH = 1f / sh;
+        var sourceY = 0.5f * invH;
+        var sourceH = (sh - 1f) * invH;
+        sourceY += uvYOffset * invH;
+        sourceH -= uvYOffset * invH;
+        var top = Math.Min(y0, y1);
+        var bot = Math.Max(y2, y3);
+        var yStart = (int)Math.Floor(top);
+        var yEnd = (int)Math.Ceiling(bot);
+        for (var py = yStart; py < yEnd; py++) {
+            var cy = py + 0.5f;
+            if (cy < top || cy >= bot || bot <= top) continue;
+            var t = (cy - top) / (bot - top);
+            var left = x0 + (x2 - x0) * t;
+            var right = x1 + (x3 - x1) * t;
+            if (right < left) { var tmp = left; left = right; right = tmp; }
+            var xStart = (int)Math.Floor(left);
+            var xEnd = (int)Math.Ceiling(right);
+            var v = sourceY + (sourceH * modValue) * t;
+            var sy = (int)(v * sh);
+            if (sy < 0) sy = 0;
+            if (sy >= sh) sy = sh - 1;
+            for (var px = xStart; px < xEnd; px++) {
+                var cx = px + 0.5f;
+                if (cx < left || cx >= right || right <= left) continue;
+                var u = (cx - left) / (right - left);
+                if (flip) u = 1f - u;
+                var sx = (int)(u * sw);
+                if (sx < 0) sx = 0;
+                if (sx >= sw) sx = sw - 1;
+                var si = (sy * sw + sx) * 2;
+                var c = (ushort)(src[si] | (src[si + 1] << 8));
+                if (c == 0) continue;
+                var dx = px - minX;
+                var dy = py - minY;
+                if (dx < 0 || dy < 0 || dx >= dw || dy >= dh) continue;
+                var di = (dy * dw + dx) * 2;
+                dest[di] = (byte)c;
+                dest[di + 1] = (byte)(c >> 8);
+            }
+        }
     }
 
     static bool PartialGraphic(ushort graphic) {
@@ -234,7 +709,8 @@ public static class MobileArt {
         || g == 0x03DB || g == 0x03DF || g == 0x03E2
         || g == 0x02E8 || g == 0x02E9 || g == 0x04E5;
 
-    static bool Dead(int g) => g == 0x0192 || g == 0x0193 || g >= 0x025F && g <= 0x0260 || g == 0x02B6 || g == 0x02B7;
+    // AddBody remaps ghost graphics to 666 and 667 before MobileArt.Draw. ClassicUO IsDead tests the unmapped graphic.
+    static bool Dead(int g) => g == 0x0192 || g == 0x0193 || g >= 0x025F && g <= 0x0260 || g == 0x02B6 || g == 0x02B7 || g == 666 || g == 667;
 
     static bool Female(int g) => g == 0x0191 || g == 0x0193 || g == 0x025E || g == 0x029B;
 
@@ -244,10 +720,16 @@ public static class MobileArt {
         return Female(body);
     }
 
-    // MobileView's draw-path gargoyle, not the property. Client 7.0 or newer.
-    static bool Gargoyle(int g) {
+    // ClassicUO MobileView local isGargoyle. Ghost bodies, including the anim remap 666 and 667. Client 7.0 or newer.
+    static bool GhostGargoyle(int g) {
         var v = UltimaOnline.Current?.Version ?? 0;
-        return v >= ClientVersion.CV_7000 && (g == 0x029A || g == 0x029B || g == 0x02B6 || g == 0x02B7);
+        return v >= ClientVersion.CV_7000 && (g == 666 || g == 667 || g == 0x02B7 || g == 0x02B6);
+    }
+
+    // ClassicUO Mobile.IsGargoyle. The living bodies. The || binds after &&, so 0x029B matches on any client.
+    static bool LivingGargoyle(int g) {
+        var v = UltimaOnline.Current?.Version ?? 0;
+        return v >= ClientVersion.CV_7000 && g == 0x029A || g == 0x029B;
     }
 
     static int GargoyleFix(int graphic) {

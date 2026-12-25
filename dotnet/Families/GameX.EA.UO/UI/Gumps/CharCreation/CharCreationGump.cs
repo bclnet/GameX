@@ -85,7 +85,7 @@ public class CharCreationGump : Gump {
         for (var i = 0; i < count; i++) {
             var skillIndex = info.SkillDefVal[i, 0];
             if (skillIndex < 0 || skillIndex >= _character.Skills.Length) continue;
-            if (!Expansion(LockedSE, ClientVersion.CV_405A) && (skillIndex == 52 || skillIndex == 53)) {
+            if ((UOLoginNet.ClientFlags & 0x80) == 0 && (skillIndex == 52 || skillIndex == 53)) {
                 for (var k = 0; k < i; k++) {
                     var prior = info.SkillDefVal[k, 0];
                     if (prior >= 0 && prior < _character.Skills.Length) _character.Skills[prior] = 0;

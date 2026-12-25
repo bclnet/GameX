@@ -101,7 +101,9 @@ public abstract class AnchorableGump : Gump {
         }
         else if (_down) {
             _down = false;
+            // ClassicUO AnchorableGump.OnDragEnd attaches, then base.OnDragEnd clamps. UIManager already clamped, so clamp again after this attach.
             Attache();
+            OnDragEnd();
         }
         else {
             _grabX = X;
@@ -139,6 +141,12 @@ public abstract class AnchorableGump : Gump {
     public override void Dispose() {
         if (!IsDisposed) Anchors.DetachControl(this);
         base.Dispose();
+    }
+
+    /// <summary>ClassicUO AnchorableGump.OnDragEnd. Attach first, then keep a quarter of the gump on screen.</summary>
+    public override void OnDragEnd() {
+        Attache();
+        base.OnDragEnd();
     }
 
     public void TryAttacheToExist() {

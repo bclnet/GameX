@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Clients.UO;
+using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
 using System;
 using System.Collections.Generic;
@@ -13,8 +14,8 @@ namespace GameX.EA.UO;
 /// ClassicUO Mobile.SetIdleAnimation. The group and the deadline are stored on UOLoginNet
 /// because World.RefreshActors builds a new Mobile every update.
 /// People fidgets are 5, 6, 34. High is 17, 18. Low is 9, 10.
-/// A UOP idle on a non-person is 26, or 28 in war. Assets.Flying() is false, so gargoyle 66 and 67 are not taken.
-/// Flag 0x04 stays poison.
+/// A UOP idle on a non-person is 26, or 28 in war.
+/// A flying gargoyle on client 7.0+ is 66 when GetValue(0, 2) != 0, else 67. Flying is MobileFlags 0x04.
 /// </summary>
 public static class IdleAnimation {
     // ClassicUO Mobile._animationIdle. GetValue(0, 2) picks a column, inclusive.
@@ -72,6 +73,25 @@ public static class IdleAnimation {
         Server.Clear();
     }
 
+    /// <summary>mobtypes.txt human or equipment. ClassicUO mounted groups 23, 24, 25, and 28 use that type. ConvertBodyIfNeeded stays out.</summary>
+    public static bool People(int body) {
+        EnsureTypes();
+        var type = AnimType(body);
+        return type == 3 || type == 4;
+    }
+
+    /// <summary>mobtypes.txt animation type. ClassicUO GetGroupForAnimation reads this.</summary>
+    public static byte TypeOf(int body) {
+        EnsureTypes();
+        return AnimType(body);
+    }
+
+    /// <summary>mobtypes.txt animation flags. ClassicUO GetGroupForAnimation reads this.</summary>
+    public static uint FlagsOf(int body) {
+        EnsureTypes();
+        return AnimFlags(body);
+    }
+
     /// <summary>SetIdleAnimation plays the fidget once. SetAnimation(0xFF) then rolls a new deadline.</summary>
     public static void Saw(uint serial, int frame, int count) {
         if (!Rows.TryGetValue(serial, out var row) || row.Group < 0) return;
@@ -92,10 +112,10 @@ public static class IdleAnimation {
             Store(serial, -1, until);
             return;
         }
-        Store(serial, Pick(assets, body, war, original), until);
+        Store(serial, Pick(assets, serial, body, war, original), until);
     }
 
-    static int Pick(Assets assets, int body, bool war, int original) {
+    static int Pick(Assets assets, uint serial, int body, bool war, int original) {
         EnsureTypes();
         var type = AnimType(body);
         var flags = AnimFlags(body);
@@ -123,13 +143,19 @@ public static class IdleAnimation {
         }
         if (animGroup == 0) return original;
 
-        if ((flags & 0x10000) != 0 && animGroup != 3) {
-            // The outer guard already requires peace. The war arm is SetIdleAnimation's 28.
-            if (war) return 28;
-            return 26;
+        if ((flags & 0x10000) != 0) {
+            if (animGroup != 3) {
+                // The outer guard already requires peace. The war arm is SetIdleAnimation's 28.
+                if (war) return 28;
+                return 26;
+            }
+            // ClassicUO IsGargoyle && IsFlying. IsFlying is flag 0x04 on client 7.0+.
+            var ver = UltimaOnline.Current?.Version ?? default;
+            var gargoyle = (ver >= ClientVersion.CV_7000 && body == 0x029A) || body == 0x029B;
+            var flying = ver >= ClientVersion.CV_7000 && (UOLoginNet.MobileFlags(serial) & 0x04) != 0;
+            if (gargoyle && flying)
+                return GetValue(0, 2) != 0 ? 66 : 67;
         }
-
-        // Assets.Flying() is false. The gargoyle flying arm (66 or 67) is not taken. Flag 0x04 stays poison.
 
         var first = GetValue(0, 2);
         var group = (int)IdleGroup[animGroup - 1, first];

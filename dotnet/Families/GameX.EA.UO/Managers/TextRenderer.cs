@@ -15,6 +15,7 @@ public class TextRenderer {
         public byte Shown = 0xFF;
         public Node DLeft, DRight;
         public ushort Hue, DrawHue;
+        public byte Font = 1;
         public string Text;
         public bool IsDestroyed, IsTransparent, Owned;
         public int Width, Height, X, Y;
@@ -63,13 +64,15 @@ public class TextRenderer {
 
     /// <summary>
     /// ClassicUO Draw without a batcher. Walks from the tail. A hit is the pointer over the line.
-    /// MoveToTop moves that line. Nothing is drawn.
+    /// MoveToTop moves that line. DrawText paints the line. DrawText takes no alpha, so TextFading stays out.
+    /// SelectedObject stays out.
     /// </summary>
     public virtual void Draw(int startX, int startY, float layerDepth, bool isGump = false) {
         ProcessWorldText(false);
         _hover = null;
         int mouseX = Mouse.Position.X;
         int mouseY = Mouse.Position.Y;
+        var sink = GumpArt.Sink;
         for (Node o = _draw; o != null; o = o.DLeft) {
             if (o.IsDestroyed || string.IsNullOrEmpty(o.Text) || o.Time < Time.Ticks) continue;
             int x = o.X;
@@ -86,6 +89,7 @@ public class TextRenderer {
             ushort hue = o.Hue;
             if (!isGump && o.Owned && hit) hue = 0x0035;
             o.DrawHue = hue;
+            sink?.DrawText(x, y, o.Text, hue, o.Font);
         }
     }
 
@@ -150,6 +154,7 @@ public class TextRenderer {
         var obj = new Node {
             Text = text,
             Hue = hue,
+            Font = font,
             X = x,
             Y = y,
             Time = time,

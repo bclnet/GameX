@@ -2,7 +2,7 @@ from __future__ import annotations
 import os
 from openx.core import _pathExtension
 from openx.sys.typex import TypeX
-from gamex import FamilyGame, Archive, BinaryArchive
+from gamex import FamilyGame, Archive, BinaryArchive, ITransformAsset
 from gamex.families.GameX_Uncore import UncoreArchive
 import importlib
 from gamex.families.Microsoft.formats.binary import Binary_Xnb
@@ -25,7 +25,7 @@ class StardewValleyGame(FamilyGame):
         super().__init__(family, id, elem, dgame)
 
 # XboxArchive
-class XboxArchive(BinaryArchive):
+class XboxArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -47,8 +47,15 @@ class XboxArchive(BinaryArchive):
 
     #endregion
 
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
 # MojangArchive
-class MojangArchive(BinaryArchive):
+class MojangArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -65,5 +72,12 @@ class MojangArchive(BinaryArchive):
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion

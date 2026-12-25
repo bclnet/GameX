@@ -1046,7 +1046,6 @@ public sealed class OptionsGump : Gump {
             }
             UpdateVideo();
         }
-        // The host window is not changed.
         WindowBorderless = On(_windowBorderless, WindowBorderless);
         UseAlternativeLights = On(_altLights, UseAlternativeLights);
         UseCustomLightLevel = On(_enableLight, UseCustomLightLevel);
@@ -1079,7 +1078,12 @@ public sealed class OptionsGump : Gump {
         ShowJournalGuildAlly = On(_showJournalGuildAlly, ShowJournalGuildAlly);
 
         ForceUnicodeJournal = On(_forceUnicodeJournal, ForceUnicodeJournal);
+        var chatFontWas = ChatFont;
         if (_fontSelectorChat != null) ChatFont = _fontSelectorChat.GetSelectedFont();
+        if (ChatFont != chatFontWas) {
+            var say = UIManager.GetGump<WorldGump>()?.Say;
+            if (say != null) say.Font = ChatFont;
+        }
         OverrideAllFonts = On(_overrideAllFonts, OverrideAllFonts);
         OverrideAllFontsIsUnicode = _overrideAllFontsIsUnicode != null && _overrideAllFontsIsUnicode.SelectedIndex == 1;
 
@@ -1227,6 +1231,8 @@ public sealed class OptionsGump : Gump {
         Fps = Val(_sliderFPS, Fps);
         World.Macros.Save();
         SaveSettings();
+        // ClassicUO Apply calls SetRefreshRate and SetWindowBorderless. ReduceFPSWhenInactive is stored for the host.
+        GameController.ApplyHostVideo();
     }
 
     void LoadSettings() {

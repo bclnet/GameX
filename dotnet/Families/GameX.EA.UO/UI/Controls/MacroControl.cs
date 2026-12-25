@@ -97,6 +97,17 @@ public class MacroControl : Control {
         var alt = (_hotkey.Mod & ModAlt) != 0;
         var ctrl = (_hotkey.Mod & ModCtrl) != 0;
         if (_hotkey.Key == 0 && _hotkey.MouseButton == MouseButtonType.None && !_hotkey.WheelScroll) return;
+        Macro found = null;
+        if (_hotkey.Key != 0) found = Owner.World.Macros.FindMacro(_hotkey.Key, alt, ctrl, shift);
+        else if (_hotkey.MouseButton != MouseButtonType.None) found = Owner.World.Macros.FindMacro(_hotkey.MouseButton, alt, ctrl, shift);
+        else if (_hotkey.WheelScroll) found = Owner.World.Macros.FindMacro(_hotkey.WheelUp, alt, ctrl, shift);
+        else return;
+        if (found != null) {
+            if (Macro == found) return;
+            SetupKey();
+            UIManager.Add(new MessageBoxGump(Owner.World, 250, 150, string.Format("This key combination\nalready exists. Combination used by: {0}", found.Name), null));
+            return;
+        }
         var m = Macro;
         m.Key = _hotkey.Key;
         m.MouseButton = _hotkey.MouseButton;

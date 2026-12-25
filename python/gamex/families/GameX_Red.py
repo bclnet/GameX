@@ -1,13 +1,13 @@
 from __future__ import annotations
 import os
 from openx.core import _pathExtension
-from gamex import ArcBinary, Archive, BinaryArchive
+from gamex import ArcBinary, Archive, BinaryArchive, ITransformAsset
 from gamex.families.EA.formats.binary_bioware import Binary_Gff
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Red.formats.redengine.binary import Binary_Red
 
 # RedArchive
-class RedArchive(BinaryArchive):
+class RedArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -24,5 +24,12 @@ class RedArchive(BinaryArchive):
             # witcher 1
             case '.dlg' | '.qdb' | '.qst': return (0, Binary_Gff.factory)
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion

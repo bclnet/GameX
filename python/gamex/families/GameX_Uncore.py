@@ -25,7 +25,8 @@ class UncoreArchive(Archive):
         if add is not None and ext in add: ext = add[ext]
         match ext:
             case '.txt' | '.ini' | '.cfg' | '.csv' | '.xml': return (0, Binary_Txt.factory)
-            case '.wav' | '.ogg': return (0, Binary_Snd.factory)
+            case '.lua': return (0, Binary_Txt.factory)
+            case '.wav' | '.mp3' | '.ogg': return (0, Binary_Snd.factory)
             case '.bmp' | '.jpg' | '.png' | '.gif' | '.tiff': return (0, Binary_Img.factory)
             case '.pcx': return (0, Binary_Pcx.factory)
             case '.tga': return (0, Binary_Tga.factory)

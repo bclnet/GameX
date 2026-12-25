@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Formats.UO;
+using GameX.EA.Netcode.UO;
 using System.Collections.Generic;
 
 namespace GameX.EA.UO;
@@ -203,10 +204,9 @@ public class CreateCharAppearanceGump : Gump {
     void HandleRaceChanged() {
         _colors.Clear();
         HandleGenreChange();
-        var allowElf = CharCreationGump.Version >= ClientVersion.CV_4011D
+        var allowElf = (UOLoginNet.ClientFlags & 0x100) != 0
             && CharCreationGump.Expansion(CharCreationGump.LockedML, ClientVersion.CV_4011D);
-        var allowGarg = CharCreationGump.Version >= ClientVersion.CV_60144
-            && CharCreationGump.Expansion(CharCreationGump.LockedSA, ClientVersion.CV_60144);
+        var allowGarg = CharCreationGump.Expansion(CharCreationGump.LockedSA, ClientVersion.CV_60144);
         var ok = !(_race == Elf && !allowElf) && !(_race == Gargoyle && !allowGarg);
         if (_next != null && !_next.IsDisposed) _next.IsEnabled = ok;
     }

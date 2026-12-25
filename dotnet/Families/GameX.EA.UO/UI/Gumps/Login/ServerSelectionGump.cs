@@ -2,13 +2,15 @@
 
 using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
+using System.Net;
+using System.Net.NetworkInformation;
 
 namespace GameX.EA.UO;
 
 /// <summary>
 /// ClassicUO ServerSelectionGump. Rows come from LoginScene.Servers.
 /// Next and Earth select a server when the login socket has a list; otherwise they jump to character selection.
-/// Prev goes to Main. No ping.
+/// Prev goes to Main. Each row pings the 0xA8 address every 2000 ms, matching ClassicUO ServerListEntry.DoPing.
 /// </summary>
 public class ServerSelectionGump : Gump {
     readonly LoginScene _scene;
@@ -102,27 +104,122 @@ public class ServerSelectionGump : Gump {
         readonly ServerSelectionGump _gump;
         readonly int _index;
         readonly HoveredLabel _name;
+        readonly HoveredLabel _ping;
+        readonly HoveredLabel _loss;
+        uint _address;
+        readonly Ping _pinger = new Ping();
+        readonly bool[] _last10 = new bool[10];
+        readonly byte[] _buff = new byte[32];
+        readonly PingOptions _options = new PingOptions(64, true);
+        int _resultIndex;
+        bool _sending;
+        uint _pingCheckTime;
+        int _pingMs = -1;
+        int _packetLoss;
+        IPStatus _pingStatus;
 
         public ServerHit(ServerSelectionGump gump, int index, string name) {
             _gump = gump;
             _index = index;
+            _address = UOLoginNet.ServerAddress(index);
             Width = 370;
             Height = 25;
             AcceptMouseInput = true;
             // ClassicUO ServerEntryGump name is HoveredLabel at X 74, normal 0x034F, selected 0x0021, font 5.
             _name = new HoveredLabel(name, false, 0x034F, 0x0021, 0x0021, font: 5) { X = 74, AcceptMouseInput = false };
             Add(_name);
+            // ClassicUO ServerEntryGump ping at X 250 and packet loss at X 320.
+            _ping = new HoveredLabel("-", false, 0x034F, 0x0021, 0x0021, font: 5) { X = 250, AcceptMouseInput = false };
+            Add(_ping);
+            _loss = new HoveredLabel("-", false, 0x034F, 0x0021, 0x0021, font: 5) { X = 320, AcceptMouseInput = false };
+            Add(_loss);
+            _pinger.PingCompleted += OnPingCompleted;
         }
 
         public override void OnMouseEnter(int x, int y) {
             _name.IsSelected = true;
+            _ping.IsSelected = true;
+            _loss.IsSelected = true;
         }
 
         public override void OnMouseExit(int x, int y) {
             _name.IsSelected = false;
+            _ping.IsSelected = false;
+            _loss.IsSelected = false;
         }
 
         public override void OnMouseClick(int x, int y) => _gump.SelectServer(_index);
+
+        public override void Update() {
+            base.Update();
+            if (_pingCheckTime < Time.Ticks) {
+                _pingCheckTime = Time.Ticks + 2000;
+                DoPing();
+                switch (_pingStatus) {
+                    case IPStatus.Success:
+                        _ping.Text = _pingMs == -1 ? "-" : _pingMs.ToString();
+                        break;
+                    case IPStatus.DestinationNetworkUnreachable:
+                    case IPStatus.DestinationHostUnreachable:
+                    case IPStatus.DestinationProtocolUnreachable:
+                    case IPStatus.DestinationPortUnreachable:
+                    case IPStatus.DestinationUnreachable:
+                        _ping.Text = "unreach.";
+                        break;
+                    case IPStatus.TimedOut:
+                        _ping.Text = "time out";
+                        break;
+                    default:
+                        _ping.Text = $"unk. [{(int)_pingStatus}]";
+                        break;
+                }
+                _loss.Text = $"{_packetLoss}%";
+            }
+        }
+
+        public override void Dispose() {
+            _pinger.PingCompleted -= OnPingCompleted;
+            if (_sending) {
+                try { _pinger.SendAsyncCancel(); } catch { }
+            }
+            _pinger.Dispose();
+            base.Dispose();
+        }
+
+        void DoPing() {
+            if (_address == 0 || _sending) return;
+            if (_resultIndex >= _last10.Length) _resultIndex = 0;
+            try {
+                // ClassicUO pings the little-endian address.
+                var ip = new IPAddress(new byte[] {
+                    (byte)(_address & 0xFF),
+                    (byte)((_address >> 8) & 0xFF),
+                    (byte)((_address >> 16) & 0xFF),
+                    (byte)((_address >> 24) & 0xFF)
+                });
+                _pinger.SendAsync(ip, 1000, _buff, _options, _resultIndex++);
+                _sending = true;
+            }
+            catch {
+                // ClassicUO DoPing clears the address when SendAsync throws.
+                _address = 0;
+            }
+        }
+
+        void OnPingCompleted(object sender, PingCompletedEventArgs e) {
+            var index = e.UserState is int i ? i : 0;
+            if (e.Reply != null) {
+                _pingMs = (int)e.Reply.RoundtripTime;
+                _pingStatus = e.Reply.Status;
+                if ((uint)index < (uint)_last10.Length) _last10[index] = e.Reply.Status == IPStatus.Success;
+            }
+            var loss = 0;
+            for (var n = 0; n < _resultIndex; n++)
+                if (!_last10[n]) loss++;
+            // ClassicUO ServerListEntry.PingerOnPingCompleted integer divide.
+            _packetLoss = (loss < 1 ? 1 : loss) / (_resultIndex < 1 ? 1 : _resultIndex) * 100;
+            _sending = false;
+        }
     }
 
     enum Buttons { Prev, Next, SortTimeZone, SortFull, SortConnection, Earth }

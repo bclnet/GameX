@@ -196,6 +196,59 @@ public static class MapPatches {
         return true;
     }
 
+    /// <summary>
+    /// Appends the hue of each static CopyPathStatics would add on this tile.
+    /// StaticsBlock hue is the ushort at offset 5. Same skip as CopyPathStatics.
+    /// dest is not cleared.
+    /// </summary>
+    public static bool CopyPathStaticHues(int wx, int wy, List<ushort> dest) {
+        if (wx < 0 || wy < 0) return false;
+        var map = UOLoginNet.MapIndex;
+        if ((uint)map >= MapsCount) return false;
+        var cx = wx >> 3;
+        var cy = wy >> 3;
+        if (cx >= BlockWidth[map] || cy >= BlockHeight[map]) return false;
+        var block = cx * BlockHeight[map] + cy;
+        byte[] recs;
+        lock (_gate) {
+            if (_statics[map].TryGetValue(block, out recs)) {
+                AppendPathStaticHues(recs, wx, wy, dest);
+                return true;
+            }
+            recs = ReadPathBlock(map, cx, cy);
+        }
+        if (recs == null) return false;
+        AppendPathStaticHues(recs, wx, wy, dest);
+        return true;
+    }
+
+    /// <summary>
+    /// Appends the hue of each static Assets.CopyStatics would add on this tile.
+    /// Skips graphic 0x0C45 through 0x0DAF. Keeps 0 and 0xFFFF.
+    /// A patched block uses the patch. An unpatched block reads staidx and statics.
+    /// dest is not cleared.
+    /// </summary>
+    public static bool CopyStaticHues(int wx, int wy, List<ushort> dest) {
+        if (wx < 0 || wy < 0) return false;
+        var map = UOLoginNet.MapIndex;
+        if ((uint)map >= MapsCount) return false;
+        var cx = wx >> 3;
+        var cy = wy >> 3;
+        if (cx >= BlockWidth[map] || cy >= BlockHeight[map]) return false;
+        var block = cx * BlockHeight[map] + cy;
+        byte[] recs;
+        lock (_gate) {
+            if (_statics[map].TryGetValue(block, out recs)) {
+                AppendStaticHues(recs, wx, wy, dest);
+                return true;
+            }
+            recs = ReadPathBlock(map, cx, cy);
+        }
+        if (recs == null) return false;
+        AppendStaticHues(recs, wx, wy, dest);
+        return true;
+    }
+
     static void AppendPathStatics(byte[] recs, int wx, int wy, List<(ushort graphic, sbyte z)> dest) {
         if (dest == null || recs == null) return;
         var lx = wx & 7;
@@ -205,6 +258,30 @@ public static class MapPatches {
             var graphic = (ushort)(recs[i] | (recs[i + 1] << 8));
             if (graphic == 0 || graphic == 0xFFFF) continue;
             dest.Add((graphic, (sbyte)recs[i + 4]));
+        }
+    }
+
+    static void AppendPathStaticHues(byte[] recs, int wx, int wy, List<ushort> dest) {
+        if (dest == null || recs == null) return;
+        var lx = wx & 7;
+        var ly = wy & 7;
+        for (var i = 0; i + StaticSize <= recs.Length; i += StaticSize) {
+            if (recs[i + 2] != lx || recs[i + 3] != ly) continue;
+            var graphic = (ushort)(recs[i] | (recs[i + 1] << 8));
+            if (graphic == 0 || graphic == 0xFFFF) continue;
+            dest.Add((ushort)(recs[i + 5] | (recs[i + 6] << 8)));
+        }
+    }
+
+    static void AppendStaticHues(byte[] recs, int wx, int wy, List<ushort> dest) {
+        if (dest == null || recs == null) return;
+        var lx = wx & 7;
+        var ly = wy & 7;
+        for (var i = 0; i + StaticSize <= recs.Length; i += StaticSize) {
+            if (recs[i + 2] != lx || recs[i + 3] != ly) continue;
+            var graphic = (ushort)(recs[i] | (recs[i + 1] << 8));
+            if (graphic >= 0x0C45 && graphic <= 0x0DAF) continue;
+            dest.Add((ushort)(recs[i + 5] | (recs[i + 6] << 8)));
         }
     }
 

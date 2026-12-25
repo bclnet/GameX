@@ -146,7 +146,6 @@ public class NameOverHeadHandlerGump : Gump {
         _lastY = Y;
         _hasLast = true;
         base.Update();
-        NameOverheadGump.Sync(World);
     }
 
     public override bool Draw(int x, int y) {

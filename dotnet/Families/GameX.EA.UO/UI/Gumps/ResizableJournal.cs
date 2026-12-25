@@ -1,13 +1,15 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using System;
+using System.Collections;
 using System.Collections.Generic;
 
 namespace GameX.EA.UO;
 
 /// <summary>
-/// ClassicUO ResizableJournal. The tabs start as All, Chat, Guild|Party, and System and stay in memory.
-/// No profile file. Rows are JournalManager.Entries. A name on IgnoreManager is skipped.
+/// ClassicUO ResizableJournal. The tabs start as All, Chat, Guild|Party, and System.
+/// JournalTabs is the ClassicUO profile key, stored in the yaml the same way WorldMapShowParty is.
+/// Rows are JournalManager.Entries. A name on IgnoreManager is skipped.
 /// The frame is 0x0A8C and 0x0A8D. The 0.7 black fill is an opaque dark pixel.
 /// Right-click on a tab opens the filter list. Right-click elsewhere closes. The grip resizes.
 /// A journal line does not wrap. GmChat has no caption in ClassicUO, so it is not listed.
@@ -56,6 +58,7 @@ public sealed class ResizableJournal : Gump {
     }
 
     public ResizableJournal(World world) : base(world, 0, 0) {
+        LoadTabs();
         CanMove = true;
         AcceptMouseInput = true;
         CanCloseWithRightClick = true;
@@ -156,6 +159,7 @@ public sealed class ResizableJournal : Gump {
         var tab = new TabInfo { Name = name };
         tab.Types.Add(MessageType.Regular);
         Tabs.Add(tab);
+        SaveTabs();
         ReloadTabs = true;
     }
 
@@ -170,6 +174,7 @@ public sealed class ResizableJournal : Gump {
             Tabs.RemoveAt(i);
             break;
         }
+        SaveTabs();
         ReloadTabs = true;
     }
 
@@ -299,6 +304,45 @@ public sealed class ResizableJournal : Gump {
         var tab = new TabInfo { Name = name };
         for (var i = 0; i < types.Length; i++) tab.Types.Add(types[i]);
         Tabs.Add(tab);
+    }
+
+    /// <summary>ClassicUO ResizableJournal.BuildTabs reads Profile.JournalTabs. A missing key keeps the four defaults.</summary>
+    static void LoadTabs() {
+        var file = UOSettings.File;
+        if (file == null || !file.TryGetValue("JournalTabs", out var raw) || raw == null) return;
+        if (raw is not IDictionary map) return;
+        Tabs.Clear();
+        foreach (DictionaryEntry entry in map) {
+            var name = entry.Key?.ToString();
+            if (string.IsNullOrEmpty(name)) continue;
+            var tab = new TabInfo { Name = name };
+            AddStoredTypes(tab, entry.Value);
+            Tabs.Add(tab);
+        }
+    }
+
+    static void AddStoredTypes(TabInfo tab, object raw) {
+        if (raw is not IEnumerable items || raw is string) return;
+        foreach (var item in items) {
+            if (item == null) continue;
+            if (item is MessageType typed) { tab.Types.Add(typed); continue; }
+            if (item is byte b) { tab.Types.Add((MessageType)b); continue; }
+            if (item is int n) { tab.Types.Add((MessageType)(byte)n); continue; }
+            if (item is long l) { tab.Types.Add((MessageType)(byte)l); continue; }
+            if (Enum.TryParse(item.ToString(), out MessageType parsed)) tab.Types.Add(parsed);
+        }
+    }
+
+    /// <summary>ClassicUO writes JournalTabs with the profile. GameX stores that same key in the yaml.</summary>
+    static void SaveTabs() {
+        var map = new Dictionary<string, object>();
+        for (var i = 0; i < Tabs.Count; i++) {
+            var tab = Tabs[i];
+            var types = new List<object>();
+            for (var t = 0; t < tab.Types.Count; t++) types.Add((int)tab.Types[t]);
+            map[tab.Name] = types;
+        }
+        UOSettings.Set("JournalTabs", map);
     }
 
     sealed class TabInfo {
@@ -657,6 +701,7 @@ public sealed class ResizableJournal : Gump {
             var has = tab.Types.Contains(item);
             if (on && !has) tab.Types.Add(item);
             if (!on && has) tab.Types.Remove(item);
+            SaveTabs();
             _owner._log.Recalc(false);
         }
 

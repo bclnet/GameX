@@ -15,7 +15,7 @@ public enum AffixType : byte {
 }
 
 /// <summary>
-/// ClassicUO MessageManager. Overhead text is stored here. Nothing is drawn and no gump is opened.
+/// ClassicUO MessageManager. Overhead text is stored here. A contained item line is added to the open paperdoll, container, or trade gump.
 /// Profile reads are UOSettings. Speech is not pushed into UOLoginNet.
 /// </summary>
 public sealed class MessageManager {
@@ -146,10 +146,11 @@ public sealed class MessageManager {
                 if (parent == null) break;
                 if (Ignore(ignored, ParentName(parent), type)) break;
                 CreateMessage(text, hue, font, unicode, type, textType);
-                // ClassicUO Item.OnGround is Container == 0. Contained text is stored here and no gump is opened.
+                // ClassicUO Item.OnGround is Container == 0. A contained line goes to the open paperdoll, container, or trade gump.
                 var textGump = parent is Item it && !it.OnGround && _world != null;
                 var x = textGump ? _world.DelayedObjectClickManager.X : 0;
                 var y = textGump ? _world.DelayedObjectClickManager.Y : 0;
+                if (textGump) AddContainedText((Item)parent, x, y);
                 Bind(parent, name, x, y, textGump);
                 break;
         }
@@ -247,6 +248,28 @@ public sealed class MessageManager {
             if (_world.Mobiles.TryGetValue(member.serial, out var mob)) return mob;
         }
         return null;
+    }
+
+    /// <summary>ClassicUO HandleMessage walks the gumps from the last and calls AddText on the matching paperdoll, container, or trade.</summary>
+    void AddContainedText(Item it, int x, int y) {
+        if (_lines.Count == 0) return;
+        var line = _lines[_lines.Count - 1];
+        for (var node = UIManager.Gumps.Last; node != null; node = node.Previous) {
+            var g = node.Value;
+            if (g.IsDisposed) continue;
+            if (g is PaperdollGump doll && doll.LocalSerial == it.Container) {
+                doll.AddText(line.Text, line.Hue, x, y, true, line.Font);
+                return;
+            }
+            if (g is ContainerGump bag && bag.LocalSerial == it.Container) {
+                bag.AddText(line.Text, line.Hue, x, y, true, line.Font);
+                return;
+            }
+            if (g is TradingGump trade && (trade.ID1 == it.Container || trade.ID2 == it.Container)) {
+                trade.AddText(line.Text, line.Hue, x, y, true, line.Font);
+                return;
+            }
+        }
     }
 
     void Bind(object parent, string name, int x, int y, bool textGump) {

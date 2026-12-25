@@ -2,7 +2,7 @@ from __future__ import annotations
 import importlib
 import os
 from openx.core import _pathExtension
-from gamex import Archive, BinaryArchive
+from gamex import Archive, BinaryArchive, ITransformAsset
 Binary_Spr = importlib.import_module("gamex.families.ZeniMax_IDTech.formats.id+idtech.binary").Binary_Spr
 from gamex.families.Valve.formats.goldsrc.binary import Binary_Bsp30, Binary_Mdl10, Binary_Wad3, Binary_Wad3X
 from gamex.families.Valve.formats.source.binary import Binary_Mdl40
@@ -11,7 +11,7 @@ from gamex.families.Valve.formats.vpk.binary import Binary_Vpk
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # ValveArchive
-class ValveArchive(BinaryArchive):
+class ValveArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -43,5 +43,12 @@ class ValveArchive(BinaryArchive):
                     case _: return UncoreArchive.assetFactory(source, game, None)
             case 'Source2': return (0, Binary_Src.factory)
             case _: raise Exception(f'Unknown: {game.engine[0]}')
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion

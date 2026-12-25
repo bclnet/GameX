@@ -10,8 +10,9 @@ namespace GameX.EA.UO;
 /// Opened for container gump 0xFFFF. Book art, page corners, and circle buttons follow ClassicUO.
 /// A content row is a spell when Amount is the 1-based index, which is ClassicUO Item.Amount.
 /// 0xBF 0x1B bits are ORed onto the content mask. A non-zero packet graphic replaces the 0x0EFA fallback.
-/// Magery reagents are drawn from SpellsMagery. SpecialReagentsChars and the other spell tables stay out.
-/// Not stored: power words, mana, min skill, and World.OPL.
+/// Magery reagents are drawn from SpellsMagery. Necromancy reagents are drawn from SpellsNecromancy. Mastery reagents are drawn from SpellsMastery. SpecialReagentsChars and the other spell tables stay out.
+/// Mastery abilities come from UOLoginNet.ClilocsOf and SpellsMastery.GetActiveMasteryAbilities.
+/// Not stored: power words, mana, and min skill.
 /// Tithing is stored on UOPlayerStats.
 /// A spell icon hue is 38 while IsSpellActive is true, and 0 otherwise.
 /// Shift-click on a spell icon creates one UseSpellButtonGump for that spell id at the mouse.
@@ -35,6 +36,7 @@ public sealed class SpellbookGump : Gump {
     int _maxPage = 1;
     int _rev = -1;
     int _enqueuePage = -1;
+    int[] _clilocs = [];
     bool _ready, _minimized;
 
     public SpellbookGump(uint serial) : base(UIManager.GetGump<WorldGump>()?.World, serial, serial) {
@@ -99,11 +101,13 @@ public sealed class SpellbookGump : Gump {
             if (n > 0 && n <= info.Max) bits |= 1UL << (n - 1);
         }
         if (UOLoginNet.TrySpellbook(ServerSerial, out _, out var packetBits)) bits |= packetBits;
-        if (_ready && graphic == _graphic && kind == _kind && bits == _bits) return;
+        var clilocs = kind == BookKind.Mastery ? UOLoginNet.ClilocsOf(ServerSerial) : [];
+        if (_ready && graphic == _graphic && kind == _kind && bits == _bits && SameClilocs(clilocs, _clilocs)) return;
         _ready = true;
         _graphic = graphic;
         _kind = kind;
         _bits = bits;
+        _clilocs = clilocs;
         _bookGraphic = info.Book;
         _minGraphic = info.Min;
         _pic.Graphic = _minimized ? _minGraphic : _bookGraphic;
@@ -198,8 +202,25 @@ public sealed class SpellbookGump : Gump {
                     Text("Available: " + tithing, 62, 178, 6, page);
                 }
                 Text("Index", right ? 269 : 106, 10, 6, page);
-                // Mastery abilities are World.OPL plus SpellsMastery.GumpIconID. Neither is stored.
-                if (info.Kind == BookKind.Mastery && j >= 1) break;
+                // ClassicUO mastery right column: Abilities, then GumpPic icons from the active mastery cliloc.
+                if (info.Kind == BookKind.Mastery && j >= 1) {
+                    Text("Abilities", right ? 225 : 62, 30, 6, page);
+                    var activeAbilities = SpellsMastery.GetActiveMasteryAbilities(UOLoginNet.ClilocsOf(LocalSerial));
+                    if (activeAbilities != null) {
+                        for (var k = 0; k < activeAbilities.Length; k++) {
+                            var id = activeAbilities[k];
+                            var masterySpell = SpellsMastery.GetSpell(id);
+                            if (masterySpell.ID == 0) continue;
+                            var iconMY = 55 + 44 * k;
+                            var icon = new AbilityIcon(225, iconMY, (ushort)masterySpell.GumpIconID) {
+                                LocalSerial = (uint)(id - 1),
+                            };
+                            if (!icon.IsDisposed) Place(icon, page);
+                            Place(new Label(masterySpell.Name, false, 0x0288, 6) { X = 225 + 44 + 4, Y = iconMY + 2 }, page);
+                        }
+                    }
+                    break;
+                }
                 if (info.Kind == BookKind.Magery) {
                     var circle = (page - 1) * 2 + j;
                     if ((uint)circle < (uint)Circles.Length) Text(Circles[circle], right ? 225 : 62, 30, 6, page);
@@ -253,8 +274,12 @@ public sealed class SpellbookGump : Gump {
             var offset = TipOffset(info.Kind, i);
             if (offset > 0) pic.SetTooltip(UOGamePackets.ClilocText(offset + i), 250);
             if (!pic.IsDisposed) Place(pic, page1);
-            if (info.Kind == BookKind.Magery) {
-                var reagents = SpellsMagery.GetSpell(i + 1).CreateReagentListString("\n");
+            if (info.Kind == BookKind.Magery || info.Kind == BookKind.Necromancy || info.Kind == BookKind.Mastery) {
+                var reagents = info.Kind == BookKind.Mastery
+                    ? SpellsMastery.GetSpell(i + 1).CreateReagentListString("\n")
+                    : info.Kind == BookKind.Necromancy
+                    ? SpellsNecromancy.GetSpell(i + 1).CreateReagentListString("\n")
+                    : SpellsMagery.GetSpell(i + 1).CreateReagentListString("\n");
                 if (!string.IsNullOrEmpty(reagents)) {
                     if (info.Kind != BookKind.Mastery) {
                         var line = new GumpPicTiled(iconX, 88, 120, 5, 0x0835);
@@ -353,6 +378,14 @@ public sealed class SpellbookGump : Gump {
 
     static bool On(ulong bits, int index) => (uint)index < 64 && (bits & (1UL << index)) != 0;
 
+    static bool SameClilocs(int[] a, int[] b) {
+        if (ReferenceEquals(a, b)) return true;
+        if (a == null || b == null || a.Length != b.Length) return false;
+        for (var i = 0; i < a.Length; i++)
+            if (a[i] != b[i]) return false;
+        return true;
+    }
+
     // ClassicUO GetSpellToolTip. Mastery is the icon branch: i < 6 uses 1115689, otherwise 1155938 - 6. A kind with no offset is 0.
     static int TipOffset(BookKind kind, int index) => kind switch {
         BookKind.Magery => 1061290,
@@ -415,6 +448,18 @@ public sealed class SpellbookGump : Gump {
         public BookKind Kind;
         public ushort Book, Min, Icon;
         public int Max, OnPage, Pages;
+    }
+
+    sealed class AbilityIcon : GumpPic {
+        public AbilityIcon(int x, int y, ushort graphic) : base(x, y, graphic, 0) { }
+
+        public override bool OnMouseDoubleClick(int x, int y, int button) {
+            if (button != 1) return base.OnMouseDoubleClick(x, y, button);
+            // ClassicUO OnIconDoubleClick casts GetSpellDefinition(LocalSerial).ID.
+            var def = SpellsMastery.GetSpell((int)LocalSerial + 1);
+            if (def.ID != 0) UOLoginNet.CastSpell(def.ID);
+            return base.OnMouseDoubleClick(x, y, button);
+        }
     }
 
     sealed class SpellIcon : GumpPic {

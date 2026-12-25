@@ -794,6 +794,8 @@ public sealed class HouseCustomizationManager {
     }
 
     public void SetTargetMulti() {
+        // ClassicUO HouseCustomizationManager.SetTargetMulti clears the multi cursor first.
+        _world?.TargetManager.SetTargetingMulti(0, 0, 0, 0, 0, 0);
         Erasing = false;
         SeekTile = false;
         SelectedGraphic = 0;

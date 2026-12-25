@@ -28,6 +28,18 @@ public class ServerGump : Gump {
         _firstText?.SetKeyboardFocus();
     }
 
+    public void Rebuild(UOServerGump src) {
+        foreach (var c in Children) c.Dispose();
+        Children.Clear();
+        _replied = false;
+        _firstText = null;
+        CanMove = true;
+        CanCloseWithRightClick = true;
+        CanCloseWithEsc = true;
+        Build(src.Layout, src.Lines ?? Array.Empty<string>());
+        _firstText?.SetKeyboardFocus();
+    }
+
     public override void CloseWithRightClick() {
         if (!CanCloseWithRightClick || IsDisposed) return;
         if (ServerSerial != 0) OnButtonClick(0);
@@ -70,6 +82,7 @@ public class ServerGump : Gump {
             var parts = Tokens(command, new[] { ' ', ',' }, '@', '@');
             if (parts.Count == 0) continue;
             var name = parts[0];
+            if (name == "\0") break;
             if (Eq(name, "page")) {
                 if (TryInt(parts, 1, out var next)) page = next;
             }

@@ -16,7 +16,7 @@ namespace GameX.EA.UO;
 /// ClassicUO draws each row as ItemGump, whose constructor SetTooltip(serial). Hover paints hue 0x0035.
 /// Spellbook 0xFFFF and vendor 0x0030 are not opened here.
 /// </summary>
-public sealed class ContainerGump : Gump {
+public sealed class ContainerGump : TextContainerGump {
     const ushort CorpseGump = 0x0009;
     const ushort ChessGump = 0x091A;
     const ushort BackgammonGump = 0x092E;
@@ -158,7 +158,7 @@ public sealed class ContainerGump : Gump {
 
     /// <summary>
     /// ClassicUO ContainerGump.OnMouseUp held drop. UIManager calls this. IsFixedPosition is not stored, so UOLoginNet.Holding is the hold.
-    /// RelativeDragAndDropItems stays unread for the offset: ItemHold.MouseOffset is not stored. The rest of the place math still runs.
+    /// RelativeDragAndDropItems adds GameCursor.HoldOffset when that grab stored one.
     /// </summary>
     public bool DropHeld() {
         if (!UOLoginNet.Holding || IsDisposed) return false;
@@ -227,7 +227,10 @@ public sealed class ContainerGump : Gump {
                         textureW = (int)(textureW * scale);
                         textureH = (int)(textureH * scale);
                     }
-                    // RelativeDragAndDropItems would add ItemHold.MouseOffset here. That offset is not stored.
+                    if (UOSettings.GetBool("RelativeDragAndDropItems", false)) {
+                        x += GameCursor.HoldOffsetX;
+                        y += GameCursor.HoldOffsetY;
+                    }
                     x -= textureW >> 1;
                     y -= textureH >> 1;
                     if (x + textureW > bw) x = bw - textureW;
@@ -498,7 +501,29 @@ public sealed class ContainerGump : Gump {
                 if (rw > 1) sink.DrawRaw(BoundsKey, x + boundX + rw - 1, y + boundY, 1, rh, BoundsPx, 1, 1);
             }
         }
+        DrawTextLines(x, y);
         return true;
+    }
+
+    /// <summary>
+    /// ClassicUO ItemGump.AttemptPickUp. RelativeDragAndDropItems stores center minus the grab point on the art.
+    /// Chess and backgammon use the gump size. ScaleItemsInsideContainers scales that center.
+    /// </summary>
+    internal void NoteRelativeDrag(UseLabel src) {
+        GameCursor.SetHoldOffset(0, 0);
+        if (src == null || !UOSettings.GetBool("RelativeDragAndDropItems", false)) return;
+        if (!TryHeldArt(_gump == ChessGump || _gump == BackgammonGump, out var w, out var h)) return;
+        var centerX = w >> 1;
+        var centerY = h >> 1;
+        if (UOSettings.GetBool("ScaleItemsInsideContainers", false)) {
+            var scale = UIManager.ContainerScale;
+            centerX = (int)(centerX * scale);
+            centerY = (int)(centerY * scale);
+        }
+        var sx = 0;
+        var sy = 0;
+        for (Control p = src; p != null; p = p.Parent) { sx += p.X; sy += p.Y; }
+        GameCursor.SetHoldOffset(centerX - (Mouse.Position.X - sx), centerY - (Mouse.Position.Y - sy));
     }
 
     void PaintBoardHover() {

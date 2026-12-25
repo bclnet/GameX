@@ -3,7 +3,7 @@ from __future__ import annotations
 import importlib
 import os
 from openx.core import _pathExtension
-from gamex import Family, FamilyGame, Archive, BinaryArchive
+from gamex import Family, FamilyGame, Archive, BinaryArchive, ITransformAsset
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Uncore.formats.binary import Binary_Zip
 _idtech = importlib.import_module("gamex.families.ZeniMax_IDTech.formats.id+idtech.binary")
@@ -20,7 +20,7 @@ class QGame(FamilyGame):
         Q_Database.loaded(self)
 
 # IDArchive
-class IDArchive(BinaryArchive):
+class IDArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -50,9 +50,16 @@ class IDArchive(BinaryArchive):
 
     #endregion
 
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
 import os
 from openx.core import _pathExtension
-from gamex import Archive, BinaryArchive
+from gamex import Archive, BinaryArchive, ITransformAsset
 _danae = importlib.import_module("gamex.families.ZeniMax.formats.arkane+danae.binary")
 Binary_Ftl, Binary_Fts, Binary_Tea, Binary_Cin, Binary_Flt, Binary_Teo = (_danae.Binary_Ftl, _danae.Binary_Fts, _danae.Binary_Tea, _danae.Binary_Cin, _danae.Binary_Flt, _danae.Binary_Teo)
 Binary_Danae = _danae.Binary_Danae
@@ -66,7 +73,7 @@ from gamex.families.GameX_Valve import ValveArchive
 from gamex.families.GameX_Uncore import UncoreArchive
 
 # ArkaneArchive
-class ArkaneArchive(BinaryArchive):
+class ArkaneArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         match state.game.engine[0]:
@@ -107,10 +114,17 @@ class ArkaneArchive(BinaryArchive):
 
     #endregion
 
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
 import os
 from openx.core import _pathExtension, log
 from openx.gfx import ITexture
-from gamex import Family, FamilyGame, Archive, BinaryArchive, FileOption
+from gamex import Family, FamilyGame, Archive, BinaryArchive, FileOption, ITransformAsset
 from gamex.families.Uncore.formats.binary import Binary_Dds
 _creation = importlib.import_module("gamex.families.ZeniMax.formats.bethesda+creation.binary")
 Binary_Ba2, Binary_Bsa, Binary_Esm = (_creation.Binary_Ba2, _creation.Binary_Bsa, _creation.Binary_Esm)
@@ -129,7 +143,7 @@ class MorrowindGame(FamilyGame):
         super().__init__(family, id, elem, dgame)
 
 # BethesdaArchive
-class BethesdaArchive(BinaryArchive):
+class BethesdaArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -171,8 +185,15 @@ class BethesdaArchive(BinaryArchive):
 
     #endregion
 
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
 # MachineGamesArchive
-class MachineGamesArchive(BinaryArchive):
+class MachineGamesArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -189,5 +210,12 @@ class MachineGamesArchive(BinaryArchive):
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion

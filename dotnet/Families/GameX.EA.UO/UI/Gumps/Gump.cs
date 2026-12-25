@@ -40,6 +40,19 @@ public class Gump : Control {
 
     public override bool Draw(int x, int y) => IsVisible && base.Draw(x, y);
 
+    /// <summary>ClassicUO Gump.OnDragEnd. A quarter of the gump stays on screen. This client has no Camera, so the backbuffer is ClientBounds.</summary>
+    public virtual void OnDragEnd() {
+        var s = Mouse.Current;
+        var bw = s.BufW > 0 ? s.BufW : 640;
+        var bh = s.BufH > 0 ? s.BufH : 480;
+        var halfWidth = Width - (Width >> 2);
+        var halfHeight = Height - (Height >> 2);
+        if (X < -halfWidth) X = -halfWidth;
+        if (Y < -halfHeight) Y = -halfHeight;
+        if (X > bw - (Width - halfWidth)) X = bw - (Width - halfWidth);
+        if (Y > bh - (Height - halfHeight)) Y = bh - (Height - halfHeight);
+    }
+
     public override void Dispose() {
         if (IsDisposed) return;
         if ((World.Items.ContainsKey(LocalSerial) || UOLoginNet.HasItem(LocalSerial)) && UOLoginNet.IsOpened(LocalSerial))

@@ -7,6 +7,7 @@ namespace GameX.EA.UO;
 /// </summary>
 public class Label : Control {
     string _text;
+    byte _font;
 
     public Label(string text, bool isunicode, ushort hue, byte font = 0) {
         IsUnicode = isunicode;
@@ -16,9 +17,17 @@ public class Label : Control {
         Text = text;
     }
 
-    public bool IsUnicode { get; }
+    public bool IsUnicode { get; set; }
     public ushort Hue { get; set; }
-    public byte Font { get; }
+    public byte Font {
+        get => _font;
+        set {
+            if (_font == value) return;
+            _font = value;
+            Width = GumpArt.Sink?.MeasureText(_text, Font) ?? (_text ?? "").Length * 6;
+            Height = 16;
+        }
+    }
 
     public string Text {
         get => _text;

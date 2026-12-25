@@ -1132,7 +1132,7 @@ public static class UOGamePackets {
         return p;
     }
 
-    /// <summary>0xBF subcommand 0x0005. Thirteen bytes. The host window is not read; the size is fixed.</summary>
+    /// <summary>0xBF subcommand 0x0005. Thirteen bytes. Enter sends the saved GameWindowWidth and GameWindowHeight.</summary>
     public static byte[] WindowSize(uint width, uint height) {
         var p = new byte[13];
         p[0] = 0xBF;
@@ -1993,6 +1993,16 @@ public static class UOGamePackets {
         return text;
     }
 
+    /// <summary>ClassicUO ClilocLoader.GetString(id, fallback). A present cliloc wins. A missing id uses the fallback, or MegaCliloc missing text when the fallback is null.</summary>
+    public static string ClilocFallback(int id, string fallback) {
+        var text = LookupCliloc(id);
+        if (!string.IsNullOrEmpty(text)) return text;
+        return fallback ?? string.Format("MegaCliloc: missing {0} [~1_val~] [~2_val~]", id);
+    }
+
+    /// <summary>ClassicUO ClilocLoader.Translate. A missing cliloc is MegaCliloc missing text. Tab arguments replace ~ tokens the same way ClilocText does.</summary>
+    public static string ClilocTranslate(int id, string args = null) => ClilocText(id, args);
+
     /// <summary>0xB1. Switches are big-endian uints. Each entry is an id, a character count, and UTF-16BE. Text is capped at 239 characters.</summary>
     public static byte[] GumpResponse(uint local, uint server, int button, uint[] switches, (ushort id, string text)[] entries) {
         if (switches == null) switches = Array.Empty<uint>();
@@ -2478,10 +2488,16 @@ public static class UOGamePackets {
 
     /// <summary>0xD6. Name is the first cliloc line. Data is the rest, separated by newlines. NameCliloc is the first line's argument cliloc when that argument has one #, otherwise the first line cliloc.</summary>
     public static bool MegaCliloc(byte[] p, int o, int len, int playerStr, out uint serial, out string name, out string data, out int namecliloc) {
+        return MegaCliloc(p, o, len, playerStr, out serial, out name, out data, out namecliloc, out _);
+    }
+
+    /// <summary>0xD6. Clilocs is each stored line's cliloc id after the duplicate removal, ClassicUO ObjectPropertiesListManager.GetClilocs.</summary>
+    public static bool MegaCliloc(byte[] p, int o, int len, int playerStr, out uint serial, out string name, out string data, out int namecliloc, out int[] clilocs) {
         serial = 0;
         name = "";
         data = "";
         namecliloc = 0;
+        clilocs = Array.Empty<int>();
         if (len < 15 || o + 15 > p.Length || o + len > p.Length) return false;
         if (ReadU16(p, o + 3) > 1) return false;
         serial = ReadU32(p, o + 5);
@@ -2518,6 +2534,8 @@ public static class UOGamePackets {
             list.Add((cliloc, str, argcliloc));
         }
         if (list.Count == 0) return true;
+        clilocs = new int[list.Count];
+        for (var n = 0; n < list.Count; n++) clilocs[n] = list[n].cliloc;
         name = list[0].text;
         namecliloc = list[0].argcliloc > 0 ? list[0].argcliloc : list[0].cliloc;
         if (list.Count == 1) return true;
@@ -2544,7 +2562,7 @@ public static class UOGamePackets {
         const ushort start = 0x03E9;
         const ushort startNew = 0x466;
         var iconID = ic >= startNew ? (ushort)(ic - (startNew - 125)) : (ushort)(ic - start);
-        if (iconID >= BuffGraphics.Length) return false;
+        if (iconID >= BuffTable.Table.Length) return false;
         if (i + 2 > end) return false;
         var count = ReadU16(p, i);
         i += 2;
@@ -2552,7 +2570,7 @@ public static class UOGamePackets {
             remove = true;
             return true;
         }
-        var graphic = BuffGraphics[iconID];
+        var graphic = BuffTable.Table[iconID];
         for (var n = 0; n < count; n++) {
             if (!ReadBuff(p, ref i, end, type, graphic, out var row)) break;
             rows.Add(row);

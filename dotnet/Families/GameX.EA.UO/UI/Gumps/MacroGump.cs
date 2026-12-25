@@ -5,7 +5,7 @@ namespace GameX.EA.UO;
 /// <summary>
 /// ClassicUO MacroGump. The panel is 260 by 200, centered on the backbuffer, 150 pixels down.
 /// Alpha 0.8 has no partial pixel, so the fill is the same opaque dark pixel as the 0.7 bars.
-/// The action list is ClassicUO MacroControl, which is not this file, so it is not added.
+/// The action list is ClassicUO MacroControl at panel X+20, Y+20, with fast assign on.
 /// UIManager does not drag gumps. CanMove is set and the panel stays where Place put it.
 /// Profile path is not ported.
 /// </summary>
@@ -29,6 +29,7 @@ public sealed class MacroGump : Gump {
         _placed = false;
         Place();
         Add(new Label("Edit macro: " + (name ?? ""), true, 15, 1) { X = 20, Y = 2 });
+        Add(new MacroControl(this, name, true) { X = 20, Y = 20 });
         // Profile path is not ported.
     }
 

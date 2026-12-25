@@ -4,7 +4,7 @@
 //
 // `.start` is `Binary_Engine`. `.dds` is `Binary_Dds`. `.bik` and the other
 // video extensions are `Binary_Bik`. `.zip` and `.plist` are
-// not registered: C# does not list them here. `.ogg` is on the `.wav` / `.mp3`
+// not registered: C# does not list them here. `.lua` is `Binary_Txt`. `.ogg` is on the `.wav` / `.mp3`
 // arm (`Binary_Snd`). `add` maps an extra extension onto an existing type.
 // None adds nothing. The stored delegate is two arguments and passes None.
 //
@@ -54,6 +54,7 @@ impl UncoreArchive {
         }
         match ext.as_str() {
             ".txt" | ".ini" | ".cfg" | ".csv" | ".xml" => (Tag::Int(0), Some(Binary_Txt::factory)),
+            ".lua" => (Tag::Int(0), Some(Binary_Txt::factory)),
             ".wav" | ".mp3" | ".ogg" => (Tag::Int(0), Some(Binary_Snd::factory)),
             ".bmp" | ".jpg" | ".png" | ".gif" | ".tiff" => (Tag::Int(0), Some(Binary_Img::factory)), // Exif
             ".pcx" => (Tag::Int(0), Some(Binary_Pcx::factory)),
@@ -92,6 +93,7 @@ mod tests {
         assert_eq!(id("a.ogg", None), snd.map(|f| f as usize));
         assert_eq!(id("a.wav", None), snd.map(|f| f as usize));
         assert_eq!(id("a.mp3", None), snd.map(|f| f as usize));
+        assert_eq!(id("a.lua", None), txt.map(|f| f as usize));
         let mut add = HashMap::new();
         add.insert(".dat".into(), ".txt".into());
         assert_eq!(id("a.dat", Some(&add)), txt.map(|f| f as usize));

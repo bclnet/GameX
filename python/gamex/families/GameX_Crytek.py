@@ -1,14 +1,14 @@
 from __future__ import annotations
 import os
 from openx.core import _pathExtension
-from gamex import ArcBinary, Archive, BinaryArchive, FileOption
+from gamex import ArcBinary, Archive, BinaryArchive, FileOption, ITransformAsset
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Crytek.formats.binary import Binary_ArcheAge
 from gamex.families.Crytek.formats.cryengine.binary import Binary_Cry3, Binary_CryXml, Binary_CryFile
 from gamex.families.Crytek.formats.dunia.binary import Binary_Dunia, Binary_Fcb, Binary_Xbt, Binary_Xbg, Binary_Map
 
 # CrytekArchive
-class CrytekArchive(BinaryArchive):
+class CrytekArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -38,5 +38,12 @@ class CrytekArchive(BinaryArchive):
                     case '.mtl' | '.dlg' | '.node': return (FileOption.StreamObject, Binary_CryXml.factory)
                     case '.cgf' | '.cga' | '.chr' | '.skin' | '.anim': return (FileOption.StreamObject, Binary_CryFile.factory)
                     case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion

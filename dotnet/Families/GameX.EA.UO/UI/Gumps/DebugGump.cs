@@ -10,7 +10,7 @@ namespace GameX.EA.UO;
 /// ClassicUO DebugGump. The short page is FPS. The other page adds zoom, object count, client version,
 /// the player, the mouse, and the control under the pointer. FPS stays 0: this client has no refresh counter.
 /// Zoom stays 1.00: SceneBase has no camera. Total Objs is the actor list, not a render pass.
-/// The tile under the cursor is not stored. Double-click swaps pages. The minimized flag is the long page,
+/// InGamePos is the WorldGump.TryPick hit at Mouse.Position, or 0xFFFF, 0xFFFF, 0 on a miss. Double-click swaps pages. The minimized flag is the long page,
 /// which is how ClassicUO named it. No profile file.
 /// </summary>
 public sealed class DebugGump : Gump {
@@ -87,12 +87,15 @@ public sealed class DebugGump : Gump {
                 ? "0xFFFF, 0xFFFF, 0"
                 : $"{UOLoginNet.PlayerX}, {UOLoginNet.PlayerY}, {UOLoginNet.PlayerZ}";
             var version = UltimaOnline.Current == null ? "" : UltimaOnline.Current.VersionText ?? "";
+            var inGame = WorldGump.TryPick(Mouse.Position.X, Mouse.Position.Y, out var pick)
+                ? $"{pick.X}, {pick.Y}, {pick.Z}"
+                : "0xFFFF, 0xFFFF, 0";
             _cache =
                 $"- FPS: 0 (Min=0, Max=0), Zoom: 1.00, Total Objs: {_mobiles.Count + _items.Count}\r\n" +
                 $"- Client version: {version}\r\n" +
                 $"- CharPos: {pos}\r\n" +
                 $"- Mouse: {Mouse.Position.X}, {Mouse.Position.Y}\r\n" +
-                "- InGamePos: 0xFFFF, 0xFFFF, 0\r\n" +
+                $"- InGamePos: {inGame}\r\n" +
                 $"- Selected: {Selected()}\r\n";
         }
         else _cache = "FPS: 0";

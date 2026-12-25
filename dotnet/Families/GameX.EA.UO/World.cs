@@ -197,6 +197,8 @@ public sealed class World {
     /// <summary>Rebuilds the actor snapshot, drops a death body whose group has no frames, drops rows past the view range, updates ally and party rows on the world map, then ticks effects, world text, static animation, and stale world-map rows.</summary>
     public void Update() {
         RefreshActors();
+        // ClassicUO Mobile.ProcessAnimation calls ProcessFootstepsSound for every mobile. The player step sound stays on WalkerManager.Walk.
+        WalkerManager.Live?.StepSounds();
         // ClassicUO 0xF6 and a finished boat step call House.Generate after the foundation tile moves.
         HouseManager.ReloadMoved();
         CloseBank();
@@ -226,9 +228,11 @@ public sealed class World {
             _far.Clear();
             foreach (var kv in Items) {
                 if (kv.Value is not Item it || !it.OnGround) continue;
-                // ClassicUO LoadMulti adds the house. Piece placement stays on multi.mul.
+                // ClassicUO LoadMulti adds the house and places the visible multi.mul blocks.
                 if (UOLoginNet.IsMulti(it.Serial) && !HouseManager.TryGetHouse(it.Serial, out _))
                     HouseManager.Add(it.Serial);
+                else if (UOLoginNet.IsMulti(it.Serial))
+                    HouseManager.LoadMulti(it.Serial);
                 if (Math.Max(Math.Abs(it.X - px), Math.Abs(it.Y - py)) <= range) continue;
                 if (UOLoginNet.IsMulti(it.Serial)) {
                     if (HouseManager.TryToRemove(it.Serial, range))

@@ -106,6 +106,17 @@ public class CharacterSelectionGump : Gump {
 
     public void LoginSelected() => LoginCharacter(_selected);
 
+    /// <summary>ClassicUO LoadingGump.OnKeyDown Enter calls OnButtonClick(OK). The delete prompt is that gump on page 2.</summary>
+    public bool EnterDelete() {
+        if (ActivePage != 2) return false;
+        for (var i = 0; i < Children.Count; i++) {
+            if (Children[i] is not LoadingGump loading || loading.IsDisposed) continue;
+            loading.OnButtonClick(2);
+            return true;
+        }
+        return false;
+    }
+
     bool CanCreateChar() {
         var characters = _scene.Characters;
         if (characters == null) return false;

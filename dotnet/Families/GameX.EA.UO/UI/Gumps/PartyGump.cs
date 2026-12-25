@@ -41,6 +41,8 @@ public sealed class PartyGump : Gump {
             var g = UIManager.GetGump<PartyGump>();
             if (g != null && !g.IsDisposed) g.ShowMessage(serial, text);
             else PartyNote.Show(world, serial, text);
+            // ClassicUO PartyManager cases 3 and 4 journal the line when that serial is a member.
+            NotePartyLine(world, serial, text);
         }
         if (!UOParty.TakeInvite(out var inviter)) return;
         if (!UOSettings.GetBool("PartyInviteGump", false)) return;
@@ -140,6 +142,22 @@ public sealed class PartyGump : Gump {
         if (rev == _rev) return;
         _rev = rev;
         Build();
+    }
+
+    static void NotePartyLine(World world, uint serial, string text) {
+        if (world == null || string.IsNullOrEmpty(text)) return;
+        var members = new List<(uint serial, string name)>();
+        UOParty.CopyMembers(members);
+        for (var i = 0; i < members.Count; i++) {
+            if (members[i].serial != serial) continue;
+            var name = members[i].name;
+            if (string.IsNullOrEmpty(name)) name = UOLoginNet.NameOf(serial);
+            var hue = (ushort)UOSettings.GetInt("PartyMessageHue", 0x0044);
+            world.MessageManager.HandleMessage(null, text, name, hue, MessageType.Party, 3, 3);
+            // ClassicUO HandleMessage binds the line on the member. WorldGump draws that overhead from the speech overlay when OverheadPartyMessages is on.
+            UIManager.GetGump<WorldGump>()?.ShowPartyOver(serial, text, hue);
+            return;
+        }
     }
 
     void ShowMessage(uint serial, string text) {

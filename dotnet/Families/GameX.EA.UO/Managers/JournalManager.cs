@@ -52,7 +52,7 @@ public sealed class JournalManager {
     }
 
     private void CreateWriter() {
-        if (_fileWriter != null || !UOSettings.GetBool("SaveJournalToFile", false)) return;
+        if (_fileWriter != null || !UOSettings.GetBool("SaveJournalToFile", true)) return;
         try {
             var path = Path.Combine(AppContext.BaseDirectory, "Data", "Client", "JournalLogs");
             Directory.CreateDirectory(path);

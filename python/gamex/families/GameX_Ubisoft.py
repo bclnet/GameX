@@ -1,13 +1,13 @@
 from __future__ import annotations
 import os
 from openx.core import _pathExtension
-from gamex import ArcBinary, Archive, BinaryArchive
+from gamex import ArcBinary, Archive, BinaryArchive, ITransformAsset
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Ubisoft.formats.binary import Binary_Ubi
 from gamex.families.Uncore.formats.binary import Binary_Dds, Binary_Zip
 
 # UbisoftArchive
-class UbisoftArchive(BinaryArchive):
+class UbisoftArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, state.path))
         self.assetFactoryFunc = self.assetFactory
@@ -27,8 +27,15 @@ class UbisoftArchive(BinaryArchive):
 
     #endregion
 
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
 # RedStormArchive
-class RedStormArchive(BinaryArchive):
+class RedStormArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -45,11 +52,18 @@ class RedStormArchive(BinaryArchive):
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion
 
 # MassiveArchive
-class MassiveArchive(BinaryArchive):
+class MassiveArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -66,11 +80,18 @@ class MassiveArchive(BinaryArchive):
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion
 
 # BlueByteArchive
-class BlueByteArchive(BinaryArchive):
+class BlueByteArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -90,8 +111,15 @@ class BlueByteArchive(BinaryArchive):
 
     #endregion
 
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
 # ReflectionsArchive
-class ReflectionsArchive(BinaryArchive):
+class ReflectionsArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -108,5 +136,12 @@ class ReflectionsArchive(BinaryArchive):
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion

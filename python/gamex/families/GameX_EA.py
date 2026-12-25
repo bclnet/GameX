@@ -90,7 +90,7 @@ from gamex.families.EA.clients.UO.data import ClientFlags
 from gamex.families.EA.clients.UO.client import UOGameClient
 
 # EAArchive
-class EAArchive(BinaryArchive):
+class EAArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -108,8 +108,15 @@ class EAArchive(BinaryArchive):
 
     #endregion
 
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
 # BiowareArchive
-class BiowareArchive(BinaryArchive):
+class BiowareArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -133,6 +140,13 @@ class BiowareArchive(BinaryArchive):
             case '.dlg' | '.qdb' | '.qst': return (0, Binary_Gff.factory)
             case '.wed': return (0, Binary_Wed.factory)
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion
 
@@ -208,7 +222,7 @@ class BullfrogArchive(BinaryArchive, ITransformAsset):
     #endregion
 
 # DICEArchive
-class DICEArchive(BinaryArchive):
+class DICEArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -229,8 +243,15 @@ class DICEArchive(BinaryArchive):
 
     #endregion
 
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
 # MythicArchive
-class MythicArchive(BinaryArchive):
+class MythicArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         match state.game.id:
@@ -258,6 +279,13 @@ class MythicArchive(BinaryArchive):
             case '.crf': return (FileOption.StreamObject, Binary_Crf.factory)
             case '.nif': return (FileOption.StreamObject, Binary_Nif.factory)
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion
 
@@ -302,7 +330,7 @@ class UOGame(FamilyGame):
         log.trace(f'Protocol: {self.protocol}')
 
 # OriginArchive
-class OriginArchive(BinaryArchive):
+class OriginArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game))
         self.assetFactoryFunc = self.assetFactory
@@ -327,8 +355,15 @@ class OriginArchive(BinaryArchive):
 
     #endregion
 
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
 # FullCircleArchive
-class FullCircleArchive(BinaryArchive):
+class FullCircleArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -345,11 +380,18 @@ class FullCircleArchive(BinaryArchive):
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion
 
 # MotiveArchive
-class MotiveArchive(BinaryArchive):
+class MotiveArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -366,11 +408,18 @@ class MotiveArchive(BinaryArchive):
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion
 
 # PopCapArchive
-class PopCapArchive(BinaryArchive):
+class PopCapArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -390,8 +439,15 @@ class PopCapArchive(BinaryArchive):
 
     #endregion
 
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
 # CriterionArchive
-class CriterionArchive(BinaryArchive):
+class CriterionArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -438,5 +494,12 @@ class CriterionArchive(BinaryArchive):
             case '.zon': return (0, Binary_Zone.factory)
             case '.adf': return (0, Binary_Adf.factory)
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion

@@ -105,6 +105,15 @@ public sealed class MobileHealthGump : AnchorableGump {
         base.OnMouseDown(x, y, button);
     }
 
+    /// <summary>ClassicUO HealthBarGump.OnDragEnd. A drag while targeting resets the double-click timer.</summary>
+    public override void OnDragEnd() {
+        if (World.TargetManager.IsTargeting) {
+            Mouse.LastLeftButtonClickTime = 0;
+            Mouse.CancelDoubleClick = true;
+        }
+        base.OnDragEnd();
+    }
+
     public override bool OnMouseDoubleClick(int x, int y, int button) {
         if (button != 1) return false;
         if (_canChangeName) {
@@ -122,7 +131,7 @@ public sealed class MobileHealthGump : AnchorableGump {
             return true;
         }
         // ClassicUO HealthBarGump.OnMouseDoubleClick returns when World.Get is null. The socket map is that presence test.
-        if (!UOLoginNet.HasMobile(LocalSerial)) return true;
+        if (!UOLoginNet.HasMobile(LocalSerial) && !UOLoginNet.DamageableBar(LocalSerial)) return true;
         if (UOLoginNet.InWarMode) {
             // ClassicUO GameActions.Attack. The question returns before LastAttack is stored.
             if (UOSettings.GetBool("EnabledCriminalActionQuery", true)
@@ -232,7 +241,7 @@ public sealed class MobileHealthGump : AnchorableGump {
 
     void Refresh() {
         var wasOut = _outOfRange;
-        var present = TryMobile(out _);
+        var present = TryMobile(out _) || UOLoginNet.DamageableBar(LocalSerial);
         var close = UOSettings.GetInt("CloseHealthBarType", 0);
         if (!present) {
             if (LocalSerial != UOLoginNet.PlayerSerial && !World.Party.Contains(LocalSerial) && (close == 1 || (close == 2 && World.CorpseManager.Exists(0, LocalSerial | 0x80000000)))) {

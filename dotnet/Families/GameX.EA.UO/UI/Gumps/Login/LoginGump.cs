@@ -155,7 +155,7 @@ public class LoginGump : Gump {
         var uo = UltimaOnline.Current;
         if (uo == null || string.IsNullOrEmpty(uo.Host) || uo.Port <= 0) return;
         _scene.CurrentLoginStep = LoginSteps.Connecting;
-        UOLoginNet.Begin(uo.Host, uo.Port, _account.Text, _password?.Text, uo.Version, uo.VersionText, uo.Plain, UOSettings.Get("Language", "ENU"));
+        UOLoginNet.Begin(uo.Host, uo.Port, _account.Text, _password?.Text, uo.Version, uo.VersionText, uo.Plain, UOSettings.Get("Language", "ENU"), UOSettings.GetInt("GameWindowWidth", 600), UOSettings.GetInt("GameWindowHeight", 480));
     }
 
     static void FocusHue(TextBox box) {

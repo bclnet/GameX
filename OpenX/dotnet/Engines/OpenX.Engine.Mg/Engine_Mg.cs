@@ -68,6 +68,7 @@ public unsafe class MgClientHost : Game, IClientHost, ISceneHost {
     public IPluginHost PluginHost { get; private set; }
     public GraphicsDeviceManager GraphicManager { get; }
     public readonly uint[] FrameDelay = new uint[2];
+    public bool ReduceFPSWhenInactive = true;
 
     public void SetClient(ClientBase client) => Client = client;
 
@@ -164,6 +165,8 @@ public unsafe class MgClientHost : Game, IClientHost, ISceneHost {
         //}
     }
 
+    public void SetMouseVisible(bool visible) => IsMouseVisible = visible;
+
     public void MaximizeWindow() {
         SDL_MaximizeWindow((SDL_Window*)Window.Handle);
         GraphicManager.PreferredBackBufferWidth = Window.ClientBounds.Width;
@@ -207,7 +210,7 @@ public unsafe class MgClientHost : Game, IClientHost, ISceneHost {
         _currentFpsTime += gameTime.ElapsedGameTime.TotalMilliseconds;
         if (_currentFpsTime >= 1000) { CurrentRefreshRate = _totalFrames; _totalFrames = 0; _currentFpsTime = 0; }
         // supress draw
-        var x = _intervalFixedUpdate[!IsActive ? 1 : 0]; // !IsActive && ProfileManager.CurrentProfile != null && ProfileManager.CurrentProfile.ReduceFPSWhenInactive ? 1 : 0];
+        var x = _intervalFixedUpdate[!IsActive && ReduceFPSWhenInactive ? 1 : 0];
         _suppressedDraw = false;
         if (_totalElapsed > x) _totalElapsed %= x;
         else {

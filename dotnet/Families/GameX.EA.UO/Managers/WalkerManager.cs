@@ -119,6 +119,11 @@ public sealed class FastWalkStack {
 }
 
 public sealed class WalkerManager {
+    /// <summary>The walker LoginScene constructs. Pathfinder reads this because World does not hold one.</summary>
+    public static WalkerManager Live { get; private set; }
+
+    public WalkerManager() => Live = this;
+
     const int MaxStepCount = 5;
     const int TurnDelayNormal = 80;
     const int TurnDelayFast = 45;
@@ -145,6 +150,9 @@ public sealed class WalkerManager {
     public bool FastRotation;
     uint _lastStepSound;
     int _stepSoundOffset;
+    readonly Dictionary<uint, uint> _otherStepSound = new();
+    readonly Dictionary<uint, int> _otherStepOffset = new();
+    readonly List<uint> _otherGone = new();
     public CharacterSpeedType SpeedMode;
     public ushort Stamina;
     bool _serverDirectionInitialized;
@@ -192,7 +200,8 @@ public sealed class WalkerManager {
         delay = delay * 13 / 10;
         sound += inc;
         _stepSoundOffset = (inc + 1) % 2;
-        GameController.PlaySound(sound);
+        ref Step step = ref Steps.Back();
+        GameController.PlaySoundWithDistance(World, sound, step.X, step.Y);
         _lastStepSound = Time.Ticks + (uint)delay;
     }
 
@@ -207,7 +216,53 @@ public sealed class WalkerManager {
         || body == 0x03DB
         || body == 0x03DF
         || body == 0x03E2
-        || body == 0x02E8;
+        || body == 0x02E8
+        || body == 0x02E9
+        || body == 0x04E5;
+
+    /// <summary>
+    /// ClassicUO Mobile.ProcessFootstepsSound for every mobile but the player. The player stays on Footstep.
+    /// RefreshActors replaces Mobile, so the clocks are keyed by serial. MobileMoving is the step in flight, and the tile is the one SetMobile already stored.
+    /// </summary>
+    public void StepSounds() {
+        if (World == null || !UOSettings.GetBool("EnableFootstepsSound", true)) return;
+        var ver = UltimaOnline.Current?.Version ?? default;
+        var player = UOLoginNet.PlayerSerial;
+        foreach (var kv in World.Mobiles) {
+            if (kv.Value is not Mobile m || m.Serial == player) continue;
+            if (!IsHuman(m.Body) || (m.Flags & 0x80) != 0) continue;
+            if (m.Body == 0x0192 || m.Body == 0x0193 || (m.Body >= 0x025F && m.Body <= 0x0260) || m.Body == 0x02B6 || m.Body == 0x02B7 || UOLoginNet.IsDead(m.Serial)) continue;
+            if (ver >= ClientVersion.CV_7000 && (m.Flags & 0x04) != 0) continue;
+            if (!UOLoginNet.MobileMoving(m.Serial, out var run)) continue;
+            _otherStepSound.TryGetValue(m.Serial, out var last);
+            if (last >= Time.Ticks) continue;
+            _otherStepOffset.TryGetValue(m.Serial, out var inc);
+            var sound = 0x012B;
+            var delay = 400;
+            if (WorldGump.Mounted(m.Serial)) {
+                if (run) {
+                    sound = 0x0129;
+                    delay = 150;
+                }
+                else {
+                    inc = 0;
+                    delay = 350;
+                }
+            }
+            delay = delay * 13 / 10;
+            sound += inc;
+            _otherStepOffset[m.Serial] = (inc + 1) % 2;
+            GameController.PlaySoundWithDistance(World, sound, m.X, m.Y);
+            _otherStepSound[m.Serial] = Time.Ticks + (uint)delay;
+        }
+        _otherGone.Clear();
+        foreach (var serial in _otherStepSound.Keys)
+            if (!World.Mobiles.ContainsKey(serial)) _otherGone.Add(serial);
+        for (var i = 0; i < _otherGone.Count; i++) {
+            _otherStepSound.Remove(_otherGone[i]);
+            _otherStepOffset.Remove(_otherGone[i]);
+        }
+    }
 
     public void DenyWalk(byte sequence, int x, int y, sbyte z) {
         Steps.Clear();
@@ -453,7 +508,7 @@ public sealed class WalkerManager {
     }
 
     /// <summary>ClassicUO CalculateNewZ. The stand check. A pass writes resultZ.</summary>
-    bool CalculateNewZ(int x, int y, ref sbyte z, int direction) {
+    public bool CalculateNewZ(int x, int y, ref sbyte z, int direction) {
         var assets = UltimaOnline.Current?.Assets;
         if (assets == null) return false;
         var stepState = StepState();
@@ -576,6 +631,7 @@ public sealed class WalkerManager {
         if (!TryLandCell(assets, x, y, out ushort tile, out sbyte landZ))
             return false;
         DoorTiles();
+        var original = tile;
         tile = SeasonManager.GetLandSeasonGraphic(SeasonManager.Season, tile);
         var land = LandRow(tile);
         if (!(World != null && World.CustomHouseManager != null && landZ < UOLoginNet.PlayerZ) && (tile < 0x01AE && tile != 2 || tile > 0x01B5 && tile != 0x01DB)) {
@@ -590,7 +646,7 @@ public sealed class WalkerManager {
                 if (stepState == PssFlying && (land.Flags & TileFlag.NoDiagonal) != 0)
                     flags |= PofNoDiagonal;
             }
-            LandMinAvg(assets, x, y, landZ, land, out int landMinZ, out int landAverageZ, out bool stretched);
+            LandMinAvg(assets, x, y, landZ, original, land, out int landMinZ, out int landAverageZ, out bool stretched);
             _standList.Add(new WalkObj(flags, landMinZ, landAverageZ, landAverageZ - landMinZ, true, stretched, x, y));
         }
         var body = UOLoginNet.PlayerBody;
@@ -702,7 +758,7 @@ public sealed class WalkerManager {
     static bool LandUneven(sbyte tile, sbyte top, sbyte right, sbyte bottom, sbyte left) =>
         !(tile == top && tile == right && tile == bottom && tile == left);
 
-    /// <summary>ClassicUO Land.ApplyStretch. IsStretched is true when any of the four neighbor quads is uneven. Texmap length is not loaded.</summary>
+    /// <summary>ClassicUO Land.ApplyStretch. IsStretched is true when any of the four neighbor quads is uneven.</summary>
     static bool LandStretched(Assets assets, int x, int y, sbyte z) {
         sbyte zRight = LandZAt(assets, x + 1, y);
         sbyte zLeft = LandZAt(assets, x, y + 1);
@@ -721,8 +777,9 @@ public sealed class WalkerManager {
             || LandUneven(zLeft, z, zBottom, t13, t02);
     }
 
-    static void LandMinAvg(Assets assets, int x, int y, sbyte z, Binary_TileData.LandData land, out int minZ, out int averageZ, out bool stretched) {
-        if (land.TextureID == 0 && land.IsWet) {
+    static void LandMinAvg(Assets assets, int x, int y, sbyte z, ushort original, Binary_TileData.LandData land, out int minZ, out int averageZ, out bool stretched) {
+        // ClassicUO Land.Create wet flag is the original graphic. ApplyStretch then reads the season TexID.
+        if (WorldGump.LandCreatedWet(original) || !WorldGump.LandTexmapValid(land.TextureID)) {
             stretched = false;
             minZ = z;
             averageZ = z;
@@ -739,9 +796,10 @@ public sealed class WalkerManager {
 
     static int LandWalkZ(Assets assets, int x, int y, int direction) {
         if (!TryLandCell(assets, x, y, out ushort tile, out sbyte z)) return 0;
+        var original = tile;
         tile = SeasonManager.GetLandSeasonGraphic(SeasonManager.Season, tile);
         var land = LandRow(tile);
-        LandMinAvg(assets, x, y, z, land, out _, out _, out bool stretched);
+        LandMinAvg(assets, x, y, z, original, land, out _, out _, out bool stretched);
         if (!stretched) return z;
         int DirZ(int d) => d switch {
             1 => LandZAt(assets, x + 1, y),

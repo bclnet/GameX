@@ -222,6 +222,9 @@ public static class UIManager {
             }
             UOLoginNet.Lift(src.Serial);
             if (UOLoginNet.Holding) {
+                // ClassicUO ItemGump.AttemptPickUp stores the relative grab only for a container item.
+                if (src.RootParent is ContainerGump bag) bag.NoteRelativeDrag(src);
+                else GameCursor.SetHoldOffset(0, 0);
                 if (DropHeldOn(hit)) return true;
                 return false;
             }
@@ -494,13 +497,15 @@ public static class UIManager {
 
     static void EndDragControl() {
         if (_isDraggingControl) DoDragControl();
-        // ClassicUO TopBarGump.OnDragEnd writes TopbarGumpPosition.
-        if (DraggingControl is TopBarGump bar) bar.SavePosition();
-        // ClassicUO ContainerGump.OnDragEnd writes the gump center when the override is on and the setting is 2 or 3.
+        // ClassicUO ContainerGump.OnDragEnd writes the gump center, then calls base.OnDragEnd.
         if (DraggingControl is ContainerGump bag
             && UOSettings.GetBool("OverrideContainerLocation", false)
             && UOSettings.GetInt("OverrideContainerLocationSetting", 0) >= 2)
             UOSettings.Set("OverrideContainerLocationPosition", $"{bag.X + (bag.Width >> 1)},{bag.Y + (bag.Height >> 1)}");
+        // ClassicUO UIManager.EndDragControl calls InvokeDragEnd, which runs Gump.OnDragEnd.
+        if (DraggingControl is Gump gump) gump.OnDragEnd();
+        // ClassicUO TopBarGump.OnDragEnd writes TopbarGumpPosition after base.OnDragEnd.
+        if (DraggingControl is TopBarGump bar) bar.SavePosition();
         DraggingControl = null;
         _isDraggingControl = false;
     }

@@ -102,6 +102,7 @@ public static class UOLoginNet {
     static int? _select;
     static bool _have;
     static string[] _takeServers, _takeCharacters;
+    static uint[] _serverAddresses = [];
     static string _takeMessage;
     static UOLoginPhase _takePhase;
     static int? _playIndex;
@@ -171,6 +172,7 @@ public static class UOLoginNet {
     static readonly Dictionary<uint, (string name, string data)> _props = new();
     static readonly Dictionary<uint, uint> _oplRev = new();
     static readonly Dictionary<uint, int> _oplNameCliloc = new();
+    static readonly Dictionary<uint, int[]> _oplClilocs = new();
     static readonly List<uint> _cliloc = new();
     static readonly Dictionary<uint, (byte status, uint attacker)> _mobileStatus = new();
     static readonly List<UOPathPoint> _path = new();
@@ -178,6 +180,7 @@ public static class UOLoginNet {
     static readonly Dictionary<uint, (ushort x, ushort y)> _arrows = new();
     static readonly Queue<(bool display, uint serial, ushort x, ushort y)> _questArrows = new();
     static readonly HashSet<uint> _multis = new();
+    static readonly HashSet<uint> _damageable = new();
     static readonly HashSet<uint> _opened = new();
     static bool _closeBank;
     static readonly Queue<(uint serial, bool mini)> _removedHouses = new();
@@ -223,9 +226,13 @@ public static class UOLoginNet {
     static bool _entered;
     static string _versionText = "";
     static string _language = "ENU";
+    static int _windowWidth = 600, _windowHeight = 480;
     static ClientVersion _clientVersion;
-    static byte _overall, _personal, _season, _music, _viewRange;
+    static byte _overall, _personal, _season, _music;
+    // ClassicUO World.ClientViewRange starts at Constants.MAX_VIEW_RANGE.
+    static byte _viewRange = 24;
     static uint _features;
+    static int _loginDelayMin, _loginDelayMax;
     static uint _clientFlags;
     static bool _clientFlagsSet;
     static UOCityState[] _cities;
@@ -264,6 +271,21 @@ public static class UOLoginNet {
     /// <summary>Connect or protocol failure.</summary>
     public static string LastError { get; private set; }
 
+    static bool _failDisconnect;
+
+    /// <summary>ClassicUO OnNetClientDisconnected runs for a socket close. A login reject is a different Fail.</summary>
+    public static bool LastFailDisconnect { get { lock (Gate) return _failDisconnect; } }
+
+    /// <summary>ClassicUO LoginScene.Update retries only while the socket is closed.</summary>
+    public static bool IsConnected {
+        get {
+            lock (Gate) {
+                try { return _client != null && _client.Connected; }
+                catch { return false; }
+            }
+        }
+    }
+
     /// <summary>True after the seed and the 0x80 have been written.</summary>
     public static bool Started => _started;
     static volatile bool _started;
@@ -273,7 +295,7 @@ public static class UOLoginNet {
     /// plain is Options encryption 0: the 0x80 stays clear and the game stream stays Huffman only.
     /// A null or empty host returns without throwing.
     /// </summary>
-    public static void Begin(string host, int port, string account, string password, ClientVersion version, string versionText = null, bool plain = true, string language = null) {
+    public static void Begin(string host, int port, string account, string password, ClientVersion version, string versionText = null, bool plain = true, string language = null, int windowWidth = 600, int windowHeight = 480) {
         if (string.IsNullOrEmpty(host)) return;
         if (version == 0) {
             _started = false;
@@ -298,6 +320,7 @@ public static class UOLoginNet {
             _mobiles.Clear();
             _items.Clear();
             _multis.Clear();
+            _damageable.Clear();
             _removedHouses.Clear();
             _mapNames.Clear();
             _houseGenerate.Clear();
@@ -364,6 +387,7 @@ public static class UOLoginNet {
             _props.Clear();
             _oplRev.Clear();
             _oplNameCliloc.Clear();
+            _oplClilocs.Clear();
             _cliloc.Clear();
             _mobileStatus.Clear();
             _path.Clear();
@@ -390,8 +414,12 @@ public static class UOLoginNet {
             _entered = false;
             _versionText = string.IsNullOrWhiteSpace(versionText) ? "" : versionText.Trim();
             _language = string.IsNullOrWhiteSpace(language) ? "ENU" : language;
+            // ClassicUO GameScene.Load copies GameWindowSize onto Camera.Bounds with Math.Max(0, ...).
+            _windowWidth = Math.Max(0, windowWidth);
+            _windowHeight = Math.Max(0, windowHeight);
             _clientVersion = version;
-            _overall = _personal = _season = _music = _viewRange = 0;
+            // ClassicUO World.Clear resets light and season. It does not reset ClientViewRange.
+            _overall = _personal = _season = _music = 0;
             _features = 0;
             _clientFlags = 0;
             _clientFlagsSet = false;
@@ -589,6 +617,13 @@ public static class UOLoginNet {
     public static byte Season { get { lock (Gate) return _season; } }
     public static byte SeasonMusic { get { lock (Gate) return _music; } }
     public static byte ViewRange { get { lock (Gate) return _viewRange; } }
+
+    /// <summary>ClassicUO MacroManager writes World.ClientViewRange. The enter burst sends that value. A macro does not send 0xC8.</summary>
+    public static void SetClientViewRange(byte range) {
+        if (range < 5) range = 5;
+        else if (range > 24) range = 24;
+        lock (Gate) _viewRange = range;
+    }
     public static uint Features { get { lock (Gate) return _features; } }
 
     /// <summary>ClassicUO ClientFeatures.Flags from the 0xA9 character list. Features stays the 0xB9 locked flags.</summary>
@@ -1012,6 +1047,14 @@ public static class UOLoginNet {
         return 0;
     }
 
+    /// <summary>ClassicUO ObjectPropertiesListManager.GetClilocs. Empty when the serial has no stored 0xD6 list.</summary>
+    public static int[] ClilocsOf(uint serial) {
+        lock (Gate) {
+            if (_oplClilocs.TryGetValue(serial, out var clilocs) && clilocs != null) return clilocs;
+        }
+        return Array.Empty<int>();
+    }
+
     /// <summary>0xD6. Name is the first cliloc line. Data is the rest, one line each.</summary>
     public static bool TryProperties(uint serial, out string name, out string data) {
         lock (Gate) {
@@ -1055,6 +1098,20 @@ public static class UOLoginNet {
     /// <summary>True when the serial is in the multi set from kind 2. 0x1A passes kind 2 when graphic >= 0x4000.</summary>
     public static bool IsMulti(uint serial) {
         lock (Gate) return _multis.Contains(serial);
+    }
+
+    /// <summary>ClassicUO Item.IsDamageable. Type 3 sets it. Type 2 leaves it. Any other type clears it.</summary>
+    public static bool IsDamageable(uint serial) {
+        lock (Gate) return _damageable.Contains(serial);
+    }
+
+    /// <summary>ClassicUO HealthBarGump treats a damageable item as present unless Layer is 0 and Container is the player.</summary>
+    public static bool DamageableBar(uint serial) {
+        lock (Gate) {
+            if (!_damageable.Contains(serial)) return false;
+            if (_equip.TryGetValue(serial, out var worn) && worn.Layer == 0 && worn.Parent == _player) return false;
+            return _items.ContainsKey(serial) || _contents.ContainsKey(serial) || _equip.ContainsKey(serial);
+        }
     }
 
     /// <summary>True when the serial is a ground item, a contained item, or worn equipment. Mobiles are not counted.</summary>
@@ -1952,7 +2009,7 @@ public static class UOLoginNet {
         }
         catch (Exception ex) {
             if (id != Volatile.Read(ref _runId)) return;
-            Fail(ex.Message, id);
+            Fail(ex.Message, id, true);
         }
         finally {
             try { client?.Close(); } catch { }
@@ -1983,7 +2040,7 @@ public static class UOLoginNet {
             try { n = stream.Read(tmp, 0, tmp.Length); }
             catch (Exception ex) when (TimedOut(ex)) { continue; }
             if (n <= 0) {
-                Fail("disconnected", id);
+                Fail("disconnected", id, true);
                 return;
             }
             if (_gameStream) {
@@ -2046,10 +2103,11 @@ public static class UOLoginNet {
             case 0x53:
             case 0x85:
                 PacketHandlers.ReceiveLoginRejection(p, o, len);
-                Fail(RejectReason(len > 1 ? p[o + 1] : (byte)0xFF), id);
+                Fail(LoginReject(p[o], len > 1 ? p[o + 1] : (byte)0xFF), id);
                 return HandleResult.Stop;
             default:
                 PacketHandlers.Incoming(p, o, len);
+                if (p[o] == 0xFD) RememberLoginDelay(p, o, len);
                 return HandleResult.Continue;
         }
     }
@@ -2085,17 +2143,29 @@ public static class UOLoginNet {
 
     static int PacketLength(Span<byte> s) => UOGamePackets.FrameLength(s);
 
+    /// <summary>ClassicUO ServerListEntry.Address from the 0xA8 row. 0 when that index was not stored.</summary>
+    public static uint ServerAddress(int index) {
+        lock (Gate) return (uint)index < (uint)_serverAddresses.Length ? _serverAddresses[index] : 0;
+    }
+
     static string[] ReadServerNames(byte[] p, int o, int len) {
-        if (len < 6) return [];
+        if (len < 6) {
+            lock (Gate) _serverAddresses = [];
+            return [];
+        }
         var count = (p[o + 4] << 8) | p[o + 5];
         var names = new List<string>();
+        var addresses = new List<uint>();
         var pos = o + 6;
         var end = o + len;
         for (var i = 0; i < count; i++) {
             if (pos + 40 > end) break;
             names.Add(ReadAscii(p, pos + 2, 32));
+            // ClassicUO ServerListEntry.Create reads Address as the big-endian uint after timezone.
+            addresses.Add((uint)((p[pos + 36] << 24) | (p[pos + 37] << 16) | (p[pos + 38] << 8) | p[pos + 39]));
             pos += 40;
         }
+        lock (Gate) _serverAddresses = addresses.ToArray();
         return names.ToArray();
     }
 
@@ -2165,17 +2235,77 @@ public static class UOLoginNet {
         }
     }
 
-    static string RejectReason(byte reason) => reason switch {
-        0 => "Incorrect name/password.",
-        1 => "Someone is already using this account.",
-        2 => "Your account has been blocked.",
-        3 => "Your account credentials are invalid.",
-        4 => "Communication problem.",
-        5 => "The IGR concurrency limit has been met.",
-        6 => "The IGR time limit has been met.",
-        7 => "General IGR authentication failure.",
-        _ => "Couldn't connect to Ultima Online.  Please try again in a few moments.",
+    /// <summary>ClassicUO ServerErrorMessages.GetError for 0x82. A code of 9 or more becomes 8. A present cliloc wins over the resource sentence.</summary>
+    static string RejectReason(byte reason) {
+        if (reason >= 9) reason = 8;
+        return reason switch {
+            0 => UOGamePackets.ClilocFallback(3000007, "Incorrect name/password."),
+            1 => UOGamePackets.ClilocFallback(3000034, "Someone is already using this account."),
+            2 => UOGamePackets.ClilocFallback(3000035, "Your account has been blocked."),
+            3 => UOGamePackets.ClilocFallback(3000036, "Your account credentials are invalid."),
+            4 => UOGamePackets.ClilocFallback(-1, "Communication problem."),
+            5 => UOGamePackets.ClilocFallback(-1, "The IGR concurrency limit has been met."),
+            6 => UOGamePackets.ClilocFallback(-1, "The IGR time limit has been met."),
+            7 => UOGamePackets.ClilocFallback(-1, "General IGR authentication failure."),
+            _ => UOGamePackets.ClilocFallback(3000037, "Couldn't connect to Ultima Online.  Please try again in a few moments."),
+        };
+    }
+
+    /// <summary>ClassicUO ServerErrorMessages.GetError for 0x27. DenyMoveItem journals only when the code is below 5.</summary>
+    static string DenyReason(byte code) => code switch {
+        0 => UOGamePackets.ClilocFallback(3000267, DenyText[0]),
+        1 => UOGamePackets.ClilocFallback(3000268, DenyText[1]),
+        2 => UOGamePackets.ClilocFallback(3000269, DenyText[2]),
+        3 => UOGamePackets.ClilocFallback(3000270, DenyText[3]),
+        _ => UOGamePackets.ClilocFallback(3000271, DenyText[4]),
     };
+
+    /// <summary>ClassicUO ServerErrorMessages.GetError for 0x53 and 0x85. 0x82 stays on RejectReason.</summary>
+    static string LoginReject(byte packet, byte code) {
+        int delayMin, delayMax;
+        lock (Gate) {
+            delayMin = _loginDelayMin;
+            delayMax = _loginDelayMax;
+            _loginDelayMin = _loginDelayMax = 0;
+        }
+        if (packet == 0x85) {
+            if (code >= 6) code = 5;
+            return code switch {
+                0 => UOGamePackets.ClilocFallback(3000018, "That character password is invalid."),
+                1 => UOGamePackets.ClilocFallback(3000019, "That character does not exist."),
+                2 => UOGamePackets.ClilocFallback(3000020, "That character is being played right now."),
+                3 => UOGamePackets.ClilocFallback(3000021, "That character is not old enough to delete. The character must be 7 days old before it can be deleted."),
+                4 => UOGamePackets.ClilocFallback(3000022, "That character is currently queued for backup and cannot be deleted."),
+                _ => UOGamePackets.ClilocFallback(3000023, "Couldn't carry out your request."),
+            };
+        }
+        return code switch {
+            0 => UOGamePackets.ClilocFallback(3000007, "Incorrect password"),
+            1 => UOGamePackets.ClilocFallback(3000009, "This character does not exist anymore.  You will have to recreate it."),
+            2 => UOGamePackets.ClilocFallback(3000006, "This character already exists.\nPlaying..."),
+            3 => UOGamePackets.ClilocFallback(3000016, "The client could not attach to the game server. It must have been taken down, please wait a few minutes and try again."),
+            4 => UOGamePackets.ClilocFallback(3000017, "The client could not attach to the game server. It must have been taken down, please wait a few minutes and try again."),
+            5 => UOGamePackets.ClilocFallback(3000012, "Another character from this account is currently online in this world.  You must either log in as that character or wait for it to time out."),
+            6 => UOGamePackets.ClilocFallback(3000013, "An error has occurred in the synchronization between the login servers and this world.  Please close your client and try again."),
+            7 => UOGamePackets.ClilocFallback(3000005, "You have been idle for too long.  If you do not do anything in the next minute, you will be logged out."),
+            8 => UOGamePackets.ClilocFallback(-1, "Could not attach to game server."),
+            9 => UOGamePackets.ClilocFallback(-1, "Character transfer in progress."),
+            10 => UOGamePackets.ClilocFallback(-1, "Invalid name"),
+            13 => UOGamePackets.ClilocTranslate(1161061, $"{delayMin}\t{delayMax}"),
+            14 => UOGamePackets.ClilocTranslate(1161062, $"{delayMin}\t{delayMax}"),
+            _ => $"Unkown error #{code}",
+        };
+    }
+
+    /// <summary>0xFD. Remembers ClassicUO LoginDelay without taking PacketHandlers.TakeLoginDelay.</summary>
+    static void RememberLoginDelay(byte[] p, int o, int len) {
+        if (len < 2 || o < 0 || o + 1 >= p.Length) return;
+        var delay = p[o + 1];
+        lock (Gate) {
+            _loginDelayMin = (delay - 1) * 10;
+            _loginDelayMax = delay * 10;
+        }
+    }
 
     static void WriteSelect(NetworkStream stream, UOLoginCrypt crypt) {
         int index;
@@ -2216,11 +2346,14 @@ public static class UOLoginNet {
         }
     }
 
-    static void Fail(string message, int id) {
+    static void Fail(string message, int id, bool disconnect = false) {
         if (id != Volatile.Read(ref _runId)) return;
         LastError = message;
         // ClassicUO GameScene.Unload clears ItemHold. Failed leaves the world step, so the hold cannot stay.
-        lock (Gate) _hold = 0;
+        lock (Gate) {
+            _hold = 0;
+            _failDisconnect = disconnect;
+        }
         Post(UOLoginPhase.Failed, message: message);
     }
 
@@ -2447,7 +2580,7 @@ public static class UOLoginNet {
             _entered = true;
             var version = _clientVersion;
             if (version >= ClientVersion.CV_200) {
-                _out.Enqueue(UOGamePackets.WindowSize(800, 600));
+                _out.Enqueue(UOGamePackets.WindowSize((uint)_windowWidth, (uint)_windowHeight));
                 _out.Enqueue(UOGamePackets.Language(_language));
             }
             _out.Enqueue(UOGamePackets.VersionPacket(_versionText));
@@ -2456,7 +2589,8 @@ public static class UOLoginNet {
             _out.Enqueue(UOGamePackets.StatusRequest(serial));
             _out.Enqueue(UOGamePackets.SkillsRequest(serial));
             if (version >= ClientVersion.CV_306E) _out.Enqueue(UOGamePackets.ClientType(version));
-            if (version >= ClientVersion.CV_305D) _out.Enqueue(UOGamePackets.ViewRange(24));
+            // ClassicUO LoginComplete sends world.ClientViewRange.
+            if (version >= ClientVersion.CV_305D) _out.Enqueue(UOGamePackets.ViewRange(_viewRange));
         }
     }
 
@@ -2838,9 +2972,12 @@ public static class UOLoginNet {
                         SetMobile(iserial, graphic, x, y, z, itemDir, flags: itemFlags, hue: itemHue);
                     }
                     else {
-                        // ClassicUO adds the increment unless the graphic is 0x2006. Multi graphic mask stays out.
+                        // ClassicUO adds the increment unless the graphic is 0x2006. Type 2 then stores graphic & 0x3FFF.
                         if (graphic != 0x2006) graphic = (ushort)(graphic + graphicInc);
-                        if (multi) SetItem(iserial, graphic, x, y, z, count, itemDir, itemHue, itemFlags, 2);
+                        if (multi) {
+                            graphic = (ushort)(graphic & 0x3FFF);
+                            SetItem(iserial, graphic, x, y, z, count, itemDir, itemHue, itemFlags, 2);
+                        }
                         else SetItem(iserial, graphic, x, y, z, count, itemDir, itemHue, itemFlags);
                     }
                 }
@@ -2849,13 +2986,20 @@ public static class UOLoginNet {
                 if (_player == 0) return HandleResult.Continue;
                 if (UOGamePackets.DeleteObject(p, o, len, out var gone) && gone != _player) {
                     var exists = false;
+                    var dropHold = false;
                     lock (Gate) {
                         exists = _mobiles.ContainsKey(gone) || _items.ContainsKey(gone) || _contents.ContainsKey(gone) || _equip.ContainsKey(gone);
                         if (exists) {
                             ushort goneGraphic = 0;
                             uint goneCont = 0;
                             var contained = false;
-                            if (_contents.TryGetValue(gone, out var goneRow)) { goneGraphic = goneRow.Graphic; goneCont = goneRow.Container; contained = true; }
+                            if (_contents.TryGetValue(gone, out var goneRow)) {
+                                goneGraphic = goneRow.Graphic;
+                                goneCont = goneRow.Container;
+                                contained = true;
+                                // ClassicUO DeleteObject: cont == Player && Layer.Invalid clears ItemHold. A _contents row has no Layer; Container == player is that case.
+                                if ((goneRow.Container & 0x7FFFFFFF) == _player) dropHold = true;
+                            }
                             else if (_equip.TryGetValue(gone, out var goneWorn)) {
                                 goneGraphic = goneWorn.Graphic;
                                 goneCont = goneWorn.Parent;
@@ -2864,6 +3008,7 @@ public static class UOLoginNet {
                             if (contained && goneGraphic == 0x0EB0 && goneCont > 0 && goneCont < 0x80000000) _removedBulletins.Enqueue(gone);
                         }
                     }
+                    if (dropHold) ClearHold();
                     if (exists && (CorpseObjectExists == null || !CorpseObjectExists(gone))) {
                         var weapon = false;
                         lock (Gate) {
@@ -2883,7 +3028,11 @@ public static class UOLoginNet {
                     if (IsMobile(iserial) && kind != 3) {
                         if (iserial != _player) SetMobile(iserial, graphic, x, y, z, dir, flags: objFlags, hue: objHue);
                     }
-                    else if (iserial != _player) SetItem(iserial, graphic, x, y, z, amount, dir, objHue, objFlags, kind);
+                    else if (iserial != _player) {
+                        // ClassicUO UpdateGameObject type 2 stores graphic & 0x3FFF after the increment.
+                        if (kind == 2) graphic = (ushort)(graphic & 0x3FFF);
+                        SetItem(iserial, graphic, x, y, z, amount, dir, objHue, objFlags, kind);
+                    }
                 }
                 return HandleResult.Continue;
             case 0x3A: {
@@ -3017,7 +3166,9 @@ public static class UOLoginNet {
                 uint splitSerial;
                 lock (Gate) splitSerial = _hold;
                 ClearHold();
-                if (len >= 2 && p[o + 1] < DenyText.Length) Note(DenyText[p[o + 1]]);
+                // ClassicUO DenyMoveItem journals GetError(0x27) with hue 0x03B2, font 3, MessageType.System.
+                if (len >= 2 && p[o + 1] < DenyText.Length)
+                    NoteSpeech(new UOSpeechState(0, "", DenyReason(p[o + 1]), 0x03B2, 1, 3), false);
                 if (splitSerial != 0) lock (Gate) _splitDeny = splitSerial;
                 return HandleResult.Continue;
             }
@@ -3199,9 +3350,10 @@ public static class UOLoginNet {
                 lock (Gate) {
                     if (_status.TryGetValue(_player, out var st) && st.HasStats) strength = st.Str;
                 }
-                if (UOGamePackets.MegaCliloc(p, o, len, strength, out serial, out var pname, out var pdata, out var namecliloc))
+                if (UOGamePackets.MegaCliloc(p, o, len, strength, out serial, out var pname, out var pdata, out var namecliloc, out var clilocs))
                     lock (Gate) {
                         _props[serial] = (pname ?? "", pdata ?? "");
+                        _oplClilocs[serial] = clilocs ?? Array.Empty<int>();
                         // ClassicUO MegaCliloc sets entity.Name and namecliloc from the first OPL line for a non-mobile that exists.
                         if (!IsMobile(serial) && HasEntity(serial)) {
                             _names[serial] = pname ?? "";
@@ -3246,6 +3398,13 @@ public static class UOLoginNet {
                 if (_inWorld) return HandleResult.Continue;
                 Fail(RejectReason(len > 1 ? p[o + 1] : (byte)0xFF), id);
                 return HandleResult.Stop;
+            case 0x53:
+            case 0x85:
+                // ClassicUO ReceiveLoginRejection returns when world.InGame.
+                if (_inWorld) return HandleResult.Continue;
+                PacketHandlers.ReceiveLoginRejection(p, o, len);
+                Fail(LoginReject(p[o], len > 1 ? p[o + 1] : (byte)0xFF), id);
+                return HandleResult.Stop;
             case 0xD3: {
                 if (_player == 0) return HandleResult.Continue;
                 PacketHandlers.Incoming(p, o, len);
@@ -3277,7 +3436,11 @@ public static class UOLoginNet {
                         }
                         else if (IsMobile(iserial) && kind != 3)
                             SetMobile(iserial, graphic, x, y, z, dir, flags: objFlags, hue: objHue);
-                        else SetItem(iserial, graphic, x, y, z, amount, dir, objHue, objFlags, kind);
+                        else {
+                            // ClassicUO UpdateGameObject type 2 stores graphic & 0x3FFF after the increment.
+                            if (kind == 2) graphic = (ushort)(graphic & 0x3FFF);
+                            SetItem(iserial, graphic, x, y, z, amount, dir, objHue, objFlags, kind);
+                        }
                     }
                 }
                 return HandleResult.Continue;
@@ -3359,6 +3522,7 @@ public static class UOLoginNet {
                 // ClassicUO UpdateCharacterList and LoginDelay return when world.InGame.
                 if (_inWorld) return HandleResult.Continue;
                 PacketHandlers.Incoming(p, o, len);
+                if (p[o] == 0xFD) RememberLoginDelay(p, o, len);
                 return HandleResult.Continue;
             default:
                 PacketHandlers.Incoming(p, o, len);
@@ -3824,6 +3988,7 @@ public static class UOLoginNet {
     static void RemoveActor(uint serial) {
         lock (Gate) {
             if (_multis.Remove(serial)) _removedHouses.Enqueue((serial, true));
+            _damageable.Remove(serial);
             var changed = _mobiles.Remove(serial);
             if (_items.Remove(serial)) changed = true;
             if (_equip.Remove(serial)) changed = true;
@@ -3838,6 +4003,7 @@ public static class UOLoginNet {
             if (_props.Remove(serial)) changed = true;
             if (_oplRev.Remove(serial)) changed = true;
             if (_oplNameCliloc.Remove(serial)) changed = true;
+            if (_oplClilocs.Remove(serial)) changed = true;
             if (_mobileStatus.Remove(serial)) changed = true;
             if (_corpse.Remove(serial)) changed = true;
             _opened.Remove(serial);
@@ -3994,6 +4160,7 @@ public static class UOLoginNet {
             _props.Remove(s);
             _oplRev.Remove(s);
             _oplNameCliloc.Remove(s);
+            _oplClilocs.Remove(s);
             _opened.Remove(s);
             DropOrder(s);
         }
@@ -4123,6 +4290,11 @@ public static class UOLoginNet {
             _items[serial] = new UOItemState(serial, graphic, x, y, z, count, direction, hue, flags);
             if (kind == 2) _multis.Add(serial);
             else _multis.Remove(serial);
+            // ClassicUO UpdateGameObject: type 2 does not write IsDamageable. Any other type sets it from type == 3.
+            if (kind != 2) {
+                if (kind == 3) _damageable.Add(serial);
+                else _damageable.Remove(serial);
+            }
             if (added && graphic == 0x2006) _nameClicks.Enqueue((serial, true));
             _revision++;
         }

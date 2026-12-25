@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Clients.UO;
+using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
 using System;
 using System.Collections.Generic;
@@ -25,7 +26,6 @@ public class WorldTextManager : TextRenderer {
 
     private sealed class Overhead {
         public object Parent;
-        public uint Serial;
         public WorldTextManager Owner;
         // ClassicUO OverheadDamage keeps the World it was constructed with.
         public World World;
@@ -85,22 +85,25 @@ public class WorldTextManager : TextRenderer {
                     px += box;
                     py += boy - boz;
                 }
-                // ClassicUO offY is -22 only when the mobile is not mounted. Gargoyle fly stays out.
-                var mounted = false;
-                var worn = new List<UOEquipState>();
-                UOLoginNet.CopyEquip(m.Serial, worn);
-                for (var i = 0; i < worn.Count; i++) {
-                    if (worn[i].Layer != 0x19 || worn[i].Graphic == 0xFFFF || worn[i].Graphic == 0x3E96) continue;
-                    mounted = true;
-                    break;
-                }
-                if (!mounted) offY = -22;
-                // ClassicUO GetAnimationDimensions falls back to height 60 and centerY 0 when the frame is missing and the mobile is not mounted.
-                var height = 60;
+                // ClassicUO Offset also holds the walk slide. PaintGround origin is already the gump minus the peek.
+                var sox = 0;
+                var soy = 0;
+                var worldGump = UIManager.GetGump<WorldGump>();
+                if (worldGump != null) worldGump.WalkSlide(m.Serial, m.Direction, m.X, m.Y, out sox, out soy);
+                px += sox;
+                py += soy;
+                // ClassicUO OverheadDamage.Draw: flying gargoyle offY += 22, else not mounted offY = -22.
+                var version = UltimaOnline.Current?.Version ?? default;
+                var gargoyle = (version >= ClientVersion.CV_7000 && m.Body == 0x029A) || m.Body == 0x029B;
+                var flying = version >= ClientVersion.CV_7000 && (UOLoginNet.MobileFlags(m.Serial) & 0x04) != 0;
+                if (gargoyle && flying) offY += 22;
+                else if (!WorldGump.Mounted(m.Serial)) offY = -22;
+                // ClassicUO GetAnimationDimensions falls back to height ismounted ? 100 : 60 and centerY 0 when the frame is missing.
+                var height = WorldGump.Mounted(m.Serial) ? 100 : 60;
                 var centerY = 0;
                 var assets = UltimaOnline.Current?.Assets;
-                // ClassicUO GetAnimationDimensions uses direction 0, group 0. HealthLinesManager percent text uses the same TryBodyFrame.
-                if (assets != null && assets.TryBodyFrame(AnimGraphic(m.Body), 0, 0, 0, out _, out _, out var frameH, out _, out var frameCy) && frameH > 0) {
+                // ClassicUO GetAnimationDimensions uses direction 0, group 0. GetAnimDirection maps direction 0 to slot 3. HealthLinesManager percent text uses the same TryBodyFrame.
+                if (assets != null && assets.TryBodyFrame(AnimGraphic(m.Body), 0, 3, 0, out _, out _, out var frameH, out _, out var frameCy) && frameH > 0) {
                     height = frameH;
                     centerY = frameCy;
                 }
@@ -177,6 +180,8 @@ public class WorldTextManager : TextRenderer {
                 if (_damages.TryGetValue(tuple.From, out Overhead dmg)) {
                     _damages.Remove(tuple.From);
                     _damages[tuple.To] = dmg;
+                    // ClassicUO Destroy already cleared the mobile average. The corpse starts its own.
+                    _averages.Remove(tuple.From);
                 }
             }
             _subst.Clear();
@@ -189,10 +194,33 @@ public class WorldTextManager : TextRenderer {
 
     public void AddDamage(uint obj, int dmg) {
         if (!_damages.TryGetValue(obj, out Overhead dm) || dm == null) {
-            dm = new Overhead { Parent = Find(obj), World = World };
+            dm = new Overhead { Parent = Find(obj), Owner = this, World = World };
             _damages[obj] = dm;
         }
+        else {
+            // RefreshActors replaces Mobile every update. A corpse parent stays until the serial is found again.
+            object found = Find(obj);
+            if (found != null) dm.Parent = found;
+            else if (dm.Parent is Item corpse && corpse.IsCorpse && World != null && World.Items.ContainsKey(corpse.Serial)) { }
+            else dm.Parent = null;
+            dm.Owner = this;
+        }
         dm.Add(dmg);
+    }
+
+    /// <summary>ClassicUO GameObject.AddDamage. The average stays on the serial because RefreshActors replaces Mobile.</summary>
+    void NoteDamage(uint serial, int damage) {
+        if (!_averages.TryGetValue(serial, out AverageOverTime average) || average == null) {
+            average = new AverageOverTime(TimeSpan.FromSeconds(15));
+            _averages[serial] = average;
+        }
+        average.AddValue(Time.Ticks, damage);
+    }
+
+    /// <summary>ClassicUO GameObject.GetCurrentDPS.</summary>
+    double CurrentDPS(uint serial) {
+        if (!_averages.TryGetValue(serial, out AverageOverTime average) || average == null) return 0;
+        return Math.Round(average.LastAveragePerSecond, 1);
     }
 
     public override void Clear() {
@@ -201,6 +229,7 @@ public class WorldTextManager : TextRenderer {
             _toRemoveDamages.Clear();
         }
         _subst.Clear();
+        _averages.Clear();
         base.Clear();
     }
 

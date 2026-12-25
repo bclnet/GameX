@@ -4,6 +4,7 @@ using GameX.EA.Clients.UO;
 using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
 using System.Collections.Generic;
+using System.IO;
 
 namespace GameX.EA.UO;
 
@@ -22,12 +23,13 @@ public sealed class HealthLinesManager {
     const int OBJECT_HANDLES_HP_BAR_HEIGHT = 3;
 
     // Object handles are not a profile flag. The HP keys below keep the Profile.cs defaults.
-    bool _handlesDisplaying = false;
     readonly List<UOMobileState> _mobiles = [];
     readonly List<UOItemState> _items = [];
     readonly List<UOEquipState> _equip = [];
     readonly Dictionary<uint, int> _bodyWidth = [];
     readonly World _world;
+    static Binary_TileData.ItemData[] _tiles;
+    static bool _tilesMiss;
 
     public int BarX, BarY, BarWidth, BarHeight;
     public ushort BarHue;
@@ -48,7 +50,6 @@ public sealed class HealthLinesManager {
         _originX = originX;
         _originY = originY;
         // ClassicUO ObjectHandlesStatus.DISPLAYING shifts the percent text.
-        _handlesDisplaying = NameOverHeadHandlerGump.Showing();
         UOLoginNet.CopyActors(_mobiles, _items);
         for (var i = 0; i < _mobiles.Count; i++) {
             var m = _mobiles[i];
@@ -101,8 +102,8 @@ public sealed class HealthLinesManager {
             // ClassicUO GetAnimationDimensions falls back to height 60 and centerY 0 when the frame is missing and the mobile is not mounted.
             var height = mounted ? 100 : 60;
             var assets = UltimaOnline.Current?.Assets;
-            // ClassicUO percent text uses GetGraphicForAnimation, direction 0, group 0.
-            if (assets != null && assets.TryBodyFrame(AnimGraphic(body), 0, 0, 0, out _, out _, out var frameH, out _, out var frameCy) && frameH > 0) {
+            // ClassicUO percent text uses GetGraphicForAnimation, direction 0, group 0. GetAnimDirection maps direction 0 to slot 3.
+            if (assets != null && assets.TryBodyFrame(AnimGraphic(body), 0, 3, 0, out _, out _, out var frameH, out _, out var frameCy) && frameH > 0) {
                 height = frameH;
                 centerY = frameCy;
             }
@@ -122,7 +123,7 @@ public sealed class HealthLinesManager {
             var hitsTextH = sink == null ? 0 : 16;
             p1X -= (hitsTextW >> 1) + 5;
             p1Y -= hitsTextH;
-            if (_handlesDisplaying) {
+            if (NameOverheadGump.ShowingPlate(serial)) {
                 var ohHeight = OBJECT_HANDLES_GUMP_HEIGHT + (UOSettings.GetBool("NameOverheadShowHpBar", true) ? OBJECT_HANDLES_HP_BAR_HEIGHT + 1 : 0);
                 p1Y -= ohHeight + 5;
                 offsetY += ohHeight + 5;
@@ -262,18 +263,16 @@ public sealed class HealthLinesManager {
             offY = boy;
             offZ = boz;
         }
+        var sox = 0;
+        var soy = 0;
+        var worldGump = UIManager.GetGump<WorldGump>();
+        if (worldGump != null) worldGump.WalkSlide(serial, direction, x, y, out sox, out soy);
         var realX = cx + (dx - dy) * 22 - 22;
         var realY = cy + (dx + dy) * 22 - (dz << 2) - 22;
         // PaintGround origin is the gump minus the peek. HealthBarGump.Draw uses that same origin.
-        sx = realX + offX + 22 + 5 + _originX;
-        sy = realY + (offY - offZ) + 22 + 5 + _originY;
-        mounted = false;
-        UOLoginNet.CopyEquip(serial, _equip);
-        for (var i = 0; i < _equip.Count; i++) {
-            if (_equip[i].Layer != 0x19 || _equip[i].Graphic == 0xFFFF) continue;
-            mounted = true;
-            break;
-        }
+        sx = realX + offX + 22 + 5 + _originX + sox;
+        sy = realY + (offY - offZ) + 22 + 5 + _originY + soy;
+        mounted = WorldGump.Mounted(serial);
     }
 
     /// <summary>ClassicUO Mobile.GetGraphicForAnimation. Ghost bodies remap before the anim lookup.</summary>
@@ -289,11 +288,193 @@ public sealed class HealthLinesManager {
         var moving = UOLoginNet.MobileMoving(serial, out var run);
         var war = serial == UOLoginNet.PlayerSerial ? UOLoginNet.InWarMode : (UOLoginNet.MobileFlags(serial) & 0x40) != 0;
         var two = false;
+        ushort twoGraphic = 0;
         UOLoginNet.CopyEquip(serial, _equip);
         for (var i = 0; i < _equip.Count; i++)
-            if (_equip[i].Layer == 0x02) { two = true; break; }
+            if (_equip[i].Layer == 0x02) { two = true; twoGraphic = _equip[i].Graphic; break; }
         UOLoginNet.TryServerAnim(serial, out var fromServer, out var raw, out _);
-        return assets.GroupFor((ushort)AnimGraphic(body), moving, run, war, two, fromServer, raw);
+        // ClassicUO GetGroupForAnimation treats AnimationFromServer && group != 0xFF. A stored 0xFF is no animation.
+        if (fromServer && raw == 0xFF) fromServer = false;
+        var animBody = AnimGraphic(body);
+        var worldGump = UIManager.GetGump<WorldGump>();
+        if (worldGump != null) return worldGump.LiveGroup(assets, serial, body, animBody, moving, run, war, two, fromServer, raw);
+        var group = assets.GroupFor((ushort)animBody, moving, run, war, two, fromServer, raw);
+        // ClassicUO GetGroupForAnimation people and UOP animal. ConvertBodyIfNeeded stays out.
+        if (!fromServer) group = (byte)PeopleOrAnimalGroup(assets, serial, animBody, body, moving, run, war, two, twoGraphic, group);
+        // ClassicUO GetGroupForAnimation: a mounted person stands on 25, or 28 when the two-hand light AnimID is the body, walks on 23, and runs on 24.
+        if (!fromServer && IdleAnimation.People(animBody) && WorldGump.Mounted(serial)) {
+            if (!moving) {
+                var tiles = TargetTiles();
+                if (two && tiles != null && twoGraphic < tiles.Length && tiles[twoGraphic].IsLightSource && tiles[twoGraphic].AnimID == animBody) return 28;
+                return 25;
+            }
+            return run ? 24 : 23;
+        }
+        // ClassicUO GetGroupForAnimation: a flying gargoyle person stands on 65 in war and 64 in peace, walks on 62, and runs on 63. CalculateHight sets 19 while flying for a monster, and for an animal only with CalculateOffsetLowGroupExtended, when neither CalculateOffsetByPeopleGroup nor CalculateOffsetByLowGroup is set. Gargoyle uses the mobile body, not the ghost remap.
+        if (!fromServer) {
+            var ver = UltimaOnline.Current?.Version ?? default;
+            var flying = ver >= ClientVersion.CV_7000 && (UOLoginNet.MobileFlags(serial) & 0x04) != 0;
+            if (flying) {
+                var type = IdleAnimation.TypeOf(animBody);
+                var animFlags = IdleAnimation.FlagsOf(animBody);
+                if ((animFlags & 0x20) != 0) type = 0;
+                else if ((animFlags & 0x40) != 0) type = 2;
+                if ((type == 0 || (type == 2 && (animFlags & 0x20) != 0)) && (animFlags & 0x400) == 0 && (animFlags & 0x40) == 0) return 19;
+                var gargoyle = (ver >= ClientVersion.CV_7000 && body == 0x029A) || body == 0x029B;
+                if (gargoyle && !WorldGump.Mounted(serial)) {
+                    if (!moving) return war ? 65 : 64;
+                    var dead = body == 0x0192 || body == 0x0193 || (body >= 0x025F && body <= 0x0260) || body == 0x02B6 || body == 0x02B7 || UOLoginNet.IsDead(serial);
+                    if (run || !war || dead) {
+                        var hand2Fly = false;
+                        ushort hand2FlyAnim = 0;
+                        UOLoginNet.CopyEquip(serial, _equip);
+                        for (var i = 0; i < _equip.Count; i++) {
+                            if (_equip[i].Layer != 0x02) continue;
+                            hand2Fly = true;
+                            var flyTiles = TargetTiles();
+                            if (flyTiles != null && _equip[i].Graphic < flyTiles.Length) hand2FlyAnim = (ushort)flyTiles[_equip[i].Graphic].AnimID;
+                            break;
+                        }
+                        if (hand2Fly) {
+                            if (hand2FlyAnim < 0x0240 || hand2FlyAnim > 0x03E1) return run ? 63 : 62;
+                            for (var i = 0; i < Hand2BaseAnimId.Length; i++) {
+                                if (Hand2BaseAnimId[i] == hand2FlyAnim) return run ? 63 : 62;
+                            }
+                        }
+                        if ((IdleAnimation.FlagsOf(animBody) & 0x10000) != 0) return run ? 63 : 62;
+                    }
+                    else return 62;
+                }
+            }
+        }
+        return group;
+    }
+
+    // ClassicUO MobileAnimation HANDS_BASE_ANIMID and HAND2_BASE_ANIMID. The trailing 0 is the table end.
+    static readonly ushort[] HandsBaseAnimId = [
+        0x0263, 0x0264, 0x0265, 0x0266, 0x0267, 0x0268, 0x0269, 0x026D, 0x0270, 0x0272,
+        0x0274, 0x027A, 0x027C, 0x027F, 0x0281, 0x0286, 0x0288, 0x0289, 0x028B, 0,
+    ];
+    static readonly ushort[] Hand2BaseAnimId = [
+        0x0240, 0x0241, 0x0242, 0x0243, 0x0244, 0x0245, 0x0246, 0x03E0, 0x03E1, 0,
+    ];
+
+    /// <summary>
+    /// ClassicUO GetGroupForAnimation people stand, war walk, bow tables, and UOP fallbacks, plus the animal UOP path that is not CalculateOffsetLowGroupExtended.
+    /// Mount and flying gargoyle stay on AnimGroup. ConvertBodyIfNeeded stays out. TryFrameCount is AnimationExists.
+    /// </summary>
+    int PeopleOrAnimalGroup(Assets assets, uint serial, int animBody, int body, bool moving, bool run, bool war, bool two, ushort twoGraphic, int group) {
+        var flags = IdleAnimation.FlagsOf(animBody);
+        var type = IdleAnimation.TypeOf(animBody);
+        var uop = (flags & 0x10000) != 0;
+        bool Exists(int g) => assets != null && assets.TryFrameCount(animBody, g, 0, out _);
+        var dead = body == 0x0192 || body == 0x0193 || (body >= 0x025F && body <= 0x0260) || body == 0x02B6 || body == 0x02B7 || UOLoginNet.IsDead(serial);
+        if (type == 2 && (flags & 0x20) == 0 && uop) {
+            if (!moving) {
+                if (war && Exists(1)) return 1;
+                return 25;
+            }
+            if (run) return 24;
+            if (!war || !Exists(0)) return 22;
+            return 0;
+        }
+        if (!IdleAnimation.People(animBody) || WorldGump.Mounted(serial)) return group;
+        ushort hand1Anim = 0, hand2Anim = 0;
+        var hand1 = false;
+        var hand2 = two;
+        var light = false;
+        var tiles = TargetTiles();
+        UOLoginNet.CopyEquip(serial, _equip);
+        for (var i = 0; i < _equip.Count; i++) {
+            var e = _equip[i];
+            if (e.Layer == 0x01) {
+                hand1 = true;
+                if (tiles != null && e.Graphic < tiles.Length) hand1Anim = (ushort)tiles[e.Graphic].AnimID;
+            }
+            else if (e.Layer == 0x02) {
+                hand2 = true;
+                twoGraphic = e.Graphic;
+                if (tiles != null && e.Graphic < tiles.Length) {
+                    hand2Anim = (ushort)tiles[e.Graphic].AnimID;
+                    light = tiles[e.Graphic].IsLightSource && tiles[e.Graphic].AnimID == animBody;
+                }
+            }
+        }
+        if (!moving) {
+            if (!war || dead) {
+                if (light) return 0;
+                if (uop && type == 4 && Exists(37)) return 37;
+                return 4;
+            }
+            if (light) return 2;
+            if (!hand1) {
+                if (hand2) {
+                    var stand = uop && type == 4 && !Exists(7) ? 8 : 7;
+                    for (var i = 0; i < 2; i++) {
+                        var id = i == 0 ? hand1Anim : hand2Anim;
+                        if (id < 0x0263 || id > 0x028B) continue;
+                        for (var k = 0; k < HandsBaseAnimId.Length; k++) {
+                            if (id == HandsBaseAnimId[k]) { stand = 8; i = 2; break; }
+                        }
+                    }
+                    return stand;
+                }
+                return 7;
+            }
+            return 7;
+        }
+        if (run || !war || dead) {
+            int walk;
+            if (uop) {
+                if (run && Exists(24)) walk = 24;
+                else if (run) {
+                    if (uop && type == 4 && !Exists(2)) walk = 3;
+                    else {
+                        walk = 2;
+                        var ver = UltimaOnline.Current?.Version ?? default;
+                        if ((ver >= ClientVersion.CV_7000 && body == 0x029A) || body == 0x029B) {
+                            hand2 = false;
+                            hand2Anim = 0;
+                            for (var i = 0; i < _equip.Count; i++) {
+                                var e = _equip[i];
+                                if (e.Layer != 0x01) continue;
+                                hand2 = true;
+                                if (tiles != null && e.Graphic < tiles.Length) hand2Anim = (ushort)tiles[e.Graphic].AnimID;
+                                break;
+                            }
+                        }
+                    }
+                }
+                else walk = uop && type == 4 && !Exists(0) ? 1 : 0;
+            }
+            else walk = run ? (hand2 ? 3 : 2) : (hand2 ? 1 : 0);
+            if (hand2) {
+                if (hand2Anim < 0x0240 || hand2Anim > 0x03E1) walk = run ? 3 : 1;
+                else {
+                    for (var i = 0; i < Hand2BaseAnimId.Length; i++) {
+                        if (Hand2BaseAnimId[i] == hand2Anim) { walk = run ? 3 : 1; break; }
+                    }
+                }
+            }
+            return walk;
+        }
+        return 15;
+    }
+
+    static Binary_TileData.ItemData[] TargetTiles() {
+        if (_tiles != null || _tilesMiss) return _tiles;
+        var root = UltimaOnline.Current?.ClientPath;
+        if (string.IsNullOrEmpty(root)) return null;
+        _tilesMiss = true;
+        try {
+            var path = Path.Combine(root, "tiledata.mul");
+            if (!File.Exists(path)) return null;
+            using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            using var r = new BinaryReader(fs);
+            _tiles = new Binary_TileData(r).ItemDatas;
+        }
+        catch { _tiles = null; }
+        return _tiles;
     }
 
     void Paint(ushort graphic, int x, int y, int w, int h, ushort hue, float alpha, bool tile) {

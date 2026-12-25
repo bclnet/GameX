@@ -20,6 +20,8 @@ public sealed class UoGumpArt : IGumpArt {
     readonly Dictionary<(ushort graphic, ushort hue), Texture2D> _tinted = [];
     readonly Dictionary<(byte font, char ch, ushort hue), Texture2D> _ascii = [];
     Texture2D _glyphs;
+    static MgClientHost _host;
+    static bool _hostEvents;
 
     public UoGumpArt(GraphicsDevice device) {
         _device = device;
@@ -28,10 +30,59 @@ public sealed class UoGumpArt : IGumpArt {
 
     public static void Attach(IClientHost host) {
         if (host is not MgClientHost mg) return;
+        _host = mg;
         GumpArt.Sink = new UoGumpArt(mg.GraphicManager.GraphicsDevice);
         UoMouse.Attach(mg);
         UoKeys.Attach(mg);
+        if (!_hostEvents) {
+            _hostEvents = true;
+            mg.Activated += OnHostActivated;
+            mg.Deactivated += OnHostDeactivated;
+        }
+        GameController.ApplyHostVideo();
     }
+
+    static void OnHostActivated(object sender, EventArgs e) => GameController.OnWindowActivated();
+    static void OnHostDeactivated(object sender, EventArgs e) => GameController.OnWindowDeactivated();
+
+    public static void SetRefreshRate(int rate) {
+        if (_host == null) return;
+        _host.SetRefreshRate(rate);
+    }
+
+    public static void SetWindowBorderless(bool borderless) {
+        if (_host == null) return;
+        _host.SetWindowBorderless(borderless);
+    }
+
+    public static void SetReduceFPSWhenInactive(bool reduce) {
+        if (_host == null) return;
+        _host.ReduceFPSWhenInactive = reduce;
+    }
+
+    public static void SetMouseVisible(bool visible) {
+        if (_host == null) return;
+        _host.SetMouseVisible(visible);
+    }
+
+    /// <summary>Sets the Mg host window title. An empty name leaves the host title.</summary>
+    public static void SetWindowTitle(string title) {
+        if (_host == null || string.IsNullOrEmpty(title)) return;
+        _host.Window.Title = title;
+    }
+
+    /// <summary>ClassicUO LoginScene.Load and GameScene.Load set Window.AllowUserResizing.</summary>
+    public static void SetAllowUserResizing(bool allow) {
+        if (_host == null) return;
+        _host.Window.AllowUserResizing = allow;
+    }
+
+    public static bool IsWindowMaximized() => _host != null && _host.IsWindowMaximized();
+
+    public static void RestoreWindow() => _host?.RestoreWindow();
+
+    /// <summary>ClassicUO GameScene.Load calls MaximizeWindow when the saved flag is set and the window is not borderless.</summary>
+    public static void MaximizeWindow() => _host?.MaximizeWindow();
 
     public void Begin() {
         UoMusic.Attach();

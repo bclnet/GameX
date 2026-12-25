@@ -3,7 +3,7 @@ import importlib
 import os
 from enum import IntEnum
 from openx.core import _pathExtension
-from gamex import FamilyGame, ArcBinary, Archive, BinaryArchive, FileSource
+from gamex import FamilyGame, ArcBinary, Archive, BinaryArchive, FileSource, ITransformAsset
 from gamex.families.WB.formats.binary import Binary_AC, PakType
 from gamex.families.Uncore.formats.binary import Binary_Dds, Binary_Zip
 
@@ -89,7 +89,7 @@ class ACGame(FamilyGame):
         super().loaded()
 
 # WBArchive
-class WBArchive(BinaryArchive):
+class WBArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -262,8 +262,15 @@ class WBArchive(BinaryArchive):
 
     #endregion
 
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
 # MonolithArchive
-class MonolithArchive(BinaryArchive):
+class MonolithArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, state.path))
         self.assetFactoryFunc = self.assetFactory
@@ -280,5 +287,12 @@ class MonolithArchive(BinaryArchive):
         match _pathExtension(source.path).lower():
             case '.dds': return (0, Binary_Dds.factory)
             case _: return (0, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion

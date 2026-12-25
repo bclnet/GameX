@@ -2,7 +2,7 @@ from __future__ import annotations
 import os, pathlib
 from openx.core import _pathExtension
 from openx.vfx import FileSystem
-from gamex import ArcBinary, Archive, BinaryArchive
+from gamex import ArcBinary, Archive, BinaryArchive, ITransformAsset
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Activision.formats.binary import Binary_Blizzard
 
@@ -23,7 +23,7 @@ class BlizzardFileSystem(FileSystem):
     def open(self, path: str, mode: str = None) -> object: newPath = os.path.join(self.root, path); return open(newPath, mode or 'rb') if os.path.exists(newPath) else None
 
 # BlizzardArchive
-class BlizzardArchive(BinaryArchive):
+class BlizzardArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
         self.assetFactoryFunc = self.assetFactory
@@ -39,5 +39,12 @@ class BlizzardArchive(BinaryArchive):
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion

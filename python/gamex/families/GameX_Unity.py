@@ -1,12 +1,12 @@
 from __future__ import annotations
 import os
 from openx.core import _pathExtension
-from gamex import Archive, BinaryArchive
+from gamex import Archive, BinaryArchive, ITransformAsset
 from gamex.families.GameX_Uncore import UncoreArchive
 from gamex.families.Unity.formats.unity.binary import Binary_Unity
 
 # UnityArchive
-class UnityArchive(BinaryArchive):
+class UnityArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):
         super().__init__(parent, state, Binary_Unity())
         self.assetFactoryFunc = self.assetFactory
@@ -17,5 +17,12 @@ class UnityArchive(BinaryArchive):
     def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
         match _pathExtension(source.path).lower():
             case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
 
     #endregion

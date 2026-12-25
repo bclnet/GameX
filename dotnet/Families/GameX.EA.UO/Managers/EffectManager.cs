@@ -126,7 +126,7 @@ public sealed class EffectManager : LinkedObject {
         PushToBack(Begin(FixedXyz, 0, 0, BoomGraphic, hue, x, y, z, x, y, z, 400, false, false, false));
     }
 
-    /// <summary>0 until 0xC8. ClassicUO's client view range starts at 24.</summary>
+    /// <summary>ClassicUO's client view range starts at 24. A 0xC8 of 0 still falls back to MaxView.</summary>
     int ViewRange() {
         var range = UOLoginNet.ViewRange;
         return range == 0 ? MaxView : range;

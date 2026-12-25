@@ -31,6 +31,7 @@ public sealed class JournalGump : Gump {
     readonly ExpandableScroll _background;
     readonly ScrollFlag _scrollBar;
     readonly Label[] _rows;
+    readonly Label[] _hours;
     readonly Checkbox[] _filters = new Checkbox[4];
     readonly Checkbox _darkMode;
     int _rev = -1;
@@ -52,7 +53,10 @@ public sealed class JournalGump : Gump {
         };
         Keep(_background);
         _rows = new Label[Rows];
+        _hours = new Label[Rows];
         for (var i = 0; i < Rows; i++) {
+            _hours[i] = new Label("", true, 1150, 1) { X = TextX, Y = TextY + i * RowH, IsVisible = false };
+            Add(_hours[i]);
             _rows[i] = new Label("", false, 0, 3) { X = TextX, Y = TextY + i * RowH, IsVisible = false };
             Add(_rows[i]);
         }
@@ -147,12 +151,23 @@ public sealed class JournalGump : Gump {
             if (!string.IsNullOrEmpty(entry.Name) && IgnoreManager.Instance.IgnoredCharsList.Contains(entry.Name)) continue;
             if (!CanBeDrawn(entry.TextType)) continue;
             var row = _rows[n];
+            var hour = _hours[n];
+            // ClassicUO JournalGump.AddEntry draws the time as font 1, unicode, hue 1150, then the line after that width.
+            hour.Font = 1;
+            hour.IsUnicode = true;
+            hour.Hue = 1150;
+            hour.Text = $"{entry.Time:t} ";
+            row.Font = entry.Font;
+            row.IsUnicode = entry.IsUnicode;
             row.Text = string.IsNullOrEmpty(entry.Name) ? entry.Text : $"{entry.Name}: {entry.Text}";
             row.Hue = entry.Hue;
             n++;
         }
         _pass = n;
-        for (; n < Rows; n++) _rows[n].IsVisible = false;
+        for (; n < Rows; n++) {
+            _rows[n].IsVisible = false;
+            _hours[n].IsVisible = false;
+        }
         PlaceRows();
     }
 
@@ -165,6 +180,8 @@ public sealed class JournalGump : Gump {
             hash = unchecked(hash * 31 + entry.Time.GetHashCode());
             hash = unchecked(hash * 31 + entry.Hue);
             hash = unchecked(hash * 31 + entry.TextType);
+            hash = unchecked(hash * 31 + entry.Font);
+            hash = unchecked(hash * 31 + (entry.IsUnicode ? 1 : 0));
             hash = unchecked(hash * 31 + (int)entry.MessageType);
         }
         return hash;
@@ -216,9 +233,15 @@ public sealed class JournalGump : Gump {
         var scroll = _scrollBar != null && !_scrollBar.IsDisposed ? _scrollBar.Value : 0;
         for (var i = 0; i < _pass && i < Rows; i++) {
             var row = _rows[i];
+            var hour = _hours[i];
             var y = TextY + i * RowH - scroll;
+            hour.X = TextX;
+            hour.Y = y;
+            row.X = TextX + hour.Width;
             row.Y = y;
-            row.IsVisible = !_minimized && y >= TextY && y + RowH <= TextY + textH;
+            var show = !_minimized && y >= TextY && y + RowH <= TextY + textH;
+            hour.IsVisible = show;
+            row.IsVisible = show;
         }
     }
 

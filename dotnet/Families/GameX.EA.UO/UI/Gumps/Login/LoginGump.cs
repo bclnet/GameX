@@ -153,7 +153,11 @@ public class LoginGump : Gump {
         UOLoginSettings.Save();
         _scene.RememberLogin(_account.Text, _password?.Text, auto);
         var uo = UltimaOnline.Current;
-        if (uo == null || string.IsNullOrEmpty(uo.Host) || uo.Port <= 0) return;
+        if (uo == null || string.IsNullOrEmpty(uo.Host) || uo.Port <= 0) {
+            _scene.PopupMessage = "login server is missing";
+            _scene.CurrentLoginStep = LoginSteps.PopUpMessage;
+            return;
+        }
         _scene.CurrentLoginStep = LoginSteps.Connecting;
         UOLoginNet.Begin(uo.Host, uo.Port, _account.Text, _password?.Text, uo.Version, uo.VersionText, uo.Plain, UOSettings.Get("Language", "ENU"), UOSettings.GetInt("GameWindowWidth", 600), UOSettings.GetInt("GameWindowHeight", 480));
     }

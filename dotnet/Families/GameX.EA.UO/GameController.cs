@@ -112,7 +112,7 @@ public static class GameController {
             t?.GetMethod("SetRefreshRate")?.Invoke(null, new object[] { UOSettings.GetInt("Fps", 60) });
             t?.GetMethod("SetWindowBorderless")?.Invoke(null, new object[] { UOSettings.GetBool("WindowBorderless", false) });
             t?.GetMethod("SetReduceFPSWhenInactive")?.Invoke(null, new object[] { UOSettings.GetBool("ReduceFPSWhenInactive", true) });
-            t?.GetMethod("SetMouseVisible")?.Invoke(null, new object[] { UOSettings.GetBool("RunMouseInSeparateThread", true) });
+            t?.GetMethod("SetMouseVisible")?.Invoke(null, new object[] { UOSettings.GetBool("RunMouseInSeparateThread", false) });
         }
         catch { }
     }

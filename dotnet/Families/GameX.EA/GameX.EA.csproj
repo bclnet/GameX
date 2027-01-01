@@ -32,4 +32,10 @@
     <InternalsVisibleTo Include="GameX.EA.Netcode" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update=".gamex.EA+Origin_UO.yaml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 </Project>

@@ -28,6 +28,7 @@ Thumbs.db.meta
 bin/
 obj/
 Temp/
+python/tmp/
 ipch/
 out/
 TestResults/

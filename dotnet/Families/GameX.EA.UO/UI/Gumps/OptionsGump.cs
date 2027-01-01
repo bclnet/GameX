@@ -225,7 +225,7 @@ public sealed class OptionsGump : Gump {
     public bool ShowDPSWithDamageNumbers = true;
     public bool UseAlternateJournal;
     public bool OverheadPartyMessages;
-    public bool RunMouseInSeparateThread = true;
+    public bool RunMouseInSeparateThread = false;
     public readonly List<InfoBarEntry> InfoBars = new List<InfoBarEntry> {
         new InfoBarEntry("", 23, 0x3D2),
         new InfoBarEntry("Hits", 0, 0x1B6),

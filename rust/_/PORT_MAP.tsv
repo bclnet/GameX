@@ -254,7 +254,7 @@ partial	43	dfcdc57f38b4b193	Families/GameX.Konami/Konami.cs	families/konami/src/
 partial	43	bccb41492281fdc2	Families/GameX.Krafton/Krafton.cs	families/krafton/src/krafton.rs	gamex-krafton
 partial	43	041ce31da7e5255e	Families/GameX.Krafton/Tango.cs	families/krafton/src/tango.rs	gamex-krafton
 partial	47	a082994dc5d917ff	Families/GameX.Larian/Larian.cs	families/larian/src/larian.rs	gamex-larian
-done	322	8deaf80738de92a0	Families/GameX.Larian/Formats/Binary.cs	families/larian/src/formats/binary.rs	gamex-larian
+done	355	bc1c3a7c1de405fc	Families/GameX.Larian/Formats/Binary.cs	families/larian/src/formats/binary.rs	gamex-larian
 partial	43	d8ece247b5b0b1da	Families/GameX.Level5/Level5.cs	families/level5/src/level5.rs	gamex-level5
 todo	31	cc9c588e57cffe3f	Families/GameX.Lucas/Lucas.cs	families/lucas/src/lucas.rs	gamex-lucas
 partial	43	0f432a4ff16f8ae3	Families/GameX.Marvelous/Marvelous.cs	families/marvelous/src/marvelous.rs	gamex-marvelous

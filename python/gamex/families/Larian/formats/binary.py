@@ -30,7 +30,11 @@ class Head:
 class Binary_Larian(ArcBinaryT):
     def read(self, source: BinaryArchive, r: BinaryReader, tag: object = None) -> None:
         if r is None or r.length < 4: raise Exception('Binary_Larian: bad magic')
-        source.files = self.list(r)
+        try: source.files = self.list(r)
+        except Exception as e:
+            msg = 'Binary_Larian: bad magic'
+            if str(e) != msg or not self.skipPayload(source, r): raise
+            source.files = []
 
     def readData(self, source: BinaryArchive, r: BinaryReader, file: FileSource, option: object = None) -> BytesIO:
         loc = file.tag if isinstance(file.tag, Loc) else None
@@ -281,6 +285,32 @@ class Binary_Larian(ArcBinaryT):
         directory = os.path.dirname(path) or ''
         stem, ext = os.path.splitext(os.path.basename(path))
         return os.path.join(directory, f'{stem}_{part}{ext}')
+
+    def skipPayload(self, source, r) -> bool:
+        if self.numberedSibling(source, source.binPath): return True
+        r.seek(0)
+        ver = int.from_bytes(r.readBytes(4), 'little')
+        return self.chromiumPak(source.binPath, ver)
+
+    def numberedSibling(self, source, path) -> bool:
+        if not path: return False
+        stem, ext = os.path.splitext(os.path.basename(path))
+        us = stem.rfind('_')
+        if us <= 0 or us == len(stem) - 1: return False
+        for c in stem[us + 1:]:
+            if c < '0' or c > '9': return False
+        parent = os.path.join(os.path.dirname(path) or '', stem[:us] + ext)
+        return (source.vfx.fileExists(parent) if source.vfx is not None else False) or os.path.isfile(parent)
+
+    def chromiumPak(self, path, ver) -> bool:
+        if ver != 4 and ver != 5: return False
+        if not path: return False
+        if 'locales' in path.lower(): return True
+        name = os.path.basename(path)
+        low = name.lower()
+        if 'cef' in low: return True
+        if low.startswith('chrome_'): return True
+        return low == 'resources.pak' or low == 'devtools_resources.pak'
 
     def need(self, r: BinaryReader, n: int) -> None:
         if n < 0 or r.length - r.f.tell() < n: raise Exception('Binary_Larian: truncated')

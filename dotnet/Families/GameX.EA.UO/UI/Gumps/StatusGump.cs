@@ -13,7 +13,7 @@ namespace GameX.EA.UO;
 /// A missing gumpart keeps the word up, down, or locked. A click sends Send_StatLockStateRequest and cycles 0, 1, 2.
 /// Gold, weight, resists, luck, damage, followers, and the UOP combat rows come from the 0x11 player block.
 /// The buff icon opens BuffGump when none is open.
-/// The UOP corner HitBox is 16 by 16 at 540, 180. A left-up there opens one MobileHealthGump when custom bars are off.
+/// The UOP corner HitBox is 16 by 16 at 540, 180. A left-up there opens one MobileHealthGump, or HealthBarGumpCustom when CustomBarsToggled is on.
 /// </summary>
 public sealed class StatusGump : Gump {
     const ushort StatHue = 0x0386;
@@ -28,8 +28,10 @@ public sealed class StatusGump : Gump {
     int _rev = -1;
 
     public StatusGump(World world) : base(world, 0, 0) {
-        if (UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true))
+        if (UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true)) {
             UIManager.GetGump<MobileHealthGump>(UOLoginNet.PlayerSerial)?.Dispose();
+            UIManager.GetGump<HealthBarGumpCustom>(UOLoginNet.PlayerSerial)?.Dispose();
+        }
         CanCloseWithRightClick = true;
         CanMove = true;
         Add(new GumpPic(0, 0, 0x2A6C, 0));
@@ -133,10 +135,13 @@ public sealed class StatusGump : Gump {
         var ax = off.X < 0 ? -off.X : off.X;
         var ay = off.Y < 0 ? -off.Y : off.Y;
         if (ax >= 5 || ay >= 5) return;
-        if (UOSettings.GetBool("CustomBarsToggled", false)) return;
         var player = UOLoginNet.PlayerSerial;
         UIManager.GetGump<MobileHealthGump>(player)?.Dispose();
-        UIManager.Add(new MobileHealthGump(World, player) { X = X, Y = Y });
+        UIManager.GetGump<HealthBarGumpCustom>(player)?.Dispose();
+        if (UOSettings.GetBool("CustomBarsToggled", false))
+            UIManager.Add(new HealthBarGumpCustom(World, player) { X = X, Y = Y });
+        else
+            UIManager.Add(new MobileHealthGump(World, player) { X = X, Y = Y });
         if (UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true)) Dispose();
     }
 
@@ -155,6 +160,10 @@ public sealed class StatusGump : Gump {
         if (buttonID != BuffIcon) return;
         var gump = UIManager.GetGump<BuffGump>();
         if (gump == null) UIManager.Add(new BuffGump(World));
+        else {
+            gump.SetInScreen();
+            gump.BringOnTop();
+        }
     }
 
     static Label Slot(int x, int y) => new Label("", false, StatHue, 1) { X = x, Y = y, IsVisible = false };

@@ -42,6 +42,7 @@ public sealed class BuffGump : Gump {
         _button = new Button(0, 0x7585, 0x7589, 0x7589) { ButtonAction = ButtonAction.Activate };
         if (!_button.IsDisposed) Add(_button);
         PlaceChrome();
+        SetInScreen();
     }
 
     static string _sig = "";

@@ -16,6 +16,7 @@ public static class GameController {
     static int _x, _y, _scroll;
     static bool _seen, _scrollReady, _ignoreNextText;
     static AudioManager Audio;
+    static readonly HotkeysManager Hotkeys = new HotkeysManager();
     static readonly Random WarRng = new Random();
 
     /// <summary>ClassicUO PlayerMobile.DeathScreenTimer. GlobalTime.Ticks plus 1500 while the death text is up. 0 when idle.</summary>
@@ -276,6 +277,12 @@ public static class GameController {
         Ctrl = (mod & 0x00C0) != 0;
         Alt = (mod & 0x0300) != 0;
         if (scene == null || !scene.IsLoaded || scene.IsDestroyed) { _ignoreNextText = false; return; }
+        // ClassicUO HotkeysManager.TryExecuteIfBinded.
+        if (Hotkeys.TryExecuteIfBinded(key, mod, out Action bound)) {
+            bound();
+            _ignoreNextText = true;
+            return;
+        }
         // ClassicUO GameSceneInputHandler. Arms the macro. Macros.Update runs the body.
         Macro macro = null;
         var macros = (scene as LoginScene)?.World?.Macros;
@@ -405,23 +412,12 @@ public static class GameController {
 
     static void OneWheel(SceneBase scene, bool up) {
         Mouse.Update();
-        // ClassicUO OnMouseWheel. A wheel macro is this notch.
-        var macros = (scene as LoginScene)?.World?.Macros;
-        if (macros != null && CanExecuteMacro()) {
-            var macro = macros.FindMacro(up, Alt, Ctrl, Shift);
-            if (macro != null && macro.Items is MacroObject mac) {
-                macros.SetMacroToExecute(mac);
-                macros.WaitingBandageTarget = false;
-                macros.WaitForTargetTimer = 0;
-                macros.Update();
-                return;
-            }
-        }
+        // ClassicUO GameController: if (!Scene.OnMouseWheel(up)) UIManager.OnMouseWheel(up).
         if (!scene.OnMouseWheel(up)) UIManager.OnMouseWheel(up);
     }
 
     /// <summary>ClassicUO CanExecuteMacro. WorldGump.Say stands in for the unconstructed system chat box.</summary>
-    static bool CanExecuteMacro() {
+    internal static bool CanExecuteMacro() {
         var say = UIManager.GetGump<WorldGump>()?.Say;
         return say != null && UIManager.KeyboardFocusControl == say;
     }

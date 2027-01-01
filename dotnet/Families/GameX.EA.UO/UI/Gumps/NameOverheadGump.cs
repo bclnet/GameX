@@ -20,7 +20,7 @@ namespace GameX.EA.UO;
 /// An item name is the property text, otherwise the tiledata name with ClassicUO plural and capital words, otherwise cliloc 1020000 plus the graphic.
 /// A mobile plate locks its place while the pointer stays on it.
 /// A right-click closes that serial until the handles turn off. 0xD6 is not requested.
-/// A mobile drag opens MobileHealthGump. A damageable item drag opens that same bar. Any other item drag lifts that serial the same way LoginScene.PickUpWorld does.
+/// A mobile drag opens MobileHealthGump, or HealthBarGumpCustom when CustomBarsToggled is on. A damageable item drag opens that same bar. Any other item drag lifts that serial the same way LoginScene.PickUpWorld does.
 /// </summary>
 public class NameOverheadGump : Gump {
     const int PlateW = 104;
@@ -244,14 +244,21 @@ public class NameOverheadGump : Gump {
         }
         // ClassicUO UIManager.IsDragging. GameX has no public IsDragging; DraggingControl is the open drag.
         if (UIManager.DraggingControl != null) return;
-        // Custom bars stay out. LoginScene leaves the existing bar when that flag is on.
-        if (UOSettings.GetBool("CustomBarsToggled", false)) return;
         UIManager.GetGump<MobileHealthGump>(LocalSerial)?.Dispose();
+        UIManager.GetGump<HealthBarGumpCustom>(LocalSerial)?.Dispose();
         if (LocalSerial == UOLoginNet.PlayerSerial && UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true))
             StatusGumpOld.FindOpen()?.Dispose();
-        var bar = new MobileHealthGump(World, LocalSerial);
-        bar.X = Mouse.LClickPosition.X - (bar.Width >> 1);
-        bar.Y = Mouse.LClickPosition.Y - (bar.Height >> 1);
+        Gump bar;
+        if (UOSettings.GetBool("CustomBarsToggled", false)) {
+            bar = new HealthBarGumpCustom(World, LocalSerial);
+            bar.X = Mouse.Position.X - (bar.Width >> 1);
+            bar.Y = Mouse.Position.Y - (bar.Height >> 1);
+        }
+        else {
+            bar = new MobileHealthGump(World, LocalSerial);
+            bar.X = Mouse.LClickPosition.X - (bar.Width >> 1);
+            bar.Y = Mouse.LClickPosition.Y - (bar.Height >> 1);
+        }
         UIManager.Add(bar);
         UIManager.AttemptDragControl(bar, true);
     }

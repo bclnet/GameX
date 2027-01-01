@@ -27,6 +27,7 @@ public sealed class AudioManager {
     static MethodInfo _playEffect;
     static MethodInfo _playScore;
     static MethodInfo _setVolume;
+    static MethodInfo _setMasterVolume;
     static bool _uoMusicLooked;
 
     public int LoginMusicIndex { get; private set; }
@@ -55,15 +56,15 @@ public sealed class AudioManager {
     public void OnWindowDeactivated() {
         IsActive = false;
         if (!_canReproduceAudio || ReproduceSoundsInBackground) return;
-        // device playback stays on UoMp3
         _masterVolume = 0;
+        ApplyMasterVolume(_masterVolume);
     }
 
     public void OnWindowActivated() {
         IsActive = true;
         if (!_canReproduceAudio || ReproduceSoundsInBackground) return;
-        // device playback stays on UoMp3
         _masterVolume = 1;
+        ApplyMasterVolume(_masterVolume);
     }
 
     public void PlaySound(int index) {
@@ -268,6 +269,7 @@ public sealed class AudioManager {
                 _playEffect = type?.GetMethod("PlayEffect", new[] { typeof(int), typeof(float) });
                 _playScore = type?.GetMethod("PlayScore");
                 _setVolume = type?.GetMethod("SetVolume");
+                _setMasterVolume = type?.GetMethod("SetMasterVolume");
                 _uoMusicLooked = true;
             }
             catch { _uoMusicLooked = true; }
@@ -280,6 +282,15 @@ public sealed class AudioManager {
         try {
             UoMusicMethod(true);
             _setVolume?.Invoke(null, new object[] { volume });
+        }
+        catch { }
+    }
+
+    // ClassicUO AudioManager writes SoundEffect.MasterVolume. UO cannot reference Mg.
+    static void ApplyMasterVolume(float volume) {
+        try {
+            UoMusicMethod(true);
+            _setMasterVolume?.Invoke(null, new object[] { volume });
         }
         catch { }
     }

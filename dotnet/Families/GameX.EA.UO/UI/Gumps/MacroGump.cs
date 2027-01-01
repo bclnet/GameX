@@ -19,6 +19,12 @@ public sealed class MacroGump : Gump {
 
     bool _placed;
 
+    public static void OpenMacroGump(World world, string name) {
+        var macroGump = UIManager.GetGump<MacroGump>();
+        macroGump?.Dispose();
+        UIManager.Add(new MacroGump(world, name));
+    }
+
     public MacroGump(World world, string name) : base(world, 0, 0) {
         CanMove = true;
         CanCloseWithRightClick = true;
@@ -30,6 +36,7 @@ public sealed class MacroGump : Gump {
         Place();
         Add(new Label("Edit macro: " + (name ?? ""), true, 15, 1) { X = 20, Y = 2 });
         Add(new MacroControl(this, name, true) { X = 20, Y = 20 });
+        SetInScreen();
         // Profile path is not ported.
     }
 

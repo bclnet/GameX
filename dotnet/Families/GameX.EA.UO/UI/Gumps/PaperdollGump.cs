@@ -240,10 +240,16 @@ public sealed class PaperdollGump : TextContainerGump {
             case Buttons.Help:
                 UOLoginNet.Send(OutgoingPackets.Send_HelpRequest());
                 break;
-            case Buttons.Options:
-                // ClassicUO OpenSettings; an already-open gump stays put.
-                if (UIManager.GetGump<OptionsGump>() == null) UIManager.Add(new OptionsGump(World));
+            case Buttons.Options: {
+                OptionsGump opt = UIManager.GetGump<OptionsGump>();
+                if (opt == null) {
+                    opt = new OptionsGump(World);
+                    UIManager.Add(opt);
+                    opt.SetInScreen();
+                }
+                else opt.SetInScreen();
                 break;
+            }
             case Buttons.LogOut:
                 // ClassicUO RequestQuitGame always adds the quit question.
                 UIManager.Add(new QuestionGump(World, "Quit\nUltima Online?", yes => {
@@ -252,14 +258,17 @@ public sealed class PaperdollGump : TextContainerGump {
                 }));
                 break;
             case Buttons.Journal:
-                // ClassicUO GameActions.OpenJournal. SetInScreen and BringOnTop stay out.
                 if (UOSettings.GetBool("UseAlternateJournal", false)) {
                     UIManager.Add(new ResizableJournal(World));
                     break;
                 }
                 var journal = UIManager.GetGump<JournalGump>();
                 if (journal == null) UIManager.Add(new JournalGump(World) { X = 64, Y = 64 });
-                else if (journal.Minimized) journal.Minimized = false;
+                else {
+                    journal.SetInScreen();
+                    journal.BringOnTop();
+                    if (journal.Minimized) journal.Minimized = false;
+                }
                 break;
             case Buttons.Quests:
                 UOLoginNet.Send(OutgoingPackets.Send_QuestMenuRequest(UOLoginNet.PlayerSerial));
@@ -280,19 +289,30 @@ public sealed class PaperdollGump : TextContainerGump {
             case Buttons.Status:
                 if (_player) {
                     UIManager.GetGump<MobileHealthGump>(LocalSerial)?.Dispose();
-                    if (StatusGumpOld.FindOpen() == null) {
-                        var status = StatusGumpOld.Create(World);
+                    UIManager.GetGump<HealthBarGumpCustom>(LocalSerial)?.Dispose();
+                    var status = StatusGumpOld.FindOpen();
+                    if (status == null) {
+                        status = StatusGumpOld.Create(World);
                         status.X = Mouse.Position.X - 100;
                         status.Y = Mouse.Position.Y - 25;
                         UIManager.Add(status);
                     }
+                    else status.BringOnTop();
                 }
-                else if (UIManager.GetGump<MobileHealthGump>(LocalSerial) == null && !UOSettings.GetBool("CustomBarsToggled", false)) {
-                    GumpMetrics.TrySize(0x0804, out var w, out _);
-                    UIManager.Add(new MobileHealthGump(World, LocalSerial) {
-                        X = Mouse.Position.X - (w >> 1),
-                        Y = Mouse.Position.Y - 5,
-                    });
+                else if (UIManager.GetGump<MobileHealthGump>(LocalSerial) == null && UIManager.GetGump<HealthBarGumpCustom>(LocalSerial) == null) {
+                    if (UOSettings.GetBool("CustomBarsToggled", false)) {
+                        UIManager.Add(new HealthBarGumpCustom(World, LocalSerial) {
+                            X = Mouse.Position.X - (HealthBarGumpCustom.HPB_WIDTH >> 1),
+                            Y = Mouse.Position.Y - 5,
+                        });
+                    }
+                    else {
+                        GumpMetrics.TrySize(0x0804, out var w, out _);
+                        UIManager.Add(new MobileHealthGump(World, LocalSerial) {
+                            X = Mouse.Position.X - (w >> 1),
+                            Y = Mouse.Position.Y - 5,
+                        });
+                    }
                 }
                 break;
         }
@@ -1081,15 +1101,19 @@ public sealed class PaperdollGump : TextContainerGump {
         public PartyPic(PaperdollGump owner, int x) : base(x, 196, 0x07D2, 0) => _owner = owner;
 
         public override bool OnMouseDoubleClick(int x, int y, int button) {
-            // ClassicUO party MouseDoubleClick opens only on Left. The GumpPic default still bubbles. BringOnTop is not in this tree.
-            if (button == 1 && UIManager.GetGump<PartyGump>() == null) {
-                var party = new PartyGump(_owner.World);
-                var s = Mouse.Current;
-                var bw = s.BufW > 0 ? s.BufW : 640;
-                var bh = s.BufH > 0 ? s.BufH : 480;
-                party.X = bw / 2 - 272;
-                party.Y = bh / 2 - 240;
-                UIManager.Add(party);
+            // ClassicUO party MouseDoubleClick opens only on Left. The GumpPic default still bubbles.
+            if (button == 1) {
+                var party = UIManager.GetGump<PartyGump>();
+                if (party == null) {
+                    party = new PartyGump(_owner.World);
+                    var s = Mouse.Current;
+                    var bw = s.BufW > 0 ? s.BufW : 640;
+                    var bh = s.BufH > 0 ? s.BufH : 480;
+                    party.X = bw / 2 - 272;
+                    party.Y = bh / 2 - 240;
+                    UIManager.Add(party);
+                }
+                else party.BringOnTop();
             }
             return base.OnMouseDoubleClick(x, y, button);
         }

@@ -67,6 +67,7 @@ public sealed class ContainerGump : TextContainerGump {
                 _hideIfEmpty = true;
             }
         }
+        SetInScreen();
     }
 
     /// <summary>ClassicUO BuildGump. Recreates the bag, minimizer, and corpse eye at GetScale.</summary>
@@ -150,6 +151,7 @@ public sealed class ContainerGump : TextContainerGump {
             for (var i = 0; i < Children.Count; i++)
                 Children[i].IsVisible = !value;
             if (_back != null && !_back.IsDisposed) _back.IsVisible = true;
+            SetInScreen();
         }
     }
 

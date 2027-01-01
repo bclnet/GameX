@@ -120,14 +120,20 @@ public sealed class TopBarGump : Gump {
                 if (player == 0) break;
                 var paper = UIManager.GetGump<PaperdollGump>(player);
                 if (paper == null) UOLoginNet.Send(OutgoingPackets.Send_DoubleClick(player | 0x80000000));
-                else if (paper.IsMinimized) paper.IsMinimized = false;
+                else {
+                    if (paper.IsMinimized) paper.IsMinimized = false;
+                    paper.SetInScreen();
+                }
                 break;
             case Buttons.Backpack:
                 var pack = UOLoginNet.PlayerBackpack;
                 if (pack == 0) break;
                 var bag = UIManager.GetGump<ContainerGump>(pack);
                 if (bag == null) UOLoginNet.Use(pack);
-                else if (bag.Minimized) bag.Minimized = false;
+                else {
+                    if (bag.Minimized) bag.Minimized = false;
+                    bag.SetInScreen();
+                }
                 break;
             case Buttons.Journal:
                 if (UOSettings.GetBool("UseAlternateJournal", false)) {
@@ -136,7 +142,10 @@ public sealed class TopBarGump : Gump {
                 }
                 var journal = UIManager.GetGump<JournalGump>();
                 if (journal == null) UIManager.Add(new JournalGump(World) { X = 64, Y = 64 });
-                else if (journal.Minimized) journal.Minimized = false;
+                else {
+                    journal.SetInScreen();
+                    if (journal.Minimized) journal.Minimized = false;
+                }
                 break;
             case Buttons.Chat:
                 ChatGump.Toggle(World);
@@ -166,12 +175,18 @@ public sealed class TopBarGump : Gump {
             case Buttons.NetStats:
                 var stats = UIManager.GetGump<NetworkStatsGump>();
                 if (stats == null) UIManager.Add(new NetworkStatsGump(World, 100, 100));
-                else stats.IsVisible = !stats.IsVisible;
+                else {
+                    stats.IsVisible = !stats.IsVisible;
+                    stats.SetInScreen();
+                }
                 break;
             case Buttons.Debug:
                 var debug = UIManager.GetGump<DebugGump>();
                 if (debug == null) UIManager.Add(new DebugGump(World, 100, 100));
-                else debug.IsVisible = !debug.IsVisible;
+                else {
+                    debug.IsVisible = !debug.IsVisible;
+                    debug.SetInScreen();
+                }
                 break;
             case Buttons.UOStore:
                 if ((UltimaOnline.Current?.Version ?? 0) >= ClientVersion.CV_706400)

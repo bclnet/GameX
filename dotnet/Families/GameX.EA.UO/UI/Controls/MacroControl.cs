@@ -70,8 +70,15 @@ public class MacroControl : Control {
             case (int)Buttons.OpenMacroOptions:
                 UIManager.GetGump<MacroGump>()?.Dispose();
                 var options = UIManager.GetGump<OptionsGump>();
-                if (options != null) options.ChangePage(4);
-                else UIManager.Add(new OptionsGump(Owner.World, 4));
+                if (options != null) {
+                    options.ChangePage(4);
+                    options.SetInScreen();
+                }
+                else {
+                    options = new OptionsGump(Owner.World, 4);
+                    UIManager.Add(options);
+                    options.SetInScreen();
+                }
                 break;
         }
     }

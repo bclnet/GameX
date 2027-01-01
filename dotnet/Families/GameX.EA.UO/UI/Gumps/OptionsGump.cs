@@ -1021,8 +1021,10 @@ public sealed class OptionsGump : Gump {
         else UseOldStatusGump = On(_useOldStatus, UseOldStatusGump);
         if (_statusGumpBarMutuallyExclusive != null && _statusGumpBarMutuallyExclusive.IsChecked != StatusGumpBarMutuallyExclusive) {
             StatusGumpBarMutuallyExclusive = _statusGumpBarMutuallyExclusive.IsChecked;
-            if (StatusGumpBarMutuallyExclusive && StatusGumpOld.FindOpen() != null)
+            if (StatusGumpBarMutuallyExclusive && StatusGumpOld.FindOpen() != null) {
                 UIManager.GetGump<MobileHealthGump>(UOLoginNet.PlayerSerial)?.Dispose();
+                UIManager.GetGump<HealthBarGumpCustom>(UOLoginNet.PlayerSerial)?.Dispose();
+            }
         }
         else StatusGumpBarMutuallyExclusive = On(_statusGumpBarMutuallyExclusive, StatusGumpBarMutuallyExclusive);
         if (_gameWindowWidth != null && int.TryParse(_gameWindowWidth.Text, out var gw)) GameWindowWidth = gw;
@@ -1173,7 +1175,30 @@ public sealed class OptionsGump : Gump {
         ShowTargetRangeIndicator = On(_showTargetRangeIndicator, ShowTargetRangeIndicator);
         NameOverheadToggled = On(_nameOverheadAlwaysOn, NameOverheadToggled);
         NameOverheadShowHpBar = On(_nameOverheadShowHpBar, NameOverheadShowHpBar);
+        var wasCustomBars = CustomBarsToggled;
         CustomBarsToggled = On(_customBars, CustomBarsToggled);
+        if (wasCustomBars != CustomBarsToggled) {
+            if (CustomBarsToggled) {
+                var standard = new List<MobileHealthGump>();
+                for (var n = UIManager.Gumps.First; n != null; n = n.Next)
+                    if (!n.Value.IsDisposed && n.Value is MobileHealthGump bar) standard.Add(bar);
+                for (var i = 0; i < standard.Count; i++) {
+                    var healthbar = standard[i];
+                    UIManager.Add(new HealthBarGumpCustom(World, healthbar.LocalSerial) { X = healthbar.X, Y = healthbar.Y });
+                    healthbar.Dispose();
+                }
+            }
+            else {
+                var custom = new List<HealthBarGumpCustom>();
+                for (var n = UIManager.Gumps.First; n != null; n = n.Next)
+                    if (!n.Value.IsDisposed && n.Value is HealthBarGumpCustom bar) custom.Add(bar);
+                for (var i = 0; i < custom.Count; i++) {
+                    var healthbar = custom[i];
+                    UIManager.Add(new MobileHealthGump(World, healthbar.LocalSerial) { X = healthbar.X, Y = healthbar.Y });
+                    healthbar.Dispose();
+                }
+            }
+        }
         CBBlackBGToggled = On(_customBarsBBG, CBBlackBGToggled);
         SaveHealthbars = On(_saveHealthbars, SaveHealthbars);
 
@@ -1192,7 +1217,10 @@ public sealed class OptionsGump : Gump {
         var info = UIManager.GetGump<InfoBarGump>();
         if (ShowInfoBar) {
             if (info == null) UIManager.Add(new InfoBarGump(World) { X = 300, Y = 300 });
-            else info.ResetItems();
+            else {
+                info.ResetItems();
+                info.SetInScreen();
+            }
         }
         else info?.Dispose();
 

@@ -721,6 +721,22 @@ public class WorldGump : Gump {
         return false;
     }
 
+    /// <summary>Last-paint screen rect of a mobile stamp. Drag-select uses this in place of ClassicUO FrameInfo plus Camera.WorldToScreen.</summary>
+    public static bool TryMobileStamp(uint serial, out int x, out int y, out int w, out int h) {
+        x = y = w = h = 0;
+        if (serial == 0) return false;
+        for (var i = 0; i < _picked.Count; i++) {
+            var s = _picked[i];
+            if (s.Kind != 3 || s.Serial != serial) continue;
+            x = s.X;
+            y = s.Y;
+            w = s.DestW > 0 ? s.DestW : s.W;
+            h = s.DestH > 0 ? s.DestH : s.H;
+            return w > 0 && h > 0;
+        }
+        return false;
+    }
+
     static bool Opaque(byte[] px, int w, int x, int y) {
         var i = (y * w + x) * 2;
         var c = (ushort)(px[i] | (px[i + 1] << 8));
@@ -1087,9 +1103,42 @@ public class WorldGump : Gump {
         // ClassicUO GameScene draws weather in the world pass, before DrawUI health lines and world text.
         DrawWeather(sink, ox, oy, scale);
         World.HealthLines.Draw(ox, oy);
+        // ClassicUO GameCursor.Draw ShowTargetRangeIndicator after AuraOnMouse. TryRange is Chebyshev on the last pick.
+        if (World.TargetManager.TryRange(out var range)) {
+            var dist = range.ToString();
+            sink.DrawText(UIManager.MouseX - 26, UIManager.MouseY - 21, dist, 1, 3);
+            sink.DrawText(UIManager.MouseX - 25, UIManager.MouseY - 20, dist, 0, 3);
+        }
+        DrawPreview(sink, ox, oy, assets, px, py, pz);
         // ClassicUO GameScene.DrawUI draws health lines, then WorldTextManager.ProcessWorldText(true) and Draw.
         World.WorldTextManager.ProcessWorldText(true);
         World.WorldTextManager.Draw(ox, oy, 0);
+    }
+
+    /// <summary>ClassicUO GameScene.AddMultiTargetLiteView without a GameObject. Stamps MultiTargetInfo.Model at the TryPick tile minus the packet offsets.</summary>
+    void DrawPreview(IGumpArt sink, int ox, int oy, Assets assets, int px, int py, int pz) {
+        var info = World.TargetManager.MultiTargetInfo;
+        if (info == null || assets == null) return;
+        if (!TryPick(UIManager.MouseX, UIManager.MouseY, out var hit)) return;
+        var gx = hit.X - info.XOff;
+        var gy = hit.Y - info.YOff;
+        var gz = hit.Z - info.ZOff;
+        ViewCenter(out var cx, out var cy);
+        var dx = gx - px;
+        var dy = gy - py;
+        var sx = cx + (dx - dy) * 22;
+        var sy = cy + (dx + dy) * 22 - (gz - pz) * 4;
+        var id = info.Model + 0x4000;
+        if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah) || ap == null || aw <= 0 || ah <= 0) return;
+        var key = 0x560000 | id;
+        var shown = ap;
+        var hue = info.Hue;
+        if ((hue & 0x8000) != 0) hue = (ushort)(hue & 0x7FFF);
+        if ((hue & 0x3FFF) != 0) {
+            key = HueKey(key, hue, false);
+            shown = TintOf(key, ap, aw, ah, hue, false);
+        }
+        sink.DrawRaw(key, ox + sx - aw / 2, oy + sy - ah + 22, aw, ah, shown, aw, ah);
     }
 
     void AddBody(Assets assets, int ox, int oy, uint serial, int body, int direction, int dx, int dy, int z, ushort storedHue) {

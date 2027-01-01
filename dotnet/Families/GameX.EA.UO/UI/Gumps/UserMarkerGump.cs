@@ -93,6 +93,7 @@ public sealed class UserMarkersGump : Gump {
         Add(_iconLabel);
         Add(Act(isEdit ? "Edit" : "Create", AddId, 16, H - 32));
         Add(Act("Cancel", CancelId, 100, H - 32));
+        SetInScreen();
     }
 
     public override void OnButtonClick(int buttonID) {

@@ -24,6 +24,7 @@ public sealed class IgnoreManagerGump : Gump {
         CanMove = true;
         CanCloseWithRightClick = true;
         Build();
+        SetInScreen();
     }
 
     /// <summary>False for a null or empty name. Otherwise Contains with the default comparer, which is ordinal and case-sensitive.</summary>

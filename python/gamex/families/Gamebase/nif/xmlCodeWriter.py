@@ -427,7 +427,9 @@ class Class:
             elif self.ver2: vercond = f'ZV <= 0x{self.ver2:08X}'
             elif self.ver1: vercond = f'ZV >= 0x{self.ver1:08X}'
             else: vercond = ''
-            vercond += f'{' && ' if vercond else ''}{z}' if (z := e.attrib.get('vercond')) else ''
+            if z := e.attrib.get('vercond'):
+                z = z.strip()
+                vercond = f'{vercond} && ({z})' if vercond else z
             vercond += f'{' && ' if vercond else ''}(ZUV == {z})' if (z := e.attrib.get('userver')) else ''
             vercond += f'{' && ' if vercond else ''}(ZUV2 == {z})' if (z := e.attrib.get('userver2')) else ''
             vercond = verReplace(vercond).replace('User Version 2 ', 'ZUV2 ').replace('User Version ', 'ZUV ').replace('Version ', 'ZV ')
@@ -457,7 +459,7 @@ class Class:
                         cs = cw.types[self.type][MA](root.cond(parent, arr1, cw)[CS])[CS].replace('<T>', f'<{self.templatecs or 'T'}>'); py = cw.types[self.type][MA](root.cond(parent, arr1, cw)[PY])[PY].replace('[T]', f'[{self.templatepy or 'T'}]')
                         if arr1.startswith('L'): cs = cs.replace('Read', f'Read{arr1}', 1).replace(f'{arr1})', ')').replace(', )', ')'); py = py.replace('read', f'read{arr1}', 1).replace(f'{arr1})', ')').replace(', )', ')')
                         if self.arr2:
-                            if self.arr2.endswith('[i]'): cs = f'r.ReadFArray((k, i) => {cs}, {self.arr1})'; py = f'r.readFArray(lambda k, i: {py}, {self.arr1})'
+                            if self.arr2.endswith('[i]'): cs = f'r.ReadFIArray((k, i) => {cs}, {self.arr1})'; py = f'r.readFIArray(lambda k, i: {py}, {self.arr1})'
                             else: cs = f'r.ReadFArray(k => {cs}, {self.arr1})'; py = f'r.readFArray(lambda k: {py}, {self.arr1})'
                     if self.template: cs = cs.replace('{T}', self.templatecs); py = py.replace('{T}', self.templatepy)
                 elif 'calculated' in root.custom: (cs, py) = root.custom['calculated'](self.name)
@@ -547,13 +549,18 @@ class Class:
             manyLambda]
     def __repr__(self): return f'class: {self.name}'
     def addcond(self, parent: object, s: object, cw: XmlCodeWriter) -> list[str]:
-        if s.cond and s.vercond and s.extcond: return self.cond(parent, f'{s.vercond} && {s.cond} && {s.extcond}', cw)
-        elif s.cond and s.vercond: return self.cond(parent, f'{s.vercond} && {s.cond}', cw)
-        elif s.cond and s.extcond: return self.cond(parent, f'{s.cond} && {s.extcond}', cw)
-        elif s.vercond and s.extcond: return self.cond(parent, f'{s.vercond} && {s.extcond}', cw)
-        elif s.cond: return self.cond(parent, s.cond, cw)
-        elif s.vercond: return self.cond(parent, s.vercond, cw)
-        elif s.extcond: return self.cond(parent, s.extcond, cw)
+        def wrap(x):
+            if not x: return x
+            t = x.strip()
+            return f'({t})' if '||' in t and not (t.startswith('(') and t.endswith(')')) else t
+        vc, c, e = wrap(s.vercond), wrap(s.cond), wrap(s.extcond)
+        if c and vc and e: return self.cond(parent, f'{vc} && {c} && {e}', cw)
+        elif c and vc: return self.cond(parent, f'{vc} && {c}', cw)
+        elif c and e: return self.cond(parent, f'{c} && {e}', cw)
+        elif vc and e: return self.cond(parent, f'{vc} && {e}', cw)
+        elif c: return self.cond(parent, c, cw)
+        elif vc: return self.cond(parent, vc, cw)
+        elif e: return self.cond(parent, e, cw)
         elif s.kind == 'switch': return self.cond(parent, s.inits[0].cond, cw)
         else: return [None, None]
     def cond(self, parent: object, s: str, cw: XmlCodeWriter) -> list[str]:
@@ -593,16 +600,18 @@ class Class:
                         case 'ushort' | 'short': this.arr1 = 'L16'
                         case 'byte': this.arr1 = 'L8'
                     del values[i-1]
-            elif name.startswith('Has') and type == 'bool': # and not prev.cond:
-                found = False
-                vercond = prev.vercond
-                prev.kind = 'var?'
-                for j in range(i, len(values)):
-                    k = values[j]
-                    if name == k.cond and k.vercond.startswith(vercond): found = True
-                    else: break
-                if not found: continue
-                for s in values[i:j+1]: s.cond = s.cond.replace(name, f'B32:{name}')
+            elif name.startswith('Has') and type in ('bool', 'bool8'): # and not prev.cond:
+                def hasCond(cond):
+                    if not cond: return False
+                    c = cond.strip()
+                    if c.startswith('(') and c.endswith(')') and '(' not in c[1:]: c = c[1:-1].strip()
+                    return c == name
+                vercond = prev.vercond or ''
+                j = i
+                while j < len(values) and hasCond(values[j].cond) and (values[j].vercond or '').startswith(vercond):
+                    j += 1
+                if j == i: continue
+                for s in values[i:j]: s.cond = s.cond.replace(name, f'B32:{name}')
                 del values[i-1]
                     
         # condFlag
@@ -635,7 +644,10 @@ class Class:
         for i in range(len(inits) - 1, 0, -1):
             t = inits[i]; p = inits[i-1]; j = i
             ifn = 'X' if t.cond and t.cond == p.cond and t.vercond and t.vercond == p.vercond else 'C' if t.cond and t.cond == p.cond else 'V' if t.vercond and t.vercond == p.vercond else 'A'
-            if ifx and ifc != ifn: addIf(i, t, ifx, ifc); ifx = None
+            if ifx and ifc != ifn:
+                addIf(i, t, ifx, ifc); ifx = None
+                ifc = ifn
+                continue
             if ifn != 'A':
                 if not ifx: ifx = Class.If(self, None, None, None, 'if')
                 if ifn == 'X' or ifn == 'C': ifx.cond = t.cond; t.cond = None

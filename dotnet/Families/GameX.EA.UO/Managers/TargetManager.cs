@@ -405,4 +405,29 @@ public sealed class TargetManager {
         if (body == 0x0192 || body == 0x0193 || body == 0x025F || body == 0x0260 || body == 0x02B6 || body == 0x02B7) return true;
         return UOLoginNet.IsDead(UOLoginNet.PlayerSerial);
     }
+
+    /// <summary>ClassicUO GameCursor ShowTargetRangeIndicator. Chebyshev GameObject.Distance from RangeX/RangeY. TryPick stands in for SelectedObject.Object. Returns false unless targeting, the option is on, the mouse is over the world, and a pick exists.</summary>
+    public bool TryRange(out int range) {
+        range = 0;
+        if (!IsTargeting) return false;
+        if (!UOSettings.GetBool("ShowTargetRangeIndicator", false)) return false;
+        if (UIManager.DraggingControl != null || UIManager.IsModalOpen) return false;
+        var over = UIManager.MouseOverControl;
+        if (over != null && over is not WorldGump) return false;
+        if (!WorldGump.TryPick(UIManager.MouseX, UIManager.MouseY, out var hit)) return false;
+        if (UOLoginNet.PlayerSerial == 0) {
+            range = ushort.MaxValue;
+            return true;
+        }
+        if (hit.Serial == UOLoginNet.PlayerSerial) {
+            range = 0;
+            return true;
+        }
+        var dx = hit.X - UOLoginNet.RangeX;
+        var dy = hit.Y - UOLoginNet.RangeY;
+        if (dx < 0) dx = -dx;
+        if (dy < 0) dy = -dy;
+        range = dx > dy ? dx : dy;
+        return true;
+    }
 }

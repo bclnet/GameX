@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Netcode.UO;
+using System.Xml;
 
 namespace GameX.EA.UO;
 
@@ -42,6 +43,11 @@ public sealed class SkillButtonGump : AnchorableGump {
     public GumpType GumpType { get; }
 
     public int Index => _index;
+
+    public override void Save(XmlTextWriter writer) {
+        base.Save(writer);
+        writer.WriteAttributeString("id", _index.ToString());
+    }
 
     public static SkillButtonGump Find(int index) {
         for (var n = UIManager.Gumps.Last; n != null; n = n.Previous)

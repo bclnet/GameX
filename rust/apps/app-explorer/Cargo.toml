@@ -39,6 +39,7 @@ gamex-goldenarc = { path = "../../families/goldenarc" }
 gamex-iw = { path = "../../families/iw" }
 gamex-lucas = { path = "../../families/lucas" }
 gamex-capcom = { path = "../../families/capcom" }
+gamex-larian = { path = "../../families/larian" }
 openx = { path = "../../../OpenX/rust/core/openx" }
 openx-poly = { path = "../../../OpenX/rust/core/poly" }
 openx-engine-bgfx = { path = "../../../OpenX/rust/engines/bgfx" }

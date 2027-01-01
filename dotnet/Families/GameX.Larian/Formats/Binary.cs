@@ -31,7 +31,11 @@ public class Binary_Larian : ArcBinary<Binary_Larian> {
 
     public override Task Read(BinaryArchive source, BinaryReader r, object tag) {
         if (r == null || r.BaseStream.Length < 4) throw new FormatException("Binary_Larian: bad magic");
-        source.Files = List(r);
+        try { source.Files = List(r); }
+        catch (FormatException e) when (e.Message == "Binary_Larian: bad magic") {
+            if (!SkipPayload(source, r)) throw;
+            source.Files = new List<FileSource>();
+        }
         return Task.CompletedTask;
     }
 
@@ -299,6 +303,35 @@ public class Binary_Larian : ArcBinary<Binary_Larian> {
     static string PartPath(string path, int part) {
         var dir = Path.GetDirectoryName(path) ?? "";
         return Path.Combine(dir, $"{Path.GetFileNameWithoutExtension(path)}_{part}{Path.GetExtension(path)}");
+    }
+
+    // A part payload is {stem}_{digits}.pak beside the LSPK {stem}.pak. Chromium launcher paks are version 4 or 5.
+    static bool SkipPayload(BinaryArchive source, BinaryReader r) {
+        if (NumberedSibling(source, source.BinPath)) return true;
+        r.BaseStream.Position = 0;
+        var ver = r.ReadUInt32();
+        return ChromiumPak(source.BinPath, ver);
+    }
+
+    static bool NumberedSibling(BinaryArchive source, string path) {
+        if (string.IsNullOrEmpty(path)) return false;
+        var stem = Path.GetFileNameWithoutExtension(path);
+        var us = stem.LastIndexOf('_');
+        if (us <= 0 || us == stem.Length - 1) return false;
+        for (var i = us + 1; i < stem.Length; i++) if (stem[i] < '0' || stem[i] > '9') return false;
+        var parent = Path.Combine(Path.GetDirectoryName(path) ?? "", stem.Substring(0, us) + Path.GetExtension(path));
+        return (source.Vfx?.FileExists(parent) ?? false) || File.Exists(parent);
+    }
+
+    static bool ChromiumPak(string path, uint ver) {
+        if (ver != 4 && ver != 5) return false;
+        if (string.IsNullOrEmpty(path)) return false;
+        if (path.IndexOf("locales", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+        var name = Path.GetFileName(path);
+        if (name.IndexOf("cef", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+        if (name.StartsWith("chrome_", StringComparison.OrdinalIgnoreCase)) return true;
+        return name.Equals("resources.pak", StringComparison.OrdinalIgnoreCase)
+            || name.Equals("devtools_resources.pak", StringComparison.OrdinalIgnoreCase);
     }
 
     static void Need(BinaryReader r, long n) {

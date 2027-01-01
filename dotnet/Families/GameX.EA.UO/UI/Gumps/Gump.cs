@@ -1,6 +1,7 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Netcode.UO;
+using System.Xml;
 
 namespace GameX.EA.UO;
 
@@ -39,6 +40,18 @@ public class Gump : Control {
     }
 
     public override bool Draw(int x, int y) => IsVisible && base.Draw(x, y);
+
+    /// <summary>ClassicUO Gump.Save. type, x, y, serial. Subclasses add extra attributes.</summary>
+    public virtual void Save(XmlTextWriter writer) {
+        if (writer == null) return;
+        writer.WriteAttributeString("type", ((int)GumpLayout.TypeOf(this)).ToString());
+        writer.WriteAttributeString("x", X.ToString());
+        writer.WriteAttributeString("y", Y.ToString());
+        writer.WriteAttributeString("serial", LocalSerial.ToString());
+    }
+
+    /// <summary>ClassicUO Gump.Restore. Empty unless a subclass stores extra attributes.</summary>
+    public virtual void Restore(XmlElement xml) { }
 
     /// <summary>ClassicUO Gump.OnDragEnd. A quarter of the gump stays on screen. This client has no Camera, so the backbuffer is ClientBounds.</summary>
     public virtual void OnDragEnd() {

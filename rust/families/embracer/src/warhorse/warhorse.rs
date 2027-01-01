@@ -7,7 +7,7 @@
 // Any other extension throws. CryEngine files use `CrytekArchive::assetFactory`
 // (`.xml` is `Binary_CryXml`, `.cgf` / `.cga` / `.chr` / `.skin` / `.anim` are
 // `Binary_CryFile`). Every other game uses `UncoreArchive` with no additions.
-// `Binary_Cry3` still fails in `ZipArchiveX` (`ZipKind.Cry3`).
+// `Binary_Cry3` lists a Cry3 pak from ZipArchiveX. A short stream still fails there.
 // ITransformAsset is not wired: UnknownTransform is a stub, the same choice as Crystal.
 // The Explorer must call register(), or opening Warhorse fails with "unknown ArchiveType".
 

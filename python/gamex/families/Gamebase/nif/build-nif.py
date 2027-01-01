@@ -45,7 +45,7 @@ using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using static OpenStack;
+using OpenX;
 #pragma warning disable CS9113, CS0108
 
 namespace GameX.Gamebase.Formats.Gamebryo;
@@ -156,7 +156,7 @@ static class Z {
         else if (typeof(T) == typeof(Color4)) { return (T)(object)new Color4(r); }
         else throw new NotImplementedException($"Tried to read an unsupported type: {typeof(T)}");
     }
-    public static byte ReadBool8(NiReader r) => r.V > 0x04000002 ? r.ReadByte() : (byte)r.ReadUInt32();
+    public static byte ReadBool8(NiReader r) => r.V > 0x04000002 ? r.ReadByte() : (byte)(r.ReadUInt32() != 0 ? 1 : 0);
     public static bool ReadBool(NiReader r) => r.V > 0x04000002 ? r.ReadByte() != 0 : r.ReadUInt32() != 0;
     public static string String(NiReader r) => r.V < 0x14010003 ? r.ReadL32AString() : throw new Exception("HERE");
     public static string StringRef(NiReader r, int? p) => default;
@@ -331,7 +331,7 @@ class Z:
             case '[Color4]': return Color4(r)
             case _: raise NotImplementedError(f'Tried to read an unsupported type: {s.t}')
     @staticmethod
-    def readBool8(r: NiReader) -> int: return r.readByte() if r.v > 0x04000002 else r.readUInt32()
+    def readBool8(r: NiReader) -> int: return r.readByte() if r.v > 0x04000002 else (1 if r.readUInt32() != 0 else 0)
     @staticmethod
     def readBool(r: NiReader) -> bool: return r.readByte() != 0 if r.v > 0x04000002 else r.readUInt32() != 0
     @staticmethod
@@ -636,7 +636,7 @@ DesSer.add({'Ref':RefJsonConverter, 'TexCoord':TexCoordJsonConverter, 'Triangle'
         if (nodeType.StartsWith("NiDataStream\\x01")) nodeType = Z.ExtractRTTIArgs(r, nodeType);
         switch (nodeType) {
 BODY
-            default: { Log.info($"Tried to read an unsupported NiObject type ({nodeType})."); return null; }
+            default: { Log.Info($"Tried to read an unsupported NiObject type ({nodeType})."); return null; }
         }
     }
 '''.replace('BODY', body)))
@@ -688,7 +688,9 @@ BODY
             if self.ex == PY: values[8].default = values[9].default = '0'
             values[14].cond = values[15].cond = '(HasNormals != 0) && (((int)VectorFlags | (int)BSVectorFlags) & 4096) != 0' if self.ex == CS else '(hasNormals != 0) && ((self.vectorFlags | self.bsVectorFlags) & 4096) != 0'
             values[25].arr1 = values[26].arr1 = '((NumUVSets & 63) | ((int)VectorFlags & 63) | ((int)BSVectorFlags & 1))' if self.ex == CS else '((self.numUvSets & 63) | (self.vectorFlags & 63) | (self.bsVectorFlags & 1))'
+            values[25].cond = '(r.V <= 0x04000002 && HasUV) || (r.V > 0x04000002 && (HasVertices > 0) && (HasVertices != 15))' if self.ex == CS else '(r.v <= 0x04000002 and hasUv) or (r.v > 0x04000002 and (hasVertices > 0) and (hasVertices != 15))'
             values[20].kind = values[11].kind = values[5].kind = 'var?'
+            values[24].kind = 'var?'
         def NiKeyframeData_values(s, values):
             values[2].cond = 'RotationType != KeyType.XYZ_ROTATION_KEY' if self.ex == CS else 'self.rotationType != KeyType.XYZ_ROTATION_KEY'
             values[4].cond = values[3].cond = 'RotationType == KeyType.XYZ_ROTATION_KEY' if self.ex == CS else 'self.rotationType == KeyType.XYZ_ROTATION_KEY'

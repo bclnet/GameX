@@ -83,19 +83,15 @@ public class MacroButtonGump : AnchorableGump {
         return true;
     }
 
-    public void Save(XmlTextWriter writer) {
-        // Profile path is not ported.
+    public override void Save(XmlTextWriter writer) {
         if (writer == null || _macro == null) return;
         var macroid = Manager(World).GetAllMacros().IndexOf(_macro);
         LocalSerial = (uint)macroid + 1000;
-        writer.WriteAttributeString("x", X.ToString());
-        writer.WriteAttributeString("y", Y.ToString());
-        writer.WriteAttributeString("serial", LocalSerial.ToString());
+        base.Save(writer);
         writer.WriteAttributeString("name", _macro.Name);
     }
 
-    public void Restore(XmlElement xml) {
-        // Profile path is not ported.
+    public override void Restore(XmlElement xml) {
         if (xml == null) return;
         if (int.TryParse(xml.GetAttribute("x"), out var x)) X = x;
         if (int.TryParse(xml.GetAttribute("y"), out var y)) Y = y;

@@ -125,8 +125,17 @@ public sealed class PartyManager {
     }
 
     void RequestHealthBar(uint serial) {
-        if (serial == 0 || UIManager.GetGump<MobileHealthGump>(serial) != null) return;
-        UIManager.Add(new MobileHealthGump(_world, serial));
+        if (serial == 0) return;
+        var custom = UIManager.GetGump<HealthBarGumpCustom>(serial);
+        if (custom != null) {
+            custom.RequestUpdateContents();
+            return;
+        }
+        if (UIManager.GetGump<MobileHealthGump>(serial) != null) return;
+        if (UOSettings.GetBool("CustomBarsToggled", false))
+            UIManager.Add(new HealthBarGumpCustom(_world, serial));
+        else
+            UIManager.Add(new MobileHealthGump(_world, serial));
     }
 
     static void RequestPartyGump() {

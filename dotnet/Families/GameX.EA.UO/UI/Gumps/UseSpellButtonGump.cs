@@ -1,7 +1,9 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Netcode.UO;
+using GameX.EA.Structs.UO;
 using System;
+using System.Xml;
 
 namespace GameX.EA.UO;
 
@@ -47,11 +49,17 @@ public sealed class UseSpellButtonGump : AnchorableGump {
         GroupMatrixWidth = 44;
         GroupMatrixHeight = 44;
         AnchorType = ANCHOR_TYPE.SPELL;
+        SetInScreen();
     }
 
     public GumpType GumpType { get; }
 
     public int SpellID { get; }
+
+    public override void Save(XmlTextWriter writer) {
+        base.Save(writer);
+        writer.WriteAttributeString("id", SpellID.ToString());
+    }
 
     static int GetSpellTooltip(int id) {
         if (id >= 1 && id <= 64) return 3002011 + (id - 1);
@@ -74,6 +82,16 @@ public sealed class UseSpellButtonGump : AnchorableGump {
         base.Update();
     }
 
+    public override bool Draw(int x, int y) {
+        if (!base.Draw(x, y)) return false;
+        if (ShowEdit && GumpMetrics.TrySize(0x1086, out var gw, out _) && gw > 0) {
+            var over = UIManager.MouseOverControl;
+            var hue = over != null && (over == this || over.RootParent == this) ? (ushort)34 : (ushort)0;
+            GumpArtDraw.Pic(0x1086, x + (Width - gw), y, 0, 0, false, hue);
+        }
+        return true;
+    }
+
     public override void OnMouseClick(int x, int y) {
         base.OnMouseClick(x, y);
         var off = Mouse.LDragOffset;
@@ -88,6 +106,40 @@ public sealed class UseSpellButtonGump : AnchorableGump {
         if (UOSettings.GetBool("CastSpellsByOneClick", false) || button != (int)MouseButtonType.Left) return false;
         if (SpellID > 0) UOLoginNet.CastSpell(SpellID);
         return true;
+    }
+
+    bool ShowEdit => GameController.Ctrl && GameController.Alt && UOSettings.GetBool("FastSpellsAssign", false);
+
+    int GetSpellsId() {
+        var raw = SpellID % 100;
+        if (raw > 78) return raw - 78;
+        return raw;
+    }
+
+    string SpellNameOf() {
+        if (SpellID >= 1 && SpellID <= 64) {
+            var def = SpellsMagery.GetSpell(SpellID);
+            if (def.Name != null) return def.Name;
+        }
+        if (SpellID >= 101 && SpellID <= 117) {
+            var def = SpellsNecromancy.GetSpell(SpellID - 100);
+            if (def.Name != null) return def.Name;
+        }
+        if (SpellID >= 701 && SpellID <= 745) {
+            var def = SpellsMastery.GetSpell(SpellID - 700);
+            if (def.Name != null) return def.Name;
+        }
+        return "";
+    }
+
+    public override void OnMouseUp(int x, int y, int button) {
+        base.OnMouseUp(x, y, button);
+        if (button == (int)MouseButtonType.Left && ShowEdit) {
+            var name = SpellNameOf();
+            var mCast = Macro.CreateFastMacro(name, MacroType.CastSpell, (MacroSubType)GetSpellsId() + SpellBookDefinition.GetSpellsGroup(SpellID));
+            if (World.Macros.FindMacro(name) == null) World.Macros.MoveToBack(mCast);
+            MacroGump.OpenMacroGump(World, name);
+        }
     }
 
     /// <summary>One button per spell id. Brings that one to the front.</summary>

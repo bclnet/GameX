@@ -1,11 +1,11 @@
 // PORT-SOURCE: Families/GameX.Crytek/Formats/CryEngine/Binary.cs
 // PORT-STATUS: partial
 //
-// Moved from `Formats/Binary.cs`. Ported: `Binary_Cry3`'s constructors and
-// `current`, and `Binary_CryXml`. `read` sets `useReader` false and assigns
-// an empty file list, then fails: the listing is `ZipArchiveX(..., ZipKind.Cry3)`,
-// still not ported. `readData` fails the same way. `Binary_CryFile` is a
-// factory slot. Commented `Write` / `WriteData` stay commented.
+// Moved from `Formats/Binary.cs`. Ported: `Binary_Cry3`'s constructors,
+// `current`, and `read` (ZipArchiveX ZipKind.Cry3 central-directory names),
+// and `Binary_CryXml`. `readData` still fails: entry bodies are not ported.
+// `Binary_CryFile` is a factory slot. Commented `Write` / `WriteData` stay
+// commented.
 // A file that already starts with `<` is kept as text. There is no XML
 // document type in this crate.
 
@@ -16,6 +16,7 @@ use std::sync::atomic::Ordering;
 use std::sync::{Arc, LazyLock};
 use gamex::binary::{ArcBinary, Archive, BinaryArchive, Stream, Task};
 use gamex::meta::{fileName, FileSource, IHaveMetaInfo, MetaContent, MetaInfo, MetaManager, Tag};
+use gamex_uncore::vendor::system_io_compression::{ZipArchiveX, ZipKind};
 use openx_poly::prelude::BinaryReaderExt;
 use openx_vfx::vfx::VfsRead;
 
@@ -50,12 +51,39 @@ impl Binary_Cry3 {
 }
 
 impl ArcBinary for Binary_Cry3 {
-    fn read<'a>(&'a self, source: &'a BinaryArchive, _r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {
+    fn read<'a>(&'a self, source: &'a BinaryArchive, r: Option<&'a mut dyn VfsRead>, _tag: &'a Tag) -> Task<'a, ()> {
         Box::pin(async move {
-            let _key = &self.key;
             source.useReader.store(false, Ordering::Relaxed);
             source.setFiles(Some(Vec::new()));
-            Err(Error::new(ErrorKind::Unsupported, "ZipArchiveX ZipKind.Cry3 isn't ported"))
+            let Some(r) = r else { return Err(Error::new(ErrorKind::InvalidData, "ZipArchiveX: no reader")); };
+            let entries = ZipArchiveX::list(r, &source.base.binPath, self.key.as_deref(), ZipKind::Cry3)?;
+            let mut files = Vec::new();
+            let mut parentByPath: HashMap<String, usize> = HashMap::new();
+            let mut partByPath: HashMap<String, Vec<Arc<FileSource>>> = HashMap::new();
+            for s in entries {
+                if s.name.ends_with('/') { continue; }
+                let path = s.name.replace('\\', "/");
+                let metadata = Arc::new(FileSource { path: path.clone(), packedSize: s.packedSize, fileSize: s.fileSize, ..Default::default() });
+                if path.len() >= 4 && path[path.len() - 4..].eq_ignore_ascii_case(".dds") {
+                    parentByPath.insert(path, files.len());
+                    files.push(metadata);
+                } else if path.len() > 8 && path[path.len() - 8..].to_ascii_lowercase().contains(".dds.") {
+                    let idx = path.to_ascii_lowercase().find(".dds").unwrap_or(0);
+                    let parentPath = path[..idx + 4].to_string();
+                    partByPath.entry(parentPath).or_default().push(metadata);
+                } else {
+                    files.push(metadata);
+                }
+            }
+            for (parent, parts) in partByPath {
+                if let Some(&i) = parentByPath.get(&parent) {
+                    let mut row = (*files[i]).clone();
+                    row.parts = Some(parts);
+                    files[i] = Arc::new(row);
+                }
+            }
+            source.setFiles(Some(files));
+            Ok(())
         })
     }
 

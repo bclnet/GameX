@@ -47,8 +47,16 @@ public static class GameCursor {
     public static int HoldOffsetX => UOLoginNet.Holding && UOLoginNet.HeldSerial == _offsetSerial ? _holdOffsetX : 0;
     public static int HoldOffsetY => UOLoginNet.Holding && UOLoginNet.HeldSerial == _offsetSerial ? _holdOffsetY : 0;
 
-    /// <summary>Stores the relative grab for the current hold. A later lift with another serial ignores it.</summary>
+    /// <summary>ClassicUO ItemHold.IsFixedPosition. Ctrl+wheel-down parks the held art.</summary>
+    public static bool HoldFixedPosition;
+    /// <summary>ClassicUO ItemHold.IgnoreFixedPosition. A parked hold eats the wheel until the cursor leaves that art.</summary>
+    public static bool IgnoreFixedPosition;
+    /// <summary>ClassicUO ItemHold.FixedX / FixedY. DrawHeld uses these while HoldFixedPosition is set.</summary>
+    public static int FixedX, FixedY;
+
+    /// <summary>Stores the relative grab for the current hold. A later lift with another serial ignores it. A parked hold keeps the stored offset.</summary>
     public static void SetHoldOffset(int x, int y) {
+        if (HoldFixedPosition) return;
         _offsetSerial = UOLoginNet.HeldSerial;
         _holdOffsetX = x;
         _holdOffsetY = y;
@@ -70,12 +78,19 @@ public static class GameCursor {
         if (TryArt(graphic, hue, out var used, out var px, out var w, out var h, out var hotX, out var hotY))
             sink.DrawRaw(RawKey | (used << 16) | graphic, UIManager.MouseX - hotX, UIManager.MouseY - hotY, w, h, px, w, h);
         if (UOLoginNet.Holding) DrawHeld(sink);
+        else {
+            // ClassicUO ItemHold.Enabled = false clears the park.
+            HoldFixedPosition = false;
+            IgnoreFixedPosition = false;
+            FixedX = 0;
+            FixedY = 0;
+        }
         DrawToolTip(inWorld);
     }
 
     // ClassicUO GameCursor.DrawToolTip control branches. World OPL tips stay out while SelectedObject is not stored.
     // A uint serial draws in the world when tooltips are enabled and TryProperties succeeds. A miss requests properties and does not draw. Empty name and data still draw.
-    // ClassicUO skips those control tips while ItemHold is enabled and not fixed. GameX has no IsFixedPosition; UOLoginNet.Holding is the live hold.
+    // ClassicUO skips those control tips while ItemHold is enabled and not HoldFixedPosition. GameX skips them for the whole hold.
     static void DrawToolTip(bool inWorld) {
         var over = UIManager.MouseOverControl;
         // ClassicUO skips the uint tip while ItemHold is enabled and not fixed. String tips still draw.
@@ -114,8 +129,10 @@ public static class GameCursor {
         if (!TryHeld(UOLoginNet.HeldSerial, out var graphic, out var hue, out var amount)) return;
         var shown = Shown(graphic, amount);
         if (!TryHeldArt(shown, hue, out var px, out var w, out var h, out var hotX, out var hotY, out var key)) return;
-        var x = UIManager.MouseX - (hotX - HoldOffsetX);
-        var y = UIManager.MouseY - (hotY - HoldOffsetY);
+        var mx = HoldFixedPosition ? FixedX : UIManager.MouseX;
+        var my = HoldFixedPosition ? FixedY : UIManager.MouseY;
+        var x = mx - (hotX - HoldOffsetX);
+        var y = my - (hotY - HoldOffsetY);
         sink.DrawRaw(key, x, y, w, h, px, w, h);
         if (amount > 1 && shown == graphic)
             sink.DrawRaw(key, x + 5, y + 5, w, h, px, w, h);

@@ -1,5 +1,5 @@
 // PORT-SOURCE: Families/GameX.Larian/Formats/Binary.cs
-// PORT-SHA: 8deaf80738de92a0
+// PORT-SHA: bc1c3a7c1de405fc
 // PORT-STATUS: done
 //
 // LSPK versions 7, 9, 10, 13, 15, 16, and 18. The file list after version 10 is one LZ4 block.
@@ -13,7 +13,7 @@ use std::sync::{Arc, LazyLock};
 use gamex::binary::{ArcBinary, BinaryArchive, Stream, Task};
 use gamex::meta::{FileSource, Tag};
 use gamex_uncore::formats::compression::Compression;
-use openx_vfx::vfx::VfsRead;
+use openx_vfx::vfx::{FileSystem, VfsRead};
 
 const Signature: u32 = 0x4B50534C;
 
@@ -45,7 +45,14 @@ impl ArcBinary for Binary_Larian {
         Box::pin(async move {
             let Some(r) = r else { return Err(bad("Binary_Larian: bad magic")); };
             if streamLen(r)? < 4 { return Err(bad("Binary_Larian: bad magic")); }
-            source.setFiles(Some(list(r)?));
+            match list(r) {
+                Ok(files) => source.setFiles(Some(files)),
+                Err(e) if e.to_string() == "Binary_Larian: bad magic" => {
+                    if !skipPayload(source, r)? { return Err(e); }
+                    source.setFiles(Some(Vec::new()));
+                }
+                Err(e) => return Err(e),
+            }
             Ok(())
         })
     }
@@ -361,6 +368,42 @@ fn partPath(path: &str, part: i32) -> String {
     let ext = match p.extension() { Some(e) => format!(".{}", e.to_string_lossy()), None => String::new() };
     let name = format!("{stem}_{part}{ext}");
     if dir.is_empty() { name } else { Path::new(&dir).join(name).to_string_lossy().into_owned() }
+}
+
+// A part payload is {stem}_{digits}.pak beside the LSPK {stem}.pak. Chromium launcher paks are version 4 or 5.
+fn skipPayload(source: &BinaryArchive, r: &mut dyn VfsRead) -> io::Result<bool> {
+    if numberedSibling(source, source.base.binPath.as_str()) { return Ok(true); }
+    r.seek(SeekFrom::Start(0))?;
+    let ver = readU32(r)?;
+    Ok(chromiumPak(source.base.binPath.as_str(), ver))
+}
+
+fn numberedSibling(source: &BinaryArchive, path: &str) -> bool {
+    if path.is_empty() { return false; }
+    let p = Path::new(path);
+    let Some(stemOs) = p.file_stem() else { return false; };
+    let stem = stemOs.to_string_lossy();
+    let Some(us) = stem.rfind('_') else { return false; };
+    if us == 0 || us + 1 >= stem.len() { return false; }
+    if !stem[us + 1..].bytes().all(|c| c.is_ascii_digit()) { return false; }
+    let ext = match p.extension() { Some(e) => format!(".{}", e.to_string_lossy()), None => String::new() };
+    let parentName = format!("{}{ext}", &stem[..us]);
+    let parentStr = match path.rfind(['/', '\\']) {
+        Some(i) => format!("{}{}{parentName}", &path[..i], &path[i..i + 1]),
+        None => parentName,
+    };
+    source.base.vfx.fileExists(&parentStr) || Path::new(&parentStr).is_file()
+}
+
+fn chromiumPak(path: &str, ver: u32) -> bool {
+    if ver != 4 && ver != 5 { return false; }
+    if path.is_empty() { return false; }
+    if path.to_ascii_lowercase().contains("locales") { return true; }
+    let name = Path::new(path).file_name().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+    let low = name.to_ascii_lowercase();
+    if low.contains("cef") { return true; }
+    if low.starts_with("chrome_") { return true; }
+    low == "resources.pak" || low == "devtools_resources.pak"
 }
 
 fn need(r: &mut dyn VfsRead, n: u64) -> io::Result<()> {
@@ -764,6 +807,12 @@ mod tests {
         assert_eq!(filesErr(&short).to_string(), "Binary_Larian: truncated");
         let (files, _) = bodies(&pak10(&[], b"", 24, 0), "empty.pak");
         assert!(files.is_empty());
+        let chrome = [5u8, 0, 0, 0, 1, 0, 0, 0];
+        let (_, _, files) = filesOf(&chrome, "locales/af.pak");
+        assert!(files.is_empty());
+        let (_, _, files) = filesOf(&chrome, "cef.pak");
+        assert!(files.is_empty());
+        assert_eq!(filesErr(&chrome).to_string(), "Binary_Larian: bad magic");
     }
 
     fn mustErr<T>(r: Result<T, Error>) -> Error { match r { Err(e) => e, Ok(_) => panic!("expected error") } }

@@ -15,8 +15,7 @@
     "https://en.wikipedia.org/wiki/List_of_Crystal_Dynamics_games"
   ],
   "engines": {
-    "Cdc": {},
-    "Unreal": {}
+    "Cdc": {}
   },
   "games": {
     "*": {

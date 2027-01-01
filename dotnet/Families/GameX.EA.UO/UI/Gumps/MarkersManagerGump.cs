@@ -83,6 +83,7 @@ public sealed class MarkersManagerGump : Gump {
         CanCloseWithRightClick = true;
         WantUpdateSize = false;
         Build();
+        SetInScreen();
     }
 
     /// <summary>One gump. A second call disposes it and does not add another.</summary>

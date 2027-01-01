@@ -8,7 +8,7 @@ namespace GameX.EA.UO;
 /// ClassicUO NameOverHeadHandlerGump. Stay Active writes NameOverHeadManager.IsToggled.
 /// All sets every flag or none. Each other box sets one NameOverheadTypeAllowed bit.
 /// The fill is the opaque dark pixel, hued 34. The boxes are 0x00D2 and 0x00D3.
-/// Right-click does not close this gump. There is no drag, so the last position is the last X and Y.
+/// Right-click does not close this gump. OnDragEnd saves the last position and calls SetInScreen.
 /// </summary>
 public class NameOverHeadHandlerGump : Gump {
     const ushort BoxOff = 0x00D2;
@@ -38,6 +38,13 @@ public class NameOverHeadHandlerGump : Gump {
     static bool _hasLast;
     static int _lastX = 100;
     static int _lastY = 100;
+
+    /// <summary>ClassicUO ReadGumps NameOverHeadHandler stores LastPosition and does not open the gump.</summary>
+    public static void SetLastPosition(int x, int y) {
+        _lastX = x;
+        _lastY = y;
+        _hasLast = true;
+    }
 
     public NameOverHeadHandlerGump(World world) : base(world, 0, 0) {
         CanMove = true;
@@ -146,6 +153,14 @@ public class NameOverHeadHandlerGump : Gump {
         _lastY = Y;
         _hasLast = true;
         base.Update();
+    }
+
+    public override void OnDragEnd() {
+        _lastX = X;
+        _lastY = Y;
+        _hasLast = true;
+        SetInScreen();
+        base.OnDragEnd();
     }
 
     public override bool Draw(int x, int y) {

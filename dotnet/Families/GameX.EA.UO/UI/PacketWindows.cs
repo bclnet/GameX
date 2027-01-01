@@ -90,6 +90,7 @@ public static class PacketWindows {
             case 2:
                 // ClassicUO 0xBF 0x0C and 0x16 kind 2 dispose HealthBarGump. The player also closes the status gump.
                 UIManager.GetGump<MobileHealthGump>(serial)?.Dispose();
+                UIManager.GetGump<HealthBarGumpCustom>(serial)?.Dispose();
                 if (serial == UOLoginNet.PlayerSerial) StatusGumpOld.FindOpen()?.Dispose();
                 break;
             case 8: UIManager.GetGump<ProfileGump>()?.Dispose(); break;

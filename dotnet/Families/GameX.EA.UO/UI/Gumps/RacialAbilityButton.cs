@@ -2,6 +2,7 @@
 
 using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
+using System.Xml;
 
 namespace GameX.EA.UO;
 
@@ -32,6 +33,11 @@ public sealed class RacialAbilityButton : Gump {
     public GumpType GumpType { get; }
 
     public ushort Graphic { get; }
+
+    public override void Save(XmlTextWriter writer) {
+        base.Save(writer);
+        writer.WriteAttributeString("graphic", Graphic.ToString());
+    }
 
     /// <summary>One button per graphic. Brings that one to the front.</summary>
     public static bool ShowExisting(ushort graphic) {

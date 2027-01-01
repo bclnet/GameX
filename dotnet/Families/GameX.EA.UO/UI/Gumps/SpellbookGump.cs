@@ -270,7 +270,7 @@ public sealed class SpellbookGump : Gump {
             }
             placed++;
             var spellId = SpellId(info.Kind, i);
-            var pic = new SpellIcon(this, iconX, 40, IconOf(info, i), spellId, i);
+            var pic = new SpellIcon(this, iconX, 40, IconOf(info, i), spellId, i, NameOf(names, i));
             var offset = TipOffset(info.Kind, i);
             if (offset > 0) pic.SetTooltip(UOGamePackets.ClilocText(offset + i), 250);
             if (!pic.IsDisposed) Place(pic, page1);
@@ -465,18 +465,34 @@ public sealed class SpellbookGump : Gump {
     sealed class SpellIcon : GumpPic {
         readonly SpellbookGump _book;
         readonly int _id;
+        readonly string _spellName;
 
-        public SpellIcon(SpellbookGump book, int x, int y, ushort graphic, int id, int index) : base(x, y, graphic, 0) {
+        public SpellIcon(SpellbookGump book, int x, int y, ushort graphic, int id, int index, string spellName) : base(x, y, graphic, 0) {
             _book = book;
             _id = id;
             Index = index;
+            _spellName = spellName;
         }
 
         public int Index { get; }
 
+        bool ShowEdit => GameController.Ctrl && GameController.Alt && UOSettings.GetBool("FastSpellsAssign", false);
+
+        int GetSpellsId() => _id % 100;
+
         public override void Update() {
             Hue = UOLoginNet.IsSpellActive(_id) ? (ushort)38 : (ushort)0;
             base.Update();
+        }
+
+        public override bool Draw(int x, int y) {
+            if (!base.Draw(x, y)) return false;
+            if (ShowEdit && GumpMetrics.TrySize(0x09CF, out var gw, out _) && gw > 0) {
+                var over = UIManager.MouseOverControl;
+                var hue = over != null && (over == this || over.RootParent == this) ? (ushort)34 : (ushort)0x44;
+                GumpArtDraw.Pic(0x09CF, x + (Width - gw), y, 0, 0, false, hue);
+            }
+            return true;
         }
 
         public override void OnMouseClick(int x, int y) {
@@ -495,6 +511,14 @@ public sealed class SpellbookGump : Gump {
             // ClassicUO spell icon does not set Result. The control default still bubbles.
             if (_id > 0) UOLoginNet.CastSpell(_id);
             return base.OnMouseDoubleClick(x, y, button);
+        }
+
+        public override void OnMouseUp(int x, int y, int button) {
+            if (button == (int)MouseButtonType.Left && ShowEdit) {
+                var mCast = Macro.CreateFastMacro(_spellName, MacroType.CastSpell, (MacroSubType)GetSpellsId() + SpellBookDefinition.GetSpellsGroup(_id));
+                if (_book.World.Macros.FindMacro(_spellName) == null) _book.World.Macros.MoveToBack(mCast);
+                MacroGump.OpenMacroGump(_book.World, _spellName);
+            }
         }
     }
 

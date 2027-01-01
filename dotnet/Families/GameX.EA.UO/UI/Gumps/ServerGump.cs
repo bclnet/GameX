@@ -26,6 +26,7 @@ public class ServerGump : Gump {
         IsFromServer = true;
         Build(src.Layout, src.Lines ?? Array.Empty<string>());
         _firstText?.SetKeyboardFocus();
+        SetInScreen();
     }
 
     public void Rebuild(UOServerGump src) {
@@ -38,6 +39,7 @@ public class ServerGump : Gump {
         CanCloseWithEsc = true;
         Build(src.Layout, src.Lines ?? Array.Empty<string>());
         _firstText?.SetKeyboardFocus();
+        SetInScreen();
     }
 
     public override void CloseWithRightClick() {

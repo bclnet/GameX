@@ -65,7 +65,10 @@ public sealed class ModernBookGump : Gump {
     public static void Open(World world, UOBookState state) {
         var open = UIManager.GetGump<ModernBookGump>(state.Serial);
         if (open == null) UIManager.Add(new ModernBookGump(world, state));
-        else open.Apply(state, false);
+        else {
+            open.Apply(state, false);
+            open.SetInScreen();
+        }
     }
 
     public static void OnPages(UOBookData data) => UIManager.GetGump<ModernBookGump>(data.Serial)?.SetPages(data.Pages);

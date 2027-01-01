@@ -119,6 +119,13 @@ public static class UoMusic {
         UoMp3.SetVolume(volume);
     }
 
+    /// <summary>ClassicUO SoundEffect.MasterVolume. AudioManager reaches this by reflection because UO cannot reference Mg.</summary>
+    public static void SetMasterVolume(float volume) {
+        if (volume < 0f) volume = 0f;
+        else if (volume > 1f) volume = 1f;
+        SoundEffect.MasterVolume = volume;
+    }
+
     /// <summary>ClassicUO Audio.StopMusic. Login mp3 is started unindexed, so StopIndexed alone leaves it playing.</summary>
     public static void Stop() {
         StopIndexed();

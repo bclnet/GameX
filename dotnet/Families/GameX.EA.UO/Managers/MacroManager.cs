@@ -613,9 +613,14 @@ public sealed class MacroManager : LinkedObject {
                 // camera zoom is not in this tree
                 break;
 
-            case MacroType.ToggleChatVisibility:
-                // chat visibility is not in this tree
+            case MacroType.ToggleChatVisibility: {
+                var say = UIManager.GetGump<WorldGump>()?.Say;
+                if (say == null) break;
+                say.IsVisible = !say.IsVisible;
+                if (say.IsVisible) say.Text = "";
+                say.SetKeyboardFocus();
                 break;
+            }
 
             case MacroType.Aura:
                 // hold to draw
@@ -654,16 +659,25 @@ public sealed class MacroManager : LinkedObject {
                 foreach (Gump g in UIManager.Gumps) {
                     if (g is MobileHealthGump gump && AnchorableGump.Anchors[gump] == null && gump.LocalSerial != UOLoginNet.PlayerSerial)
                         gump.Dispose();
+                    else if (g is HealthBarGumpCustom custom && AnchorableGump.Anchors[custom] == null && custom.LocalSerial != UOLoginNet.PlayerSerial)
+                        custom.Dispose();
                 }
                 break;
 
             case MacroType.CloseInactiveHealthBars:
                 foreach (Gump g in UIManager.Gumps) {
-                    if (g is not MobileHealthGump gump || !gump.IsInactive) continue;
-                    if (gump.LocalSerial == UOLoginNet.PlayerSerial) continue;
-                    if (AnchorableGump.Anchors[gump] != null)
-                        AnchorableGump.Anchors[gump].DetachControl(gump);
-                    gump.Dispose();
+                    if (g is MobileHealthGump gump) {
+                        if (!gump.IsInactive || gump.LocalSerial == UOLoginNet.PlayerSerial) continue;
+                        if (AnchorableGump.Anchors[gump] != null)
+                            AnchorableGump.Anchors[gump].DetachControl(gump);
+                        gump.Dispose();
+                    }
+                    else if (g is HealthBarGumpCustom custom) {
+                        if (!custom.IsInactive || custom.LocalSerial == UOLoginNet.PlayerSerial) continue;
+                        if (AnchorableGump.Anchors[custom] != null)
+                            AnchorableGump.Anchors[custom].DetachControl(custom);
+                        custom.Dispose();
+                    }
                 }
                 break;
 
@@ -709,8 +723,15 @@ public sealed class MacroManager : LinkedObject {
                 switch (macro.SubCode) {
                     case MacroSubType.Configuration: {
                         OptionsGump opt = UIManager.GetGump<OptionsGump>();
-                        if (opt == null) UIManager.Add(new OptionsGump(_world));
-                        else Bring(opt);
+                        if (opt == null) {
+                            opt = new OptionsGump(_world);
+                            UIManager.Add(opt);
+                            opt.SetInScreen();
+                        }
+                        else {
+                            opt.SetInScreen();
+                            Bring(opt);
+                        }
                         break;
                     }
                     case MacroSubType.Paperdoll:
@@ -727,7 +748,8 @@ public sealed class MacroManager : LinkedObject {
                         else {
                             JournalGump journal = UIManager.GetGump<JournalGump>();
                             if (journal != null && journal.Minimized) journal.Minimized = false;
-                            Show(UIManager.GetGump<JournalGump>(), () => new JournalGump(_world));
+                            if (journal != null) journal.SetInScreen();
+                            Show(journal, () => new JournalGump(_world));
                         }
                         break;
                     case MacroSubType.Skills: {
@@ -747,8 +769,17 @@ public sealed class MacroManager : LinkedObject {
                         UOLoginNet.Send(OutgoingPackets.Send_OpenSpellBook(BookType(macro.SubCode)));
                         break;
                     case MacroSubType.Chat:
-                        // ClassicUO OpenChat opens ChatGump or ChatGumpChooseName from ChatIsEnabled. SetInScreen and BringOnTop stay out.
                         ChatGump.Toggle(_world);
+                        if (_world.ChatManager.ChatIsEnabled == ChatStatus.Enabled) {
+                            var chatGump = UIManager.GetGump<ChatGump>();
+                            chatGump?.SetInScreen();
+                            chatGump?.BringOnTop();
+                        }
+                        else if (_world.ChatManager.ChatIsEnabled == ChatStatus.EnabledUserRequest) {
+                            var chatGump = UIManager.GetGump<ChatGumpChooseName>();
+                            chatGump?.SetInScreen();
+                            chatGump?.BringOnTop();
+                        }
                         break;
                     case MacroSubType.Backpack: {
                         uint pack = UOLoginNet.PlayerBackpack;
@@ -757,6 +788,7 @@ public sealed class MacroManager : LinkedObject {
                         if (open == null) DoubleClick(pack);
                         else {
                             if (open.Minimized) open.Minimized = false;
+                            open.SetInScreen();
                             Bring(open);
                         }
                         break;
@@ -768,7 +800,7 @@ public sealed class MacroManager : LinkedObject {
                         break;
                     }
                     case MacroSubType.WorldMap:
-                        Show(UIManager.GetGump<WorldMapGump>(), () => new WorldMapGump(_world));
+                        WorldMapGump.Toggle(_world);
                         break;
                     case MacroSubType.Mail:
                     case MacroSubType.PartyManifest: {
@@ -820,21 +852,31 @@ public sealed class MacroManager : LinkedObject {
                         Gump status = StatusGumpOld.FindOpen();
                         if (macro.Code == MacroType.Close) {
                             if (status != null) status.Dispose();
-                            else UIManager.GetGump<MobileHealthGump>(UOLoginNet.PlayerSerial)?.Dispose();
+                            else {
+                                UIManager.GetGump<MobileHealthGump>(UOLoginNet.PlayerSerial)?.Dispose();
+                                UIManager.GetGump<HealthBarGumpCustom>(UOLoginNet.PlayerSerial)?.Dispose();
+                            }
                         }
                         else if (macro.Code == MacroType.Minimize) {
                             if (status != null) {
                                 if (UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true))
                                     status.Dispose();
-                                if (!UOSettings.GetBool("CustomBarsToggled", false))
+                                if (UOSettings.GetBool("CustomBarsToggled", false))
+                                    UIManager.Add(new HealthBarGumpCustom(_world, UOLoginNet.PlayerSerial) { X = status.X, Y = status.Y });
+                                else
                                     UIManager.Add(new MobileHealthGump(_world, UOLoginNet.PlayerSerial) { X = status.X, Y = status.Y });
                             }
-                            // BringOnTop is not in this tree. A missing status leaves the player bar where it is.
+                            else {
+                                var custom = UIManager.GetGump<HealthBarGumpCustom>(UOLoginNet.PlayerSerial);
+                                if (custom != null) custom.BringOnTop();
+                                else UIManager.GetGump<MobileHealthGump>(UOLoginNet.PlayerSerial)?.BringOnTop();
+                            }
                         }
                         else if (macro.Code == MacroType.Maximize) {
                             if (status != null) Bring(status);
                             else {
-                                MobileHealthGump healthbar = UIManager.GetGump<MobileHealthGump>(UOLoginNet.PlayerSerial);
+                                Gump healthbar = UIManager.GetGump<HealthBarGumpCustom>(UOLoginNet.PlayerSerial);
+                                if (healthbar == null) healthbar = UIManager.GetGump<MobileHealthGump>(UOLoginNet.PlayerSerial);
                                 if (healthbar != null) {
                                     Gump created = StatusGumpOld.Create(_world);
                                     created.X = healthbar.X;
@@ -1207,6 +1249,7 @@ public sealed class MacroManager : LinkedObject {
         if (paper == null) UOLoginNet.Send(OutgoingPackets.Send_DoubleClick(serial | 0x80000000));
         else {
             if (paper.IsMinimized) paper.IsMinimized = false;
+            paper.SetInScreen();
             Bring(paper);
         }
     }

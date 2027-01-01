@@ -101,10 +101,14 @@ public sealed class WorldMapGump : ResizableGump {
         OnResize();
     }
 
-    /// <summary>ClassicUO OpenWorldMap. An open map stays. SetInScreen and BringOnTop stay out.</summary>
+    /// <summary>ClassicUO OpenWorldMap. An open map is raised and clamped into the window.</summary>
     public static void Toggle(World world) {
-        if (UIManager.GetGump<WorldMapGump>() != null) return;
-        UIManager.Add(new WorldMapGump(world));
+        var worldMap = UIManager.GetGump<WorldMapGump>();
+        if (worldMap == null || worldMap.IsDisposed) UIManager.Add(new WorldMapGump(world));
+        else {
+            worldMap.BringOnTop();
+            worldMap.SetInScreen();
+        }
     }
 
     public override void Update() {

@@ -62,6 +62,8 @@ public sealed class LoginScene : SceneBase {
     uint _lastLeftDown;
     bool _mouseLeftDown;
     uint _holdMouseTime;
+    bool _dragSelect;
+    int _selX, _selY;
     uint _pingTime;
     long _reconnectTime;
     int _reconnectTryCounter = 1;
@@ -229,6 +231,7 @@ public sealed class LoginScene : SceneBase {
                     _world.Macros.Clear();
                     CombatBookGump.ResetAbilities();
                     _world.Macros.Load();
+                    GumpLayout.Load(_world);
                     _world.InfoBars.Load();
                     _world.SkillsGroupManager.Load();
                     _world.CommandManager.Initialize();
@@ -724,7 +727,12 @@ public sealed class LoginScene : SceneBase {
                         });
                     }
                 }
-                else if (!(UOSettings.GetBool("EnableDragSelect", false) && DragSelectModifierActive())) {
+                else if (UOSettings.GetBool("EnableDragSelect", false) && DragSelectModifierActive()) {
+                    _dragSelect = true;
+                    _selX = x;
+                    _selY = y;
+                }
+                else {
                     _mouseLeftDown = true;
                     _holdMouseTime = Time.Ticks;
                 }
@@ -752,6 +760,10 @@ public sealed class LoginScene : SceneBase {
             if (_mouseLeftDown) {
                 _mouseLeftDown = false;
                 _holdMouseTime = 0;
+            }
+            if (_dragSelect) {
+                _dragSelect = false;
+                DoDragSelect(_selX, _selY, x, y);
             }
         }
         if (CurrentLoginStep == LoginSteps.InWorld && button == (int)MouseButtonType.Right) {
@@ -951,6 +963,35 @@ public sealed class LoginScene : SceneBase {
         return base.OnMouseUp(button, x, y);
     }
 
+    /// <summary>
+    /// ClassicUO GameSceneInputHandler.OnMouseWheel. Ctrl+hold parks the art, then a wheel macro runs.
+    /// </summary>
+    public override bool OnMouseWheel(bool up) {
+        if (GameController.Ctrl && UOLoginNet.Holding) {
+            if (!up && !GameCursor.HoldFixedPosition) {
+                GameCursor.HoldFixedPosition = true;
+                GameCursor.IgnoreFixedPosition = true;
+                GameCursor.FixedX = Mouse.Position.X;
+                GameCursor.FixedY = Mouse.Position.Y;
+            }
+            if (GameCursor.IgnoreFixedPosition) return true;
+        }
+        if (GameController.CanExecuteMacro()) {
+            var macros = World?.Macros;
+            if (macros != null) {
+                var macro = macros.FindMacro(up, GameController.Alt, GameController.Ctrl, GameController.Shift);
+                if (macro != null && macro.Items is MacroObject mac) {
+                    macros.SetMacroToExecute(mac);
+                    macros.WaitingBandageTarget = false;
+                    macros.WaitForTargetTimer = 0;
+                    macros.Update();
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     public override bool OnMouseDragging() {
         if (CurrentLoginStep != LoginSteps.InWorld) return false;
         // ClassicUO OnMouseDragging returns false when IsMouseOverWorld is false.
@@ -967,18 +1008,25 @@ public sealed class LoginScene : SceneBase {
                 else serial = _lastLeftDown;
                 // ClassicUO GameSceneInputHandler.OnMouseDragging opens a health bar for a mobile or a damageable item, and otherwise picks the item up.
                 if (serial != 0 && (UOLoginNet.IsMobile(serial) || UOLoginNet.IsDamageable(serial))) {
-                    if (!UOSettings.GetBool("CustomBarsToggled", false)) {
-                        UIManager.GetGump<MobileHealthGump>(serial)?.Dispose();
-                        if (serial == UOLoginNet.PlayerSerial && UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true))
-                            StatusGumpOld.FindOpen()?.Dispose();
-                        var bar = new MobileHealthGump(_world, serial);
+                    UIManager.GetGump<MobileHealthGump>(serial)?.Dispose();
+                    UIManager.GetGump<HealthBarGumpCustom>(serial)?.Dispose();
+                    if (serial == UOLoginNet.PlayerSerial && UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true))
+                        StatusGumpOld.FindOpen()?.Dispose();
+                    AnchorableGump bar;
+                    if (UOSettings.GetBool("CustomBarsToggled", false)) {
+                        bar = new HealthBarGumpCustom(_world, serial);
+                        bar.X = Mouse.LClickPosition.X - (HealthBarGumpCustom.HPB_WIDTH >> 1);
+                        bar.Y = Mouse.LClickPosition.Y - (HealthBarGumpCustom.HPB_HEIGHT_SINGLELINE >> 1);
+                    }
+                    else {
+                        bar = new MobileHealthGump(_world, serial);
                         bar.X = Mouse.LClickPosition.X - (bar.Width >> 1);
                         bar.Y = Mouse.LClickPosition.Y - (bar.Height >> 1);
-                        UIManager.Add(bar);
-                        // ClassicUO GameSceneInputHandler starts the drag on the new health bar.
-                        UIManager.AttemptDragControl(bar, true);
-                        ok = false;
                     }
+                    UIManager.Add(bar);
+                    // ClassicUO GameSceneInputHandler starts the drag on the new health bar.
+                    UIManager.AttemptDragControl(bar, true);
+                    ok = false;
                 }
                 else if (serial != 0) PickUpWorld(serial);
                 _lastLeftDown = 0;
@@ -1331,6 +1379,79 @@ public sealed class LoginScene : SceneBase {
         return false;
     }
 
+    /// <summary>ClassicUO GameSceneInputHandler.DoDragSelect. CustomBarsToggled uses HealthBarGumpCustom. IsRenamable is not stored, so hostile-only skips Ally/Innocent/Invulnerable only. Rubber-band draw stays out: DrawRaw is opaque.</summary>
+    void DoDragSelect(int startX, int startY, int endX, int endY) {
+        var x0 = startX < endX ? startX : endX;
+        var y0 = startY < endY ? startY : endY;
+        var x1 = startX < endX ? endX : startX;
+        var y1 = startY < endY ? endY : startY;
+        if (x1 - x0 < 5 && y1 - y0 < 5) return;
+        var finalX = UOSettings.GetInt("DragSelectStartX", 100);
+        var finalY = UOSettings.GetInt("DragSelectStartY", 100);
+        var useCHB = UOSettings.GetBool("CustomBarsToggled", false);
+        int barW, barH;
+        if (useCHB) {
+            barW = HealthBarGumpCustom.HPB_BAR_WIDTH;
+            barH = HealthBarGumpCustom.HPB_HEIGHT_MULTILINE;
+        }
+        else {
+            GumpMetrics.TrySize(0x0804, out barW, out barH);
+            if (barW <= 0) barW = 109;
+            if (barH <= 0) barH = 39;
+        }
+        var anchor = UOSettings.GetBool("DragSelectAsAnchor", false) ? 0 : 2;
+        var s = Mouse.Current;
+        var bw = s.BufW > 0 ? s.BufW : 640;
+        var bh = s.BufH > 0 ? s.BufH : 480;
+        var humanoids = UOSettings.GetBool("DragSelectHumanoidsOnly", false);
+        var hostile = UOSettings.GetBool("DragSelectHostileOnly", false);
+        foreach (var kv in _world.Mobiles) {
+            if (!(kv.Value is Mobile mobile)) continue;
+            if (mobile.Serial == UOLoginNet.PlayerSerial) continue;
+            if (humanoids && !DragSelectHuman(mobile.Body)) continue;
+            if (hostile) {
+                var n = (NotorietyFlag)mobile.Notoriety;
+                if (n == NotorietyFlag.Ally || n == NotorietyFlag.Innocent || n == NotorietyFlag.Invulnerable) continue;
+            }
+            if (!WorldGump.TryMobileStamp(mobile.Serial, out var mx, out var my, out var mw, out var mh)) continue;
+            if (mx >= x1 || my >= y1 || mx + mw <= x0 || my + mh <= y0) continue;
+            if (UIManager.GetGump<MobileHealthGump>(mobile.Serial) != null || UIManager.GetGump<HealthBarGumpCustom>(mobile.Serial) != null) continue;
+            AnchorableGump bar = useCHB ? new HealthBarGumpCustom(_world, mobile.Serial) : new MobileHealthGump(_world, mobile.Serial);
+            if (finalY >= bh - 20) {
+                finalY = UOSettings.GetInt("DragSelectStartY", 100);
+                finalX += barW + 2;
+            }
+            if (finalX >= bw - 20) finalX = UOSettings.GetInt("DragSelectStartX", 100);
+            bar.X = finalX;
+            bar.Y = finalY;
+            for (var n = UIManager.Gumps.First; n != null; n = n.Next) {
+                if (!(n.Value is AnchorableGump other) || other.IsDisposed) continue;
+                if (!(other is MobileHealthGump || other is HealthBarGumpCustom)) continue;
+                if (other.X < bar.X + bar.Width && bar.X < other.X + other.Width && other.Y < bar.Y + bar.Height && bar.Y < other.Y + other.Height)
+                    finalY = other.Y + other.Height + anchor;
+            }
+            bar.Y = finalY;
+            UIManager.Add(bar);
+            bar.SetInScreen();
+            finalY += bar.Height + anchor;
+        }
+    }
+
+    static bool DragSelectHuman(ushort body) =>
+        body >= 0x0190 && body <= 0x0193
+        || body >= 0x00B7 && body <= 0x00BA
+        || body >= 0x025D && body <= 0x0260
+        || body == 0x029A
+        || body == 0x029B
+        || body == 0x02B6
+        || body == 0x02B7
+        || body == 0x03DB
+        || body == 0x03DF
+        || body == 0x03E2
+        || body == 0x02E8
+        || body == 0x02E9
+        || body == 0x04E5;
+
     /// <summary>ClassicUO GameActions.PickUp with the default amount -1. A stack opens SplitMenuGump when HoldShiftToSplitStack matches Shift. Otherwise the stored count is lifted.</summary>
     bool LiftHold(uint serial) {
         if (PlayerDead() || UOLoginNet.Holding) return false;
@@ -1577,6 +1698,7 @@ public sealed class LoginScene : SceneBase {
         _world.Mobiles.Clear();
         _world.TargetManager.Reset();
         _world.Macros.Save();
+        GumpLayout.Save(_world);
         _world.Macros.Clear();
         CombatBookGump.ResetAbilities();
         _world.InfoBars.Save();

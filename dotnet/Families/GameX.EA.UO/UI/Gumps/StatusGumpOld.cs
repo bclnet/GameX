@@ -12,7 +12,7 @@ namespace GameX.EA.UO;
 /// A missing gumpart keeps the word up, down, or locked. A click sends Send_StatLockStateRequest and cycles 0, 1, 2.
 /// Labels refresh every 250 ms. A missing status or player block draws 0.
 /// The buff icon opens BuffGump when none is open, from client 5.0.2.0.
-/// A click in the corner (244, 112) opens one MobileHealthGump when custom bars are off.
+/// A click in the corner (244, 112) opens one MobileHealthGump, or HealthBarGumpCustom when CustomBarsToggled is on.
 /// </summary>
 public sealed class StatusGumpOld : Gump {
     const ushort StatHue = 0x0386;
@@ -26,8 +26,10 @@ public sealed class StatusGumpOld : Gump {
     uint _refreshTime;
 
     public StatusGumpOld(World world) : base(world, 0, 0) {
-        if (UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true))
+        if (UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true)) {
             UIManager.GetGump<MobileHealthGump>(UOLoginNet.PlayerSerial)?.Dispose();
+            UIManager.GetGump<HealthBarGumpCustom>(UOLoginNet.PlayerSerial)?.Dispose();
+        }
         CanCloseWithRightClick = true;
         CanMove = true;
         Add(new GumpPic(0, 0, 0x0802, 0));
@@ -62,10 +64,11 @@ public sealed class StatusGumpOld : Gump {
         ShowLocks();
     }
 
-    /// <summary>ClassicUO GetStatusGump. The flag alone picks the open gump. SetInScreen is not in this tree.</summary>
+    /// <summary>ClassicUO GetStatusGump. The flag alone picks the open gump.</summary>
     public static Gump FindOpen() {
-        if (UOSettings.GetBool("UseOldStatusGump", false)) return UIManager.GetGump<StatusGumpOld>();
-        return UIManager.GetGump<StatusGump>();
+        Gump gump = UOSettings.GetBool("UseOldStatusGump", false) ? UIManager.GetGump<StatusGumpOld>() : UIManager.GetGump<StatusGump>();
+        gump?.SetInScreen();
+        return gump;
     }
 
     /// <summary>ClassicUO AddStatusGump. The caller sets X and Y.</summary>
@@ -103,10 +106,13 @@ public sealed class StatusGumpOld : Gump {
         var ax = off.X < 0 ? -off.X : off.X;
         var ay = off.Y < 0 ? -off.Y : off.Y;
         if (ax >= 5 || ay >= 5) return;
-        if (UOSettings.GetBool("CustomBarsToggled", false)) return;
         var player = UOLoginNet.PlayerSerial;
         UIManager.GetGump<MobileHealthGump>(player)?.Dispose();
-        UIManager.Add(new MobileHealthGump(World, player) { X = X, Y = Y });
+        UIManager.GetGump<HealthBarGumpCustom>(player)?.Dispose();
+        if (UOSettings.GetBool("CustomBarsToggled", false))
+            UIManager.Add(new HealthBarGumpCustom(World, player) { X = X, Y = Y });
+        else
+            UIManager.Add(new MobileHealthGump(World, player) { X = X, Y = Y });
         if (UOSettings.GetBool("StatusGumpBarMutuallyExclusive", true)) Dispose();
     }
 
@@ -125,6 +131,10 @@ public sealed class StatusGumpOld : Gump {
         if (buttonID != BuffIcon) return;
         var gump = UIManager.GetGump<BuffGump>();
         if (gump == null) UIManager.Add(new BuffGump(World));
+        else {
+            gump.SetInScreen();
+            gump.BringOnTop();
+        }
     }
 
     public override void Update() {

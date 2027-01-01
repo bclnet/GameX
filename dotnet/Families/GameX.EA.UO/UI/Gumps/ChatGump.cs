@@ -231,10 +231,20 @@ public sealed class ChatGump : Gump {
 
     public static void Toggle(World world) {
         if (world.ChatManager.ChatIsEnabled == ChatStatus.Enabled) {
-            if (UIManager.GetGump<ChatGump>() == null) UIManager.Add(new ChatGump(world));
+            var chatGump = UIManager.GetGump<ChatGump>();
+            if (chatGump == null) UIManager.Add(new ChatGump(world));
+            else {
+                chatGump.SetInScreen();
+                chatGump.BringOnTop();
+            }
         }
         else if (world.ChatManager.ChatIsEnabled == ChatStatus.EnabledUserRequest) {
-            if (UIManager.GetGump<ChatGumpChooseName>() == null) UIManager.Add(new ChatGumpChooseName(world));
+            var chatGump = UIManager.GetGump<ChatGumpChooseName>();
+            if (chatGump == null) UIManager.Add(new ChatGumpChooseName(world));
+            else {
+                chatGump.SetInScreen();
+                chatGump.BringOnTop();
+            }
         }
     }
 

@@ -129,6 +129,18 @@ public abstract class Control {
         return true;
     }
 
+    public void BringOnTop() => UIManager.MakeTopMostGump(this);
+
+    /// <summary>ClassicUO Gump.SetInScreen. ClientBounds is the window. This client has no Camera, so the backbuffer is ClientBounds.</summary>
+    public void SetInScreen() {
+        var s = Mouse.Current;
+        var bw = s.BufW > 0 ? s.BufW : 640;
+        var bh = s.BufH > 0 ? s.BufH : 480;
+        if (X < bw && Y < bh && X + Width > 0 && Y + Height > 0) return;
+        X = 0;
+        Y = 0;
+    }
+
     public void SetTooltip(string text, int maxWidth = 0) {
         ClearTooltip();
         if (!string.IsNullOrEmpty(text)) {

@@ -91,6 +91,8 @@ public sealed class MiniMapGump : Gump {
         if (large.HasValue) _large = large.Value;
         else _large = !_large;
         CreateMap();
+        SetInScreen();
+        BringOnTop();
         return _large;
     }
 

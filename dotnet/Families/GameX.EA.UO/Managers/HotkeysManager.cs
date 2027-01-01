@@ -17,7 +17,7 @@ public class HotKeyCombination {
 
 /// <summary>
 /// ClassicUO HotkeysManager. The spell handlers are the in-memory action table.
-/// Key rows stay empty until Bind. This type does not subscribe to a key hook.
+/// Key rows stay empty until Bind. GameController.KeyDown calls TryExecuteIfBinded.
 /// </summary>
 public class HotkeysManager {
     // ClassicUO Profile.DisableDefaultHotkeys. This table still runs. Missing key stays false.

@@ -8,8 +8,7 @@ using ZstdNet;
 namespace GameX.EA;
 
 public static partial class WAR {
-    [CsvRecord]
-    [CsvOptions(HasHeader = false, Separator = '#')]
+    [CsvRecord, CsvOptions(HasHeader = false, Separator = '#')]
     internal partial class HashRecord {
         [CsvColumn(Index = 0)] public string Hash1 { get; set; }
         [CsvColumn(Index = 1)] public string Hash2 { get; set; }

@@ -1,4 +1,5 @@
 using GameX.Valve.Formats;
+using GameX.Valve.Formats.Source2;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 

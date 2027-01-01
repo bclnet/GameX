@@ -1,4 +1,4 @@
-using GameX.Bethesda.Builders;
+using GameX.ZeniMax.Builders;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace GameX.Bethesda;

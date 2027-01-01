@@ -1,4 +1,5 @@
 using GameX.Valve.Formats;
+using GameX.Valve.Formats.Source2;
 using GameX.Valve.Formats.Vpk;
 using GameX.Valve.OpenGL.Scenes;
 using OpenX;

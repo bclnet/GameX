@@ -7,6 +7,7 @@ using OpenTK.Graphics.OpenGL;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using GameX.Valve.Formats.Source2;
 
 namespace GameX.Valve.OpenGL.Scenes;
 

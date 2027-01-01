@@ -178,7 +178,7 @@ public sealed class UseLabel : Label {
     static bool _tilesMiss;
 
     /// <summary>ClassicUO ItemGump loot. True when the double-click grabbed instead of using.</summary>
-    static bool TryLoot(World world, ContainerGump bag, uint serial) {
+    internal static bool TryLoot(World world, ContainerGump bag, uint serial) {
         if (GameController.Ctrl || !UOSettings.GetBool("DoubleClickToLootInsideContainers", false)) return false;
         if (!UOLoginNet.HasItem(serial)) return false;
         var rows = new List<UOContainedState>();

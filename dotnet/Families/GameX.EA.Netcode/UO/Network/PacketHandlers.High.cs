@@ -343,6 +343,27 @@ public readonly struct UOLoginDelay {
     public int High { get; }
 }
 
+/// <summary>0xF0 KrriosClientSpecial. Kind 0 ACK, 1 location row, 2 end of list, 0xFE RazorACK.</summary>
+public readonly struct UOKrrios {
+    public UOKrrios(byte kind, uint serial, ushort x, ushort y, byte map, int hits, bool isGuild) {
+        Kind = kind;
+        Serial = serial;
+        X = x;
+        Y = y;
+        Map = map;
+        Hits = hits;
+        IsGuild = isGuild;
+    }
+
+    public byte Kind { get; }
+    public uint Serial { get; }
+    public ushort X { get; }
+    public ushort Y { get; }
+    public byte Map { get; }
+    public int Hits { get; }
+    public bool IsGuild { get; }
+}
+
 /// <summary>An incoming packet whose ClassicUO handler reads no fields.</summary>
 public readonly struct UOPacketNote {
     public UOPacketNote(byte id) { Id = id; }
@@ -377,6 +398,7 @@ public static partial class PacketHandlers {
     static readonly Queue<UOBoatMove> _boat = new Queue<UOBoatMove>();
     static readonly Queue<UOLoginRejection> _reject = new Queue<UOLoginRejection>();
     static readonly Queue<UOLoginDelay> _delay = new Queue<UOLoginDelay>();
+    static readonly Queue<UOKrrios> _krrios = new Queue<UOKrrios>();
     static readonly Queue<UOPacketNote> _help = new Queue<UOPacketNote>();
     static readonly Queue<UOPacketNote> _messenger = new Queue<UOPacketNote>();
     static readonly Queue<UOPacketNote> _semivisible = new Queue<UOPacketNote>();
@@ -626,6 +648,44 @@ public static partial class PacketHandlers {
         _waypointRemove.Enqueue(new UOWaypointRemove(r.U32()));
     }
 
+    /// <summary>0xF0. ACK, party or guild positions, then delayed RazorACK.</summary>
+    public static void KrriosClientSpecial(byte[] p, int o, int len) {
+        if (!Open(p, o, len, out var r)) return;
+        var type = r.U8();
+        switch (type) {
+            case 0x00:
+                _krrios.Enqueue(new UOKrrios(0, 0, 0, 0, 0, 0, false));
+                break;
+            case 0x01:
+            case 0x02: {
+                var locations = type == 0x01 || r.U8() != 0;
+                var isGuild = type == 0x02;
+                while (true) {
+                    var serial = r.U32();
+                    if (serial == 0) break;
+                    if (!locations) continue;
+                    var x = r.U16();
+                    var y = r.U16();
+                    var map = r.U8();
+                    var hits = type == 1 ? 0 : r.U8();
+                    _krrios.Enqueue(new UOKrrios(1, serial, x, y, map, hits, isGuild));
+                }
+                _krrios.Enqueue(new UOKrrios(2, 0, 0, 0, 0, 0, false));
+                break;
+            }
+            case 0x03:
+            case 0x04:
+            case 0xF0:
+                break;
+            case 0xFE:
+                _krrios.Enqueue(new UOKrrios(0xFE, 0, 0, 0, 0, 0, false));
+                break;
+        }
+    }
+
+    /// <summary>0xF1. ClassicUO FreeshardListR reads nothing.</summary>
+    public static void FreeshardListR(byte[] p, int o, int len) { }
+
     /// <summary>0xF6. Boat pose, then count, then each entity serial and position.</summary>
     public static void BoatMoving(byte[] p, int o, int len) {
         if (!Open(p, o, len, out var r)) return;
@@ -728,6 +788,7 @@ public static partial class PacketHandlers {
 
     public static bool TakeReceiveLoginRejection(out UOLoginRejection value) => Take(_reject, out value);
     public static bool TakeLoginDelay(out UOLoginDelay value) => Take(_delay, out value);
+    public static bool TakeKrrios(out UOKrrios value) => Take(_krrios, out value);
 
     static bool Open(byte[] p, int o, int len, out R r) {
         r = default;

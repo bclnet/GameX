@@ -39,6 +39,8 @@ public static partial class PacketHandlers {
             case 0xE3: KREncryptionResponse(p, o, len); break;
             case 0xE5: DisplayWaypoint(p, o, len); break;
             case 0xE6: RemoveWaypoint(p, o, len); break;
+            case 0xF0: KrriosClientSpecial(p, o, len); break;
+            case 0xF1: FreeshardListR(p, o, len); break;
             case 0xF6: BoatMoving(p, o, len); break;
             case 0xF7: PacketList(p, o, len); break;
             case 0xFD: LoginDelay(p, o, len); break;

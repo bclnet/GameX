@@ -33,6 +33,10 @@ public sealed class UseItemQueue {
             else if (_world.Items.TryGetValue(serial, out object item)) {
                 entity = item;
             }
+            // ClassicUO World.Get finds a contained item. World.Items is ground, worn, and one backpack level.
+            else if (UOLoginNet.HasItem(serial)) {
+                entity = serial;
+            }
 
             if (entity != null) {
                 if (SerialHelper.IsMobile(serial)) {

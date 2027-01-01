@@ -483,7 +483,8 @@ public sealed class MacroManager : LinkedObject {
                 break;
 
             case MacroType.SaveDesktop:
-                // ClassicUO Profile.Save ends in SkillsGroupManager.Save. gumps.xml stays out.
+                // ClassicUO Profile.Save writes gumps.xml then SkillsGroupManager.Save.
+                GumpLayout.Save(_world);
                 _world.SkillsGroupManager.Save();
                 break;
 

@@ -1,6 +1,9 @@
 ﻿// SPDX-License-Identifier: BSD-2-Clause
 
 using GameX.EA.Netcode.UO;
+using System;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
 
 namespace GameX.EA.UO;
 
@@ -36,6 +39,7 @@ public static class PacketWindows {
         while (PacketHandlers.TakeOpenBook(out var book)) ModernBookGump.Open(world, book);
         while (PacketHandlers.TakeBookData(out var pages)) ModernBookGump.OnPages(pages);
         while (PacketHandlers.TakeBulletin(out var board)) BulletinBoardGump.Open(world, board);
+        while (PacketHandlers.TakeOpenUrl(out var url)) if (!string.IsNullOrEmpty(url.Url)) LaunchBrowser(url.Url);
         while (PacketHandlers.TakeTipWindow(out var tip)) TipNoticeGump.Open(world, tip);
         while (PacketHandlers.TakeCharacterProfile(out var profile)) ProfileGump.Open(world, profile);
         while (PacketHandlers.TakeDisplayWaypoint(out var point)) QuestArrowGump.Open(world, point);
@@ -103,5 +107,20 @@ public static class PacketWindows {
             case 4: HouseCustomizationGump.Open(world, serial); break;
             case 5: UIManager.GetGump<HouseCustomizationGump>(serial)?.Dispose(); break;
         }
+    }
+
+    /// <summary>ClassicUO PlatformHelper.LaunchBrowser. Windows uses the shell; OSX is open; otherwise xdg-open.</summary>
+    static void LaunchBrowser(string url) {
+        try {
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) {
+                Process.Start(new ProcessStartInfo {
+                    FileName = url,
+                    UseShellExecute = true
+                });
+            }
+            else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX)) Process.Start("open", url);
+            else Process.Start("xdg-open", url);
+        }
+        catch { }
     }
 }

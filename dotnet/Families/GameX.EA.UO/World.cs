@@ -19,6 +19,7 @@ public sealed class World {
     readonly List<uint> _far = new();
     readonly List<(uint serial, string name)> _partyMembers = new();
     uint _timeToDelete;
+    uint _razorAckAt;
     bool _staticsReady;
     uint _appliedLastAttack;
     ushort _prevStr;
@@ -137,6 +138,7 @@ public sealed class World {
         Party.Clear();
         CorpseManager.Clear();
         WMapManager.Clear();
+        _razorAckAt = 0;
         HouseManager.Clear();
         Journal.Clear();
         WorldTextManager.Clear();
@@ -242,6 +244,22 @@ public sealed class World {
                 }
             }
             for (var i = 0; i < _far.Count; i++) Items.Remove(_far[i]);
+        }
+        while (PacketHandlers.TakeKrrios(out var k)) {
+            if (k.Kind == 0) {
+                WMapManager.SetACKReceived();
+                WMapManager.SetEnable(true);
+            }
+            else if (k.Kind == 1)
+                WMapManager.AddOrUpdate(k.Serial, k.X, k.Y, k.Hits, k.Map, k.IsGuild, null, true);
+            else if (k.Kind == 2)
+                WMapManager.RemoveUnupdatedWEntity();
+            else if (k.Kind == 0xFE)
+                _razorAckAt = Time.Ticks + 5000;
+        }
+        if (_razorAckAt != 0 && Time.Ticks >= _razorAckAt) {
+            _razorAckAt = 0;
+            UOLoginNet.Send(OutgoingPackets.Send_RazorACK());
         }
         foreach (var kv in Mobiles) {
             if (kv.Value is not Mobile m) continue;

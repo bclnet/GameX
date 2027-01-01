@@ -196,6 +196,13 @@ public static partial class OutgoingPackets {
         return w.Finish();
     }
 
+    /// <summary>0xF0 payload 0xFF. ClassicUO Send_RazorACK.</summary>
+    public static byte[] Send_RazorACK() {
+        var w = new MoreW(0xF0);
+        w.U8(0xFF);
+        return w.Finish();
+    }
+
     /// <summary>0xBF subcommand 0x0B. Three CP1252 language bytes and a zero.</summary>
     public static byte[] Send_Language(string lang) {
         var w = new MoreW(0xBF);

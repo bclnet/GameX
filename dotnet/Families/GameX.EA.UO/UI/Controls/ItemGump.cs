@@ -13,7 +13,7 @@ namespace GameX.EA.UO;
 /// <summary>
 /// ClassicUO ItemGump. Art is the graphic plus 0x4000. A gump row is GumpArtDraw.Pic.
 /// Hue stays on this control. Amount is UOLoginNet.AmountOf. Contains tests TryGumpPixels or TryArtPixels.
-/// A drag past 5 pixels calls Lift. A count above 1 opens one split when HoldShiftToSplitStack equals Shift. An open split for this serial moves to the click. A double-click calls Use.
+/// A drag past 5 pixels calls Lift. A count above 1 opens one split when HoldShiftToSplitStack equals Shift. An open split for this serial moves to the click. A double-click loots when that option is on, else Use.
 /// </summary>
 public class ItemGump : Control {
     const int ArtKeyBase = 0x54200000;
@@ -186,7 +186,7 @@ public class ItemGump : Control {
             UOLoginNet.RequestPopup(LocalSerial);
     }
 
-    /// <summary>Loot-inside-containers stays out: RootContainer, Item.IsEmpty, and GrabItem are not stored. A double-click is Use, or the current target.</summary>
+    /// <summary>ClassicUO ItemGump.OnMouseDoubleClick. Loot uses UseLabel.TryLoot when the option is on.</summary>
     public override bool OnMouseDoubleClick(int x, int y, int button) {
         if (button != 1 || _gump.World.TargetManager.IsTargeting) return false;
         if (LocalSerial == 0) return false;
@@ -194,6 +194,7 @@ public class ItemGump : Control {
             if (UOLoginNet.HasTarget) UOLoginNet.TargetSerial(LocalSerial);
             return true;
         }
+        if (_gump is ContainerGump bag && UseLabel.TryLoot(_gump.World, bag, LocalSerial)) return true;
         UOLoginNet.Use(LocalSerial);
         return true;
     }

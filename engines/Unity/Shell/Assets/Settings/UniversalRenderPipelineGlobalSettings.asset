@@ -79,30 +79,9 @@ MonoBehaviour:
       - rid: 9139193861015339013
       - rid: 9139193861015339014
       - rid: 9139193861015339015
+      - rid: 2026960721901256704
     m_RuntimeSettings:
-      m_List:
-      - rid: 6852985685364965378
-      - rid: 6852985685364965380
-      - rid: 6852985685364965381
-      - rid: 6852985685364965382
-      - rid: 6852985685364965384
-      - rid: 6852985685364965392
-      - rid: 6852985685364965394
-      - rid: 8712630790384254976
-      - rid: 3585280179619233792
-      - rid: 7653588948265467905
-      - rid: 7653588948265467906
-      - rid: 7653588948265467908
-      - rid: 7653588948265467909
-      - rid: 4037018844090335234
-      - rid: 4037018844090335235
-      - rid: 2530405712142008322
-      - rid: 9139193861015339008
-      - rid: 9139193861015339010
-      - rid: 9139193861015339011
-      - rid: 9139193861015339012
-      - rid: 9139193861015339014
-      - rid: 9139193861015339015
+      m_List: []
   m_AssetVersion: 14
   m_ObsoleteDefaultVolumeProfile: {fileID: 0}
   m_RenderingLayerNames:
@@ -133,6 +112,11 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
+    - rid: 2026960721901256704
+      type: {class: URPLightFalloffSettings, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
+      data:
+        m_Version: 1
+        m_LightFalloffMode: 0
     - rid: 2530405712142008320
       type: {class: ScreenSpaceReflectionPersistentResources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
@@ -411,6 +395,7 @@ MonoBehaviour:
       data:
         m_RasterizationShader: {fileID: 4800000, guid: 0849e84e3d62649e8882e9d6f056a017, type: 3}
         m_GTAOComputeShader: {fileID: 7200000, guid: 0e79c0fbcc6ffc642834ff60779ad086, type: 3}
+        m_GTAODepthPrefilterComputeShader: {fileID: 7200000, guid: 42244eac3d92497eb7dd4ad591a29e19, type: 3}
         m_Version: 0
     - rid: 7653588948265467906
       type: {class: ScreenSpaceAmbientOcclusionBlueNoiseResources, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}

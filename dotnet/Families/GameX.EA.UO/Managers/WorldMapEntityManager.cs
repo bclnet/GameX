@@ -113,7 +113,7 @@ public sealed class WorldMapEntityManager {
         if (!force && !Enabled) return;
         if (UOLoginNet.PlayerSerial == 0 || _lastPacketSend >= Time.Ticks) return;
         _lastPacketSend = Time.Ticks + 250;
-        // 0xF0 is not ported.
+        UOLoginNet.Send(OutgoingPackets.Send_QueryGuildPosition());
         if (UOParty.Leader == 0) return;
         UOParty.CopyMembers(_party);
         UOLoginNet.CopyActors(_mobiles, _items);
@@ -121,7 +121,7 @@ public sealed class WorldMapEntityManager {
             var serial = _party[i].serial;
             if (!SerialHelper.IsValid(serial)) continue;
             if (!TryActor(serial, out var actor) || Farther(actor)) {
-                // 0xF0 is not ported.
+                UOLoginNet.Send(OutgoingPackets.Send_QueryPartyPosition());
                 break;
             }
         }

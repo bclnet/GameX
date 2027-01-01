@@ -80,7 +80,7 @@
 	
   <ItemGroup>
     <PackageReference Include="CsvHelper" Version="34.1.0" />
-    <PackageReference Include="ZstdNet" Version="1.5.7" />
+    <PackageReference Include="ZstdNet" Version="1.6.0" />
   </ItemGroup>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent" Condition="'$(OS)' == 'Windows_NT'">

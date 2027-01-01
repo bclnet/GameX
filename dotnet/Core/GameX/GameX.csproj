@@ -351,8 +351,8 @@
     <PackageReference Include="Microsoft.Win32.Registry" Version="5.0.0" />
     <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
     <PackageReference Include="System.Text.Json" Version="10.0.16" />
-    <PackageReference Include="ZstdNet" Version="1.5.7" />
-    <PackageReference Include="Google.Protobuf" Version="3.37.0" />
+    <PackageReference Include="ZstdNet" Version="1.6.0" />
+    <PackageReference Include="Google.Protobuf" Version="3.37.1" />
   </ItemGroup>
 
   <ItemGroup>

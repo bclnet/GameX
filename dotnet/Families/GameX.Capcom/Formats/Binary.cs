@@ -140,7 +140,7 @@ public unsafe class Binary_Kpka : ArcBinary<Binary_Kpka> {
         if (magic != K_MAGIC) throw new FormatException("BAD MAGIC");
 
         // get hashlookup
-        var hashLookup = source.Game.Resource != null ? RE.GetHashLookup($"{source.Game.Resource}.list") : null;
+        var hashLookup = source.Game.Resource != null ? GameX.Capcom.RE.GetHashLookup($"{source.Game.Resource}.list") : null;
 
         // get header
         var header = r.ReadS<K_Header>();

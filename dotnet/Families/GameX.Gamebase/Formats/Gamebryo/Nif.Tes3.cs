@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 #pragma warning disable CS9113, CS0108
 
-namespace GameX.Gamebase.Formats.Gamebryo.Tes3;
+namespace GameX.Gamebase.Formats.Tes3;
 
 #region Enums
 

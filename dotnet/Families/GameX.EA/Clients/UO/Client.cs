@@ -1095,18 +1095,25 @@ public class UOGameClient : GameClient {
         return (SceneBase)create.Invoke(null, [client]);
     }
 
-    // Origin cannot reference GameX.EA.Mg because that project is net10.0. The painter lives there because this project has no Texture2D.
+    // Origin cannot reference GameX.EA.Mg or GameX.EA.Gd because those projects are net10.0. The painter lives there because this project has no Texture2D.
     static void AttachGumpArt(IClientHost host) {
+        if (TryAttachGumpArt(host, "GameX.EA.Gd", "GameX.EA.Gd.UO.UoGumpArt")) return;
+        TryAttachGumpArt(host, "GameX.EA.Mg", "GameX.EA.Mg.UO.UoGumpArt");
+    }
+
+    static bool TryAttachGumpArt(IClientHost host, string assemblyName, string typeName) {
         Assembly asm = null;
         foreach (var loaded in AppDomain.CurrentDomain.GetAssemblies())
-            if (loaded.GetName().Name == "GameX.EA.Mg") { asm = loaded; break; }
+            if (loaded.GetName().Name == assemblyName) { asm = loaded; break; }
         if (asm == null) {
-            var file = Path.Combine(AppContext.BaseDirectory, "GameX.EA.Mg.dll");
-            if (!File.Exists(file)) return;
+            var file = Path.Combine(AppContext.BaseDirectory, assemblyName + ".dll");
+            if (!File.Exists(file)) return false;
             asm = Assembly.LoadFrom(file);
         }
-        var type = asm.GetType("GameX.EA.Mg.UO.UoGumpArt");
-        type?.GetMethod("Attach")?.Invoke(null, [host]);
+        var type = asm.GetType(typeName);
+        if (type == null) return false;
+        type.GetMethod("Attach")?.Invoke(null, [host]);
+        return true;
     }
 
     public override Task UnloadContent() => Task.CompletedTask;

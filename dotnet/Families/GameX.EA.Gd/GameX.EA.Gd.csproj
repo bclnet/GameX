@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Godot painter for Ultima Online. Sibling of GameX.EA.Mg. Other engines get their own project. Does not reference GameX.Engine.Godot. -->
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <Optimize>False</Optimize>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <Optimize>True</Optimize>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\OpenX\dotnet\Engines\OpenX.Engine.Godot\OpenX.Engine.Godot.csproj" />
+    <ProjectReference Include="..\GameX.EA.UO\GameX.EA.UO.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="GodotSharp">
+      <HintPath>$(ProgramFiles)\Godot_v4.8\GodotSharp\Api\Debug\GodotSharp.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

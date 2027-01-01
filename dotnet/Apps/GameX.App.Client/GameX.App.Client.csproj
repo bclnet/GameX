@@ -18,6 +18,7 @@
     <ProjectReference Include="..\..\Core\GameX.All\GameX.All.csproj" />
     <ProjectReference Include="..\..\Families\GameX.EA.UO\GameX.EA.UO.csproj" />
     <ProjectReference Include="..\..\Families\GameX.EA.Mg\GameX.EA.Mg.csproj" />
+    <ProjectReference Include="..\..\Families\GameX.EA.Gd\GameX.EA.Gd.csproj" />
     <ProjectReference Include="..\..\Engines\GameX.Engine.EginX\GameX.Engine.EginX.csproj" />
     <ProjectReference Include="..\..\Engines\GameX.Engine.Mg\GameX.Engine.Mg.csproj" />
   </ItemGroup>

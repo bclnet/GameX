@@ -4,6 +4,8 @@ using OpenX.Gfx;
 using OpenX.Gfx.Godot;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using static OpenX.Gfx.TextureFormat;
@@ -17,8 +19,43 @@ namespace OpenX;
 #region Client
 
 public class GodotClientHost : IClientHost {
-    public void Dispose() => throw new NotImplementedException();
-    public void Run() => throw new NotImplementedException();
+    readonly Func<ClientBase> _client;
+    Process _proc;
+
+    public GodotClientHost(Func<ClientBase> client = null) => _client = client;
+
+    public void Dispose() {
+        try { _proc?.Kill(entireProcessTree: true); } catch { }
+        _proc?.Dispose();
+        _proc = null;
+    }
+
+    public void Run() {
+        var exe = FindGodot();
+        var project = FindApp();
+        _proc = Process.Start(new ProcessStartInfo {
+            FileName = exe,
+            Arguments = $"--path \"{project}\"",
+            UseShellExecute = false,
+        }) ?? throw new InvalidOperationException($"Godot did not start: {exe}");
+        _proc.WaitForExit();
+    }
+
+    static string FindGodot() {
+        var env = System.Environment.GetEnvironmentVariable("GODOT");
+        if (!string.IsNullOrEmpty(env) && File.Exists(env)) return env;
+        var exe = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ProgramFiles), "Godot_v4.8", "Godot_v4.8-beta1_mono_win64.exe");
+        if (File.Exists(exe)) return exe;
+        throw new FileNotFoundException("Godot 4.8 mono was not at Program Files\\Godot_v4.8.");
+    }
+
+    static string FindApp() {
+        for (var d = new DirectoryInfo(AppContext.BaseDirectory); d != null; d = d.Parent) {
+            var project = Path.Combine(d.FullName, "dotnet", "Apps", "GameX.App.Godot", "project.godot");
+            if (File.Exists(project)) return Path.GetDirectoryName(project);
+        }
+        throw new FileNotFoundException("dotnet/Apps/GameX.App.Godot/project.godot was not found.");
+    }
 }
 
 #endregion

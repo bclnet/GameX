@@ -1,0 +1,37 @@
+; Godot UO window. Sibling of GameX.App.Client, which is the thin launcher.
+
+config_version=5
+
+[application]
+
+config/name="App"
+run/main_scene="res://scenes/boot.tscn"
+config/features=PackedStringArray("4.8", "C#", "Forward Plus")
+config/icon="res://icon.svg"
+
+[dotnet]
+
+project/assembly_name="GameX.App.Godot"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
+textures/vram_compression/import_etc2_astc=true
+
+[xr]
+
+openxr/enabled=false
+openxr/startup_alert=false
+openxr/default_action_map="res://openxr_action_map.tres"
+openxr/reference_space=2
+openxr/foveation_level=2
+openxr/extensions/hand_tracking=true
+openxr/extensions/hand_tracking_unobstructed_data_source=true
+openxr/extensions/hand_tracking_controller_data_source=true
+shaders/enabled=true

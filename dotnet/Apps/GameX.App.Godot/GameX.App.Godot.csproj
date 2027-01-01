@@ -1,0 +1,13 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0-beta.1">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>GameX.App.Godot</RootNamespace>
+    <AssemblyName>GameX.App.Godot</AssemblyName>
+    <SolutionDir Condition="'$(SolutionDir)' == '' or '$(SolutionDir)' == '*Undefined*'">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\'))</SolutionDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Families\GameX.EA.Gd\GameX.EA.Gd.csproj" />
+    <ProjectReference Include="..\..\Core\GameX.All\GameX.All.csproj" />
+  </ItemGroup>
+</Project>

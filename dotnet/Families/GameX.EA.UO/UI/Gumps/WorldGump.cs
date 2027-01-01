@@ -850,18 +850,23 @@ public class WorldGump : Gump {
         var animatedWater = UOSettings.GetBool("AnimatedWaterEffect", false);
         var radius = DrawRadius();
         ViewCenter(out var cx, out var cy);
+        // ClassicUO computes maxDrawZ before the object walk and skips Z at or above it. The player is never skipped.
+        UpdateMaxDrawZ(assets, px, py, pz);
         _stamps.Clear();
         for (var dy = -radius; dy <= radius; dy++)
             for (var dx = -radius; dx <= radius; dx++) {
                 var wx = px + dx;
                 var wy = py + dy;
-                if (!MapPatches.TryLand(wx, wy, out ushort tile, out sbyte tz) && !assets.TryLandTile(wx, wy, out tile, out tz)) continue;
-                var land = SeasonManager.GetLandSeasonGraphic(SeasonManager.Season, tile);
+                if (!TryLandRoof(assets, wx, wy, out var land, out var tz, out var averageZ, out var stretched)) continue;
                 var sx = cx + (dx - dy) * 22;
+                // ClassicUO RealScreenPosition uses Land.Z, not AverageZ. Stretched LandView then adds Z<<2 for the mesh.
                 var sy = cy + (dx + dy) * 22 - (tz - pz) * 4;
+                var iso = (dx + dy + 32) * 1000;
+                // ClassicUO Chunk.AddGameObject: land PriorityZ is Z-2, or AverageZ-2 when stretched. That keeps land under floors and the body.
+                var landPrio = LandPriorityZ(tz, averageZ, stretched);
                 // ClassicUO Land.AllowedToDraw is Graphic > 2 after the season graphic. Statics on that tile still draw.
-                if (land > 2) {
-                    if (!assets.TryArtPixels(land, out var pix, out var w, out var h)) continue;
+                // AddTileToRenderList skips when PriorityZ > maxZ.
+                if (land > 2 && landPrio <= _maxZ && assets.TryArtPixels(land, out var pix, out var w, out var h)) {
                     var landKey = 0x10000 | land;
                     var landPx = pix;
                     // LandView: out of range, then dead player EnableBlackWhiteEffect.
@@ -873,11 +878,11 @@ public class WorldGump : Gump {
                         landKey = HueKey(landKey, 0x038E, false);
                         landPx = TintOf(landKey, pix, w, h, 0x038E, false);
                     }
-                    _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, Px = landPx, Ord = (dx + dy + 32) * 1000 + tz, Kind = 0, Serial = 0, Graphic = land, Wx = wx, Wy = wy, Wz = tz });
+                    _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, Px = landPx, Ord = iso + landPrio, Kind = 0, Serial = 0, Graphic = land, Wx = wx, Wy = wy, Wz = tz });
                     // LandView draws the wet tile again at the water scale. The pick stamp stays the unscaled art.
                     if (animatedWater && LandWet(land)) {
                         WaterDest(w, h, out var dw, out var dh);
-                        _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, DestW = dw, DestH = dh, Px = landPx, Ord = (dx + dy + 32) * 1000 + tz, Seq = 1, Kind = 0, Serial = 0, Graphic = land, Wx = wx, Wy = wy, Wz = tz });
+                        _stamps.Add(new Stamp { Key = landKey, X = ox + sx - 22, Y = oy + sy - 22, W = w, H = h, DestW = dw, DestH = dh, Px = landPx, Ord = iso + landPrio, Seq = 1, Kind = 0, Serial = 0, Graphic = land, Wx = wx, Wy = wy, Wz = tz });
                     }
                 }
                 _statics.Clear();
@@ -919,6 +924,9 @@ public class WorldGump : Gump {
                         staticShown = (ushort)(staticShown + World.AnimatedStatics.AnimOffset(staticShown));
                     var id = staticShown + 0x4000;
                     if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah)) continue;
+                    // ClassicUO AddTileToRenderList uses PriorityZ, then CalculateObjectHeight, then skips when that is above maxZ.
+                    var staticPrio = StaticPriorityZ(stampGraphic, z);
+                    if (staticPrio > _maxZ) continue;
                     var ssx = sx;
                     var ssy = cy + (dx + dy) * 22 - (z - pz) * 4;
                     // ClassicUO MultiView adds Offset.Y + Offset.Z. BoatMovingManager copies the foundation Offset onto house.Components. Map statics stay unoffset.
@@ -960,21 +968,21 @@ public class WorldGump : Gump {
                         staticKey = HueKey(staticKey, staticHue, staticPartial);
                         staticPx = TintOf(staticKey, ap, aw, ah, staticHue, staticPartial);
                     }
-                    _stamps.Add(new Stamp { Key = staticKey, X = ox + ssx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, Px = staticPx, Ord = (dx + dy + 32) * 1000 + z + 1, Kind = 1, Serial = 0, Graphic = stampGraphic, Wx = wx, Wy = wy, Wz = z, IsPiece = si >= mapStatics });
+                    _stamps.Add(new Stamp { Key = staticKey, X = ox + ssx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, Px = staticPx, Ord = iso + staticPrio, Kind = 1, Serial = 0, Graphic = stampGraphic, Wx = wx, Wy = wy, Wz = z, IsPiece = si >= mapStatics });
                     // View.DrawStaticAnimated. House pieces stay on MultiView, which leaves isWet false.
                     if (si < mapStatics && animatedWater && TryTile(tileGraphic, out var wetStatic) && wetStatic.IsWet) {
                         WaterDest(aw, ah, out var dw, out var dh);
-                        _stamps.Add(new Stamp { Key = staticKey, X = ox + ssx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, DestW = dw, DestH = dh, Px = staticPx, Ord = (dx + dy + 32) * 1000 + z + 1, Seq = 1, Kind = 1, Serial = 0, Graphic = stampGraphic, Wx = wx, Wy = wy, Wz = z });
+                        _stamps.Add(new Stamp { Key = staticKey, X = ox + ssx - aw / 2, Y = oy + ssy - ah + 22, W = aw, H = ah, DestW = dw, DestH = dh, Px = staticPx, Ord = iso + staticPrio, Seq = 1, Kind = 1, Serial = 0, Graphic = stampGraphic, Wx = wx, Wy = wy, Wz = z });
                     }
                 }
             }
-        UpdateMaxDrawZ(assets, px, py, pz);
         AddBody(assets, ox, oy, UOLoginNet.PlayerSerial, UOLoginNet.PlayerBody, UOLoginNet.PlayerDirection, 0, 0, pz, UOLoginNet.MobileHue(UOLoginNet.PlayerSerial));
         foreach (var entry in World.Mobiles) {
             if (entry.Value is not Mobile m || m.Serial == UOLoginNet.PlayerSerial) continue;
             var dx = m.X - px;
             var dy = m.Y - py;
             if (dx > radius || dx < -radius || dy > radius || dy < -radius) continue;
+            if (LiftPriorityZ((sbyte)m.Z) > _maxZ) continue;
             // ClassicUO GameSceneDrawingSorting.HasSurfaceOverhead. The player is never hidden.
             if (HasSurfaceOverhead(assets, m)) continue;
             AddBody(assets, ox, oy, m.Serial, m.Body, m.Direction, dx, dy, m.Z, m.Hue);
@@ -1079,7 +1087,9 @@ public class WorldGump : Gump {
             }
             var itemX = ox + sx - aw / 2;
             var itemY = oy + sy - ah + 22;
-            var itemOrd = (dx + dy + 32) * 1000 + it.Z + 1;
+            var itemPrio = StaticPriorityZ((ushort)(it.Graphic & 0x7FFF), (sbyte)it.Z);
+            if (itemPrio > _maxZ) continue;
+            var itemOrd = (dx + dy + 32) * 1000 + itemPrio;
             // ItemView.CheckMouseSelection uses the FieldsType 2 replacement graphic for the pixel test.
             var itemStampGraphic = fieldReplaced ? shown : it.Graphic;
             if (!coin && it.Amount > 1 && hasTile && itemTile.IsGeneric)
@@ -1238,7 +1248,7 @@ public class WorldGump : Gump {
         var frameKey = MobileArt.FrameKey(animBody, action, dir, frame);
         var key = HueKey(frameKey, hue, partial);
         var shown = TintOf(key, pix, w, h, hue, partial);
-        var ord = (dx + dy + 32) * 1000 + z + 2;
+        var ord = (dx + dy + 32) * 1000 + LiftPriorityZ((sbyte)z);
         var hg = (ushort)body;
         var stampX = ox + sx - (sitting && sitMirror ? w - cx : cx);
         var stampY = oy + sy - cy - h;
@@ -1301,7 +1311,9 @@ public class WorldGump : Gump {
         MobileArt.ResolveHue(overrided, it.Hue, false, out var hue, out var partial);
         var key = HueKey(MobileArt.FrameKey(body, action, dir, frame), hue, partial);
         var shown = TintOf(key, pix, w, h, hue, partial);
-        var ord = (dx + dy + 32) * 1000 + it.Z + 2;
+        var corpsePrio = LiftPriorityZ((sbyte)it.Z);
+        if (corpsePrio > _maxZ) return;
+        var ord = (dx + dy + 32) * 1000 + corpsePrio;
         _stamps.Add(new Stamp { Key = key, X = anchorX - bx, Y = anchorY - by - h, W = w, H = h, Px = shown, Ord = ord, Kind = 2, Serial = it.Serial, Graphic = it.Graphic, Wx = it.X, Wy = it.Y, Wz = it.Z });
         UOLoginNet.CopyEquip(it.Serial, _worn);
         if (_worn.Count == 0) return;

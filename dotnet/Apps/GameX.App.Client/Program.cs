@@ -19,7 +19,7 @@ partial class Program {
     public static int Main(string[] args2) {
         // debug: _Config family defines are off. Same shape as GameX.Cli's args override.
         if (args2.Length == 0) // && string.IsNullOrEmpty(Option.Family))
-            args2 = ["-e", "MG", "-f", "EA", "-g", "UO"];
+            args2 = ["-e", "GD", "-f", "EA", "-g", "UO"];
         var platform = Option.Engine;
         var family = Option.Family;
         var game = Option.Game;
@@ -50,6 +50,7 @@ partial class Program {
     public static IClientHost CreateClientHost(string platform, Func<ClientBase> client) => platform switch {
         "EX" => new ExClientHost(client),
         "GL" or "MG" => new MgClientHost(client),
+        "GD" => new GodotClientHost(client),
         _ => throw new ArgumentOutOfRangeException(nameof(platform))
     };
 

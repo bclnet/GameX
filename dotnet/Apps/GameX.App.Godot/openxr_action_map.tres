@@ -1,0 +1,105 @@
+[gd_resource type="OpenXRActionMap" format=3]
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_aim_pose"]
+name = "aim_pose"
+localized_name = "Aim Pose"
+action_type = 3
+toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_grip_pose"]
+name = "grip_pose"
+localized_name = "Grip Pose"
+action_type = 3
+toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_select"]
+name = "select"
+localized_name = "Select / Pinch"
+action_type = 1
+toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_grab"]
+name = "grab"
+localized_name = "Grab / Squeeze"
+action_type = 1
+toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_menu"]
+name = "menu"
+localized_name = "Menu"
+action_type = 0
+toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
+
+[sub_resource type="OpenXRAction" id="OpenXRAction_move"]
+name = "move"
+localized_name = "Move"
+action_type = 2
+toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
+
+[sub_resource type="OpenXRActionSet" id="OpenXRActionSet_scriptlib"]
+name = "scriptlib"
+localized_name = "ScriptLib Unified XR"
+priority = 0
+actions = [SubResource("OpenXRAction_aim_pose"), SubResource("OpenXRAction_grip_pose"), SubResource("OpenXRAction_select"), SubResource("OpenXRAction_grab"), SubResource("OpenXRAction_menu"), SubResource("OpenXRAction_move")]
+
+[sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_touch_aim"]
+action = SubResource("OpenXRAction_aim_pose")
+binding_path = "/user/hand/left/input/aim/pose"
+paths = PackedStringArray("/user/hand/left/input/aim/pose", "/user/hand/right/input/aim/pose")
+
+[sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_touch_grip"]
+action = SubResource("OpenXRAction_grip_pose")
+binding_path = "/user/hand/left/input/grip/pose"
+paths = PackedStringArray("/user/hand/left/input/grip/pose", "/user/hand/right/input/grip/pose")
+
+[sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_touch_select"]
+action = SubResource("OpenXRAction_select")
+binding_path = "/user/hand/left/input/trigger/value"
+paths = PackedStringArray("/user/hand/left/input/trigger/value", "/user/hand/right/input/trigger/value")
+
+[sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_touch_grab"]
+action = SubResource("OpenXRAction_grab")
+binding_path = "/user/hand/left/input/squeeze/value"
+paths = PackedStringArray("/user/hand/left/input/squeeze/value", "/user/hand/right/input/squeeze/value")
+
+[sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_touch_menu"]
+action = SubResource("OpenXRAction_menu")
+binding_path = "/user/hand/left/input/menu/click"
+paths = PackedStringArray("/user/hand/left/input/menu/click")
+
+[sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_touch_move"]
+action = SubResource("OpenXRAction_move")
+binding_path = "/user/hand/left/input/thumbstick"
+paths = PackedStringArray("/user/hand/left/input/thumbstick", "/user/hand/right/input/thumbstick")
+
+[sub_resource type="OpenXRInteractionProfile" id="OpenXRInteractionProfile_oculus_touch"]
+interaction_profile_path = "/interaction_profiles/oculus/touch_controller"
+bindings = [SubResource("OpenXRIPBinding_touch_aim"), SubResource("OpenXRIPBinding_touch_grip"), SubResource("OpenXRIPBinding_touch_select"), SubResource("OpenXRIPBinding_touch_grab"), SubResource("OpenXRIPBinding_touch_menu"), SubResource("OpenXRIPBinding_touch_move")]
+
+[sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_hand_aim"]
+action = SubResource("OpenXRAction_aim_pose")
+binding_path = "/user/hand/left/input/aim/pose"
+paths = PackedStringArray("/user/hand/left/input/aim/pose", "/user/hand/right/input/aim/pose")
+
+[sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_hand_grip"]
+action = SubResource("OpenXRAction_grip_pose")
+binding_path = "/user/hand/left/input/grip/pose"
+paths = PackedStringArray("/user/hand/left/input/grip/pose", "/user/hand/right/input/grip/pose")
+
+[sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_hand_pinch"]
+action = SubResource("OpenXRAction_select")
+binding_path = "/user/hand/left/input/pinch_ext/value"
+paths = PackedStringArray("/user/hand/left/input/pinch_ext/value", "/user/hand/right/input/pinch_ext/value")
+
+[sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_hand_grasp"]
+action = SubResource("OpenXRAction_grab")
+binding_path = "/user/hand/left/input/grasp_ext/value"
+paths = PackedStringArray("/user/hand/left/input/grasp_ext/value", "/user/hand/right/input/grasp_ext/value")
+
+[sub_resource type="OpenXRInteractionProfile" id="OpenXRInteractionProfile_hand_ext"]
+interaction_profile_path = "/interaction_profiles/ext/hand_interaction_ext"
+bindings = [SubResource("OpenXRIPBinding_hand_aim"), SubResource("OpenXRIPBinding_hand_grip"), SubResource("OpenXRIPBinding_hand_pinch"), SubResource("OpenXRIPBinding_hand_grasp")]
+
+[resource]
+action_sets = [SubResource("OpenXRActionSet_scriptlib")]
+interaction_profiles = [SubResource("OpenXRInteractionProfile_oculus_touch"), SubResource("OpenXRInteractionProfile_hand_ext")]

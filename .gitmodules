@@ -1,0 +1,3 @@
+[submodule "third_party/ScriptLib"]
+	path = third_party/ScriptLib
+	url = https://github.com/apphaus2/ScriptLib.git

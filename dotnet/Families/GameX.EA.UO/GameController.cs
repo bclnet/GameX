@@ -107,8 +107,7 @@ public static class GameController {
     /// <summary>ClassicUO GameScene constructor and Options Apply. GameX.EA.UO cannot reference MonoGame.</summary>
     public static void ApplyHostVideo() {
         try {
-            Assembly asm = FindMg();
-            var t = asm?.GetType("GameX.EA.Mg.UO.UoGumpArt");
+            var t = FindGumpArt();
             t?.GetMethod("SetRefreshRate")?.Invoke(null, new object[] { UOSettings.GetInt("Fps", 60) });
             t?.GetMethod("SetWindowBorderless")?.Invoke(null, new object[] { UOSettings.GetBool("WindowBorderless", false) });
             t?.GetMethod("SetReduceFPSWhenInactive")?.Invoke(null, new object[] { UOSettings.GetBool("ReduceFPSWhenInactive", true) });
@@ -121,8 +120,7 @@ public static class GameController {
     public static void SetWindowTitle(string title) {
         if (string.IsNullOrEmpty(title)) return;
         try {
-            Assembly asm = FindMg();
-            asm?.GetType("GameX.EA.Mg.UO.UoGumpArt")?.GetMethod("SetWindowTitle")?.Invoke(null, new object[] { title });
+            FindGumpArt()?.GetMethod("SetWindowTitle")?.Invoke(null, new object[] { title });
         }
         catch { }
     }
@@ -130,8 +128,7 @@ public static class GameController {
     /// <summary>ClassicUO GameScene.Unload clears borderless.</summary>
     public static void ClearHostBorderless() {
         try {
-            Assembly asm = FindMg();
-            asm?.GetType("GameX.EA.Mg.UO.UoGumpArt")?.GetMethod("SetWindowBorderless")?.Invoke(null, new object[] { false });
+            FindGumpArt()?.GetMethod("SetWindowBorderless")?.Invoke(null, new object[] { false });
         }
         catch { }
     }
@@ -139,8 +136,7 @@ public static class GameController {
     /// <summary>ClassicUO LoginScene.Load and GameScene.Load set Window.AllowUserResizing. GameX.EA.UO cannot reference MonoGame.</summary>
     public static void SetAllowUserResizing(bool allow) {
         try {
-            Assembly asm = FindMg();
-            asm?.GetType("GameX.EA.Mg.UO.UoGumpArt")?.GetMethod("SetAllowUserResizing")?.Invoke(null, new object[] { allow });
+            FindGumpArt()?.GetMethod("SetAllowUserResizing")?.Invoke(null, new object[] { allow });
         }
         catch { }
     }
@@ -148,8 +144,7 @@ public static class GameController {
     /// <summary>ClassicUO LoginScene.Load restores a maximized host window.</summary>
     public static void RestoreHostWindowIfMaximized() {
         try {
-            Assembly asm = FindMg();
-            var t = asm?.GetType("GameX.EA.Mg.UO.UoGumpArt");
+            var t = FindGumpArt();
             if (t?.GetMethod("IsWindowMaximized")?.Invoke(null, null) is true)
                 t.GetMethod("RestoreWindow")?.Invoke(null, null);
         }
@@ -159,8 +154,7 @@ public static class GameController {
     /// <summary>ClassicUO GameScene.Unload stores IsWindowMaximized from the live host window.</summary>
     public static void SaveHostMaximized() {
         try {
-            Assembly asm = FindMg();
-            var t = asm?.GetType("GameX.EA.Mg.UO.UoGumpArt");
+            var t = FindGumpArt();
             if (t?.GetMethod("IsWindowMaximized")?.Invoke(null, null) is bool maximized)
                 UOSettings.Set("is_win_maximized", maximized);
         }
@@ -172,8 +166,7 @@ public static class GameController {
         if (UOSettings.GetBool("WindowBorderless", false)) return;
         if (!UOSettings.GetBool("is_win_maximized", true)) return;
         try {
-            Assembly asm = FindMg();
-            asm?.GetType("GameX.EA.Mg.UO.UoGumpArt")?.GetMethod("MaximizeWindow")?.Invoke(null, null);
+            FindGumpArt()?.GetMethod("MaximizeWindow")?.Invoke(null, null);
         }
         catch { }
     }
@@ -181,8 +174,7 @@ public static class GameController {
     /// <summary>ClassicUO LoginScene.Unload and GameScene.Unload call Audio.StopMusic.</summary>
     public static void StopHostMusic() {
         try {
-            Assembly asm = FindMg();
-            asm?.GetType("GameX.EA.Mg.UO.UoMusic")?.GetMethod("Stop")?.Invoke(null, null);
+            FindUoMusic()?.GetMethod("Stop")?.Invoke(null, null);
         }
         catch { }
     }
@@ -190,19 +182,30 @@ public static class GameController {
     /// <summary>ClassicUO LoginScene.Load plays the login song again after logout.</summary>
     public static void AllowLoginMusic() {
         try {
-            Assembly asm = FindMg();
-            asm?.GetType("GameX.EA.Mg.UO.UoMusic")?.GetMethod("AllowLogin")?.Invoke(null, null);
+            FindUoMusic()?.GetMethod("AllowLogin")?.Invoke(null, null);
         }
         catch { }
     }
 
-    // Origin.UO cannot reference GameX.EA.Mg. Same lookup LoginGump uses for UoMusic.
-    static Assembly FindMg() {
-        foreach (var loaded in AppDomain.CurrentDomain.GetAssemblies())
-            if (loaded.GetName().Name == "GameX.EA.Mg") return loaded;
-        var file = Path.Combine(AppContext.BaseDirectory, "GameX.EA.Mg.dll");
-        if (!File.Exists(file)) return null;
-        return Assembly.LoadFrom(file);
+    // Origin.UO cannot reference GameX.EA.Mg or GameX.EA.Gd. Same lookup LoginGump uses for UoMusic.
+    static Type FindGumpArt() => FindPainterType("UoGumpArt");
+
+    static Type FindUoMusic() => FindPainterType("UoMusic");
+
+    static Type FindPainterType(string typeName) {
+        foreach (var (asmName, ns) in new[] { ("GameX.EA.Gd", "GameX.EA.Gd.UO"), ("GameX.EA.Mg", "GameX.EA.Mg.UO") }) {
+            Assembly asm = null;
+            foreach (var loaded in AppDomain.CurrentDomain.GetAssemblies())
+                if (loaded.GetName().Name == asmName) { asm = loaded; break; }
+            if (asm == null) {
+                var file = Path.Combine(AppContext.BaseDirectory, asmName + ".dll");
+                if (!File.Exists(file)) continue;
+                asm = Assembly.LoadFrom(file);
+            }
+            var t = asm.GetType(ns + "." + typeName);
+            if (t != null) return t;
+        }
+        return null;
     }
 
     /// <summary>WorldGump plays a sound by index. Zero and a missing player return.</summary>

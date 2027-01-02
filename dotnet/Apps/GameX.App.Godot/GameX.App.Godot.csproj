@@ -11,4 +11,9 @@
     <ProjectReference Include="..\..\Families\GameX.EA.Gd\GameX.EA.Gd.csproj" />
     <ProjectReference Include="..\..\..\third_party\TelemetryLib\csharp\TelemetryLib\TelemetryLib.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\Families\GameX.EA\.gamex.EA+Origin_UO.yaml" Link=".gamex.EA_UO.yaml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 </Project>

@@ -60,11 +60,20 @@ def _int_tryParse(s: str) -> int | None:
 class YamlDict(dict):
     def __init__(self, file: str):
         self.path = decodePath(None, file)
-        if not os.path.isfile(self.path): return
+        text = None
+        if os.path.isfile(self.path):
+            with open(self.path, 'r', encoding='utf-8') as f: text = f.read()
+        else:
+            name = os.path.basename(self.path)
+            for p in (os.path.join(os.getcwd(), name), os.path.join(os.path.dirname(__file__), name)):
+                if os.path.isfile(p):
+                    with open(p, 'r', encoding='utf-8') as f: text = f.read()
+                    break
+        if text is None: return
         try:
-            with open(self.path, 'r', encoding='utf-8') as f:
-                for k, v in yaml.safe_load(f).items(): self[k] = v
-        except FileNotFoundError: print(f'Error: The file "{self.path}" was not found.')
+            data = yaml.safe_load(text)
+            if data:
+                for k, v in data.items(): self[k] = v
         except UnicodeDecodeError: print(f'Error: Could not decode the file "{self.path}" with UTF-8 encoding.')
         except yaml.YAMLError as e: print(f'YAML Error: {e}')
 

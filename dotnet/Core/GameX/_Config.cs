@@ -9,7 +9,7 @@
 //#define CoffeeStain
 //#define Crytek
 //#define Disney
-//#define EA
+#define EA
 //#define Embracer
 //#define Epic
 //#define Falcom
@@ -48,7 +48,7 @@
 //#define Snk
 //#define Sony
 //#define SquareEnix
-#define TakeTwo
+//#define TakeTwo
 //#define Team17
 //#define Tencent
 //#define Ubisoft

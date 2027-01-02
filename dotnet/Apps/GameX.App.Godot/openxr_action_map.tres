@@ -1,44 +1,51 @@
 [gd_resource type="OpenXRActionMap" format=3]
 
 [sub_resource type="OpenXRAction" id="OpenXRAction_aim_pose"]
+resource_name = "aim_pose"
 name = "aim_pose"
 localized_name = "Aim Pose"
 action_type = 3
 toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
 
 [sub_resource type="OpenXRAction" id="OpenXRAction_grip_pose"]
+resource_name = "grip_pose"
 name = "grip_pose"
 localized_name = "Grip Pose"
 action_type = 3
 toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
 
 [sub_resource type="OpenXRAction" id="OpenXRAction_select"]
+resource_name = "select"
 name = "select"
 localized_name = "Select / Pinch"
 action_type = 1
 toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
 
 [sub_resource type="OpenXRAction" id="OpenXRAction_grab"]
+resource_name = "grab"
 name = "grab"
 localized_name = "Grab / Squeeze"
 action_type = 1
 toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
 
 [sub_resource type="OpenXRAction" id="OpenXRAction_menu"]
-name = "menu"
-localized_name = "Menu"
+resource_name = "menu_button"
+name = "menu_button"
+localized_name = "Menu button"
 action_type = 0
-toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
+toplevel_paths = PackedStringArray("/user/hand/left")
 
 [sub_resource type="OpenXRAction" id="OpenXRAction_move"]
+resource_name = "move"
 name = "move"
 localized_name = "Move"
 action_type = 2
 toplevel_paths = PackedStringArray("/user/hand/left", "/user/hand/right")
 
 [sub_resource type="OpenXRActionSet" id="OpenXRActionSet_scriptlib"]
-name = "scriptlib"
-localized_name = "ScriptLib Unified XR"
+resource_name = "godot"
+name = "godot"
+localized_name = "Godot action set"
 priority = 0
 actions = [SubResource("OpenXRAction_aim_pose"), SubResource("OpenXRAction_grip_pose"), SubResource("OpenXRAction_select"), SubResource("OpenXRAction_grab"), SubResource("OpenXRAction_menu"), SubResource("OpenXRAction_move")]
 
@@ -65,7 +72,7 @@ paths = PackedStringArray("/user/hand/left/input/squeeze/value", "/user/hand/rig
 [sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_touch_menu"]
 action = SubResource("OpenXRAction_menu")
 binding_path = "/user/hand/left/input/menu/click"
-paths = PackedStringArray("/user/hand/left/input/menu/click", "/user/hand/left/input/y/click")
+paths = PackedStringArray("/user/hand/left/input/menu/click")
 
 [sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_touch_move"]
 action = SubResource("OpenXRAction_move")

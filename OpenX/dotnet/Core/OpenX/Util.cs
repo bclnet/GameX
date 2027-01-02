@@ -73,9 +73,20 @@ public class YamlDict : Dictionary<string, object> {
 
     public YamlDict(string file) {
         Path = Util.DecodePath(null, file);
-        if (!File.Exists(Path)) return;
-        var items = (Dictionary<object, object>)Deserializer.Deserialize(File.ReadAllText(Path));
+        var text = File.Exists(Path) ? File.ReadAllText(Path) : ReadFallback(System.IO.Path.GetFileName(Path));
+        if (text == null) return;
+        var items = (Dictionary<object, object>)Deserializer.Deserialize(text);
         foreach (var s in items) Add((string)s.Key, s.Value);
+    }
+
+    static string ReadFallback(string name) {
+        if (string.IsNullOrEmpty(name)) return null;
+        try {
+            var local = System.IO.Path.Combine(AppContext.BaseDirectory ?? "", name);
+            if (File.Exists(local)) return File.ReadAllText(local);
+        }
+        catch { }
+        return null;
     }
 
     public void Flush() {

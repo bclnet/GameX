@@ -36,6 +36,9 @@
     <None Update=".gamex.EA+Origin_UO.yaml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Include=".gamex.EA+Origin_UO.yaml" Link=".gamex.EA_UO.yaml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
 </Project>

@@ -48,6 +48,7 @@ public class UOGame(Family family, string id, JsonElement elem, FamilyGame dgame
     /// <returns></returns>
     public override void Loaded() {
         base.Loaded();
+        //Log.Trace($"UOGame.Loaded found={Found?.Root ?? "null"}");
         var versionText = Options.TryGetValue("version", out var z) ? z as string : null;
         if (!string.IsNullOrWhiteSpace(versionText)) versionText = versionText.Replace(",", ".").Replace(" ", "").ToLowerInvariant();
         var version = ClientVersionHelper.ValidateClientVersion(versionText);
@@ -89,6 +90,7 @@ public class OriginArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
     /// <param name="parent">The parent.</param>
     /// <param name="state">The state.</param>
     public OriginArchive(Archive parent, BinaryState state) : base(parent, state, GetArcBinary(state.Game)) {
+        //Log.Trace($"OriginArchive id={state.Game?.Id} path={state.Path} found={state.Game?.Found?.Root ?? "null"}");
         AssetFactoryFunc = AssetFactory;
     }
 
@@ -99,7 +101,7 @@ public class OriginArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
             "U8" => Binary_U8.Current,
             "UO" => Binary_UO.Current,
             "U9" => Binary_U9.Current,
-            _ => throw new ArgumentOutOfRangeException(),
+            _ => throw new ArgumentOutOfRangeException(nameof(game), game?.Id ?? "null"),
         };
 
     static (object, Func<BinaryReader, FileSource, Archive, Task<object>>) AssetFactory(FileSource source, FamilyGame game)
@@ -107,7 +109,7 @@ public class OriginArchive : BinaryArchive, ITransformAsset<IUnknownFileModel> {
             "U8" => Binary_U8.AssetFactory(source, game),
             "UO" => Binary_UO.AssetFactory(source, game),
             "U9" => Binary_U9.AssetFactory(source, game),
-            _ => throw new ArgumentOutOfRangeException(),
+            _ => throw new ArgumentOutOfRangeException(nameof(game), game?.Id ?? "null"),
         };
 
     #endregion

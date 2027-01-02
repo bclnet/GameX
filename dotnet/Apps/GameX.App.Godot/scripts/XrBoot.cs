@@ -4,8 +4,8 @@ using TelemetryLib;
 /// <summary>
 /// OpenXR stays off on desktop so the engine starts flat. Android/Quest enable it in project.godot
 /// so the export includes the OpenXR plugin and the Oculus VR intent. This still tries OpenXR at runtime.
-/// A headset uses a world-fixed pane snapped once in front of the HMD. Left Y / M toggles the log.
-/// The Quest OS menu button is eaten by the system. No headset shows the UO SubViewport as a 2D window.
+/// A headset uses a world-fixed pane snapped once in front of the HMD.
+/// Left-controller menu_button (≡, same as MedSchoolX) toggles the log. M on desktop.
 /// </summary>
 public partial class XrBoot : Node3D {
     SubViewport _vp;
@@ -57,7 +57,17 @@ public partial class XrBoot : Node3D {
         if (xr == null) return false;
         try {
             if (!(xr.IsInitialized() || xr.Initialize())) return false;
-            if (xr is OpenXRInterface oxr) oxr.SetActionSetActive("scriptlib", true);
+            if (xr is OpenXRInterface oxr) {
+                var sets = oxr.GetActionSets();
+                GD.Print("[App] action sets: ", sets);
+                oxr.SetActionSetActive("godot", true);
+                if (sets is Godot.Collections.Array arr)
+                    foreach (var s in arr) {
+                        var n = s.AsString();
+                        if (!string.IsNullOrEmpty(n)) oxr.SetActionSetActive(n, true);
+                    }
+                GD.Print("[App] action godot ", oxr.IsActionSetActive("godot"));
+            }
             return true;
         }
         catch {
@@ -143,18 +153,21 @@ public partial class XrBoot : Node3D {
         fwd.Y = 0;
         if (fwd.LengthSquared() < 1e-4f) return;
         fwd = fwd.Normalized();
-        _screen.GlobalPosition = xf.Origin + fwd * 0.65f + Vector3.Down * 0.12f;
-        _screen.LookAt(xf.Origin, Vector3.Up);
+        var pos = xf.Origin + fwd * 0.65f + Vector3.Down * 0.12f;
+        _screen.GlobalPosition = pos;
+        _screen.LookAt(pos + fwd, Vector3.Up);
         _placed = true;
         GD.Print("[App] pane placed");
     }
 
     void PollMenu() {
-        if (_left == null) return;
-        var down = _left.IsButtonPressed("menu") || _left.IsButtonPressed("by_button");
+        var down = MenuDown(_left);
         if (down && !_menuHeld) TogglePane();
         _menuHeld = down;
     }
+
+    static bool MenuDown(XRController3D c) =>
+        c != null && c.IsButtonPressed("menu_button");
 
     void TogglePane() {
         AppLog.Toggle();

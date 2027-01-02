@@ -1098,6 +1098,8 @@ public class WorldGump : Gump {
         }
         _stamps.Sort((a, b) => {
             var c = a.Ord - b.Ord;
+            if (c != 0) return c;
+            c = a.Kind - b.Kind;
             return c != 0 ? c : a.Seq - b.Seq;
         });
         var scale = LightScale();

@@ -191,7 +191,9 @@ public static class MapPatches {
             }
             recs = ReadPathBlock(map, cx, cy);
         }
-        if (recs == null) return false;
+        // Empty mul lookups (UOP installs often leave staidx*.mul as 0xFFFFFFFF) must
+        // fall through to Assets.CopyStatics, which reads staticsLegacyMUL.uop.
+        if (recs == null || recs.Length == 0) return false;
         AppendPathStatics(recs, wx, wy, dest);
         return true;
     }
@@ -217,7 +219,7 @@ public static class MapPatches {
             }
             recs = ReadPathBlock(map, cx, cy);
         }
-        if (recs == null) return false;
+        if (recs == null || recs.Length == 0) return false;
         AppendPathStaticHues(recs, wx, wy, dest);
         return true;
     }

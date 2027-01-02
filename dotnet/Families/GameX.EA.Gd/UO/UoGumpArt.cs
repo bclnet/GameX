@@ -29,13 +29,14 @@ public sealed class UoGumpArt : IGumpArt {
 
     public UoGumpArt(GdControl canvas) => _canvas = canvas;
 
-    public static void Attach(IClientHost host) {
+    public static bool Attach(IClientHost host) {
         var canvas = host is UoClientHost gd ? gd.Canvas : host as GdControl;
-        if (canvas == null) return;
+        if (canvas == null) return false;
         GumpArt.Sink = new UoGumpArt(canvas);
         UoMouse.Attach(canvas);
         UoKeys.Attach(canvas);
         GameController.ApplyHostVideo();
+        return true;
     }
 
     public static void SetRefreshRate(int rate) {

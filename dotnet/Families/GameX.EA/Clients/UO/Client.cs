@@ -1096,7 +1096,12 @@ public class UOGameClient : GameClient {
     }
 
     // Origin cannot reference GameX.EA.Mg or GameX.EA.Gd because those projects are net10.0. The painter lives there because this project has no Texture2D.
+    // App.Client references both painters. Attach must return true only when that painter took the host.
     static void AttachGumpArt(IClientHost host) {
+        if (host.GetType().Name == "MgClientHost") {
+            TryAttachGumpArt(host, "GameX.EA.Mg", "GameX.EA.Mg.UO.UoGumpArt");
+            return;
+        }
         if (TryAttachGumpArt(host, "GameX.EA.Gd", "GameX.EA.Gd.UO.UoGumpArt")) return;
         TryAttachGumpArt(host, "GameX.EA.Mg", "GameX.EA.Mg.UO.UoGumpArt");
     }
@@ -1112,8 +1117,15 @@ public class UOGameClient : GameClient {
         }
         var type = asm.GetType(typeName);
         if (type == null) return false;
-        type.GetMethod("Attach")?.Invoke(null, [host]);
-        return true;
+        var attach = type.GetMethod("Attach");
+        if (attach == null) return false;
+        try {
+            var result = attach.Invoke(null, [host]);
+            return result is true;
+        }
+        catch {
+            return false;
+        }
     }
 
     public override Task UnloadContent() => Task.CompletedTask;

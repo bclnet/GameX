@@ -28,8 +28,8 @@ public sealed class UoGumpArt : IGumpArt {
         _batch = new SpriteBatch(device);
     }
 
-    public static void Attach(IClientHost host) {
-        if (host is not MgClientHost mg) return;
+    public static bool Attach(IClientHost host) {
+        if (host is not MgClientHost mg) return false;
         _host = mg;
         GumpArt.Sink = new UoGumpArt(mg.GraphicManager.GraphicsDevice);
         UoMouse.Attach(mg);
@@ -40,6 +40,7 @@ public sealed class UoGumpArt : IGumpArt {
             mg.Deactivated += OnHostDeactivated;
         }
         GameController.ApplyHostVideo();
+        return true;
     }
 
     static void OnHostActivated(object sender, EventArgs e) => GameController.OnWindowActivated();

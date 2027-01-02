@@ -20,6 +20,7 @@ set "ROOT=%~dp0"
 pushd "%ROOT%..\.."
 set "SolutionDir=%CD%\"
 popd
+if exist "%ROOT%android\build" rmdir /s /q "%ROOT%android\build"
 if not exist "%ROOT%_build" mkdir "%ROOT%_build"
 "%GODOT%" --headless --path "%ROOT%." --export-debug "Quest (Android arm64)" "%ROOT%_build\gamex_quest.apk"
 if errorlevel 1 exit /b 1

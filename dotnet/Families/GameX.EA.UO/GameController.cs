@@ -193,7 +193,15 @@ public static class GameController {
     static Type FindUoMusic() => FindPainterType("UoMusic");
 
     static Type FindPainterType(string typeName) {
-        foreach (var (asmName, ns) in new[] { ("GameX.EA.Gd", "GameX.EA.Gd.UO"), ("GameX.EA.Mg", "GameX.EA.Mg.UO") }) {
+        var sink = GumpArt.Sink;
+        if (sink != null) {
+            var ns = sink.GetType().Namespace;
+            if (!string.IsNullOrEmpty(ns)) {
+                var paired = sink.GetType().Assembly.GetType(ns + "." + typeName);
+                if (paired != null) return paired;
+            }
+        }
+        foreach (var (asmName, ns) in new[] { ("GameX.EA.Mg", "GameX.EA.Mg.UO"), ("GameX.EA.Gd", "GameX.EA.Gd.UO") }) {
             Assembly asm = null;
             foreach (var loaded in AppDomain.CurrentDomain.GetAssemblies())
                 if (loaded.GetName().Name == asmName) { asm = loaded; break; }

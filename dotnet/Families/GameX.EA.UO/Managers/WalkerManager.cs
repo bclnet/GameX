@@ -296,15 +296,25 @@ public sealed class WalkerManager {
                 RangeSizeY = StepInfos[stepIndex].Y;
             }
             else if (stepIndex == 0) {
+                StepInfos[0].Accepted = true;
                 RangeSizeX = StepInfos[0].X;
                 RangeSizeY = StepInfos[0].Y;
-                for (int i = 1; i < StepsCount; i++)
-                    StepInfos[i - 1] = StepInfos[i];
-                StepsCount--;
-                CurrentWalkSequence--;
             }
             else
                 isBadStep = true;
+        }
+        // ClassicUO ProcessSteps pops a finished step. Without that drain, StepsCount sticks at MaxStepCount after five 0x22s.
+        while (!isBadStep && StepsCount > 0 && StepInfos[0].Accepted) {
+            X = StepInfos[0].X;
+            Y = StepInfos[0].Y;
+            Z = StepInfos[0].Z;
+            RangeSizeX = X;
+            RangeSizeY = Y;
+            for (int i = 1; i < StepsCount; i++)
+                StepInfos[i - 1] = StepInfos[i];
+            StepsCount--;
+            if (CurrentWalkSequence > 0) CurrentWalkSequence--;
+            if (Steps.Count > 0) Steps.RemoveFromFront();
         }
 
         if (isBadStep) {

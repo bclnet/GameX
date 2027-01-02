@@ -1315,8 +1315,9 @@ public partial class FamilyManager {
 
     static FamilyManager() {
         Family.Touch();
-        Uncore = GetFamily("Uncore");
-        UncoreArchive = Uncore.GetArchive(new Uri("game:/#APP"), throwOnError: false);
+        Log.Trace("Uncore"); Uncore = GetFamily("Uncore");
+        Log.Trace("UncoreArchive"); UncoreArchive = Uncore.GetArchive(new Uri("game:/#APP"), throwOnError: false);
+        Log.Trace("Done");
     }
 
     /// <summary>
@@ -1330,6 +1331,7 @@ public partial class FamilyManager {
         if (Families.TryGetValue(id, out var family)) return family;
         try {
             family = CreateFamily($"{id}Family.json", FamilyJsonLoader, LoadSamples);
+            Log.Trace(family?.ToString());
             Families.Add(family.Id, family);
             return family;
         }

@@ -2809,9 +2809,26 @@ public static class UOLoginNet {
             case 0x20:
                 if (_player == 0) return HandleResult.Continue;
                 if (UOGamePackets.UpdatePlayer(p, o, len, out serial, out body, out x, out y, out z, out dir, out var playerHue, out var playerFlags) && serial == _player) {
-                    ResetWalker();
-                    SetPlayer(serial, body, x, y, z, dir, post: true, flags: playerFlags, hue: playerHue);
-                    lock (Gate) { _weather = _wcount = _wtemp = 0; _weatherEvents.Enqueue((true, 0, 0, 0)); _closeBank = true; }
+                    // ClassicUO SetInWorldTile on 0x20 is safe because Player.X is still the old tile until ProcessSteps. CommitWalk already wrote _px, so a 0x20 with the pre-walk tile snaps the body back. Keep prediction while a 0x02 is outstanding unless this is a teleport.
+                    int holdX, holdY, holdZ, holdUnacc;
+                    byte holdDir;
+                    lock (Gate) {
+                        holdX = _px;
+                        holdY = _py;
+                        holdZ = _pz;
+                        holdDir = _pdir;
+                        holdUnacc = _unaccepted;
+                    }
+                    var adx = x - holdX;
+                    var ady = y - holdY;
+                    if (adx < 0) adx = -adx;
+                    if (ady < 0) ady = -ady;
+                    if (holdUnacc == 0 || adx > 1 || ady > 1) {
+                        ResetWalker();
+                        SetPlayer(serial, body, x, y, z, dir, post: true, flags: playerFlags, hue: playerHue);
+                        lock (Gate) { _weather = _wcount = _wtemp = 0; _weatherEvents.Enqueue((true, 0, 0, 0)); _closeBank = true; }
+                    }
+                    else SetPlayer(serial, body, holdX, holdY, holdZ, holdDir, post: false, flags: playerFlags, hue: playerHue);
                     NoteAbilityRefresh();
                 }
                 return HandleResult.Continue;

@@ -9,9 +9,9 @@ namespace OpenX;
 /// Log
 /// </summary>
 public class Log {
-    public static Action<bool> AssertFunc;
-    public static Action<string> Func;
+    //public static Action<bool> AssertFunc;
     //public static void Assert(bool condition, string message = null) { } // => AssertFunc(condition);
+    public static Action<string> Func = Console.WriteLine;
     public static void Info(string message = null) => Func(message);
     public static void Warn(string message) => Func($"WARN: {message}");
     public static void Error(string message) => Func($"ERROR: {message}");
@@ -39,14 +39,7 @@ public class LogFile(string directory, string file) : IDisposable {
     public void Write(string message) {
         byte[] buffer = System.Buffers.ArrayPool<byte>.Shared.Rent(message.Length);
         try {
-            Encoding.UTF8.GetBytes
-            (
-                message,
-                0,
-                message.Length,
-                buffer,
-                0
-            );
+            Encoding.UTF8.GetBytes(message, 0, message.Length, buffer, 0);
             logStream.Write(buffer, 0, message.Length);
             logStream.WriteByte((byte)'\n');
             logStream.Flush();
@@ -59,14 +52,7 @@ public class LogFile(string directory, string file) : IDisposable {
     public async Task WriteAsync(string message) {
         byte[] buffer = System.Buffers.ArrayPool<byte>.Shared.Rent(message.Length);
         try {
-            Encoding.UTF8.GetBytes
-            (
-                message,
-                0,
-                message.Length,
-                buffer,
-                0
-            );
+            Encoding.UTF8.GetBytes(message, 0, message.Length, buffer, 0);
             await logStream.WriteAsync(buffer, 0, message.Length);
             logStream.WriteByte((byte)'\n');
             await logStream.FlushAsync();

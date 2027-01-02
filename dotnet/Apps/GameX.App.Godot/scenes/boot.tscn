@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://scripts/UoClient.cs" id="2_uo"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_screen"]
-size = Vector2(1.2, 1.1)
+size = Vector2(0.8, 0.6)
 
 [node name="Boot" type="Node3D"]
 script = ExtResource("1_boot")
@@ -19,7 +19,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 current = true
 
 [node name="Screen" type="MeshInstance3D" parent="XROrigin3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, -0.45)
 mesh = SubResource("QuadMesh_screen")
 
 [node name="LeftController" type="XRController3D" parent="XROrigin3D"]

@@ -2300,7 +2300,7 @@ public unsafe class Binary_UO : ArcBinary<Binary_UO> {
 
         // record count
         Count = (int)(r.BaseStream.Length / 12);
-        Log.Trace($"SM-Count: {Count}");
+        Log.Trace($"Count: {Count}");
 
         // load files
         var id = 0;
@@ -2311,7 +2311,7 @@ public unsafe class Binary_UO : ArcBinary<Binary_UO> {
             FileSize = s.FileSize,
             Compressed = s.Extra
         })];
-        Log.Trace($"SM-files[0]: {files[0].Id}, {files[0].Path}, {files[0].Offset}");
+        Log.Trace($"files[0]: {files[0].Id}, {files[0].Path}, {files[0].Offset}, {files[0].FileSize}, {files[0].Compressed}");
         source.Files = files;
 
         // fill with empty

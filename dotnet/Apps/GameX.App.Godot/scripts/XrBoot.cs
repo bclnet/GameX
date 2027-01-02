@@ -20,7 +20,7 @@ public partial class XrBoot : Node3D {
     bool _menuHeld;
     bool _placed;
     int _bindTries;
-    Vector2 _half = new(0.6f, 0.55f);
+    Vector2 _half = new(0.4f, 0.3f);
 
     public override void _Ready() {
         _cam = GetNodeOrNull<Camera3D>("XROrigin3D/XRCamera3D");
@@ -153,7 +153,7 @@ public partial class XrBoot : Node3D {
         fwd.Y = 0;
         if (fwd.LengthSquared() < 1e-4f) return;
         fwd = fwd.Normalized();
-        var pos = xf.Origin + fwd * 0.65f + Vector3.Down * 0.12f;
+        var pos = xf.Origin + fwd * 0.45f + Vector3.Down * 0.32f;
         _screen.GlobalPosition = pos;
         _screen.LookAt(pos + fwd, Vector3.Up);
         _placed = true;

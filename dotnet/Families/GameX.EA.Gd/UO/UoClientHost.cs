@@ -40,6 +40,10 @@ public sealed class UoClientHost : IClientHost, ISceneHost {
     }
 
     public void Tick() {
+        var now = (uint)Godot.Time.GetTicksMsec();
+        GlobalTime.Delta = GlobalTime.Ticks == 0 ? 0.016f : (now - GlobalTime.Ticks) / 1000f;
+        GlobalTime.Ticks = now;
+        UoKeys.Poll();
         GameController.Update(Scene);
         Scene?.Update();
         Scene?.Draw();

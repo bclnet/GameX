@@ -446,6 +446,10 @@ public sealed class LoginScene : SceneBase {
         if (Mouse.RButtonPressed || _continueRun) return;
         if (_path.Active) return;
         if (UOSettings.GetBool("DisableArrowBtn", false)) return;
+        var say = UIManager.GetGump<WorldGump>()?.Say;
+        if (say != null && UIManager.KeyboardFocusControl != say
+            && UIManager.KeyboardFocusControl is not TextBox and not StbTextBox)
+            say.SetKeyboardFocus();
         if (!ArrowDir(out var dir)) {
             if (_pad is byte pad) dir = pad;
             else if (_macroWalkHeld) dir = _macroWalkDir;
@@ -490,11 +494,13 @@ public sealed class LoginScene : SceneBase {
     }
 
     void IssueWalk(byte dir) {
-        _walker.X = (ushort)UOLoginNet.PlayerX;
-        _walker.Y = (ushort)UOLoginNet.PlayerY;
-        _walker.Z = (sbyte)UOLoginNet.PlayerZ;
-        _walker.Direction = (Direction)(UOLoginNet.PlayerDirection & 7);
-        _walker.ServerDirection = _walker.Direction;
+        // ClassicUO PlayerMobile.Walk keeps Walker X/Y/ServerDirection across steps. Reseeding every frame made a new 0x02 from the predicted tile with a reset facing.
+        if (_walker.StepsCount == 0) {
+            _walker.X = (ushort)UOLoginNet.PlayerX;
+            _walker.Y = (ushort)UOLoginNet.PlayerY;
+            _walker.Z = (sbyte)UOLoginNet.PlayerZ;
+            _walker.Direction = (Direction)(UOLoginNet.PlayerDirection & 7);
+        }
         _walker.IsMounted = UOLoginNet.PlayerMounted();
         _walker.IsHidden = PlayerHidden();
         _walker.IsDead = PlayerDead();
@@ -530,11 +536,12 @@ public sealed class LoginScene : SceneBase {
 
     bool HoldWalk(int key, int mod, bool down) {
         if (key == 1073741906 || key == 1073741904 || key == 1073741905 || key == 1073741903) {
-            // ClassicUO sets arrow flags only when KeyboardFocusControl is SystemChat.TextBoxControl and that box is empty.
+            // ClassicUO walks when SystemChat is focused and empty. WorldGump.Say is a TextBox, which does not consume arrows, so an empty say walks even when a gump stole focus. An StbTextBox that is not Say still keeps the arrows.
             // Key up still clears, matching GameSceneInputHandler 1473-1492.
             if (down) {
                 var say = UIManager.GetGump<WorldGump>()?.Say;
-                if (say == null || UIManager.KeyboardFocusControl != say || !string.IsNullOrEmpty(say.Text)) return false;
+                if (say != null && UIManager.KeyboardFocusControl == say && !string.IsNullOrEmpty(say.Text)) return false;
+                if (UIManager.KeyboardFocusControl is StbTextBox && UIManager.KeyboardFocusControl != say) return false;
             }
             if (key == 1073741906) _kUp = down;
             else if (key == 1073741904) _kLeft = down;

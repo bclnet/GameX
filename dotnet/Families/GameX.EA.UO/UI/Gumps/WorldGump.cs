@@ -129,6 +129,8 @@ public class WorldGump : Gump {
         CanCloseWithRightClick = false;
         CanCloseWithEsc = false;
         AcceptKeyboardInput = false;
+        AcceptMouseInput = true;
+        WantUpdateSize = false;
         _coords = new Label("", false, 0x0386, 2) { X = 16, Y = 16 };
         Add(_coords);
         _pack = new UseLabel("backpack", 0x034F) { X = 16, Y = 36, IsVisible = false };
@@ -157,6 +159,9 @@ public class WorldGump : Gump {
     }
 
     public override void Update() {
+        var bounds = Mouse.Current;
+        Width = bounds.BufW > 0 ? bounds.BufW : 640;
+        Height = bounds.BufH > 0 ? bounds.BufH : 480;
         CanMove = !UOSettings.GetBool("GameWindowLock", false);
         while (UOLoginNet.TakeSeason(out var season, out var music)) {
             var seasonDead = PlayerDead();
@@ -802,7 +807,13 @@ public class WorldGump : Gump {
     public override bool Draw(int x, int y) {
         if (CheckDeathScreen()) return base.Draw(x, y);
         UpdatePeek();
-        PaintGround(x - _peekOx, y - _peekOy);
+        // ClassicUO Camera includes Mobile.Offset, so the player stays at ViewCenter and the world slides.
+        var camX = 0;
+        var camY = 0;
+        var you = UOLoginNet.PlayerSerial;
+        if (you != 0)
+            StepSlide(you, UOLoginNet.PlayerDirection, UOLoginNet.PlayerX, UOLoginNet.PlayerY, out _, out camX, out camY);
+        PaintGround(x - _peekOx - camX, y - _peekOy - camY);
         SlideLabels();
         PlaceSpeech();
         return base.Draw(x, y);

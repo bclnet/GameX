@@ -50,6 +50,12 @@ public partial class UoClient : Control {
 
     public override void _Process(double delta) {
         if (_started) _host?.Tick();
+        if (!HasFocus()) GrabFocus();
+    }
+
+    public override void _UnhandledInput(InputEvent ev) {
+        UoKeys.OnEvent(ev);
+        if (ev is InputEventKey) GetViewport()?.SetInputAsHandled();
     }
 
     public override void _Draw() {

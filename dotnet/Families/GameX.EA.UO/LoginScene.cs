@@ -345,6 +345,8 @@ public sealed class LoginScene : SceneBase {
         }
         DriveMouse();
         DriveKeys();
+        if (CurrentLoginStep == LoginSteps.InWorld)
+            _walker.ProcessSteps();
         if (CurrentLoginStep == LoginSteps.InWorld) {
             _world.Macros.Update();
             // ClassicUO TargetCursor: one new 0x6C, after PartyHealTimer, sends the stored party target.
@@ -360,7 +362,7 @@ public sealed class LoginScene : SceneBase {
             }
             else if (!UOLoginNet.HasTarget) _partyHealCursor = false;
             UOLoginNet.WalkFailHook = seq => _walker.NoteFailed();
-            UOLoginNet.WalkResetHook = _walker.Reset;
+            UOLoginNet.WalkResetHook = () => _walker.DenyWalk(0xFF, -1, -1, -1);
             UOLoginNet.WalkConfirmHook = seq => _walker.ConfirmWalk(seq);
             UOLoginNet.WalkDenyHook = (seq, x, y, z) => _walker.DenyWalk(seq, x, y, z);
             PacketWindows.Poll();

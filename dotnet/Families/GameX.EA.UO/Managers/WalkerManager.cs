@@ -140,6 +140,7 @@ public sealed class WalkerManager {
     public int RangeSizeX, RangeSizeY;
     public readonly Deque<Step> Steps = new Deque<Step>(MaxStepCount);
     public uint LastStepTime;
+    public int OffsetX, OffsetY;
     public bool IsParalyzed;
     public bool AlwaysRun;
     public bool AlwaysRunUnlessHidden;
@@ -266,6 +267,7 @@ public sealed class WalkerManager {
 
     public void DenyWalk(byte sequence, int x, int y, sbyte z) {
         Steps.Clear();
+        OffsetX = OffsetY = 0;
         Reset();
         if (x != -1) {
             RangeSizeX = x;
@@ -299,22 +301,13 @@ public sealed class WalkerManager {
                 StepInfos[0].Accepted = true;
                 RangeSizeX = StepInfos[0].X;
                 RangeSizeY = StepInfos[0].Y;
+                for (int i = 1; i < StepsCount; i++)
+                    StepInfos[i - 1] = StepInfos[i];
+                StepsCount--;
+                if (CurrentWalkSequence > 0) CurrentWalkSequence--;
             }
             else
                 isBadStep = true;
-        }
-        // ClassicUO ProcessSteps pops a finished step. Without that drain, StepsCount sticks at MaxStepCount after five 0x22s.
-        while (!isBadStep && StepsCount > 0 && StepInfos[0].Accepted) {
-            X = StepInfos[0].X;
-            Y = StepInfos[0].Y;
-            Z = StepInfos[0].Z;
-            RangeSizeX = X;
-            RangeSizeY = Y;
-            for (int i = 1; i < StepsCount; i++)
-                StepInfos[i - 1] = StepInfos[i];
-            StepsCount--;
-            if (CurrentWalkSequence > 0) CurrentWalkSequence--;
-            if (Steps.Count > 0) Steps.RemoveFromFront();
         }
 
         if (isBadStep) {
@@ -326,6 +319,58 @@ public sealed class WalkerManager {
             StepsCount = 0;
             CurrentWalkSequence = 0;
         }
+    }
+
+    /// <summary>ClassicUO Mobile.ProcessSteps. Player.X stays on the old tile; Offset grows toward the queued step, then the step is copied in.</summary>
+    public void ProcessSteps() {
+        if (Steps.Count == 0) {
+            OffsetX = OffsetY = 0;
+            return;
+        }
+        ref Step step = ref Steps.Front();
+        var delay = (int)Time.Ticks - (int)LastStepTime;
+        if (delay < 0) delay = 0;
+        var mounted = IsMounted || SpeedMode == CharacterSpeedType.FastUnmount || SpeedMode == CharacterSpeedType.FastUnmountAndCantRun || IsFlying;
+        var maxDelay = TimeToCompleteMovement(step.Run, mounted);
+        var removeStep = delay >= maxDelay;
+        var directionChange = false;
+        if (X != step.X || Y != step.Y) {
+            float frames = maxDelay / 80f;
+            if (frames < 1f) frames = 1f;
+            float px = delay / 80f;
+            float py = px;
+            GetPixelOffset((byte)(step.Direction & 7), ref px, ref py, frames);
+            OffsetX = (int)px;
+            OffsetY = (int)py;
+        }
+        else {
+            directionChange = true;
+            removeStep = true;
+        }
+        if (!removeStep) return;
+        if (CurrentWalkSequence < StepsCount && StepInfos[CurrentWalkSequence].Accepted) {
+            var sequence = CurrentWalkSequence + 1;
+            if (sequence < StepsCount) {
+                var count = StepsCount - sequence;
+                for (var i = 0; i < count; i++) {
+                    StepInfos[sequence - 1] = StepInfos[sequence];
+                    sequence++;
+                }
+            }
+            StepsCount--;
+        }
+        else
+            CurrentWalkSequence++;
+        X = (ushort)step.X;
+        Y = (ushort)step.Y;
+        Z = step.Z;
+        Direction = (Direction)(step.Direction & 7);
+        OffsetX = OffsetY = 0;
+        Steps.RemoveFromFront();
+        LastStepTime = Time.Ticks;
+        UOLoginNet.ApplyWalkPosition(X, Y, Z, (byte)Direction);
+        if (directionChange && Steps.Count > 0)
+            ProcessSteps();
     }
 
     /// <summary>Bad step from the netcode hook. The resync is already queued there.</summary>
@@ -344,6 +389,7 @@ public sealed class WalkerManager {
         WalkingFailed = false;
         ResendPacketResync = false;
         LastStepRequestTime = 0;
+        OffsetX = OffsetY = 0;
     }
 
     public bool Walk(Direction direction, bool run) {
@@ -920,5 +966,55 @@ public sealed class WalkerManager {
         if (mounted)
             return run ? StepDelayMountRun : StepDelayMountWalk;
         return run ? StepDelayRun : StepDelayWalk;
+    }
+
+    /// <summary>ClassicUO MovementSpeed.GetPixelOffset.</summary>
+    static void GetPixelOffset(byte dir, ref float x, ref float y, float framesPerTile) {
+        var stepNeswD = 44.0f / framesPerTile;
+        var stepNesw = 22.0f / framesPerTile;
+        var checkX = 22;
+        var checkY = 22;
+        switch (dir & 7) {
+            case 0:
+                x *= stepNesw;
+                y *= -stepNesw;
+                break;
+            case 1:
+                x *= stepNeswD;
+                checkX = 44;
+                y = 0.0f;
+                break;
+            case 2:
+                x *= stepNesw;
+                y *= stepNesw;
+                break;
+            case 3:
+                x = 0.0f;
+                y *= stepNeswD;
+                checkY = 44;
+                break;
+            case 4:
+                x *= -stepNesw;
+                y *= stepNesw;
+                break;
+            case 5:
+                x *= -stepNeswD;
+                checkX = 44;
+                y = 0.0f;
+                break;
+            case 6:
+                x *= -stepNesw;
+                y *= -stepNesw;
+                break;
+            default:
+                x = 0.0f;
+                y *= -stepNeswD;
+                checkY = 44;
+                break;
+        }
+        var valueX = (int)x;
+        if (Math.Abs(valueX) > checkX) x = valueX < 0 ? -checkX : checkX;
+        var valueY = (int)y;
+        if (Math.Abs(valueY) > checkY) y = valueY < 0 ? -checkY : checkY;
     }
 }

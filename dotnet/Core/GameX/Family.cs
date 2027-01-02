@@ -117,7 +117,7 @@ public partial class FamilyManager {
         using var doc = JsonDocument.Parse(json, new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip });
         var elem = doc.RootElement;
         var familyType = _valueF(elem, "familyType", z => Type.GetType(z.GetString(), false) ?? throw new ArgumentOutOfRangeException("familyType", $"Unknown type: {z}"));
-        var family = familyType != null ? (Family)Activator.CreateInstance(familyType, elem) : new Family(elem);
+        Log.Trace($"CreateFamily[{familyType}]");  var family = familyType != null ? (Family)Activator.CreateInstance(familyType, elem) : new Family(elem);
         if (family.SpecSamples != null && loadSamples)
             foreach (var sample in family.SpecSamples)
                 family.MergeSample(CreateFamilySample(sample, loader));
@@ -1330,7 +1330,7 @@ public partial class FamilyManager {
     public static Family GetFamily(string id, bool throwOnError = true) {
         if (Families.TryGetValue(id, out var family)) return family;
         try {
-            family = CreateFamily($"{id}Family.json", FamilyJsonLoader, LoadSamples);
+            Log.Trace($"CreateFamily {id}"); family = CreateFamily($"{id}Family.json", FamilyJsonLoader, LoadSamples);
             Log.Trace(family?.ToString());
             Families.Add(family.Id, family);
             return family;

@@ -565,7 +565,7 @@ public static class UOLoginNet {
         }
     }
 
-    /// <summary>Sends one 0x02 for a tile the walker already accepted. The run bit is already in direction. Does not predict.</summary>
+    /// <summary>Sends one 0x02. ClassicUO does not write Player.X here; ProcessSteps copies the step when the delay elapses.</summary>
     public static bool CommitWalk(byte direction, int x, int y, int z) {
         if (!_gameReady || _walkFailed) return false;
         lock (Gate) {
@@ -575,7 +575,6 @@ public static class UOLoginNet {
             if (_seq == 0xFF) _seq = 1;
             else _seq++;
             _out.Enqueue(OutgoingPackets.Send_WalkRequest(direction, seq, false, key));
-            if (_sentCount < _sent.Length) _sent[_sentCount++] = seq;
             _unaccepted++;
             var facing = (byte)(direction & 7);
             var turn = facing != (_pdir & 7);
@@ -583,17 +582,27 @@ public static class UOLoginNet {
             _stepRun = !turn && run;
             var now = Environment.TickCount;
             _stepUntil = turn ? now : unchecked(now + (Mounted() ? (run ? 100 : 200) : (run ? 200 : 400)));
-            _pdir = facing;
-            if (!turn) {
-                _px = x;
-                _py = y;
-                _pz = z;
+            if (_sentCount < _sent.Length) {
+                _sent[_sentCount] = seq;
+                _sentX[_sentCount] = x;
+                _sentY[_sentCount] = y;
+                _sentCount++;
             }
+        }
+        return true;
+    }
+
+    /// <summary>ClassicUO ProcessSteps copies the finished step into Player.X.</summary>
+    public static void ApplyWalkPosition(int x, int y, int z, byte dir) {
+        lock (Gate) {
+            _px = x;
+            _py = y;
+            _pz = z;
+            _pdir = (byte)(dir & 7);
             if (_player != 0 && _mobiles.TryGetValue(_player, out var m))
                 _mobiles[_player] = new UOMobileState(_player, m.Body, _px, _py, _pz, _pdir, m.Notoriety, m.Flags, m.Hue);
             _revision++;
         }
-        return true;
     }
 
     public static bool PlayerMounted() => Mounted();
@@ -2809,26 +2818,7 @@ public static class UOLoginNet {
             case 0x20:
                 if (_player == 0) return HandleResult.Continue;
                 if (UOGamePackets.UpdatePlayer(p, o, len, out serial, out body, out x, out y, out z, out dir, out var playerHue, out var playerFlags) && serial == _player) {
-                    // ClassicUO SetInWorldTile on 0x20 is safe because Player.X is still the old tile until ProcessSteps. CommitWalk already wrote _px, so a 0x20 with the pre-walk tile snaps the body back. Keep prediction while a 0x02 is outstanding unless this is a teleport.
-                    int holdX, holdY, holdZ, holdUnacc;
-                    byte holdDir;
-                    lock (Gate) {
-                        holdX = _px;
-                        holdY = _py;
-                        holdZ = _pz;
-                        holdDir = _pdir;
-                        holdUnacc = _unaccepted;
-                    }
-                    var adx = x - holdX;
-                    var ady = y - holdY;
-                    if (adx < 0) adx = -adx;
-                    if (ady < 0) ady = -ady;
-                    if (holdUnacc == 0 || adx > 1 || ady > 1) {
-                        ResetWalker();
-                        SetPlayer(serial, body, x, y, z, dir, post: true, flags: playerFlags, hue: playerHue);
-                        lock (Gate) { _weather = _wcount = _wtemp = 0; _weatherEvents.Enqueue((true, 0, 0, 0)); _closeBank = true; }
-                    }
-                    else SetPlayer(serial, body, holdX, holdY, holdZ, holdDir, post: false, flags: playerFlags, hue: playerHue);
+                    ApplyUpdatePlayer(serial, body, x, y, z, dir, playerHue, playerFlags);
                     NoteAbilityRefresh();
                 }
                 return HandleResult.Continue;
@@ -3443,12 +3433,8 @@ public static class UOLoginNet {
                         // ClassicUO UpdateItemSA calls UpdatePlayer when the 0xF7 serial is the player, regardless of type.
                         // UpdateGameObject treats a mobile serial as a mobile when type != 3.
                         if (iserial == _player) {
-                            // ClassicUO UpdatePlayer sets Graphic from the packet graphic and does not add the increment.
-                            // UpdatePlayer also calls Walker.DenyWalk, which clears the walk.
                             var playerBody = (ushort)((sub[8] << 8) | sub[9]);
-                            ResetWalker();
-                            SetPlayer(iserial, playerBody, x, y, z, dir, false, flags: objFlags, hue: objHue);
-                            lock (Gate) { _weather = _wcount = _wtemp = 0; _weatherEvents.Enqueue((true, 0, 0, 0)); _closeBank = true; }
+                            ApplyUpdatePlayer(iserial, playerBody, x, y, z, dir, objHue, objFlags);
                             NoteAbilityRefresh();
                         }
                         else if (IsMobile(iserial) && kind != 3)
@@ -3920,6 +3906,17 @@ public static class UOLoginNet {
         public bool Hold;
     }
 
+    /// <summary>ClassicUO UpdatePlayer: DenyWalk(0xFF,-1,-1,-1) then SetInWorldTile. Player.X is still the old tile until ProcessSteps, so a pre-walk packet is a no-op.</summary>
+    static void ApplyUpdatePlayer(uint serial, ushort body, int x, int y, int z, byte dir, int hue, int flags) {
+        ResetWalker();
+        SetPlayer(serial, body, x, y, z, dir, post: true, flags: flags, hue: hue);
+        lock (Gate) {
+            _weather = _wcount = _wtemp = 0;
+            _weatherEvents.Enqueue((true, 0, 0, 0));
+            _closeBank = true;
+        }
+    }
+
     static void SetPlayer(uint serial, ushort body, int x, int y, int z, byte dir, bool post, int notoriety = -1, int flags = -1, int hue = -1) {
         lock (Gate) {
             _player = serial;
@@ -3955,7 +3952,8 @@ public static class UOLoginNet {
             _pdir = (byte)(dir & 7);
             byte noto = 0, fl = 0;
             ushort hu = 0;
-            if (_mobiles.TryGetValue(serial, out var old)) {
+            var had = _mobiles.TryGetValue(serial, out var old);
+            if (had) {
                 noto = old.Notoriety;
                 fl = old.Flags;
                 hu = old.Hue;
@@ -3963,8 +3961,11 @@ public static class UOLoginNet {
             if (notoriety >= 0) noto = (byte)notoriety;
             if (flags >= 0) fl = (byte)flags;
             if (hue >= 0) hu = (ushort)UOMobileState.FixHue((ushort)hue);
+            var changed = !had
+                || old.Body != body || old.X != x || old.Y != y || old.Z != z
+                || old.Direction != _pdir || old.Notoriety != noto || old.Flags != fl || old.Hue != hu;
             _mobiles[serial] = new UOMobileState(serial, body, x, y, z, _pdir, noto, fl, hu);
-            _revision++;
+            if (changed) _revision++;
         }
         if (post) PostWorld();
     }

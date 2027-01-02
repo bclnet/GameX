@@ -2277,11 +2277,16 @@ public class WorldGump : Gump {
 
     /// <summary>
     /// ClassicUO keeps the old tile and grows Offset toward the new one (Mobile.ProcessSteps).
-    /// Predict already stored the destination, so this is the remaining fraction of one tile back.
-    /// The clock starts here: MobileMoving has no step-start time. Z is the tile already stored.
+    /// The player uses WalkerManager.Offset. Other mobiles still store the destination and interpolate back.
     /// </summary>
     bool StepSlide(uint serial, int direction, int tileX, int tileY, out bool run, out int ox, out int oy) {
         ox = oy = 0;
+        if (serial == UOLoginNet.PlayerSerial && WalkerManager.Live is { } walk) {
+            run = walk.Steps.Count > 0 && walk.Steps.Front().Run;
+            ox = walk.OffsetX;
+            oy = walk.OffsetY;
+            return walk.Steps.Count > 0 || ox != 0 || oy != 0;
+        }
         if (!UOLoginNet.MobileMoving(serial, out run)) {
             _slide.Remove(serial);
             return false;

@@ -4,8 +4,8 @@ using TelemetryLib;
 /// <summary>
 /// OpenXR stays off on desktop so the engine starts flat. Android/Quest enable it in project.godot
 /// so the export includes the OpenXR plugin and the Oculus VR intent. This still tries OpenXR at runtime.
-/// A headset uses a world-fixed pane in front of the origin. Menu / left Y / M toggles it.
-/// No headset shows the UO SubViewport as a 2D window.
+/// A headset uses a world-fixed pane snapped once in front of the HMD. Left Y / M toggles the log.
+/// The Quest OS menu button is eaten by the system. No headset shows the UO SubViewport as a 2D window.
 /// </summary>
 public partial class XrBoot : Node3D {
     SubViewport _vp;
@@ -17,8 +17,10 @@ public partial class XrBoot : Node3D {
     CanvasLayer _hud;
     bool _xr;
     bool _xrClick;
+    bool _menuHeld;
+    bool _placed;
     int _bindTries;
-    Vector2 _half = new(0.36f, 0.27f);
+    Vector2 _half = new(0.6f, 0.55f);
 
     public override void _Ready() {
         _cam = GetNodeOrNull<Camera3D>("XROrigin3D/XRCamera3D");
@@ -28,7 +30,6 @@ public partial class XrBoot : Node3D {
         _vp = GetNodeOrNull<SubViewport>("CanvasLayer/FlatView/SubViewport");
         _left = GetNodeOrNull<XRController3D>("XROrigin3D/LeftController");
         _right = GetNodeOrNull<XRController3D>("XROrigin3D/RightController");
-        if (_left != null) _left.ButtonPressed += OnControllerButton;
         if (_screen?.Mesh is QuadMesh quad) _half = quad.Size * 0.5f;
         AppLog.Attach();
         _xr = TryOpenXr();
@@ -55,7 +56,9 @@ public partial class XrBoot : Node3D {
         var xr = XRServer.FindInterface("OpenXR");
         if (xr == null) return false;
         try {
-            return xr.IsInitialized() || xr.Initialize();
+            if (!(xr.IsInitialized() || xr.Initialize())) return false;
+            if (xr is OpenXRInterface oxr) oxr.SetActionSetActive("scriptlib", true);
+            return true;
         }
         catch {
             return false;
@@ -93,7 +96,9 @@ public partial class XrBoot : Node3D {
         if (_xr && _bindTries < 30) {
             _bindTries++;
             BindScreen();
+            if (!_placed && _bindTries >= 8) PlacePane();
         }
+        PollMenu();
         if (!_xr || _vp == null || _right == null || _screen == null) return;
         if (!TryHit(_right.GlobalPosition, -_right.GlobalTransform.Basis.Z, out var uv)) {
             if (_xrClick) PushClick(false, Vector2.Zero);
@@ -131,8 +136,24 @@ public partial class XrBoot : Node3D {
         }
     }
 
-    void OnControllerButton(string name) {
-        if (name == "menu") TogglePane();
+    void PlacePane() {
+        if (_placed || _cam == null || _screen == null) return;
+        var xf = _cam.GlobalTransform;
+        var fwd = -xf.Basis.Z;
+        fwd.Y = 0;
+        if (fwd.LengthSquared() < 1e-4f) return;
+        fwd = fwd.Normalized();
+        _screen.GlobalPosition = xf.Origin + fwd * 0.65f + Vector3.Down * 0.12f;
+        _screen.LookAt(xf.Origin, Vector3.Up);
+        _placed = true;
+        GD.Print("[App] pane placed");
+    }
+
+    void PollMenu() {
+        if (_left == null) return;
+        var down = _left.IsButtonPressed("menu") || _left.IsButtonPressed("by_button");
+        if (down && !_menuHeld) TogglePane();
+        _menuHeld = down;
     }
 
     void TogglePane() {

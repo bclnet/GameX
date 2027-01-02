@@ -5,6 +5,7 @@
     <RootNamespace>GameX.App.Godot</RootNamespace>
     <AssemblyName>GameX.App.Godot</AssemblyName>
     <SolutionDir Condition="'$(SolutionDir)' == '' or '$(SolutionDir)' == '*Undefined*'">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\'))</SolutionDir>
+    <DefineConstants>$(DefineConstants);LOGCAT</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Families\GameX.EA.Gd\GameX.EA.Gd.csproj" />

@@ -57,15 +57,17 @@ public partial class UoClient : Control {
         else DrawRect(GetRect(), new Color(0.12f, 0.14f, 0.18f));
         if (!AppLog.Open) return;
         var font = ThemeDB.FallbackFont;
-        var size = 32;
-        var lines = AppLog.Overlay();
-        var height = 16 + lines.Length * (size + 8) + 8;
+        var size = 11;
+        var step = size + 2;
+        var max = Math.Max(1, (int)((Size.Y - 16) / step));
+        var lines = AppLog.Overlay(max);
+        var height = 12 + lines.Length * step + 4;
         DrawRect(new Rect2(0, 0, Size.X, height), new Color(0.08f, 0.09f, 0.12f, 0.85f));
-        var y = 28f;
-        var width = Size.X - 32;
+        var y = 12f;
+        var width = Size.X - 24;
         foreach (var line in lines) {
-            DrawString(font, new Vector2(16, y), line, HorizontalAlignment.Left, width, size);
-            y += size + 8;
+            DrawString(font, new Vector2(12, y), line, HorizontalAlignment.Left, width, size);
+            y += step;
         }
     }
 

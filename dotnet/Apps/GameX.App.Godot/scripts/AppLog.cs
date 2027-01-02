@@ -7,8 +7,7 @@ using System.Collections.Generic;
 /// Captures <see cref="GD.Print"/> / PrintErr onto the headset panel. Do not print from the callbacks.
 /// </summary>
 public partial class AppLog : Logger {
-    const int Cap = 32;
-    public const int OverlayLines = 8;
+    const int Cap = 200;
     static readonly object Gate = new();
     static readonly List<string> Lines = [];
     static AppLog _this;
@@ -19,7 +18,13 @@ public partial class AppLog : Logger {
         if (_this != null) return;
         _this = new AppLog();
         OS.AddLogger(_this);
-        Log.Func = m => { if (!string.IsNullOrEmpty(m)) GD.Print(m); };
+        Log.Func = m => {
+            if (string.IsNullOrEmpty(m)) return;
+            GD.Print(m);
+#if LOGCAT
+            Console.WriteLine(m);
+#endif
+        };
     }
 
     public static void Listen(Action redraw) => _changed += redraw;
@@ -35,10 +40,10 @@ public partial class AppLog : Logger {
         lock (Gate) return [.. Lines];
     }
 
-    public static string[] Overlay() {
+    public static string[] Overlay(int max) {
         lock (Gate) {
-            var n = Math.Min(OverlayLines, Lines.Count);
-            if (n == 0) return [];
+            var n = Math.Min(max, Lines.Count);
+            if (n <= 0) return [];
             var start = Lines.Count - n;
             var a = new string[n];
             Lines.CopyTo(start, a, 0, n);

@@ -326,7 +326,13 @@ public class GodotEngine : Engine {
         Caps = EngineX.Caps.Drawing;
         GfxFactory = () => [new GodotGfxApi(), new GodotGfxSprite(), new GodotGfxSpriteAlt(), new GodotGfxModel(), null, null];
         SfxFactory = () => [new GodotSfx()];
-        LogFunc = a => GD.Print(a?.Replace("\r", ""));
+        LogFunc = a => {
+            var s = a?.Replace("\r", "");
+            GD.Print(s);
+#if LOGCAT
+            Console.WriteLine(s);
+#endif
+        };
     }
 }
 

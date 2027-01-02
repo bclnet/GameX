@@ -5,6 +5,7 @@
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <GodotDisabledSourceGenerators>ScriptPathAttribute;GodotPluginsInitializer</GodotDisabledSourceGenerators>
+    <DefineConstants>$(DefineConstants);LOGCAT</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>

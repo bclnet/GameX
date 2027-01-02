@@ -20,6 +20,10 @@ namespace GameX;
 /// Store
 /// </summary>
 public static class Store {
+    internal static bool IsWindows = RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
+    internal static bool IsAndriod = RuntimeInformation.OSDescription.StartsWith("android-", StringComparison.OrdinalIgnoreCase) || RuntimeInformation.OSDescription.Contains("Android") || Directory.Exists("/system/bin/app_process");
+    internal static bool IsLinux = RuntimeInformation.IsOSPlatform(OSPlatform.Linux);
+    internal static bool IsOsx = RuntimeInformation.IsOSPlatform(OSPlatform.OSX);
     public static string GetPathByKey(string key, string family, JsonElement elem) {
         //Console.WriteLine($"Abandon:{Store_Abandon.Paths}");
         //Console.WriteLine($"Archive:{Store_Archive.Paths}");
@@ -111,19 +115,19 @@ static class Store_Blizzard {
     public static readonly Dictionary<string, string> Paths = [];
     static string GetPath() {
         IEnumerable<string> paths;
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) {
+        if (Store.IsWindows) {
             // windows paths
             var home = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
             paths = [Path.Combine(home, "Battle.net", "Agent")];
         }
-        else if (RuntimeInformation.OSDescription.StartsWith("android-")) return null;
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux)) {
+        else if (Store.IsAndriod) return null;
+        else if (Store.IsLinux) {
             // linux paths
             var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             string[] search = [".steam", ".steam/steam", ".steam/root", ".local/share/Steam"];
             paths = search.Select(path => Path.Join(home, path, "appcache"));
         }
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX)) {
+        else if (Store.IsOsx) {
             // mac paths
             string[] home = [Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "/Users/Shared"];
             string[] search = ["Battle.net/Agent"];
@@ -177,18 +181,18 @@ static class Store_Epic {
     public static readonly Dictionary<string, string> Paths = [];
     static string GetPath() {
         IEnumerable<string> paths;
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) {
+        if (Store.IsWindows) {
             var home = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
             string[] search = [@"Epic\EpicGamesLauncher"];
             paths = search.Select(path => Path.Join(home, path, "Data"));
         }
-        else if (RuntimeInformation.OSDescription.StartsWith("android-")) return null;
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux)) {
+        else if (Store.IsAndriod) return null;
+        else if (Store.IsLinux) {
             var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             string[] search = ["Epic/EpicGamesLauncher"];
             paths = search.Select(path => Path.Join(home, path, "Data"));
         }
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX)) {
+        else if (Store.IsOsx) {
             string[] home = [Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "/Users/Shared"];
             string[] search = ["Epic/EpicGamesLauncher"];
             paths = home.SelectMany(h => search, (h, s) => Path.Join(h, s, "Data"));
@@ -221,18 +225,18 @@ static class Store_Gog {
     public static readonly Dictionary<string, string> Paths = [];
     static string GetPath() {
         IEnumerable<string> paths;
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) {
+        if (Store.IsWindows) {
             var home = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
             string[] search = [@"GOG.com\Galaxy"];
             paths = search.Select(path => Path.Join(home, path, "storage"));
         }
-        else if (RuntimeInformation.OSDescription.StartsWith("android-")) return null;
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux)) {
+        else if (Store.IsAndriod) return null;
+        else if (Store.IsLinux) {
             var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             string[] search = ["??"];
             paths = search.Select(path => Path.Join(home, path, "Storage"));
         }
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX)) {
+        else if (Store.IsOsx) {
             string[] home = [Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "/Users/Shared"];
             string[] search = ["GOG.com/Galaxy"];
             paths = home.SelectMany(h => search, (h, s) => Path.Join(h, s, "Storage"));
@@ -376,21 +380,21 @@ static class Store_Steam {
     public static readonly Dictionary<string, string> Paths = [];
     static string GetPath() {
         IEnumerable<string> paths;
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) {
+        if (Store.IsWindows) {
             // windows paths
             var key = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Valve\Steam")
                 ?? RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64).OpenSubKey(@"SOFTWARE\Valve\Steam");
             if (key == null) return null;
             return (string)key.GetValue("SteamPath");
         }
-        else if (RuntimeInformation.OSDescription.StartsWith("android-")) return null;
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux)) {
+        else if (Store.IsAndriod) return null;
+        else if (Store.IsLinux) {
             // linux paths
             var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             string[] search = [".steam", ".steam/steam", ".steam/root", ".local/share/Steam"];
             paths = search.Select(path => Path.Join(home, path, "appcache"));
         }
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX)) {
+        else if (Store.IsOsx) {
             // mac paths
             string[] home = [Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "/Users/Shared"];
             string[] search = ["Library/Application Support/Steam"];
@@ -431,7 +435,7 @@ static class Store_Rockstar {
     public static readonly Dictionary<string, string> Paths = [];
     static readonly string[] InstallValues = ["InstallFolder", "InstallFolderSteam", "InstallFolderEpic"];
     static Store_Rockstar() {
-        if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) return;
+        if (!Store.IsWindows) return;
         var paths = Paths;
         foreach (var view in new[] { RegistryView.Registry32, RegistryView.Registry64 }) {
             using var root = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, view);
@@ -466,18 +470,18 @@ static class Store_Ubisoft {
     public static readonly Dictionary<string, string> Paths = [];
     static string GetPath() {
         IEnumerable<string> paths;
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) {
+        if (Store.IsWindows) {
             var home = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             string[] search = ["Ubisoft Game Launcher"];
             paths = search.Select(path => Path.Join(home, path));
         }
-        else if (RuntimeInformation.OSDescription.StartsWith("android-")) return null;
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux)) {
+        else if (Store.IsAndriod) return null;
+        else if (Store.IsLinux) {
             string[] home = [Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "/Users/Shared"];
             string[] search = ["??"];
             paths = home.SelectMany(h => search, (h, s) => Path.Join(h, s));
         }
-        else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX)) {
+        else if (Store.IsOsx) {
             var home = "/Users/Shared";
             string[] search = ["??"];
             paths = search.Select(path => Path.Join(home, path));

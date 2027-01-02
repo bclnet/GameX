@@ -1,5 +1,4 @@
-﻿using Khronos.Collada;
-using OpenX;
+﻿using OpenX;
 using OpenX.Client;
 using OpenX.Vfx;
 using System;
@@ -153,7 +152,7 @@ public partial class FamilyManager {
     /// <exception cref="ArgumentOutOfRangeException"></exception>
     internal static FamilyGame CreateFamilyGame(Family family, string id, JsonElement elem, ref FamilyGame dgame) {
         var gameType = _valueF(elem, "gameType", z => Type.GetType(z.GetString(), false) ?? throw new ArgumentOutOfRangeException("gameType", $"Unknown type: {z}"), dgame.GameType);
-        if (gameType != null) Log.Trace($"CreateFamilyGame: {gameType}"); var game = gameType != null ? (FamilyGame)Activator.CreateInstance(gameType, family, id, elem, dgame) : new FamilyGame(family, id, elem, dgame);
+        var game = gameType != null ? (FamilyGame)Activator.CreateInstance(gameType, family, id, elem, dgame) : new FamilyGame(family, id, elem, dgame);
         game.GameType = gameType;
         if (id.StartsWith("*")) { dgame = game; return null; }
         return game;
@@ -1178,24 +1177,10 @@ public class FamilyGame {
             string k = p[0], v = p.Length > 1 ? p[1] : default;
             var path = Store.GetPathByKey(k, family, elem);
             if (string.IsNullOrEmpty(path)) continue;
-            Log.Trace($"Store: {path}");
-            Log.Trace("A1");
-            try {
-                Log.Trace("A2");
-                path = Path.GetFullPath(EngineX.DecodePath(path));
-                Log.Trace("A3");
-            }
-            catch (Exception e) { Log.Trace("A4"); Log.Exception(e); }
-            finally { Log.Trace("A5"); }
-            Log.Trace("A6");
-            Log.Trace($"path: {path}");
-
+            path = Path.GetFullPath(EngineX.DecodePath(path));
             if (!Directory.Exists(path) && !File.Exists(path)) continue;
-            Log.Trace($"EXISTS");
             var subPath = _valueF(Files.Elem, k, s => _list(s, "path"));
-            Log.Trace($"subPath: {subPath}");
             if (subPath != null) path = Path.GetFullPath(subPath[0].Replace("%path%", path));
-            Log.Trace($"PONE");
             return new SystemPath { Root = path, Type = v, Paths = Files.Paths };
         }
         return default;
@@ -1331,8 +1316,7 @@ public partial class FamilyManager {
     static FamilyManager() {
         Family.Touch();
         Uncore = GetFamily("Uncore");
-        Log.Trace("UncoreArchive"); UncoreArchive = Uncore.GetArchive(new Uri("game:/#APP"), throwOnError: false);
-        Log.Trace("Done");
+        UncoreArchive = Uncore.GetArchive(new Uri("game:/#APP"), throwOnError: false);
     }
 
     /// <summary>
@@ -1345,8 +1329,7 @@ public partial class FamilyManager {
     public static Family GetFamily(string id, bool throwOnError = true) {
         if (Families.TryGetValue(id, out var family)) return family;
         try {
-            Log.Trace($"CreateFamily {id}"); family = CreateFamily($"{id}Family.json", FamilyJsonLoader, LoadSamples);
-            Log.Trace(family?.ToString());
+            family = CreateFamily($"{id}Family.json", FamilyJsonLoader, LoadSamples);
             Families.Add(family.Id, family);
             return family;
         }

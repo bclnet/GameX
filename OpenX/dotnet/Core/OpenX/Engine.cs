@@ -76,9 +76,9 @@ public abstract class Engine(string id, string name) {
 /// EngineX
 /// </summary>
 public static class EngineX {
+    static readonly object Lock = new();
     public static readonly float Epsilon = GetEpsilon();
     static float GetEpsilon() { float epsilon = 1f, comparison; do { epsilon *= 0.5f; comparison = 1.0f + epsilon; } while (comparison > 1.0f); return epsilon; }
-    //public static Action Hook;
 
     /// <summary>
     /// The platform Caps.
@@ -95,12 +95,9 @@ public static class EngineX {
     /// </summary>
     public static readonly OS PlatformOS = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? OS.Windows
         : RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? OS.OSX
-        : RuntimeInformation.OSDescription.StartsWith("android-", StringComparison.OrdinalIgnoreCase)
-            || RuntimeInformation.OSDescription.Contains("Android")
-            || Directory.Exists("/system/bin/app_process") ? OS.Android
+        : RuntimeInformation.OSDescription.StartsWith("android-", StringComparison.OrdinalIgnoreCase) || RuntimeInformation.OSDescription.Contains("Android") || Directory.Exists("/system/bin/app_process") ? OS.Android
         : RuntimeInformation.IsOSPlatform(OSPlatform.Linux) ? OS.Linux
         : OS.Unknown;
-    //: throw new ArgumentOutOfRangeException(nameof(RuntimeInformation.IsOSPlatform), RuntimeInformation.OSDescription);
 
     /// <summary>
     /// Gets the platform startups.
@@ -115,7 +112,7 @@ public static class EngineX {
     /// <summary>
     /// Gets the application Path
     /// </summary>
-    public static readonly string ApplicationPath = AppDomain.CurrentDomain.BaseDirectory;
+    public static readonly string ApplicationPath = AppDomain.CurrentDomain.BaseDirectory ?? "";
 
     /// <summary>
     /// Gets the platform startups.
@@ -131,16 +128,17 @@ public static class EngineX {
     /// Activates an engine.
     /// </summary>
     public static Engine Activate(Engine engine) {
-        //Hook?.Invoke(); Hook = null;
         if (engine == null || !engine.Enabled) engine = UnknownEngine.This;
         Engines.Add(engine);
-        var current = Current;
-        if (current != engine) {
-            current?.Deactivate();
-            engine?.Activate();
-            Gfx = engine?.GfxFactory?.Invoke();
-            Sfx = engine?.SfxFactory?.Invoke();
-            Current = engine;
+        lock (Lock) {
+            var current = Current;
+            if (object.Equals(current, engine)) {
+                current?.Deactivate();
+                engine?.Activate();
+                Gfx = engine?.GfxFactory?.Invoke();
+                Sfx = engine?.SfxFactory?.Invoke();
+                Current = engine;
+            }
         }
         return engine;
     }
@@ -161,28 +159,31 @@ public static class EngineX {
     /// </value>
     public static IOpenSfx[] Sfx { get; internal set; } = null;
 
-    ///// <summary>
-    ///// Creates the matcher.
-    ///// </summary>
-    ///// <param name="searchPattern">The searchPattern.</param>
-    ///// <returns></returns>
-    //public static Func<string, bool> CreateMatcher(string searchPattern) {
-    //    if (string.IsNullOrEmpty(searchPattern)) return x => true;
-    //    var wildcardCount = searchPattern.Count(x => x.Equals('*'));
-    //    if (wildcardCount <= 0) return x => x.Equals(searchPattern, StringComparison.CurrentCultureIgnoreCase);
-    //    else if (wildcardCount == 1) {
-    //        var newPattern = searchPattern.Replace("*", "");
-    //        if (searchPattern.StartsWith("*")) return x => x.EndsWith(newPattern, StringComparison.CurrentCultureIgnoreCase);
-    //        else if (searchPattern.EndsWith("*")) return x => x.StartsWith(newPattern, StringComparison.CurrentCultureIgnoreCase);
-    //    }
-    //    var regexPattern = $"^{Regex.Escape(searchPattern).Replace("\\*", ".*")}$";
-    //    return x => {
-    //        try { return Regex.IsMatch(x, regexPattern); }
-    //        catch { return false; }
-    //    };
-    //}
-
-    public static string DecodePath(string path, string rootPath = null) => Util.DecodePath(ApplicationPath ?? "NULL", path, rootPath);
+    /// <summary>
+    /// Decodes the path.
+    /// </summary>
+    public static string DecodePath(string path, string rootPath = null) => Util.DecodePath(ApplicationPath, path, rootPath);
 }
 
 #endregion
+
+///// <summary>
+///// Creates the matcher.
+///// </summary>
+///// <param name="searchPattern">The searchPattern.</param>
+///// <returns></returns>
+//public static Func<string, bool> CreateMatcher(string searchPattern) {
+//    if (string.IsNullOrEmpty(searchPattern)) return x => true;
+//    var wildcardCount = searchPattern.Count(x => x.Equals('*'));
+//    if (wildcardCount <= 0) return x => x.Equals(searchPattern, StringComparison.CurrentCultureIgnoreCase);
+//    else if (wildcardCount == 1) {
+//        var newPattern = searchPattern.Replace("*", "");
+//        if (searchPattern.StartsWith("*")) return x => x.EndsWith(newPattern, StringComparison.CurrentCultureIgnoreCase);
+//        else if (searchPattern.EndsWith("*")) return x => x.StartsWith(newPattern, StringComparison.CurrentCultureIgnoreCase);
+//    }
+//    var regexPattern = $"^{Regex.Escape(searchPattern).Replace("\\*", ".*")}$";
+//    return x => {
+//        try { return Regex.IsMatch(x, regexPattern); }
+//        catch { return false; }
+//    };
+//}

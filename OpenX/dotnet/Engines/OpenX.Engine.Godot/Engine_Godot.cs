@@ -44,7 +44,7 @@ public class GodotClientHost : IClientHost {
     static string FindGodot() {
         var env = System.Environment.GetEnvironmentVariable("GODOT");
         if (!string.IsNullOrEmpty(env) && File.Exists(env)) return env;
-        var exe = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ProgramFiles), "Godot_v4.8", "Godot_v4.8-beta1_mono_win64.exe");
+        var exe = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.ProgramFiles), "Godot_v4.8", "Godot_v4.8-stable_mono_win64.exe");
         if (File.Exists(exe)) return exe;
         throw new FileNotFoundException("Godot 4.8 mono was not at Program Files\\Godot_v4.8.");
     }

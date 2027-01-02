@@ -1,4 +1,4 @@
-<Project Sdk="Godot.NET.Sdk/4.8.0-beta.1">
+<Project Sdk="Godot.NET.Sdk/4.8.0">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
@@ -8,6 +8,5 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Families\GameX.EA.Gd\GameX.EA.Gd.csproj" />
-    <ProjectReference Include="..\..\Core\GameX.All\GameX.All.csproj" />
   </ItemGroup>
 </Project>

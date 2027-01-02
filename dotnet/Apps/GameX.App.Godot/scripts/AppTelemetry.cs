@@ -25,7 +25,7 @@ public static class AppTelemetry {
                 Platform = android ? "android" : OS.GetName().ToLowerInvariant(),
                 Endpoint = "https://telemetry.apphaus.us",
                 Key = System.Environment.GetEnvironmentVariable("GAMEX_TELEMETRY_KEY"),
-                Allow = new[] { "gamex." },
+                Allow = ["gamex."],
                 Storage = new FileTelemetryStorage(Path.Combine(OS.GetUserDataDir(), "telemetry")),
             });
             App = Client.Logger("app");

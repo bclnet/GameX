@@ -1248,12 +1248,12 @@ public class WorldGump : Gump {
             }
             else if (sitGargoyle) action = 42;
             else charSitting = true;
-            // FixSittingDirection leaves ClassicUO's file direction. GameX TryBodyFrame takes that same 0-4 index and does not flip it.
+            // FixSittingDirection leaves ClassicUO's file slot. TryBodyFrame fileDirection skips GetAnimDirection.
             sitFileDir = sitDir;
             dir = sitDir;
-            if (!assets.TryFrameCount(animBody, action, dir, out count) || count <= 0) return;
+            if (!assets.TryFrameCount(animBody, action, dir, out count, true) || count <= 0) return;
         }
-        if (!assets.TryBodyFrame(animBody, action, dir, frame, out var pix, out var w, out var h, out var cx, out var cy)) return;
+        if (!assets.TryBodyFrame(animBody, action, dir, frame, out var pix, out var w, out var h, out var cx, out var cy, sitting)) return;
         World.HealthLines.NoteBody(serial, w);
         if (UOLoginNet.StepAnim(serial, count)) World.CorpseManager.Remove(0, serial);
         ViewCenter(out var vx, out var vy);

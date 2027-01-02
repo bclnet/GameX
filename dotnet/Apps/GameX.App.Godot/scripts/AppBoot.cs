@@ -28,13 +28,14 @@ public partial class AppBoot : Control {
         GrabFocus();
         AppLog.Attach();
         AppLog.Listen(QueueRedraw);
-        AppTelemetry.Start();
         if (OS.HasFeature("android")) {
             OS.RequestPermissions();
             OS.RequestPermission("android.permission.MANAGE_EXTERNAL_STORAGE");
-            GD.Print("[App] granted: ", string.Join(", ", OS.GetGrantedPermissions() ?? []));
+            GD.Print("granted: ", string.Join(", ", OS.GetGrantedPermissions() ?? []));
         }
         Store.RefreshLocal();
+        System.Reflection.Assembly.Load("GameX.EA.Gd");
+        System.Reflection.Assembly.Load("GameX.EA.UO");
         var args = UserArgs();
 
         if (args == null || args.Length == 0) args = ["-e", "GD", "-f", "EA", "-g", "UO"];

@@ -59,14 +59,14 @@ public partial class XrBoot : Node3D {
             if (!(xr.IsInitialized() || xr.Initialize())) return false;
             if (xr is OpenXRInterface oxr) {
                 var sets = oxr.GetActionSets();
-                GD.Print("[App] action sets: ", sets);
+                GD.Print("action sets: ", sets);
                 oxr.SetActionSetActive("godot", true);
                 if (sets is Godot.Collections.Array arr)
                     foreach (var s in arr) {
                         var n = s.AsString();
                         if (!string.IsNullOrEmpty(n)) oxr.SetActionSetActive(n, true);
                     }
-                GD.Print("[App] action godot ", oxr.IsActionSetActive("godot"));
+                GD.Print("action godot: ", oxr.IsActionSetActive("godot"));
             }
             return true;
         }
@@ -77,7 +77,7 @@ public partial class XrBoot : Node3D {
 
     void SetupXrView() {
         if (!_xr) {
-            if (_flat != null) _flat.Visible = true;
+            _flat?.Visible = true;
             return;
         }
         if (_vp != null && _vp.GetParent() != this) {
@@ -85,8 +85,8 @@ public partial class XrBoot : Node3D {
             AddChild(_vp);
             _vp.RenderTargetUpdateMode = SubViewport.UpdateMode.Always;
         }
-        if (_flat != null) _flat.Visible = false;
-        if (_hud != null) _hud.Visible = false;
+        _flat?.Visible = false;
+        _hud?.Visible = false;
     }
 
     void BindScreen() {

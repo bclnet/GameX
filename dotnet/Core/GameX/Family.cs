@@ -1180,10 +1180,9 @@ public class FamilyGame {
             if (string.IsNullOrEmpty(path)) continue;
             Log.Trace($"Store: {path}");
             try {
-                Log.Trace($"DecodePath: {EngineX.DecodePath(path)}");
+                path = Path.GetFullPath(EngineX.DecodePath(path));
             }
             catch (Exception e) { Log.Exception(e); }
-            path = Path.GetFullPath(EngineX.DecodePath(path));
             Log.Trace($"path: {path}");
             if (!Directory.Exists(path) && !File.Exists(path)) continue;
             Log.Trace($"EXISTS");

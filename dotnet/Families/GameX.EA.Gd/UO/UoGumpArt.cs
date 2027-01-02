@@ -1,4 +1,5 @@
-﻿using GameX.EA.Clients.UO;
+﻿using GameX;
+using GameX.EA.Clients.UO;
 using GameX.EA.UO;
 using Godot;
 using OpenX;
@@ -32,18 +33,19 @@ public sealed class UoGumpArt : IGumpArt {
     public UoGumpArt(GdControl canvas) => _canvas = canvas;
 
     public static bool Attach(IClientHost host) {
-        var canvas = host is GodotClientHost g ? g.Canvas : host is UoClientHost u ? u.Canvas : host as GdControl;
+        var canvas = host.GetType().GetProperty("Canvas")?.GetValue(host) as GdControl ?? host as GdControl;
         if (canvas == null) return false;
         var art = new UoGumpArt(canvas);
         GumpArt.Sink = art;
         UoMouse.Attach(canvas);
         UoKeys.Attach(canvas);
-        if (host is GodotClientHost gd) {
-            gd.TickHook = UoKeys.Poll;
-            gd.PaintHook = () => art.Paint(canvas);
-            gd.SceneHook = s => UoKeys.Scene = s;
-            if (gd.Client is UOGameClient uo) uo.LoginFactory = UOLogin.Create;
-        }
+        var t = host.GetType();
+        var client = t.GetProperty("Client")?.GetValue(host);
+        if (client != null)
+            client.GetType().GetField("LoginFactory")?.SetValue(client, (Func<SceneBase>)(() => UOLogin.Create((GameClient)client)));
+        t.GetField("TickHook")?.SetValue(host, (Action)UoKeys.Poll);
+        t.GetField("PaintHook")?.SetValue(host, (Action)(() => art.Paint(canvas)));
+        t.GetField("SceneHook")?.SetValue(host, (Action<SceneBase>)(s => UoKeys.Scene = s));
         GameController.ApplyHostVideo();
         return true;
     }

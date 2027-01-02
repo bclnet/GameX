@@ -1,4 +1,5 @@
-﻿using GameX.EA;
+﻿using GameX;
+using GameX.EA;
 using GameX.EA.Clients.UO;
 using GameX.EA.Formats.UO;
 using GameX.EA.Netcode.UO;
@@ -15,9 +16,9 @@ namespace GameX.EA.UO;
 /// File path is UOGame.Found.Root, not ClassicUO settings.json.
 /// </summary>
 public static class UOLogin {
-    static UOLogin() => UOGameClient.CreateLogin = Create;
+    static UOLogin() => UOGameClient.CreateLogin = c => Create(c);
 
-    public static SceneBase Create(UOGameClient client) {
+    public static SceneBase Create(GameClient client) {
         var game = client.Archive.Game as UOGame;
         var root = game?.Found?.Root;
         var options = game?.Options;
@@ -26,8 +27,9 @@ public static class UOLogin {
             versionText = ClientVersionHelper.ParseFromFile(Path.Combine(root, "client.exe"));
         versionText = string.IsNullOrWhiteSpace(versionText) ? null : versionText.Trim();
         var enc = Opt(options, "encryption");
+        var assets = (client as UOGameClient)?.Assets ?? client.GetType().GetProperty("Assets")?.GetValue(client) as Assets;
         UltimaOnline.Current = new UltimaOnline {
-            Assets = client.Assets,
+            Assets = assets,
             ClientPath = root,
             VersionText = versionText,
             Version = ClientVersionHelper.ValidateClientVersion(versionText) ?? default,
@@ -36,7 +38,6 @@ public static class UOLogin {
             Plain = enc == null || enc == "0",
             Settings = options as YamlDict,
         };
-        var assets = client.Assets;
         UOLoginNet.StepHeight = (x, y, z) => assets != null ? assets.StepZ(x, y, z) : z;
         UOLoginNet.FacetSwitch = map => assets?.UseFacet(map);
         TryAttachMusic();

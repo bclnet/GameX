@@ -915,15 +915,56 @@ public class Assets(UOGame game) {
     }
 
     /// <summary>
+    /// ClassicUO Animations.GetAnimDirection. Facing 0-7 becomes file slot 0-4 plus a horizontal mirror.
+    /// File slots are SE, S, SW, W, NW. East is mirrored South, North is mirrored West.
+    /// </summary>
+    public static void GetAnimDirection(ref byte dir, ref bool mirror) {
+        switch (dir) {
+            case 2:
+            case 4:
+                mirror = dir == 2;
+                dir = 1;
+                break;
+            case 1:
+            case 5:
+                mirror = dir == 1;
+                dir = 2;
+                break;
+            case 0:
+            case 6:
+                mirror = dir == 0;
+                dir = 3;
+                break;
+            case 3:
+                dir = 0;
+                break;
+            case 7:
+                dir = 4;
+                break;
+        }
+    }
+
+    static void FileDir(int direction, bool fileDirection, out int dir, out bool flip) {
+        dir = direction & 7;
+        flip = false;
+        if (fileDirection) return;
+        var d = (byte)dir;
+        GetAnimDirection(ref d, ref flip);
+        dir = d;
+    }
+
+    /// <summary>
     /// One frame of a body. frame is the index inside that direction's group.
-    /// People stand on action 4. Directions 5..7 mirror 3..1.
+    /// People stand on action 4. Facing uses ClassicUO GetAnimDirection unless fileDirection is set.
+    /// fileDirection is sitting: FixSittingDirection already left a 0-4 file slot.
     /// Pixels are little-endian BGRA1555. The anchor is the frame center.
     /// </summary>
-    public bool TryBodyFrame(int body, int action, int direction, int frame, out byte[] pixels, out int width, out int height, out int centerX, out int centerY) {
+    public bool TryBodyFrame(int body, int action, int direction, int frame, out byte[] pixels, out int width, out int height, out int centerX, out int centerY, bool fileDirection = false) {
         pixels = null;
         width = height = centerX = centerY = 0;
         if (body <= 0 || direction < 0 || direction > 7) return false;
-        var key = ((long)body << 32) | ((long)(action & 0xFF) << 16) | ((long)(direction & 7) << 8) | (uint)(frame & 0xFF);
+        FileDir(direction, fileDirection, out var dir, out var flip);
+        var key = ((long)body << 32) | ((long)(action & 0xFF) << 16) | ((long)(dir & 7) << 9) | ((flip ? 1L : 0) << 8) | (uint)(frame & 0xFF);
         if (_bodyFrames.TryGetValue(key, out var hit)) {
             pixels = hit.pixels;
             width = hit.width;
@@ -934,9 +975,9 @@ public class Assets(UOGame game) {
         }
         if (_bodyMiss.Contains(key)) return false;
         for (var file = 0; file < 5; file++) {
-            var index = AnimIndex(body, action, direction, file);
+            var index = AnimIndex(body, action, dir, file);
             if (!TryAnimGroup(file, index, out var group)) continue;
-            if (!DecodeFrame(group, frame, direction > 4, out pixels, out width, out height, out centerX, out centerY)) continue;
+            if (!DecodeFrame(group, frame, flip, out pixels, out width, out height, out centerX, out centerY)) continue;
             _bodyFrames[key] = (pixels, width, height, centerX, centerY);
             return true;
         }
@@ -945,11 +986,12 @@ public class Assets(UOGame game) {
     }
 
     /// <summary>Frame count of one direction group. ClassicUO walks this list in ProcessAnimation.</summary>
-    public bool TryFrameCount(int body, int action, int direction, out int count) {
+    public bool TryFrameCount(int body, int action, int direction, out int count, bool fileDirection = false) {
         count = 0;
         if (body <= 0 || direction < 0 || direction > 7) return false;
+        FileDir(direction, fileDirection, out var dir, out _);
         for (var file = 0; file < 5; file++) {
-            var index = AnimIndex(body, action, direction, file);
+            var index = AnimIndex(body, action, dir, file);
             if (!TryAnimGroup(file, index, out var group) || group.Length < 516) continue;
             count = BitConverter.ToInt32(group, 512);
             if (count > 0 && count <= 64) return true;
@@ -969,9 +1011,7 @@ public class Assets(UOGame game) {
         else if (body < 200) index = body * 110;
         else if (body < 400) index = 22000 + (body - 200) * 65;
         else index = 35000 + (body - 400) * 175;
-        index += action * 5;
-        if (direction <= 4) index += direction;
-        else index += direction - (direction - 4) * 2;
+        index += action * 5 + (direction & 7);
         return index;
     }
 
@@ -1076,7 +1116,7 @@ public class UOGameClient : GameClient {
 
     /// <summary>Set by GameX.EA.UO / painter Attach so login is created in the same load context as this client.</summary>
     public static Func<UOGameClient, SceneBase> CreateLogin;
-    public Func<UOGameClient, SceneBase> LoginFactory;
+    public Func<SceneBase> LoginFactory;
 
     public override async Task LoadContent() {
         await base.LoadContent();
@@ -1088,8 +1128,9 @@ public class UOGameClient : GameClient {
         if (Host is not ISceneHost host) throw new InvalidOperationException("UO client host cannot install a scene.");
         // Sink has to exist before LoginGump measures fonts.mul widths.
         AttachGumpArt(Host);
-        var make = LoginFactory ?? CreateLogin ?? throw new InvalidOperationException("UOLogin.Create was not registered.");
-        host.SetScene(make(this));
+        if (LoginFactory != null) host.SetScene(LoginFactory());
+        else if (CreateLogin != null) host.SetScene(CreateLogin(this));
+        else throw new InvalidOperationException("UOLogin.Create was not registered.");
     }
 
     // Origin cannot reference GameX.EA.Mg or GameX.EA.Gd because those projects are net10.0. The painter lives there because this project has no Texture2D.
@@ -1107,11 +1148,7 @@ public class UOGameClient : GameClient {
         Assembly asm = null;
         foreach (var loaded in AppDomain.CurrentDomain.GetAssemblies())
             if (loaded.GetName().Name == assemblyName) { asm = loaded; break; }
-        if (asm == null) {
-            var file = Path.Combine(AppContext.BaseDirectory, assemblyName + ".dll");
-            if (!File.Exists(file)) return false;
-            asm = Assembly.LoadFrom(file);
-        }
+        if (asm == null) return false;
         var type = asm.GetType(typeName);
         if (type == null) return false;
         var attach = type.GetMethod("Attach");

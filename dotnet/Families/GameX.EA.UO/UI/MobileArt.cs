@@ -510,8 +510,8 @@ public static class MobileArt {
 
     static bool Put(Assets assets, int id, int action, int dir, int frame, int anchorX, int anchorY, int ord, int seq, ushort overridedHue, ushort rawHue, ushort itemGraphic, bool mount, List<Sprite> dest, bool charSitting = false, bool sitMirror = false, bool sitting = false) {
         if (id <= 0 || id > 0xFFFF) return false;
-        if (assets.TryFrameCount(id, action, dir, out var count) && count > 0 && frame >= count) frame = count - 1;
-        if (!assets.TryBodyFrame(id, action, dir, frame, out var px, out var w, out var h, out var cx, out var cy)) return false;
+        if (assets.TryFrameCount(id, action, dir, out var count, sitting) && count > 0 && frame >= count) frame = count - 1;
+        if (!assets.TryBodyFrame(id, action, dir, frame, out var px, out var w, out var h, out var cx, out var cy, sitting)) return false;
         ResolveHue(overridedHue, UOMobileState.FixHue(rawHue), !mount && PartialGraphic(itemGraphic), out var hue, out var partial);
         var x = anchorX - (sitting && sitMirror ? w - cx : cx);
         var y = anchorY - cy - h;

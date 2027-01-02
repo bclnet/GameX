@@ -5,7 +5,7 @@ using TelemetryLib;
 /// OpenXR stays off on desktop so the engine starts flat. Android/Quest enable it in project.godot
 /// so the export includes the OpenXR plugin and the Oculus VR intent. This still tries OpenXR at runtime.
 /// A headset uses a world-fixed pane snapped once in front of the HMD.
-/// Left-controller menu_button (≡, same as MedSchoolX) toggles the log. M on desktop.
+/// Left-controller menu_button (≡, same as MedSchoolX) toggles the log. ` or M on desktop.
 /// </summary>
 public partial class XrBoot : Node3D {
     SubViewport _vp;
@@ -126,7 +126,7 @@ public partial class XrBoot : Node3D {
 
     public override void _Input(InputEvent ev) {
         if (_vp == null) return;
-        if (ev is InputEventKey k && k.Pressed && !k.Echo && k.Keycode == Key.M) {
+        if (ev is InputEventKey k && k.Pressed && !k.Echo && k.Keycode is Key.Quoteleft) {
             TogglePane();
             GetViewport().SetInputAsHandled();
             return;

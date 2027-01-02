@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Xml.Linq;
 using YamlDotNet.Serialization;
 using YamlDotNet.Serialization.NamingConventions;
 
@@ -73,6 +74,7 @@ public class YamlDict : Dictionary<string, object> {
 
     public YamlDict(string file) {
         Path = Util.DecodePath(null, file);
+        if (string.IsNullOrEmpty(Path)) return;
         var text = File.Exists(Path) ? File.ReadAllText(Path) : ReadFallback(System.IO.Path.GetFileName(Path));
         if (text == null) return;
         var items = (Dictionary<object, object>)Deserializer.Deserialize(text);
@@ -80,13 +82,8 @@ public class YamlDict : Dictionary<string, object> {
     }
 
     static string ReadFallback(string name) {
-        if (string.IsNullOrEmpty(name)) return null;
-        try {
-            var local = System.IO.Path.Combine(AppContext.BaseDirectory ?? "", name);
-            if (File.Exists(local)) return File.ReadAllText(local);
-        }
-        catch { }
-        return null;
+        var local = System.IO.Path.Combine(AppContext.BaseDirectory ?? "", name);
+        return File.Exists(local) ? File.ReadAllText(local) : null;
     }
 
     public void Flush() {

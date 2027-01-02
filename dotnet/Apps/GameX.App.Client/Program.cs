@@ -6,6 +6,7 @@ using static GameX.FamilyManager;
 namespace GameX.App.Client;
 
 record RunArgs {
+    public string[] Argv;
     public string[] Args;
     public string Platform;
     public string Family;
@@ -38,7 +39,7 @@ partial class Program {
             else rest[n++] = a;
         }
         if (n != rest.Length) Array.Resize(ref rest, n);
-        RunArgs args = new() { Args = rest, Platform = platform, Family = family, Game = game, Edition = edition };
+        RunArgs args = new() { Argv = args2, Args = rest, Platform = platform, Family = family, Game = game, Edition = edition };
         return Run(args);
     }
 
@@ -50,16 +51,16 @@ partial class Program {
         return () => archive.Game.GetClient(new ClientState(archive, args, tag));
     }
 
-    public static IClientHost CreateClientHost(string platform, Func<ClientBase> client) => platform switch {
+    public static IClientHost CreateClientHost(string platform, Func<ClientBase> client, string[] argv = null) => platform switch {
         "EX" => new ExClientHost(client),
         "GL" or "MG" => new MgClientHost(client),
-        "GD" => new GodotClientHost(client),
+        "GD" => new GodotClientHost(client, argv),
         _ => throw new ArgumentOutOfRangeException(nameof(platform))
     };
 
     static int Run(RunArgs args) {
         Log.Trace("Running game...");
-        using (ClientHost = CreateClientHost(args.Platform, CreateClient(args.Family, FamilyGame.ToUri(args.Game, args.Edition), args.Args, null))) ClientHost.Run();
+        using (ClientHost = CreateClientHost(args.Platform, CreateClient(args.Family, FamilyGame.ToUri(args.Game, args.Edition), args.Args, null), args.Argv)) ClientHost.Run();
         Log.Trace("Exiting game...");
         return 0;
     }

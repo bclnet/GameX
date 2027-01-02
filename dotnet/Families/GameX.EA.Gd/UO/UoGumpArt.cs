@@ -1,5 +1,6 @@
 ﻿using GameX.EA.UO;
 using Godot;
+using OpenX;
 using OpenX.Client;
 using System;
 using System.Collections.Generic;
@@ -30,11 +31,17 @@ public sealed class UoGumpArt : IGumpArt {
     public UoGumpArt(GdControl canvas) => _canvas = canvas;
 
     public static bool Attach(IClientHost host) {
-        var canvas = host is UoClientHost gd ? gd.Canvas : host as GdControl;
+        var canvas = host is GodotClientHost g ? g.Canvas : host is UoClientHost u ? u.Canvas : host as GdControl;
         if (canvas == null) return false;
-        GumpArt.Sink = new UoGumpArt(canvas);
+        var art = new UoGumpArt(canvas);
+        GumpArt.Sink = art;
         UoMouse.Attach(canvas);
         UoKeys.Attach(canvas);
+        if (host is GodotClientHost gd) {
+            gd.TickHook = UoKeys.Poll;
+            gd.PaintHook = () => art.Paint(canvas);
+            gd.SceneHook = s => UoKeys.Scene = s;
+        }
         GameController.ApplyHostVideo();
         return true;
     }
@@ -42,7 +49,7 @@ public sealed class UoGumpArt : IGumpArt {
     public static void SetRefreshRate(int rate) {
         if (rate < 12) rate = 12;
         else if (rate > 250) rate = 250;
-        Engine.MaxFps = rate;
+        Godot.Engine.MaxFps = rate;
     }
 
     public static void SetWindowBorderless(bool borderless) =>

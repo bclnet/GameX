@@ -18,28 +18,73 @@ namespace OpenX;
 
 #region Client
 
-public class GodotClientHost : IClientHost {
+public class GodotClientHost : IClientHost, ISceneHost {
     readonly Func<ClientBase> _client;
+    readonly string[] _args;
     Process _proc;
 
-    public GodotClientHost(Func<ClientBase> client = null) => _client = client;
+    public Control Canvas { get; }
+    public ClientBase Client { get; private set; }
+    public SceneBase Scene { get; private set; }
+    public Action TickHook;
+    public Action PaintHook;
+    public Action<SceneBase> SceneHook;
+
+    public GodotClientHost(Func<ClientBase> client = null, string[] args = null, object canvas = null) {
+        _client = client;
+        _args = args ?? [];
+        Canvas = (Control)canvas;
+    }
 
     public void Dispose() {
         try { _proc?.Kill(entireProcessTree: true); } catch { }
         _proc?.Dispose();
         _proc = null;
+        Scene?.Dispose();
+        Client?.Dispose();
     }
 
     public void Run() {
+        if (Canvas != null) {
+            Client = _client();
+            Client.Host = this;
+            Client.LoadContent().GetAwaiter().GetResult();
+            return;
+        }
         var exe = FindGodot();
         var project = FindApp();
-        _proc = Process.Start(new ProcessStartInfo {
+        var info = new ProcessStartInfo {
             FileName = exe,
-            Arguments = $"--path \"{project}\"",
             UseShellExecute = false,
-        }) ?? throw new InvalidOperationException($"Godot did not start: {exe}");
+        };
+        info.ArgumentList.Add("--path");
+        info.ArgumentList.Add(project);
+        if (_args.Length > 0) {
+            info.ArgumentList.Add("--");
+            foreach (var a in _args) info.ArgumentList.Add(a);
+        }
+        _proc = Process.Start(info) ?? throw new InvalidOperationException($"Godot did not start: {exe}");
         _proc.WaitForExit();
     }
+
+    public void SetScene(SceneBase scene) {
+        Scene?.Dispose();
+        Scene = scene;
+        SceneHook?.Invoke(scene);
+        Scene?.Load();
+    }
+
+    public void Tick() {
+        var now = (uint)Time.GetTicksMsec();
+        GlobalTime.Delta = GlobalTime.Ticks == 0 ? 0.016f : (now - GlobalTime.Ticks) / 1000f;
+        GlobalTime.Ticks = now;
+        TickHook?.Invoke();
+        Scene?.Update();
+        Scene?.Draw();
+        Canvas?.QueueRedraw();
+    }
+
+    public void Paint() => PaintHook?.Invoke();
 
     static string FindGodot() {
         var env = System.Environment.GetEnvironmentVariable("GODOT");

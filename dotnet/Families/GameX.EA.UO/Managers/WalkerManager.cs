@@ -525,7 +525,7 @@ public sealed class WalkerManager {
             Walk(pdir, false);
     }
 
-    bool CanWalk(ref Direction direction, ref int x, ref int y, ref sbyte z) {
+    public bool CanWalk(ref Direction direction, ref int x, ref int y, ref sbyte z) {
         int newX = x;
         int newY = y;
         sbyte newZ = z;

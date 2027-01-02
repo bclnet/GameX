@@ -132,7 +132,8 @@ public static class UOLoginNet {
     static readonly Dictionary<uint, Anim> _anims = new();
     // group below 0 is the stand wait. until is Time.Ticks plus the idle delay.
     static readonly Dictionary<uint, (int group, long until)> _idle = new();
-    static readonly Dictionary<uint, (int until, bool run)> _moves = new();
+    static readonly Dictionary<uint, MobileWalk> _walkQueue = new();
+    static readonly List<uint> _walkSerials = new();
     static int _stepUntil;
     static bool _stepRun;
     static readonly List<UOSpeechState> _speech = new();
@@ -318,6 +319,7 @@ public static class UOLoginNet {
             ResetWalker();
             Array.Clear(_fastKeys, 0, _fastKeys.Length);
             _mobiles.Clear();
+            _walkQueue.Clear();
             _items.Clear();
             _multis.Clear();
             _damageable.Clear();
@@ -688,12 +690,36 @@ public static class UOLoginNet {
                 run = _stepRun;
                 return unchecked(Environment.TickCount - _stepUntil) < 0;
             }
-            if (_moves.TryGetValue(serial, out var step)) {
-                run = step.run;
-                return unchecked(Environment.TickCount - step.until) < 0;
+            if (_walkQueue.TryGetValue(serial, out var walk) && (walk.Steps.Count > 0 || walk.OffsetX != 0 || walk.OffsetY != 0)) {
+                run = walk.Steps.Count > 0 ? walk.Steps[0].Run : false;
+                return true;
             }
             run = false;
             return false;
+        }
+    }
+
+    /// <summary>ClassicUO Mobile.ProcessSteps for every non-player with queued steps. LoginScene calls this.</summary>
+    public static void ProcessMobileSteps() {
+        lock (Gate) {
+            _walkSerials.Clear();
+            foreach (var serial in _walkQueue.Keys) _walkSerials.Add(serial);
+            for (var i = 0; i < _walkSerials.Count; i++)
+                ProcessOneMobile(_walkSerials[i]);
+        }
+    }
+
+    /// <summary>Pixel offset toward the queued dest. Player serial is WalkerManager.</summary>
+    public static bool TryMobileOffset(uint serial, out int ox, out int oy, out bool run) {
+        lock (Gate) {
+            ox = oy = 0;
+            run = false;
+            if (serial == _player) return false;
+            if (!_walkQueue.TryGetValue(serial, out var walk)) return false;
+            ox = walk.OffsetX;
+            oy = walk.OffsetY;
+            if (walk.Steps.Count > 0) run = walk.Steps[0].Run;
+            return walk.Steps.Count > 0 || ox != 0 || oy != 0;
         }
     }
 
@@ -871,6 +897,7 @@ public static class UOLoginNet {
             if (_mobiles.TryGetValue(serial, out var mob)) {
                 _mobiles[serial] = new UOMobileState(serial, mob.Body, x, y, z, mob.Direction, mob.Notoriety, mob.Flags, mob.Hue);
                 if (serial == _player) { _px = x; _py = y; _pz = z; }
+                _walkQueue.Remove(serial);
                 changed = true;
             }
             if (changed) _revision++;
@@ -2474,7 +2501,6 @@ public static class UOLoginNet {
         _stepRun = !turn && (dir & 0x80) != 0;
         _stepUntil = turn ? now : _nextWalk;
         if (turn) Face(facing);
-        else Predict(dir);
         if (_sentCount < _sent.Length) {
             _sent[_sentCount] = seq;
             _sentX[_sentCount] = _px;
@@ -2729,30 +2755,6 @@ public static class UOLoginNet {
         crypt.EncryptGame(pkt);
         stream.Write(pkt, 0, pkt.Length);
         stream.Flush();
-    }
-
-    static void Predict(byte dir) {
-        int dx = 0, dy = 0;
-        switch (dir & 7) {
-            case 0: dy = -1; break;
-            case 1: dx = 1; dy = -1; break;
-            case 2: dx = 1; break;
-            case 3: dx = 1; dy = 1; break;
-            case 4: dy = 1; break;
-            case 5: dx = -1; dy = 1; break;
-            case 6: dx = -1; break;
-            default: dx = -1; dy = -1; break;
-        }
-        lock (Gate) {
-            _px += dx;
-            _py += dy;
-            var step = StepHeight;
-            if (step != null) _pz = step(_px, _py, _pz);
-            _pdir = (byte)(dir & 7);
-            if (_player != 0 && _mobiles.TryGetValue(_player, out var m))
-                _mobiles[_player] = new UOMobileState(_player, m.Body, _px, _py, _pz, _pdir, m.Notoriety, m.Flags, m.Hue);
-            _revision++;
-        }
     }
 
     static bool IngestGame(byte[] src, int n, UOLoginCrypt crypt, ref byte[] acc, ref int accLen, int id) {
@@ -3471,10 +3473,14 @@ public static class UOLoginNet {
                                     if (_mobiles.TryGetValue(ent.Serial, out var mob)) {
                                         // ClassicUO BoatMoving keeps ent.Direction, and the player keeps world.Player.Direction.
                                         // A non-player tile change is ClassicUO UpdateGameObject EnqueueStep. Stored direction has no run bit.
-                                        var moved = mob.X != ent.X || mob.Y != ent.Y;
-                                        _mobiles[ent.Serial] = new UOMobileState(ent.Serial, mob.Body, ent.X, ent.Y, ez, mob.Direction, mob.Notoriety, mob.Flags, mob.Hue);
-                                        if (ent.Serial == _player) { _px = ent.X; _py = ent.Y; _pz = ez; playerBoat = true; }
-                                        else if (moved) _moves[ent.Serial] = (unchecked(Environment.TickCount + 400), false);
+                                        if (ent.Serial == _player) {
+                                            _mobiles[ent.Serial] = new UOMobileState(ent.Serial, mob.Body, ent.X, ent.Y, ez, mob.Direction, mob.Notoriety, mob.Flags, mob.Hue);
+                                            _px = ent.X; _py = ent.Y; _pz = ez; playerBoat = true;
+                                        }
+                                        else if (!EnqueueMobileStep(ent.Serial, ent.X, ent.Y, ez, (byte)(mob.Direction & 7), false)) {
+                                            _mobiles[ent.Serial] = new UOMobileState(ent.Serial, mob.Body, ent.X, ent.Y, ez, mob.Direction, mob.Notoriety, mob.Flags, mob.Hue);
+                                            _walkQueue.Remove(ent.Serial);
+                                        }
                                         changed = true;
                                     }
                                     if (_items.TryGetValue(ent.Serial, out var item)) {
@@ -3821,6 +3827,10 @@ public static class UOLoginNet {
                 _anims.Remove(serial);
                 _anims[newSerial] = anim;
             }
+            if (_walkQueue.TryGetValue(serial, out var walk)) {
+                _walkQueue.Remove(serial);
+                _walkQueue[newSerial] = walk;
+            }
             var corpse = death.Corpse;
             if (corpse > 0 && corpse < 0x80000000) {
                 var known = false;
@@ -3906,6 +3916,167 @@ public static class UOLoginNet {
         public bool Hold;
     }
 
+    struct MobileStep {
+        public int X, Y, Z;
+        public byte Direction;
+        public bool Run;
+    }
+
+    sealed class MobileWalk {
+        public readonly List<MobileStep> Steps = new();
+        public int LastStepTime, OffsetX, OffsetY;
+    }
+
+    /// <summary>ClassicUO Mobile.EnqueueStep. Gate is held. False when the queue already has 5 steps.</summary>
+    static bool EnqueueMobileStep(uint serial, int x, int y, int z, byte direction, bool run) {
+        _walkQueue.TryGetValue(serial, out var walk);
+        int endX, endY, endZ;
+        byte endDir;
+        if (walk == null || walk.Steps.Count == 0) {
+            if (!_mobiles.TryGetValue(serial, out var mob)) return false;
+            endX = mob.X;
+            endY = mob.Y;
+            endZ = mob.Z;
+            endDir = (byte)(mob.Direction & 7);
+        }
+        else {
+            var last = walk.Steps[walk.Steps.Count - 1];
+            endX = last.X;
+            endY = last.Y;
+            endZ = last.Z;
+            endDir = (byte)(last.Direction & 7);
+        }
+        if (endX == x && endY == y && endZ == z && endDir == direction) return true;
+        if (walk != null && walk.Steps.Count >= 5) return false;
+        if (walk == null) {
+            walk = new MobileWalk();
+            _walkQueue[serial] = walk;
+        }
+        if (walk.Steps.Count == 0) walk.LastStepTime = Environment.TickCount;
+        var moveDir = StepDirection(endX, endY, x, y);
+        if (moveDir != 0xED) {
+            if (moveDir != endDir)
+                walk.Steps.Add(new MobileStep { X = endX, Y = endY, Z = endZ, Direction = moveDir, Run = run });
+            walk.Steps.Add(new MobileStep { X = x, Y = y, Z = z, Direction = moveDir, Run = run });
+        }
+        if (moveDir != direction)
+            walk.Steps.Add(new MobileStep { X = x, Y = y, Z = z, Direction = direction, Run = run });
+        return true;
+    }
+
+    /// <summary>ClassicUO DirectionHelper.CalculateDirection. 0xED is NONE.</summary>
+    static byte StepDirection(int curX, int curY, int newX, int newY) {
+        var deltaX = newX - curX;
+        var deltaY = newY - curY;
+        if (deltaX > 0) {
+            if (deltaY > 0) return 3;
+            return deltaY == 0 ? (byte)2 : (byte)1;
+        }
+        if (deltaX == 0) {
+            if (deltaY > 0) return 4;
+            return deltaY == 0 ? (byte)0xED : (byte)0;
+        }
+        if (deltaY > 0) return 5;
+        return deltaY == 0 ? (byte)6 : (byte)7;
+    }
+
+    /// <summary>ClassicUO Mobile.ProcessSteps for one non-player. Gate is held.</summary>
+    static void ProcessOneMobile(uint serial) {
+        while (true) {
+            if (!_walkQueue.TryGetValue(serial, out var walk) || walk.Steps.Count == 0) {
+                _walkQueue.Remove(serial);
+                return;
+            }
+            if (!_mobiles.TryGetValue(serial, out var mob)) {
+                _walkQueue.Remove(serial);
+                return;
+            }
+            var step = walk.Steps[0];
+            var delay = unchecked(Environment.TickCount - walk.LastStepTime);
+            if (delay < 0) delay = 0;
+            var duration = step.Run ? 200 : 400;
+            var removeStep = delay >= duration;
+            var directionChange = false;
+            if (mob.X != step.X || mob.Y != step.Y) {
+                float frames = duration / 80f;
+                if (frames < 1f) frames = 1f;
+                float px = delay / 80f;
+                float py = px;
+                GetPixelOffset((byte)(step.Direction & 7), ref px, ref py, frames);
+                walk.OffsetX = (int)px;
+                walk.OffsetY = (int)py;
+                var face = (byte)(step.Direction & 7);
+                if ((mob.Direction & 7) != face)
+                    _mobiles[serial] = new UOMobileState(serial, mob.Body, mob.X, mob.Y, mob.Z, face, mob.Notoriety, mob.Flags, mob.Hue);
+            }
+            else {
+                directionChange = true;
+                removeStep = true;
+            }
+            if (!removeStep) return;
+            _mobiles[serial] = new UOMobileState(serial, mob.Body, step.X, step.Y, step.Z, (byte)(step.Direction & 7), mob.Notoriety, mob.Flags, mob.Hue);
+            walk.Steps.RemoveAt(0);
+            walk.LastStepTime = Environment.TickCount;
+            walk.OffsetX = walk.OffsetY = 0;
+            _revision++;
+            if (walk.Steps.Count == 0) {
+                _walkQueue.Remove(serial);
+                return;
+            }
+            if (!directionChange) return;
+        }
+    }
+
+    /// <summary>ClassicUO MovementSpeed.GetPixelOffset. dir 0 is x*nesw, y*-nesw.</summary>
+    static void GetPixelOffset(byte dir, ref float x, ref float y, float framesPerTile) {
+        var stepNeswD = 44.0f / framesPerTile;
+        var stepNesw = 22.0f / framesPerTile;
+        var checkX = 22;
+        var checkY = 22;
+        switch (dir & 7) {
+            case 0:
+                x *= stepNesw;
+                y *= -stepNesw;
+                break;
+            case 1:
+                x *= stepNeswD;
+                checkX = 44;
+                y = 0.0f;
+                break;
+            case 2:
+                x *= stepNesw;
+                y *= stepNesw;
+                break;
+            case 3:
+                x = 0.0f;
+                y *= stepNeswD;
+                checkY = 44;
+                break;
+            case 4:
+                x *= -stepNesw;
+                y *= stepNesw;
+                break;
+            case 5:
+                x *= -stepNeswD;
+                checkX = 44;
+                y = 0.0f;
+                break;
+            case 6:
+                x *= -stepNesw;
+                y *= -stepNesw;
+                break;
+            default:
+                x = 0.0f;
+                y *= -stepNeswD;
+                checkY = 44;
+                break;
+        }
+        var valueX = (int)x;
+        if (Math.Abs(valueX) > checkX) x = valueX < 0 ? -checkX : checkX;
+        var valueY = (int)y;
+        if (Math.Abs(valueY) > checkY) y = valueY < 0 ? -checkY : checkY;
+    }
+
     /// <summary>ClassicUO UpdatePlayer: DenyWalk(0xFF,-1,-1,-1) then SetInWorldTile. Player.X is still the old tile until ProcessSteps, so a pre-walk packet is a no-op.</summary>
     static void ApplyUpdatePlayer(uint serial, ushort body, int x, int y, int z, byte dir, int hue, int flags) {
         ResetWalker();
@@ -3984,19 +4155,29 @@ public static class UOLoginNet {
             SetPlayer(serial, body, px, py, pz, pdir, false, notoriety, flags, hue);
         }
         else lock (Gate) {
-            var added = !_mobiles.ContainsKey(serial);
-            var moved = _mobiles.TryGetValue(serial, out var old) && (old.X != x || old.Y != y);
+            var added = !_mobiles.TryGetValue(serial, out var old);
             var noto = (byte)(notoriety < 0 ? (added ? 0 : old.Notoriety) : notoriety);
             var fl = (byte)(flags < 0 ? (added ? 0 : old.Flags) : flags);
             ushort hu = 0;
             if (hue >= 0) hu = (ushort)UOMobileState.FixHue((ushort)hue);
             else if (!added) hu = old.Hue;
-            _mobiles[serial] = new UOMobileState(serial, body, x, y, z, (byte)(dir & 7), noto, fl, hu);
-            if (moved) _moves[serial] = (unchecked(Environment.TickCount + ((dir & 0x80) != 0 ? 200 : 400)), (dir & 0x80) != 0);
-            if (added && serial > 0 && serial < 0x80000000) {
-                MarkHitsPending(serial);
-                _out.Enqueue(UOGamePackets.StatusRequest(serial));
-                _nameClicks.Enqueue((serial, false));
+            var facing = (byte)(dir & 7);
+            var run = (dir & 0x80) != 0;
+            if (added) {
+                _walkQueue.Remove(serial);
+                _mobiles[serial] = new UOMobileState(serial, body, x, y, z, facing, noto, fl, hu);
+                if (serial > 0 && serial < 0x80000000) {
+                    MarkHitsPending(serial);
+                    _out.Enqueue(UOGamePackets.StatusRequest(serial));
+                    _nameClicks.Enqueue((serial, false));
+                }
+            }
+            else {
+                _mobiles[serial] = new UOMobileState(serial, body, old.X, old.Y, old.Z, old.Direction, noto, fl, hu);
+                if (!EnqueueMobileStep(serial, x, y, z, facing, run)) {
+                    _mobiles[serial] = new UOMobileState(serial, body, x, y, z, facing, noto, fl, hu);
+                    _walkQueue.Remove(serial);
+                }
             }
             _revision++;
         }
@@ -4015,7 +4196,7 @@ public static class UOLoginNet {
             if (_names.Remove(serial)) changed = true;
             if (_titles.Remove(serial)) changed = true;
             if (_anims.Remove(serial)) changed = true;
-            if (_moves.Remove(serial)) changed = true;
+            if (_walkQueue.Remove(serial)) changed = true;
             if (_status.Remove(serial)) changed = true;
             if (_health.Remove(serial)) changed = true;
             if (_props.Remove(serial)) changed = true;

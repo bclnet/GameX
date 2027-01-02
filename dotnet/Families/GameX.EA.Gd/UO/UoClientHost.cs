@@ -3,7 +3,6 @@ using Godot;
 using OpenX.Client;
 using System;
 using System.Threading.Tasks;
-using static GameX.FamilyManager;
 using GdControl = Godot.Control;
 
 namespace GameX.EA.Gd.UO;
@@ -15,15 +14,22 @@ public sealed class UoClientHost : IClientHost, ISceneHost {
     public GdControl Canvas { get; }
     public ClientBase Client { get; private set; }
     public SceneBase Scene { get; private set; }
+    readonly Func<ClientBase> _client;
 
-    public UoClientHost(GdControl canvas) => Canvas = canvas;
+    public UoClientHost(GdControl canvas, Func<ClientBase> client = null) {
+        Canvas = canvas;
+        _client = client;
+    }
 
     public void Dispose() {
         Scene?.Dispose();
         Client?.Dispose();
     }
 
-    public void Run() { }
+    public void Run() {
+        if (_client == null) return;
+        Start(_client).GetAwaiter().GetResult();
+    }
 
     public void SetScene(SceneBase scene) {
         Scene?.Dispose();
@@ -32,9 +38,8 @@ public sealed class UoClientHost : IClientHost, ISceneHost {
         Scene?.Load();
     }
 
-    public async Task Start() {
-        var archive = GetFamily("EA").GetArchive(FamilyGame.ToUri("UO", null));
-        Client = archive.Game.GetClient(new ClientState(archive, Array.Empty<string>(), null));
+    public async Task Start(Func<ClientBase> create) {
+        Client = create();
         Client.Host = this;
         await Client.LoadContent();
     }

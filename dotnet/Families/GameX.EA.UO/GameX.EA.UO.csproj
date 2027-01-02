@@ -19,5 +19,9 @@
     <ProjectReference Include="..\GameX.EA\GameX.EA.csproj" />
     <ProjectReference Include="..\GameX.EA.Netcode\GameX.EA.Netcode.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="_/**" />
+    <None Include="_/**" />
+  </ItemGroup>
 
 </Project>

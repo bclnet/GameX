@@ -182,7 +182,7 @@ public static class EngineX {
     //    };
     //}
 
-    public static string DecodePath(string path, string rootPath = null) => Util.DecodePath(ApplicationPath, path, rootPath);
+    public static string DecodePath(string path, string rootPath = null) => Util.DecodePath(ApplicationPath ?? "NULL", path, rootPath);
 }
 
 #endregion

@@ -21,9 +21,7 @@ public partial class AppLog : Logger {
         Log.Func = m => {
             if (string.IsNullOrEmpty(m)) return;
             GD.Print(m);
-#if LOGCAT
             Console.WriteLine(m);
-#endif
         };
     }
 

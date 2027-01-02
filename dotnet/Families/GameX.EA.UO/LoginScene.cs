@@ -345,8 +345,15 @@ public sealed class LoginScene : SceneBase {
         }
         DriveMouse();
         DriveKeys();
-        if (CurrentLoginStep == LoginSteps.InWorld)
+        if (CurrentLoginStep == LoginSteps.InWorld) {
             _walker.ProcessSteps();
+            UOLoginNet.ProcessMobileSteps();
+            _path.ProcessAutoWalk();
+            if (_hasGoal && !_path.Active) {
+                _hasGoal = false;
+                _followGoal = false;
+            }
+        }
         if (CurrentLoginStep == LoginSteps.InWorld) {
             _world.Macros.Update();
             // ClassicUO TargetCursor: one new 0x6C, after PartyHealTimer, sends the stored party target.
@@ -639,8 +646,7 @@ public sealed class LoginScene : SceneBase {
             _path.Stop();
             return;
         }
-        if (_path.Issue(out var step)) IssueWalk(step);
-        else if (!_path.Active) {
+        if (!_path.Active) {
             _hasGoal = false;
             _followGoal = false;
         }

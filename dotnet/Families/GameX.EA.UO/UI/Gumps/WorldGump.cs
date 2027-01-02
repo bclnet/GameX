@@ -63,7 +63,6 @@ public class WorldGump : Gump {
     readonly Dictionary<long, byte[]> _shadePx = [];
     readonly Dictionary<long, int> _shadeId = [];
     readonly Dictionary<int, byte[]> _dots = [];
-    readonly Dictionary<uint, Slide> _slide = [];
     readonly Drop[] _drops = new Drop[MaxWeather];
     readonly Random _rng = new();
     int _rev = -1;
@@ -114,12 +113,6 @@ public class WorldGump : Gump {
     struct Drop {
         public float SpeedX, SpeedY, X, Y, ScaleRatio, SpeedAngle, SpeedMagnitude;
         public uint ID;
-    }
-
-    struct Slide {
-        public int Start, X, Y;
-        public byte Dir;
-        public bool Run;
     }
 
     public WorldGump(World world, LoginScene scene) : base(world, 0, 0) {
@@ -2277,7 +2270,7 @@ public class WorldGump : Gump {
 
     /// <summary>
     /// ClassicUO keeps the old tile and grows Offset toward the new one (Mobile.ProcessSteps).
-    /// The player uses WalkerManager.Offset. Other mobiles still store the destination and interpolate back.
+    /// The player uses WalkerManager.Offset. Other mobiles use UOLoginNet.TryMobileOffset.
     /// </summary>
     bool StepSlide(uint serial, int direction, int tileX, int tileY, out bool run, out int ox, out int oy) {
         ox = oy = 0;
@@ -2287,46 +2280,9 @@ public class WorldGump : Gump {
             oy = walk.OffsetY;
             return walk.Steps.Count > 0 || ox != 0 || oy != 0;
         }
-        if (!UOLoginNet.MobileMoving(serial, out run)) {
-            _slide.Remove(serial);
-            return false;
-        }
-        if (!_slide.TryGetValue(serial, out var step) || step.X != tileX || step.Y != tileY) {
-            step.Start = Environment.TickCount;
-            step.Dir = (byte)(direction & 7);
-            step.Run = run;
-            step.X = tileX;
-            step.Y = tileY;
-            _slide[serial] = step;
-        }
-        var duration = step.Run ? 200 : 400;
-        var elapsed = unchecked(Environment.TickCount - step.Start);
-        if (elapsed < 0) elapsed = 0;
-        if (elapsed >= duration) return true;
-        BackStep(step.Dir, out var sx, out var sy);
-        var left = duration - elapsed;
-        ox = sx * left / duration;
-        oy = sy * left / duration;
-        return true;
-    }
-
-    /// <summary>Screen delta of the tile opposite dir. Same 22-pixel axes as the land stamps.</summary>
-    static void BackStep(int dir, out int sx, out int sy) {
-        int fx = 0, fy = 0;
-        switch (dir & 7) {
-            case 0: fy = -1; break;
-            case 1: fx = 1; fy = -1; break;
-            case 2: fx = 1; break;
-            case 3: fx = 1; fy = 1; break;
-            case 4: fy = 1; break;
-            case 5: fx = -1; fy = 1; break;
-            case 6: fx = -1; break;
-            default: fx = -1; fy = -1; break;
-        }
-        var dx = -fx;
-        var dy = -fy;
-        sx = (dx - dy) * 22;
-        sy = (dx + dy) * 22;
+        if (UOLoginNet.TryMobileOffset(serial, out ox, out oy, out run))
+            return true;
+        return false;
     }
 
     void SlideLabels() {

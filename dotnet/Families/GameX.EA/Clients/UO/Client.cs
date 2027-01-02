@@ -75,18 +75,11 @@ public class Assets(UOGame game) {
                     pack = Assets.OpenPack(game, i == 0 ? "anim.idx" : $"anim{i + 1}.idx");
                 Anims[i] = pack;
             }
-            // A missing file comes back as the path string. GetAsset then throws InvalidCastException.
-            if (uop & version > ClientVersion.CV_60144)
-                await Assets.TryAsset<Binary_Animdata>(game, "AnimationSequence.uop");
             if (version >= ClientVersion.CV_500A)
                 await Assets.TryAsset<Binary_MobType>(game, "mobtypes.txt");
-            await Assets.TryAsset<Binary_Animdef>(game, "Anim1.def");
-            await Assets.TryAsset<Binary_Animdef>(game, "Anim2.def");
             if (version >= ClientVersion.CV_300) {
-                await Assets.TryAsset<Binary_Animdata>(game, "Equipconv.def");
-                await Assets.TryAsset<Binary_Animdata>(game, "Bodyconv.def");
-                await Assets.TryAsset<Binary_Animdata>(game, "Body.def");
-                await Assets.TryAsset<Binary_Animdata>(game, "Corpse.def");
+                await Assets.TryAsset<Binary_BodyConverter>(game, "Bodyconv.def");
+                await Assets.TryAsset<Binary_BodyTable>(game, "Body.def");
             }
             return this;
         }
@@ -109,6 +102,7 @@ public class Assets(UOGame game) {
     /// GetSource already returns that opened archive when the name has no ':' entry.
     /// </summary>
     static Archive OpenPack(Archive game, string name) {
+        if (game?.Game?.Found?.Root is string root && !File.Exists(Path.Combine(root, name))) return null;
         var (arc, file) = game.GetSource(name, throwOnError: false);
         if (file?.Arc != null) return file.Arc.Open();
         if (file == null && arc != null && !ReferenceEquals(arc, game)) return arc;

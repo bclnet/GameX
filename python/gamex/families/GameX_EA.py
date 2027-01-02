@@ -446,6 +446,90 @@ class PopCapArchive(BinaryArchive, ITransformAsset):
 
     #endregion
 
+# CodemastersArchive
+class CodemastersArchive(BinaryArchive, ITransformAsset):
+    def __init__(self, parent: Archive, state: BinaryState):
+        super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
+        self.assetFactoryFunc = self.assetFactory
+
+    #region Factories
+
+    @staticmethod
+    def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
+        match extension:
+            case '': return None
+            case _: raise ValueError(extension)
+
+    @staticmethod
+    def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
+        match _pathExtension(source.path).lower():
+            case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
+# MaxisArchive
+class MaxisArchive(BinaryArchive, ITransformAsset):
+    def __init__(self, parent: Archive, state: BinaryState):
+        super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
+        self.assetFactoryFunc = self.assetFactory
+
+    #region Factories
+
+    @staticmethod
+    def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
+        match extension:
+            case '': return None
+            case _: raise ValueError(extension)
+
+    @staticmethod
+    def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
+        match _pathExtension(source.path).lower():
+            case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
+# RespawnArchive
+class RespawnArchive(BinaryArchive, ITransformAsset):
+    def __init__(self, parent: Archive, state: BinaryState):
+        super().__init__(parent, state, self.getArcBinary(state.game, _pathExtension(state.path).lower()))
+        self.assetFactoryFunc = self.assetFactory
+
+    #region Factories
+
+    @staticmethod
+    def getArcBinary(game: FamilyGame, extension: str) -> ArcBinary:
+        match extension:
+            case '': return None
+            case _: raise ValueError(extension)
+
+    @staticmethod
+    def assetFactory(source: FileSource, game: FamilyGame) -> tuple[object, callable]:
+        match _pathExtension(source.path).lower():
+            case _: return UncoreArchive.assetFactory(source, game, None)
+
+    #endregion
+
+    #region Transforms
+
+    def canTransformAsset(self, source: object, transformTo: Archive) -> bool: return False
+    def transformAsset(self, source: object, transformTo: Archive): raise NotImplementedError()
+
+    #endregion
+
 # CriterionArchive
 class CriterionArchive(BinaryArchive, ITransformAsset):
     def __init__(self, parent: Archive, state: BinaryState):

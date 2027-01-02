@@ -1952,6 +1952,8 @@ public unsafe class Binary_UO : ArcBinary<Binary_UO> {
         => source.Path.ToLowerInvariant() switch {
             "animdata.mul" => (0, Binary_Animdata.Factory),
             "fonts.mul" => (0, Binary_AsciiFont.Factory),
+            "anim1.def" => (0, Binary_Animdef.Factory),
+            "anim2.def" => (0, Binary_Animdef.Factory),
             "bodyconv.def" => (0, Binary_BodyConverter.Factory),
             "body.def" => (0, Binary_BodyTable.Factory),
             "calibration.cfg" => (0, Binary_CalibrationInfo.Factory),
@@ -2274,12 +2276,13 @@ public unsafe class Binary_UO : ArcBinary<Binary_UO> {
         30 - tiledata.mul
         31 - animdata.mul
         */
-        (string mulPath, int length, int fileId, Func<int, string> pathFunc) pair = source.BinPath switch {
+        (string mulPath, int length, int fileId, Func<int, string> pathFunc) pair = Path.GetFileName(source.BinPath) switch {
             "anim.idx" => ("anim.mul", 0x40000, 6, i => $"file{i:x5}.anim"),
             "anim2.idx" => ("anim2.mul", 0x10000, -1, i => $"file{i:x5}.anim"),
             "anim3.idx" => ("anim3.mul", 0x20000, -1, i => $"file{i:x5}.anim"),
             "anim4.idx" => ("anim4.mul", 0x20000, -1, i => $"file{i:x5}.anim"),
             "anim5.idx" => ("anim5.mul", 0x20000, -1, i => $"file{i:x5}.anim"),
+            var x when x.StartsWith("anim", StringComparison.OrdinalIgnoreCase) && x.EndsWith(".idx", StringComparison.OrdinalIgnoreCase) => (Path.ChangeExtension(x, ".mul"), 0x20000, -1, i => $"file{i:x5}.anim"),
             "artidx.mul" => ("art.mul", 0x14000, 4, i => i < 0x4000 ? $"land/file{i:x5}.land" : $"static/file{i:x5}.art"),
             "gumpidx.mul" => ("Gumpart.mul", 0xFFFF, 12, i => $"file{i:x5}.tex"),
             "multi.idx" => ("multi.mul", 0x2200, 14, i => $"file{i:x5}.multi"),
@@ -2287,7 +2290,7 @@ public unsafe class Binary_UO : ArcBinary<Binary_UO> {
             "skills.idx" => ("Skills.mul", 55, 16, i => $"file{i:x5}.skill"),
             "soundidx.mul" => ("sound.mul", 0x1000, 8, i => $"file{i:x5}.wav"),
             "texidx.mul" => ("texmaps.mul", 0x4000, 10, i => $"file{i:x5}.dat"),
-            _ => throw new ArgumentOutOfRangeException() // (null, 0, -1, i => $"file{i:x5}.dat"),
+            _ => throw new ArgumentOutOfRangeException(nameof(source.BinPath), source.BinPath), // (null, 0, -1, i => $"file{i:x5}.dat"),
         };
         var mulPath = source.BinPath = pair.mulPath;
         var length = pair.length;

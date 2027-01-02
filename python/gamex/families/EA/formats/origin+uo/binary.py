@@ -1410,12 +1410,13 @@ class Binary_UO(ArcBinaryT):
 
     def readIdx(self, source: BinaryArchive, r: BinaryReader):
         def parse():
-            match source.binPath:
+            match Path(source.binPath).name:
                 case 'anim.idx': return ('anim.mul', 0x40000, 6, lambda i: f'file{i:05x}.anim')
                 case 'anim2.idx': return ('anim2.mul', 0x10000, -1, lambda i: f'file{i:05x}.anim')
                 case 'anim3.idx': return ('anim3.mul', 0x20000, -1, lambda i: f'file{i:05x}.anim')
                 case 'anim4.idx': return ('anim4.mul', 0x20000, -1, lambda i: f'file{i:05x}.anim')
                 case 'anim5.idx': return ('anim5.mul', 0x20000, -1, lambda i: f'file{i:05x}.anim')
+                case x if x.lower().startswith('anim') and x.lower().endswith('.idx'): return (x[:-4] + '.mul', 0x20000, -1, lambda i: f'file{i:05x}.anim')
                 case 'artidx.mul': return ('art.mul', 0x14000, 4, lambda i: f'land/file{i:05x}.land' if i < 0x4000 else f'static/file{i:05x}.art')
                 case 'gumpidx.mul': return ('Gumpart.mul', 0xFFFF, 12, lambda i: f'file{i:05x}.tex')
                 case 'multi.idx': return ('multi.mul', 0x2200, 14, lambda i: f'file{i:05x}.multi')

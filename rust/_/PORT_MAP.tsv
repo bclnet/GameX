@@ -168,9 +168,12 @@ todo	24	0478b9e5f4f45d12	Families/GameX.Cyanide/Cyanide.cs	families/cyanide/src/
 partial	47	404cec489fc9c131	Families/GameX.DICE/DICE.cs	families/dice/src/dice.rs	gamex-dice
 done	43	be05af074e655a07	Families/GameX.DICE/Formats/Binary.cs	families/dice/src/formats/binary.rs	gamex-dice
 todo	23	57503dcba65a42bd	Families/GameX.EA/EA.cs	families/ea/src/ea.rs	gamex-ea
+partial	45	8de79d187336093a	Families/GameX.EA/Codemasters.cs	families/ea/src/codemasters.rs	gamex-ea
 partial	45	ea98ae8710e11add	Families/GameX.EA/FullCircle.cs	families/ea/src/fullcircle.rs	gamex-ea
+partial	45	0169f5b8be5bfc1e	Families/GameX.EA/Maxis.cs	families/ea/src/maxis.rs	gamex-ea
 partial	45	d837005857c123a2	Families/GameX.EA/Motive.cs	families/ea/src/motive.rs	gamex-ea
 partial	45	09521e85d9b1865a	Families/GameX.EA/PopCap.cs	families/ea/src/popcap.rs	gamex-ea
+partial	45	6e649f906ea91486	Families/GameX.EA/Respawn.cs	families/ea/src/respawn.rs	gamex-ea
 partial	43	5c8e5677891a56b9	Families/GameX.Embracer/Aspyr.cs	families/embracer/src/aspyr.rs	gamex-embracer
 partial	43	2f5987418d64c118	Families/GameX.Embracer/EidosMontreal.cs	families/embracer/src/eidosmontreal.rs	gamex-embracer
 partial	43	e17a57e20eae3afd	Families/GameX.Embracer/PiranhaBytes.cs	families/embracer/src/piranhabytes.rs	gamex-embracer

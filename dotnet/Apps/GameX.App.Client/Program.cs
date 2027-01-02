@@ -19,8 +19,10 @@ partial class Program {
     public static int Main(string[] args2) {
         // debug: _Config family defines are off. Same shape as GameX.Cli's args override.
         //if (args2.Length == 0) // && string.IsNullOrEmpty(Option.Family))
-        //if (args2.Length == 0) args2 = ["-e", "GD", "-f", "EA", "-g", "UO"];
-        if (args2.Length == 0) args2 = ["-e", "MG", "-f", "EA", "-g", "UO"];
+
+        if (args2.Length == 0) args2 = ["-e", "GD", "-f", "EA", "-g", "UO"];
+        //if (args2.Length == 0) args2 = ["-e", "MG", "-f", "EA", "-g", "UO"];
+
         var platform = Option.Engine;
         var family = Option.Family;
         var game = Option.Game;

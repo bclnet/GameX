@@ -154,8 +154,8 @@ public static class MapPatches {
         if (cx >= BlockWidth[map] || cy >= BlockHeight[map]) return false;
         var block = cx * BlockHeight[map] + cy;
         lock (_gate) {
-            if (!_statics[map].TryGetValue(block, out var recs)) return false;
-            if (dest != null && recs != null) {
+            if (!_statics[map].TryGetValue(block, out var recs) || recs == null || recs.Length == 0) return false;
+            if (dest != null) {
                 var lx = wx & 7;
                 var ly = wy & 7;
                 for (var i = 0; i + StaticSize <= recs.Length; i += StaticSize) {

@@ -292,12 +292,21 @@ public class Assets(UOGame game) {
     static async Task<Stream> TryData(Archive game, string name) {
         try {
             var s = await game.GetData(name, default, false);
-            if (s == null) return null;
-            if (s.CanSeek) return s;
-            var ms = new MemoryStream();
-            await s.CopyToAsync(ms);
-            ms.Position = 0;
-            return ms;
+            if (s != null) {
+                if (s.CanSeek) return s;
+                var ms = new MemoryStream();
+                await s.CopyToAsync(ms);
+                ms.Position = 0;
+                return ms;
+            }
+        }
+        catch (Exception) { }
+        var root = (game.Game as UOGame)?.Found?.Root;
+        if (string.IsNullOrEmpty(root)) return null;
+        var path = Path.Combine(root, name);
+        try {
+            if (!File.Exists(path)) return null;
+            return new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
         }
         catch (Exception) { return null; }
     }

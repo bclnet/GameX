@@ -454,7 +454,9 @@
       "searchByx": "AllDir",
       "arcExt": [
         ".idx",
-        "idx.mul",
+        "artidx.mul",
+        "gumpidx.mul",
+        "soundidx.mul",
         ".uop"
       ],
       "dlcs": {

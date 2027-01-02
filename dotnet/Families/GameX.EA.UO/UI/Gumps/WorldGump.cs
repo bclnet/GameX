@@ -857,11 +857,12 @@ public class WorldGump : Gump {
             for (var dx = -radius; dx <= radius; dx++) {
                 var wx = px + dx;
                 var wy = py + dy;
-                if (!TryLandRoof(assets, wx, wy, out var land, out var tz, out var averageZ, out var stretched)) continue;
+                var hasLand = TryLandRoof(assets, wx, wy, out var land, out var tz, out var averageZ, out var stretched);
                 var sx = cx + (dx - dy) * 22;
                 // ClassicUO RealScreenPosition uses Land.Z, not AverageZ. Stretched LandView then adds Z<<2 for the mesh.
-                var sy = cy + (dx + dy) * 22 - (tz - pz) * 4;
+                var sy = cy + (dx + dy) * 22 - ((hasLand ? tz : pz) - pz) * 4;
                 var iso = (dx + dy + 32) * 1000;
+                if (!hasLand) tz = (sbyte)pz;
                 // ClassicUO Chunk.AddGameObject: land PriorityZ is Z-2, or AverageZ-2 when stretched. That keeps land under floors and the body.
                 var landPrio = LandPriorityZ(tz, averageZ, stretched);
                 // ClassicUO Land.AllowedToDraw is Graphic > 2 after the season graphic. Statics on that tile still draw.
@@ -887,11 +888,16 @@ public class WorldGump : Gump {
                 }
                 _statics.Clear();
                 _staticHues.Clear();
-                if (!MapPatches.CopyPathStatics(wx, wy, _statics)) {
-                    assets.CopyStatics(wx, wy, _statics);
-                    MapPatches.CopyStaticHues(wx, wy, _staticHues);
+                // CopyStatics skips foliage 0x0C45..0x0DAF (pathfinding). Chunk.Load keeps those for draw.
+                if (!MapPatches.CopyStatics(wx, wy, _statics) || _statics.Count == 0) {
+                    _statics.Clear();
+                    _staticHues.Clear();
+                    if (!MapPatches.CopyPathStatics(wx, wy, _statics))
+                        assets.CopyStatics(wx, wy, _statics);
+                    if (!MapPatches.CopyPathStaticHues(wx, wy, _staticHues))
+                        MapPatches.CopyStaticHues(wx, wy, _staticHues);
                 }
-                else MapPatches.CopyPathStaticHues(wx, wy, _staticHues);
+                else MapPatches.CopyStaticHues(wx, wy, _staticHues);
                 var mapStatics = _statics.Count;
                 HouseManager.CopyDrawnPieces(wx, wy, _statics);
                 _pieceHues.Clear();
@@ -923,7 +929,10 @@ public class WorldGump : Gump {
                     if (TryTile(staticShown, out var staticTile) && staticTile.IsAnimation)
                         staticShown = (ushort)(staticShown + World.AnimatedStatics.AnimOffset(staticShown));
                     var id = staticShown + 0x4000;
-                    if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah)) continue;
+                    if (id > 0xFFFF || !assets.TryArtPixels(id, out var ap, out var aw, out var ah) || ap == null || aw <= 0 || ah <= 0) {
+                        if (staticShown == stampGraphic || stampGraphic + 0x4000 > 0xFFFF || !assets.TryArtPixels(stampGraphic + 0x4000, out ap, out aw, out ah) || ap == null || aw <= 0 || ah <= 0) continue;
+                        id = stampGraphic + 0x4000;
+                    }
                     // ClassicUO AddTileToRenderList uses PriorityZ, then CalculateObjectHeight, then skips when that is above maxZ.
                     var staticPrio = StaticPriorityZ(stampGraphic, z);
                     if (staticPrio > _maxZ) continue;
@@ -1097,19 +1106,22 @@ public class WorldGump : Gump {
             _stamps.Add(new Stamp { Key = itemKey, X = itemX, Y = itemY, W = aw, H = ah, Px = itemPx, Ord = itemOrd, Seq = 1, Kind = 2, Serial = it.Serial, Graphic = itemStampGraphic, Wx = it.X, Wy = it.Y, Wz = it.Z });
         }
         _stamps.Sort((a, b) => {
-            var c = a.Ord - b.Ord;
+            var c = (a.Wx + a.Wy) - (b.Wx + b.Wy);
+            if (c != 0) return c;
+            c = a.Ord - b.Ord;
             if (c != 0) return c;
             c = a.Kind - b.Kind;
             return c != 0 ? c : a.Seq - b.Seq;
         });
         var scale = LightScale();
+        // Land diamonds of nearer tiles would cover the body. Mobiles blit after land and statics.
         foreach (var s in _stamps) {
-            var lit = Shaded(s.Key, s.Px, scale);
-            // DrawRaw dest can differ from the source. A water overlay keeps the source size for the pick rectangle.
-            var destW = s.DestW > 0 ? s.DestW : s.W;
-            var destH = s.DestH > 0 ? s.DestH : s.H;
-            sink.DrawRaw(ShadeKey(s.Key, scale), s.X, s.Y, destW, destH, lit, s.W, s.H);
-            if (s.DestW <= 0) _picked.Add(s);
+            if (s.Kind >= 3) continue;
+            PaintStamp(sink, s, scale);
+        }
+        foreach (var s in _stamps) {
+            if (s.Kind < 3) continue;
+            PaintStamp(sink, s, scale);
         }
         MovingEffect.Draw(ox, oy, this);
         // ClassicUO GameScene draws weather in the world pass, before DrawUI health lines and world text.
@@ -2506,6 +2518,8 @@ public class WorldGump : Gump {
     /// Personal at or above overall skips the darkness pass. Otherwise the multiply is max(personal, 32 - overall) / 32.
     /// </summary>
     static int LightScale() {
+        // ClassicUO UseLights is the profile flag and locked AOS (0xB9 bit 0x10).
+        if (!UOSettings.GetBool("UseLights", true) || (UOLoginNet.Features & CharCreationGump.LockedAOS) == 0) return 32;
         // ClassicUO Light.Overall is an int. The packet byte widens before the custom level replaces it.
         int overall = UOLoginNet.OverallLight;
         // ClassicUO EnterWorld: UseCustomLightLevel replaces Overall with LightLevel, or Math.Min(packet overall, LightLevel) when LightLevelType is 1.
@@ -2513,12 +2527,26 @@ public class WorldGump : Gump {
             overall = UOSettings.GetInt("LightLevelType", 0) == 1
                 ? Math.Min(overall, UOSettings.GetInt("LightLevel", 0))
                 : UOSettings.GetInt("LightLevel", 0);
+        // ClassicUO UseDarkNights caps overall at 0x13.
+        if (UOSettings.GetBool("UseDarkNights", false) && overall > 0x13) overall = 0x13;
         // ClassicUO Apply: UseCustomLightLevel sets Light.Personal to 0; otherwise Personal is RealPersonal.
         // GameX has no RealPersonal. UOLoginNet.PersonalLight always stores the packet byte.
         var personal = UOSettings.GetBool("UseCustomLightLevel", false) ? 0 : UOLoginNet.PersonalLight;
         if (personal >= overall) return 32;
         var reverted = 32 - overall;
-        return personal > reverted ? personal : reverted;
+        var scale = personal > reverted ? personal : reverted;
+        // ClassicUO LightRenderer adds a light at the player. GameX only has this global multiply, so night (overall 30, personal 0) would be scale 2.
+        if (scale < 12) scale = 12;
+        return scale;
+    }
+
+    void PaintStamp(IGumpArt sink, Stamp s, int scale) {
+        var lit = Shaded(s.Key, s.Px, scale);
+        // DrawRaw dest can differ from the source. A water overlay keeps the source size for the pick rectangle.
+        var destW = s.DestW > 0 ? s.DestW : s.W;
+        var destH = s.DestH > 0 ? s.DestH : s.H;
+        sink.DrawRaw(ShadeKey(s.Key, scale), s.X, s.Y, destW, destH, lit, s.W, s.H);
+        if (s.DestW <= 0) _picked.Add(s);
     }
 
     static long ShadeId(int key, int scale) => ((long)(uint)key << 6) | (uint)scale;

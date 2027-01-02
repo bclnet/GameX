@@ -1179,11 +1179,17 @@ public class FamilyGame {
             var path = Store.GetPathByKey(k, family, elem);
             if (string.IsNullOrEmpty(path)) continue;
             Log.Trace($"Store: {path}");
+            Log.Trace("A1");
             try {
+                Log.Trace("A2");
                 path = Path.GetFullPath(EngineX.DecodePath(path));
+                Log.Trace("A3");
             }
-            catch (Exception e) { Log.Exception(e); }
+            catch (Exception e) { Log.Trace("A4"); Log.Exception(e); }
+            finally { Log.Trace("A5"); }
+            Log.Trace("A6");
             Log.Trace($"path: {path}");
+
             if (!Directory.Exists(path) && !File.Exists(path)) continue;
             Log.Trace($"EXISTS");
             var subPath = _valueF(Files.Elem, k, s => _list(s, "path"));

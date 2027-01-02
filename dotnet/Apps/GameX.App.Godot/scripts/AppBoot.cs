@@ -107,16 +107,16 @@ public partial class AppBoot : Control {
         else DrawRect(GetRect(), new Color(0.12f, 0.14f, 0.18f));
         if (!AppLog.Open) return;
         var font = ThemeDB.FallbackFont;
-        var size = 11;
-        var step = size + 2;
+        var size = 12;
+        var step = size + 4;
         var max = Math.Max(1, (int)((Size.Y - 16) / step));
         var lines = AppLog.Overlay(max);
-        var height = 12 + lines.Length * step + 4;
-        DrawRect(new Rect2(0, 0, Size.X, height), new Color(0.08f, 0.09f, 0.12f, 0.85f));
-        var y = 12f;
+        var height = 14 + lines.Length * step + 6;
+        DrawRect(new Rect2(0, 0, Size.X, height), new Color(0.04f, 0.05f, 0.07f, 0.92f));
+        var y = 16f;
         var width = Size.X - 24;
         foreach (var line in lines) {
-            DrawString(font, new Vector2(12, y), line, HorizontalAlignment.Left, width, size);
+            DrawString(font, new Vector2(12, y), line, HorizontalAlignment.Left, width, size, Colors.White);
             y += step;
         }
     }

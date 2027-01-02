@@ -36,12 +36,18 @@ public class GodotClientHost : IClientHost, ISceneHost {
         Canvas = (Control)canvas;
     }
 
+    bool _disposed;
+
     public void Dispose() {
+        if (_disposed) return;
+        _disposed = true;
         try { _proc?.Kill(entireProcessTree: true); } catch { }
         _proc?.Dispose();
         _proc = null;
         Scene?.Dispose();
         Client?.Dispose();
+        Scene = null;
+        Client = null;
     }
 
     public void Run() {

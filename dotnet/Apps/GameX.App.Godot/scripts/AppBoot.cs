@@ -3,6 +3,7 @@ using Godot;
 using OpenX;
 using OpenX.Client;
 using System;
+using System.Threading.Tasks;
 using TelemetryLib;
 using static GameX.FamilyManager;
 
@@ -18,9 +19,8 @@ public partial class AppBoot : Control {
     }
 
     public static IClientHost ClientHost;
-    bool _started;
 
-    public override void _Ready() {
+    public override async void _Ready() {
         SetAnchorsPreset(LayoutPreset.FullRect);
         MouseFilter = MouseFilterEnum.Stop;
         FocusMode = FocusModeEnum.All;
@@ -32,13 +32,15 @@ public partial class AppBoot : Control {
         if (OS.HasFeature("android")) {
             OS.RequestPermissions();
             OS.RequestPermission("android.permission.MANAGE_EXTERNAL_STORAGE");
-            GD.Print("[App] granted: ", string.Join(", ", OS.GetGrantedPermissions() ?? System.Array.Empty<string>()));
+            GD.Print("[App] granted: ", string.Join(", ", OS.GetGrantedPermissions() ?? []));
         }
         Store.RefreshLocal();
+        var args = UserArgs();
+
+        if (args == null || args.Length == 0) args = ["-e", "GD", "-f", "EA", "-g", "UO"];
+
         try {
-            Run(Parse(UserArgs()));
-            _started = true;
-            AppTelemetry.Uo?.Invoke(new LogEvent(TelemetryLevel.Info, "start", "ok"));
+            await Run(Parse(args));
         }
         catch (Exception e) {
             GD.PrintErr("[App] start: ", e);
@@ -48,14 +50,35 @@ public partial class AppBoot : Control {
         }
     }
 
+    static RunArgs Parse(string[] args) {
+        var platform = Option.Engine;
+        var family = Option.Family;
+        var game = Option.Game;
+        var edition = Option.Edition;
+        var rest = new string[args.Length];
+        var n = 0;
+        for (var i = 0; i < args.Length; i++) {
+            var a = args[i];
+            if (i + 1 < args.Length && a is "-e" or "--engine") platform = args[++i];
+            else if (i + 1 < args.Length && a is "-f" or "--family") family = args[++i];
+            else if (i + 1 < args.Length && a is "-g" or "--game") game = args[++i];
+            else if (i + 1 < args.Length && a is "--edition") edition = args[++i];
+            else rest[n++] = a;
+        }
+        if (n != rest.Length) Array.Resize(ref rest, n);
+        return new() { Argv = args, Args = rest, Platform = platform, Family = family, Game = game, Edition = edition };
+    }
+
     static Func<ClientBase> CreateClient(string family, Uri uri, string[] args, object tag) {
         var archive = GetFamily(family).GetArchive(uri);
         return () => archive.Game.GetClient(new ClientState(archive, args, tag));
     }
 
-    int Run(RunArgs args) {
+    async Task<int> Run(RunArgs args) {
         Log.Trace("Running game...");
-        using (ClientHost = new GodotClientHost(CreateClient(args.Family, FamilyGame.ToUri(args.Game, args.Edition), args.Args, null), args.Argv)); ClientHost.Run();
+        using (ClientHost = new GodotClientHost(CreateClient(args.Family, FamilyGame.ToUri(args.Game, args.Edition), args.Args, null), args.Argv, this)) ClientHost.Run();
+        AppTelemetry.Uo?.Invoke(new LogEvent(TelemetryLevel.Info, "start", "ok"));
+        await ToSignal(this, Node.SignalName.TreeExiting);
         Log.Trace("Exiting game...");
         return 0;
     }
@@ -64,31 +87,11 @@ public partial class AppBoot : Control {
         var packed = OS.GetCmdlineUserArgs();
         var args = new System.Collections.Generic.List<string>();
         foreach (string a in packed) args.Add(a);
-        return args.ToArray();
-    }
-
-    static RunArgs Parse(string[] args2) {
-        if (args2 == null || args2.Length == 0) args2 = ["-e", "GD", "-f", "EA", "-g", "UO"];
-        var platform = Option.Engine;
-        var family = Option.Family;
-        var game = Option.Game;
-        var edition = Option.Edition;
-        var rest = new string[args2.Length];
-        var n = 0;
-        for (var i = 0; i < args2.Length; i++) {
-            var a = args2[i];
-            if (i + 1 < args2.Length && a is "-e" or "--engine") platform = args2[++i];
-            else if (i + 1 < args2.Length && a is "-f" or "--family") family = args2[++i];
-            else if (i + 1 < args2.Length && a is "-g" or "--game") game = args2[++i];
-            else if (i + 1 < args2.Length && a is "--edition") edition = args2[++i];
-            else rest[n++] = a;
-        }
-        if (n != rest.Length) Array.Resize(ref rest, n);
-        return new() { Argv = args2, Args = rest, Platform = platform, Family = family, Game = game, Edition = edition };
+        return [.. args];
     }
 
     public override void _Process(double delta) {
-        if (_started && ClientHost is GodotClientHost host) host.Tick();
+        if (ClientHost is GodotClientHost host) host.Tick();
         if (!HasFocus()) GrabFocus();
     }
 
@@ -97,7 +100,7 @@ public partial class AppBoot : Control {
     }
 
     public override void _Draw() {
-        if (_started && ClientHost is GodotClientHost host) host.Paint();
+        if (ClientHost is GodotClientHost host) host.Paint();
         else DrawRect(GetRect(), new Color(0.12f, 0.14f, 0.18f));
         if (!AppLog.Open) return;
         var font = ThemeDB.FallbackFont;

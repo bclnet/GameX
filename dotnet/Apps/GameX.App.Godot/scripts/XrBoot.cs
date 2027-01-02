@@ -127,7 +127,7 @@ public partial class XrBoot : Node3D {
     public override void _Input(InputEvent ev) {
         if (_vp == null) return;
         if (ev is InputEventKey k && k.Pressed && !k.Echo && k.Keycode is Key.Quoteleft) {
-            TogglePane();
+            AppLog.Toggle();
             GetViewport().SetInputAsHandled();
             return;
         }
@@ -162,17 +162,12 @@ public partial class XrBoot : Node3D {
 
     void PollMenu() {
         var down = MenuDown(_left);
-        if (down && !_menuHeld) TogglePane();
+        if (down && !_menuHeld) AppLog.Toggle();
         _menuHeld = down;
     }
 
     static bool MenuDown(XRController3D c) =>
         c != null && c.IsButtonPressed("menu_button");
-
-    void TogglePane() {
-        AppLog.Toggle();
-        GD.Print(AppLog.Open ? "[App] log on" : "[App] log off");
-    }
 
     void PushMouse(Vector2 pos) {
         _vp.WarpMouse(pos);

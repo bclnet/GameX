@@ -30,7 +30,7 @@ public partial class AppLog : Logger {
     public static void Unlisten(Action redraw) => _changed -= redraw;
 
     public static void Toggle() {
-        Open = !Open;
+        Open = !Open; GD.Print(Open ? "OPEN" : "CLOSE");
         Callable.From(() => _changed?.Invoke()).CallDeferred();
     }
 

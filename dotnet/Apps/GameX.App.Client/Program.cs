@@ -17,30 +17,33 @@ record RunArgs {
 // test
 partial class Program {
     [STAThread]
-    public static int Main(string[] args2) {
+    public static int Main(string[] args) {
         // debug: _Config family defines are off. Same shape as GameX.Cli's args override.
-        //if (args2.Length == 0) // && string.IsNullOrEmpty(Option.Family))
+        //if (args.Length == 0) // && string.IsNullOrEmpty(Option.Family))
 
-        if (args2.Length == 0) args2 = ["-e", "GD", "-f", "EA", "-g", "UO"];
-        //if (args2.Length == 0) args2 = ["-e", "MG", "-f", "EA", "-g", "UO"];
+        if (args.Length == 0) args = ["-e", "GD", "-f", "EA", "-g", "UO"];
+        //if (args.Length == 0) args = ["-e", "MG", "-f", "EA", "-g", "UO"];
 
+        return Run(Parse(args));
+    }
+
+    static RunArgs Parse(string[] args) {
         var platform = Option.Engine;
         var family = Option.Family;
         var game = Option.Game;
         var edition = Option.Edition;
-        var rest = new string[args2.Length];
+        var rest = new string[args.Length];
         var n = 0;
-        for (var i = 0; i < args2.Length; i++) {
-            var a = args2[i];
-            if (i + 1 < args2.Length && a is "-e" or "--engine") platform = args2[++i];
-            else if (i + 1 < args2.Length && a is "-f" or "--family") family = args2[++i];
-            else if (i + 1 < args2.Length && a is "-g" or "--game") game = args2[++i];
-            else if (i + 1 < args2.Length && a is "--edition") edition = args2[++i];
+        for (var i = 0; i < args.Length; i++) {
+            var a = args[i];
+            if (i + 1 < args.Length && a is "-e" or "--engine") platform = args[++i];
+            else if (i + 1 < args.Length && a is "-f" or "--family") family = args[++i];
+            else if (i + 1 < args.Length && a is "-g" or "--game") game = args[++i];
+            else if (i + 1 < args.Length && a is "--edition") edition = args[++i];
             else rest[n++] = a;
         }
         if (n != rest.Length) Array.Resize(ref rest, n);
-        RunArgs args = new() { Argv = args2, Args = rest, Platform = platform, Family = family, Game = game, Edition = edition };
-        return Run(args);
+        return new() { Argv = args, Args = rest, Platform = platform, Family = family, Game = game, Edition = edition };
     }
 
     public static IClientHost ClientHost;

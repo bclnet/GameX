@@ -39,15 +39,15 @@ public partial class AppBoot : Control {
 
         if (args == null || args.Length == 0) args = ["-e", "GD", "-f", "EA", "-g", "UO"];
 
-        try {
-            await Run(Parse(args));
-        }
-        catch (Exception e) {
-            GD.PrintErr("[App] start: ", e);
-            for (var inner = e.InnerException; inner != null; inner = inner.InnerException)
-                GD.PrintErr("[App] start: ", inner.GetType().Name, " ", inner.Message);
-            AppTelemetry.Uo?.Invoke(new LogEvent(TelemetryLevel.Error, "start", "failed") { Message = e.Message });
-        }
+        await Run(Parse(args));
+        //try {
+        //}
+        //catch (Exception e) {
+        //    GD.PrintErr("Exception: ", e);
+        //    for (var inner = e.InnerException; inner != null; inner = inner.InnerException)
+        //        GD.PrintErr("Exception: ", inner.GetType().Name, " ", inner.Message);
+        //    AppTelemetry.Uo?.Invoke(new LogEvent(TelemetryLevel.Error, "start", "failed") { Message = e.Message });
+        //}
     }
 
     static RunArgs Parse(string[] args) {
@@ -76,8 +76,10 @@ public partial class AppBoot : Control {
 
     async Task<int> Run(RunArgs args) {
         Log.Trace("Running game...");
-        using (ClientHost = new GodotClientHost(CreateClient(args.Family, FamilyGame.ToUri(args.Game, args.Edition), args.Args, null), args.Argv, this)) ClientHost.Run();
-        AppTelemetry.Uo?.Invoke(new LogEvent(TelemetryLevel.Info, "start", "ok"));
+        using (ClientHost = new GodotClientHost(CreateClient(args.Family, FamilyGame.ToUri(args.Game, args.Edition), args.Args, null), args.Argv, this)) {
+            AppTelemetry.Uo?.Invoke(new LogEvent(TelemetryLevel.Info, "start", "ok"));
+            ClientHost.Run();
+        }
         await ToSignal(this, Node.SignalName.TreeExiting);
         Log.Trace("Exiting game...");
         return 0;

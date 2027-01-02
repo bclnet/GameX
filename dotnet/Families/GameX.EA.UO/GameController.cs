@@ -5,6 +5,7 @@ using OpenX.Client;
 using System;
 using System.IO;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 
 namespace GameX.EA.UO;
 
@@ -13,6 +14,8 @@ namespace GameX.EA.UO;
 /// LoginScene.Update calls this before UIManager.Update. No plugin calls.
 /// </summary>
 public static class GameController {
+    static GameController() => RuntimeHelpers.RunClassConstructor(typeof(UOLogin).TypeHandle);
+
     static int _x, _y, _scroll;
     static bool _seen, _scrollReady, _ignoreNextText;
     static AudioManager Audio;

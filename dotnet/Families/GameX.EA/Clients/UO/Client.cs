@@ -1074,6 +1074,10 @@ public class UOGameClient : GameClient {
         Assets = new(state.Archive.Game as UOGame);
     }
 
+    /// <summary>Set by GameX.EA.UO / painter Attach so login is created in the same load context as this client.</summary>
+    public static Func<UOGameClient, SceneBase> CreateLogin;
+    public Func<UOGameClient, SceneBase> LoginFactory;
+
     public override async Task LoadContent() {
         await base.LoadContent();
         // Fonts, SolidColorTextureCache, and AudioManager need the MonoGame device.
@@ -1084,22 +1088,8 @@ public class UOGameClient : GameClient {
         if (Host is not ISceneHost host) throw new InvalidOperationException("UO client host cannot install a scene.");
         // Sink has to exist before LoginGump measures fonts.mul widths.
         AttachGumpArt(Host);
-        host.SetScene(CreateLoginScene(this));
-    }
-
-    // Origin cannot reference GameX.EA.UO: that project already references this one, and it is netstandard2.1.
-    static SceneBase CreateLoginScene(UOGameClient client) {
-        Assembly asm = null;
-        foreach (var loaded in AppDomain.CurrentDomain.GetAssemblies())
-            if (loaded.GetName().Name == "GameX.EA.UO") { asm = loaded; break; }
-        if (asm == null) {
-            var file = Path.Combine(AppContext.BaseDirectory, "GameX.EA.UO.dll");
-            if (!File.Exists(file)) throw new FileNotFoundException("GameX.EA.UO.dll was not next to the client.", file);
-            asm = Assembly.LoadFrom(file);
-        }
-        var login = asm.GetType("GameX.EA.UO.UOLogin") ?? throw new InvalidOperationException("GameX.EA.UO.UOLogin is missing.");
-        var create = login.GetMethod("Create") ?? throw new InvalidOperationException("UOLogin.Create is missing.");
-        return (SceneBase)create.Invoke(null, [client]);
+        var make = LoginFactory ?? CreateLogin ?? throw new InvalidOperationException("UOLogin.Create was not registered.");
+        host.SetScene(make(this));
     }
 
     // Origin cannot reference GameX.EA.Mg or GameX.EA.Gd because those projects are net10.0. The painter lives there because this project has no Texture2D.

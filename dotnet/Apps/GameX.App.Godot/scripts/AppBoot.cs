@@ -79,8 +79,8 @@ public partial class AppBoot : Control {
         using (ClientHost = new GodotClientHost(CreateClient(args.Family, FamilyGame.ToUri(args.Game, args.Edition), args.Args, null), args.Argv, this)) {
             AppTelemetry.Uo?.Invoke(new LogEvent(TelemetryLevel.Info, "start", "ok"));
             ClientHost.Run();
+            await ToSignal(this, Node.SignalName.TreeExiting);
         }
-        await ToSignal(this, Node.SignalName.TreeExiting);
         Log.Trace("Exiting game...");
         return 0;
     }

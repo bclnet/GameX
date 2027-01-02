@@ -15,6 +15,8 @@ namespace GameX.EA.UO;
 /// File path is UOGame.Found.Root, not ClassicUO settings.json.
 /// </summary>
 public static class UOLogin {
+    static UOLogin() => UOGameClient.CreateLogin = Create;
+
     public static SceneBase Create(UOGameClient client) {
         var game = client.Archive.Game as UOGame;
         var root = game?.Found?.Root;

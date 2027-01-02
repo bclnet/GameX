@@ -1,4 +1,5 @@
-﻿using OpenX;
+﻿using Khronos.Collada;
+using OpenX;
 using OpenX.Client;
 using OpenX.Vfx;
 using System;
@@ -1178,7 +1179,10 @@ public class FamilyGame {
             var path = Store.GetPathByKey(k, family, elem);
             if (string.IsNullOrEmpty(path)) continue;
             Log.Trace($"Store: {path}");
-            Log.Trace($"DecodePath: {EngineX.DecodePath(path)}");
+            try {
+                Log.Trace($"DecodePath: {EngineX.DecodePath(path)}");
+            }
+            catch (Exception e) { Log.Exception(e); }
             path = Path.GetFullPath(EngineX.DecodePath(path));
             Log.Trace($"path: {path}");
             if (!Directory.Exists(path) && !File.Exists(path)) continue;

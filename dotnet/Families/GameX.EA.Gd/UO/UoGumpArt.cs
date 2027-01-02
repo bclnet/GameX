@@ -1,4 +1,5 @@
-﻿using GameX.EA.UO;
+﻿using GameX.EA.Clients.UO;
+using GameX.EA.UO;
 using Godot;
 using OpenX;
 using OpenX.Client;
@@ -41,6 +42,7 @@ public sealed class UoGumpArt : IGumpArt {
             gd.TickHook = UoKeys.Poll;
             gd.PaintHook = () => art.Paint(canvas);
             gd.SceneHook = s => UoKeys.Scene = s;
+            if (gd.Client is UOGameClient uo) uo.LoginFactory = UOLogin.Create;
         }
         GameController.ApplyHostVideo();
         return true;

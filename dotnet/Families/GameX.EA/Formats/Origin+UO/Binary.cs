@@ -1551,17 +1551,23 @@ public class Binary_StringTable : IHaveMetaInfo {
     public Dictionary<int, string> Strings = [];
     public Dictionary<int, Record> Records = [];
 
-    // file: Cliloc.enu
+    // file: Cliloc.enu. Client 7+ is BWT (byte 3 is 0x8E), then int32 + int16 and UTF-8 records. ClassicUO ClilocLoader.ReadCliloc.
     public Binary_StringTable(BinaryReader r, FileSource f) {
-        r.Skip(6);
-        while (!r.AtEnd()) {
-            var remaining = r.BaseStream.Length - r.BaseStream.Position;
-            if (remaining < 7) break;
-            var length = r.Peek(x => x.ReadUInt16(), 5);
-            if (remaining < 7 + length) break;
-            var id = r.ReadInt32();
-            var flag = (RecordFlag)r.ReadByte();
-            var text = r.ReadL16UString();
+        var left = (int)(r.BaseStream.Length - r.BaseStream.Position);
+        var raw = left > 0 ? r.ReadBytes(left) : [];
+        if (raw.Length >= 4 && raw[3] == 0x8E) {
+            raw = ZlibBwtDecode(raw);
+            if (raw == null) raw = [];
+        }
+        using var ms = new MemoryStream(raw);
+        using var br = new BinaryReader(ms);
+        if (ms.Length >= 6) { br.ReadInt32(); br.ReadInt16(); }
+        while (ms.Position + 7 <= ms.Length) {
+            var id = br.ReadInt32();
+            var flag = (RecordFlag)br.ReadByte();
+            var length = br.ReadUInt16();
+            if (ms.Position + length > ms.Length) break;
+            var text = length > 0 ? Encoding.UTF8.GetString(br.ReadBytes(length)).TrimEnd('\0') : "";
             Records[id] = new Record(text, flag);
             Strings[id] = text;
         }
@@ -2363,7 +2369,7 @@ public unsafe class Binary_UO : ArcBinary<Binary_UO> {
         return new MemoryStream(pixels);
     }
 
-    static byte[] ZlibBwtDecode(byte[] buffer) {
+    internal static byte[] ZlibBwtDecode(byte[] buffer) {
         if (buffer == null || buffer.Length < 6) return null;
         var table = new ushort[256 * 256];
         var first = buffer[4];

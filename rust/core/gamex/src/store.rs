@@ -18,7 +18,7 @@
 // `XPathSelectElement` are `sxd_document` + `sxd_xpath`. `Environment.GetFolderPath`,
 // `DriveInfo.GetDrives` and `RuntimeInformation` are the helpers at the bottom.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io::{self, Error, ErrorKind};
 use std::path::Path;
 use std::sync::LazyLock;
@@ -273,10 +273,17 @@ pub mod Store_Local {
         // get locale games
         let mut gameRoots: Vec<String> = getDrives().iter().map(|x| pathCombine(x, GAMESPATH)).collect();
         gameRoots.push(pathCombine(&userProfile(), GAMESPATH));
-        if PlatformOS == OS::Android { gameRoots.push(pathCombine("/sdcard", GAMESPATH)); }
+        gameRoots.push(pathCombine("/sdcard", GAMESPATH));
+        gameRoots.push(pathCombine("/storage/emulated/0", GAMESPATH));
         let mut paths = HashMap::new();
+        let mut seen = HashSet::new();
         for x in gameRoots.iter().filter(|s| Path::new(s).is_dir()) {
-            for x in enumerateDirectories(x)? { add(&mut paths, getFileName(&x), x)?; }
+            let full = Path::new(x).canonicalize().unwrap_or_else(|_| Path::new(x).to_path_buf());
+            if !seen.insert(full) { continue; }
+            for x in enumerateDirectories(x)? {
+                let name = getFileName(&x);
+                if !paths.contains_key(&name) { paths.insert(name, x); }
+            }
         }
         Ok(paths)
     }

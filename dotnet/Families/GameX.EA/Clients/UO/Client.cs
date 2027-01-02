@@ -68,8 +68,12 @@ public class Assets(UOGame game) {
 
         public async Task<UoAnimations> Load(bool uop, Archive game, ClientVersion version) {
             for (var i = 0; i < 10; i++) {
-                var name = uop ? $"AnimationFrame{i + 1}.uop" : $"anim{(i == 0 ? "" : (i + 1).ToString())}.idx";
-                Anims[i] = Assets.OpenPack(game, name);
+                Archive pack = null;
+                if (uop) pack = Assets.OpenPack(game, $"AnimationFrame{i + 1}.uop");
+                // AnimationFrame UOP is hashed as build/animationlegacyframe/{body}/{action}. ReadUop length 0 lists no files. ClassicUO still loads anim.idx for bodies without UseUopAnimation.
+                if (pack is not BinaryArchive listed || listed.Files == null || listed.Files.Count == 0)
+                    pack = Assets.OpenPack(game, i == 0 ? "anim.idx" : $"anim{i + 1}.idx");
+                Anims[i] = pack;
             }
             // A missing file comes back as the path string. GetAsset then throws InvalidCastException.
             if (uop & version > ClientVersion.CV_60144)

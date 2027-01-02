@@ -33,6 +33,9 @@ def getPathByKey(key: str, family: str, elem: dict[str, object]):
         case 'x' | 'Unknown': return None
         case _: raise Exception(f'Unknown key: {key}')
 
+def refreshLocal():
+    store_local.refresh()
+
 #region store_abandon
 
 class store_abandon:
@@ -184,14 +187,34 @@ class store_local:
     GAMESPATH = 'Games'
 
     @classmethod
-    def init(cls):
-        cls.init = lambda *args: None
+    def scan(cls):
         gameRoots = [os.path.join(x.mountpoint, cls.GAMESPATH) for x in psutil.disk_partitions()]
         gameRoots.append(os.path.join(os.path.expanduser('~'), cls.GAMESPATH))
         gameRoots.append(os.path.join('/Users/Shared', cls.GAMESPATH))
-        if system == 'Android': gameRoots.append(os.path.join('/sdcard', cls.GAMESPATH))
-        paths = cls.paths = {x:os.path.join(r,x) for r in gameRoots if os.path.isdir(r) for x in os.listdir(r)}
-        # print(f'Local:{paths}')
+        gameRoots.append(os.path.join('/sdcard', cls.GAMESPATH))
+        gameRoots.append(os.path.join('/storage/emulated/0', cls.GAMESPATH))
+        paths = {}
+        seen = set()
+        for r in gameRoots:
+            try:
+                if not os.path.isdir(r): continue
+                full = os.path.realpath(r)
+                if full in seen: continue
+                seen.add(full)
+                for x in os.listdir(r):
+                    p = os.path.join(r, x)
+                    if os.path.isdir(p) and x not in paths: paths[x] = p
+            except OSError: pass
+        cls.paths = paths
+
+    @classmethod
+    def init(cls):
+        cls.scan()
+        cls.init = lambda *args: None
+
+    @classmethod
+    def refresh(cls):
+        cls.scan()
 
 #endregion
 

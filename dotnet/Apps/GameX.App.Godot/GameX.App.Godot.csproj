@@ -8,5 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Families\GameX.EA.Gd\GameX.EA.Gd.csproj" />
+    <ProjectReference Include="..\..\..\third_party\TelemetryLib\csharp\TelemetryLib\TelemetryLib.csproj" />
   </ItemGroup>
 </Project>

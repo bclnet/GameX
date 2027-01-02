@@ -1,35 +1,54 @@
 using Godot;
+using TelemetryLib;
 
 /// <summary>
-/// OpenXR is off in project settings so the engine starts flat. This tries OpenXR at runtime.
-/// A headset uses the camera quad. No headset shows the UO SubViewport as a 2D window.
+/// OpenXR stays off on desktop so the engine starts flat. Android/Quest enable it in project.godot
+/// so the export includes the OpenXR plugin and the Oculus VR intent. This still tries OpenXR at runtime.
+/// A headset uses a world-fixed pane in front of the origin. Menu / left Y / M toggles it.
+/// No headset shows the UO SubViewport as a 2D window.
 /// </summary>
 public partial class XrBoot : Node3D {
     SubViewport _vp;
     SubViewportContainer _flat;
     MeshInstance3D _screen;
     Camera3D _cam;
+    XRController3D _left;
     XRController3D _right;
+    CanvasLayer _hud;
     bool _xr;
     bool _xrClick;
-    Vector2 _half = new(0.8f, 0.6f);
+    int _bindTries;
+    Vector2 _half = new(0.36f, 0.27f);
 
     public override void _Ready() {
         _cam = GetNodeOrNull<Camera3D>("XROrigin3D/XRCamera3D");
-        _screen = GetNodeOrNull<MeshInstance3D>("XROrigin3D/XRCamera3D/Screen");
+        _screen = GetNodeOrNull<MeshInstance3D>("XROrigin3D/Screen");
+        _hud = GetNodeOrNull<CanvasLayer>("CanvasLayer");
         _flat = GetNodeOrNull<SubViewportContainer>("CanvasLayer/FlatView");
         _vp = GetNodeOrNull<SubViewport>("CanvasLayer/FlatView/SubViewport");
+        _left = GetNodeOrNull<XRController3D>("XROrigin3D/LeftController");
         _right = GetNodeOrNull<XRController3D>("XROrigin3D/RightController");
+        if (_left != null) _left.ButtonPressed += OnControllerButton;
         if (_screen?.Mesh is QuadMesh quad) _half = quad.Size * 0.5f;
+        AppLog.Attach();
         _xr = TryOpenXr();
         GetViewport().UseXR = _xr;
-        if (_flat != null) _flat.Visible = !_xr;
         if (_cam != null) {
             _cam.Current = true;
             if (!_xr) _cam.Position = new Vector3(0, 1.65f, 0);
         }
+        SetupXrView();
         GD.Print(_xr ? "[App] OpenXR initialized." : "[App] OpenXR not started; flat window.");
+        AppTelemetry.Start();
+        AppTelemetry.Client?.SetPlace(_xr ? "xr" : "flat");
+        AppTelemetry.Xr?.Invoke(new LogEvent(TelemetryLevel.Info, "openxr", _xr ? "initialized" : "not_started"));
         BindScreen();
+        CallDeferred(nameof(BindScreen));
+    }
+
+    public override void _Notification(int what) {
+        if (what == NotificationApplicationPaused) _ = AppTelemetry.Paused();
+        if (what == NotificationWMCloseRequest) _ = AppTelemetry.Shutdown();
     }
 
     static bool TryOpenXr() {
@@ -43,18 +62,39 @@ public partial class XrBoot : Node3D {
         }
     }
 
+    void SetupXrView() {
+        if (!_xr) {
+            if (_flat != null) _flat.Visible = true;
+            return;
+        }
+        if (_vp != null && _vp.GetParent() != this) {
+            _vp.GetParent().RemoveChild(_vp);
+            AddChild(_vp);
+            _vp.RenderTargetUpdateMode = SubViewport.UpdateMode.Always;
+        }
+        if (_flat != null) _flat.Visible = false;
+        if (_hud != null) _hud.Visible = false;
+    }
+
     void BindScreen() {
-        if (_screen == null || _vp == null) return;
-        _screen.SetSurfaceOverrideMaterial(0, new StandardMaterial3D {
-            AlbedoTexture = _vp.GetTexture(),
+        if (_screen == null) return;
+        var mat = new StandardMaterial3D {
+            AlbedoColor = new Color(0.18f, 0.2f, 0.26f),
             ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
             CullMode = BaseMaterial3D.CullModeEnum.Disabled,
-            TextureFilter = BaseMaterial3D.TextureFilterEnum.Linear,
-        });
+            TextureFilter = BaseMaterial3D.TextureFilterEnum.Nearest,
+        };
+        var tex = _vp?.GetTexture();
+        if (tex != null) mat.AlbedoTexture = tex;
+        _screen.SetSurfaceOverrideMaterial(0, mat);
     }
 
     public override void _Process(double delta) {
-        if (!_xr || _vp == null || _right == null) return;
+        if (_xr && _bindTries < 30) {
+            _bindTries++;
+            BindScreen();
+        }
+        if (!_xr || _vp == null || _right == null || _screen == null) return;
         if (!TryHit(_right.GlobalPosition, -_right.GlobalTransform.Basis.Z, out var uv)) {
             if (_xrClick) PushClick(false, Vector2.Zero);
             _xrClick = false;
@@ -71,6 +111,11 @@ public partial class XrBoot : Node3D {
 
     public override void _Input(InputEvent ev) {
         if (_vp == null) return;
+        if (ev is InputEventKey k && k.Pressed && !k.Echo && k.Keycode == Key.M) {
+            TogglePane();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if (!_xr) {
             if (ev is InputEventKey) _vp.PushInput(ev, true);
             return;
@@ -84,6 +129,15 @@ public partial class XrBoot : Node3D {
             _vp.PushInput(next, true);
             GetViewport().SetInputAsHandled();
         }
+    }
+
+    void OnControllerButton(string name) {
+        if (name == "menu") TogglePane();
+    }
+
+    void TogglePane() {
+        AppLog.Toggle();
+        GD.Print(AppLog.Open ? "[App] log on" : "[App] log off");
     }
 
     void PushMouse(Vector2 pos) {

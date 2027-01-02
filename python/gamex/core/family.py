@@ -249,11 +249,13 @@ games: {[x for x in self.games.values()]}'''
         r = None
         match res:
             case s if isinstance(res, Resource): r = s
-            case u if isinstance(res, str): r = self.parseResource(u)
+            case u if isinstance(res, str): r = self.parseResource(u, throwOnError)
             case _: raise Exception(f'Unknown: {res}')
+        if not r or not r.game:
+            if throwOnError: raise Exception('Undefined Game')
+            return None
         if not r.game.hasLoaded: r.game.hasLoaded = True; r.game.loaded()
-        return (arc := r.game._getArchive(r.vfx, r.edition, r.searchPattern, throwOnError)) and arc.open() if r.game else \
-            _throw(f'Undefined Game')
+        return (arc := r.game._getArchive(r.vfx, r.edition, r.searchPattern, throwOnError)) and arc.open()
 # end::Family[]
 
 #endregion

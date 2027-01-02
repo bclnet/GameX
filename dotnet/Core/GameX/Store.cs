@@ -52,6 +52,9 @@ public static class Store {
             _ => throw new ArgumentOutOfRangeException(nameof(key), key),
         };
     }
+
+    /// <summary>Rescan <c>Games</c> folders. Call after Android storage permission.</summary>
+    public static void RefreshLocal() => Store_Local.Refresh();
 }
 
 #region Store_Abandon
@@ -270,14 +273,35 @@ static class Store_Gog {
 /// Store_Local
 /// </summary>
 static class Store_Local {
-    public static readonly Dictionary<string, string> Paths;
+    static Dictionary<string, string> _paths;
+    public static Dictionary<string, string> Paths => _paths ??= Scan();
     const string GAMESPATH = "Games";
-    static Store_Local() {
-        // get locale games
-        var gameRoots = DriveInfo.GetDrives().Select(x => Path.Combine(x.Name, GAMESPATH)).ToList();
-        gameRoots.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), GAMESPATH));
-        if (EngineX.PlatformOS == EngineX.OS.Android) gameRoots.Add(Path.Combine("/sdcard", GAMESPATH));
-        Paths = gameRoots.Where(Directory.Exists).SelectMany(Directory.GetDirectories).ToDictionary(Path.GetFileName, x => x);
+    public static void Refresh() => _paths = Scan();
+    static Dictionary<string, string> Scan() {
+        var gameRoots = new List<string>();
+        try {
+            foreach (var d in DriveInfo.GetDrives()) gameRoots.Add(Path.Combine(d.Name, GAMESPATH));
+        }
+        catch { }
+        try { gameRoots.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), GAMESPATH)); }
+        catch { }
+        gameRoots.Add(Path.Combine("/sdcard", GAMESPATH));
+        gameRoots.Add(Path.Combine("/storage/emulated/0", GAMESPATH));
+        var paths = new Dictionary<string, string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var root in gameRoots) {
+            try {
+                if (!Directory.Exists(root)) continue;
+                var full = Path.GetFullPath(root);
+                if (!seen.Add(full)) continue;
+                foreach (var dir in Directory.GetDirectories(root)) {
+                    var name = Path.GetFileName(dir);
+                    if (!paths.ContainsKey(name)) paths[name] = dir;
+                }
+            }
+            catch { }
+        }
+        return paths;
     }
 }
 

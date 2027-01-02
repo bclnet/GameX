@@ -93,6 +93,7 @@ class EngineX:
 
     platformOS: OS = OS.Windows if sys.platform == 'win32' else \
         OS.OSX if sys.platform == 'darwin' else \
+        OS.Android if os.environ.get('ANDROID_ROOT') or os.path.isdir('/system/bin/app_process') else \
         OS.Linux if sys.platform.startswith('linux') else \
         OS.Unknown
     engines: set[object] = {}

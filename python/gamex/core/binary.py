@@ -159,8 +159,9 @@ class BinaryArchive(Archive):
         self.filesRawSet = None
         self.filesById = None
         self.filesByPath = None
-        # for r in self.readers.values(): r.dispose()
-        self.readers.clear()
+        if self.readers is not None:
+            # for r in self.readers.values(): r.dispose()
+            self.readers.clear()
 
     def contains(self, path: FileSource | str | int) -> bool:
         match path:

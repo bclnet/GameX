@@ -65,7 +65,7 @@ paths = PackedStringArray("/user/hand/left/input/squeeze/value", "/user/hand/rig
 [sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_touch_menu"]
 action = SubResource("OpenXRAction_menu")
 binding_path = "/user/hand/left/input/menu/click"
-paths = PackedStringArray("/user/hand/left/input/menu/click")
+paths = PackedStringArray("/user/hand/left/input/menu/click", "/user/hand/left/input/y/click")
 
 [sub_resource type="OpenXRIPBinding" id="OpenXRIPBinding_touch_move"]
 action = SubResource("OpenXRAction_move")

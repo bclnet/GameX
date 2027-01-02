@@ -995,15 +995,22 @@ class Binary_StringTable(IHaveMetaInfo):
     records: dict[int, Record] = {}
 
     def __init__(self, r: BinaryReader, f: FileSource):
-        r.skip(6)
-        while not r.atEnd():
-            remaining = r.length - r.tell()
-            if remaining < 7: break
-            length = r.peek(lambda x: x.readUInt16(), 5)
-            if remaining < 7 + length: break
-            id = r.readInt32()
-            flag = Binary_StringTable.RecordFlag(r.readByte())
-            text = r.readL16UString()
+        raw = r.readBytes(r.length - r.tell())
+        if len(raw) >= 4 and raw[3] == 0x8E:
+            dec = Binary_UO.zlibBwtDecode(raw)
+            if dec: raw = dec
+        self.strings = {}
+        self.records = {}
+        pos = 6
+        n = len(raw)
+        while pos + 7 <= n:
+            id = struct.unpack_from('<i', raw, pos)[0]
+            flag = Binary_StringTable.RecordFlag(raw[pos + 4])
+            length = struct.unpack_from('<H', raw, pos + 5)[0]
+            pos += 7
+            if pos + length > n: break
+            text = raw[pos:pos + length].decode('utf-8', errors='replace').rstrip('\0')
+            pos += length
             self.records[id] = Binary_StringTable.Record(text, flag)
             self.strings[id] = text
         Binary_StringTable._current[os.path.splitext(f.path[1:])[1]] = self

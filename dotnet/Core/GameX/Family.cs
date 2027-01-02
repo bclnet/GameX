@@ -560,14 +560,13 @@ public class Family {
     public Archive GetArchive(object res, bool throwOnError = true) {
         var r = res switch {
             Resource s => s,
-            string s => ParseResource(new Uri(s)),
-            Uri u => ParseResource(u),
+            string s => ParseResource(new Uri(s), throwOnError),
+            Uri u => ParseResource(u, throwOnError),
             _ => throw new ArgumentOutOfRangeException(nameof(res)),
         };
+        if (r.Game == null) return throwOnError ? throw new ArgumentNullException(nameof(r.Game)) : null;
         if (!r.Game.HasLoaded) { r.Game.HasLoaded = true; r.Game.Loaded(); }
-        return r.Game != null
-            ? r.Game.GetArchive(r.Vfx, r.Edition, r.SearchPattern, throwOnError)?.Open()
-            : throw new ArgumentNullException(nameof(r.Game));
+        return r.Game.GetArchive(r.Vfx, r.Edition, r.SearchPattern, throwOnError)?.Open();
     }
 }
 

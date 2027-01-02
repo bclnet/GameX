@@ -488,8 +488,10 @@ public abstract class BinaryArchive(Archive parent, BinaryState state, ArcBinary
         FilesRawSet = null;
         FilesById = null;
         FilesByPath = null;
-        foreach (var r in Readers.Values) r.Dispose();
-        Readers.Clear();
+        if (Readers != null) {
+            foreach (var r in Readers.Values) r?.Dispose();
+            Readers.Clear();
+        }
         return Task.CompletedTask;
     }
 

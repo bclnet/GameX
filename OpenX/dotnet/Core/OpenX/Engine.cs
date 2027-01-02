@@ -2,6 +2,7 @@
 using OpenX.Sfx;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 
@@ -94,7 +95,9 @@ public static class EngineX {
     /// </summary>
     public static readonly OS PlatformOS = RuntimeInformation.IsOSPlatform(OSPlatform.Windows) ? OS.Windows
         : RuntimeInformation.IsOSPlatform(OSPlatform.OSX) ? OS.OSX
-        : RuntimeInformation.OSDescription.StartsWith("android-") ? OS.Android
+        : RuntimeInformation.OSDescription.StartsWith("android-", StringComparison.OrdinalIgnoreCase)
+            || RuntimeInformation.OSDescription.Contains("Android")
+            || Directory.Exists("/system/bin/app_process") ? OS.Android
         : RuntimeInformation.IsOSPlatform(OSPlatform.Linux) ? OS.Linux
         : OS.Unknown;
     //: throw new ArgumentOutOfRangeException(nameof(RuntimeInformation.IsOSPlatform), RuntimeInformation.OSDescription);
